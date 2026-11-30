@@ -37,7 +37,7 @@ function save() {
 
 let selected = activeGraph.first;
 let viewMode: 'all' | 'mine' | 'ready' = 'all';
-let part: Part | 'Y' | '' = '';
+let part: Part | '' = '';
 
 function switchGraph(id: string) {
   activeGraph = GRAPHS[id] ?? GRAPHS.crew1;
@@ -71,7 +71,7 @@ const svgEl = (tag: string, attrs: Record<string, string | number> = {}, text = 
 
 const waiting = (t: PlanTask) => t.after.filter(id => !done.has(id));
 const status = (t: PlanTask) => (done.has(t.id) ? 'done' : waiting(t).length ? 'blocked' : 'ready');
-const WORD = {done: 'done', ready: 'can start', blocked: 'waiting'} as const;
+const WORD = {done: 'Đã đánh dấu xong', ready: 'Có thể bắt đầu', blocked: 'Đang chờ'} as const;
 
 function untick(id: string) {
   done.delete(id);
@@ -153,9 +153,9 @@ function buildGraphData() {
     const tNode: WNode = {
       key: taskKey,
       kind: 'task',
-      cat: 'Task',
-      name: `${t.id}  ${t.title}`,
-      sub: state === 'done' ? '✓ done' : WORD[state],
+      cat: t.id,
+      name: t.title,
+      sub: WORD[state],
       x,
       y,
       w: NW,
@@ -170,7 +170,7 @@ function buildGraphData() {
     const lNode: WNode = {
       key: leafKey,
       kind: 'leaf',
-      cat: `Leaf · ${theory.part}`,
+      cat: PARTS.find(p => p.part === theory.part)!.symbol,
       name: theory.text,
       sub: PARTS.find(p => p.part === theory.part)!.name,
       x,
@@ -179,16 +179,17 @@ function buildGraphData() {
       cls: [`leaf`, `part-${theory.part}`, faded ? 'faded' : '', part === theory.part ? 'lit' : '']
         .filter(Boolean)
         .join(' '),
-      aria: `Theory leaf for ${t.id}: ${theory.text}`,
+      aria: `Liên hệ lý thuyết của ${t.id}: ${theory.text}`,
       hasIn: true,
       hasOut: false,
       taskId: t.id,
       onPick: () => choose(t.id, leafKey),
     };
 
-    gNodes.push(tNode, lNode);
+    gNodes.push(tNode);
+    if (part) gNodes.push(lNode);
     taskNodes.set(t.id, tNode);
-    gEdges.push({
+    if (part) gEdges.push({
       from: taskKey,
       to: leafKey,
       cls: `to-leaf part-${theory.part}${faded ? ' faded' : ''}`,
@@ -210,18 +211,18 @@ function buildGraphData() {
     }
 
     const all = flatten([b]);
-    const count = `${all.filter(t => done.has(t.id)).length}/${all.length} done`;
+    const count = `${all.filter(t => done.has(t.id)).length}/${all.length} đã xong`;
     const bNode: WNode = {
       key: path,
       kind: 'branch',
-      cat: b.mine ? 'My Branch' : 'Branch',
+      cat: b.mine ? 'Cần duyệt' : 'Nhóm',
       name: b.name,
       sub: count,
       x,
       y: topY + depth * GY,
       w: NW,
       cls: `branch${b.mine ? ' mine' : ''}`,
-      aria: `Branch ${b.name}, ${count}`,
+      aria: `Nhóm ${b.name}, ${count}`,
       hasIn: true,
       hasOut: true,
     };
@@ -241,14 +242,14 @@ function buildGraphData() {
     const root: WNode = {
       key: '__root__',
       kind: 'root',
-      cat: 'Goal',
+      cat: 'Mục tiêu',
       name: activeGraph.rootTitle,
       sub: activeGraph.rootSub,
       x: rootX,
       y: topY,
       w: NW,
       cls: 'root',
-      aria: `Goal: ${activeGraph.rootTitle}`,
+      aria: `Mục tiêu: ${activeGraph.rootTitle}`,
       hasIn: false,
       hasOut: true,
     };
@@ -465,6 +466,10 @@ function choose(id: string, key: string) {
 }
 
 function detail() {
+  if (!TASKS.some(visible)) {
+    $('#task-detail-body').replaceChildren(el('p', 'note', 'Bộ lọc hiện tại không có việc nào.'));
+    return;
+  }
   const t = BY_ID.get(selected)!;
   const theory = LEAVES[t.id];
   const info = PARTS.find(p => p.part === theory.part)!;
@@ -472,7 +477,7 @@ function detail() {
 
   const wrap = el('div');
   wrap.append(
-    el('p', `task-state is-${state}`, WORD[state] + (t.mine ? ' · yours' : '')),
+    el('p', `task-state is-${state}`, WORD[state] + (t.mine ? ' · Cần bạn duyệt' : '')),
     el('h3', '', `${t.id}  ${t.title}`),
     el('p', '', t.goal),
   );
@@ -483,19 +488,18 @@ function detail() {
   }
 
   const leafNote = el('div', `theory-note part-${theory.part}`);
-  leafNote.append(el('b', '', `Last leaf: ${theory.text}`), el('span', '', `${info.name}. ${theory.why}`));
+  leafNote.append(el('b', '', info.symbol + ' ' + info.name));
   const facts = el('dl');
   const fact = (name: string, value: string) => value && facts.append(el('dt', '', name), el('dd', '', value));
   fact(
-    'Needs first',
-    t.after.length ? t.after.map(id => `${id} ${BY_ID.get(id)!.title}${done.has(id) ? ' (done)' : ''}`).join('; ') : 'Nothing',
+    'Cần làm trước',
+    t.after.length ? t.after.map(id => `${id} ${BY_ID.get(id)!.title}${done.has(id) ? ' (đã xong)' : ''}`).join(' · ') : 'Có thể làm độc lập',
   );
-  fact('Unlocks', TASKS.filter(o => o.after.includes(t.id)).map(o => `${o.id} ${o.title}`).join('; ') || 'Nothing further in this plan');
-  fact('Rules and checks covered', t.covers ?? '');
-  fact('Relies on', t.relies ?? '');
-  fact('Proof it is done', t.proof);
+  fact('Kiểm tra đạt khi', t.proof);
+  fact('Làm xong sẽ mở', TASKS.filter(o => o.after.includes(t.id)).map(o => `${o.id} ${o.title}`).join(' · ') || 'Đây là việc cuối của nhánh');
 
-  const tick = el('button', 'tick', state === 'done' ? 'Remove my tick' : 'Tick as done') as HTMLButtonElement;
+
+  const tick = el('button', 'tick', state === 'done' ? 'Bỏ đánh dấu xong' : 'Đánh dấu đã xong') as HTMLButtonElement;
   tick.type = 'button';
   tick.dataset.key = 'tick';
   tick.disabled = state === 'blocked';
@@ -506,8 +510,13 @@ function detail() {
     render('tick');
   });
 
-  wrap.append(leafNote, facts, tick);
-  if (state === 'blocked') wrap.append(el('p', 'note', `Tick ${waiting(t).join(', ')} first.`));
+  const reference = document.createElement('details');
+  reference.className = 'work-reference';
+  reference.append(el('summary', '', 'Tham chiếu lý thuyết'), leafNote);
+  if (t.covers) reference.append(el('p', '', t.covers));
+  if (t.relies) reference.append(el('p', '', t.relies));
+  wrap.append(facts, tick, reference);
+  if (state === 'blocked') wrap.append(el('p', 'note', `Hoàn thành ${waiting(t).join(', ')} trước.`));
   $('#task-detail-body').replaceChildren(wrap);
 }
 
@@ -527,17 +536,60 @@ function partChips() {
     }),
   );
   $('#work-part-note').textContent =
-    part === 'Y' ? 'Y has no leaf: this plan builds no observation. Nothing here tests what a player can see.' : '';
+    part === 'Y' && !Object.values(LEAVES).some(leaf => leaf.part === 'Y')
+      ? 'Cây này chưa có việc xây dựng hoặc kiểm tra thông tin người chơi thấy (Y).'
+      : '';
+}
+
+const compactWorktree = matchMedia('(max-width: 760px)');
+const collapsedWorkGroups = new Set<string>();
+
+function renderTaskList() {
+  const container = $('#work-task-list');
+  const panel = $('#task-detail');
+  $('#work-detail-slot').append(panel);
+  function makeGroup(branch: PlanBranch, parent: string): HTMLDetailsElement {
+    const key = parent + '/' + branch.name;
+    const group = document.createElement('details');
+    group.open = !collapsedWorkGroups.has(key) || flatten([branch]).some(t => t.id === selected && visible(t));
+    const summary = el('summary', '', branch.name);
+    summary.addEventListener('click', () => {
+      if (group.open) collapsedWorkGroups.add(key);
+      else collapsedWorkGroups.delete(key);
+    });
+    group.append(summary);
+    for (const task of (branch.tasks ?? []).filter(visible)) {
+      const row = el('div', 'work-task-row');
+      const state = status(task);
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'work-task is-' + state;
+      button.dataset.key = 'row-' + task.id;
+      if (task.id === selected) button.setAttribute('aria-current', 'true');
+      button.append(el('span', 'work-task-name', task.title), el('span', 'work-task-status', WORD[state]));
+      button.addEventListener('click', () => choose(task.id, 'row-' + task.id));
+      row.append(button);
+      if (task.id === selected && compactWorktree.matches) row.append(panel);
+      group.append(row);
+    }
+    group.append(...(branch.branches ?? []).filter(hasVisible).map(child => makeGroup(child, key)));
+    return group;
+  }
+  const groups = PLAN.filter(hasVisible).map(branch => makeGroup(branch, activeGraph.id));
+  container.replaceChildren(...groups);
 }
 
 function render(focusKey?: string) {
+  const firstVisible = TASKS.find(visible);
+  if (firstVisible && !visible(BY_ID.get(selected)!)) selected = firstVisible.id;
   buildGraphData();
   renderNodes();
   detail();
+  renderTaskList();
   partChips();
-  $('#work-empty').textContent = gNodes.length ? '' : 'Nothing is waiting to start in this view.';
+  $('#work-empty').textContent = gNodes.length ? '' : 'Bộ lọc hiện tại không có việc nào.';
   const ready = TASKS.filter(t => status(t) === 'ready');
-  $('#work-progress').textContent = `${done.size} of ${TASKS.length} ticked. Can start now: ${ready.map(t => t.id).join(', ') || 'none'}.`;
+  $('#work-progress').textContent = done.size + '/' + TASKS.length + ' việc đã đánh dấu xong · ' + ready.length + ' việc có thể bắt đầu.';
   document
     .querySelectorAll<HTMLButtonElement>('[data-view]')
     .forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === viewMode)));
@@ -612,6 +664,7 @@ export function startWorkTree() {
     render();
     frameAll();
   });
+  $('#work-diagram').addEventListener('toggle', frameAll);
   $('#work-graph-select').addEventListener('change', e => {
     switchGraph((e.target as HTMLSelectElement).value);
   });
@@ -633,7 +686,8 @@ export function startWorkTree() {
       if (rect.bottom > 0 && rect.top < window.innerHeight) frameAll();
     }
   });
-  window.addEventListener('resize', () => frameAll());
+  window.addEventListener('resize', frameAll);
+  compactWorktree.addEventListener('change', () => render());
 
   render();
   frameAll();

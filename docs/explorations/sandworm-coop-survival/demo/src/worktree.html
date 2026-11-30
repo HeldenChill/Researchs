@@ -1,0 +1,56 @@
+<section id="worktree" lang="vi">
+  <h2>Cây công việc Sandworm</h2>
+  <p id="work-progress" class="work-progress" aria-live="polite"></p>
+  <div class="work-bar">
+    <div class="chips" role="group" aria-label="Lọc công việc">
+      <select id="work-graph-select" aria-label="Nhóm công việc">
+        <option value="crew1">crew</option>
+        <option value="worm">Worm và điều khiển</option>
+        <option value="world">Môi trường và vật phẩm</option>
+        <option value="rung1">Rung 1 · Mô phỏng giản lược</option>
+      </select>
+      <button type="button" data-view="all">Tất cả</button>
+      <button type="button" data-view="mine">Cần bạn duyệt</button>
+      <button type="button" data-view="ready">Có thể bắt đầu</button>
+    </div>
+  </div>
+  <div class="work-desk">
+    <nav id="work-task-list" aria-label="Cây công việc"></nav>
+    <div id="work-detail-slot">
+      <aside id="task-detail" aria-label="Chi tiết công việc"><div id="task-detail-body"></div></aside>
+    </div>
+  </div>
+  <details id="work-diagram">
+    <summary>Sơ đồ phụ thuộc</summary>
+    <div class="work-actions">
+      <button type="button" id="work-frame">Xem toàn cây <span class="badge">F</span></button>
+      <button type="button" id="work-layout">Xếp lại cây</button>
+    </div>
+  <p class="work-key">Kéo nền để di chuyển, cuộn để thu phóng. Chọn ký hiệu bên dưới để hiện và làm nổi các nút lý thuyết.</p>
+  <div id="work-parts" class="chips parts" role="group" aria-label="Thành phần không gian logic"></div>
+  <p id="work-part-note" class="note" aria-live="polite"></p>
+  <div class="work-editor">
+    <div class="work-vp" id="work-vp" tabindex="0" aria-label="Sơ đồ cây công việc">
+      <div class="work-world" id="work-world">
+        <svg class="work-edges" id="work-edges" width="1" height="1"></svg>
+      </div>
+      <div class="work-legend">
+        <span><i style="background:var(--action)"></i>Có thể bắt đầu</span>
+        <span><i style="background:var(--derived)"></i>Đã đánh dấu xong</span>
+        <span><i style="background:var(--muted)"></i>Đang chờ</span>
+        <span><i style="background:var(--state)"></i>Việc cần làm trước</span>
+      </div>
+      <div class="work-overlay">
+        <span class="work-zoom" id="work-zoom">100%</span>
+        <canvas class="work-minimap" id="work-mini" width="160" height="100"></canvas>
+      </div>
+      <p id="work-empty" class="note work-empty"></p>
+    </div>
+  </div>
+  </details>
+  <details class="work-settings">
+    <summary>Tiến độ đã lưu</summary>
+    <p class="note">Dấu hoàn thành lưu trong trình duyệt. Duyệt G3 bằng cách điền <code>approvedBy</code> và <code>approvedOn</code> trong <code>thresholds.json</code>.</p>
+    <button type="button" id="work-reset" class="tick">Khôi phục tiến độ gốc</button>
+  </details>
+</section>

@@ -4,7 +4,6 @@ import pit from './projects/pit?project';
 import shake from './projects/shake?project';
 import circle from './projects/circle?project';
 import {startExplorers} from './explore';
-import {startWorkTree} from './worktree';
 import {STEP} from './timing';
 import {LEDGER, OPERATORS, SORT, VALUES} from './content';
 
@@ -120,7 +119,6 @@ ledger(0);
 mount($('#scene-pit'), pit, false);
 mount($('#scene-circle'), circle, false);
 startExplorers();
-startWorkTree();
 mount($('#scene-shake'), shake, false);
 
 // ---------- Sorter ----------

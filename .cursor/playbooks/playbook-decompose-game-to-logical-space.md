@@ -175,6 +175,19 @@ flowchart TD
 
 ---
 
+### 2E. Cập nhật task từ HTML vào ClickUp
+
+Áp dụng cho cây task SandWorm. Bản làm việc nằm trong `D:\UnityProject\SandWorm\GD_doc\sandworm-worktree.html`. Nhật ký lần thử ghi lại List đích, cấu trúc hiện có và trạng thái từng phần đã làm. [Memory phiên 2026-11-30](../../memory/2026-11-30-sandworm-html-clickup-session.md)
+
+1. **Đọc bản HTML đã chỉnh câu chữ.** Lấy mã, tên, nhánh, mục tiêu, các bước, tiêu chí hoàn thành và quan hệ phụ thuộc của các task trong phạm vi được giao. Chỉ ghi lên ClickUp khi chủ dự án yêu cầu đồng bộ. Lần thử SandWorm chỉ gồm Crew.
+2. **Mở đúng List bằng phiên đã đăng nhập.** Xác nhận Workspace, List và nhánh. Nếu dùng Firefox DevTools, kiểm tra kết nối Marionette. Chỉ khởi động lại trình duyệt khi đã được phép. Mở các nhánh con để thấy hết task hiện có.
+3. **Ghép task trước khi ghi.** Ưu tiên mã HTML đã gắn trong ClickUp. Nếu chưa có mã, đối chiếu nội dung, tên và nhánh cha. Cập nhật task đã khớp, chỉ tạo task còn thiếu ở đúng nhánh. Nếu nhiều task cùng có thể khớp một mã, ghi lại để xử lý trước khi ghi đè. Giữ trạng thái, người phụ trách và ngày của task hiện có.
+4. **Điền Description dễ đọc.** Giữ mã HTML để lần sau nhận ra cùng một việc. Tách mục tiêu, tiêu chí hoàn thành và việc cần làm trước thành các đoạn. Với Firefox, nếu editor dồn văn bản thành một đoạn, nhập từng dòng và nhấn Enter thật giữa các dòng. Bấm ra khỏi editor và kiểm tra bố cục đã lưu.
+5. **Tạo hoặc cập nhật Checklist trong từng task thực hiện.** Dùng mục **Create checklist** của ClickUp để tạo checklist có ô tick, với đúng các mục checklist đã duyệt trong HTML. Nhánh **Việc cần bạn duyệt** không cần checklist. Đối chiếu checklist sẵn có để tránh trùng và giữ dấu tick của các mục tương ứng. Các dòng gạch đầu dòng trong Description chưa đáp ứng yêu cầu checklist.
+6. **Kiểm tra sau khi lưu.** Mở lại task và so Description, checklist và nhánh với HTML. Nếu cần chuyển quan hệ phụ thuộc, đối chiếu theo mã sau khi các task liên quan đã có trên ClickUp. Báo rõ task nào đã cập nhật, task nào tạo mới và phần nào còn chờ. Chỉ coi task đã đồng bộ khi kiểm tra được cả Description lẫn Checklist.
+
+Lần thử 2026-11-30 dùng Firefox đã đăng nhập, Marionette và giao diện ClickUp. Trong task cha mở **Add subtask**, nhập tên có mã và bấm **Save**. Form tiếp tục mở cho task kế tiếp. Đối chiếu danh sách sau khi tạo. Với Description, nhập từng dòng và Enter thật để giữ xuống dòng. Không gửi Enter khi chưa biết focus đang ở đâu. ClickUp đã có 13 task Crew mới dưới Crewmate, xem memory trước khi tiếp tục.
+
 ## 3. Quy Trình 13 Bước
 
 Bước 0 là P0. Bước 1–6 là phân rã (P1 trong lý thuyết lõi). Bước 7–12 là các cổng kiểm định P2–P7. Bước 13 là kiểm tra cạm bẫy. Mỗi cổng tạo ra **bằng chứng**, không phải tuyên bố.
