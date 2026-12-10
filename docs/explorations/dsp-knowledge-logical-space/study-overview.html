@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSP Knowledge as Logical Space</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+
+    :root {
+      --paper: #F5F2EB;
+      --ground: #F5F2EB;
+      --ground-deep: #EAE5DA;
+      --surface: #ffffff;
+      --surface-alt: #EAE5DA;
+      --ink: #12171D;
+      --muted: #434E59;
+      --wall: #27313D;
+      --hairline: #D6D2C8;
+      --rule: #D6D2C8;
+      --rule-strong: #27313D;
+      --cobalt: #1D4ED8;
+      --cobalt-soft: #E8EEFD;
+      --jade: #0F766E;
+      --jade-soft: #E6F4F1;
+      --amber: #B45309;
+      --amber-soft: #FEF3C7;
+      --coral: #BE123C;
+      --coral-soft: #FDECEF;
+      --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+      --font-body: "IBM Plex Sans", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.62;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--ground);
+      background-image:
+        linear-gradient(to right, rgba(39, 49, 61, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(39, 49, 61, 0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    a { color: var(--cobalt); }
+
+    /* Shell layout (Tileboard Blueprint) */
+    .shell {
+      width: 100%;
+      max-width: 1480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 256px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    /* Left rail */
+    .rail {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-right: 2px solid var(--wall);
+      padding: 1.5rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .rail-title {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--hairline);
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .tile-glyph {
+      display: grid;
+      grid-template-columns: repeat(2, 11px);
+      grid-template-rows: repeat(2, 11px);
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .tile-glyph span { display: block; border: 1px solid var(--ink); }
+    .tile-glyph span:nth-child(1) { background: var(--cobalt); }
+    .tile-glyph span:nth-child(2) { background: var(--jade); }
+    .tile-glyph span:nth-child(3) { background: var(--amber); }
+    .tile-glyph span:nth-child(4) { background: var(--coral); }
+
+    .rail-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+    .rail-sub {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 0.35rem 0.6rem;
+      background: var(--amber-soft);
+      color: #78350F;
+      border: 1px solid var(--amber);
+      border-radius: 2px;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--amber);
+      border-radius: 1px;
+      flex-shrink: 0;
+    }
+
+    .rail-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .rail-nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 0.4rem 0.6rem;
+      border-left: 3px solid transparent;
+      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+    .rail-nav a:hover {
+      background: var(--ground);
+      color: var(--ink);
+    }
+    .rail-nav a.active {
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+      border-left-color: var(--cobalt);
+      font-weight: 600;
+    }
+
+    .rail-meta {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--hairline);
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: grid;
+      gap: 0.35rem;
+    }
+    .rail-meta strong { color: var(--ink); font-weight: 600; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.22rem 0.55rem;
+      border: 1px solid var(--wall);
+      border-radius: 2px;
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink);
+    }
+
+    main {
+      width: 100%;
+      min-width: 0;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.25rem 2rem 5rem;
+    }
+
+
+h1,h2,h3 { font-family: var(--font-display); line-height: 1.15; }
+h1 { font-size: clamp(2.25rem, 5vw, 4rem); letter-spacing: -.055em; margin: 0 0 .7rem; }
+h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin: 0; }
+h3 { font-size: 1.2rem; margin: 1.5rem 0 .6rem; }
+p, li { max-width: 76ch; }
+.hero,.panel { background: var(--surface); border: 2px solid var(--wall); border-radius: 2px; margin-bottom: 1.75rem; padding: clamp(1rem, 3vw, 2rem); scroll-margin-top: 1rem; }
+.hero { background-image: linear-gradient(90deg,#27313d0b 1px,transparent 1px),linear-gradient(#27313d0b 1px,transparent 1px); background-size: 24px 24px; }
+.hero > p { font-size: 1.1rem; }
+.panel header { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap; padding-bottom: .75rem; border-bottom: 1px solid var(--hairline); }
+.panel header a,.cite,code { font-family: var(--font-mono); font-size: .82em; }
+.table-wrap { overflow-x: auto; margin-block: .75rem 1rem; }
+table { width: 100%; border-collapse: collapse; font-size: .91rem; }
+th,td { border: 1px solid var(--hairline); padding: .55rem .65rem; text-align: left; vertical-align: top; }
+th { background: var(--surface-alt); }
+td:first-child { font-weight: 600; }
+tr:nth-child(even) td { background: #f9f8f4; }
+.cite { white-space: nowrap; }
+.flow { border-left: 3px solid var(--jade); background: var(--jade-soft); padding: .75rem 1rem; }
+.experiment { margin-top: 1.4rem; border: 1px solid var(--wall); background: var(--surface); padding: 1rem; }
+.experiment h2 { font-size: 1.35rem; }
+.experiment p { margin: .5rem 0; }
+fieldset { margin: 1rem 0; padding: .5rem .8rem; border: 1px solid var(--hairline); }
+fieldset label { display: inline-block; margin-right: 1rem; }
+.signals { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.signals figure { margin: 0; min-width: 0; }
+.signals figcaption { font-family: var(--font-mono); font-size: .82rem; }
+.bars { display: grid; grid-template-columns: repeat(9,minmax(0,1fr)); height: 5rem; align-items: end; gap: 3px; padding: .55rem .25rem 0; border-bottom: 1px solid var(--wall); background: var(--cobalt-soft); }
+.bars span { display: block; height: var(--height); background: var(--cobalt); }
+#outputBars { background: var(--jade-soft); }
+#outputBars span { background: var(--jade); }
+#equation { font-family: var(--font-mono); overflow-wrap: anywhere; font-size: .85rem; }
+.model-key { display: grid; grid-template-columns: minmax(7rem,auto) 1fr; gap: .35rem .85rem; }
+.model-key dt { font-weight: 700; }
+.model-key dd { margin: 0; }
+:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+@media (max-width: 820px) {
+  .shell { display: block; }
+  .rail { position: static; height: auto; border-right: 0; border-bottom: 2px solid var(--wall); padding: 1rem; gap: .45rem; }
+  .rail-nav { flex-direction: row; flex-wrap: wrap; }
+  .rail-nav a { padding: .25rem .45rem; }
+  .rail-meta { margin: 0; }
+  main { padding: 1rem .75rem 3rem; }
+}
+@media (max-width: 440px) { .signals,.model-key { grid-template-columns: 1fr; } .model-key dd { margin-bottom: .45rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .rail-nav a { transition: none; } }
+
+.lesson-bench { margin-block: 1.25rem 2rem; padding: 1rem; border: 1px solid var(--wall); background: var(--ground); scroll-margin-top: 1rem; }
+.lesson-bench h3 { margin: 1rem 0 .35rem; }
+.lesson-reading { border-left: 3px solid var(--cobalt); padding-left: .75rem; }
+.lesson-reading:empty { display: none; }
+.lesson-bench label { display: block; font-weight: 600; margin-bottom: .35rem; }
+.lesson-bench select { color: var(--ink); background: var(--surface); border: 1px solid var(--wall); padding: .45rem .65rem; font: inherit; max-width: 100%; }
+.lesson-stage { display: grid; gap: .6rem; margin-block: .65rem; position: relative; }
+.lesson-definition { margin-block: .8rem; padding: .65rem .9rem; border-inline-start: .25rem solid #1d4ed8; background: #e9efff; color: #12171d; }
+.lesson-definition p { margin: .25rem 0 0; max-width: 68ch; }
+.lesson-navigation { display: flex; gap: .5rem; flex-wrap: wrap; }
+.lesson-pose { min-width: 0; margin: 0; padding: .55rem .7rem; border-left: 3px solid var(--cobalt); background: var(--cobalt-soft); }
+.lesson-pose figcaption { font-family: var(--font-mono); font-weight: 600; font-size: .85rem; }
+.lesson-pose canvas { display: block; width: 100%; max-width: 640px; height: auto; }
+.lesson-after { border-color: var(--jade); background: var(--jade-soft); }
+.lesson-link { font: inherit; font-weight: 600; color: var(--cobalt); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+.rate-timeline { margin: 0; }
+.rate-timeline canvas { display: block; width: 100%; max-width: 760px; height: auto; }
+.rate-closeup { border-top: 1px solid var(--hairline); padding-top: .65rem; }
+.rate-closeup h4 { margin: 0 0 .4rem; font-size: 1.05rem; }
+.rate-closeup figcaption { max-width: 70ch; }
+.process-scene { margin: 0; padding-block: .55rem; border-top: 1px solid var(--hairline); }
+.process-scene figcaption { max-width: 70ch; }
+.process-scene canvas { display: block; width: 100%; max-width: 740px; height: auto; }
+.process-equation { margin: .4rem 0 .4rem .8rem; font-family: var(--font-mono); overflow-wrap: anywhere; }
+.process-flow { display: block; width: 100%; max-width: 740px; margin: .3rem 0 0; overflow: visible; }
+.process-flow-edge { fill: none; stroke: var(--wall); stroke-width: 1.5; }
+.process-arrowhead { fill: var(--wall); }
+.process-flow-node text,.process-edge-label { text-anchor: middle; font-family: var(--font-mono); font-size: 19px; fill: var(--ink); }
+.process-flow-node text { dominant-baseline: middle; }
+.process-flow-node.is-signal text,.process-edge-label { fill: var(--cobalt); }
+.process-edge-label { font-size: 15px; }
+.process-flow-node rect,.process-flow-node circle { fill: var(--surface); stroke: var(--wall); stroke-width: 1.5; }
+.process-flow-node.is-memory rect { fill: var(--cobalt-soft); stroke: var(--cobalt); }
+.process-flow-node.is-sum circle { fill: var(--jade-soft); stroke: var(--jade); }
+.process-flow-dot { fill: var(--jade); stroke: var(--surface); stroke-width: 1; }
+.process-flow-equation { margin: 0; color: var(--jade); font-weight: 600; }
+.process-mermaid { margin-top: .35rem; font-size: .82rem; color: var(--muted); }
+.process-mermaid summary { cursor: pointer; width: fit-content; }
+.process-mermaid pre { overflow: auto; padding: .55rem .7rem; background: var(--surface); border-left: 2px solid var(--hairline); }
+.convolution-table { width: 100%; max-width: 38rem; border-collapse: collapse; table-layout: fixed; }
+.convolution-table th,.convolution-table td { text-align: center; padding: .55rem .25rem; border-bottom: 1px solid var(--hairline); }
+.convolution-table th:first-child { width: 42%; text-align: left; font-weight: 600; }
+.convolution-table small { display: block; color: var(--muted); font-weight: 400; }
+.convolution-table td { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.convolution-table .is-active { background: var(--cobalt-soft); }
+.convolution-table .convolution-output td { color: var(--jade); font-weight: 700; }
+.convolution-formula { margin: .25rem 0; color: var(--jade); font-family: var(--font-mono); }
+.rate-notes { margin: .65rem 0; padding-inline-start: 1.55rem; }
+.rate-notes li { margin-bottom: .35rem; }
+.rate-notes li[aria-current="step"] { color: var(--jade); font-weight: 600; }
+.arma-diagram { display: grid; gap: .65rem; position: relative; }
+.arma-tick { margin: 0; font-family: var(--font-mono); font-weight: 600; }
+.arma-row { display: grid; grid-template-columns: minmax(0, 1.6fr) 1.25rem minmax(0, 1fr) 1.25rem minmax(0, .8fr); align-items: center; gap: .3rem; }
+.arma-cell { min-width: 0; padding: .45rem .5rem; border: 1px solid var(--hairline); background: var(--surface); overflow-wrap: anywhere; }
+.arma-cell small { display: block; color: var(--muted); }
+.arma-cell code { font-size: .88em; }
+.arma-arrow { text-align: center; color: var(--muted); }
+.arma-gain { border-color: var(--cobalt); background: var(--cobalt-soft); }
+.arma-term { border-color: var(--jade); background: var(--jade-soft); }
+.arma-cell.is-current { outline: 2px solid var(--cobalt); outline-offset: 1px; }
+.arma-sum,.arma-feedback { padding: .6rem .75rem; margin: 0; border-left: 3px solid var(--jade); background: var(--jade-soft); }
+.arma-feedback { border-color: var(--cobalt); background: var(--cobalt-soft); }
+.arma-sum code { font-size: inherit; }
+.arma-memory { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .45rem; }
+.arma-memory .arma-cell { border-style: dashed; }
+.arma-token { position: absolute; z-index: 1; top: 0; left: 0; padding: .12rem .38rem; border: 1px solid var(--cobalt); border-radius: 2px; color: #fff; background: var(--cobalt); font: 600 .82rem var(--font-mono); pointer-events: none; }
+.arma-token.is-weighted { background: var(--jade); border-color: var(--jade); }
+.arma-history { margin: 0; padding-inline-start: 1.5rem; }
+@media (max-width: 510px) {
+  .arma-row { grid-template-columns: minmax(0, 1.4fr) .65rem minmax(0, .8fr) .65rem minmax(0, .7fr); gap: .2rem; }
+  .arma-cell { padding: .3rem; }
+}
+.lesson-result:empty { display: none; }
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="rail">
+<a class="rail-title" href="#start"><span class="tile-glyph" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span class="rail-name">DSP study notebook</span></a>
+<nav class="rail-nav" aria-label="Study sections"><a href="#start" class="active" aria-current="location">Start here</a><a href="#study">Study path and decisions</a><a href="#model">Basis and operators</a><a href="#coverage">Chapter coverage</a><a href="#gaps">Theory gaps</a><a href="#learner">Learner layer</a></nav>
+<div class="rail-meta"><a href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf">Open the textbook PDF</a><a href="../../../docs/theory/Logical-Space-Base-Theory.md">Logical Space Base Theory</a></div>
+</aside>
+<main>
+<section id="start" class="hero">
+<h1>DSP Knowledge as Logical Space</h1>
+<p>Start with a filter you can explain from three parts: a delay, a gain, and an adder. Then use the same model to trace all seven textbook chapters.</p>
+<div class="experiment">
+<h2>A moving average, one sample at a time</h2>
+<p>Each output averages the current sample and the preceding samples. The taps determine how many samples count. Earlier samples start at zero. <a href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=96">[p.96]</a></p>
+<fieldset>
+<legend>Samples averaged</legend>
+<label><input type="radio" name="taps" value="1"> 1</label>
+<label><input type="radio" name="taps" value="3" checked> 3</label>
+<label><input type="radio" name="taps" value="5"> 5</label>
+</fieldset>
+<div class="signals">
+<figure><figcaption>Input x[n]</figcaption><div id="inputBars" class="bars" role="img"></div></figure>
+<figure><figcaption>Output y[n]</figcaption><div id="outputBars" class="bars" role="img"></div></figure>
+</div>
+<p id="equation" aria-live="polite"></p>
+<noscript><p>For three samples, y[n] = (x[n] + x[n-1] + x[n-2]) / 3. The interactive plot requires JavaScript.</p></noscript>
+</div>
+<dl class="model-key">
+<dt>Vocabulary</dt><dd>Delays store earlier samples. Gains weight them. An adder combines them.</dd>
+<dt>State</dt><dd>The configured wiring and weights, plus the values held in the delays at a given sample.</dd>
+<dt>Operator</dt><dd>Each input sample advances the delay contents and the filter computes an output.</dd>
+<dt>Boundary</dt><dd>Only current and past samples enter this realization. That gives it causality.</dd>
+<dt>Derived and observed</dt><dd>The output samples can be calculated from the model. The plot displays those values.</dd>
+</dl>
+<p><a href="#study">Follow the study path</a> or <a href="#model">look up a model term</a>.</p>
+</section>
+<section id="study" class="panel"><header><h2>Study path and decisions</h2><a href="README.md">Markdown source</a></header><p>This exploration tests Logical Space on a non-game domain (G1), creates a path for studying digital signal processing (G2), and prepares a foundation for a DSP learning game (G3).</p>
+<p>Source. Nguyễn Linh Trung, Trần Đức Tân, and Huỳnh Hữu Tuệ, <em>Giáo trình Xử lý tín hiệu số</em>, ĐHCN–ĐHQGHN, 2012. References in the form [p.N] refer to PDF pages. Add 21 to the printed page number.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table>
+<thead>
+<tr><th scope="col">File</th><th scope="col">Status</th></tr>
+</thead><tbody>
+<tr><td><a href="01-basis-and-operators.md">01 — Basis and operators</a></td><td>Drafted and audited</td></tr>
+<tr><td><a href="02-chapter-coverage.md">02 — Chapter coverage</a></td><td>Seven chapters traced</td></tr>
+<tr><td><a href="03-gap-register.md">03 — Gap register</a></td><td>Proposals for review</td></tr>
+<tr><td><a href="04-learner-layer.md">04 — Learner layer</a></td><td>Stub, owner gate pending</td></tr>
+</tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table>
+<thead>
+<tr><th scope="col">Decision</th><th scope="col">Date</th><th scope="col">Scope</th></tr>
+</thead><tbody>
+<tr><td>DSP-1</td><td>2026-12-10</td><td>Approach A. Model DSP knowledge first and add the learner layer in a later pass.</td></tr>
+</tbody></table></div>
+<p><a href="../../../.cursor/plans/design/2026-12-10-dsp-knowledge-logical-space.md">Approved design</a> · <a href="../../../.cursor/plans/implement/2026-12-10-dsp-knowledge-logical-space.md">Implementation plan</a></p>
+<h3>Study path</h3>
+<ol>
+<li>Sequences, simple arithmetic and signal classes → V-signal-d, V-adder, V-gain → <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=50">[p.50]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=58">[p.58]</a>.</li>
+<li>LTI systems, impulse response and convolution → B-LTI, D-impulse, D-convolve → <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=67">[p.67]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=70">[p.70]</a>.</li>
+<li>Z transform, convergence and frequency response → D-z, B-ROC, D-dtft → <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=75">[p.75]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=87">[p.87]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=89">[p.89]</a>.</li>
+<li>Difference equations and equivalent realizations → V-ARMA, V-delay, O-realize → <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=92">[p.92]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=94">[p.94]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=96">[p.96]</a>.</li>
+<li>Sampling, quantization and encoding → O-sample, O-quantize, O-encode → <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=34">[p.34]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=41">[p.41]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=42">[p.42]</a>.</li>
+<li>IIR candidate synthesis → D-design, B-design → <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=144">[p.144]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=154">[p.154]</a>.</li>
+<li>FIR windows, frequency sampling and minimax design → D-design, B-design → <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=186">[p.186]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=213">[p.213]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=223">[p.223]</a>.</li>
+<li>Integer and rational rate changes and polyphase → O-down, O-up, V-rational-rate, O-realize → <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=236">[p.236]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=246">[p.246]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=250">[p.250]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=256">[p.256]</a>.</li>
+</ol></section>
+<section id="model" class="panel"><header><h2>Basis and operators</h2><a href="01-basis-and-operators.md">Markdown source</a></header>
+<div class="lesson-bench" id="lesson-bench" hidden>
+  <label for="lesson-picker">Choose a concept to see it in action</label>
+  <select id="lesson-picker"></select>
+  <p id="lesson-context"></p>
+  <h3 id="lesson-title"></h3>
+  <aside class="lesson-definition" id="lesson-definition" aria-labelledby="lesson-definition-title" hidden>
+    <strong id="lesson-definition-title">Definition</strong>
+    <p id="lesson-definition-text"></p>
+    <p id="lesson-definition-importance"><strong>Why it matters.</strong> <span id="lesson-definition-payoff"></span></p>
+  </aside>
+  <h4>Worked example</h4>
+  <p id="lesson-explanation"></p>
+  <p class="lesson-reading" id="lesson-reading"></p>
+  <div class="lesson-navigation">
+    <button type="button" id="lesson-play">Play animation</button>
+    <button type="button" id="lesson-show-all" hidden>Show full lesson</button>
+  </div>
+  <p class="lesson-result" id="lesson-result" aria-live="polite"></p>
+  <div class="lesson-stage" id="lesson-stage"></div>
+  <div class="lesson-navigation">
+    <button type="button" id="lesson-previous">Previous</button>
+    <button type="button" id="lesson-next">Next</button>
+  </div>
+</div>
+<p>The unit of analysis is a configured signal-processing system, optionally paired with an input. Primitive status is relative to the modeling scope and the admitted wiring operations.</p>
+<h3>Vocabulary</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table>
+<thead>
+<tr><th scope="col">ID</th><th scope="col">Kind</th><th scope="col">Meaning</th></tr>
+</thead><tbody>
+<tr><td>V-signal-d</td><td>Primitive</td><td>Integer-indexed sequence with real or complex values</td></tr>
+<tr><td>V-port</td><td>Primitive</td><td>Typed endpoint for a signal</td></tr>
+<tr><td>V-delay</td><td>Primitive</td><td>Unit delay; supplies memory in a realized discrete system</td></tr>
+<tr><td>V-gain</td><td>Primitive</td><td>Scalar multiplication</td></tr>
+<tr><td>V-adder</td><td>Primitive</td><td>Pointwise addition</td></tr>
+<tr><td>V-ARMA</td><td>Composite</td><td>Difference-equation realization from delay, gain and addition with feedback</td></tr>
+<tr><td>V-signal-c</td><td>Primitive, ladder step 1</td><td>Real-time signal domain for digitization and analog prototypes</td></tr>
+<tr><td>V-sampler</td><td>Primitive, ladder step 1</td><td>Changes time domain from continuous to discrete using a sampling schedule</td></tr>
+<tr><td>V-quantizer</td><td>Primitive, ladder step 1</td><td>Nonlinear amplitude map into a discrete level set</td></tr>
+<tr><td>V-encoder</td><td>Primitive, ladder step 1</td><td>Maps level indices to binary words, introducing a code representation</td></tr>
+<tr><td>V-rate-index</td><td>Primitive, ladder step 2</td><td>Integer index selection or zero insertion between different rate domains</td></tr>
+<tr><td>V-rational-rate</td><td>Composite</td><td>Upsampling, filtering and downsampling</td></tr>
+</tbody></table></div>
+<h3>State</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table>
+<thead>
+<tr><th scope="col">Component</th><th scope="col">Stored data for one instance</th></tr>
+</thead><tbody>
+<tr><td>S-graph</td><td>Blocks, typed connections, coefficients and external ports</td></tr>
+<tr><td>S-run</td><td>Buffered input and delay contents at the current sample when executing a realization</td></tr>
+<tr><td>S-domain</td><td>Input sequence or waveform, sampling periods, quantization levels and code configuration where applicable</td></tr>
+</tbody></table></div>
+<h3>Operators</h3>
+<p>Configuration operators create or change the represented system. Execution operators advance an instantiated system. Their operands describe the operation without introducing a learner action space.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table>
+<thead>
+<tr><th scope="col">ID</th><th scope="col">Signature and effect</th></tr>
+</thead><tbody>
+<tr><td>O-series</td><td>System × System → System, connect output to input</td></tr>
+<tr><td>O-parallel</td><td>System × System → System, share input and add outputs</td></tr>
+<tr><td>O-feedback</td><td>System × System → System, close a well-posed feedback connection</td></tr>
+<tr><td>O-step</td><td>Run state × Input sample → Run state, advance delay contents under the configured recurrence</td></tr>
+<tr><td>O-realize</td><td>System × Realization choice → System, rewrite a realization subject to equivalence conditions</td></tr>
+<tr><td>O-sample</td><td>Waveform × Sampling schedule → Signal instance</td></tr>
+<tr><td>O-quantize</td><td>Signal instance × Level map → Signal instance</td></tr>
+<tr><td>O-encode</td><td>Quantized instance × Code map → Encoded instance</td></tr>
+<tr><td>O-down</td><td>Signal instance × Integer factor → Signal instance, select samples</td></tr>
+<tr><td>O-up</td><td>Signal instance × Integer factor → Signal instance, insert zeros</td></tr>
+</tbody></table></div>
+<h3>Derived values</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table>
+<thead>
+<tr><th scope="col">ID</th><th scope="col">From the represented instance</th></tr>
+</thead><tbody>
+<tr><td>D-impulse</td><td>Impulse response h(n), under the stated initial conditions</td></tr>
+<tr><td>D-convolve</td><td>LTI output by convolution of input with impulse response</td></tr>
+<tr><td>D-z</td><td>Z transform and ROC of a sequence, or transfer function H(z) and its poles and zeros under the appropriate conditions</td></tr>
+<tr><td>D-inverse-z</td><td>Recover a sequence from a transform with its ROC</td></tr>
+<tr><td>D-dtft</td><td>DTFT and LTI frequency response where defined</td></tr>
+<tr><td>D-properties</td><td>Linearity, time invariance, causality and BIBO stability predicates</td></tr>
+<tr><td>D-coeff-error</td><td>Response changes attributable to finite-precision coefficients</td></tr>
+<tr><td>D-design</td><td>Candidate coefficients or realizations synthesized from specifications and method parameters</td></tr>
+<tr><td>D-rate-spectrum</td><td>Spectral replication or aliasing computed for rate-changing operations</td></tr>
+</tbody></table></div>
+<h3>Boundary</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table>
+<thead>
+<tr><th scope="col">ID</th><th scope="col">Constraint and scope</th></tr>
+</thead><tbody>
+<tr><td>B-LTI</td><td>Superposition and shift invariance define the LTI subclass and justify impulse-response convolution</td></tr>
+<tr><td>B-causal</td><td>A causal LTI instance has zero impulse response at negative indices</td></tr>
+<tr><td>B-BIBO</td><td>Discrete LTI BIBO stability requires absolute summability of the impulse response</td></tr>
+<tr><td>B-ROC</td><td>A Z-domain response must carry convergence information when interpreting sequences. DTFT by evaluation requires the unit circle in the ROC</td></tr>
+<tr><td>B-sampling</td><td>Bandwidth and sampling rate constrain alias-free reconstruction of bandlimited inputs</td></tr>
+<tr><td>B-design</td><td>A design candidate is acceptable only relative to its specified bands, deviation bounds and method constraints</td></tr>
+<tr><td>B-rate</td><td>Bandwidth restrictions and filtering govern aliasing and imaging in composed rate changes</td></tr>
+</tbody></table></div>
+<h3>Observation Y</h3>
+<p>Plot samples, impulse responses and frequency responses from the instance and its derived quantities. The display can hide phase or other information depending on the chosen plot.</p>
+<p class="flow"><strong>Model flow</strong><br>Vocabulary and current state &rarr; Operators &rarr; Next state<br>Current state &rarr; Derived quantities &rarr; Plots</p>
+<h3>Reclassifications</h3>
+<ul>
+<li>Convolution, Z transform and DTFT are derived computations in this model. Running a calculation leaves the configured instance intact.</li>
+<li>A gain coefficient belongs to S-graph. A gain block belongs to the vocabulary.</li>
+<li>Window selection, approximation order and a frequency mask are method inputs or acceptance conditions. Candidate coefficients become configuration when installed.</li>
+<li>Polyphase decomposition is an equivalent realization built by rearranging discrete filtering and rate operations.</li>
+</ul></section>
+<section id="coverage" class="panel"><header><h2>Chapter coverage</h2><a href="02-chapter-coverage.md">Markdown source</a></header><p>Coverage traces textbook topics to model IDs. Inverse design is traced to a candidate computation and acceptance boundary. See the gap register for the limits of that treatment.</p>
+<h3>Basis growth</h3>
+<ol>
+<li>Digitization adds V-signal-c, V-sampler, V-quantizer and V-encoder. The Chapter 3–4 graph has discrete time and scalar arithmetic; it needs a continuous domain, a domain crossing, nonlinear level selection and a coded output type to express Chapter 2.</li>
+<li>Multirate adds V-rate-index. Equal-rate wiring has no operation that changes the meaning of a sample index. Integer up/down operations extend that model. A rational converter and its polyphase realization are built from the extended vocabulary.</li>
+</ol>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table>
+<thead>
+<tr><th scope="col">Chapter and section</th><th scope="col">Model IDs</th><th scope="col">New primitive and why</th><th scope="col">Source</th></tr>
+</thead><tbody>
+<tr><td>1.1–1.4 Signals, systems and applications</td><td>V-signal-c, V-signal-d, V-port, S-graph</td><td>Yes. Continuous signals share step 1 with digitization</td><td><a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=22">[p.22]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=25">[p.25]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=26">[p.26]</a></td></tr>
+<tr><td>2.1–2.3 Digitization and physical sampling</td><td>V-signal-c, V-sampler, O-sample, B-sampling</td><td>Yes. Continuous waveform and continuous-to-discrete sampling</td><td><a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=32">[p.32]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=34">[p.34]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=40">[p.40]</a></td></tr>
+<tr><td>2.4–2.6 Quantization and binary representation</td><td>V-quantizer, V-encoder, O-quantize, O-encode, S-domain</td><td>Yes. Level map and coded output</td><td><a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=41">[p.41]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=42">[p.42]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=44">[p.44]</a></td></tr>
+<tr><td>3.1–3.2 Discrete signals and arithmetic</td><td>V-signal-d, V-adder, V-gain, S-domain</td><td>No. Sequence arithmetic and classifications use the baseline</td><td><a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=48">[p.48]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=50">[p.50]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=58">[p.58]</a></td></tr>
+<tr><td>3.3 Discrete systems and connections</td><td>V-port, O-series, O-parallel, D-properties</td><td>No. Reuse baseline typed wiring</td><td><a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=61">[p.61]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=63">[p.63]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=66">[p.66]</a></td></tr>
+<tr><td>3.4 LTI systems and convolution</td><td>O-step, D-impulse, D-convolve, B-LTI, B-causal, B-BIBO</td><td>No. Properties and analysis of existing systems</td><td><a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=67">[p.67]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=70">[p.70]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=73">[p.73]</a></td></tr>
+<tr><td>3.5–3.7 Z transform and DTFT</td><td>D-z, D-inverse-z, D-dtft, B-ROC</td><td>No. Derived representations and convergence conditions</td><td><a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=75">[p.75]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=80">[p.80]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=83">[p.83]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=87">[p.87]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=89">[p.89]</a></td></tr>
+<tr><td>4.1–4.3 ARMA and direct forms</td><td>V-ARMA, V-delay, V-gain, V-adder, O-feedback, O-realize</td><td>No. These are the defining constructions of the baseline</td><td><a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=92">[p.92]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=94">[p.94]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=96">[p.96]</a></td></tr>
+<tr><td>4.4–4.6 Cascade, parallel, folded MA and coefficient precision</td><td>O-series, O-parallel, O-realize, D-coeff-error</td><td>No. Equivalent wiring and coefficient perturbation analysis</td><td><a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=98">[p.98]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=99">[p.99]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=102">[p.102]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=105">[p.105]</a></td></tr>
+<tr><td>5.1 Analog prototypes and band transforms</td><td>V-signal-c, D-design, B-design</td><td>No additional primitive. Analog response is used as a design intermediate</td><td><a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=111">[p.111]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=119">[p.119]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=127">[p.127]</a></td></tr>
+<tr><td>5.2–5.3 Invariant response and bilinear design</td><td>D-impulse, D-z, D-design, B-design</td><td>No. Produce candidates for the existing realization vocabulary</td><td><a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=144">[p.144]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=148">[p.148]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=154">[p.154]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=156">[p.156]</a></td></tr>
+<tr><td>5.4–5.6 Band-selective IIR designs</td><td>D-design, B-design, O-realize</td><td>No. Design specification changes while the realization vocabulary holds</td><td><a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=168">[p.168]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=174">[p.174]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=176">[p.176]</a></td></tr>
+<tr><td>6.1 Ideal response and windows</td><td>D-impulse, D-design, B-design, V-ARMA</td><td>No. FIR is the nonrecursive subset of the realization family</td><td><a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=183">[p.183]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=186">[p.186]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=204">[p.204]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=209">[p.209]</a></td></tr>
+<tr><td>6.2 Frequency sampling</td><td>D-design, D-dtft, B-design</td><td>No. Desired frequency samples constrain coefficient derivation</td><td><a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=213">[p.213]</a></td></tr>
+<tr><td>6.3 Parks–McClellan</td><td>D-design, B-design</td><td>No. Minimax search yields implementable coefficients</td><td><a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=216">[p.216]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=223">[p.223]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=225">[p.225]</a></td></tr>
+<tr><td>7.1–7.2 Downsampling and upsampling</td><td>V-rate-index, O-down, O-up, D-rate-spectrum, B-rate</td><td>Yes. Rate-index mapping extends equal-rate wiring</td><td><a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=236">[p.236]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=241">[p.241]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=246">[p.246]</a></td></tr>
+<tr><td>7.3–7.5 Rational conversion and polyphase</td><td>V-rational-rate, O-realize, O-series, B-rate</td><td>No. Composition and equivalent realization</td><td><a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=250">[p.250]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=256">[p.256]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=260">[p.260]</a></td></tr>
+</tbody></table></div>
+<p>Citations checked: 5/5 ok. Rendered PDF pages 22, 34, 41, 213 and 225. Their printed footers were 1, 13, 20, 192 and 204. The sampled pages cover the introductory signal definition, sampling, quantization, frequency sampling and Parks–McClellan design.</p></section>
+<section id="gaps" class="panel"><header><h2>Theory gaps</h2><a href="03-gap-register.md">Markdown source</a></header><div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table>
+<thead>
+<tr><th scope="col">Core term</th><th scope="col">Verdict</th><th scope="col">Evidence</th><th scope="col">Proposed change</th></tr>
+</thead><tbody>
+<tr><td>V</td><td>fits</td><td>V-delay, V-gain and V-adder compose V-ARMA. Domain and rate extensions have explicit triggers. <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=94">[p.94]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=236">[p.236]</a></td><td>None</td></tr>
+<tr><td>S</td><td>fits</td><td>S-graph captures configuration and S-run captures execution memory. <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=94">[p.94]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=97">[p.97]</a></td><td>None</td></tr>
+<tr><td>A</td><td>bends</td><td>The pass models a configured artifact, with O-step driven by input samples. Learner choices are deferred. <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=67">[p.67]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=97">[p.97]</a></td><td>Allow a knowledge-only pass with an uninstantiated A.</td></tr>
+<tr><td>O</td><td>bends</td><td>O-series and O-step act forward. Invariant-response, bilinear, window and minimax design begin with a target and propose a candidate. D-design keeps synthesis separate until a realization is selected. <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=66">[p.66]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=144">[p.144]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=154">[p.154]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=186">[p.186]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=223">[p.223]</a></td><td>Describe inverse synthesis as a relation from specification to candidate configurations, with feasibility and multiplicity.</td></tr>
+<tr><td>Ω</td><td>bends</td><td>B-BIBO constrains a stable subclass and B-ROC constrains interpretation. B-design imposes a selected target. <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=73">[p.73]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=80">[p.80]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=223">[p.223]</a></td><td>Distinguish theorem preconditions and subclass membership from chosen design requirements.</td></tr>
+<tr><td>Y</td><td>fits</td><td>Time and frequency plots display selected properties of signals or realized systems. <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=51">[p.51]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=88">[p.88]</a></td><td>None</td></tr>
+<tr><td>Derived</td><td>fits</td><td>D-impulse, D-z and D-dtft are computed with declared conditions from the source signal or system. <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=70">[p.70]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=75">[p.75]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=87">[p.87]</a></td><td>None</td></tr>
+<tr><td>Ladder</td><td>fits</td><td>Chapter 2 adds signal-domain, amplitude and coding operations. Chapter 7 adds rate-index operations. <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=34">[p.34]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=41">[p.41]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=42">[p.42]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=236">[p.236]</a></td><td>None</td></tr>
+<tr><td>Detector / interestingness</td><td>bends</td><td>A spectral mask detects specification fit. Cascades can produce responses absent from an explored catalog, but catalog-relative novelty and predictive surprise require separately specified tests. The source demonstrates composition and minimax fit. <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=98">[p.98]</a> <a class="cite" href="giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf#page=223">[p.223]</a></td><td>Separate specification fit from any novelty detector and name the reference catalog if novelty is measured.</td></tr>
+</tbody></table></div>
+<h3>Proposed AG candidates</h3>
+<ul>
+<li><strong>Knowledge-only pass.</strong> A can remain uninstantiated while a domain model is constructed. A later learner model supplies its own actions and observations.</li>
+<li><strong>Inverse synthesis.</strong> Document the specification-to-candidates relation and an explicit selection or installation step. A feasible set may be empty or contain multiple candidates.</li>
+<li><strong>Boundary scope.</strong> Record what each theorem or constraint governs, including preconditions for a representation, subclass membership, and acceptance of a candidate.</li>
+<li><strong>Detector purpose.</strong> Keep response-mask fit and catalog-relative novelty as distinct measurements. A newly observed composite response alone gives no evidence of emergence beyond the declared reference catalog.</li>
+</ul>
+<p>These are proposals for owner review.</p></section>
+<section id="learner" class="panel"><header><h2>Learner layer</h2><a href="04-learner-layer.md">Markdown source</a></header><p><strong>Status. Not started. Requires its own owner gate.</strong></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table>
+<thead>
+<tr><th scope="col">Element</th><th scope="col">Pass 2 hypothesis</th></tr>
+</thead><tbody>
+<tr><td>A</td><td>Place and wire processing blocks, configure coefficients, and submit a candidate realization.</td></tr>
+<tr><td>Ω</td><td>A task declares permitted wiring and a response mask against which to judge submitted candidates.</td></tr>
+<tr><td>Y</td><td>Live input, output and frequency-response plots expose the consequences of edits and the distance from the mask.</td></tr>
+</tbody></table></div>
+<p>A future design should specify one learner task and its feedback before generalizing the interface.</p></section>
+</main>
+</div>
+<script>
+const input = [0, 1, 5, 0, 4, 0, 1, 5, 0];
+const inputBars = document.querySelector('#inputBars');
+const outputBars = document.querySelector('#outputBars');
+const equation = document.querySelector('#equation');
+
+function renderSamples(container, values, name) {
+  container.setAttribute('aria-label', name + ': ' + values.map(value => Number(value.toFixed(2))).join(', '));
+  container.replaceChildren(...values.map((value, index) => {
+    const bar = document.createElement('span');
+    bar.style.setProperty('--height', (value / 5 * 100) + '%');
+    bar.title = 'Sample ' + index + ': ' + Number(value.toFixed(2));
+    return bar;
+  }));
+}
+
+function updateFilter() {
+  const taps = Number(document.querySelector('input[name="taps"]:checked').value);
+  const output = input.map((_, index) => {
+    const history = input.slice(Math.max(0, index - taps + 1), index + 1);
+    return history.reduce((total, sample) => total + sample, 0) / taps;
+  });
+  renderSamples(outputBars, output, 'Output sample values');
+  const terms = Array.from({length: taps}, (_, lag) => lag ? 'x[n-' + lag + ']' : 'x[n]');
+  equation.textContent = taps === 1 ? 'y[n] = x[n]' : 'y[n] = (' + terms.join(' + ') + ') / ' + taps;
+}
+
+renderSamples(inputBars, input, 'Input sample values');
+document.querySelectorAll('input[name="taps"]').forEach(control => control.addEventListener('change', updateFilter));
+updateFilter();
+
+const navigation = [...document.querySelectorAll('.rail-nav a')].map(link => ({
+  link,
+  section: document.getElementById(link.hash.slice(1)),
+}));
+let navigationFrame = null;
+
+function syncNavigation() {
+  navigationFrame = null;
+  const readingLine = Math.min(96, window.innerHeight / 4);
+  const scroller = document.scrollingElement;
+  const atBottom = scroller.scrollTop > 0 &&
+    scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop <= 2;
+  let current = navigation[0];
+
+  for (const item of navigation) {
+    if (!atBottom && item.section.getBoundingClientRect().top > readingLine) break;
+    current = item;
+  }
+
+  navigation.forEach(({link}) => {
+    const active = link === current.link;
+    link.classList.toggle('active', active);
+    if (active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+
+function scheduleNavigationSync() {
+  if (navigationFrame === null) navigationFrame = requestAnimationFrame(syncNavigation);
+}
+
+window.addEventListener('scroll', scheduleNavigationSync, {passive: true});
+window.addEventListener('resize', scheduleNavigationSync);
+window.addEventListener('hashchange', scheduleNavigationSync);
+window.addEventListener('pageshow', scheduleNavigationSync);
+syncNavigation();
+</script>
+<script src="basis-process-scenes.js"></script>
+<script src="basis-study-path.js"></script>
+<script src="basis-definitions.js"></script>
+<script src="basis-lessons.js"></script>
+</body>
+</html>
