@@ -1,0 +1,31 @@
+# Combolands as Logical Space
+
+Pass 1 audit of Combolands (Crux Games, 2026, roguelike city builder, v1.0.7a) with playbook v3.9, on paper. Two aims: a foundation for the owner's own design work (Forest_Bloom), and a theory test case.
+
+Status 2026-12-14: Pass 1 drafted. P2 to P4 checked on paper; P5 to P7 PENDING (no simulator, no playtest). Owner review pending.
+
+| File | Content | Status |
+|---|---|---|
+| [00 P0 and intent](00-p0-and-intent.md) | P0 written backward: R-1 to R-12, targets I6 (primary), I1, I3, I5, viability V-1 to V-5 | Drafted |
+| [01 Raw mechanics](01-raw-mechanics.md) | Source register S-1 to S-13, mechanics CM-1 to CM-72 | Drafted |
+| [02 Source discrepancies](02-source-discrepancies.md) | D-1 to D-15 | Drafted |
+| [03 Basis, state, action, operators](03-basis-state-action-operators.md) | Building-level basis, X-1 to X-21, A-1 to A-9, week operator chain, Ω | Drafted |
+| [04 Gates](04-gates.md) | P2, P3, P4 on paper; P5 to P7 pre-registered, PENDING | Drafted |
+| [05 Game layer](05-game-layer.md) | G-1 to G-16, loops, findings for sandbox-to-game | Drafted |
+| [07 Ontology check and lessons](07-ontology-check-and-lessons.md) | 9 traps, hazards H-1 to H-6, lesson proposals LP-1 to LP-5 | Drafted |
+| [Visual overview](Combolands-Logical-Space-Overview.html) | Animated HTML overview in the Forest_Bloom overview style | Built |
+| [source/](source/) | Imported claude.ai artifacts (S-1, S-2) | Imported |
+
+There is no file 06: the market study was cut (CL-2).
+
+| Decision | Date | Content |
+|---|---|---|
+| CL-1 | 2026-12-14 | Research documents in English |
+| CL-2 | 2026-12-14 | Gameplay only, no market study |
+| Approach | 2026-12-14 | Paper decomposition now; simulation is Pass 2 |
+
+Open questions: CQ-1 to CQ-8 in [03](03-basis-state-action-operators.md) section 8; CQ-9 (can an item raise the enchantment multiplier?) and CQ-10 (Ghost and Rainbow paint on one building) in [04](04-gates.md).
+
+Next gates, each needs owner approval: Pass 2 headless simulator for P5 and P6; mapping Combolands' game layer onto Forest_Bloom.
+
+[Design](../../../.cursor/plans/design/2026-12-14-combolands-logical-space.md) · [Plan](../../../.cursor/plans/implement/2026-12-14-combolands-logical-space.md) · [Base theory](../../theory/Logical-Space-Base-Theory.md) · [Playbook](../../../.cursor/playbooks/playbook-decompose-game-to-logical-space.md)

@@ -27,6 +27,8 @@ export class InputController {
     window.addEventListener('keyup', (e) => {
       this.keys.delete(e.code);
     });
+    // Keyup never arrives after alt-tab, so a held key would stay pressed.
+    window.addEventListener('blur', () => this.keys.clear());
   }
 
   sample(): DriverInput {

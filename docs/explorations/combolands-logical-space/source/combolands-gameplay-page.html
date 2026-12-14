@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combolands – Nghiên cứu gameplay</title>
+<meta name="claude:search" content="Bài nghiên cứu tiếng Việt về Combolands, game roguelike xây thành phố kiểu Balatro. Trang có mô phỏng canvas các combo dây chuyền của từng guild, bảng so sánh, phân tích kinh tế, tiến trình và cảm giác chơi. Giao diện đảo pixel màu biển và cỏ, có hiệu ứng nổ điểm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Plan: sea field (dominant), white land panels, grass green support, magenta combo accent, gold for numbers. Pixelify Sans = the game's own pixel lettering; Nunito for reading. */
+:root{color-scheme:light dark;--sea:light-dark(#bfe3ee,#0d1c24);--land:light-dark(#fbfbf2,#132a33);--ink:light-dark(#13242e,#e4f0f3);--mut:light-dark(#466170,#9bb8c3);--line:light-dark(#cfe1e6,#24434f);--grass:#4c9a52;--pop:#d6127e;--gold:light-dark(#b9780a,#f2b631)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sea);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.px{font-family:"Pixelify Sans",Nunito,system-ui,sans-serif;font-weight:700;line-height:1.05}
+a{color:var(--pop)}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{max-width:1240px;margin:0 auto;padding:28px 18px 20px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);margin:0 0 12px}
+.hero p{font-size:18px;color:var(--mut);margin:0 0 18px;max-width:34em}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0;padding:0;list-style:none}
+.facts li b{font-family:"Pixelify Sans";font-size:24px;color:var(--ink);margin-right:5px}
+.facts li{color:var(--mut);font-size:14px}
+.board{background:#2b5d43;border-radius:18px;padding:10px;box-shadow:0 0 0 4px #1d4231,0 18px 40px rgba(10,40,50,.35)}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#eaf7e4;padding:2px 6px 8px;font-size:14px}
+.hud .n{font-family:"Pixelify Sans";font-size:28px;color:#ffd75e;font-variant-numeric:tabular-nums}
+.meter{flex:1;height:12px;background:#173826;border-radius:6px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7fd27a,#ffd75e);transition:width .2s}
+.board canvas{display:block;width:100%;height:auto;border-radius:10px;cursor:pointer;background:#6fb7d6}
+.cap{color:#cfe8d2;font-size:13px;text-align:center;margin-top:6px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+</style>
+<header class="hero">
+  <div>
+    <h1>Combolands</h1>
+    <p>Nghiên cứu chi tiết một roguelike xây thành phố: mỗi tuần đặt một công trình, mỗi công trình kích hoạt hàng xóm của nó, và cả hòn đảo nổ thành điểm. Từ vòng lặp cốt lõi, guild, kinh tế cho đến cảm giác chơi.</p>
+    <ul class="facts">
+      <li><b>96%</b>review Steam tích cực</li>
+      <li><b>21</b>cặp guild</li>
+      <li><b>120+</b>công trình</li>
+      <li><b>~30 phút</b>mỗi ván</li>
+      <li><b>9,99 USD</b>trên Steam</li>
+    </ul>
+  </div>
+  <div class="board">
+    <div class="hud"><span>Tuần <b id="wk">1</b>/8 · Mốc <b id="ms">1</b></span><span class="meter"><i id="bar"></i></span><span class="n" id="pop">0</span></div>
+    <canvas id="hero" width="1400" height="800" aria-label="Mô phỏng hòn đảo tự xây và nổ combo"></canvas>
+    <div class="cap">Đảo tự xây để minh họa. Bấm vào một ô để tự đặt công trình.</div>
+  </div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--sea);border-block:1px solid var(--line)}
+.nav div{max-width:1240px;margin:0 auto;padding:10px 18px;display:flex;gap:18px;white-space:nowrap}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px}
+.nav a:hover{color:var(--pop)}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<nav class="nav"><div class="scroll">
+  <a href="#lab">Phòng thí nghiệm combo</a><a href="#tong-quan">Tổng quan</a><a href="#vong-lap">Vòng lặp</a><a href="#ban-do">Bản đồ</a><a href="#cong-trinh">Công trình</a><a href="#guild">Guild</a><a href="#kinh-te">Kinh tế</a><a href="#council">Councillor</a><a href="#do-kho">Độ khó</a><a href="#cam-giac">Cảm giác</a><a href="#don-nhan">Đón nhận</a><a href="#ket-luan">Kết luận</a><a href="#nguon">Nguồn</a>
+</div></nav>
+
+<style>
+.lab{background:#1f4a5a;color:#eaf6f8;padding:36px 0 40px}
+.lab .in{max-width:1240px;margin:0 auto;padding:0 18px}
+.lab h2{font-size:clamp(30px,4vw,44px);margin:0 0 8px}
+.lab .sub{color:#b8d9e2;max-width:46em;margin:0 0 18px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{border:2px solid #3e7384;background:#183c49;color:#eaf6f8;border-radius:10px;padding:9px 14px;min-height:44px;font-weight:700}
+.tabs button[aria-selected=true]{background:var(--g,#d6127e);border-color:var(--g,#d6127e);color:#fff}
+.labgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:start}
+.stage{background:#2b5d43;border-radius:16px;padding:10px;box-shadow:0 0 0 4px #1d4231}
+.stage canvas{display:block;width:100%;height:auto;border-radius:10px;background:#6fb7d6}
+.score{display:flex;gap:18px;color:#eaf7e4;padding:2px 6px 8px;font-size:14px}
+.score b{font-family:"Pixelify Sans";font-size:24px;font-variant-numeric:tabular-nums}
+.score .p b{color:#ffd75e}.score .g b{color:#ffe08a}
+.ctl{display:flex;gap:8px;margin-top:10px}
+.ctl button{flex:1;min-height:44px;border-radius:10px;border:0;background:#eaf6f8;color:#13242e;font-weight:800}
+.ctl button.pri{background:#d6127e;color:#fff}
+.side h3{font-size:26px;margin:0 0 4px}
+.side .idea{color:#b8d9e2;margin:0 0 12px}
+.steps{margin:0;padding-left:24px}
+.steps li{padding:7px 8px;border-radius:8px;margin:2px 0;color:#9fc3cd;transition:background .2s,color .2s}
+.steps li.on{background:rgba(255,255,255,.1);color:#fff}
+.steps li.done{color:#d9ecf0}
+.note{font-size:13px;color:#9fc3cd;margin-top:12px}
+@media(max-width:860px){.labgrid{grid-template-columns:1fr}}
+</style>
+<section class="lab" id="lab"><div class="in">
+  <h2>Phòng thí nghiệm combo</h2>
+  <p class="sub">Mỗi guild có một kiểu dây chuyền riêng. Chọn một guild để xem combo đặc trưng của nó được dựng từng bước: đặt công trình, kích hoạt lan sang hàng xóm, rồi nhân điểm.</p>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="labgrid">
+    <div class="stage">
+      <div class="score"><span class="p">Dân số <b id="lp">0</b></span><span class="g">Vàng <b id="lg">0</b></span></div>
+      <canvas id="labc" width="1540" height="880" aria-label="Mô phỏng combo của guild đang chọn"></canvas>
+      <div class="ctl"><button class="pri" id="play">Chạy lại</button><button id="step">Từng bước</button></div>
+    </div>
+    <div class="side">
+      <h3 id="gname"></h3>
+      <p class="idea" id="gidea"></p>
+      <ol class="steps" id="steps"></ol>
+      <p class="note">Mô phỏng giản lược để minh họa cơ chế; tên công trình lấy từ game và cộng đồng, con số chỉ mang tính ví dụ.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:30px 18px 10px}
+.ch{background:var(--land);border-radius:18px;padding:26px clamp(18px,4vw,40px);margin-bottom:22px}
+.ch h2{font-size:clamp(28px,3.6vw,40px);margin:0 0 12px}
+.ch h3{font-size:21px;margin:24px 0 6px;color:var(--grass)}
+.ch>p,.ch li{max-width:70ch}
+.lede{font-size:18.5px;font-weight:600}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+th,td{padding:9px 10px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-family:"Pixelify Sans";font-weight:500;font-size:15px;color:var(--mut)}
+.num{font-family:"Pixelify Sans";color:var(--gold);font-size:18px;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin:12px 0}
+.cols>div{border:2px solid var(--line);border-radius:14px;padding:14px 18px}
+.cols h4{margin:0 0 6px;font-family:"Pixelify Sans";font-size:19px}
+.plus h4{color:var(--grass)}.minus h4{color:var(--pop)}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0;padding:0;list-style:none}
+.chain li{background:var(--sea);border-radius:8px;padding:6px 11px;font-weight:700;font-size:14.5px;max-width:none}
+.chain li+li::before{content:"▸";color:var(--pop);margin-right:8px}
+.tag{display:inline-block;background:var(--sea);border-radius:6px;padding:0 7px;margin:2px;font-size:13.5px;font-weight:700}
+.warn{border-left:5px solid var(--pop);padding:8px 14px;background:var(--sea);border-radius:0 10px 10px 0}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);font-size:12.5px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<main>
+
+<section class="ch" id="tong-quan">
+  <h2>Tổng quan</h2>
+  <p class="lede">Combolands là một roguelike xây thành phố cỡ nhỏ: mỗi ván khoảng 30 phút, bạn đặt từng ô công trình lên một hòn đảo để tạo combo dây chuyền và vượt mốc điểm. Game do Crux Games (studio của Terra Nil) phát triển, ra mắt trên Steam ngày 24/8/2026.</p>
+  <table class="stack">
+    <thead><tr><th>Mục</th><th>Thông tin</th></tr></thead>
+    <tbody>
+    <tr><td>Studio</td><td>Crux Games, hai người ở Nam Phi (Sam Alfred, nhà thiết kế Terra Nil, và Skye Scott); tự phát hành</td></tr>
+    <tr><td>Ra mắt</td><td>24/8/2026; demo miễn phí có từ tháng 4/2026</td></tr>
+    <tr><td>Nền tảng</td><td>Windows (Steam); chạy được trên Steam Deck và Linux qua Proton</td></tr>
+    <tr><td>Giá</td><td>9,99 USD; có bundle với CloverPit, Terra Nil, Zoominoes</td></tr>
+    <tr><td>Ngôn ngữ</td><td>Chỉ có tiếng Anh</td></tr>
+    <tr><td>Đánh giá Steam</td><td>Khoảng 2.025 review tiếng Anh, 96% tích cực</td></tr>
+    <tr><td>Cấu hình tối thiểu</td><td>i5-7500 / Ryzen 5 3600, 8 GB RAM, GTX 1060 3GB, 1 GB ổ cứng</td></tr>
+    </tbody>
+  </table>
+  <p>Báo chí thường tóm gọn game là "Balatro gặp SimCity". Phần xây dựng chỉ là lớp vỏ; lõi của game là bài toán nhân điểm. Mỗi công trình giống một lá Joker, nhưng thay vì xếp thành một hàng, chúng tương tác với nhau theo vị trí trên lưới.</p>
+</section>
+
+<section class="ch" id="vong-lap">
+  <h2>Vòng lặp cốt lõi</h2>
+  <p class="lede">Một ván gồm 10 mốc. Mỗi mốc có 8 tuần để đạt chỉ tiêu dân số, mỗi tuần được đặt đúng một công trình, nên mỗi mốc thực chất là 8 quyết định.</p>
+  <ol class="chain">
+    <li>Rút tay 3 lá</li><li>Đặt 1 công trình</li><li>Lịch +1 tuần</li><li>Trigger nổ và lan sang hàng xóm</li><li>Cộng dân số</li>
+  </ol>
+  <h3>Một lượt</h3>
+  <ol>
+    <li>Game chia một tay 3 lá công trình, rút từ kho của 2 guild đã chọn cộng với nhóm Neutral.</li>
+    <li>Bạn chọn 1 lá và đặt lên một ô trống. Nếu cả 3 lá đều tệ, có thể bỏ cả tay để lấy 1 vàng.</li>
+    <li>Lịch tiến 1 tuần. Các công trình đến hạn sẽ kích hoạt và cộng dân số dựa trên những gì nằm trong tầm của chúng.</li>
+    <li>Kích hoạt có thể lan sang công trình khác, tạo thành chuỗi phản ứng. Dân số chính là điểm.</li>
+  </ol>
+  <h3>Một mốc</h3>
+  <ul>
+    <li>Hết 8 tuần, game so tổng dân số với chỉ tiêu. Đạt thì sang mốc tiếp theo, và chỉ tiêu tăng lên.</li>
+    <li>Trượt thì chưa thua ngay: bạn được thêm vài tuần bù. Số tuần bù có hạn cho cả ván, nên phải tính toán khi dùng.</li>
+    <li>Giữa các mốc, cửa hàng mở ra (khi đã mở khóa); trước một số mốc, councillor đưa ra yêu cầu phụ.</li>
+  </ul>
+  <h3>Kết thúc ván</h3>
+  <ul>
+    <li>Thắng khi vượt cả 10 mốc; thua khi hết tuần mà chưa đạt chỉ tiêu.</li>
+    <li>Màn tổng kết hiện ảnh chụp thành phố ở từng mốc, rồi quy tổng điểm thành XP cho guild. Guild vẫn lên cấp khi bạn thua.</li>
+    <li>Mỗi ván thường kéo dài 30–45 phút.</li>
+  </ul>
+  <p class="warn">Mỗi tuần chỉ có một nước đi, nên áp lực nằm ở chi phí cơ hội: một công trình "an toàn" đặt hôm nay có thể chiếm mất ô mà ba tuần sau một công trình nhân điểm cần đến.</p>
+</section>
+
+<section class="ch" id="ban-do">
+  <h2>Hòn đảo và bản đồ</h2>
+  <p class="lede">Mỗi ván diễn ra trên một hòn đảo sinh ngẫu nhiên. Địa hình có sẵn quyết định guild nào khai thác tốt hòn đảo đó.</p>
+  <h3>Có gì trên đảo</h3>
+  <ul>
+    <li><b>Tài nguyên tự nhiên:</b> rừng, đá, hoa, bụi dâu. Một số ô (như bụi dâu) tự mọc lại theo bộ đếm.</li>
+    <li><b>Nước:</b> nơi đặt các công trình Maritime.</li>
+    <li><b>Tường và đường ray:</b> tạo thêm ràng buộc. Đường ray biến các công trình ở xa thành hàng xóm; Reliquary được khuyên nên đặt trên tường.</li>
+    <li><b>Ô trống (plot):</b> nơi đặt công trình. Một số công trình có thể thêm hoặc xóa đất.</li>
+  </ul>
+  <h3>Không gian khan hiếm</h3>
+  <p>Cả ván có khoảng 80 tuần trên một hòn đảo nhỏ, nên đến cuối ván đảo gần như kín chỗ. Bạn phải chừa ô ở giữa cụm combo cho công trình nhân điểm, tiết kiệm số lần phá dỡ ít ỏi, và dùng potion để biến ô vô dụng thành ô có ích.</p>
+  <h3>Hướng và hình dạng</h3>
+  <p>Temple có 4 cánh với góc cố định; Conduit truyền kích hoạt theo một hướng; Ballista bắn ngẫu nhiên về một hướng và kích công trình kề bên phía đó. Cùng một bộ công trình nhưng xếp khác đi là ra kết quả khác.</p>
+  <p>Demo ban đầu dùng đảo thiết kế sẵn; từ tháng 6/2026 mới có đảo sinh ngẫu nhiên. Một số bài đánh giá vẫn chê bố cục đảo lặp lại sau nhiều giờ chơi.</p>
+</section>
+
+<section class="ch" id="cong-trinh">
+  <h2>Công trình và combo dây chuyền</h2>
+  <p class="lede">Game có hơn 120 công trình (wiki cộng đồng liệt kê khoảng 152). Mỗi công trình được định nghĩa bởi ba thứ: khi nào nó kích hoạt, nó nhìn vào đâu, và nó làm gì. Combo hình thành khi đầu ra của công trình này là điều kiện kích hoạt của công trình khác.</p>
+  <h3>Khi nào kích hoạt</h3>
+  <table class="stack">
+    <thead><tr><th>Trigger</th><th>Cách hoạt động</th><th>Ví dụ</th></tr></thead>
+    <tbody>
+    <tr><td>Khi đặt</td><td>Nổ một lần lúc vừa xây xong</td><td>Nomad's Wagon, Temple</td></tr>
+    <tr><td>Theo bộ đếm</td><td>Nổ mỗi N tuần</td><td>Ballista</td></tr>
+    <tr><td>Khi bị xóa</td><td>Nổ khi chính nó hoặc công trình kề bên bị phá</td><td>Woodcutter, Composter</td></tr>
+    <tr><td>Do công trình khác</td><td>Nổ khi bị một công trình trong tầm kích</td><td>Toolshed, Bank</td></tr>
+    <tr><td>Do sự kiện trong ván</td><td>Nổ khi reroll, khi kiếm vàng</td><td>Grove</td></tr>
+    </tbody>
+  </table>
+  <h3>Nhìn vào đâu</h3>
+  <p>Phần lớn công trình dùng ô kề cạnh hoặc một tầm xung quanh, và chỉ "thấy" những thứ mang đúng tag: <span class="tag">Nature</span><span class="tag">Sacred</span><span class="tag">Residence</span><span class="tag">Frontier</span><span class="tag">Commerce</span><span class="tag">Stall</span><span class="tag">Ore</span>. Đổi tag bằng paint hoặc perk của councillor là cách mạnh nhất để mở ra combo mới.</p>
+  <h3>Làm gì khi kích hoạt</h3>
+  <ul>
+    <li><b>Cộng điểm:</b> Barracks cho 10 điểm mỗi tảng đá gần đó; Monument cho 50 điểm mỗi Residence nối với Town Hall.</li>
+    <li><b>Nhân điểm:</b> thêm hệ số (ví dụ ×1,5) cho các công trình xung quanh; các hệ số cộng dồn với nhau.</li>
+    <li><b>Biến đổi:</b> Fountain đặt trên plot sau vài tuần thành House, và House còn có thể nâng cấp tiếp.</li>
+    <li><b>Sinh và xóa:</b> Forester trồng rừng, Woodcutter chặt rừng, Nitrary ăn mọi thứ mang tag Nature và đá.</li>
+    <li><b>Kích công trình khác:</b> Trawler kích một con thuyền có lưới cá, rồi thuyền đó kích mọi thuyền trong tầm.</li>
+    <li><b>Tạo vàng hoặc reroll</b> để dùng ở cửa hàng.</li>
+  </ul>
+  <p>Một ảnh chụp chính thức cho thấy một lượt sinh ra <span class="num">8.116</span> dân, trong khi chỉ tiêu của cả mốc là <span class="num">13.000</span>. Theo người chơi trên diễn đàn Steam, mỗi công trình có giới hạn số lần kích hoạt, nên các combo "vô hạn" thực chất là những vòng lặp chạy đến khi chạm giới hạn đó.</p>
+</section>
+
+<section class="ch" id="guild">
+  <h2>Hệ thống guild</h2>
+  <p class="lede">2 guild chọn ở đầu ván quyết định toàn bộ kho công trình bạn có thể rút, cộng với nhóm Neutral. Game có 7 guild chính, tạo ra 21 cặp ghép, cùng 2 guild bí mật.</p>
+  <table class="stack">
+    <thead><tr><th>Guild</th><th>Bản sắc</th><th>Công trình tiêu biểu</th></tr></thead>
+    <tbody>
+    <tr><td><b>Frontier</b></td><td>Khai thác thiên nhiên, liên tục trồng rồi chặt rừng</td><td>Forester, Woodcutter, Hunting Lodge, Herb Garden, Witch's Hut, Shaman Hut, Tanner, Grove</td></tr>
+    <tr><td><b>Agricultural</b></td><td>Nông trại, cây trồng, chuỗi mùa vụ</td><td>Berry Bush, Apiary, Fruit Orchard, Composter, Manure, Granary</td></tr>
+    <tr><td><b>Civic</b></td><td>Nhà ở, công trình hành chính, chuỗi nâng cấp nhà</td><td>Plot, Fountain, House, Residence, Town Hall, Monument, Tax Collector</td></tr>
+    <tr><td><b>Commercial</b></td><td>Kiếm vàng để mua đồ trong cửa hàng</td><td>Marketplace, Stall, Gold Pan, Brewery, Jewelry Shop, Bank, Circus, Balloon Trader</td></tr>
+    <tr><td><b>Maritime</b></td><td>Hoạt động trên mặt nước, chuỗi tàu thuyền</td><td>Fishing Boat, Trawler, Fish Trap, Fish Farm, Kelp &amp; Seaweed, Ocean Shrine</td></tr>
+    <tr><td><b>Martial</b></td><td>Phá dỡ công trình và kích hoạt thủ công</td><td>Barracks, Ballista</td></tr>
+    <tr><td><b>Industrial</b></td><td>Dây chuyền tài nguyên, kích hoạt rất nhiều lần mỗi tuần</td><td>Quarry, Mine, Smelter, Sawmill, Lumber Producer, Toolshed, Nitrary, Depot, Workshop</td></tr>
+    </tbody>
+  </table>
+  <p>Người chơi mới bắt đầu với 2 guild; các guild còn lại mở dần khi chơi. Mỗi guild có thanh cấp riêng, lên cấp mở thêm công trình và heirloom. Nhóm Neutral cũng lên cấp ở mọi ván; Post Office (một "masterwork") và Apothecary là mảnh ghép của rất nhiều combo.</p>
+  <h3>Hai guild bí mật</h3>
+  <ul>
+    <li><b>Rogues:</b> chờ Spymaster ra yêu cầu, gom 75 vàng trong một mốc, nhận phiếu Spymaster rồi dùng để mở guild. Nhiều người xem đây là guild mạnh nhất, ví dụ với combo Circus và Hideout.</li>
+    <li><b>Arcane:</b> kiếm Jewellery Box, gom 8 viên ngọc khi đang giữ hộp, bán hộp để lấy Lost Crown, rồi bán Lost Crown để lấy phiếu Wizard.</li>
+    <li>Guild mới chỉ được ghi nhận khi ván kết thúc; trong chế độ Endless, phải khởi động lại game.</li>
+  </ul>
+  <h3>Nguyên tắc ghép cặp</h3>
+  <ul>
+    <li><b>Một guild làm động cơ, một guild làm nhiên liệu.</b> Commercial + Martial: Commercial tăng các công trình ra vàng, Martial cho kích chúng thủ công sau giai đoạn xây.</li>
+    <li><b>Tìm tag chung giữa hai guild.</b> Brewery hợp với Agricultural nhờ bụi dâu và Granary, hợp với Civic nhờ plot và Tax Collector. Witch's Hut đặt cạnh Ocean Shrine tạo hiệu ứng Sacred.</li>
+    <li><b>Có những cặp yếu thật sự,</b> phải trông vào may rủi khi rút bài. Ở rank cao, nên lên cấp đủ mọi guild trước.</li>
+  </ul>
+</section>
+
+<section class="ch" id="kinh-te">
+  <h2>Kinh tế: vàng, cửa hàng, vật phẩm</h2>
+  <p class="lede">Dân số giúp bạn vượt mốc, còn vàng là công cụ để "bẻ game". Hai thứ này cạnh tranh nhau: một ô dùng để ra vàng là một ô chưa ra điểm.</p>
+  <h3>Nguồn vàng</h3>
+  <ul>
+    <li>Công trình Commercial; combo Gold Pan + Marketplace được báo cáo ra khoảng 20 vàng mỗi tuần.</li>
+    <li>Bỏ cả tay 3 lá để lấy 1 vàng.</li>
+    <li>Gold Ore cho vàng khi bị xóa; đặt cùng Depot thì cả lần di chuyển lẫn lần xóa đều ra vàng.</li>
+    <li>Merchant cho mua phiếu bầu giá 3 vàng, nhận lại 5 vàng.</li>
+    <li>Composter: xóa Manure kề bên được 1 vàng.</li>
+  </ul>
+  <h3>Cửa hàng</h3>
+  <p>Cửa hàng mở giữa các mốc nhưng bị khóa trong vài ván đầu. Làm mới hàng tốn 5 vàng; heirloom Gold Nugget giá 4 vàng.</p>
+  <table class="stack">
+    <thead><tr><th>Mặt hàng</th><th>Tác dụng</th></tr></thead>
+    <tbody>
+    <tr><td>Heirloom</td><td>Hiệu ứng bị động suốt ván, số ô giới hạn; đóng vai trò như Joker</td></tr>
+    <tr><td>Blueprint</td><td>Đặt một công trình miễn phí, không tốn tuần</td></tr>
+    <tr><td>Potion</td><td>Đổi bản đồ, hoặc cho đặt bản sao của một công trình</td></tr>
+    <tr><td>Upgrade</td><td>Nâng cấp một công trình (Plumbing mở rộng tầm của Brewery)</td></tr>
+    <tr><td>Paint</td><td>Đổi tag mục tiêu (ghost, rainbow, wild)</td></tr>
+    <tr><td>Thẻ guild khác</td><td>Công trình của guild bạn không chọn</td></tr>
+    <tr><td>Khác</td><td>Reroll; rương chứa modifier hoặc reroll miễn phí</td></tr>
+    </tbody>
+  </table>
+  <h3>Heirloom</h3>
+  <p>Game quảng cáo hơn 100 heirloom; wiki cộng đồng đếm được 134. Gold Nugget cho mỗi quặng mới 50% cơ hội thành Gold Ore; Diamond Pick khiến Quarry đào ra quặng; Jewellery Box dẫn đến Lost Crown và guild Arcane. Người chơi khuyên ưu tiên heirloom nhân điểm hơn heirloom cộng điểm.</p>
+  <h3>Paint và bản sao</h3>
+  <p>Ghost Paint đổi vĩnh viễn tag mục tiêu, nên một Marketplace sơn ghost có thể kích cả công trình không phải Stall. Cộng đồng xem paint và potion tạo bản sao là hai cách phổ biến nhất để phá cán cân điểm.</p>
+  <h3>Những thứ khan hiếm khác</h3>
+  <p>Số lần reroll có hạn, số lần phá dỡ chỉ vài lần mỗi ván, và quỹ tuần bù khi trượt mốc cũng có giới hạn.</p>
+</section>
+
+<section class="ch" id="council">
+  <h2>Councillor và tiến trình dài hạn</h2>
+  <p class="lede">Game có hai lớp tiến trình: trong ván (councillor và phiếu bầu) và giữa các ván (cấp guild, mở khóa). Cả hai giúp một ván thua vẫn có ích.</p>
+  <h3>Hội đồng thành phố</h3>
+  <p>Có hơn 13 councillor. Trước một số mốc, họ đưa ra yêu cầu như xây thêm 10 công trình, kiếm một lượng vàng, phá công trình, hoặc dùng vật phẩm. Hoàn thành yêu cầu sẽ được phiếu bầu; phiếu của cùng một người cộng dồn và mở dần các perk mạnh hơn.</p>
+  <table class="stack">
+    <thead><tr><th>Councillor</th><th>Perk đã ghi nhận</th></tr></thead>
+    <tbody>
+    <tr><td>Druid</td><td>Hệ số 0,25 cho công trình Nature và Sacred; đủ 4 phiếu thì mọi công trình Nature được tính là Sacred</td></tr>
+    <tr><td>Ranger</td><td>Perk thứ hai tính mọi cây là ô Frontier</td></tr>
+    <tr><td>Merchant</td><td>Mua phiếu 3 vàng, nhận lại 5 vàng</td></tr>
+    <tr><td>Antiquarian</td><td>Tăng cơ hội gặp Jewellery Box</td></tr>
+    <tr><td>Spymaster</td><td>Yêu cầu gom vàng; phiếu của ông mở khóa guild Rogues</td></tr>
+    </tbody>
+  </table>
+  <h3>Giữa các ván</h3>
+  <ul>
+    <li><b>Cấp guild:</b> điểm cuối ván thành XP cho 2 guild đã dùng và cho Neutral, kể cả khi thua.</li>
+    <li><b>Mở khóa:</b> guild mới, công trình, heirloom, upgrade; cửa hàng mở sau vài ván đầu. Crux đã hạ một số ngưỡng mở khóa ngay trước khi ra mắt.</li>
+    <li><b>Màn Guild Progress:</b> 8 thanh cấp, các sao mốc, và bảng chiến thắng 21 ô cho từng cặp guild.</li>
+  </ul>
+</section>
+
+<section class="ch" id="do-kho">
+  <h2>Độ khó, chế độ chơi, độ dài</h2>
+  <p class="lede">Game có 10 rank, một chế độ Endless, mỗi ván 30–45 phút. Người đánh giá chơi 25–36 giờ mà vẫn còn nội dung để khám phá.</p>
+  <ul>
+    <li><b>Chỉ tiêu:</b> từ rank Baron, chỉ tiêu dân số tăng 20%.</li>
+    <li><b>Hazard:</b> công trình bị biến đổi ngẫu nhiên, hạn chế chỗ đặt, công trình bị xóa.</li>
+    <li><b>Hình phạt:</b> cửa hàng đắt hơn, công trình ra ít điểm hơn, có công trình biến mất sau 8 tuần.</li>
+    <li><b>Endless:</b> chơi tiếp sau khi thắng; Multiplayer.it thấy phần đếm điểm làm chậm nhịp. Trước khi ra mắt, Crux từng nhắc tới một chế độ "maelstrom", nhưng các nguồn sau ra mắt không nhắc lại.</li>
+  </ul>
+  <div class="cols">
+    <div><h4>Lúc đầu khó</h4>GamingOnLinux thấy giai đoạn đầu khó thắng, đường cong học dốc, có nhiều bộ đếm phải theo dõi.</div>
+    <div><h4>Về sau quá dễ</h4>Life Meets Pixel chấm Challenge 6,6/10 vì game dễ ngay cả ở rank cao nhất; Insert Coins không nhớ ván nào mình thua sát nút.</div>
+  </div>
+  <p>Độ khó cảm nhận giảm nhanh khi bạn mở khóa và nắm được các công cụ bẻ game. Hệ thống điểm vừa là phần hay nhất của game, vừa là lý do thử thách cạn dần.</p>
+</section>
+
+<section class="ch" id="cam-giac">
+  <h2>Cảm giác chơi</h2>
+  <p class="lede">Cảm giác chủ đạo là "ngồi thư giãn xem số tăng": không áp lực thời gian thực, ít bị phạt, nhưng nước đi nào cũng có thể mở ra một lần bùng nổ. Nó giống một game giải đố buổi tối hơn một game xây thành phố.</p>
+  <h3>Nhịp độ</h3>
+  <ul>
+    <li>Mỗi tuần một quyết định, nên gần như không có thời gian chết.</li>
+    <li>Mỗi mốc có nhịp căng rồi chùng: vài tuần đầu gieo nền móng, rồi một mảnh ghép cuối khiến cả cụm nổ liên hoàn.</li>
+    <li>Tuần bù giúp bớt cảm giác chết oan, đổi lại mỗi quyết định bớt căng.</li>
+    <li>30–45 phút một ván dễ kéo bạn vào vòng "thêm một ván nữa"; GameCritics đùa rằng vấn đề duy nhất là khó dừng lại.</li>
+  </ul>
+  <h3>Âm thanh và hiệu ứng</h3>
+  <ul>
+    <li>Tiếng tích tắc chạy theo bộ đếm khi điểm được cộng.</li>
+    <li>Khi combo lớn, các công trình tí hon đập xuống bộ đếm để khoe thành quả.</li>
+    <li>Multiplayer.it khen âm thanh của các chuỗi phản ứng; Life Meets Pixel chê nhạc nền chỉ là một đoạn lặp ngắn.</li>
+  </ul>
+  <h3>Hình ảnh và khả năng đọc</h3>
+  <ul>
+    <li>Pixel art dạng khối, dễ thương nhưng ít chi tiết, nên đôi khi khó nhận ra công trình.</li>
+    <li>Đảo càng đông càng khó đọc; tooltip chữ nhỏ và không chỉnh được cỡ chữ.</li>
+    <li>Không xem trước được tầm ảnh hưởng trước khi đặt; The Geekly Grind muốn có chức năng xem trước như Fire Emblem.</li>
+    <li>Chỉ điều khiển bằng chuột, không đổi được phím, không có chế độ cho người mù màu.</li>
+  </ul>
+  <h3>Thành phố không giống thành phố</h3>
+  <p>Vì mọi thứ được xếp để tối ưu điểm, hòn đảo cuối ván trông giống bộ sưu tập tem hơn là một thị trấn: đường ray không dẫn đi đâu, tường không bảo vệ ai. Ai thích cảm giác dựng một nơi để sống như Townscaper hay Dorfromantik sẽ thấy thiếu. Bù lại, ảnh chụp thành phố qua từng mốc ở màn tổng kết đem lại chút cảm giác hồi tưởng.</p>
+  <h3>Tâm lý khám phá</h3>
+  <ul>
+    <li>Người mới thường không chắc mình đang làm gì, và việc tự phát hiện ra hai công trình ăn ý với nhau chính là niềm vui.</li>
+    <li>Game muốn bạn tìm cách phá nó; khoảnh khắc tìm ra một vòng lặp mới là phần thưởng lớn nhất.</li>
+    <li>Khi đã biết cách bẻ game, chiến thuật dễ lặp lại; một nhóm người chơi trên Steam thấy hết hứng thú sau vài ván.</li>
+    <li>Thua vẫn được XP, nên giai đoạn đầu không bị nản.</li>
+  </ul>
+</section>
+
+<section class="ch" id="don-nhan">
+  <h2>Đón nhận</h2>
+  <p class="lede">96% review Steam tích cực, điểm báo chí từ 7 đến 9/10. Các bài khác nhau chủ yếu ở mức độ coi trọng thử thách và bản sắc của game.</p>
+  <table class="stack">
+    <thead><tr><th>Nguồn</th><th>Điểm</th><th>Nhận xét chính</th></tr></thead>
+    <tbody>
+    <tr><td><a href="https://gamecritics.com/rorenado/combolands-review/">GameCritics</a></td><td class="num">9/10</td><td>Giàu chiến thuật, đòi hỏi tư duy; trợ năng tiếp cận yếu</td></tr>
+    <tr><td>Pixel Arts</td><td class="num">9/10</td><td>Theo OpenCritic</td></tr>
+    <tr><td><a href="https://multiplayer.it/recensioni/combolands-recensione.html">Multiplayer.it</a></td><td class="num">8/10</td><td>Combo cho cảm giác tức thì; có cặp guild yếu, về sau lặp lại</td></tr>
+    <tr><td><a href="https://www.thegeeklygrind.com/all-posts/combolands-review">The Geekly Grind</a></td><td class="num">8/10</td><td>Gây nghiện; thiếu xem trước tầm ảnh hưởng</td></tr>
+    <tr><td><a href="https://lifemeetspixel.com/reviews/combolands-review">Life Meets Pixel</a></td><td class="num">8/10</td><td>Đáng đồng tiền; quá dễ</td></tr>
+    <tr><td>Minimap</td><td class="num">4/5</td><td>Gọi đây là game "Balatro-like" hay nhất</td></tr>
+    <tr><td><a href="https://www.gamingonlinux.com/2026/10/combolands-will-take-away-all-your-free-time/">GamingOnLinux</a></td><td class="num">4/5</td><td>Hiệu ứng đã mắt, nhiều thứ để khám phá</td></tr>
+    <tr><td><a href="https://insertcoins.press/en/articles/combolands-test">Insert Coins</a></td><td class="num">7/10</td><td>Dễ chịu nhưng dễ quên</td></tr>
+    <tr><td>GameBlast</td><td class="num">7/10</td><td>Mở khóa chậm, bản đồ ít đa dạng</td></tr>
+    </tbody>
+  </table>
+  <div class="cols">
+    <div class="plus"><h4>Được khen</h4><ul><li>Combo dễ hiểu, phần thưởng tức thì</li><li>Ván ngắn khoảng 30 phút</li><li>21 cặp guild, hơn 100 heirloom</li><li>Giá rẻ, chạy tốt trên Steam Deck và Linux</li></ul></div>
+    <div class="minus"><h4>Bị chê</h4><ul><li>Quá dễ khi đã biết cách bẻ game</li><li>Có cặp guild yếu, chiến thuật lặp lại</li><li>Đầu game chậm vì nhiều thứ bị khóa</li><li>Chỉ có tiếng Anh và Windows, trợ năng yếu</li></ul></div>
+  </div>
+  <p>Game bắt nguồn từ prototype Tiny Towns trên itch.io (hơn 100.000 lượt xem). Demo trên Steam đạt khoảng 97% tích cực. Sau khi ra mắt, game vẫn được vá đều; bản v1.0.7a ra ngày 16/10/2026.</p>
+</section>
+
+<section class="ch" id="ket-luan">
+  <h2>Kết luận</h2>
+  <p class="lede">Combolands là một game giải đố số học khoác áo thành phố. Hệ thống combo theo vị trí và cảm giác tự tìm ra cách bẻ game là điểm mạnh nhất; thử thách cạn dần và bản sắc thị giác mờ nhạt là điểm yếu. Với khoảng 10 USD, game đem lại hàng chục giờ chơi cho người thích thể loại này.</p>
+  <div class="scroll"><table>
+    <thead><tr><th></th><th>Combolands</th><th>Balatro</th><th>Dorfromantik</th></tr></thead>
+    <tbody>
+    <tr><td>Lõi</td><td>Đặt ô, combo theo vị trí</td><td>Bài poker và Joker</td><td>Ghép ô khớp cạnh</td></tr>
+    <tr><td>"Joker"</td><td>Heirloom, paint, councillor</td><td>Joker</td><td>Không có</td></tr>
+    <tr><td>Áp lực</td><td>Mốc 8 tuần, có tuần bù</td><td>Thua blind là hết ván</td><td>Hết ô là hết ván</td></tr>
+    <tr><td>Cảm giác</td><td>Thư giãn, bùng nổ theo đợt</td><td>Căng thẳng, kịch tính</td><td>Thư thái, ngắm cảnh</td></tr>
+    </tbody>
+  </table></div>
+  <div class="cols">
+    <div class="plus"><h4>Nên chơi nếu</h4>Bạn thích Balatro nhưng muốn phiên bản xếp đặt không gian, nhẹ nhàng hơn, và cần một game chơi 30 phút mỗi tối.</div>
+    <div class="minus"><h4>Cân nhắc nếu</h4>Bạn muốn một city builder thực thụ, muốn thử thách khắc nghiệt lâu dài, hoặc cần tiếng Việt.</div>
+  </div>
+  <p>Bản demo miễn phí trên Steam (3 guild, 1 đảo) là cách tốt để thử trước khi mua.</p>
+  <p class="warn">Nhiều trang "guide" về Combolands (ví dụ xmodhub) dùng tên guild không có trong game, như Mercantile, Masonry hay Scholar. Bài này không dùng các nguồn đó. Một số con số có thể đã thay đổi qua các bản vá.</p>
+</section>
+
+<section class="ch" id="nguon">
+  <h2>Nguồn</h2>
+  <ul>
+    <li><a href="https://store.steampowered.com/app/4075620/Combolands/">Trang Steam</a></li>
+    <li><a href="https://gamecritics.com/rorenado/combolands-review/">GameCritics</a> · <a href="https://lifemeetspixel.com/reviews/combolands-review">Life Meets Pixel</a> · <a href="https://www.thegeeklygrind.com/all-posts/combolands-review">The Geekly Grind</a> · <a href="https://multiplayer.it/recensioni/combolands-recensione.html">Multiplayer.it</a></li>
+    <li><a href="https://www.gamingonlinux.com/2026/10/combolands-will-take-away-all-your-free-time/">GamingOnLinux</a> · <a href="https://insertcoins.press/en/articles/combolands-test">Insert Coins</a> · <a href="https://egamers.io/?p=102432">eGamers</a> · <a href="https://bleedingcool.com/games/combolands-the-new-deckbuilder-citybuilder-from-terra-nil-devs/">Bleeding Cool</a></li>
+    <li><a href="https://www.gamebrief.net/blog/combolands-roguelike-citybuilder-2026">GameBrief</a> · <a href="https://prodigygamers.com/2026/09/01/combolands-secret-guilds-guide-unlock-rogues-arcane/">ProdigyGamers</a> · <a href="https://steamcommunity.com/app/4075620/discussions/0/582807198746355731/">Thảo luận Steam</a> · <a href="https://combolands.wiki/">combolands.wiki</a> · <a href="https://opencritic.com/game/21334/combolands-roguelike-citybuilder">OpenCritic</a></li>
+  </ul>
+  <p style="color:var(--mut);font-size:14px">Tổng hợp ngày 14/12/2026.</p>
+</section>
+</main>
+
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FONT = '"Pixelify Sans", Nunito, sans-serif';
+
+/* ---------- shared tile kinds ---------- */
+const K = {
+  forest:{n:'Rừng',c:'#3f8f46',nat:'tree'}, rock:{n:'Đá',c:'#8a8f99',nat:'rock'}, flower:{n:'Hoa',c:'#e889b5',nat:'flower'},
+  manure:{n:'Phân',c:'#7a5a33',nat:'blob'}, ore:{n:'Quặng',c:'#e0b21c',nat:'rock'}, plot:{n:'Plot',c:'#d9c58c',nat:'plot'},
+  forester:{n:'Forester',c:'#2e6b3a'}, lodge:{n:'Lodge',c:'#7b4a2a'}, woodcutter:{n:'Woodcut',c:'#5c6b2e'}, shaman:{n:'Shaman',c:'#6b3fa0'},
+  bush:{n:'Berry',c:'#b23a6a'}, apiary:{n:'Apiary',c:'#d99a1e'}, farm:{n:'Farm',c:'#8a7a2e'}, composter:{n:'Compost',c:'#5b4a2a'}, granary:{n:'Granary',c:'#a8682a'},
+  fountain:{n:'Fountain',c:'#3b8fc4'}, house:{n:'House',c:'#d0563f'}, resid:{n:'Residence',c:'#b8402f'}, hall:{n:'Town Hall',c:'#38507a'}, tax:{n:'Tax',c:'#5a6a7a'}, monument:{n:'Monument',c:'#7a7f95'},
+  stall:{n:'Stall',c:'#d47a1a'}, market:{n:'Market',c:'#c9302c'}, goldpan:{n:'Gold Pan',c:'#b88a10'},
+  boat:{n:'Boat',c:'#9a5a2e'}, trap:{n:'Fish Trap',c:'#6d4a2a'}, trawler:{n:'Trawler',c:'#3a4f6a'}, kelp:{n:'Kelp',c:'#2f7a5a'},
+  barracks:{n:'Barracks',c:'#7a2a2a'}, ballista:{n:'Ballista',c:'#5a3a2a'}, wagon:{n:'Wagon',c:'#8a6a3a'},
+  quarry:{n:'Quarry',c:'#6a6a72'}, mine:{n:'Mine',c:'#4a4a55'}, smelter:{n:'Smelter',c:'#a8452a'}, toolshed:{n:'Toolshed',c:'#5a6a3a'}, sawmill:{n:'Sawmill',c:'#8a5a2a'}, lumber:{n:'Lumber',c:'#6a4a22'}, workshop:{n:'Workshop',c:'#3a5a6a'},
+  grove:{n:'Grove',c:'#2f7a3a'}, bank:{n:'Bank',c:'#a8801a'}, post:{n:'Post Office',c:'#3a4a8a'}
+};
+const POPS = ['#ffd75e','#ff5fa8','#7fe0ff','#9cf27a','#ffffff'];
+
+/* ---------- board renderer shared by hero + lab ---------- */
+function Board(canvas, cols, rows){
+  const b = {cv:canvas, cx:canvas.getContext('2d'), cols, rows, cs:canvas.width/cols, grid:[], water:new Set(), parts:[], floats:[], flashes:[], shake:0, banner:null};
+  b.reset = water => { b.grid = Array.from({length:rows},()=>Array(cols).fill(null)); b.water = new Set((water||[]).map(p=>p[0]+','+p[1])); b.parts=[]; b.floats=[]; b.flashes=[]; b.banner=null; };
+  b.set = (x,y,k) => { b.grid[y][x] = {k, born:performance.now(), pulse:0, paint:false}; };
+  b.center = (x,y) => [x*b.cs+b.cs/2, y*b.cs+b.cs/2];
+  b.burst = (x,y,col,n,spd=5) => { const [px,py]=b.center(x,y); for(let i=0;i<n;i++){const a=Math.random()*6.283,s=1.5+Math.random()*spd; b.parts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2.5,l:1,c:col||POPS[i%5],r:(3+Math.random()*5)*b.cs/100});} };
+  b.float = (x,y,txt,col,big) => { const [px,py]=b.center(x,y); b.floats.push({x:px,y:py-b.cs*.32,txt,col,l:1,big}); };
+  b.flash = (x1,y1,x2,y2,col) => b.flashes.push({x1,y1,x2,y2,col,l:1});
+  b.draw = t => {
+    const {cx,cs} = b, W=b.cv.width, H=b.cv.height;
+    if(b.shake>.4) b.shake*=.86; else b.shake=0;
+    cx.save(); cx.clearRect(0,0,W,H);
+    if(b.shake) cx.translate((Math.random()-.5)*b.shake,(Math.random()-.5)*b.shake);
+    for(let y=0;y<b.rows;y++) for(let x=0;x<b.cols;x++){
+      const w=b.water.has(x+','+y);
+      cx.fillStyle = w ? ((x+y)%2?'#5aa9cc':'#63b1d3') : ((x+y)%2?'#7cc36b':'#86cb74');
+      cx.fillRect(x*cs+2,y*cs+2,cs-4,cs-4);
+      if(w){cx.strokeStyle='rgba(255,255,255,.35)';cx.lineWidth=cs*.03;const wy=y*cs+cs*.5+Math.sin(t/500+x)*cs*.04;cx.beginPath();cx.moveTo(x*cs+cs*.25,wy);cx.quadraticCurveTo(x*cs+cs*.5,wy-cs*.08,x*cs+cs*.75,wy);cx.stroke();}
+    }
+    for(let i=b.flashes.length-1;i>=0;i--){const f=b.flashes[i]; f.l-=.035; if(f.l<=0){b.flashes.splice(i,1);continue;}
+      const [ax,ay]=b.center(f.x1,f.y1),[bx,by]=b.center(f.x2,f.y2), k=Math.min(1,(1-f.l)*3);
+      cx.globalAlpha=f.l; cx.strokeStyle=f.col||'#ffd75e'; cx.lineWidth=cs*.09*f.l+2; cx.lineCap='round';
+      cx.beginPath(); cx.moveTo(ax,ay); cx.lineTo(ax+(bx-ax)*k, ay+(by-ay)*k); cx.stroke();
+      cx.fillStyle='#fff'; cx.beginPath(); cx.arc(ax+(bx-ax)*k, ay+(by-ay)*k, cs*.06, 0, 6.283); cx.fill(); }
+    cx.globalAlpha=1;
+    for(let y=0;y<b.rows;y++) for(let x=0;x<b.cols;x++){ const c=b.grid[y][x]; if(c) tile(b,c,x,y,t); }
+    for(let i=b.parts.length-1;i>=0;i--){const p=b.parts[i]; p.x+=p.vx; p.y+=p.vy; p.vy+=.28; p.vx*=.98; p.l-=.022; if(p.l<=0){b.parts.splice(i,1);continue;}
+      cx.globalAlpha=Math.min(1,p.l); cx.fillStyle=p.c; cx.fillRect(p.x,p.y,p.r,p.r);}
+    cx.globalAlpha=1; cx.textAlign='center'; cx.textBaseline='middle';
+    for(let i=b.floats.length-1;i>=0;i--){const f=b.floats[i]; f.l-=.016; f.y-=cs*.012; if(f.l<=0){b.floats.splice(i,1);continue;}
+      const age=1-f.l, s=(f.big?1.35:1)*(age<.12?.6+age/.12*.55:1.15-Math.min(.15,(age-.12)));
+      cx.save(); cx.translate(f.x,f.y); cx.scale(s,s); cx.globalAlpha=Math.min(1,f.l*1.6);
+      cx.font=`700 ${cs*.3}px ${FONT}`; cx.lineWidth=cs*.07; cx.strokeStyle='#13242e'; cx.strokeText(f.txt,0,0); cx.fillStyle=f.col; cx.fillText(f.txt,0,0); cx.restore();}
+    if(b.banner){ const bn=b.banner; bn.l-=.012; const a=Math.max(0,Math.min(1,bn.l*2));
+      cx.globalAlpha=a; cx.fillStyle='rgba(19,36,46,.78)'; cx.fillRect(0,H/2-cs*.55,W,cs*1.1);
+      cx.font=`700 ${cs*.5}px ${FONT}`; cx.fillStyle=bn.col; cx.fillText(bn.txt,W/2,H/2); cx.globalAlpha=1; if(bn.l<=0) b.banner=null; }
+    cx.restore();
+  };
+  return b;
+}
+function easeBack(k){const s=1.9;return 1+(s+1)*(k-1)**3+s*(k-1)**2;}
+function tile(b,c,x,y,t){
+  const {cx,cs}=b, T=K[c.k], age=(t-c.born)/1000;
+  let sc = age<.32 ? Math.max(.05,easeBack(age/.32)) : 1, drop = age<.32 ? -(1-age/.32)*cs*.45 : 0;
+  if(c.pulse>.01){ sc*=1+c.pulse*.25; c.pulse*=.88; }
+  const [px,py0]=b.center(x,y), py=py0+drop;
+  if(T.nat){
+    cx.save(); cx.translate(px,py); cx.scale(sc,sc); cx.fillStyle=T.c; const m=cs*.5;
+    if(T.nat==='tree'){ for(const [ox,oy,r] of [[-.18,.08,.24],[.2,.1,.22],[0,-.12,.28]]){cx.fillStyle='#2d6b34';cx.beginPath();cx.arc(ox*m*2,oy*m*2+4,r*m*2,0,6.283);cx.fill();cx.fillStyle=T.c;cx.beginPath();cx.arc(ox*m*2,oy*m*2,r*m*2,0,6.283);cx.fill();} }
+    else if(T.nat==='rock'){ cx.fillStyle='#5e636c'; cx.beginPath(); cx.ellipse(0,m*.22,m*.62,m*.38,0,0,6.283); cx.fill(); cx.fillStyle=T.c; cx.beginPath(); cx.ellipse(0,m*.08,m*.55,m*.36,0,0,6.283); cx.fill(); cx.fillStyle='rgba(255,255,255,.35)'; cx.fillRect(-m*.25,-m*.12,m*.22,m*.1); }
+    else if(T.nat==='flower'){ for(const [ox,oy] of [[-.3,-.2],[.25,-.25],[0,.2],[.35,.25],[-.3,.3]]){cx.fillStyle=T.c;cx.beginPath();cx.arc(ox*m,oy*m,m*.16,0,6.283);cx.fill();cx.fillStyle='#ffe066';cx.beginPath();cx.arc(ox*m,oy*m,m*.06,0,6.283);cx.fill();} }
+    else if(T.nat==='blob'){ cx.beginPath(); cx.ellipse(0,m*.15,m*.42,m*.26,0,0,6.283); cx.fill(); cx.beginPath(); cx.ellipse(0,-m*.05,m*.26,m*.2,0,0,6.283); cx.fill(); }
+    else if(T.nat==='plot'){ cx.setLineDash([m*.12,m*.1]); cx.strokeStyle='#f4e7b8'; cx.lineWidth=m*.06; cx.strokeRect(-m*.7,-m*.7,m*1.4,m*1.4); cx.setLineDash([]); }
+    if(c.pulse>.05){cx.globalAlpha=c.pulse;cx.fillStyle='#fff';cx.beginPath();cx.arc(0,0,m*.7,0,6.283);cx.fill();}
+    cx.restore(); return;
+  }
+  const s=cs*.78*sc, h=s*.2;
+  cx.fillStyle='rgba(19,36,46,.35)'; cx.fillRect(px-s/2+cs*.04,py-s/2+cs*.07,s,s);
+  cx.fillStyle=T.c; cx.fillRect(px-s/2,py-s/2,s,s);
+  cx.fillStyle='rgba(255,255,255,.28)'; cx.fillRect(px-s/2,py-s/2,s,h);
+  cx.fillStyle='rgba(0,0,0,.18)'; cx.fillRect(px-s/2,py+s/2-h*.5,s,h*.5);
+  if(c.paint){ const hue=(t/6)%360; cx.strokeStyle=`hsl(${hue} 90% 65%)`; cx.lineWidth=cs*.05; cx.strokeRect(px-s/2-cs*.03,py-s/2-cs*.03,s+cs*.06,s+cs*.06); }
+  if(c.pulse>.05){ cx.fillStyle=`rgba(255,255,255,${c.pulse*.65})`; cx.fillRect(px-s/2,py-s/2,s,s); }
+  cx.fillStyle='#fff'; cx.textAlign='center'; cx.textBaseline='middle';
+  const label=T.n, fs = cs*(label.length>8?.135:.17)*sc;
+  cx.font=`700 ${fs}px ${FONT}`;
+  if(label.includes(' ')){ const [a,bq]=label.split(' '); cx.fillText(a,px,py-fs*.45); cx.fillText(bq,px,py+fs*.65); } else cx.fillText(label,px,py+h*.2);
+}
+
+/* ---------- HERO: self-building island ---------- */
+{
+const cv=document.getElementById('hero'), b=Board(cv,14,8);
+const popEl=document.getElementById('pop'), wk=document.getElementById('wk'), ms=document.getElementById('ms'), bar=document.getElementById('bar');
+const BUILD=['house','market','toolshed','lodge','barracks','apiary','shaman','bank'];
+const MULT={market:1.5,shaman:2,bank:1.5};
+let pop=0, shown=0, week=1, stage=1, target=1800, queue=[], last=0;
+function seed(){ b.reset([[0,6],[0,7],[1,7],[12,0],[13,0],[13,1],[13,7],[12,7],[13,6]]);
+  for(let i=0;i<20;i++){const x=Math.floor(Math.random()*14),y=Math.floor(Math.random()*8); if(!b.water.has(x+','+y)) b.set(x,y,['forest','forest','rock','flower'][i%4]);} }
+function nb(x,y){const o=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const nx=x+dx,ny=y+dy;if(nx>=0&&ny>=0&&nx<14&&ny<8&&b.grid[ny][nx])o.push([nx,ny]);}return o;}
+function place(x,y){ const c=b.grid[y][x]; if((c&&!K[c.k].nat)||b.water.has(x+','+y)) return false;
+  const k=BUILD[Math.floor(Math.random()*BUILD.length)]; b.set(x,y,k); b.burst(x,y,null,12,4); queue.push({x,y,d:240,dep:0}); return true; }
+function fire(x,y,dep){ const c=b.grid[y][x]; if(!c||K[c.k].nat) return; c.pulse=1;
+  let gain=30, mult=1;
+  for(const [nx,ny] of nb(x,y)){ const n=b.grid[ny][nx];
+    if(K[n.k].nat){gain+=12;continue;}
+    if(MULT[n.k]) mult*=MULT[n.k];
+    if(dep<4 && Math.random()<.5){ b.flash(x,y,nx,ny,POPS[dep%5]); queue.push({x:nx,y:ny,d:150+dep*30,dep:dep+1}); } }
+  gain=Math.round(gain*mult*(1+dep*.6)); pop+=gain;
+  b.float(x,y,'+'+gain+(mult>1?' ×'+mult.toFixed(1):''), mult>1?'#ff5fa8':'#ffd75e', dep>=2);
+  b.burst(x,y,null,6+dep*5); if(dep>=2) b.shake=Math.min(b.cs*.16,b.shake+3+dep*2); }
+function auto(){ if(b.banner) return; const spots=[];
+  for(let y=0;y<8;y++)for(let x=0;x<14;x++){const c=b.grid[y][x]; if((!c||K[c.k].nat)&&!b.water.has(x+','+y)) spots.push([x,y,nb(x,y).length]);}
+  if(!spots.length){seed();return;}
+  spots.sort((a,c)=>c[2]-a[2]+(Math.random()-.5)*4); place(spots[0][0],spots[0][1]); tick(); }
+function tick(){ week++; if(week>8){ setTimeout(()=>{
+    if(pop>=target){ b.banner={txt:'Mốc '+stage+' hoàn thành',col:'#9cf27a',l:1.5}; for(let i=0;i<6;i++) b.burst(2+i*2,3+(i%2),null,22,9); b.shake=b.cs*.18; stage++; target=pop+1800*stage; }
+    else { b.banner={txt:'Thêm tuần bù',col:'#ff9a8a',l:1.2}; target=Math.max(target, pop+600); }
+    week=1; if(stage>5){stage=1;pop=0;shown=0;target=1800;seed();} hud(); },700); } hud(); }
+function hud(){ wk.textContent=Math.min(week,8); ms.textContent=stage; bar.style.width=Math.min(100,shown/target*100)+'%'; }
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*14),y=Math.floor((e.clientY-r.top)/r.height*8); if(!b.banner&&place(x,y)){tick(); last=performance.now()+2500;}});
+seed();
+function loop(t){ if(!reduce && t-last>1000){last=t; auto();}
+  for(let i=queue.length-1;i>=0;i--){queue[i].d-=16; if(queue[i].d<=0){const q=queue.splice(i,1)[0]; fire(q.x,q.y,q.dep);}}
+  if(shown<pop){shown+=Math.max(1,Math.ceil((pop-shown)*.12)); popEl.textContent=shown.toLocaleString('vi-VN'); hud();}
+  b.draw(t); requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+}
+
+/* ---------- COMBO LAB: scripted combos per guild ---------- */
+{
+const P=(x,y,k)=>({t:'place',x,y,k}), S=(x,y,k)=>({t:'spawn',x,y,k}), R=(x,y)=>({t:'remove',x,y}), M=(x,y,k)=>({t:'morph',x,y,k}), PT=(x,y)=>({t:'paint',x,y});
+const F=(x,y,to=[],o={})=>Object.assign({t:'fire',x,y,to},o);
+const G = [
+ {id:'frontier',name:'Frontier',col:'#4c9a52',idea:'Trồng rừng, chặt rừng, rồi trồng lại: vòng sinh và xóa liên tục là nhiên liệu của guild này.',start:[],water:[[6,3],[5,3]],steps:[
+  {cap:'Đặt Forester. Khi kích hoạt, nó trồng rừng vào các ô trống xung quanh.',a:[P(1,1,'forester'),F(1,1,[[0,1],[1,0],[2,0],[1,2]]),S(0,1,'forest'),S(1,0,'forest'),S(2,0,'forest'),S(1,2,'forest')]},
+  {cap:'Đặt Hunting Lodge cạnh rừng: +20 dân cho mỗi ô rừng trong tầm.',a:[P(2,1,'lodge'),F(2,1,[[1,0],[2,0],[1,2]],{pop:60})]},
+  {cap:'Woodcutter chặt một ô rừng. Việc xóa này kích hoạt trigger "khi bị xóa".',a:[P(0,2,'woodcutter'),F(0,2,[[1,2]],{pop:15}),R(1,2)]},
+  {cap:'Tuần sau, Forester trồng lại vào ô trống, nên Lodge lại có rừng để tính điểm.',a:[F(1,1,[[1,2]]),S(1,2,'forest'),F(2,1,[[1,0],[2,0],[1,2]],{pop:60})]},
+  {cap:'Shaman Hut nhân ×1,5 các công trình Frontier trong tầm. Vòng trồng–chặt giờ cho điểm gấp rưỡi.',a:[P(3,1,'shaman'),F(3,1,[[2,1]],{mult:'×1.5'}),F(2,1,[[1,0],[2,0],[1,2]],{pop:90,big:true})]}
+ ]},
+ {id:'agri',name:'Agricultural',col:'#b88a10',idea:'Nông trại là nơi các hệ số dồn vào; phân bón và kho lúa biến mỗi lần thu hoạch thành chuỗi phản ứng.',start:[[3,0,'flower'],[4,0,'flower'],[4,1,'flower'],[1,2,'manure'],[2,2,'manure']],water:[[6,0],[6,1]],steps:[
+  {cap:'Trồng Berry Bush: bụi dâu tự mọc lại sau vài tuần, mỗi lần mọc là một lần kích hoạt.',a:[P(1,1,'bush'),F(1,1,[],{pop:10})]},
+  {cap:'Đặt Apiary cạnh hoa: trại ong tính điểm theo từng ô hoa kề bên.',a:[P(3,1,'apiary'),F(3,1,[[3,0],[4,0],[4,1]],{pop:45})]},
+  {cap:'Đặt Farm ở giữa cụm để hứng các hệ số nhân.',a:[P(2,1,'farm'),F(2,1,[],{pop:30})]},
+  {cap:'Composter xóa Manure kề bên: mỗi lần được +1 vàng, và mọi Farm trong tầm được +0,1 hệ số.',a:[P(1,3,'composter'),F(1,3,[[1,2]],{gold:1}),R(1,2),F(1,3,[[2,1]],{mult:'+0.1'}),F(1,3,[[2,2]],{gold:1}),R(2,2),F(1,3,[[2,1]],{mult:'+0.1'})]},
+  {cap:'Granary kích cả cụm cùng lúc. Farm giờ nổ với hệ số ×1,2.',a:[P(2,0,'granary'),F(2,0,[[2,1],[1,1],[3,1]]),F(2,1,[],{pop:36}),F(1,1,[],{pop:10}),F(3,1,[[3,0],[4,0],[4,1]],{pop:45,big:true})]}
+ ]},
+ {id:'civic',name:'Civic',col:'#c9452f',idea:'Xây nhà, nâng cấp nhà, rồi nối mọi thứ về Town Hall; điểm lớn đến từ cuối chuỗi.',start:[[1,1,'plot'],[2,1,'plot']],water:[[0,3],[1,3]],steps:[
+  {cap:'Đặt Fountain lên plot. Sau vài tuần, nó biến thành House.',a:[P(1,1,'fountain'),F(1,1),M(1,1,'house')]},
+  {cap:'Thêm Fountain thứ hai, cũng thành House. Hai nhà đứng cạnh nhau.',a:[P(2,1,'fountain'),F(2,1),M(2,1,'house')]},
+  {cap:'Town Hall nối các nhà trong tầm, biến chúng thành Residence.',a:[P(3,1,'hall'),F(3,1,[[2,1],[1,1]],{pop:40}),M(2,1,'resid'),M(1,1,'resid')]},
+  {cap:'Tax Collector thu vàng mỗi khi các nhà kích hoạt.',a:[P(2,2,'tax'),F(2,2,[[1,1],[2,1]],{gold:2})]},
+  {cap:'Monument: +50 dân cho mỗi Residence nối với Town Hall.',a:[P(4,1,'monument'),F(4,1,[[3,1]]),F(3,1,[[2,1],[1,1]]),F(4,1,[],{pop:100,big:true})]}
+ ]},
+ {id:'commerce',name:'Commercial',col:'#d47a1a',idea:'Ít điểm, nhiều vàng. Vàng mua heirloom và paint, rồi chúng bẻ cán cân điểm cho bạn.',start:[],water:[[6,2],[6,3]],steps:[
+  {cap:'Đặt hai Stall: quầy hàng nhỏ, ít điểm nhưng ra vàng.',a:[P(1,1,'stall'),P(1,2,'stall')]},
+  {cap:'Đặt Gold Pan: đãi ra vàng mỗi lần được kích hoạt.',a:[P(3,1,'goldpan')]},
+  {cap:'Marketplace kích mọi Stall trong tầm.',a:[P(2,1,'market'),F(2,1,[[1,1],[1,2]]),F(1,1,[],{gold:1,pop:10}),F(1,2,[],{gold:1,pop:10})]},
+  {cap:'Sơn Ghost Paint lên Marketplace: giờ nó kích được cả công trình Commercial không phải Stall.',a:[PT(2,1),F(2,1,[[3,1],[1,1],[1,2]]),F(3,1,[],{gold:3})]},
+  {cap:'Đặt Marketplace thứ hai sát bên, cùng phủ Gold Pan: hai chợ kích nhau, Gold Pan nổ liên tục.',a:[P(2,2,'market'),PT(2,2),F(2,2,[[2,1],[3,1]]),F(3,1,[],{gold:3}),F(2,1,[[3,1]]),F(3,1,[],{gold:3}),F(2,2,[[3,1]]),F(3,1,[],{gold:3,big:true})]}
+ ]},
+ {id:'maritime',name:'Maritime',col:'#2b8fb8',idea:'Mọi thứ ở trên nước. Một con thuyền kích hoạt kéo theo cả đội tàu.',start:[],water:[[0,2],[1,2],[2,2],[3,2],[4,2],[5,2],[6,2],[0,3],[1,3],[2,3],[3,3],[4,3],[5,3],[6,3],[5,1],[6,1]],steps:[
+  {cap:'Fishing Boat trên mặt nước cho điểm mỗi vài tuần.',a:[P(1,2,'boat'),F(1,2,[],{pop:15})]},
+  {cap:'Đặt Fish Trap và thêm một Boat nữa: lưới cá là thứ Trawler nhắm tới.',a:[P(3,2,'trap'),P(4,3,'boat')]},
+  {cap:'Trawler kích hoạt và chọn ngẫu nhiên một thuyền có Fish Trap.',a:[P(2,3,'trawler'),F(2,3,[[3,2]])]},
+  {cap:'Fish Trap bị kích, nó kích tiếp mọi thuyền trong tầm.',a:[F(3,2,[[2,3],[4,3],[1,2]]),F(4,3,[],{pop:15}),F(1,2,[],{pop:15})]},
+  {cap:'Kelp & Seaweed nhân đôi điểm của các thuyền xung quanh. Một cú Trawler giờ đáng gấp đôi.',a:[P(3,3,'kelp'),F(3,3,[[3,2],[2,3],[4,3]],{mult:'×2'}),F(2,3,[[3,2]]),F(3,2,[[4,3],[1,2]]),F(4,3,[],{pop:30,big:true}),F(1,2,[],{pop:15})]}
+ ]},
+ {id:'martial',name:'Martial',col:'#c0443c',idea:'Đá là đạn dược, phá dỡ là chiến thuật, và bạn được bấm kích hoạt thủ công.',start:[[0,0,'rock'],[1,0,'rock'],[2,0,'rock'],[0,1,'rock'],[0,2,'rock']],water:[[6,3],[5,3],[6,2]],steps:[
+  {cap:'Barracks: +10 dân cho mỗi tảng đá trong tầm.',a:[P(1,1,'barracks'),F(1,1,[[0,0],[1,0],[2,0],[0,1],[0,2]],{pop:50})]},
+  {cap:'Đặt Ballista: mỗi vài tuần nó bắn ngẫu nhiên một hướng và kích công trình ở phía đó.',a:[P(2,1,'ballista'),F(2,1,[[1,1]]),F(1,1,[],{pop:50})]},
+  {cap:'Nomad\'s Wagon (Neutral) nổ khi được đặt và nổ lần nữa khi bị phá. Martial tận dụng những công trình như vậy.',a:[P(3,2,'wagon'),F(3,2,[],{pop:20}),F(3,2,[],{pop:20}),R(3,2)]},
+  {cap:'Ô vừa phá xong trở thành chỗ cho một Barracks thứ hai, cũng cạnh đá.',a:[P(1,2,'barracks'),F(1,2,[[0,1],[0,2]],{pop:20})]},
+  {cap:'Kích hoạt thủ công sau giai đoạn xây: bấm cho cả hai Barracks nổ thêm một lần.',a:[F(2,1,[[1,1]]),F(1,1,[],{pop:50}),F(1,2,[],{pop:20}),F(1,1,[],{pop:50,big:true})]}
+ ]},
+ {id:'industry',name:'Industrial',col:'#6f8f9c',idea:'Một dây chuyền sản xuất: mỗi khâu kích khâu sau, và Toolshed cuối chuỗi nổ nhiều lần trong một tuần.',start:[[0,0,'rock'],[0,1,'rock']],water:[[6,3],[6,2]],steps:[
+  {cap:'Quarry đào đá thành quặng.',a:[P(1,0,'quarry'),F(1,0,[[0,0]]),M(0,0,'ore')]},
+  {cap:'Đặt Mine, Smelter và Toolshed thành một dây chuyền.',a:[P(1,1,'mine'),P(2,1,'smelter'),P(3,1,'toolshed')]},
+  {cap:'Sawmill kích hầu hết công trình Industrial mỗi tuần; quặng chạy hết dây chuyền.',a:[P(2,0,'sawmill'),F(2,0,[[1,0],[1,1],[2,1]]),F(1,1,[[2,1]]),F(2,1,[[3,1]]),F(3,1,[],{pop:40})]},
+  {cap:'Lumber Producer là chuỗi thứ hai: Toolshed giờ nổ nhiều lần trong một tuần.',a:[P(2,2,'lumber'),F(2,2,[[2,1],[1,1],[3,1]]),F(3,1,[],{pop:40}),F(3,1,[],{pop:40}),F(3,1,[],{pop:40})]},
+  {cap:'Sơn Toolshed và đặt Workshop cạnh nó: mỗi lần nổ được ×1,5 và thêm vàng.',a:[PT(3,1),P(4,1,'workshop'),F(4,1,[[3,1]],{mult:'×1.5',gold:1}),F(3,1,[],{pop:60}),F(3,1,[],{pop:60}),F(3,1,[],{pop:60,big:true})]}
+ ]},
+ {id:'neutral',name:'Vòng lặp Neutral',col:'#6a78c8',idea:'Combo do cộng đồng tìm ra: ba công trình kích nhau liên tục cho đến khi chạm giới hạn kích hoạt.',start:[],water:[[0,3],[6,3]],steps:[
+  {cap:'Grove kích hoạt mỗi khi bạn reroll.',a:[P(1,1,'grove')]},
+  {cap:'Bank kích hoạt khi một công trình trong tầm nổ, và ra vàng.',a:[P(2,1,'bank')]},
+  {cap:'Post Office (masterwork của Neutral) kích lại công trình đã kích nó.',a:[P(3,1,'post')]},
+  {cap:'Reroll → Grove → Bank → Post Office → Grove… vòng lặp chạy đến giới hạn số lần kích hoạt.',a:[F(1,1,[[2,1]]),F(2,1,[[3,1]],{gold:1}),F(3,1,[[1,1]]),F(1,1,[[2,1]]),F(2,1,[[3,1]],{gold:1}),F(3,1,[[1,1]]),F(1,1,[[2,1]]),F(2,1,[[3,1]],{gold:1,big:true})]},
+  {cap:'Thêm Shaman Hut cạnh Grove: giờ mỗi vòng lặp đều cho điểm.',a:[P(1,2,'shaman'),F(1,1,[[2,1],[1,2]]),F(1,2,[],{pop:25}),F(2,1,[[3,1]],{gold:1}),F(3,1,[[1,1]]),F(1,1,[[1,2]]),F(1,2,[],{pop:25}),F(1,1,[[1,2]]),F(1,2,[],{pop:25,big:true})]}
+ ]}
+];
+const cv=document.getElementById('labc'), b=Board(cv,7,4);
+const tabs=document.getElementById('tabs'), stepsEl=document.getElementById('steps'), lp=document.getElementById('lp'), lg=document.getElementById('lg');
+const gname=document.getElementById('gname'), gidea=document.getElementById('gidea');
+let started=false, cur=null, items=[], idx=0, nextAt=0, playing=false, stepMode=false, pop=0, gold=0, shownP=0;
+tabs.innerHTML = G.map(g=>`<button role="tab" aria-selected="false" data-id="${g.id}" style="--g:${g.col}">${g.name}</button>`).join('');
+tabs.addEventListener('click',e=>{const bt=e.target.closest('button'); if(bt){ started=true; load(bt.dataset.id,true); }});
+function load(id,auto){
+  cur=G.find(g=>g.id===id); for(const bt of tabs.children) bt.setAttribute('aria-selected', bt.dataset.id===id);
+  gname.textContent=cur.name; gname.style.color=cur.col; gidea.textContent=cur.idea;
+  stepsEl.innerHTML=cur.steps.map(s=>`<li>${s.cap}</li>`).join('');
+  b.reset(cur.water); for(const [x,y,k] of cur.start) b.set(x,y,k);
+  items=[]; cur.steps.forEach((s,si)=>s.a.forEach((a,ai)=>items.push({...a,si,first:ai===0})));
+  idx=0; pop=0; gold=0; shownP=0; lp.textContent='0'; lg.textContent='0';
+  playing=auto && !reduce; stepMode=false; nextAt=performance.now()+400; mark(-1);
+}
+function mark(si){ [...stepsEl.children].forEach((li,i)=>{li.classList.toggle('on',i===si); li.classList.toggle('done',i<si);}); }
+function exec(a){
+  const c=b.grid[a.y]?.[a.x];
+  if(a.t==='place'){ b.set(a.x,a.y,a.k); b.burst(a.x,a.y,cur.col,14,4); }
+  else if(a.t==='spawn'){ b.set(a.x,a.y,a.k); b.burst(a.x,a.y,'#9cf27a',8,3); }
+  else if(a.t==='remove'){ b.burst(a.x,a.y,'#c9b38a',18,6); b.grid[a.y][a.x]=null; b.shake=b.cs*.06; }
+  else if(a.t==='morph'){ if(c){c.k=a.k; c.pulse=1;} b.burst(a.x,a.y,'#ffffff',16,5); b.float(a.x,a.y,K[a.k].n,'#7fe0ff'); }
+  else if(a.t==='paint'){ if(c){c.paint=true; c.pulse=1;} b.burst(a.x,a.y,null,22,6); b.float(a.x,a.y,'Paint','#ff5fa8'); }
+  else if(a.t==='fire'){
+    if(c) c.pulse=1;
+    for(const [tx,ty] of a.to){ b.flash(a.x,a.y,tx,ty,a.mult?'#ff5fa8':'#ffd75e'); const tc=b.grid[ty]?.[tx]; if(tc) setTimeout(()=>tc.pulse=1,180); if(a.mult) setTimeout(()=>b.float(tx,ty,a.mult,'#ff5fa8'),200); }
+    if(a.pop){ pop+=a.pop; b.float(a.x,a.y,'+'+a.pop,'#ffd75e',a.big); b.burst(a.x,a.y,null,a.big?30:10,a.big?8:5); }
+    if(a.gold){ gold+=a.gold; setTimeout(()=>b.float(a.x,a.y,'+'+a.gold+' vàng','#ffe08a',a.big),a.pop?260:0); }
+    if(a.big){ b.shake=b.cs*.14; }
+  }
+}
+function next(t){
+  if(idx>=items.length){ playing=false; mark(cur.steps.length); b.banner={txt:'Tổng: '+pop+' dân · '+gold+' vàng',col:'#9cf27a',l:1.6}; return; }
+  const a=items[idx];
+  if(a.first){ mark(a.si); if(stepMode && idx>0 && !a._go){ playing=false; return; } }
+  exec(a); idx++;
+  const nx=items[idx];
+  nextAt = t + (a.t==='fire' ? 420 : a.t==='place' ? 520 : 360) + (nx && nx.first ? 900 : 0);
+}
+document.getElementById('play').addEventListener('click',()=>{ load(cur.id,true); playing=true; });
+document.getElementById('step').addEventListener('click',()=>{
+  if(idx>=items.length) load(cur.id,false);
+  stepMode=true; if(items[idx]) items[idx]._go=true; playing=true; nextAt=performance.now();
+});
+function loop(t){
+  if(playing && t>=nextAt) next(t);
+  if(shownP<pop){ shownP+=Math.max(1,Math.ceil((pop-shownP)*.15)); lp.textContent=shownP; }
+  lg.textContent=gold;
+  b.draw(t); requestAnimationFrame(loop);
+}
+new IntersectionObserver((es,o)=>{ if(es[0].isIntersecting && !started){ started=true; load('frontier',true); o.disconnect(); } },{threshold:.3}).observe(cv);
+load('frontier',false);
+requestAnimationFrame(loop);
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1562 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Combolands · Logical Game Space</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <style>
+    :root {
+      --paper: #f5f2eb;
+      --surface: #fff;
+      --ink: #12171d;
+      --muted: #434e59;
+      --wall: #27313d;
+      --rule: #d6d2c8;
+      --blue: #1d4ed8;
+      --green: #0f766e;
+      --amber: #b45309;
+      --red: #be123c;
+      --blue-soft: #e8eefd;
+      --green-soft: #e6f4f1;
+      --amber-soft: #fef3c7;
+      --display: "Space Grotesk", system-ui, sans-serif;
+      --mono: "IBM Plex Mono", Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font: 1rem/1.62 "IBM Plex Sans", system-ui, sans-serif;
+      background: var(--paper);
+      background-image: linear-gradient(90deg, #27313d0a 1px, transparent 1px),
+        linear-gradient(#27313d0a 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    a { color: var(--blue); }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+    .shell {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      max-width: 1480px;
+      min-height: 100vh;
+      margin: auto;
+    }
+    .rail {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      padding: 1.5rem 1.25rem;
+      background: var(--surface);
+      border-right: 2px solid var(--wall);
+    }
+    .brand { display: flex; align-items: center; gap: .75rem; color: inherit; text-decoration: none; }
+    .brand strong { display: block; font: 700 1.1rem var(--display); }
+    .glyph { display: grid; grid-template-columns: repeat(2, 11px); gap: 2px; }
+    .glyph i { height: 11px; border: 1px solid var(--wall); background: var(--blue); }
+    .glyph i:nth-child(2) { background: var(--green); }
+    .glyph i:nth-child(3) { background: var(--amber); }
+    .glyph i:nth-child(4) { background: var(--red); }
+    .meta, figcaption { font: .83rem/1.55 var(--mono); color: var(--muted); }
+    nav { position: relative; display: grid; gap: .15rem; margin-top: 1.2rem; padding-top: .8rem; border-top: 1px solid var(--rule); }
+    nav a { padding: .35rem .55rem; color: var(--muted); text-decoration: none; border-left: 3px solid transparent; }
+    nav a:hover, nav a[aria-current] { background: var(--blue-soft); color: var(--blue); }
+    nav::after {
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 3px;
+      height: var(--current-height, 0px);
+      background: var(--blue);
+      transform: translateY(var(--current-top, 0px));
+      transition: transform .24s ease-out, height .24s ease-out;
+      pointer-events: none;
+      content: "";
+    }
+    main { width: 100%; max-width: 1120px; min-width: 0; margin: auto; padding: 2.25rem 2rem 4rem; }
+    .panel { background: var(--surface); padding: clamp(1rem, 3vw, 2rem); border: 2px solid var(--wall); margin-bottom: 1.5rem; scroll-margin-top: 1rem; }
+    .hero {
+      background-image: linear-gradient(90deg, #27313d0b 1px, transparent 1px),
+        linear-gradient(#27313d0b 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .hero > p { font-size: 1.12rem; }
+    h1, h2, h3 { font-family: var(--display); line-height: 1.12; }
+    h1 { font-size: clamp(2.45rem, 5vw, 4.35rem); letter-spacing: -.055em; max-width: 16ch; margin: .55rem 0; }
+    h2 { font-size: clamp(1.5rem, 3vw, 2.15rem); margin: 0; padding-bottom: .75rem; border-bottom: 1px solid var(--rule); }
+    h3 { margin: 1.25rem 0 .4rem; }
+    p, li { max-width: 76ch; }
+    .chip { display: inline-block; padding: .22rem .55rem; background: var(--amber-soft); border: 1px solid var(--amber); color: #78350f; font: .78rem var(--mono); }
+    .callout { margin: 1rem 0 0; padding: .7rem .9rem; background: var(--green-soft); border-left: 3px solid var(--green); }
+    .callout p { margin: 0; }
+    .evidence { background: var(--amber-soft); border-color: var(--amber); }
+    .table-wrap { overflow-x: auto; margin: 1rem 0; }
+    table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+    th, td { padding: .5rem .65rem; text-align: left; vertical-align: top; border: 1px solid var(--rule); }
+    th { background: #eae5da; }
+    tbody th { background: #f9f8f4; }
+    figure { margin: 1rem 0; }
+    .diagram { overflow-x: auto; padding: .75rem; border: 1px solid var(--rule); background: var(--paper); }
+    .diagram svg, .diagram img { display: block; width: 100%; min-width: 560px; height: auto; margin: auto; }
+    .diagram-label { font: 500 15px system-ui, sans-serif; fill: var(--ink); }
+    .illustration { border: 1px solid var(--rule); background: var(--paper); }
+    .illustration svg, .illustration img { display: block; width: 100%; height: auto; }
+    .illustration-bar { padding: .65rem .85rem; }
+    .gif-controls { padding: .65rem .85rem; border-top: 1px solid var(--rule); }
+    .gif-controls button { padding: .35rem .65rem; border: 1px solid var(--wall); background: var(--surface); color: var(--ink); font: .83rem var(--mono); cursor: pointer; }
+    .gif-controls button:hover { background: var(--blue-soft); }
+    .gif-example [hidden] { display: none; }
+    .soil-tile { fill: #e6f4f1; }
+    .sprout { visibility: hidden; }
+    .gate { fill: var(--green-soft); }
+    .portrait-label { font: 500 19px var(--display); fill: var(--ink); text-anchor: middle; }
+    .portrait-value { font: 500 17px var(--mono); fill: var(--muted); text-anchor: middle; }
+    @media (max-width: 820px) {
+      .shell { display: block; }
+      .rail { position: static; height: auto; padding: 1rem; border-right: 0; border-bottom: 2px solid var(--wall); }
+      nav { display: flex; flex-wrap: wrap; }
+      nav::after { content: none; }
+      nav a[aria-current] { border-left-color: var(--blue); }
+      main { padding: 1rem .75rem 2rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      nav::after { transition: none; }
+    }
+    @media print {
+      .shell { display: block; }
+      .rail { display: none; }
+      main { padding: 0; }
+      .panel { border-width: 1px; }
+      h2 { break-after: avoid; }
+    }
+    .sp-node rect.box { fill: var(--surface); stroke: var(--wall); stroke-width: 1.5; transition: fill .3s, stroke .3s, stroke-width .3s; }
+    .sp-node.base rect.box { fill: var(--green-soft); }
+    .sp-node.outside rect.box { fill: var(--paper); stroke-dasharray: 6 4; }
+    .sp-node.on rect.box { fill: var(--blue-soft); stroke: var(--blue); stroke-width: 3.5; }
+    .sp-title { font: 600 16px var(--display); fill: var(--ink); text-anchor: middle; }
+    .sp-sub { font: 400 12.5px var(--mono); fill: var(--muted); text-anchor: middle; }
+    .sp-edge { fill: none; stroke: #9aa3ad; stroke-width: 1.5; transition: stroke .3s; }
+    .sp-edge.gene { stroke-dasharray: 3 4; }
+    .sp-edge.on { stroke: var(--blue); stroke-width: 3; stroke-dasharray: 9 6; animation: sp-flow .7s linear infinite; }
+    @keyframes sp-flow { to { stroke-dashoffset: -15; } }
+    .sp-bar-bg { fill: var(--rule); }
+    .sp-bar { transition: width .9s ease; }
+    .sp-frame { fill: none; stroke: var(--green); stroke-width: 1.5; stroke-dasharray: 10 6; }
+    .sp-note { font: 500 12.5px var(--mono); fill: var(--muted); }
+    .sp-caption { min-height: 3.2em; margin: 0; padding: .65rem .85rem; border-top: 1px solid var(--rule); }
+    .sp-caption strong { color: var(--blue); }
+    @media (prefers-reduced-motion: reduce) { .sp-edge.on { animation: none; } .sp-bar { transition: none; } }
+    .diagram.mm pre.mermaid { margin: 0; background: none; font: .8rem var(--mono); white-space: pre; }
+    .diagram.mm { overflow: hidden; }
+    .diagram.mm svg { display: block; margin: auto; min-width: 0; width: 100%; height: auto; max-height: 78vh; }
+    .diagram.mm .node rect, .diagram.mm .node polygon { fill: #fff !important; stroke: var(--wall) !important; stroke-width: 1.5px !important; transition: fill .3s, stroke .3s; }
+    .diagram.mm .node.basis rect { fill: var(--green-soft) !important; stroke: var(--green) !important; }
+    .diagram.mm .cluster rect { stroke-dasharray: 10 6; transition: stroke .3s; }
+    .diagram.mm .flowchart-link { stroke: #9aa3ad !important; stroke-width: 1.5px !important; transition: stroke .3s; }
+    .diagram.mm .node.on rect, .diagram.mm .node.on polygon { fill: var(--blue-soft) !important; stroke: var(--blue) !important; stroke-width: 3.5px !important; }
+    .diagram.mm .cluster.on rect { stroke: var(--blue) !important; stroke-width: 2.5px !important; }
+    .diagram.mm .flowchart-link.on { stroke: var(--blue) !important; stroke-width: 3px !important; stroke-dasharray: 9 6 !important; animation: sp-flow .7s linear infinite; }
+    .diagram.mm .nodeLabel, .diagram.mm .node text { font-family: var(--display); }
+    @media (prefers-reduced-motion: reduce) { .diagram.mm .flowchart-link.on { animation: none; } }
+    .space-motion { margin: 0 0 1rem; border: 1px solid var(--rule); background: var(--paper); }
+    .space-motion svg { display: block; width: 100%; height: auto; max-height: 78vh; cursor: pointer; }
+    .space-motion svg:focus-visible, .motion-progress:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    .space-motion .m-num { font: 600 26px var(--display); }
+    .space-motion .m-mono { font: 14px var(--mono); fill: var(--muted); }
+    .space-motion .m-badge { font: 700 17px var(--display); fill: #fff; }
+    .space-motion .m-label { font: 600 18px var(--display); fill: var(--ink); }
+    .space-motion .m-axis { font: 700 22px var(--display); fill: var(--ink); }
+    .space-motion .m-num-s { font: 600 20px var(--mono); fill: var(--ink); }
+    .space-motion .m-phase { font: 700 22px var(--display); }
+    .space-motion .m-stage { font: 700 28px var(--display); fill: var(--ink); }
+    .space-motion .m-cross { font: 700 30px var(--display); fill: var(--red); }
+    .m-panel { font-family: var(--display); color: var(--ink); }
+    .m-panel h4 { margin: 0 0 22px; font: 700 32px/1.15 var(--display); }
+    .m-panel p { margin: 0 0 26px; font: 400 21px/30px var(--display); color: var(--muted); }
+    .m-panel pre { margin: 0; font: 18px/27px var(--mono); color: var(--blue); white-space: pre; }
+    .motion-bar { display: flex; align-items: center; gap: .7rem; padding: .5rem .85rem; border-top: 1px solid var(--rule); }
+    .motion-state::before { content: "❚❚"; font: 700 .7rem var(--mono); color: var(--muted); }
+    .paused .motion-state::before { content: "▶"; }
+    .motion-progress { position: relative; flex: 1; height: 8px; background: var(--rule); cursor: pointer; touch-action: none; }
+    .motion-progress span { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--blue); }
+    .motion-clock { font: .78rem var(--mono); color: var(--muted); min-width: 6.5em; text-align: right; }
+    .space-motion figcaption { padding: .55rem .85rem; border-top: 1px solid var(--rule); }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <a class="brand" href="#overview">
+        <span class="glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span><strong>Combolands</strong><span class="meta">Game design study</span></span>
+      </a>
+      <nav aria-label="On this page">
+        <a href="#overview">Overview</a>
+        <a href="#theory">Logical space</a>
+        <a href="#spaces">All logical spaces</a>
+        <a href="#space-detail">Each space in detail</a>
+        <a href="#week">One week</a>
+        <a href="#chains">Chains, caps and paint</a>
+        <a href="#evidence">Gates and evidence</a>
+        <a href="#game">From sandbox to game</a>
+        <a href="#sources">Source documents</a>
+      </nav>
+    </aside>
+    <main>
+      <section class="panel hero" id="overview" aria-labelledby="title">
+        <span class="chip">Roguelike city builder, paper audit</span>
+        <h1 id="title">Combolands as logical game space</h1>
+        <p>How does one placement per week turn into a chain that clears a rising quota, and what turns a chain sandbox into a game?</p>
+        <p>Combolands, by the studio behind Terra Nil, gives the player one building each week. Buildings trigger their neighbours, triggered buildings score and trigger others, and the island fills up. This page decomposes that game with the Logical Space method, from 72 sourced mechanics to state, actions, operators, gates and the game layer. Every fact comes from secondary sources and is not runtime-verified.</p>
+      </section>
+
+      <section class="panel" id="theory">
+        <h2>01. Define the logical space</h2>
+        <p>The <strong>vocabulary</strong> is what operators read and never change: building types, categories, terrain. <strong>State</strong> is what a save file must hold. <strong>Derived</strong> values are recomputed and never stored. An <strong>operator</strong> reads part of the state and writes a change. The basis sits at the building level: each of the 132 buildings is one row over three fields.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Basis fields">
+          <table>
+            <thead><tr><th scope="col">Field</th><th scope="col">Values</th><th scope="col">Example</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Trigger</th><td>When created; every N weeks; whenever an event happens; passive; when triggered by another building</td><td>Ballista fires every few weeks</td></tr>
+              <tr><th scope="row">Reach</th><td>Adjacent 8, range N, orthogonal only, a direction, along a track, plus a category filter</td><td>Marketplace reaches every Stall in range</td></tr>
+              <tr><th scope="row">Effect</th><td>Score per match, add Mult, transform, create or remove, trigger others, give gold, rerolls or removes</td><td>Barracks scores 10 per rock in range</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout"><p>Finer resolution, such as per-effect scripts, is not something players perceive. Coarser resolution, such as the guild, cannot be placed or triggered. The building is the coarsest unit that still produces every required mechanic.</p></div>
+      </section>
+
+      <section class="panel" id="spaces">
+        <h2>Reference: every logical space</h2>
+        <figure class="sp-explorer">
+          <div class="diagram" tabindex="0" role="region" aria-label="Animated map of all logical spaces">
+            <svg viewBox="0 0 900 450" role="img" aria-labelledby="sp-title sp-desc">
+              <title id="sp-title">Logical spaces of Combolands and how one week flows through them</title>
+              <desc id="sp-desc">Vocabulary and the island grid are fixed bases. Inside one week, an action places a building on the board, the trigger queue runs chains, runs score, the calendar advances and resets caps, and a new hand is drawn. Run tools edit matching and Mult; observation reads the score; meta progress widens the draw pool between runs.</desc>
+              <defs>
+                <marker id="sp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#27313d"/></marker>
+              </defs>
+              <rect class="sp-frame" x="232" y="26" width="646" height="258"/>
+              <text class="sp-note" x="878" y="18" text-anchor="end">One week: authoritative state</text>
+              <text class="sp-note" x="20" y="40">Fixed bases</text>
+              <text class="sp-note" x="20" y="350">Outside the week: edit, read or unlock</text>
+              <g marker-end="url(#sp-arrow)">
+                <path id="sp-e-GB" class="sp-edge" d="M190 78C300 8 480 8 555 38"/>
+                <path id="sp-e-VQ" class="sp-edge gene" d="M190 222C400 150 620 140 690 98"/>
+                <path id="sp-e-AB" class="sp-edge" d="M420 75H470"/>
+                <path id="sp-e-BQ" class="sp-edge" d="M640 75H690"/>
+                <path id="sp-e-QS" class="sp-edge" d="M775 110V190"/>
+                <path id="sp-e-SC" class="sp-edge" d="M690 225H640"/>
+                <path id="sp-e-CH" class="sp-edge" d="M470 225H420"/>
+                <path id="sp-e-HA" class="sp-edge" d="M335 190V110"/>
+                <path id="sp-e-SY" class="sp-edge" d="M800 260V360"/>
+                <path id="sp-e-RQ" class="sp-edge gene" d="M555 360C555 320 700 300 760 262"/>
+                <path id="sp-e-MH" class="sp-edge gene" d="M335 360V262"/>
+              </g>
+              <text class="sp-note" x="568" y="330">edits match and Mult</text>
+              <g id="sp-G" class="sp-node base"><rect class="box" x="20" y="60" width="170" height="70"/><text class="sp-title" x="105" y="88">Island grid</text><text class="sp-sub" x="105" y="110">terrain, adjacency 8</text></g>
+              <g id="sp-V" class="sp-node base"><rect class="box" x="20" y="190" width="170" height="70"/><text class="sp-title" x="105" y="218">Vocabulary</text><text class="sp-sub" x="105" y="240">132 types, categories</text></g>
+              <g id="sp-A" class="sp-node"><rect class="box" x="250" y="40" width="170" height="70"/><text class="sp-title" x="335" y="68">Action</text><text class="sp-sub" x="335" y="90">place one card</text></g>
+              <g id="sp-B" class="sp-node"><rect class="box" x="470" y="40" width="170" height="70"/><text class="sp-title" x="555" y="64">Board</text><text class="sp-sub" x="555" y="83">cells filled</text><rect class="sp-bar-bg" x="485" y="92" width="140" height="8"/><rect id="sp-fill" class="sp-bar" x="485" y="92" width="35" height="8" fill="#0f766e"/></g>
+              <g id="sp-Q" class="sp-node"><rect class="box" x="690" y="40" width="170" height="70"/><text class="sp-title" x="775" y="68">Trigger queue</text><text class="sp-sub" x="775" y="90" id="sp-runs">runs 0, cap 10 each</text></g>
+              <g id="sp-S" class="sp-node"><rect class="box" x="690" y="190" width="170" height="70"/><text class="sp-title" x="775" y="214">Score and gold</text><text class="sp-sub" x="775" y="233">quota progress</text><rect class="sp-bar-bg" x="705" y="242" width="140" height="8"/><rect id="sp-quota" class="sp-bar" x="705" y="242" width="28" height="8" fill="#1d4ed8"/></g>
+              <g id="sp-C" class="sp-node"><rect class="box" x="470" y="190" width="170" height="70"/><text class="sp-title" x="555" y="218">Calendar</text><text class="sp-sub" x="555" y="240" id="sp-week">week 3 of 8</text></g>
+              <g id="sp-H" class="sp-node"><rect class="box" x="250" y="190" width="170" height="70"/><text class="sp-title" x="335" y="218">Hand</text><text class="sp-sub" x="335" y="240">3 cards, 2 guilds</text></g>
+              <g id="sp-M" class="sp-node outside"><rect class="box" x="250" y="360" width="170" height="70"/><text class="sp-title" x="335" y="388">Meta progress</text><text class="sp-sub" x="335" y="410">guild XP, unlocks</text></g>
+              <g id="sp-R" class="sp-node outside"><rect class="box" x="470" y="360" width="170" height="70"/><text class="sp-title" x="555" y="388">Run tools</text><text class="sp-sub" x="555" y="410">paint, heirlooms</text></g>
+              <g id="sp-Y" class="sp-node outside"><rect class="box" x="715" y="360" width="170" height="70"/><text class="sp-title" x="800" y="388">Observation Y</text><text class="sp-sub" x="800" y="410">count-up, icons</text></g>
+            </svg>
+          </div>
+          <p class="sp-caption" aria-live="polite"></p>
+          <div class="gif-controls">
+            <button type="button" data-sp="prev" aria-label="Previous step">◀ Prev</button>
+            <button type="button" data-sp="play">Pause</button>
+            <button type="button" data-sp="next" aria-label="Next step">Next ▶</button>
+            <span class="meta" data-sp="count"></span>
+          </div>
+          <figcaption>Animated walk through one week. Blue marks the active space and the flow it reads or writes; the bars show the island filling and the score closing on the quota. Dotted arrows edit configuration, not state flow.</figcaption>
+        </figure>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="All logical spaces">
+          <table>
+            <thead><tr><th scope="col">Space</th><th scope="col">Contents</th><th scope="col">Class</th><th scope="col">Changed by</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" colspan="4">Inside a run</th></tr>
+              <tr><th scope="row">Island grid</th><td>Terrain per cell: land, water, rock, forest, flowers, walls, rails, plots</td><td>State X-1</td><td>Create and remove effects, potions</td></tr>
+              <tr><th scope="row">Board</th><td>Building per cell, paint mark, upgrades, timers</td><td>State X-2 to X-5</td><td>Placement, transform, remove, paint</td></tr>
+              <tr><th scope="row">Trigger queue</th><td>Runs used this week per building, capped at 10 by default</td><td>State X-6, transient</td><td>Each run; reset each week</td></tr>
+              <tr><th scope="row">Score and gold</th><td>Population score, may go negative; gold</td><td>State X-7, X-8</td><td>Runs, discards, shop</td></tr>
+              <tr><th scope="row">Calendar</th><td>Week, milestone, extra-week pool</td><td>State X-9, X-10</td><td>Week end, milestone check</td></tr>
+              <tr><th scope="row">Hand</th><td>3 cards from 2 guilds plus Neutral; pool and seed</td><td>State X-14, X-15</td><td>Draw, reroll</td></tr>
+              <tr><th scope="row">Run tools</th><td>Rerolls, removes, consumables, heirlooms, councillor votes</td><td>State X-11 to X-13</td><td>Shop, quests, buildings</td></tr>
+              <tr><th scope="row" colspan="4">Never stored</th></tr>
+              <tr><th scope="row">Derived</th><td>Mult, effective categories, trigger graph, quota, Milestone Score, enchantment</td><td>Derived</td><td>Recomputed from state</td></tr>
+              <tr><th scope="row">Observation Y</th><td>Count-up, dropping icons, tooltips, Compendium</td><td>Read only</td><td>Never writes state</td></tr>
+              <tr><th scope="row" colspan="4">Across runs</th></tr>
+              <tr><th scope="row">Meta progress</th><td>Guild levels and XP, unlocks, lifetime counters, best rank per pair</td><td>State X-18 to X-21</td><td>Run end, also on a loss</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="space-detail">
+        <h2>Inside each logical space</h2>
+        <p>One animation and one diagram per space. Each diagram has three columns: what writes the space, its own coordinates (green, the basis), and what reads it or follows from it. Source: <a href="03-basis-state-action-operators.md">basis, state, action, operators</a>. Diagrams render with Mermaid loaded from a CDN; offline, the Mermaid source shows instead.</p>
+
+        <h3>Island grid: terrain and adjacency</h3>
+        <figure class="space-motion" id="motion-grid">
+          <svg viewBox="0 0 960 540" role="img" tabindex="0" aria-labelledby="motion-grid-cap"><rect width="960" height="540" fill="#f5f2eb"/></svg>
+          <div class="motion-bar">
+            <span class="motion-state" aria-hidden="true"></span>
+            <div class="motion-progress" role="slider" tabindex="0" aria-label="Animation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+            <span class="motion-clock">0:00 / 0:00</span>
+          </div>
+          <figcaption id="motion-grid-cap">Illustration: terrain fills a 7 by 5 island; one cell shows its 8 adjacent cells, then its 4 orthogonal cells, then range 2; a rail joins two distant cells. Values are illustrative.</figcaption>
+        </figure>
+<div class="diagram mm" tabindex="0" role="region" aria-label="Island grid space diagram"><pre class="mermaid">
+flowchart LR
+    subgraph IN["Written by"]
+        direction TB
+        n1["Island generator at run start"]
+        n2["Potions change the map"]
+        n1 ~~~ n2
+        n3["Create and remove effects add or clear terrain"]
+        n2 ~~~ n3
+    end
+    subgraph SP["Island grid: basis"]
+        direction TB
+        n4["Terrain per cell: land, water, rock, forest, flowers, plots"]:::basis
+        n5["Adjacent means 8 cells, range 1 means 4"]:::basis
+        n4 ~~~ n5
+        n6["Range N tile counts: 2 is 20, 3 is 36"]:::basis
+        n5 ~~~ n6
+        n7["Walls and rails connect orthogonally"]:::basis
+        n6 ~~~ n7
+    end
+    subgraph OUT["Read by and produces"]
+        direction TB
+        n8["Reach of every building"]
+        n9["Maritime needs water"]
+        n8 ~~~ n9
+        n10["Wall rings give enclosed tiles plus 3 Mult"]
+        n9 ~~~ n10
+        n11["Rails and portals extend adjacency"]
+        n10 ~~~ n11
+    end
+    IN --> SP
+    SP --> OUT
+    classDef basis fill:#e6f4f1,stroke:#0f766e
+</pre></div>
+
+        <h3>Board: what stands on each cell</h3>
+        <figure class="space-motion" id="motion-board">
+          <svg viewBox="0 0 960 540" role="img" tabindex="0" aria-labelledby="motion-board-cap"><rect width="960" height="540" fill="#f5f2eb"/></svg>
+          <div class="motion-bar">
+            <span class="motion-state" aria-hidden="true"></span>
+            <div class="motion-progress" role="slider" tabindex="0" aria-label="Animation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+            <span class="motion-clock">0:00 / 0:00</span>
+          </div>
+          <figcaption id="motion-board-cap">Illustration: a Fountain is placed on a plot; its timer counts down; it becomes a House, then a Residence when Town Hall links it; Rainbow paint marks a Stall. Values are illustrative.</figcaption>
+        </figure>
+<div class="diagram mm" tabindex="0" role="region" aria-label="Board space diagram"><pre class="mermaid">
+flowchart LR
+    subgraph IN["Written by"]
+        direction TB
+        n1["Placement, one per week"]
+        n2["Transform effects"]
+        n1 ~~~ n2
+        n3["Create and remove effects"]
+        n2 ~~~ n3
+        n4["Paint and upgrades from items"]
+        n3 ~~~ n4
+    end
+    subgraph SP["Board: basis"]
+        direction TB
+        n5["Building type per cell"]:::basis
+        n6["Paint mark: none, ghost target, rainbow"]:::basis
+        n5 ~~~ n6
+        n7["Upgrade flags"]:::basis
+        n6 ~~~ n7
+        n8["Timers for timed triggers and growth"]:::basis
+        n7 ~~~ n8
+    end
+    subgraph OUT["Read by and produces"]
+        direction TB
+        n9["Trigger graph, derived each run"]
+        n10["Effective categories, derived"]
+        n9 ~~~ n10
+        n11["Duplicate range check on placement"]
+        n10 ~~~ n11
+    end
+    IN --> SP
+    SP --> OUT
+    classDef basis fill:#e6f4f1,stroke:#0f766e
+</pre></div>
+
+        <h3>Trigger queue: order and caps</h3>
+        <figure class="space-motion" id="motion-queue">
+          <svg viewBox="0 0 960 540" role="img" tabindex="0" aria-labelledby="motion-queue-cap"><rect width="960" height="540" fill="#f5f2eb"/></svg>
+          <div class="motion-bar">
+            <span class="motion-state" aria-hidden="true"></span>
+            <div class="motion-progress" role="slider" tabindex="0" aria-label="Animation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+            <span class="motion-clock">0:00 / 0:00</span>
+          </div>
+          <figcaption id="motion-queue-cap">Illustration: due buildings sort into five priority tiers; order inside a tier shuffles; entries stack and the newest pops first; a run counter climbs to its cap. Values are illustrative.</figcaption>
+        </figure>
+<div class="diagram mm" tabindex="0" role="region" aria-label="Trigger queue space diagram"><pre class="mermaid">
+flowchart LR
+    subgraph IN["Written by"]
+        direction TB
+        n1["On-create of buildings placed this week"]
+        n2["Heirlooms"]
+        n1 ~~~ n2
+        n3["Due buildings by priority tier"]
+        n2 ~~~ n3
+        n4["Runs that trigger other buildings"]
+        n3 ~~~ n4
+    end
+    subgraph SP["Trigger queue: basis"]
+        direction TB
+        n5["Last-in, first-out queue"]:::basis
+        n6["Runs used this week per building"]:::basis
+        n5 ~~~ n6
+        n7["Cap per type: 10 by default, some 1 or 3"]:::basis
+        n6 ~~~ n7
+    end
+    subgraph OUT["Read by and produces"]
+        direction TB
+        n8["Order in which runs score"]
+        n9["Termination of every week"]
+        n8 ~~~ n9
+        n10["Caps reset at week end"]
+        n9 ~~~ n10
+    end
+    IN --> SP
+    SP --> OUT
+    classDef basis fill:#e6f4f1,stroke:#0f766e
+</pre></div>
+
+        <h3>Score and gold: what a run produces</h3>
+        <figure class="space-motion" id="motion-score">
+          <svg viewBox="0 0 960 540" role="img" tabindex="0" aria-labelledby="motion-score-cap"><rect width="960" height="540" fill="#f5f2eb"/></svg>
+          <div class="motion-bar">
+            <span class="motion-state" aria-hidden="true"></span>
+            <div class="motion-progress" role="slider" tabindex="0" aria-label="Animation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+            <span class="motion-clock">0:00 / 0:00</span>
+          </div>
+          <figcaption id="motion-score-cap">Illustration: Mult sources stack additively from 1 to 4; a Stall effect of 10 becomes 40; a Bandit Camp subtracts 150; gold rises from a discard and a Gold Pan. Values are illustrative.</figcaption>
+        </figure>
+<div class="diagram mm" tabindex="0" role="region" aria-label="Score and gold space diagram"><pre class="mermaid">
+flowchart LR
+    subgraph IN["Written by"]
+        direction TB
+        n1["Each run scores round of effects times Mult"]
+        n2["Discarding the hand pays 1 gold"]
+        n1 ~~~ n2
+        n3["Enchantment multiplies the week total"]
+        n2 ~~~ n3
+    end
+    subgraph SP["Score and gold: basis"]
+        direction TB
+        n4["Population score, may go negative"]:::basis
+        n5["Gold, never below zero"]:::basis
+        n4 ~~~ n5
+    end
+    subgraph OUT["Read by and produces"]
+        direction TB
+        n6["Quota check per milestone"]
+        n7["Shop purchases and refresh"]
+        n6 ~~~ n7
+        n8["Bribe through Spymaster"]
+        n7 ~~~ n8
+    end
+    IN --> SP
+    SP --> OUT
+    classDef basis fill:#e6f4f1,stroke:#0f766e
+</pre></div>
+
+        <h3>Calendar: weeks, milestones and extra weeks</h3>
+        <figure class="space-motion" id="motion-calendar">
+          <svg viewBox="0 0 960 540" role="img" tabindex="0" aria-labelledby="motion-calendar-cap"><rect width="960" height="540" fill="#f5f2eb"/></svg>
+          <div class="motion-bar">
+            <span class="motion-state" aria-hidden="true"></span>
+            <div class="motion-progress" role="slider" tabindex="0" aria-label="Animation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+            <span class="motion-clock">0:00 / 0:00</span>
+          </div>
+          <figcaption id="motion-calendar-cap">Illustration: eight week ticks fill while score climbs toward the quota line; one milestone misses and spends an extra week from the pool; the next milestone raises the quota. Values are illustrative.</figcaption>
+        </figure>
+<div class="diagram mm" tabindex="0" role="region" aria-label="Calendar space diagram"><pre class="mermaid">
+flowchart LR
+    subgraph IN["Written by"]
+        direction TB
+        n1["Week end advances the calendar"]
+        n2["Milestone check at week 8 or quota met"]
+        n1 ~~~ n2
+        n3["Early completion ends the milestone"]
+        n2 ~~~ n3
+    end
+    subgraph SP["Calendar: basis"]
+        direction TB
+        n4["Week in milestone, 1 to 8"]:::basis
+        n5["Milestone index, 1 to 10"]:::basis
+        n4 ~~~ n5
+        n6["Extra-week pool for the run"]:::basis
+        n5 ~~~ n6
+    end
+    subgraph OUT["Read by and produces"]
+        direction TB
+        n7["Quota of the current milestone"]
+        n8["Run end, win or loss"]
+        n7 ~~~ n8
+        n9["Councillor quests from milestone 2"]
+        n8 ~~~ n9
+    end
+    IN --> SP
+    SP --> OUT
+    classDef basis fill:#e6f4f1,stroke:#0f766e
+</pre></div>
+
+        <h3>Hand: the only regular choice</h3>
+        <figure class="space-motion" id="motion-hand">
+          <svg viewBox="0 0 960 540" role="img" tabindex="0" aria-labelledby="motion-hand-cap"><rect width="960" height="540" fill="#f5f2eb"/></svg>
+          <div class="motion-bar">
+            <span class="motion-state" aria-hidden="true"></span>
+            <div class="motion-progress" role="slider" tabindex="0" aria-label="Animation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+            <span class="motion-clock">0:00 / 0:00</span>
+          </div>
+          <figcaption id="motion-hand-cap">Illustration: two guild piles and the Neutral pile merge into one pool; three cards are dealt; a reroll swaps all three; one card is chosen. Values are illustrative.</figcaption>
+        </figure>
+<div class="diagram mm" tabindex="0" role="region" aria-label="Hand space diagram"><pre class="mermaid">
+flowchart LR
+    subgraph IN["Written by"]
+        direction TB
+        n1["Draw from the pool each week"]
+        n2["Reroll replaces the hand"]
+        n1 ~~~ n2
+        n3["Discard empties it for gold"]
+        n2 ~~~ n3
+    end
+    subgraph SP["Hand: basis"]
+        direction TB
+        n4["Three cards"]:::basis
+        n5["Pool: two chosen guilds plus Neutral"]:::basis
+        n4 ~~~ n5
+        n6["Random seed"]:::basis
+        n5 ~~~ n6
+    end
+    subgraph OUT["Read by and produces"]
+        direction TB
+        n7["Placement options this week"]
+        n8["Guild pair chosen before the run"]
+        n7 ~~~ n8
+    end
+    IN --> SP
+    SP --> OUT
+    classDef basis fill:#e6f4f1,stroke:#0f766e
+</pre></div>
+
+        <h3>Run tools: stocks that edit the rules</h3>
+        <figure class="space-motion" id="motion-tools">
+          <svg viewBox="0 0 960 540" role="img" tabindex="0" aria-labelledby="motion-tools-cap"><rect width="960" height="540" fill="#f5f2eb"/></svg>
+          <div class="motion-bar">
+            <span class="motion-state" aria-hidden="true"></span>
+            <div class="motion-progress" role="slider" tabindex="0" aria-label="Animation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+            <span class="motion-clock">0:00 / 0:00</span>
+          </div>
+          <figcaption id="motion-tools-cap">Illustration: three consumable slots fill with paint, a potion and a blueprint; one councillor gains votes and the Mult bonus climbs 0.25, 0.5, 1.0, 1.5, 2.25, 3.25, 4.5. Values are illustrative.</figcaption>
+        </figure>
+<div class="diagram mm" tabindex="0" role="region" aria-label="Run tools space diagram"><pre class="mermaid">
+flowchart LR
+    subgraph IN["Written by"]
+        direction TB
+        n1["Shop between milestones"]
+        n2["Councillor quests"]
+        n1 ~~~ n2
+        n3["Buildings that grant rerolls and removes"]
+        n2 ~~~ n3
+    end
+    subgraph SP["Run tools: basis"]
+        direction TB
+        n4["Rerolls and removes"]:::basis
+        n5["Consumable slots, 3 at start"]:::basis
+        n4 ~~~ n5
+        n6["Heirlooms held"]:::basis
+        n5 ~~~ n6
+        n7["Votes per councillor, cap 7 for the draw"]:::basis
+        n6 ~~~ n7
+    end
+    subgraph OUT["Read by and produces"]
+        direction TB
+        n8["Effective categories through paint and perks"]
+        n9["Mult through votes"]
+        n8 ~~~ n9
+        n10["Extra actions: reroll, remove, Philtre"]
+        n9 ~~~ n10
+    end
+    IN --> SP
+    SP --> OUT
+    classDef basis fill:#e6f4f1,stroke:#0f766e
+</pre></div>
+
+        <h3>Derived values: never stored</h3>
+        <figure class="space-motion" id="motion-derived">
+          <svg viewBox="0 0 960 540" role="img" tabindex="0" aria-labelledby="motion-derived-cap"><rect width="960" height="540" fill="#f5f2eb"/></svg>
+          <div class="motion-bar">
+            <span class="motion-state" aria-hidden="true"></span>
+            <div class="motion-progress" role="slider" tabindex="0" aria-label="Animation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+            <span class="motion-clock">0:00 / 0:00</span>
+          </div>
+          <figcaption id="motion-derived-cap">Illustration: Mult of one building is rebuilt from its sources each time; the trigger graph redraws when one building is removed. Values are illustrative.</figcaption>
+        </figure>
+<div class="diagram mm" tabindex="0" role="region" aria-label="Derived values space diagram"><pre class="mermaid">
+flowchart LR
+    subgraph IN["Written by"]
+        direction TB
+        n1["Board layout"]
+        n2["Paint marks and upgrades"]
+        n1 ~~~ n2
+        n3["Votes and heirlooms"]
+        n2 ~~~ n3
+    end
+    subgraph SP["Derived values: basis"]
+        direction TB
+        n4["Mult per building"]:::basis
+        n5["Effective categories"]:::basis
+        n4 ~~~ n5
+        n6["Trigger graph"]:::basis
+        n5 ~~~ n6
+        n7["Quota and Milestone Score"]:::basis
+        n6 ~~~ n7
+    end
+    subgraph OUT["Read by and produces"]
+        direction TB
+        n8["Every run reads them"]
+        n9["Recomputed, so saves stay small"]
+        n8 ~~~ n9
+    end
+    IN --> SP
+    SP --> OUT
+    classDef basis fill:#e6f4f1,stroke:#0f766e
+</pre></div>
+
+        <h3>Observation Y: what the player sees</h3>
+        <figure class="space-motion" id="motion-observation">
+          <svg viewBox="0 0 960 540" role="img" tabindex="0" aria-labelledby="motion-observation-cap"><rect width="960" height="540" fill="#f5f2eb"/></svg>
+          <div class="motion-bar">
+            <span class="motion-state" aria-hidden="true"></span>
+            <div class="motion-progress" role="slider" tabindex="0" aria-label="Animation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+            <span class="motion-clock">0:00 / 0:00</span>
+          </div>
+          <figcaption id="motion-observation-cap">Illustration: the score counts up while building icons drop onto it; three hidden layers stay dashed: reach, order and caps. Values are illustrative.</figcaption>
+        </figure>
+<div class="diagram mm" tabindex="0" role="region" aria-label="Observation Y space diagram"><pre class="mermaid">
+flowchart LR
+    subgraph IN["Written by"]
+        direction TB
+        n1["Score and gold after each run"]
+        n2["Chain events"]
+        n1 ~~~ n2
+    end
+    subgraph SP["Observation Y: basis"]
+        direction TB
+        n3["Score count-up with ticking"]:::basis
+        n4["Icons drop onto the counter on big chains"]:::basis
+        n3 ~~~ n4
+        n5["Tooltips and Compendium"]:::basis
+        n4 ~~~ n5
+    end
+    subgraph OUT["Read by and produces"]
+        direction TB
+        n6["Player mental model"]
+        n7["Not shown: reach preview, trigger order, cap state"]
+        n6 ~~~ n7
+    end
+    IN --> SP
+    SP --> OUT
+    classDef basis fill:#e6f4f1,stroke:#0f766e
+</pre></div>
+
+        <h3>Meta progress: between runs</h3>
+        <figure class="space-motion" id="motion-meta">
+          <svg viewBox="0 0 960 540" role="img" tabindex="0" aria-labelledby="motion-meta-cap"><rect width="960" height="540" fill="#f5f2eb"/></svg>
+          <div class="motion-bar">
+            <span class="motion-state" aria-hidden="true"></span>
+            <div class="motion-progress" role="slider" tabindex="0" aria-label="Animation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+            <span class="motion-clock">0:00 / 0:00</span>
+          </div>
+          <figcaption id="motion-meta-cap">Illustration: a lost run still fills two guild XP bars; a level unlocks a building; the 21-cell pair board marks one more win. Values are illustrative.</figcaption>
+        </figure>
+<div class="diagram mm" tabindex="0" role="region" aria-label="Meta progress space diagram"><pre class="mermaid">
+flowchart LR
+    subgraph IN["Written by"]
+        direction TB
+        n1["Run end, also on a loss"]
+        n2["Lifetime counters: gold, buildings, heirlooms, consumables"]
+        n1 ~~~ n2
+    end
+    subgraph SP["Meta progress: basis"]
+        direction TB
+        n3["Guild levels and XP, Neutral level"]:::basis
+        n4["Unlocked guilds, buildings, heirlooms, councillors"]:::basis
+        n3 ~~~ n4
+        n5["Best rank per guild pair"]:::basis
+        n4 ~~~ n5
+    end
+    subgraph OUT["Read by and produces"]
+        direction TB
+        n6["Wider draw pool"]
+        n7["Shop and council unlock"]
+        n6 ~~~ n7
+        n8["Secret guilds"]
+        n7 ~~~ n8
+    end
+    IN --> SP
+    SP --> OUT
+    classDef basis fill:#e6f4f1,stroke:#0f766e
+</pre></div>
+      </section>
+
+      <section class="panel" id="week">
+        <h2>02. Follow one week</h2>
+        <p>A week is one decision followed by a cascade the player only watches. The order matters: buildings placed this week resolve first, then heirlooms, then due buildings in five priority tiers. Every chain runs through one last-in, first-out queue.</p>
+        <figure class="space-motion" id="motion-week">
+          <svg viewBox="0 0 960 540" role="img" tabindex="0" aria-labelledby="motion-week-title motion-week-cap">
+            <title id="motion-week-title">One week, animated</title>
+            <defs>
+              <marker id="m-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#1d4ed8"/></marker>
+              <marker id="m-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#b45309"/></marker>
+              <marker id="m-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#0f766e"/></marker>
+            </defs>
+            <rect width="960" height="540" fill="#f5f2eb"/>
+          </svg>
+          <div class="motion-bar">
+            <span class="motion-state" aria-hidden="true"></span>
+            <div class="motion-progress" role="slider" tabindex="0" aria-label="Animation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+            <span class="motion-clock">0:00 / 0:00</span>
+          </div>
+          <figcaption id="motion-week-cap">Illustration: a hand of three appears; a Marketplace is placed between two Stalls; it pushes both Stalls onto the queue and the newest runs first; each Stall scores and fires the Bank; the week total is multiplied by the enchantment; the calendar advances and caps reset. Values are illustrative.</figcaption>
+        </figure>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Week operator chain">
+          <table>
+            <thead><tr><th scope="col">Order</th><th scope="col">Operator</th><th scope="col">Reads</th><th scope="col">Writes</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><th scope="row">Apply action</th><td>Hand, chosen cell</td><td>Board, gold, item stocks</td></tr>
+              <tr><td>2</td><th scope="row">On-create</th><td>Buildings placed this week</td><td>Trigger queue</td></tr>
+              <tr><td>3</td><th scope="row">Heirlooms</th><td>Heirlooms held</td><td>Queue, score, gold</td></tr>
+              <tr><td>4</td><th scope="row">End of week</th><td>Timers, priority tier, seed</td><td>Queue; random order inside a tier</td></tr>
+              <tr><td>5</td><th scope="row">Run newest entry</th><td>Cap, reach, effective categories</td><td>Score, gold, board, queue, runs used</td></tr>
+              <tr><td>6</td><th scope="row">Enchant</th><td>Enchantment</td><td>Score; enchantment falls 0.1 to a floor of 1</td></tr>
+              <tr><td>7</td><th scope="row">Advance calendar</th><td>Timers, week</td><td>Week +1, timers −1, runs used reset</td></tr>
+              <tr><td>8</td><th scope="row">Milestone check</th><td>Score, week, quota, extra weeks</td><td>Milestone, extra weeks, run end</td></tr>
+              <tr><td>9</td><th scope="row">Draw hand</th><td>Pool, seed</td><td>Hand</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout"><p>Score per run is round(sum of effects × Mult). Mult starts at 1 and every source is added, so a +3 wall gives ×4. Only the week total is multiplied again, by the enchantment. The imported summary page multiplied Mult sources together; the rules guides say they add.</p></div>
+      </section>
+
+      <section class="panel" id="chains">
+        <h2>03. Chains, caps and paint</h2>
+        <p>Single links are written content: a Marketplace triggers Stalls. The emergent claim is the length of the chain a grown layout produces, which nobody writes down. Two rules shape it. A per-building weekly cap makes every loop end. Paint edits the category a building looks for, so one item can open a link that did not exist.</p>
+        <figure class="space-motion" id="motion-chain">
+          <svg viewBox="0 0 960 540" role="img" tabindex="0" aria-labelledby="motion-chain-title motion-chain-cap">
+            <title id="motion-chain-title">Loop to the cap, then paint opens a new link</title>
+            <rect width="960" height="540" fill="#f5f2eb"/>
+          </svg>
+          <div class="motion-bar">
+            <span class="motion-state" aria-hidden="true"></span>
+            <div class="motion-progress" role="slider" tabindex="0" aria-label="Animation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+            <span class="motion-clock">0:00 / 0:00</span>
+          </div>
+          <figcaption id="motion-chain-cap">Illustration: Grove, Bank and Post Office trigger each other in a loop; each lap adds a run to every counter until the cap of 10 stops the loop. Then a Marketplace cannot see a Gold Pan, because Gold Pan is not a Stall; Ghost Paint changes what the Marketplace searches for, and the link opens.</figcaption>
+        </figure>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Interaction terms">
+          <table>
+            <thead><tr><th scope="col">Term</th><th scope="col">Why it is nonlinear</th><th scope="col">Loop it closes</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Score × Mult</th><td>Product of quantities fed by different buildings</td><td>Wall layout times chain count</td></tr>
+              <tr><th scope="row">Trigger inside a run</th><td>One run's output is the next run's input</td><td>The cascade, until caps stop it</td></tr>
+              <tr><th scope="row">Create or remove inside a run</th><td>Changes the board, so future matches change</td><td>Forester plants, Woodcutter cuts, removal fires, Forester refills</td></tr>
+              <tr><th scope="row">Transform</th><td>Changes type, so reach and categories change</td><td>Fountain, House, Residence, then Town Hall links</td></tr>
+              <tr><th scope="row">Paint inside match</th><td>Edits rule data a fixed matcher reads</td><td>Gold buys paint, paint opens links, links make gold</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout evidence"><p>Termination holds on paper: runs per week are at most the sum of caps plus Philtre uses. Two holes stay open. Removing and rebuilding a building resets its cap, and the order inside a priority tier is random, so a layout can score differently from week to week without the player seeing why.</p></div>
+      </section>
+
+      <section class="panel" id="evidence">
+        <h2>04. Test the space</h2>
+        <p>Gates P2 to P4 run on paper. P5 to P7 need a simulator or players; their thresholds are written down before any run, so a result explained afterwards cannot count as evidence.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Gate status">
+          <table>
+            <thead><tr><th scope="col">Gate</th><th scope="col">Question</th><th scope="col">Status</th><th scope="col">Finding or pre-registered threshold</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">P2 independence</th><td>Is any state variable derivable?</td><td>Passed on paper</td><td>Enchantment moved to derived unless an item can raise it</td></tr>
+              <tr><th scope="row">P3 completeness</th><td>Does every requirement have a witness?</td><td>Passed on paper</td><td>12 of 12 covered; two rely on rules guides only</td></tr>
+              <tr><th scope="row">P4 operator algebra</th><td>Order, conflicts, invariants</td><td>Passed on paper</td><td>Mult sources commute; termination bounded; in-tier order random</td></tr>
+              <tr><th scope="row">P5 emergence</th><td>Does placement skill lengthen chains?</td><td>PENDING</td><td>Best cell median cascade at least 3 × a random cell, milestones 4 to 6</td></tr>
+              <tr><th scope="row">P6 quality</th><td>Is there a dominant engine?</td><td>PENDING</td><td>Fails if one engine class wins 70% of strong runs in a pair</td></tr>
+              <tr><th scope="row">P7 player</th><td>Can players predict and explain chains?</td><td>PENDING</td><td>60% of placements predict one firing building; no reach preview today</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="game">
+        <h2>05. From sandbox to playable design</h2>
+        <p>Strip Combolands to a grid, building types and the trigger queue, and you get a chain sandbox with no wrong move. Sixteen game-layer elements sit on top. Thirteen restrict, gate or soften. Only three add rules during a run.</p>
+        <figure>
+          <div class="diagram" tabindex="0" role="region" aria-label="Scrollable loop diagram">
+            <svg viewBox="0 0 770 335" role="img" aria-labelledby="loop-title loop-description">
+              <title id="loop-title">Core, run and meta loops</title>
+              <desc id="loop-description">The core week loop draws a hand, places one building, resolves the chain and produces score and gold. Score feeds the run loop's quota check, which opens the shop and council; their tools return into the chain. The meta loop turns run results into guild XP, which widens the hand's pool.</desc>
+              <defs>
+                <marker id="loop-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M0 0 10 5 0 10Z" fill="#27313d"/>
+                </marker>
+              </defs>
+              <g fill="none" stroke="#27313d" stroke-width="1.5" marker-end="url(#loop-arrow)">
+                <path d="M164 50H204"/>
+                <path d="M356 50H396"/>
+                <path d="M548 50H588"/>
+                <path d="M664 80V150"/>
+                <path d="M588 180H548"/>
+                <path d="M472 150V80" stroke-dasharray="6 4"/>
+                <path d="M396 180H356"/>
+                <path d="M280 210V260"/>
+                <path d="M204 290H88V80" stroke-dasharray="6 4"/>
+              </g>
+              <g stroke="#27313d" stroke-width="1.5">
+                <rect x="12" y="20" width="152" height="60" fill="#e8eefd"/>
+                <rect x="204" y="20" width="152" height="60" fill="#e8eefd"/>
+                <rect x="396" y="20" width="152" height="60" fill="#e8eefd"/>
+                <rect x="588" y="20" width="152" height="60" fill="#e8eefd"/>
+                <rect x="588" y="150" width="152" height="60" fill="#e6f4f1"/>
+                <rect x="396" y="150" width="152" height="60" fill="#e6f4f1"/>
+                <rect x="204" y="150" width="152" height="60" fill="#e6f4f1"/>
+                <rect x="204" y="260" width="152" height="60" fill="#fef3c7"/>
+              </g>
+              <g class="diagram-label" text-anchor="middle">
+                <text x="88" y="46">Hand of 3<tspan x="88" dy="18">two guilds</tspan></text>
+                <text x="280" y="46">Place one<tspan x="280" dy="18">building</tspan></text>
+                <text x="472" y="46">Chain resolves<tspan x="472" dy="18">queue and caps</tspan></text>
+                <text x="664" y="46">Score and gold<tspan x="664" dy="18">this week</tspan></text>
+                <text x="664" y="176">Quota check<tspan x="664" dy="18">per milestone</tspan></text>
+                <text x="472" y="176">Shop and council<tspan x="472" dy="18">paint, heirlooms</tspan></text>
+                <text x="280" y="176">Run ends<tspan x="280" dy="18">win or loss</tspan></text>
+                <text x="280" y="286">Guild XP<tspan x="280" dy="18">and unlocks</tspan></text>
+                <rect x="402" y="105" width="140" height="20" fill="#f5f2eb"/>
+                <text x="472" y="120">edits the chain</text>
+                <rect x="96" y="270" width="96" height="20" fill="#f5f2eb"/>
+                <text x="144" y="285">wider pool</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption>Blue: core week loop. Green: run loop across milestones. Amber: meta loop across runs. Dashed arrows are the two places one loop edits another: tools change matching and Mult, unlocks change the draw pool.</figcaption>
+        </figure>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Game layer elements">
+          <table>
+            <thead><tr><th scope="col">Element</th><th scope="col">Restricts</th><th scope="col">Intended experience</th><th scope="col">Gameplay evidence</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" colspan="4">Scarcity: makes placement a decision</th></tr>
+              <tr><th scope="row">One placement per week</th><td>Actions</td><td>Opportunity cost of every cell</td><td>Almost no dead time</td></tr>
+              <tr><th scope="row">Hand of 3 from 2 guilds</th><td>Vocabulary, actions</td><td>Adapt to the draw</td><td>Weak pairs depend on draw luck</td></tr>
+              <tr><th scope="row">Small island</th><td>Initial state, actions</td><td>Reserve the centre for a multiplier</td><td>About 80 weeks fill it</td></tr>
+              <tr><th scope="row">Duplicate range limit</th><td>Actions</td><td>Spread instead of stacking</td><td>No evidence</td></tr>
+              <tr><th scope="row" colspan="4">Target: gives the decision a direction</th></tr>
+              <tr><th scope="row">Rising quota</th><td>Goals</td><td>Tension, then a final piece sets a cluster off</td><td>Early runs hard to win</td></tr>
+              <tr><th scope="row">Weeks per milestone</th><td>Goals</td><td>Build toward a deadline</td><td>Paired with the quota</td></tr>
+              <tr><th scope="row">Councillor quests</th><td>Goals, vocabulary</td><td>Side goals that pay rule changes</td><td>No evidence</td></tr>
+              <tr><th scope="row" colspan="4">Softeners</th></tr>
+              <tr><th scope="row">Extra-week pool</th><td>Goals</td><td>Fewer unfair deaths</td><td>Decisions feel less tense</td></tr>
+              <tr><th scope="row">XP also on a loss</th><td>Vocabulary across runs</td><td>Losing still pays</td><td>Early play not discouraging</td></tr>
+              <tr><th scope="row" colspan="4">Rule editors: depth and the difficulty leak</th></tr>
+              <tr><th scope="row">Shop and heirlooms</th><td>Vocabulary mid-run</td><td>Joker-like build crafting</td><td>Multiplier heirlooms preferred</td></tr>
+              <tr><th scope="row">Paint</th><td>Match data</td><td>Open new links</td><td>Main way to break the score balance</td></tr>
+              <tr><th scope="row">Ranks and hazards</th><td>Goals, initial state</td><td>Long-term challenge</td><td>Easy even at the top rank once tools are known</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout"><p>The chain sandbox did not need more rules to become a game. It needed scarcity and a target. The rule-editing tools are both the depth and the leak: they push score faster than the quota rises.</p></div>
+      </section>
+
+      <section class="panel" id="sources">
+        <h2>Source documents</h2>
+        <ul>
+          <li><a href="README.md">Exploration hub</a> · status, decisions, open questions</li>
+          <li><a href="00-p0-and-intent.md">P0 written backward</a></li>
+          <li><a href="01-raw-mechanics.md">Raw mechanics and source register</a></li>
+          <li><a href="02-source-discrepancies.md">Source discrepancies</a></li>
+          <li><a href="03-basis-state-action-operators.md">Basis, state, action, operators</a></li>
+          <li><a href="04-gates.md">Gates P2 to P7</a></li>
+          <li><a href="05-game-layer.md">Sandbox-to-game layer</a></li>
+          <li><a href="07-ontology-check-and-lessons.md">Ontology check and lessons</a></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+  <script>
+    const railNav = document.querySelector('.rail-nav, .rail nav');
+    const railLinks = [...railNav.querySelectorAll('a')];
+    const sections = railLinks.map(link => document.getElementById(link.hash.slice(1)));
+    let activeLink;
+    let pending = false;
+
+    function updateRail() {
+      pending = false;
+      const readingLine = Math.min(window.innerHeight * 0.3, 200);
+      let activeIndex = sections.findLastIndex(section => section.getBoundingClientRect().top <= readingLine);
+      const root = document.documentElement;
+      if (window.scrollY > 0 && root.scrollHeight - window.scrollY - window.innerHeight <= 2) {
+        activeIndex = sections.length - 1;
+      }
+      const link = railLinks[Math.max(0, activeIndex)];
+      if (link !== activeLink) {
+        activeLink?.removeAttribute('aria-current');
+        link.setAttribute('aria-current', 'location');
+        activeLink = link;
+      }
+      railNav.style.setProperty('--current-top', link.offsetTop + 'px');
+      railNav.style.setProperty('--current-height', link.offsetHeight + 'px');
+    }
+
+    function queueRailUpdate() {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(updateRail);
+    }
+
+    window.addEventListener('scroll', queueRailUpdate, {passive: true});
+    window.addEventListener('resize', queueRailUpdate);
+    window.addEventListener('load', queueRailUpdate);
+    updateRail();
+  </script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: false, theme: 'base', securityLevel: 'strict', flowchart: { htmlLabels: false, curve: 'basis', useMaxWidth: true, wrappingWidth: 210, nodeSpacing: 30, rankSpacing: 16, padding: 10 },
+      themeVariables: { fontFamily: 'IBM Plex Sans, system-ui, sans-serif', fontSize: '14px', primaryColor: '#ffffff', primaryBorderColor: '#27313d', lineColor: '#9aa3ad', clusterBkg: '#fbfaf6', clusterBorder: '#0f766e', titleColor: '#12171d', edgeLabelBackground: '#f5f2eb' } });
+    const pres = [...document.querySelectorAll('pre.mermaid')];
+    const sources = pres.map(pre => pre.textContent);
+    await mermaid.run({ nodes: pres });
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const clean = s => s.replace(/\s+/g, ' ').trim();
+
+    pres.forEach((pre, k) => {
+      const svg = pre.querySelector('svg');
+      if (!svg) return;
+      const box = pre.closest('.diagram');
+      const find = id => svg.querySelector(`[id^="${svg.id}-flowchart-${id}-"]`) || svg.getElementById(`${svg.id}-${id}`);
+      const label = el => el ? clean(el.querySelector('.nodeLabel, .cluster-label, text')?.textContent || el.textContent) : '';
+      const steps = [];
+      const space = label(svg.getElementById(`${svg.id}-SP`)).replace(/: basis$/, '');
+      const edgeIn = svg.querySelector('[data-id^="L_IN_SP_"]'), edgeOut = svg.querySelector('[data-id^="L_SP_OUT_"]');
+      const col = { IN: [], SP: [], OUT: [] };
+      let current = null;
+      for (const line of sources[k].split('\n')) {
+        const sg = line.match(/^\s*subgraph (\w+)/);
+        if (sg) { current = sg[1]; continue; }
+        const nd = line.match(/^\s*(n\d+)\[/);
+        if (nd && current) col[current].push(find(nd[1]));
+      }
+      const cluster = id => svg.getElementById(`${svg.id}-${id}`);
+      steps.push({ els: col.SP.concat(cluster('SP')), text: `<strong>Basis of ${space}</strong> — ${col.SP.length} coordinates this space owns.` });
+      col.IN.forEach(el => steps.push({ els: [el, cluster('IN'), edgeIn], text: `<strong>Writes ${space}</strong> — ${label(el)}` }));
+      col.SP.forEach(el => steps.push({ els: [el, cluster('SP')], text: `<strong>${space} coordinate</strong> — ${label(el)}` }));
+      col.OUT.forEach(el => steps.push({ els: [el, cluster('OUT'), edgeOut], text: `<strong>${space} feeds</strong> — ${label(el)}` }));
+      steps.forEach(s => s.els = s.els.filter(Boolean));
+      if (!steps.length) return;
+
+      const caption = Object.assign(document.createElement('p'), { className: 'sp-caption' });
+      caption.setAttribute('aria-live', 'polite');
+      const bar = Object.assign(document.createElement('div'), { className: 'gif-controls' });
+      bar.innerHTML = '<button type="button" data-a="prev" aria-label="Previous step">◀ Prev</button> <button type="button" data-a="play">Play</button> <button type="button" data-a="next" aria-label="Next step">Next ▶</button> <span class="meta"></span>';
+      box.after(caption, bar);
+      const count = bar.querySelector('.meta'), playBtn = bar.querySelector('[data-a="play"]');
+      let i = 0, timer = null, visible = false, userPaused = false;
+
+      function show(n) {
+        i = (n + steps.length) % steps.length;
+        svg.querySelectorAll('.on').forEach(el => el.classList.remove('on'));
+        steps[i].els.forEach(el => el.classList.add('on'));
+        caption.innerHTML = steps[i].text;
+        count.textContent = (i + 1) + ' / ' + steps.length;
+      }
+      const play = () => { if (!timer) timer = setInterval(() => show(i + 1), 2600); playBtn.textContent = 'Pause'; };
+      const pause = () => { clearInterval(timer); timer = null; playBtn.textContent = 'Play'; };
+      bar.querySelector('[data-a="prev"]').onclick = () => { userPaused = true; pause(); show(i - 1); };
+      bar.querySelector('[data-a="next"]').onclick = () => { userPaused = true; pause(); show(i + 1); };
+      playBtn.onclick = () => { if (timer) { userPaused = true; pause(); } else { userPaused = false; play(); } };
+      new IntersectionObserver(([e]) => {
+        visible = e.isIntersecting;
+        if (visible && !userPaused && !reduce) play(); else if (!visible) pause();
+      }, { threshold: 0.35 }).observe(box);
+      show(0);
+    });
+  </script>
+  <script>
+    // Tiny timeline engine: every frame is a pure function of time, so the progress bar can seek.
+    (() => {
+      const NS = 'http://www.w3.org/2000/svg';
+      const ease = {
+        lin: x => x,
+        in: x => x * x * x,
+        out: x => 1 - Math.pow(1 - x, 3),
+        io: x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2,
+        back: x => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); },
+      };
+      const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+      const mix = (a, b, p) => typeof a === 'number' ? a + (b - a) * p
+        : (typeof a === 'string' && a[0] === '#' && b[0] === '#') ? '#' + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * p).toString(16).padStart(2, '0')).join('')
+        : (p < 1 ? a : b);
+      const place = el => el.setAttribute('transform', `translate(${el._x ?? 0} ${el._y ?? 0}) scale(${el._s ?? 1})`);
+      const apply = {
+        opacity: (el, v) => el.style.opacity = v,
+        scale: (el, v) => { el._s = Math.max(v, 0); place(el); },
+        gx: (el, v) => { el._x = v; place(el); },
+        gy: (el, v) => { el._y = v; place(el); },
+        w: (el, v) => el.setAttribute('width', Math.max(v, 0)),
+        bh: (el, v) => { el.setAttribute('height', Math.max(v, 0)); el.setAttribute('y', el._base - Math.max(v, 0)); },
+        num: (el, v) => el.textContent = (el._pre || '') + v.toFixed(el._dp ?? 2) + (el._post || ''),
+        fill: (el, v) => { el.setAttribute('fill', v); el.style.fill = v; },
+        stroke: (el, v) => el.setAttribute('stroke', v),
+        width: (el, v) => el.setAttribute('stroke-width', v),
+        end: (el, v) => el.setAttribute('stroke-dasharray', `${v} 1`),
+        dash: (el, v) => el.setAttribute('stroke-dashoffset', v),
+        dy: (el, v) => el.style.transform = `translateY(${v}px)`,
+        ty: (el, v) => el.setAttribute('y', el._ty + v),
+        text: (el, v) => el.textContent = v,
+      };
+
+      class Timeline {
+        constructor() { this.tracks = new Map(); this.t = 0; }
+        init(el, prop, v) { this.track(el, prop).init = v; apply[prop](el, v); return el; }
+        track(el, prop) {
+          let m = this.tracks.get(el); if (!m) this.tracks.set(el, m = {});
+          return m[prop] ??= {init: undefined, keys: []};
+        }
+        // Tween from whatever value the property holds at `at`.
+        to(el, prop, v, dur = .4, e = ease.io, at = this.t) { this.track(el, prop).keys.push({t0: at, t1: at + dur, v, e}); return at + dur; }
+        set(el, prop, v, at = this.t) { return this.to(el, prop, v, 0, ease.lin, at); }
+        wait(d) { this.t += d; }
+        // Parallel tweens: [el, prop, value, dur, ease]. Advances the cursor to the latest end.
+        many(specs, at = this.t) { let end = at; for (const [el, prop, v, d = .4, e = ease.io] of specs) end = Math.max(end, this.to(el, prop, v, d, e, at)); this.t = end; return end; }
+        // Run builders in parallel from the cursor; advance to the latest end.
+        par(...fns) { const s = this.t; let end = s; for (const f of fns) { this.t = s; end = Math.max(end, f() ?? this.t); } this.t = end; }
+        stagger(gap, items, f) { const s = this.t; let end = s; items.forEach((it, k) => { this.t = s + k * gap; end = Math.max(end, f(it, k) ?? this.t); }); this.t = end; return end; }
+        seek(t) {
+          for (const [el, props] of this.tracks) for (const prop in props) {
+            const tr = props[prop]; let v = tr.init;
+            for (const k of tr.keys.sort((a, b) => a.t0 - b.t0)) {
+              if (t < k.t0) break;
+              v = t >= k.t1 ? k.v : mix(v, k.v, k.e((t - k.t0) / (k.t1 - k.t0)));
+            }
+            if (v !== undefined && v !== tr.last) { apply[prop](el, v); tr.last = v; }
+          }
+        }
+      }
+
+      const el = (parent, tag, attrs = {}) => {
+        const n = document.createElementNS(NS, tag);
+        for (const k in attrs) n.setAttribute(k, attrs[k]);
+        parent.appendChild(n); return n;
+      };
+      const at = (node, x, y) => { node._x = x; node._y = y; node._s = 1; place(node); return node; };
+      const text = (parent, x, y, s, cls = 'm-label', anchor = 'middle') => { const n = el(parent, 'text', {x, y, 'text-anchor': anchor, 'dominant-baseline': 'central', class: cls}); n.textContent = s; return n; };
+      // Shared right-hand text panel; returns say(title, body, formula).
+      const panel = (svg, tl, first) => {
+        const fo = el(svg, 'foreignObject', {x: 600, y: 60, width: 340, height: 440});
+        const box = document.createElement('div'); box.className = 'm-panel'; fo.appendChild(box);
+        const title = document.createElement('h4'), body = document.createElement('p'), formula = document.createElement('pre');
+        box.append(title, body, formula);
+        tl.init(title, 'opacity', 0); tl.init(title, 'text', first);
+        tl.init(body, 'opacity', 0); tl.init(body, 'dy', 0); tl.init(body, 'text', '');
+        tl.init(formula, 'opacity', 0); tl.init(formula, 'text', '');
+        tl.t = tl.to(title, 'opacity', 1, .4);
+        return (tt, b, f = '', hold = 0) => {
+          tl.par(() => tl.to(body, 'opacity', 0, .2, ease.in), () => tl.to(formula, 'opacity', 0, .2, ease.in));
+          tl.set(title, 'text', tt); tl.set(body, 'text', b); tl.set(formula, 'text', f); tl.set(body, 'dy', 16);
+          tl.par(() => tl.to(body, 'opacity', 1, .4, ease.out), () => tl.to(body, 'dy', 0, .4, ease.out), () => tl.to(formula, 'opacity', f ? 1 : 0, .4));
+          tl.wait(hold);
+        };
+      };
+      const C = {paper: '#f5f2eb', surface: '#ffffff', ink: '#12171d', muted: '#434e59', wall: '#27313d', rule: '#d6d2c8', edge: '#b9b3a6',
+        blue: '#1d4ed8', blueSoft: '#e8eefd', green: '#0f766e', greenSoft: '#e6f4f1', amber: '#b45309', amberSoft: '#fef3c7', red: '#be123c', redSoft: '#fde2e8',
+        purple: '#7e22ce', grey: '#9aa3ad', dry: '#e9d8b4'};
+
+      window.comboMotion = {ease, el, at, text, panel, C, mount(figure, build) {
+        const svg = figure.querySelector('svg');
+        const tl = new Timeline();
+        build(svg, tl);
+        const duration = tl.t;
+        const bar = figure.querySelector('.motion-progress'), fill = bar.querySelector('span'), clock = figure.querySelector('.motion-clock');
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let t = 0, playing = false, last = 0, visible = false, userPaused = reduce;
+        const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+        const draw = () => {
+          tl.seek(t);
+          const p = t / duration;
+          fill.style.width = (p * 100) + '%';
+          bar.setAttribute('aria-valuenow', Math.round(p * 100));
+          clock.textContent = `${fmt(t)} / ${fmt(duration)}`;
+        };
+        const frame = now => {
+          if (!playing) return;
+          t += (now - last) / 1000; last = now;
+          if (t >= duration) t = 0;
+          draw(); requestAnimationFrame(frame);
+        };
+        const play = () => { if (playing) return; playing = true; last = performance.now(); figure.classList.remove('paused'); requestAnimationFrame(frame); };
+        const pause = () => { playing = false; figure.classList.add('paused'); };
+        const toggle = () => { if (playing) { userPaused = true; pause(); } else { userPaused = false; play(); } };
+        svg.addEventListener('click', toggle);
+        svg.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
+        const seekTo = e => { const r = bar.getBoundingClientRect(); t = Math.min(Math.max((e.clientX - r.left) / r.width, 0), .9999) * duration; draw(); };
+        bar.addEventListener('pointerdown', e => { bar.setPointerCapture(e.pointerId); seekTo(e); });
+        bar.addEventListener('pointermove', e => { if (bar.hasPointerCapture(e.pointerId)) seekTo(e); });
+        bar.addEventListener('keydown', e => {
+          const step = {ArrowRight: 2, ArrowLeft: -2}[e.key];
+          if (step) { e.preventDefault(); t = Math.min(Math.max(t + step, 0), duration - .01); draw(); }
+        });
+        new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !userPaused) play(); else if (!visible) pause(); }, {threshold: .5}).observe(svg);
+        figure.seekTo = frac => { userPaused = true; pause(); t = frac * duration; draw(); };
+        pause(); draw();
+      }};
+    })();
+  </script>
+  <script>
+    (() => {
+      const fig = document.querySelector('.sp-explorer');
+      if (!fig) return;
+      const steps = [
+        {on: ['G', 'e-GB'], t: '<strong>Island grid</strong> — terrain per cell and 8-cell adjacency. Generated per run; most reach rules count tiles on it.'},
+        {on: ['V', 'e-VQ'], t: '<strong>Vocabulary</strong> — 132 building types, each a row of trigger, reach and effect, plus categories, priority tier and weekly cap. Operators read it and never change it.'},
+        {on: ['A', 'B', 'e-AB'], f: .3, t: '<strong>Action</strong> — the one regular move: place one card from the hand on a free cell. Placing ends the week.'},
+        {on: ['B', 'Q', 'e-BQ'], r: 'runs 2, cap 10 each', t: '<strong>Trigger queue</strong> — on-create, heirlooms, then due buildings by priority tier. The newest entry runs first; each run may push more.'},
+        {on: ['Q', 'S', 'e-QS'], q: .45, r: 'runs 6, cap 10 each', t: '<strong>Score and gold</strong> — each run scores round(sum of effects × Mult). Mult is 1 plus every source, added. Score can go negative.'},
+        {on: ['S', 'C', 'e-SC'], w: 'week 4 of 8', r: 'runs 0, cap 10 each', t: '<strong>Calendar</strong> — the week total is multiplied by the enchantment, then the week advances, timers tick and every cap resets.'},
+        {on: ['C', 'H', 'e-CH'], t: '<strong>Hand</strong> — a new hand of 3 is drawn from the two chosen guilds plus Neutral.'},
+        {on: ['H', 'A', 'e-HA'], f: .34, t: '<strong>Back to Action</strong> — one more cell is gone. About 80 weeks fill a small island.'},
+        {on: ['R', 'e-RQ'], q: .7, t: '<strong>Run tools</strong> — paint, heirlooms and councillor votes edit what buildings match and how much Mult they get. Bought with gold between milestones.'},
+        {on: ['S', 'Y', 'e-SY'], t: '<strong>Observation Y</strong> — the count-up and dropping icons read the score. Reach and trigger order are never shown.'},
+        {on: ['M', 'e-MH'], q: .2, w: 'week 1 of 8', t: '<strong>Meta progress</strong> — guild XP from every run, won or lost, unlocks buildings and widens the draw pool. Never inside a week.'}
+      ];
+      const svg = fig.querySelector('svg');
+      const caption = fig.querySelector('.sp-caption');
+      const count = fig.querySelector('[data-sp="count"]');
+      const playBtn = fig.querySelector('[data-sp="play"]');
+      const fill = svg.querySelector('#sp-fill'), quota = svg.querySelector('#sp-quota'), runs = svg.querySelector('#sp-runs'), week = svg.querySelector('#sp-week');
+      let index = 0, timer = null;
+
+      function show(n) {
+        index = (n + steps.length) % steps.length;
+        const step = steps[index];
+        svg.querySelectorAll('.on').forEach(el => el.classList.remove('on'));
+        step.on.forEach(id => svg.querySelector('#sp-' + id).classList.add('on'));
+        if (step.f !== undefined) fill.setAttribute('width', 140 * step.f);
+        if (step.q !== undefined) quota.setAttribute('width', 140 * step.q);
+        if (step.r) runs.textContent = step.r;
+        if (step.w) week.textContent = step.w;
+        caption.innerHTML = step.t;
+        count.textContent = (index + 1) + ' / ' + steps.length;
+      }
+      function play() { timer = setInterval(() => show(index + 1), 3200); playBtn.textContent = 'Pause'; }
+      function pause() { clearInterval(timer); timer = null; playBtn.textContent = 'Play'; }
+
+      fig.querySelector('[data-sp="prev"]').addEventListener('click', () => { pause(); show(index - 1); });
+      fig.querySelector('[data-sp="next"]').addEventListener('click', () => { pause(); show(index + 1); });
+      playBtn.addEventListener('click', () => timer ? pause() : play());
+      show(0);
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) pause(); else play();
+    })();
+  </script>
+  <script>
+    // Combolands scenes. Values are illustrative; rules follow the sourced mechanics log.
+    (() => {
+      if (!window.comboMotion) return;
+      const {ease, el, at, text, panel, C, mount} = window.comboMotion;
+      const pulse = (tl, g) => { const e = tl.to(g, 'scale', 1.14, .15, ease.out); tl.t = tl.to(g, 'scale', 1, .25, ease.io, e); };
+      const counter = (p, x, y, pre, cls = 'm-num-s') => { const n = text(p, x, y, '', cls, 'start'); n._pre = pre; n._dp = 0; return n; };
+      const building = (tl, p, x, y, name, fill, stroke, w = 78) => {
+        const g = tl.init(at(el(p, 'g'), x, y), 'scale', 0);
+        const r = el(g, 'rect', {x: -w / 2, y: -w / 2, width: w, height: w, rx: 4, 'stroke-width': 2.5});
+        tl.init(r, 'fill', fill); tl.init(r, 'stroke', stroke);
+        text(g, 0, -8, name, 'm-label');
+        const runs = text(g, 0, 20, '0/10', 'm-mono'); tl.init(runs, 'text', '0/10');
+        return {g, r, runs};
+      };
+      const link = (tl, p, x1, y1, x2, y2, color = C.blue, marker = 'm-arrow-blue') => {
+        const k = .3, l = el(p, 'line', {x1: x1 + (x2 - x1) * k, y1: y1 + (y2 - y1) * k, x2: x2 - (x2 - x1) * k, y2: y2 - (y2 - y1) * k,
+          stroke: color, 'stroke-width': 5, 'marker-end': `url(#${marker})`, pathLength: 1, 'stroke-linecap': 'round'});
+        tl.init(l, 'end', 0); tl.init(l, 'opacity', 0); return l;
+      };
+      const draw = (tl, l) => tl.par(() => tl.to(l, 'opacity', 1, .1), () => tl.to(l, 'end', 1, .35, ease.out));
+      const floatUp = (tl, p, x, y, s, color) => {
+        const g = tl.init(at(el(p, 'g'), x, y), 'opacity', 0); tl.init(g, 'gy', y);
+        const t = text(g, 0, 0, s, 'm-num'); t.setAttribute('fill', color);
+        const s0 = tl.t;
+        tl.to(g, 'opacity', 1, .15, ease.out, s0); tl.to(g, 'gy', y - 40, .9, ease.out, s0); tl.to(g, 'opacity', 0, .3, ease.in, s0 + .7);
+      };
+
+      // One week: place a Marketplace, LIFO queue, Bank fires, enchant, calendar.
+      const week = (svg, tl) => {
+        const say = panel(svg, tl, 'One week');
+        const W = 5, H = 4, P = 100, OX = 290, OY = 300;
+        const cx = i => OX + ((i % W) - (W - 1) / 2) * P, cy = i => OY + (Math.floor(i / W) - (H - 1) / 2) * P;
+        const gTiles = el(svg, 'g'), gLinks = el(svg, 'g'), gB = el(svg, 'g'), gF = el(svg, 'g');
+        const tiles = [...Array(W * H).keys()].map(i => {
+          const g = tl.init(at(el(gTiles, 'g'), cx(i), cy(i)), 'scale', 0);
+          el(g, 'rect', {x: -44, y: -44, width: 88, height: 88, rx: 4, fill: '#eef3e6', stroke: C.rule, 'stroke-width': 1.5});
+          return g;
+        });
+        const stallA = building(tl, gB, cx(6), cy(6), 'Stall', C.amberSoft, C.amber);
+        const stallB = building(tl, gB, cx(8), cy(8), 'Stall', C.amberSoft, C.amber);
+        const bank = building(tl, gB, cx(2), cy(2), 'Bank', C.greenSoft, C.green);
+        const rock = tl.init(at(el(gB, 'g'), cx(15), cy(15)), 'scale', 0); el(rock, 'ellipse', {rx: 30, ry: 20, fill: '#9aa3ad'});
+        const tree = tl.init(at(el(gB, 'g'), cx(19), cy(19)), 'scale', 0); el(tree, 'circle', {r: 26, fill: '#4d7c0f'});
+        const score = counter(svg, 60, 34, 'Score '); tl.init(score, 'num', 0);
+        const gold = counter(svg, 220, 34, 'Gold '); tl.init(gold, 'num', 0);
+        const cal = text(svg, 360, 34, '', 'm-num-s', 'start'); tl.init(cal, 'text', 'Week 3 of 8');
+        const queue = text(svg, 60, 515, '', 'm-mono', 'start'); tl.init(queue, 'text', 'Queue: empty');
+        const hand = ['Marketplace', 'Well', 'Stall'].map((n, k) => {
+          const g = tl.init(at(el(svg, 'g'), 140 + k * 150, 80), 'scale', 0);
+          const r = el(g, 'rect', {x: -66, y: -20, width: 132, height: 40, rx: 4, 'stroke-width': 2});
+          tl.init(r, 'fill', C.surface); tl.init(r, 'stroke', C.wall);
+          text(g, 0, 0, n, 'm-label'); tl.init(g, 'opacity', 1); return {g, r};
+        });
+
+        say('One week', 'The island is a grid. Two Stalls and a Bank already stand on it; rock and forest are terrain.');
+        tl.par(() => tl.stagger(.03, tiles, g => tl.to(g, 'scale', 1, .3, ease.back)),
+          () => { tl.wait(.4); return tl.stagger(.12, [stallA.g, stallB.g, bank.g, rock, tree], g => tl.to(g, 'scale', 1, .35, ease.back)); });
+        tl.wait(1.6);
+
+        say('Hand of 3', 'Three cards from the two chosen guilds plus Neutral. Placing one ends the week; discarding all three pays 1 gold.');
+        tl.stagger(.1, hand, h => tl.to(h.g, 'scale', 1, .35, ease.back));
+        tl.t = tl.to(hand[0].r, 'fill', C.blueSoft, .3);
+        tl.to(hand[0].r, 'stroke', C.blue, .3);
+        tl.wait(1.8);
+
+        const market = building(tl, gB, cx(7), cy(7), 'Market', C.blueSoft, C.blue);
+        say('Place', 'The Marketplace goes between the two Stalls. Its when-created trigger joins the queue first.', 'on-create, then heirlooms,\nthen due buildings by tier');
+        tl.par(...hand.map(h => () => tl.to(h.g, 'opacity', 0, .3)), () => tl.to(market.g, 'scale', 1, .4, ease.back));
+        tl.wait(1.4);
+
+        const lA = link(tl, gLinks, cx(7), cy(7), cx(6), cy(6)), lB = link(tl, gLinks, cx(7), cy(7), cx(8), cy(8));
+        say('Last in, first out', 'The Marketplace finds every Stall in reach and pushes each onto the queue. The newest entry runs first.', 'push Stall left\npush Stall right\nrun Stall right first');
+        pulse(tl, market.g); tl.set(market.runs, 'text', '1/10');
+        draw(tl, lA); tl.set(queue, 'text', 'Queue: Stall left');
+        draw(tl, lB); tl.set(queue, 'text', 'Queue: Stall left, Stall right');
+        tl.wait(1.6);
+
+        const bankR = link(tl, gLinks, cx(8), cy(8), cx(2), cy(2), C.green, 'm-arrow-green');
+        const bankL = link(tl, gLinks, cx(6), cy(6), cx(2), cy(2), C.green, 'm-arrow-green');
+        say('Each run scores', 'Stall right runs: +10 score and +1 gold. A Bank fires whenever a building in its range fires, so it joins the queue.', 'score = round(effects × Mult)\nStall: 10 × 1 = 10');
+        tl.set(queue, 'text', 'Queue: Stall left');
+        pulse(tl, stallB.g); tl.set(stallB.runs, 'text', '1/10');
+        floatUp(tl, gF, cx(8), cy(8) - 50, '+10', C.blue);
+        tl.many([[score, 'num', 10, .5], [gold, 'num', 1, .5]]);
+        draw(tl, bankR); tl.set(queue, 'text', 'Queue: Stall left, Bank');
+        tl.wait(.8);
+        tl.set(queue, 'text', 'Queue: Stall left');
+        pulse(tl, bank.g); tl.set(bank.runs, 'text', '1/10');
+        floatUp(tl, gF, cx(2), cy(2) - 50, '+2 gold', C.green);
+        tl.many([[gold, 'num', 3, .5]]);
+        tl.wait(1);
+
+        say('The queue drains', 'Stall left runs, fires the Bank again, and the queue empties. Each building has used part of its weekly cap.', 'runs per week ≤ 10\nby default');
+        tl.set(queue, 'text', 'Queue: empty');
+        pulse(tl, stallA.g); tl.set(stallA.runs, 'text', '1/10');
+        floatUp(tl, gF, cx(6), cy(6) - 50, '+10', C.blue);
+        tl.many([[score, 'num', 20, .5], [gold, 'num', 4, .5]]);
+        draw(tl, bankL);
+        pulse(tl, bank.g); tl.set(bank.runs, 'text', '2/10');
+        floatUp(tl, gF, cx(2), cy(2) - 50, '+2 gold', C.green);
+        tl.many([[gold, 'num', 6, .5]]);
+        tl.wait(1.4);
+
+        say('Enchantment', 'Only the week total is multiplied again. The enchantment falls by 0.1 every week and stops at 1.', 'week total × enchantment\n20 × 1.3 = 26');
+        tl.many([[score, 'num', 26, .8, ease.out]]);
+        tl.wait(1.6);
+
+        say('Next week', 'The calendar advances, timers tick and every cap resets. A new hand is drawn. One more cell is gone.');
+        tl.par(...[lA, lB, bankR, bankL].map(l => () => tl.to(l, 'opacity', 0, .3)));
+        tl.set(cal, 'text', 'Week 4 of 8');
+        [stallA, stallB, bank, market].forEach(b => tl.set(b.runs, 'text', '0/10'));
+        tl.wait(2.4);
+      };
+
+      // Loop to the cap, then Ghost Paint opens a link.
+      const chain = (svg, tl) => {
+        const say = panel(svg, tl, 'A loop');
+        const gL = el(svg, 'g'), gB = el(svg, 'g'), gF = el(svg, 'g');
+        const pos = {grove: [170, 150], bank: [430, 150], post: [300, 330]};
+        const grove = building(tl, gB, ...pos.grove, 'Grove', C.greenSoft, C.green, 96);
+        const bank = building(tl, gB, ...pos.bank, 'Bank', C.greenSoft, C.green, 96);
+        const post = building(tl, gB, ...pos.post, 'Post Office', C.blueSoft, C.blue, 120);
+        const order = [['grove', 'bank'], ['bank', 'post'], ['post', 'grove']];
+        const ls = order.map(([a, b]) => link(tl, gL, ...pos[a], ...pos[b]));
+        const gold = counter(svg, 60, 34, 'Gold '); tl.init(gold, 'num', 0);
+        const dot = tl.init(at(el(gF, 'g'), ...pos.grove), 'opacity', 0); tl.init(dot, 'gx', pos.grove[0]); tl.init(dot, 'gy', pos.grove[1]); el(dot, 'circle', {r: 12, fill: C.amber});
+        const cross = text(svg, 300, 240, '', 'm-cross'); tl.init(cross, 'opacity', 0); cross.textContent = 'cap reached';
+
+        say('A loop', 'Grove fires when you reroll. Bank fires when a building in range fires. Post Office fires the building that fired it.');
+        tl.stagger(.15, [grove.g, bank.g, post.g], g => tl.to(g, 'scale', 1, .35, ease.back));
+        tl.stagger(.15, ls, l => draw(tl, l));
+        tl.wait(1.6);
+
+        say('Each lap uses the cap', 'Every lap adds one run to each counter. A run counts only when it returns a positive value.', 'runs used ≤ cap\ndefault cap 10 per week');
+        tl.set(dot, 'opacity', 1);
+        const lap = (n, d) => {
+          tl.to(dot, 'gx', pos.bank[0], d, ease.io); tl.t = tl.to(dot, 'gy', pos.bank[1], d, ease.io);
+          tl.set(grove.runs, 'text', `${n}/10`); tl.set(bank.runs, 'text', `${n}/10`);
+          tl.to(gold, 'num', n, d * .6);
+          tl.to(dot, 'gx', pos.post[0], d, ease.io); tl.t = tl.to(dot, 'gy', pos.post[1], d, ease.io);
+          tl.set(post.runs, 'text', `${n}/10`);
+          tl.to(dot, 'gx', pos.grove[0], d, ease.io); tl.t = tl.to(dot, 'gy', pos.grove[1], d, ease.io);
+        };
+        for (let n = 1; n <= 10; n++) lap(n, n < 3 ? .45 : .14);
+        tl.set(dot, 'opacity', 0);
+        tl.par(() => tl.to(grove.r, 'fill', C.redSoft, .3), () => tl.to(bank.r, 'fill', C.redSoft, .3), () => tl.to(post.r, 'fill', C.redSoft, .3),
+          ...ls.map(l => () => tl.to(l, 'stroke', C.grey, .3)), () => tl.to(cross, 'opacity', 1, .3));
+        say('The loop ends', 'At 10 runs each, the loop stops. "Infinite" combos are loops that run until the cap.', 'runs per week ≤ Σ caps\n+ Philtre uses');
+        tl.wait(2.6);
+
+        tl.par(() => tl.to(cross, 'opacity', 0, .3), ...[grove.g, bank.g, post.g].map(g => () => tl.to(g, 'opacity', 0, .4)), ...ls.map(l => () => tl.to(l, 'opacity', 0, .4)));
+        const market = building(tl, gB, 170, 260, 'Market', C.blueSoft, C.blue, 150);
+        const pan = building(tl, gB, 440, 260, 'Gold Pan', C.amberSoft, C.amber, 150);
+        tl.init(market.runs, 'text', 'seeks Stall'); tl.init(market.r, 'width', 2.5); tl.init(pan.runs, 'text', 'is Commerce');
+        const miss = el(gL, 'line', {x1: 255, y1: 260, x2: 355, y2: 260, stroke: C.grey, 'stroke-width': 4, 'stroke-dasharray': '10 8'}); tl.init(miss, 'opacity', 0);
+        const noMatch = text(svg, 305, 225, 'no match', 'm-mono'); tl.init(noMatch, 'opacity', 0);
+        const hit = link(tl, gL, 170, 260, 440, 260);
+        say('Paint edits the rule data', 'Matching is fixed: a target must carry the category a building searches for. Gold Pan is not a Stall, so the Marketplace cannot see it.', 'match(b, t):\nt in reach of b and\ncategory(t) in filter(b)');
+        tl.par(() => tl.to(market.g, 'scale', 1, .35, ease.back), () => tl.to(pan.g, 'scale', 1, .35, ease.back));
+        tl.par(() => tl.to(miss, 'opacity', 1, .3), () => tl.to(noMatch, 'opacity', 1, .3));
+        tl.wait(2);
+
+        say('Ghost Paint', 'Ghost Paint changes what the Marketplace searches for. The matcher is unchanged; its data changed, and a new link opens.', 'filter(Market): Stall\n  becomes Commerce');
+        tl.par(() => tl.to(market.r, 'stroke', C.purple, .4), () => tl.to(market.r, 'width', 6, .4), () => tl.to(miss, 'opacity', 0, .3), () => tl.to(noMatch, 'opacity', 0, .3));
+        tl.set(market.runs, 'text', 'seeks Commerce');
+        draw(tl, hit);
+        pulse(tl, pan.g);
+        floatUp(tl, gF, 440, 190, '+3 gold', C.amber);
+        tl.many([[gold, 'num', 13, .5]]);
+        tl.wait(2.4);
+      };
+
+      // Per-space scenes for "Inside each logical space".
+      const sp = {};
+      const grid = (tl, p, W, H, P, OX, OY, fillOf) => {
+        const cx = i => OX + ((i % W) - (W - 1) / 2) * P, cy = i => OY + (Math.floor(i / W) - (H - 1) / 2) * P;
+        const r = [], g = [];
+        for (let i = 0; i < W * H; i++) {
+          g[i] = tl.init(at(el(p, 'g'), cx(i), cy(i)), 'scale', 0);
+          r[i] = el(g[i], 'rect', {x: -P * .44, y: -P * .44, width: P * .88, height: P * .88, rx: 4, 'stroke-width': 2});
+          tl.init(r[i], 'fill', fillOf(i)); tl.init(r[i], 'stroke', C.rule);
+        }
+        tl.stagger(.02, g, n => tl.to(n, 'scale', 1, .3, ease.back));
+        return {r, g, cx, cy};
+      };
+
+      sp.grid = (svg, tl) => {
+        const say = panel(svg, tl, 'Island grid');
+        const W = 7, H = 5, c = 17;
+        const terr = i => [3, 4, 10].includes(i) ? '#bcd0f8' : [22, 29].includes(i) ? '#cfd3d8' : [6, 13, 27].includes(i) ? '#cde3b8' : '#eef3e6';
+        say('Island grid', 'A generated island. Blue is water, grey rock, green forest. Terrain is state: effects can add or clear it.');
+        const G = grid(tl, el(svg, 'g'), W, H, 76, 290, 290, terr);
+        tl.wait(1.6);
+        const x = i => i % W, y = i => Math.floor(i / W);
+        const ring = (test, col) => tl.par(...G.r.map((rr, i) => () => tl.to(rr, 'stroke', test(i) ? col : C.rule, .3)), ...G.r.map((rr, i) => () => tl.to(rr, 'width', test(i) ? 4 : 2, .3)));
+        tl.t = tl.to(G.r[c], 'fill', C.blueSoft, .3);
+        say('Adjacent: 8 cells', 'Adjacent includes diagonals. Most "next to" effects use it.', 'adjacent = max(|dx|, |dy|) = 1');
+        ring(i => i !== c && Math.max(Math.abs(x(i) - x(c)), Math.abs(y(i) - y(c))) === 1, C.blue); tl.wait(2);
+        say('Range 1: 4 cells', 'Range counts steps along rows and columns, so range 1 is the four orthogonal cells.', 'range = |dx| + |dy|');
+        ring(i => Math.abs(x(i) - x(c)) + Math.abs(y(i) - y(c)) === 1, C.green); tl.wait(1.8);
+        say('Range 2', 'Each extra step widens the diamond. Sources list tile counts per range.', 'range 2 is 20 tiles\nrange 3 is 36');
+        ring(i => { const d = Math.abs(x(i) - x(c)) + Math.abs(y(i) - y(c)); return d >= 1 && d <= 2; }, C.green); tl.wait(1.8);
+        ring(() => false, C.rule);
+        const rail = el(svg, 'line', {x1: G.cx(14), y1: G.cy(14), x2: G.cx(20), y2: G.cy(20), stroke: C.amber, 'stroke-width': 8, 'stroke-dasharray': '14 8'}); tl.init(rail, 'opacity', 0);
+        say('Rails extend adjacency', 'Railway, Portal and Way Station make cells along the track count as neighbours, even far apart.');
+        tl.t = tl.to(rail, 'opacity', 1, .4); tl.many([[G.r[14], 'fill', C.amberSoft, .3], [G.r[20], 'fill', C.amberSoft, .3]]);
+        tl.wait(2.4);
+      };
+
+      sp.board = (svg, tl) => {
+        const say = panel(svg, tl, 'Board');
+        const W = 5, H = 3, G = grid(tl, el(svg, 'g'), W, H, 100, 290, 280, i => [6, 7].includes(i) ? '#efe6c8' : '#eef3e6');
+        say('Board', 'Each cell holds at most one building. Plots are empty cells that some buildings need.');
+        tl.wait(1.4);
+        const b = building(tl, el(svg, 'g'), G.cx(6), G.cy(6), 'Fountain', C.blueSoft, C.blue, 88);
+        tl.init(b.runs, 'text', 'timer 3');
+        const label = b.g.querySelector('.m-label');
+        say('Timers', 'A Fountain on a plot counts down. Timers are state: a save must remember them.', 'timer 3, 2, 1, 0');
+        tl.t = tl.to(b.g, 'scale', 1, .35, ease.back);
+        ['timer 2', 'timer 1', 'timer 0'].forEach(s => { tl.wait(.6); tl.set(b.runs, 'text', s); });
+        tl.wait(.4);
+        tl.init(label, 'text', 'Fountain');
+        say('Transform', 'At zero the Fountain becomes a House. Type changes, so its reach and categories change too.', 'Fountain becomes House\nHouse becomes Residence');
+        tl.set(label, 'text', 'House'); tl.set(b.runs, 'text', 'Residence?'); pulse(tl, b.g);
+        tl.t = tl.to(b.r, 'fill', C.amberSoft, .3);
+        const hall = building(tl, el(svg, 'g'), G.cx(8), G.cy(8), 'Town Hall', C.greenSoft, C.green, 88); tl.init(hall.runs, 'text', 'links');
+        tl.t = tl.to(hall.g, 'scale', 1, .35, ease.back);
+        tl.set(label, 'text', 'Residence'); tl.set(b.runs, 'text', 'linked'); pulse(tl, b.g);
+        tl.wait(1.6);
+        const st = building(tl, el(svg, 'g'), G.cx(11), G.cy(11), 'Stall', C.amberSoft, C.amber, 88); tl.init(st.runs, 'text', 'Stall');
+        tl.init(st.r, 'width', 2.5);
+        say('Paint mark', 'Paint is a mark on one building. Rainbow makes it match every category.', 'paint: none, ghost, rainbow');
+        tl.t = tl.to(st.g, 'scale', 1, .35, ease.back);
+        tl.par(() => tl.to(st.r, 'stroke', C.purple, .4), () => tl.to(st.r, 'width', 6, .4)); tl.set(st.runs, 'text', 'every category');
+        tl.wait(2.4);
+      };
+
+      sp.queue = (svg, tl) => {
+        const say = panel(svg, tl, 'Trigger queue');
+        const tiers = ['Earliest', 'Early', 'Standard', 'Late', 'Latest'];
+        const names = [['Wheat Field', 'Sawmill'], ['Well'], ['Stall', 'Bank', 'Grove'], ['Forester'], ['Mine']];
+        const cards = [];
+        say('Five priority tiers', 'Due buildings run tier by tier, so producers run before consumers.', 'earliest: Sawmill, Smelter\nlatest: Lumberyard, Mine');
+        tiers.forEach((t, k) => { const h = text(svg, 70 + k * 110, 70, t, 'm-mono'); tl.init(h, 'opacity', 0); tl.t = tl.to(h, 'opacity', 1, .2);
+          names[k].forEach((n, j) => { const g = tl.init(at(el(svg, 'g'), 70 + k * 110, 115 + j * 54), 'scale', 0);
+            const rr = el(g, 'rect', {x: -50, y: -20, width: 100, height: 40, rx: 4, fill: C.surface, stroke: C.wall, 'stroke-width': 1.5}); text(g, 0, 0, n, 'm-mono'); tl.init(g, 'gy', 115 + j * 54);
+            tl.t = tl.to(g, 'scale', 1, .25, ease.back); cards.push({g, k, j}); }); });
+        tl.wait(1.4);
+        say('Random inside a tier', 'Order inside one tier is reshuffled every week. Two runs of one layout can score differently.', 'hidden nondeterminism');
+        const std = cards.filter(c => c.k === 2);
+        tl.many([[std[0].g, 'gy', 223, .5], [std[2].g, 'gy', 115, .5]]); tl.wait(1.8);
+        const stack = [], base = 470;
+        say('Last in, first out', 'Each run may push new entries. The newest entry always runs next.', 'push Stall left\npush Stall right\npop Stall right');
+        ['Stall left', 'Stall right'].forEach((n, k) => { const g = tl.init(at(el(svg, 'g'), 290, base - k * 44), 'scale', 0);
+          el(g, 'rect', {x: -80, y: -18, width: 160, height: 36, rx: 4, fill: C.blueSoft, stroke: C.blue, 'stroke-width': 2}); text(g, 0, 0, n, 'm-mono'); tl.t = tl.to(g, 'scale', 1, .3, ease.back); stack.push(g); });
+        tl.wait(.8); tl.t = tl.to(stack[1], 'opacity', 0, .3); tl.wait(.6); tl.t = tl.to(stack[0], 'opacity', 0, .3);
+        const cnt = counter(svg, 60, 515, 'Grove runs ', 'm-num-s'); tl.init(cnt, 'num', 0);
+        say('Weekly cap', 'A building stops at its cap. Most cap at 10; Mason, Factory and others at 1; Graveyard at 3.', 'cap resets at week end');
+        tl.t = tl.to(cnt, 'num', 10, 1.6, ease.lin); tl.wait(2.2);
+      };
+
+      sp.score = (svg, tl) => {
+        const say = panel(svg, tl, 'Score and gold');
+        const bars = [['base', 1, C.grey], ['wall ring', 3, C.green]];
+        const score = counter(svg, 60, 470, 'Score ', 'm-num'); tl.init(score, 'num', 0);
+        const gold = counter(svg, 320, 470, 'Gold ', 'm-num'); tl.init(gold, 'num', 0);
+        say('Mult adds', 'Every Mult source is added to a base of 1. A wall ring adds 3, so Mult is 4.', 'Mult = 1 + 3 = 4');
+        let x = 70;
+        bars.forEach(([n, v, col]) => { const r = el(svg, 'rect', {x, y: 150, height: 50, fill: col}); tl.init(r, 'w', 0); tl.t = tl.to(r, 'w', v * 100, .5, ease.out);
+          text(svg, x + v * 50, 225, n, 'm-mono'); x += v * 100; });
+        tl.wait(1.6);
+        say('Score per run', 'The sum of effects is multiplied by Mult, then rounded. A Stall effect of 10 gives 40.', 'round(10 × 4) = 40');
+        tl.t = tl.to(score, 'num', 40, .8, ease.out); tl.wait(1.6);
+        say('Score can go negative', 'There is no floor. Bandit Camp and Pirate Ship subtract when placed and every few weeks.', 'Bandit Camp −150');
+        tl.t = tl.to(score, 'num', -110, .8, ease.out); tl.wait(1.6);
+        say('Gold', 'Gold never goes below zero. A discard pays 1; Commercial chains pay more. Gold buys rule-editing tools.', 'discard +1\nGold Pan +3');
+        tl.t = tl.to(gold, 'num', 1, .4); tl.t = tl.to(gold, 'num', 4, .4); tl.wait(2.2);
+      };
+
+      sp.calendar = (svg, tl) => {
+        const say = panel(svg, tl, 'Calendar');
+        const ticks = [...Array(8).keys()].map(k => { const r = el(svg, 'rect', {x: 70 + k * 60, y: 80, width: 50, height: 30, rx: 3, stroke: C.wall, 'stroke-width': 1.5}); tl.init(r, 'fill', C.surface); return r; });
+        el(svg, 'rect', {x: 70, y: 180, width: 470, height: 26, fill: C.rule});
+        const bar = el(svg, 'rect', {x: 70, y: 180, height: 26, fill: C.blue}); tl.init(bar, 'w', 0);
+        const quota = el(svg, 'line', {x1: 470, y1: 165, x2: 470, y2: 222, stroke: C.red, 'stroke-width': 4}); tl.init(quota, 'gx', 0);
+        quota._x = 0; quota._y = 0;
+        const pool = counter(svg, 70, 290, 'Extra weeks left ', 'm-num-s'); tl.init(pool, 'num', 3);
+        const ms = text(svg, 70, 40, '', 'm-num-s', 'start'); tl.init(ms, 'text', 'Milestone 4 of 10');
+        say('Eight weeks', 'Each milestone gives eight weeks to reach the quota, the red line.', 'week 1 to 8');
+        ticks.forEach((t, k) => { tl.t = tl.to(t, 'fill', C.blueSoft, .2); tl.t = tl.to(bar, 'w', (k + 1) * 50, .25, ease.out); });
+        tl.wait(1);
+        say('Missed: spend an extra week', 'Below the quota at week 8, the run continues if the extra-week pool is not empty.', 'pool for the whole run');
+        tl.t = tl.to(pool, 'num', 2, .4); tl.t = tl.to(bar, 'w', 430, .5, ease.out); tl.wait(1.2);
+        say('Next milestone', 'Met: the quota rises for the next milestone. Higher ranks raise it 20% more.', 'rank Baron and above: +20%');
+        tl.set(ms, 'text', 'Milestone 5 of 10');
+        tl.par(...ticks.map(t => () => tl.to(t, 'fill', C.surface, .3)), () => tl.to(bar, 'w', 0, .4), () => tl.to(quota, 'gx', 60, .6));
+        tl.wait(2.4);
+      };
+
+      sp.hand = (svg, tl) => {
+        const say = panel(svg, tl, 'Hand');
+        const piles = [['Commercial', C.amberSoft, C.amber], ['Frontier', C.greenSoft, C.green], ['Neutral', C.surface, C.wall]].map(([n, f, s], k) => {
+          const g = tl.init(at(el(svg, 'g'), 120 + k * 170, 140), 'scale', 0);
+          [8, 4, 0].forEach(o => el(g, 'rect', {x: -60 + o, y: -40 - o, width: 120, height: 80, rx: 4, fill: f, stroke: s, 'stroke-width': 2}));
+          text(g, 0, 0, n, 'm-label'); tl.init(g, 'gx', 120 + k * 170); return g; });
+        say('Pool', 'Two guilds chosen before the run plus Neutral. 21 possible guild pairs.', 'pool = guild A + guild B\n  + Neutral');
+        tl.stagger(.15, piles, g => tl.to(g, 'scale', 1, .35, ease.back)); tl.wait(1.4);
+        const deal = (names, at0) => names.map((n, k) => { const g = tl.init(at(el(svg, 'g'), 120 + k * 170, 360), 'scale', 0);
+          const r = el(g, 'rect', {x: -66, y: -24, width: 132, height: 48, rx: 4, 'stroke-width': 2}); tl.init(r, 'fill', C.surface); tl.init(r, 'stroke', C.wall);
+          text(g, 0, 0, n, 'm-label'); return {g, r}; });
+        const h1 = deal(['Stall', 'Forester', 'Well']);
+        say('Three cards', 'Each week the hand shows three. Placing one ends the week.');
+        tl.stagger(.12, h1, h => tl.to(h.g, 'scale', 1, .35, ease.back)); tl.wait(1.4);
+        const h2 = deal(['Marketplace', 'Lodge', 'Bank']);
+        say('Reroll', 'A reroll replaces the whole hand. Rerolls are a limited stock.', 'rerolls − 1');
+        tl.par(...h1.map(h => () => tl.to(h.g, 'scale', 0, .25)));
+        tl.stagger(.12, h2, h => tl.to(h.g, 'scale', 1, .35, ease.back)); tl.wait(.8);
+        say('Choose', 'Pick the card whose chain this island can feed.');
+        tl.par(() => tl.to(h2[0].r, 'fill', C.blueSoft, .3), () => tl.to(h2[0].r, 'stroke', C.blue, .3)); tl.wait(2.2);
+      };
+
+      sp.tools = (svg, tl) => {
+        const say = panel(svg, tl, 'Run tools');
+        const slots = [0, 1, 2].map(k => { const r = el(svg, 'rect', {x: 70 + k * 120, y: 70, width: 100, height: 70, rx: 4, stroke: C.wall, 'stroke-width': 2, 'stroke-dasharray': '6 4'}); tl.init(r, 'fill', C.surface); return r; });
+        const items = [['Paint', C.purple], ['Potion', C.blue], ['Blueprint', C.green]].map(([n, col], k) => { const t = text(svg, 120 + k * 120, 105, n, 'm-label'); t.setAttribute('fill', col); tl.init(t, 'opacity', 0); return t; });
+        say('Consumable slots', 'Paints, potions and blueprints share three slots. Artist votes add slots.', 'slots 3 at start');
+        tl.stagger(.3, [0, 1, 2], k => { tl.to(slots[k], 'fill', C.paper, .2); return tl.to(items[k], 'opacity', 1, .3); }); tl.wait(1.4);
+        const mult = [.25, .5, 1, 1.5, 2.25, 3.25, 4.5];
+        const bars = mult.map((v, k) => { const r = el(svg, 'rect', {x: 70 + k * 64, width: 44, fill: C.green}); r._base = 460; tl.init(r, 'bh', 0); text(svg, 92 + k * 64, 480, String(k + 1), 'm-mono'); return r; });
+        const total = counter(svg, 70, 200, 'Councillor Mult +', 'm-num-s'); total._dp = 2; tl.init(total, 'num', 0);
+        say('Votes stack', 'Completing a councillor quest gives a vote. Votes add Mult step by step: 0.25, 0.25, 0.5, 0.5, 0.75, 1.0, 1.25.', 'Mult bonus by votes 1 to 7');
+        bars.forEach((r, k) => { tl.par(() => tl.to(r, 'bh', mult[k] * 50, .35, ease.out), () => tl.to(total, 'num', mult[k], .35)); });
+        tl.wait(2.6);
+      };
+
+      sp.derived = (svg, tl) => {
+        const say = panel(svg, tl, 'Derived values');
+        const src = [['base', 1], ['wall ring', 3], ['Druid votes', .5]];
+        const m = counter(svg, 70, 80, 'Mult ', 'm-num'); m._dp = 2; tl.init(m, 'num', 0);
+        say('Rebuilt every time', 'Mult is never saved. Each run sums its sources again from the board and the votes.', 'Mult = 1 + 3 + 0.5');
+        let acc = 0;
+        src.forEach(([n, v], k) => { const t = text(svg, 90, 140 + k * 40, '+ ' + v + '  ' + n, 'm-mono', 'start'); tl.init(t, 'opacity', 0); acc += v;
+          tl.par(() => tl.to(t, 'opacity', 1, .3), () => tl.to(m, 'num', acc, .4)); tl.wait(.4); });
+        tl.wait(1.2);
+        const pos = [[120, 380], [260, 300], [400, 380], [260, 460]];
+        const nodes = pos.map(([x, y]) => { const g = tl.init(at(el(svg, 'g'), x, y), 'scale', 0); el(g, 'circle', {r: 22, fill: C.blueSoft, stroke: C.blue, 'stroke-width': 2}); return g; });
+        const es = [[0, 1], [1, 2], [2, 3], [3, 0], [1, 3]].map(([a, b]) => { const l = el(svg, 'line', {x1: pos[a][0], y1: pos[a][1], x2: pos[b][0], y2: pos[b][1], stroke: C.blue, 'stroke-width': 3}); tl.init(l, 'opacity', 0); return l; });
+        say('Trigger graph', 'Who can fire whom is computed from layout, reach and effective categories. It is never stored.');
+        tl.stagger(.1, nodes, g => tl.to(g, 'scale', 1, .3, ease.back)); tl.par(...es.map(l => () => tl.to(l, 'opacity', 1, .3))); tl.wait(1.4);
+        say('Remove one building', 'Remove a building and the graph is simply recomputed. Saves only hold the board.');
+        tl.par(() => tl.to(nodes[1], 'scale', 0, .3), () => tl.to(es[0], 'opacity', 0, .3), () => tl.to(es[1], 'opacity', 0, .3), () => tl.to(es[4], 'opacity', 0, .3));
+        tl.wait(2.4);
+      };
+
+      sp.observation = (svg, tl) => {
+        const say = panel(svg, tl, 'Observation Y');
+        const s = counter(svg, 290, 120, '', 'm-stage'); s.setAttribute('text-anchor', 'middle'); tl.init(s, 'num', 0);
+        say('Count-up', 'The score ticks up after each run. This is the main feedback the player gets.');
+        tl.t = tl.to(s, 'num', 1260, 2, ease.out);
+        const icons = [0, 1, 2, 3, 4].map(k => { const g = tl.init(at(el(svg, 'g'), 170 + k * 60, 40), 'opacity', 0); tl.init(g, 'gy', 40);
+          el(g, 'rect', {x: -16, y: -16, width: 32, height: 32, rx: 3, fill: [C.amber, C.green, C.blue, C.purple, C.red][k]}); return g; });
+        say('Icons drop', 'On big chains, small building icons drop onto the counter.');
+        tl.stagger(.15, icons, g => { tl.to(g, 'opacity', 1, .1); return tl.to(g, 'gy', 120, .4, ease.in); });
+        tl.par(...icons.map(g => () => tl.to(g, 'opacity', 0, .3))); tl.wait(.8);
+        const hidden = ['Reach preview', 'Trigger order', 'Cap state'].map((n, k) => { const g = tl.init(at(el(svg, 'g'), 290, 260 + k * 80), 'opacity', 0);
+          el(g, 'rect', {x: -150, y: -26, width: 300, height: 52, rx: 4, fill: 'none', stroke: C.grey, 'stroke-width': 2, 'stroke-dasharray': '8 6'}); text(g, 0, 0, n + ': not shown', 'm-label'); return g; });
+        say('What stays hidden', 'The player sees totals, not the path. Reach, order and caps are invisible, so chains are learned by trial.', 'perceivability risk for P7');
+        tl.stagger(.2, hidden, g => tl.to(g, 'opacity', 1, .4)); tl.wait(2.6);
+      };
+
+      sp.meta = (svg, tl) => {
+        const say = panel(svg, tl, 'Meta progress');
+        const xp = ['Commercial', 'Frontier', 'Neutral'].map((n, k) => { text(svg, 70, 80 + k * 50, n, 'm-mono', 'start'); el(svg, 'rect', {x: 200, y: 68 + k * 50, width: 320, height: 22, fill: C.rule});
+          const r = el(svg, 'rect', {x: 200, y: 68 + k * 50, height: 22, fill: C.green}); tl.init(r, 'w', 40 + k * 30); return r; });
+        say('XP even on a loss', 'The run score becomes XP for both chosen guilds and Neutral, win or lose.', 'XP from run score');
+        tl.par(...xp.map((r, k) => () => tl.to(r, 'w', 160 + k * 40, .8, ease.out))); tl.wait(1.4);
+        const cells = [];
+        for (let i = 0; i < 21; i++) { const r = el(svg, 'rect', {x: 70 + (i % 7) * 66, y: 260 + Math.floor(i / 7) * 66, width: 56, height: 56, rx: 4, stroke: C.wall, 'stroke-width': 1.5}); tl.init(r, 'fill', [2, 5, 9, 14].includes(i) ? C.greenSoft : C.surface); cells.push(r); }
+        say('21 guild pairs', 'The Guild Progress board tracks a win for every pair. Levels unlock buildings, heirlooms and councillors.', '7 guilds, 2 per run\n21 pairs');
+        tl.wait(1.2); tl.t = tl.to(cells[11], 'fill', C.green, .5); tl.wait(2.4);
+      };
+      for (const [key, build] of Object.entries(sp)) { const f = document.getElementById('motion-' + key); if (f) mount(f, build); }
+      mount(document.getElementById('motion-week'), week);
+      mount(document.getElementById('motion-chain'), chain);
+    })();
+  </script>
+</body>
+</html>
