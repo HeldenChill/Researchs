@@ -13,6 +13,10 @@ Owner used English, caveman mode. First **non-game** case for the theory (core v
 - Open [the local study notebook](../docs/explorations/dsp-knowledge-logical-space/study-overview.html#model). The owner accepted the current presentation after the convolution lesson was rebuilt around a one-tick echo. The HTML is a study view of the existing exploration. Changes to the Markdown do not automatically propagate to it.
 - Pass 2 awaits owner approval. Branch is explore/dsp-knowledge, created from main with the existing DSP changes carried forward. Commit only when the owner asks.
 
+## 2026-12-15: Convolution walkthrough added
+
+The accepted echo lesson (h = [1, 1]) did not give full understanding: equal weights hid scaling and the flip. A predict-and-check dialogue worked: tails table with h = [1, ½, ¼], then `n` as the chosen "now", `k` as a walking counter and `n − k` as age. The owner's turning point: `n` stands still while `k` slides along a ruler; the formula had read as "multiply two numbers from n and k". The derivative example `[1, −1]` confused until told as a car's position and speed. The walkthrough is now a static section under the Convolution lesson in `study-overview.html`; the original lesson is unchanged. Uncommitted on `main`.
+
 ## Source
 
 *Giáo trình Xử lý tín hiệu số* (Nguyễn Linh Trung, Trần Đức Tân, Huỳnh Hữu Tuệ, ĐHCN–ĐHQGHN, 2012), 269 PDF pages, local copy at `docs/explorations/dsp-knowledge-logical-space/giao-trinh-xu-ly-tin-hieu-so-nguyen-linh-trung-tran-duc-tan-huynh-huu-tue-uet-974.pdf`. Copyrighted: cite PDF pages `[p.N]`, never copy text, never commit the PDF. **PDF page = printed page + 21** (checked on PDF p.41 = printed 20).

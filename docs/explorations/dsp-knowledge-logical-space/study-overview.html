@@ -286,6 +286,11 @@ fieldset label { display: inline-block; margin-right: 1rem; }
 .convolution-table .is-active { background: var(--cobalt-soft); }
 .convolution-table .convolution-output td { color: var(--jade); font-weight: 700; }
 .convolution-formula { margin: .25rem 0; color: var(--jade); font-family: var(--font-mono); }
+.convolution-walkthrough { border-top: 1px solid var(--wall); margin-block: .8rem; }
+.convolution-walkthrough h4 { margin: 1.25rem 0 .4rem; font-size: 1.05rem; }
+.convolution-walkthrough p,.convolution-walkthrough li { max-width: 68ch; }
+.convolution-walkthrough details { margin-block: .6rem; }
+.convolution-walkthrough summary { cursor: pointer; font-weight: 600; color: var(--cobalt); }
 .rate-notes { margin: .65rem 0; padding-inline-start: 1.55rem; }
 .rate-notes li { margin-bottom: .35rem; }
 .rate-notes li[aria-current="step"] { color: var(--jade); font-weight: 600; }
@@ -399,6 +404,97 @@ fieldset label { display: inline-block; margin-right: 1rem; }
   </div>
   <p class="lesson-result" id="lesson-result" aria-live="polite"></p>
   <div class="lesson-stage" id="lesson-stage"></div>
+  <section class="convolution-walkthrough" id="convolution-walkthrough" aria-labelledby="walkthrough-title" hidden>
+    <h3 id="walkthrough-title">Walkthrough: what is still here now?</h3>
+    <p>The example above gave the echo the same weight as the sound, so two things stayed hidden: the scaling and the “flip”. This one shows both. A derivative asks how fast something changes now. <strong>Convolution asks how much of the past is still here now.</strong></p>
+
+    <h4>1. Every input leaves a tail</h4>
+    <p>You clap in a hall. One clap of size 1 comes back like this. This row is the hall’s fingerprint, <code>h</code>.</p>
+    <table class="convolution-table">
+      <thead><tr><th scope="col">Delay in ticks</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th></tr></thead>
+      <tbody><tr><th scope="row">Loudness kept <small>h</small></th><td>1</td><td>½</td><td>¼</td></tr></tbody>
+    </table>
+    <p>Clap size 4 at tick 0, then size 2 at tick 1. Each clap starts its own scaled copy of <code>h</code>. Output now is all tails still alive, added up.</p>
+    <details><summary>Predict what you hear at ticks 0 to 3, then check</summary>
+      <table class="convolution-table">
+        <thead><tr><th scope="col">Tick</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Tail of clap 4</th><td>4</td><td>2</td><td>1</td><td></td></tr>
+          <tr><th scope="row">Tail of clap 2</th><td></td><td>2</td><td>1</td><td>0.5</td></tr>
+          <tr class="convolution-output"><th scope="row">You hear</th><td>4</td><td>4</td><td>2</td><td>0.5</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <h4>2. Read one column: n, k and age</h4>
+    <ul>
+      <li><code>n</code> is <strong>now</strong>, the tick you ask about. You choose it, and it stands still while you calculate one answer. For the whole output, choose 0, 1, 2 and so on in turn.</li>
+      <li><code>k</code> is <strong>when an input happened</strong>. It walks over every past tick up to <code>n</code>, and is summed away.</li>
+      <li><code>n − k</code> is the input’s <strong>age</strong>. It picks how much of that input is still left.</li>
+    </ul>
+    <table class="convolution-table">
+      <thead><tr><th scope="col">At n = 2</th><th scope="col">Input x[k]</th><th scope="col">Age n − k</th><th scope="col">Left h[age]</th><th scope="col">Adds</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">k = 0</th><td>4</td><td>2</td><td>¼</td><td>1</td></tr>
+        <tr><th scope="row">k = 1</th><td>2</td><td>1</td><td>½</td><td>1</td></tr>
+        <tr><th scope="row">k = 2</th><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+        <tr class="convolution-output"><th scope="row">y[2]</th><td></td><td></td><td></td><td>2</td></tr>
+      </tbody>
+    </table>
+    <p class="convolution-formula">y[n] = Σ x[k] · h[n − k], for k from 0 to n. Any h past its end is 0.</p>
+    <p>This is a ruler. Write <code>h</code> backwards and slide it under the input. <code>n</code> is where you park it. <code>k</code> walks along it, multiplying each facing pair. The oldest clap meets the latest part of the fingerprint: that is the whole “flip”.</p>
+    <table class="convolution-table">
+      <thead><tr><th scope="col">Tick k</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Input x</th><td>4</td><td>2</td><td>0</td><td>0</td></tr>
+        <tr><th scope="row">h backwards, parked at n = 2</th><td>¼</td><td>½</td><td>1</td><td></td></tr>
+        <tr><th scope="row">h backwards, parked at n = 3</th><td></td><td>¼</td><td>½</td><td>1</td></tr>
+      </tbody>
+    </table>
+    <details><summary>At n = 1, which values does k take, and what is y[1]?</summary>
+      <p><code>k</code> is 0 and 1, with ages 1 and 0. y[1] = 4 · ½ + 2 · 1 = 4. Tick 2 has not happened yet.</p>
+    </details>
+
+    <h4>3. Why one fingerprint is enough</h4>
+    <ol>
+      <li>Clap twice as loud, and the echo is twice as loud.</li>
+      <li>Two claps: their echoes just add.</li>
+      <li>Clap later, and the same echo arrives later. The hall does not change.</li>
+    </ol>
+    <p>Any input is many small claps of different sizes at different times, so these three promises give the whole output. Promises 1 and 2 make the system <strong>linear</strong>, promise 3 makes it <strong>time-invariant</strong>: together, LTI.</p>
+    <details><summary>Which fits convolution? Heaters warming a room, a distorting amplifier, or a bank balance whose interest rate changes in June</summary>
+      <p><strong>Heaters fit</strong>, if each warms less with distance in the same way everywhere. The causes are spread over space, not time.</p>
+      <p><strong>The amplifier does not.</strong> It has a ceiling, so twice the input is not twice the output.</p>
+      <p><strong>The bank does not.</strong> It accumulates, but a deposit of 100 is worth 101 a month later at 1% and 103 at 3%. No single fingerprint exists. Accumulation is wider than convolution.</p>
+    </details>
+
+    <h4>4. Same machine, different h</h4>
+    <p>The hall’s <code>h</code> is measured. You can also choose <code>h</code> to ask a question about a signal.</p>
+    <table class="convolution-table">
+      <thead><tr><th scope="col">h</th><th scope="col">Question it asks</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">[1, ½, ¼]</th><td>What does this hall leave over?</td></tr>
+        <tr><th scope="row">[1, −1]</th><td>How much did it change?</td></tr>
+        <tr><th scope="row">[⅓, ⅓, ⅓]</th><td>What is the recent average?</td></tr>
+        <tr><th scope="row">[1, 1, 1, …]</th><td>What is the running total?</td></tr>
+      </tbody>
+    </table>
+    <p>A car’s position is noted every second. Speed is now minus one second ago, which is exactly <code>h = [1, −1]</code>: +1 × now, −1 × before.</p>
+    <table class="convolution-table">
+      <thead><tr><th scope="col">Second</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Position in metres</th><td>0</td><td>1</td><td>4</td><td>9</td></tr>
+        <tr class="convolution-output"><th scope="row">Speed in metres per second</th><td>0</td><td>1</td><td>3</td><td>5</td></tr>
+      </tbody>
+    </table>
+    <p>If you carry on to tick 4 with a zero filled in, you get −9. That is the edge where recording stopped, not real motion.</p>
+    <details><summary>Apply [1, −1] to the speeds. What do you get?</summary>
+      <p>0, 1, 2, 2. This is acceleration. The steady value 2 is the real one; the first two ticks are the starting edge.</p>
+    </details>
+    <details><summary>With h = [⅓, ⅓, ⅓] and input 3, 6, 9, 0, what is y[2]?</summary>
+      <p>(9 + 6 + 3) / 3 = 6. The ruler smooths the signal by averaging recent values.</p>
+    </details>
+  </section>
   <div class="lesson-navigation">
     <button type="button" id="lesson-previous">Previous</button>
     <button type="button" id="lesson-next">Next</button>

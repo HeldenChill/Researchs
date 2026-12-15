@@ -732,6 +732,7 @@ function selectLesson(animate = false) {
   nextLesson.textContent = nextLesson.disabled ? 'Next' : 'Next · ' + dspLessons[lessonOrder[index + 1]][0];
   const [title, explanation] = dspLessons[id];
   lessonTitle.textContent = title;
+  document.querySelector('#convolution-walkthrough').hidden = id !== 'D-convolve';
   const [meaning, payoff] = dspDefinitions[id];
   lessonDefinition.hidden = false;
   lessonDefinitionText.textContent = meaning;
