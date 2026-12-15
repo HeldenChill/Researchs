@@ -1,0 +1,328 @@
+SOURCE EXCERPT (not our words). deilru Combolands Council Guide, https://deilru.com/combolands-council-guide/, downloaded 2026-12-15.
+Contains: full article text. Text converted from HTML; table cells appear as lines.
+
+Home
+Combolands Guide
+
+=== Combolands Council Guide: All 15 Councillors and Votes – Effects, Getting Votes, Who to Pick, and When Votes Don’t Land
+2026-11-29
+SHARE
+Post
+Share
+Hatena
+LINE
+
+日本語 · English
+The council lets you put Council Votes into Council members (councillors, below) to raise the Mult (multiplier) of buildings or to get items. There are 15 councillors.
+If a vote didn’t land (Lost Crown, Wizard) or the seats show 9/7, go straight to section 4.
+Unlocking the council and how votes work
+The effects of the 15 councillors
+Where votes come from
+Votes not landing, 9/7, and Arcane not being pickable
+Choosing a councillor
+Icons on the Guild Progress screen
+
+=== Unlocking the Council and How Votes Work
+The council unlocks when the shared slot, the Neutral guild, reaches level 3. Neutral levels up at the end of a run, gaining the same amount of experience as the 2 guilds you picked.
+Neutral’s level decides which councillors you can pick.
+|  | Neutral level
+| Councillors unlocked
+
+| Lv3
+| Druid, Cultivator, Warrior
+
+| Lv5
+| Ranger, Fool
+
+| Lv7
+| Politician, Tycoon
+
+| Lv8
+| Merchant, Artist
+
+| Lv9
+| Inventor, Admiral
+
+| Lv10
+| Witch, Antiquarian
+
+Wizard and Spymaster aren’t in this table. They unlock on the spot when you cast their first vote, and then show up as vote candidates (details in “Arcane and Rogues Aren’t Guilds You Pick”).
+Votes are counted per councillor. A new councillor can come up in the draw only while 6 or fewer are seated. Once 7 are seated, councillors who aren’t seated drop out of the draw. Casting a vote itself has no cap on the number of councillors.
+The Mult a councillor gives buildings is decided by that councillor’s number of votes:
+|  | Votes for that councillor
+| Total Mult of buildings in the target categories
+
+| 1 vote
+| +0.25
+
+| 2 votes
+| +0.25 (vote 2 gives the councillor’s own effect)
+
+| 3 votes
+| +0.5
+
+| 4 votes
+| +0.5 (vote 4 gives the councillor’s own effect)
+
+| 5 votes
+| +0.75
+
+| 6 or more votes
+| +0.25 per vote on top of the +0.75 at 5 votes (+1.0 at 6 votes, +1.25 at 7 votes)
+
+When several councillors target the same building, the Mult adds up. After 1 vote for a councillor with Mult, a building in that councillor’s target categories (except buildings that don’t receive Mult) shows “x1.25” on its info panel if it has no other multiplier.
+These buildings don’t receive councillor Mult (the full list is after “Choosing a councillor”):
+Wild buildings (a state where the building counts as every category)
+Natural objects (e.g. Forest, Rocks)
+Some buildings such as Irrigation, Railway, Wall, Campfire, and Plaza
+For example, Druid’s target Nature applies to buildings that have the Nature category, such as Apiary. Natural objects such as Forest and Rocks get no Mult even though they have the Nature category.
+
+=== The Effects of the 15 Councillors
+
+=== Councillors with Mult (10)
+Votes 2 and 4 in the table below are each councillor’s individual effects. The Mult of buildings in the “Target categories” rises as in the table above.
+|  | Councillor
+| Target categories
+| Vote 2
+| Vote 4
+
+| Admiral
+| Ship, Fortification
+| Get the heirloom Captain’s Hat
+| Ship range +2
+
+| Druid
+| Nature, Sacred
+| Get 1 Blueprint (a building’s design plan) pack for Nature and Sacred
+| Nature also counts as Sacred
+
+| Cultivator
+| Farm, Irrigator
+| Get a Reservoir Blueprint
+| Get the heirloom Scythe
+
+| Ranger
+| Husbandry, Fishing
+| Forest also counts as Husbandry
+| When Husbandry and Fishing are adjacent, both get +1.5 Mult
+
+| Tycoon
+| Manufacturer, Residence
+| Nature also counts as Resource
+| Residences on the map (those without Fortification) turn into Plots, and each gives 1 gold
+
+| Politician
+| Monument, Luxury
+| Get 1 vote for another councillor
+| You can re-pick your guilds during the run
+
+| Witch
+| Arcane, Healing
+| Healing range +1 (+3 within a Hazard’s range)
+| Within a Hazard’s range, a building triggered by another effect triggers again
+
+| Fool
+| Entertainment, Stall
+| Get 1 Entertainment Blueprint pack
+| Get the heirloom Jester’s Hat
+
+| Warrior
+| Training, Woodworking
+| For every 3 adjacent Nature, Training range +1
+| Each time you build Woodworking, get 1 Remove (a use of removing a building)
+
+| Inventor
+| Engineering, Provisioner
+| Each time a building in a Provisioner’s range triggers, 5% chance of Reroll +1
+| Building Engineering gives adjacent buildings +0.1 Mult
+
+With each vote from the 5th on, Cultivator also harvests the Crops on the map (Crop buildings) and turns them into empty fields, on top of the Mult increase. Potions, Paints, vote items, and Cultivator’s Blueprint from councillor effects need a consumable slot, and effects that give a regular heirloom (e.g. Captain’s Hat) need an heirloom slot. A Blueprint you already have just goes up in count, even when the slots are full.
+
+=== Councillors without Mult (5)
+Merchant (target category: Trader): Vote 1, vote 3, and each vote from 5 on give 5 gold. From vote 2 on, each time a Trader triggers, 25% chance of 1 gold. Vote 4 makes shop items and packs 25% cheaper
+Wizard: Vote 1 adds Arcane buildings to that run. Votes 2, 3, and each vote from 5 on give 1 random Potion (a single-use potion). Vote 4 lets Purple Paint appear among Building Upgrades (consumables that upgrade a building)
+Artist: Vote 1, vote 3, and each vote from 5 on give 1 random Paint. Votes 2 and 4 each add 1 consumable slot
+Antiquarian: Vote 1, vote 3, and each vote from 5 on give 1 random Tome or Gem (heirlooms). Vote 2 gives either Jewellery Box or Bookshelf (nothing if both are already equipped). Vote 4 gives a box containing an heirloom of Uncommon rarity or higher
+Spymaster: Vote 1 adds Rogues buildings to that run. Votes 2, 3, and each vote from 5 on give 1 vote for another seated councillor. Vote 4 makes Bribe available, which lets you pay gold to complete a Milestone immediately (separate from the Potion Bribe in a Bottle)
+
+=== Where Votes Come From
+Votes come in 2 forms: a vote item that goes into a consumable slot (<councillor name> Vote), and a vote that lands on the spot. A vote item gives the vote when you use it. You start a run with 3 consumable slots. Potions, Paints, and Blueprints use the same slots. What follows is a reading of the game’s data.
+|  | Main source
+| Form of the vote
+| When the consumable slots are full
+
+| Councillor quest reward
+| Vote item
+| The vote lands on the spot (exceptions below the table)
+
+| Buying a vote in the shop
+| Lands on the spot
+| Uses no slot
+
+| Heirloom Statuette (20% when you build; if the building’s category is a Mult target, a vote for a seated councillor)
+| Vote item
+| The vote lands on the spot. If no matching councillor is seated, nothing happens
+
+| Heirloom Missive (when sold, 2 random votes; the description says “must have space”)
+| Vote item
+| As many land as there are free slots; the rest don’t land
+
+| Heirloom Lost Crown (when sold, a Wizard vote)
+| Vote item
+| Doesn’t land
+
+| Building Statue (a vote for a seated councillor) and Spymaster’s effect (a vote for another seated councillor)
+| Vote item
+| Doesn’t land
+
+| Politician’s vote 2 (drawn from unlocked councillors, excluding Politician itself; from seated ones only when 7 are seated)
+| Vote item
+| Doesn’t land
+
+| Potion Bribe in a Bottle (2 random votes)
+| Vote item
+| The ones that don’t fit don’t land
+
+If a quest reward is a Blueprint and the consumable slots are full, or it is an heirloom and there’s no heirloom slot, neither the reward nor the vote lands at that point and the claim button stays. You can free a slot and claim again. If you skip it, nothing lands.
+Councillor quests appear after the council is unlocked, after you complete the 2nd milestone: at Tiny Hamlet, and at the start of each of the Small Town, Small City, and Big City stages. In Endless (the continuation after you meet the quota), they appear at the start of the 3rd, 5th, 7th, and later odd-numbered rounds after you enter it. You pick 1 of 3 offers. You can’t move on without picking one.
+
+Each of the 3 offers has a requesting councillor. Councillors are picked from the unlocked ones with no repeats. When 7 are seated, they’re picked from the seated ones (except the special Spymaster offer, described later)
+From the left, the offers are difficulty 1, 2, and 3, and each has a different goal to achieve during the Milestone. There are 11 types of goals, such as building buildings, earning gold, getting Reroll, removing buildings, and scoring with a specific category. The Dismiss (remove a building from your hand) offer is available at Neutral Lv6 and up
+When you achieve it, you get the reward for that difficulty plus 1 vote for the requester (the conditions for claiming are in the table above). Rewards for offers you didn’t achieve don’t land
+The result adds ±50% to the Milestone Score multiplier (see “Choosing a Councillor”)
+In the first quest, when no councillor is seated yet, all 3 offers are difficulty 1 and the reward is the requester’s vote itself
+You can reroll the 3 offers. The first reroll costs 0 gold, and each reroll after that costs 1 more
+
+=== Votes Not Landing, 9/7, and Arcane Not Being Pickable
+
+=== Selling Lost Crown Doesn’t Bring a Councillor
+What follows is a reading of the game’s data. Selling Lost Crown puts a Wizard vote into a consumable slot as a vote item.
+If the slots are full, the vote doesn’t land. Free 1 slot before selling, and use the vote item after selling
+The Lost Crown vote lands even with 7 seated. What the 7-councillor cap removes from the candidates is only the votes that come up in the draw, and Lost Crown’s Wizard vote doesn’t go through the draw. “You have to get it before the seats fill up” can’t be read from the data
+Lost Crown is a Legendary (highest rarity) heirloom. Legendary heirlooms aren’t in the normal heirloom draw. They’re drawn as the reward for placing the 4 wings of the Temple (unlocked at Civic Lv6) in the correct positions at Quaint Village (the stage after you complete the 3rd milestone) or later. We found no condition in the data for Lost Crown to be among those candidates.
+
+=== Arcane and Rogues Aren’t Guilds You Pick; Their Buildings Get Added
+The guild selection screen lists 7 guilds, and Arcane and Rogues aren’t among them.
+|  | Hidden guild
+| Condition to be added
+| Buildings added
+
+| Arcane
+| 1 or more Wizard votes
+| Wizard’s Tower, Nomad’s Wagon, Faerie Ring, Portal, Enclave
+
+| Rogues
+| 1 or more Spymaster votes
+| Bandit Camp, Treasure Chest, Hideout, Pirate Ship
+
+With the first vote, either one is added to that run’s building candidates. At the same time, Wizard and Spymaster are unlocked permanently, and from right after the first vote they can also come up as vote candidates in the same run’s draws (such as quest requesters). “Added to the building candidates” applies to Arcane and Rogues, and “come up as vote candidates” applies to Wizard and Spymaster. The unlocks mean different things.
+The game’s data shows these routes for the first vote.
+Wizard: sell Lost Crown
+Spymaster: when Spymaster isn’t unlocked yet and Witch is unlocked at Neutral Lv10, the 3rd offer of a normal quest (with 1 or more councillors seated) has a 10% chance of turning into Spymaster’s “Earn 75 gold”. The reward is the Spymaster vote itself
+
+=== The Seats Show 9/7
+Open the council screen with the Council button at the top of the screen. The numbers in its heading, such as “City Council 1/7”, are the number of seated councillors and the cap. What follows is a reading of the game’s data. The cap stops only the draw candidates, and the process of casting a vote has no headcount check. Routes past 7 include the following (there may be others).
+Votes that skip the draw: Lost Crown’s Wizard vote and the Spymaster vote from Spymaster’s special quest. They land even after 7 are seated, so 2 more councillors joining makes 9/7
+Votes bought in the shop: no headcount check. With 6 seated, buying 2 votes for unseated councillors makes 8/7
+Vote items already drawn: Missive, Bribe in a Bottle, and Politician’s vote 2. You use a vote item that came up while 6 or fewer were seated after 7 are seated
+Quests waiting to be achieved: the requester is fixed when you pick the offer. If you achieve it after the 7th councillor joins, that requester’s vote takes you past the cap
+
+=== Wizard’s Vote Doesn’t Land
+“Free space” means 2 things: consumable slots, and council seats (the “N/7” on the screen). Check in this order.
+Did you use the vote item? A Lost Crown vote doesn’t land until you use it
+Did the vote item go into a consumable slot (3 at the start)? If they’re full, the Lost Crown vote doesn’t land
+Have the seats reached 7? With 7 seated and Wizard not seated, Wizard drops out of the draw. A Lost Crown vote lands regardless of seats
+Is Wizard unlocked? Until you cast the first vote, Wizard doesn’t come up in the draw. The first route found in the game’s data is Lost Crown
+Wizard has no Mult. Vote 1’s effect is adding Arcane buildings, not a Mult increase. Arcane buildings come up among the building candidates while Wizard has 1 or more votes
+Check whether the vote went in by the Wizard vote count on the council screen. If the vote landed but no Potion came, that’s a different problem. The Potion from Wizard’s votes 2, 3, and each vote from 5 on doesn’t land if the consumable slots are full.
+If the consumable slots and seats are both free and the vote still doesn’t land, we found no cause in the data.
+
+=== Choosing a Councillor
+Pick the councillor whose Mult targets overlap with the building categories of your 2 chosen guilds. The more buildings overlap, the more buildings get Mult. The figure below shows the target categories of the 10 councillors with Mult, and the guilds with the most buildings in those categories (the numbers are the buildings that can receive Mult). Buildings that can’t receive Mult aren’t counted.
+
+A guide for each guild you pick (in parentheses, the Neutral level that unlocks that councillor):
+|  | Guild
+| Councillors with many overlapping buildings (number of buildings)
+
+| Agricultural
+| Cultivator 4 (Lv3), Ranger 3 (Lv5), Tycoon 3 (Lv7)
+
+| Commercial
+| Fool 6 (Lv5), Politician 5 (Lv7), Cultivator and Tycoon 2
+
+| Maritime
+| Ranger 6 (Lv5), Admiral 3 (Lv9), Cultivator 2 (Lv3)
+
+| Civic
+| Druid 4 (Lv3), Politician 4 (Lv7), Tycoon 3 (Lv7)
+
+| Industrial
+| Inventor 6 (Lv9), Tycoon 5 (Lv7), Warrior 4 (Lv3)
+
+| Martial
+| Admiral 4 (Lv9), Warrior 4 (Lv3), Tycoon 3 (Lv7)
+
+| Frontier
+| Druid 6 (Lv3), Warrior 4 (Lv3), Witch 3 (Lv10)
+
+At Neutral Lv3, the first 3 councillors you can pick are Druid, Cultivator, and Warrior. With Frontier, Druid (6) overlaps the most buildings, then Warrior (4); with Agricultural, Cultivator (4) does.
+The numbers include buildings the guild unlocks later with its level. All 4 of Cultivator’s Agricultural buildings are available from Lv0, but of Tycoon’s 5 Industrial buildings, only 1 is available from Lv0.
+Also look at these when you choose:
+Whether the individual effects of votes 2 and 4 relate to the buildings or heirlooms you use in that run. Admiral’s vote 4 affects Ship range, and Warrior’s vote 2 affects Training range
+Some councillors change buildings on the map with vote 4 or 5. Tycoon’s vote 4 turns Residences into Plots, and Cultivator’s vote 5 and later turn Crops into empty fields
+If you add Arcane with Wizard, all 5 Arcane buildings become targets for Witch. Witch unlocks at Neutral Lv10
+Vote items, Potions, Paints, and Blueprints compete for the same consumable slots (3 at the start). Artist’s votes 2 and 4 add 1 slot each
+In a quest’s 3 offers, the requester is the councillor who receives the vote. Pick the offer whose requester is the councillor you want. Also check whether you can achieve the goal
+The quest’s result goes into the Milestone Score you get when you complete the milestone, which is “25 × the milestone’s number” (Endless rounds use 225, the same as the 9th) times a multiplier, and the multiplier is 1 plus the following.
++10% for each week you complete it early
++50% if you achieved the quest you picked, −50% if you didn’t
+The quest you picked fails if it isn’t achieved by the time you complete that milestone. At the 3rd milestone with no weeks early, a failed quest turns 75 into 38.
+
+Failing doesn’t reduce the in-game score that counts toward the quota. The experience you get after a run is based on the sum of the Milestone Scores plus things like your remaining gold and heirlooms, so a score lowered by a failure also lowers your experience. However, the scores for the 9th milestone and each Endless round share one slot and overwrite each other, so only the last one you completed counts.
+The full list of buildings that don’t receive Mult:
+Wild buildings. Wild comes from Rainbow Paint, and also from heirloom effects
+Natural objects such as Forest and Rocks. The natural resources of Nature and Resource fall under this. It doesn’t include buildings such as Apiary that have the Nature category
+Irrigation, Reservoir, Railway, Campfire, Wall, Palisade, Plaza, Kelp Field, Plateau, Canal, Obelisk, and the 4 wings of the Temple
+
+=== Icons on the Guild Progress Screen
+The Guild Progress screen shown after a run lines up, for each guild, what’s unlocked and what isn’t as icons.
+
+|  | Icon
+| Meaning
+
+| Squares (10, in 2 rows)
+| Match the guild’s level (observed on screen: at Level 1, 1 is lit, and Martial at Level 0 has none lit)
+
+| House
+| Building
+
+| Cup
+| Item (heirloom)
+
+| An icon representing a councillor
+| Character (councillor). Shown as “?” while locked
+
+| Sun shape
+| Mechanic (a game system)
+
+| “?”
+| Content not unlocked yet
+
+The Neutral row has 12 houses, which equals the number of Neutral buildings. After them come 13 “?” marks. The 13 equals the number of councillors unlocked by Neutral level. When you unlock a councillor, that position changes to the councillor’s icon. 6 of the sun shapes are lit, and the other 7 are “?”.
+This applies to version v1.0.7a. We checked the 3 quest offers, the “1/7” on the council screen, the Mult from vote 1 (x1.25), and the Milestone Score drop from a failed quest in actual play. We haven’t checked the draw when 7 are seated, or the effects from vote 3 on, in actual play.
+Combolands: Roguelike Citybuilder is © Crux Games. Screenshots are used for guide commentary.
+Combolands guides
+Combolands Guide (all our guides)
+How to Pick Guilds
+Buildings Not Triggering, Negative Score, What Wall Does
+All 15 Councillors and Votes (this article)
+All Buildings
+📖 Back to the Combolands Guide
+
+SHAREPost
+Share
+Hatena
+LINE
+
+CATEGORY :
+Combolands (English)

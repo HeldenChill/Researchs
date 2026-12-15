@@ -46,6 +46,12 @@ Why: Pass 2 showed 26 of 27 slice buildings run from CL-5 words (Slums needs "pe
 | CL-9 | Covered means written in words and passing `validateRow`; every new word gets one program-run sample (pick C) |
 | CL-10 | Approach 1: data rows in the simulator format, guild by guild |
 | CL-11 | Best versus random and depth are set aside until researched |
+| CL-12 | Batch 1 words approved as recommended (needs max, potions, connects, terrain alone, removed self, scored) |
+| CL-13 | Covered also means the simulator runs the row (interpreter checks in `cover.js`) |
+| CL-14 | Batch 2 P2-a to P2-p approved as recommended; Shoreline = Ocean tile next to land (built) |
+| CL-15 | Batch 3 P3-a to P3-n approved as recommended (built) |
+| CL-16 | Batch 4 P4-a to P4-d approved as recommended (built) |
+| CL-17 | Batch 5 P5-a to P5-l (councillors, modifiers) approved as recommended (built); cover result in 09 section 0, reduce phase awaits owner gate |
 
 ## 4. Approaches considered
 

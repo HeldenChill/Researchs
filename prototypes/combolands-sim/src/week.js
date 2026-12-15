@@ -1,12 +1,12 @@
 // One week, in the order of file 03 section 5.1.
-import { allPieces, cellAt, createPiece, removePiece, transformPiece } from './state.js';
+import { allPieces, cellAt, createPiece, removePiece, transformPiece, castVote } from './state.js';
 import { customHandlers } from './rows/custom.js';
-import { rowOf, targetsOf, pickTargets, multOf, waitOf, matchFilter, tileInReach, initPiece } from './words.js';
+import { rowOf, allRowsOf, targetsOf, pickTargets, multOf, waitOf, matchFilter, tileInReach, initPiece, terrainIn } from './words.js';
 
 export const TIERS = ['earliest', 'early', 'standard', 'late', 'latest'];
 export const MAX_RUNS_PER_WEEK = 100000;
 
-const exists = (s, piece) => cellAt(s, piece.x, piece.y)?.[piece.layer] === piece;
+const exists = (s, piece) => (piece.x < 0 ? s.offboard.includes(piece) : cellAt(s, piece.x, piece.y)?.[piece.layer] === piece);
 
 export function roundEven(x) {
   const f = Math.floor(x), d = x - f;
@@ -27,21 +27,61 @@ function deliverEvents(s, causeId) {
   s.events = [];
   const out = [];
   for (const ev of evs) {
-    for (const piece of allPieces(s)) {
+    // CL-12 P1-e: a removed piece hears its own removal (reach self) once, after it left the board.
+    if (ev.type === 'removed' && ev.piece) {
+      rowOf(ev.piece.kind).rules.forEach((rule, i) => {
+        if (rule.when.kind === 'signal' && rule.when.event === 'removed' && rule.when.reach === 'self') {
+          out.push({ piece: ev.piece, kind: 'signal', rules: [i], causeId, sourceId: ev.sourceId, event: ev, afterRemoval: true });
+        }
+      });
+    }
+    // CL-17 P5-b: a vote runs the councillor's own vote rules whose n matches its new count.
+    if (ev.type === 'voted') {
+      const cp = s.offboard.find((q) => q.kind === ev.kind && q.layer === 'council');
+      rowOf(ev.kind).rules.forEach((rule, i) => {
+        const n = rule.when.kind === 'vote' ? [].concat(rule.when.n) : [];
+        if (n.some((k) => k === ev.votes || (k === '5+' && ev.votes >= 5))) out.push({ piece: cp, kind: 'signal', rules: [i], causeId, sourceId: ev.sourceId, event: ev });
+      });
+      continue;
+    }
+    for (const piece of [...allPieces(s), ...s.offboard]) {
       if (ev.sourceId === piece.id) continue;
       rowOf(piece.kind).rules.forEach((rule, i) => {
         const w = rule.when;
-        if (w.kind !== 'signal' || w.event !== ev.type) return;
+        // CL-15 P3-k: 'changed' hears every create, remove and transform.
+        if ((rule.minVotes ?? 0) > (piece.counters.votes ?? 0)) return; // CL-17 P5-c
+        if (w.byMove && ev.sourceId != null) return; // CL-17 P5-g: only what a placement move built
+        if (w.kind !== 'signal' || !(w.event === ev.type || (w.event === 'changed' && ['created', 'removed', 'transformed'].includes(ev.type)))) return;
         const reach = w.reach ?? (w.range ? 'range' : 'adjacent');
-        if (!tileInReach(s, piece, { reach, range: w.range, direction: w.direction }, ev.x, ev.y)) return;
+        // CL-15 P3-d: bySource tests reach on the piece that caused the change (none for a move).
+        if (w.bySource) {
+          const src = ev.sourceId == null ? null : allPieces(s).find((q) => q.id === ev.sourceId);
+          if (!src || !tileInReach(s, piece, { reach, range: w.range, direction: w.direction }, src.x, src.y)) return;
+        } else if (!tileInReach(s, piece, { reach, range: w.range, direction: w.direction }, ev.x, ev.y)) return;
         const subject = (s.cells[ev.y * s.w + ev.x].top ?? s.cells[ev.y * s.w + ev.x].base);
         const t = { x: ev.x, y: ev.y, piece: subject && subject.kind === ev.kind ? subject : { id: -1, kind: ev.kind, x: ev.x, y: ev.y, layer: 'top', counters: {} } };
-        if (w.filter && !matchFilter(s, t, w.filter, { self: piece })) return;
+        if (w.reach === 'self' && w.event === 'removed') return; // only the removed piece itself, above
+        if (w.filter && !matchFilter(s, t, w.filter, { self: piece, event: ev })) return;
         out.push({ piece, kind: 'signal', rules: [i], causeId, sourceId: ev.sourceId, event: ev });
       });
     }
   }
   return out;
+}
+
+// Councillor choice for a vote from a rule. Unlocks and the draw are out of scope: every council row counts as unlocked.
+function pickCouncillor(s, piece, how, item) {
+  const isCouncil = (k) => rowOf(k).guild === 'Council';
+  const seatedKinds = s.offboard.filter((p) => p.layer === 'council').map((p) => p.kind);
+  let pool;
+  if (how === 'matchingSeated') {
+    const subj = item.event ? (cellAt(s, item.event.x, item.event.y)?.top ?? cellAt(s, item.event.x, item.event.y)?.base) : null;
+    const tags = subj ? rowOf(subj.kind).tags : [];
+    pool = seatedKinds.filter((k) => (rowOf(k).councilTargets ?? []).some((t) => tags.includes(t)));
+  } else if (how === 'randomOtherSeated') pool = seatedKinds.filter((k) => k !== piece.kind);
+  else if (how === 'randomSeated') pool = seatedKinds; // Statue (council guide: a vote for a seated councillor)
+  else pool = [...new Set(allRowsOf(isCouncil))].filter((k) => k !== piece.kind);
+  return pool.length ? s.rng.pick(pool) : null;
 }
 
 function executeRule(s, piece, rule, item, entryId) {
@@ -53,13 +93,34 @@ function executeRule(s, piece, rule, item, entryId) {
   nTargets = ruleTargets.length;
   for (const d of rule.do) {
     if (d.onlyIfPrevious && !prevOk) continue;
+    if (d.chance != null && !(s.rng.next() < d.chance)) { prevOk = false; continue; } // CL-15 P3-c
+    // CL-15 P3-n: the step runs only if a target the rule picked (before any removal) matches.
+    if (d.ifTarget && !ruleTargets.some((t) => t.piece && matchFilter(s, t, d.ifTarget, { self: piece }))) continue;
     // Targets were picked before earlier effects ran; drop pieces an earlier effect removed.
     const tg = (d.select ? pick(d.select) : ruleTargets).filter((t) => !t.piece || exists(s, t.piece));
     switch (d.word) {
       case 'add': {
-        const n = d.per === 'target' ? tg.length : d.per === 'removed' ? removed : d.per === 'created' ? created : 1;
-        const amount = d.value * n;
-        if ((d.to ?? 'score') === 'score') value += amount; else s[d.to] += amount;
+        let n = d.per === 'target' ? tg.length : d.per === 'removed' ? removed : d.per === 'created' ? created : 1;
+        if (d.per === 'distinctKind') { // CL-14 P2-p
+          const names = new Set(tg.filter((t) => t.piece).map((t) => t.piece.kind));
+          if (d.includeSelf) names.add(piece.kind);
+          n = names.size;
+        }
+        if (d.perEach) n = Math.floor(n / d.perEach); // CL-14 P2-n
+        // CL-14 P2-o: value sources 'eventAmount' (scored amount after Mult) and 'stored' (this piece's store).
+        const v = d.value === 'eventAmount' ? (item.event?.amountAfterMult ?? 0) : d.value === 'stored' ? (piece.counters.stored || 0)
+          : typeof d.value === 'object' ? (s[d.value.counter] ?? 0) * (d.value.times ?? 1) : d.value; // object: CL-15 P3-m
+        const amount = v * n;
+        if (d.to === 'councilVote') { // CL-17 P5-a: votes from rules (Politician, Spymaster, Statuette)
+          for (let k = 0; k < amount; k++) { const c = pickCouncillor(s, piece, d.councillor, item); if (c) castVote(s, c, piece.id); }
+        } else if (d.to === 'stored') piece.counters.stored = (piece.counters.stored || 0) + amount;
+        else if ((d.to ?? 'score') === 'score') value += amount;
+        else {
+          s[d.to] += amount;
+          // CL-15 P3-i: a gain on a town counter is a signal at the earner's tile.
+          if (amount > 0) s.events.push({ type: 'gained', counter: d.to, amount, kind: piece.kind, x: piece.x, y: piece.y, sourceId: piece.id });
+        }
+        if (d.reset) piece.counters.stored = 0;
         prevOk = true;
         break;
       }
@@ -70,16 +131,29 @@ function executeRule(s, piece, rule, item, entryId) {
         break;
       }
       case 'change': {
-        let n = 0;
-        for (const t of tg) {
+        let n = 0, tiles = tg, copyKind = null;
+        // CL-14 P2-c: create kind 'target' copies the rule's picked piece, only onto tiles its placedOn allows.
+        if (d.op === 'create' && d.kind === 'target') {
+          copyKind = ruleTargets.find((t) => t.piece)?.piece.kind;
+          if (!copyKind) { prevOk = false; break; }
+          const ok = rowOf(copyKind).placedOn ?? ['ground', 'sand'];
+          tiles = pickTargets(s, piece, targetsOf(s, piece, d.select, tctx).filter((t) => terrainIn(s, t.x, t.y, ok)), d.select);
+        }
+        for (const t of tiles) {
+          if (t.piece && rowOf(t.piece.kind).unremovable && (d.op === 'remove' || d.op === 'create')) continue; // CL-15 P3-j
           if (d.op === 'remove' && t.piece) { removePiece(s, t.piece, piece.id); removed++; n++; }
           else if (d.op === 'create') {
-            const kind = d.kind === 'event' ? item.event.kind : d.kind;
+            const kind = copyKind ?? (d.kind === 'event' ? item.event.kind : d.kind);
             if (t.piece) removePiece(s, t.piece, piece.id);
             const np = createPiece(s, kind, t.x, t.y, rowOf(kind).layer ?? 'top', piece.id);
             initPiece(s, np);
             created++; n++;
-          } else if (d.op === 'transform' && t.piece) { transformPiece(s, t.piece, d.kind); initPiece(s, t.piece); n++; }
+          } else if (d.op === 'transform' && t.piece) {
+            transformPiece(s, t.piece, d.kind); initPiece(s, t.piece); n++;
+            s.events.push({ type: 'transformed', kind: t.piece.kind, x: t.piece.x, y: t.piece.y, sourceId: piece.id }); // CL-15 P3-k
+            // CL-14 P2-b: a piece its own rule transforms has grown.
+            if (t.piece.id === piece.id) s.events.push({ type: 'grown', kind: piece.kind, x: piece.x, y: piece.y, sourceId: piece.id });
+          }
         }
         prevOk = n > 0;
         break;
@@ -124,9 +198,16 @@ function executeRule(s, piece, rule, item, entryId) {
 
 function runItem(s, ctx, item) {
   const piece = item.piece;
-  if (!exists(s, piece)) return;
+  if (!exists(s, piece) && !item.afterRemoval) return;
   if (++ctx.count > MAX_RUNS_PER_WEEK) { ctx.terminated = false; ctx.stack.length = 0; return; }
   const row = rowOf(piece.kind);
+  // CL-15 P3-a: a rule with onlyIf runs only if that select finds a target; an activation skips the check.
+  if (item.kind !== 'activate') {
+    const kept = item.rules.filter((i) => !row.rules[i].onlyIf || targetsOf(s, piece, row.rules[i].onlyIf, { event: item.event }).length > 0);
+    for (const i of item.rules) if (!kept.includes(i) && item.kind === 'base' && row.rules[i].when.kind === 'every') piece.counters[`wait${i}`] = waitOf(s, piece, row.rules[i].when.n);
+    if (kept.length === 0) return;
+    item = { ...item, rules: kept };
+  }
   const entry = { id: s.log.length + 1, week: s.week, building: piece.kind, pieceId: piece.id, kind: item.kind, causeId: item.causeId, targets: 0, raw: 0, mult: 1, score: 0, refusedByCap: false, counted: false };
   s.log.push(entry);
   ctx.pieceOf.set(entry.id, piece);
@@ -144,6 +225,9 @@ function runItem(s, ctx, item) {
   // Owner pick 1 (2026-12-15): every run that is not refused counts toward the cap, zero-score runs included.
   piece.runs++; entry.counted = true;
   s.events.push({ type: 'ran', kind: piece.kind, x: piece.x, y: piece.y, sourceId: piece.id });
+  // CL-12 P1-f: a run that scored sends its raw amount (before Mult).
+  // CL-14 P2-o: it also carries the amount after the Mult at run time (roundEven(raw x Mult)).
+  if (entry.raw !== 0) s.events.push({ type: 'scored', amount: entry.raw, amountAfterMult: roundEven(entry.raw * mult0), kind: piece.kind, x: piece.x, y: piece.y, sourceId: piece.id });
   children = [...children, ...deliverEvents(s, entry.id)];
   pushChildren(s, ctx, children);
 }
@@ -169,7 +253,16 @@ export function playWeek(s, move) {
   const dueIds = [];
   s.events = [];
 
-  if (move) {
+  // CL-15 P3-g: building a stacksOnSelf kind on its own kind raises the level of the piece there.
+  const under = move && !move.vote && rowOf(move.kind).stacksOnSelf ? cellAt(s, move.x, move.y).top : null;
+  if (move?.vote) { // CL-17 P5-b: a vote as a move
+    castVote(s, move.vote);
+    pushChildren(s, ctx, deliverEvents(s, null));
+    drain(s, ctx);
+  } else if (under && under.kind === move.kind) {
+    under.counters.level = (under.counters.level || 0) + 1;
+    s.rev++;
+  } else if (move) {
     const np = createPiece(s, move.kind, move.x, move.y, rowOf(move.kind).layer ?? 'top');
     initPiece(s, np);
     dueIds.push(np.id);

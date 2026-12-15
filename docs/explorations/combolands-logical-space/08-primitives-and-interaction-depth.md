@@ -150,3 +150,18 @@ How much this shows is limited:
 
 Side finding for [04](04-gates.md) CQ-9: Enclave gives +0.2 Enchantment when built, so a building can raise the multiplier.
 
+
+## Pass 3 word growth (CL-12 to CL-17, 2026-12-15)
+
+Full registry and forcing items: [09-full-basis-cover.md](09-full-basis-cover.md) section 1.
+
+| ID | What changed | Forced by |
+|---|---|---|
+| CL-12 | `needs.max`; `potions` counter; `connects` row key (connect as data); `terrain` filter alone; removed piece hears own removal; `scored` signal with `amount` filter | Wizard's Tower, Portal, Enclave, Treasure Chest, Hideout |
+| CL-13 | "Covered" requires the simulator to run the row, not only `validateRow` | batch 1: validator passed 5 rows the interpreter would ignore in part |
+| CL-14 | P2-a to P2-p approved and built: boost per target to self, `grown` signal, create copy of target, exclude signal subject, `blueprints` counter, town-wide `needs`, orthogonal `needs`, Shoreline = Ocean tile next to land, `notKind`, boost from own Mult, range terrain `needs`, reach extension, add per group, stored counter, per distinct kind | 19 Agricultural and Maritime rows |
+| CL-15 | P3-a to P3-n built: onlyIf, coveredBy with row key range, chance, bySource, rarity, connected, stacksOnSelf, votes and upgrades, gained, pattern and unremovable, changed, counter value, ifTarget | Plot chain, Fountain, Brewery, Kitchen, Town Hall, Obelisk, Statue, Mason, Treasury, Bank, Temple Wings, Vault, Jeweller |
+| CL-16 | P4-a to P4-d built: triggered, direction random, reach circle without in-range check, modify guild | Field Hospital, Ballista, Stable, Palisade |
+| CL-17 | P5-a to P5-l built: off-board pieces (council, equipped), vote, minVotes, councilMult, neighbours tags and terrain, perAround, byMove, coveredBy filter, paints, paint and Wild, Ghost swap, modify sign | 15 councillors, 16 modifiers with source text |
+
+None of CL-12 to CL-17 is a new Do word: the 5 Do words of CL-5 carried all 132 buildings, 15 councillors and 16 sourced modifiers (09 section 0: 28 to 78 registry entries). Growth is in settings, value sources, signals, filters and one structural addition (off-board pieces). Reduce phase awaits the owner.

@@ -934,7 +934,74 @@ flowchart LR
 
         <h3>3. Open for your answer</h3>
         <p><strong>Held-out test.</strong> Words frozen first, then 31 rows read that played no part in choosing them: 28 fit, none needed a new word, 1 needs a wider meaning, 1 a new setting, 1 is only a fragment. This is weak evidence: <code>modify</code> is broad and the judge wrote the words.</p>
-        <p>Nothing waiting on the words.</p>
+        <p><strong>Pass 3, batch 2 (Agricultural 16, Maritime 16), approved (CL-14), built 2026-12-15.</strong> All 15 words built, each with a sample test; all 32 rows run from the words. Before the build, 13 of 32 ran and 19 needed one of these. Full table in <a href="09-full-basis-cover.md">09-full-basis-cover.md</a> section 4.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">ID</th><th scope="col">Building</th><th scope="col">Proposal (recommended)</th><th scope="col">Alternative</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">P2-a</th><td>Fruit Orchard: +1 own Mult per adjacent Apiary</td><td>boost can count targets and land on itself</td><td>a passive on Apiary</td></tr>
+            <tr><th scope="row">P2-b</th><td>Windmill: when an adjacent Crop grows</td><td>a "grown" signal</td><td>a general "transformed" signal</td></tr>
+            <tr><th scope="row">P2-c</th><td>Gardener's Cottage: copy a neighbour</td><td>create a copy of the picked piece</td><td>one rule per Nature kind</td></tr>
+            <tr><th scope="row">P2-d</th><td>Harvester: not the building that set it off</td><td>setting: leave out the signal's subject</td><td>widen the existing setting</td></tr>
+            <tr><th scope="row">P2-e</th><td>Reservoir, Grain Silo, Port: Blueprints</td><td>a blueprints counter</td><td>one counter per blueprint</td></tr>
+            <tr><th scope="row">P2-f</th><td>Reservoir, Irrigation, Quay: town conditions</td><td>placement rule counts the whole town</td><td>two placement settings</td></tr>
+            <tr><th scope="row">P2-g</th><td>Irrigation, Quay: built connected, no diagonal</td><td>placement rule can count orthogonal only</td><td>reuse connect for placement</td></tr>
+            <tr><th scope="row">P2-i</th><td>7 Maritime buildings: "Shoreline"</td><td>your answer: an Ocean tile next to land</td><td>an Ocean tile next to land</td></tr>
+            <tr><th scope="row">P2-j</th><td>Fish Trap, Trawler, Fishing Hut: not others of its kind</td><td>filter "not this kind"</td><td>a tag per building</td></tr>
+            <tr><th scope="row">P2-k</th><td>Fishing Hut: shares its own Mult</td><td>boost value read from its own Mult</td><td>leave out</td></tr>
+            <tr><th scope="row">P2-l</th><td>Trawler: open water around it</td><td>placement rule tests terrain over a range</td><td>a placement setting</td></tr>
+            <tr><th scope="row">P2-m</th><td>Crane: widens a Ship's range</td><td>modify can add a circle to a reach</td><td>custom, not covered</td></tr>
+            <tr><th scope="row">P2-n</th><td>Clipper: 1 gold per 3</td><td>add per group of 3</td><td>value read as targets / 3</td></tr>
+            <tr><th scope="row">P2-o</th><td>Warehouse: store and release</td><td>a counter on the piece, filled by "scored", released by add</td><td>custom, not covered</td></tr>
+            <tr><th scope="row">P2-p</th><td>Trading Post: per different name</td><td>add per distinct kind</td><td>leave out</td></tr>
+          </tbody>
+        </table></div>
+        <p><strong>Pass 3, batch 3 (Civic 17, Commercial 17), approved (CL-15) and built 2026-12-15.</strong> All 34 run now. Before the build, 15 of 34 ran; 19 were held (Tax Collector and the house stages wait on Plot). Full table in <a href="09-full-basis-cover.md">09-full-basis-cover.md</a> section 4, batch 3.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">ID</th><th scope="col">Building</th><th scope="col">Proposal (recommended)</th><th scope="col">Alternative</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">P3-a</th><td>Plot and house stages: change only if the condition holds, but always when triggered</td><td>a rule runs only if a check finds a target; activation skips the check</td><td>two rules (the Warehouse trick)</td></tr>
+            <tr><th scope="row">P3-b</th><td>Plot and house stages: "within range of" an Irrigator, Provisioner, ...</td><td>reach: pieces whose own range holds this tile, plus adjacent</td><td>adjacent only</td></tr>
+            <tr><th scope="row">P3-c</th><td>Fountain 10%, Brewery 50%</td><td>a chance setting on a step</td><td>expected value</td></tr>
+            <tr><th scope="row">P3-d</th><td>Fountain: when an adjacent building causes a change</td><td>signal reach tested on the source</td><td>leave out</td></tr>
+            <tr><th scope="row">P3-e</th><td>Kitchen, Park: "Common"</td><td>rows carry rarity; tag filters match it</td><td>a separate rarity filter</td></tr>
+            <tr><th scope="row">P3-f</th><td>Town Hall: connected Residences</td><td>reach: orthogonal flood fill</td><td>orthogonal neighbours only</td></tr>
+            <tr><th scope="row">P3-g</th><td>Obelisk built on an Obelisk</td><td>stack on itself, boost per level</td><td>a second piece on top</td></tr>
+            <tr><th scope="row">P3-h</th><td>Statue votes, Mason upgrades</td><td>two counters, count only</td><td>one consumables counter</td></tr>
+            <tr><th scope="row">P3-i</th><td>Treasury, Circus, Bank: when gold, Rerolls or Removes are gained</td><td>a "gained" signal with the counter name</td><td>one signal per counter</td></tr>
+            <tr><th scope="row">P3-j</th><td>Temple Wing x4: all 4 in position</td><td>a 2x2 pattern filter, heirlooms counter, cannot be removed</td><td>custom, not covered</td></tr>
+            <tr><th scope="row">P3-k</th><td>Brewery, Fountain: when a building changes</td><td>a "changed" signal for create, remove, transform</td><td>three signals, misses some</td></tr>
+            <tr><th scope="row">P3-m</th><td>Reliquary, Jeweller, Vault: heirloom value, gold x10</td><td>heirloomValue counter; add can read a counter</td><td>leave out</td></tr>
+            <tr><th scope="row">P3-n</th><td>Jeweller: 3 if the removed one was Luxury</td><td>a step runs only if the picked target matches</td><td>two rules (picks twice, wrong)</td></tr>
+          </tbody>
+        </table></div>
+        <p><strong>Pass 3, batch 4 (Martial 15, Frontier 15), approved (CL-16) and built 2026-12-15.</strong> All 30 run; all 132 buildings are rows. Before the build 25 of 30 ran. Full table in <a href="09-full-basis-cover.md">09-full-basis-cover.md</a> section 4, batch 4.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">ID</th><th scope="col">Building</th><th scope="col">Proposal (recommended)</th><th scope="col">Alternative</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">P4-a</th><td>Field Hospital, Ash: "when triggered"</td><td>a when-kind that runs only on activation</td><td>the placed-rule trick (also runs on build)</td></tr>
+            <tr><th scope="row">P4-b</th><td>Ballista: random direction</td><td>direction reach can be random</td><td>four 25% rules (wrong)</td></tr>
+            <tr><th scope="row">P4-c</th><td>Stable: adjacent ranged buildings get its circle</td><td>the reach circle without the in-range check</td><td>a second modify word</td></tr>
+            <tr><th scope="row">P4-d</th><td>Palisade: enclosed tiles count as Frontier</td><td>modify can change the guild</td><td>a Frontier tag</td></tr>
+          </tbody>
+        </table></div>
+        <p><strong>Pass 3, batch 5 (councillors 15, modifiers 16), approved (CL-17) and built 2026-12-15.</strong> All run now. Before the build none ran: none of them stands on a tile, and every word reaches tiles. P5-a is the structural one. Full table in <a href="09-full-basis-cover.md">09-full-basis-cover.md</a> section 4, batch 5.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">ID</th><th scope="col">Item</th><th scope="col">Proposal (recommended)</th><th scope="col">Alternative</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">P5-a</th><td>every councillor and equipped heirloom (no tile)</td><td>pieces off the map, in a council area and an equipped area</td><td>a counter and custom code per item</td></tr>
+            <tr><th scope="row">P5-b</th><td>councillors: "vote 1, 3, and each from 5"</td><td>a rule that fires when a vote count is reached</td><td>one rule per vote count</td></tr>
+            <tr><th scope="row">P5-c</th><td>vote-4 effects that last</td><td>a passive active from n votes</td><td>swap the councillor per level</td></tr>
+            <tr><th scope="row">P5-d</th><td>10 councillors with Mult</td><td>boost read from the vote table; some buildings opt out</td><td>a fixed boost per vote</td></tr>
+            <tr><th scope="row">P5-e</th><td>Ranger: Husbandry next to Fishing</td><td>filter: has a neighbour with these tags</td><td>two passives (wrong count)</td></tr>
+            <tr><th scope="row">P5-f</th><td>Warrior: range +1 per 3 adjacent Nature</td><td>modify scales with matching neighbours</td><td>leave out</td></tr>
+            <tr><th scope="row">P5-g</th><td>"each time you build"</td><td>signal only for placements, not effects</td><td>count every creation (wrong)</td></tr>
+            <tr><th scope="row">P5-h</th><td>Inventor: in a Provisioner's range</td><td>filter: covered by a building with these tags</td><td>leave out</td></tr>
+            <tr><th scope="row">P5-i</th><td>Artist, Fool, Antiquarian rewards</td><td>a paints counter; packs and heirlooms count</td><td>one counter per item</td></tr>
+            <tr><th scope="row">P5-j</th><td>Rainbow Paint, Ghost Paint, Ingots</td><td>pieces carry a paint; Wild matches every filter</td><td>paints as tags</td></tr>
+            <tr><th scope="row">P5-k</th><td>Ghost Paint</td><td>a painted piece swaps the tag it searches for</td><td>leave out</td></tr>
+            <tr><th scope="row">P5-l</th><td>Fawkes Mask</td><td>modify flips a building's score sign</td><td>custom, not covered</td></tr>
+          </tbody>
+        </table></div>
 
         <h3>4. Settled</h3>
         <ul>
@@ -943,6 +1010,12 @@ flowchart LR
           <li><strong>CL-3</strong> the words above; <code>connect</code> and <code>boost</code> are separate; wall enclosure is a Wall setting.</li>
           <li><strong>CL-4</strong> add <code>modify</code>; a counter may live on one piece; <code>placement rule</code> replaces duplicate range; a value read from the game is a setting, not a word.</li>
           <li><strong>CL-5</strong> <code>filter</code> may test any property of a target; "only if it succeeded" is a setting.</li>
+          <li><strong>CL-12</strong> batch 1 (Arcane, Rogues): placement rule gets a maximum; a potions counter; <code>connect</code> as data (Railway chain, Portal all); terrain filter works on occupied tiles; a removed building hears its own removal; a "scored" signal with its amount. No new Do word.</li>
+          <li><strong>CL-13</strong> "covered" means the simulator runs the row, not only that the row checker accepts it.</li>
+          <li><strong>CL-17</strong> batch 5 (councillors, modifiers): P5-a to P5-l as recommended.</li>
+          <li><strong>CL-16</strong> batch 4 (Martial, Frontier): P4-a to P4-d as recommended.</li>
+          <li><strong>CL-15</strong> batch 3 (Civic, Commercial): P3-a to P3-n as recommended.</li>
+          <li><strong>CL-14</strong> batch 2 (Agricultural, Maritime): P2-a to P2-p as recommended; Shoreline is an Ocean tile next to land.</li>
         </ul>
         <p class="meta">Source for building rules: <a href="https://deilru.com/combolands-buildings-guide/">deilru buildings guide</a>, whole page read for the held-out test, not runtime-verified. Full record: <a href="08-primitives-and-interaction-depth.md">file 08</a>.</p>
       </section>

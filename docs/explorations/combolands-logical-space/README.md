@@ -33,6 +33,12 @@ There is no file 06: the market study was cut (CL-2).
 | CL-9 | 2026-12-15 | Covered = row written in words, passes `validateRow`, no `custom`, no unknown kind; every new word gets one program-run sample test (pick C) |
 | CL-10 | 2026-12-15 | Pass 3 approach 1: data rows in the simulator format, guild by guild, word approvals in one batch per guild |
 | CL-11 | 2026-12-15 | Depth, I6 (best versus random) and sweeps set aside: "best" may not be best enough, needs research first |
+| CL-12 | 2026-12-15 | Batch 1 (Arcane, Rogues) words, as recommended: placement rule `needs.max`; `potions` counter; `connect` as data (`connects: 'orth'` Railway, `'all'` Portal); `terrain` filter alone works on occupied tiles; a removed piece hears its own removal (`removed`, reach self); `scored` signal with amount, filter `amount: '>0'`. Built, each with a sample test |
+| CL-13 | 2026-12-15 | "Covered" also requires the simulator to run the row: `cover.js` checks signal events, `needs` keys and counters the interpreter really has, beyond `validateRow` |
+| CL-14 | 2026-12-15 | Batch 2 (Agricultural, Maritime) proposals P2-a to P2-p approved as recommended (09 section 4). Shoreline (P2-i) = an Ocean tile next to land (derived, not a 4th terrain). Built 2026-12-15 (15 words, each with a sample test) |
+| CL-15 | 2026-12-15 | Batch 3 (Civic, Commercial) proposals P3-a to P3-n (no P3-l) approved as recommended (09 section 4). Built 2026-12-15 (13 words, each with a sample test) |
+| CL-16 | 2026-12-15 | Batch 4 (Martial, Frontier) proposals P4-a to P4-d approved as recommended (09 section 4). Built 2026-12-15 (4 words) |
+| CL-17 | 2026-12-15 | Batch 5 (councillors, modifiers with source text) proposals P5-a to P5-l approved as recommended (09 section 4). Built 2026-12-15 (12 words) |
 | Approach | 2026-12-14 | Paper decomposition now; simulation is Pass 2 |
 
 Open questions: CQ-1 to CQ-8 in [03](03-basis-state-action-operators.md) section 8; CQ-11 (Post Office: which event of the building below counts, 2026-12-15); CQ-9 (can an item raise the enchantment multiplier?) and CQ-10 (Ghost and Rainbow paint on one building) in [04](04-gates.md).

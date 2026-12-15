@@ -3,8 +3,9 @@ const self = { reach: 'self' };
 const row = (r) => ({ guild: 'Neutral', tier: 'standard', activatable: false, ...r });
 
 export const neutralRows = [
-  row({ name: 'Well', tags: ['Infrastructure', 'Irrigator'], noDuplicateRange: 4,
-    note: 'Adjacent Crops grow in 1 week. Inert in this slice: no Crops exist.', rules: [] }),
+  row({ name: 'Well', tags: ['Infrastructure', 'Irrigator'], noDuplicateRange: 4, range: 1,
+    note: 'Adjacent Crops grow in 1 week. Inert in the Pass 2 slice (no Crops there); live with Agricultural rows.',
+    rules: [{ when: { kind: 'passive' }, select: { reach: 'adjacent', filter: { tags: ['Crop'] } }, do: [{ word: 'modify', what: 'wait', by: -2 }] }] }),
   row({ name: 'Lamppost', tags: ['Infrastructure'],
     note: 'Cuts the weeks until adjacent buildings trigger by 1 (stacks, never below 1).',
     rules: [{ when: { kind: 'passive' }, select: { reach: 'adjacent' }, do: [{ word: 'modify', what: 'wait', by: -1 }] }] }),

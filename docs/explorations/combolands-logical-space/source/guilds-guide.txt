@@ -1,0 +1,468 @@
+SOURCE EXCERPT (not our words). deilru Combolands Guilds Guide, https://deilru.com/combolands-guilds-guide/, downloaded 2026-12-15.
+Contains: full article text (partial heirloom list, section Guild Heirlooms Available at Lv0). Text converted from HTML; table cells appear as lines.
+
+Home
+Combolands Guide
+
+=== Combolands Guilds Guide: Picking Your 2 Guilds, What to Build in Key Pairs, and Linked Buildings for All 21 Pairs
+2026-11-29
+SHARE
+Post
+Share
+Hatena
+LINE
+
+日本語 · English
+In Combolands: Roguelike Citybuilder, you pick 2 guilds at the start of each run. Those 2 guilds largely decide which buildings and heirlooms enter that run’s draws. This guide goes by the guilds you can pick and covers, for key pairs, what to build and what to make it work on.
+Quick pick by available guild
+How guilds work
+Linked buildings for all 21 pairs
+How to build each pair
+Chains within a guild
+
+=== Quick Pick by Available Guild
+On your first run, only Agricultural and Frontier can be picked, so you get just one pair: Agricultural + Frontier. How to build it is under “Your First Run: Agricultural + Frontier” in “How to Build Each Pair”.
+Once you unlock guilds, you can pick any 2 unlocked guilds. The table below is for deciding whether to pair a newly unlocked guild with Agricultural or with Frontier.
+|  | Newly pickable guild
+| Paired with Agricultural
+| Paired with Frontier
+
+| Commercial
+| 17
+| 10
+
+| Industrial
+| 9
+| 5
+
+| Martial
+| 3
+| 8
+
+| Maritime
+| 7
+| 6
+
+| Civic
+| 9
+| 7
+
+The numbers are “linked buildings”: how many buildings affect a building of the other guild (both directions combined). A higher number means more candidates that can use the other guild’s buildings as scoring material or as a trigger. We haven’t compared how easy each pair is to win with. How we counted, and the numbers for the other pairs, are in “Linked Buildings for All 21 Pairs”.
+
+=== How Guilds Work
+
+The number on a banner is how much is left until it unlocks. Unlock progress is applied on the end-of-run screen. Progress made in Endless mode isn’t added.
+|  | Guild
+| Pickable from the start
+| Unlock condition
+| Lv0 buildings that affect other guilds
+
+| Agricultural
+| Yes
+| None
+| Scarecrow, Gardener’s Cottage, Ranch, Sunflower Field, Wheat Field, Fruit Orchard
+
+| Frontier
+| Yes
+| None
+| Watch Tower, Stone Lantern, Herb Garden
+
+| Martial
+| Must be unlocked
+| Start 1 run
+| Archery Range, Field Hospital, Sparring Dummy
+
+| Commercial
+| Must be unlocked
+| Earn 200 gold in total
+| Grocer’s Stall, Supplies Stall, Deli Stall, Botanist’s Stall, Apothecary, Vineyard, Cotton Field
+
+| Civic
+| Must be unlocked
+| Use 30 consumables
+| Town Hall, Park, Fountain
+
+| Maritime
+| Must be unlocked
+| Equip 45 heirlooms
+| Clipper, Port, Fishing Boat
+
+| Industrial
+| Must be unlocked
+| Create 2,000 buildings
+| Sawmill, Tool Shed, Nitrary
+
+2 picks every run: Each time you start a run, you pick 2 on the Select Guilds screen. You can’t go with just 1. Once 3 or more guilds are pickable, a button for picking at random appears
+Number of guilds: 9 in total. The selection screen shows the 7 above, and the other 2, Arcane and Rogues, are hidden guilds
+What enters the draws: The buildings and heirlooms of your 2 picked guilds, plus the buildings and heirlooms of the shared slot (Neutral). The draws are random
+When buildings appear: In the weekly building draw, buildings come in 3 tiers: “from the start”, “after the 1st”, and “after the 2nd”. “After” means after you complete that milestone. Exceptions such as shop Blueprints are under “Other things guilds affect” at the end
+Guild level: At the end of a run, both picked guilds get the same amount of experience. As a guild levels up, odd levels add heirlooms and even levels add buildings
+Odds: By default, Common shows up often, and Rare and Masterwork less often. As your milestones progress, Rare and Masterwork become more likely, and buildings you unlocked in your previous run become more likely. The 4 Stalls are less likely
+
+Check Show guild contents at the bottom right to see the 2 guilds’ levels and the buildings and heirlooms you can currently use. A “?” slot is a building or heirloom you haven’t unlocked yet.
+
+=== Guild Heirlooms Available at Lv0
+Heirlooms of the guilds you picked enter the draws. Each guild has 3 available at Lv0, and all 7 guilds have a Tome. The main ones:
+Tome: A constant +0.5 Mult on that guild’s buildings. Until you complete the 2nd milestone, it enters the draws only while 2 or more of that guild’s buildings stand in your town
+Honeypot (Agricultural): Apiary’s range +1. Apiary gets +0.3 Mult per Flowers in range
+Harvest Basket (Commercial): Each Stall gets +0.5 Mult per other Stall adjacent to it
+Lumber Axe (Frontier): Woodcutter and Forester each take 1 more target
+Harpoon (Martial): +1 Mult to Martial buildings adjacent to Ocean
+
+=== Linked Buildings for All 21 Pairs
+What counts as 1: A building in one guild whose effect points at the other guild’s buildings (by their category or name). Counting, triggering, removing, copying: any kind of effect counts. Effects that require the other guild’s building to be adjacent are included too
+Linked buildings: The 2 guilds’ buildings that affect the other guild, added together. Example: Agricultural + Commercial is 17, from Agricultural’s 9 and Commercial’s 8
+|  | Linked buildings
+| Pair
+
+| 17
+| Agricultural + Commercial
+
+| 11
+| Commercial + Civic
+
+| 10
+| Commercial + Frontier
+
+| 9
+| Agricultural + Frontier, Agricultural + Civic, Agricultural + Industrial, Commercial + Maritime, Industrial + Martial
+
+| 8
+| Martial + Frontier
+
+| 7
+| Agricultural + Maritime, Commercial + Martial, Civic + Frontier
+
+| 6
+| Commercial + Industrial, Maritime + Frontier
+
+| 5
+| Maritime + Martial, Maritime + Industrial, Industrial + Frontier
+
+| 4
+| Maritime + Civic, Civic + Industrial
+
+| 3
+| Agricultural + Martial, Civic + Martial
+
+In the diagram’s per-guild totals, Commercial is the highest at 60 and Martial the lowest at 35.
+For example, Martial + Frontier (8) includes Archery Range (Martial) counting Husbandry and Woodworking in range 3 for +30 each. In our run, it counted Frontier’s Woodcutter and Hunting Lodge buildings, 3 in total, for +90.
+
+Note: what we didn’t count.
+Effects that give a blanket Mult to adjacent buildings (Campfire, Obelisk, Banner, Cotton Field), effects that add a category to adjacent or in-range buildings (Irrigation, Quay, Trapper’s Lodge, Balloon Trader), and the effect that gives Blueprints (Lodging House). Irrigation and Cotton Field are counted for their links that make crops grow faster
+Links that go through something a building produces, such as Herbalist counting the Herbs that Apothecary makes
+Links where Civic housing changes from Hut to later stages based on nearby buildings of other guilds. Conditions involving councillors, paint, or where a building can be placed. Neutral, Arcane, and Rogues buildings
+
+=== How to Build Each Pair
+The example scores are for one trigger when the listed buildings are all in range (before Mult). More targets in range raise the score, and a single effect counts each building only once.
+Terrain is written as shown on screen: Ground and Sand. How much Sand there is depends on the map. With the Neutral heirloom Fertilizer, buildings that go only on Ground or only on Sand can go on either.
+
+=== Your First Run: Agricultural + Frontier
+At the start of a run, 4 buildings can come up in your draws, and more join after you complete the 1st milestone.
+|  | When it appears
+| Building
+| Effect
+
+| From the start
+| Apiary (Agricultural)
+| Every 5 weeks, +10 per Flowers in range 3 (Sunflower Field counts as Flowers too)
+
+| From the start
+| Picker’s Hut (Agricultural)
+| +20 per Berry Bush in range 2. The Berry Bush turns into an Empty Bush
+
+| From the start
+| Herbalist (Frontier)
+| When created, +30 per Herbs in range 2
+
+| From the start
+| Hunting Lodge (Frontier)
+| Every 3 weeks, +10 per Forest in range 2
+
+| After the 1st
+| Farmyard, Fruit Orchard (Agricultural); Forester, Herb Garden, Campfire (Frontier)
+| When created, Herb Garden gives you 1 reroll and triggers adjacent Healing buildings (except other Herb Gardens). Campfire gives adjacent buildings +1 Mult until it turns into Ash after 5 weeks
+
+The first 4 each stay within their own guild, scoring off the map’s Flowers, Berry Bushes, Herbs, and Forest. Hunting Lodge, Herbalist, Picker’s Hut, and Herb Garden go only on Ground. Campfire, which appears after the 1st, also raises the Mult of the other guild’s buildings if they’re adjacent. In the weekly draw, buildings that score by counting the other guild’s buildings appear only after you complete the 2nd milestone (stage name Tiny Hamlet).
+5 links work at Lv0, and in the weekly draw all of them appear from after the 2nd.
+|  | Building
+| What it affects
+| Effect
+
+| Ranch (Agricultural)
+| Hunting Lodge (Husbandry)
+| Every 4 weeks, +40 per Husbandry in range 2
+
+| Scarecrow (Agricultural)
+| Herb Garden (Farm)
+| Every 5 weeks, +30 per Farm in range 5
+
+| Gardener’s Cottage (Agricultural)
+| Hunting Lodge, Forester, Grove (Nature)
+| Every 5 weeks, copies 1 adjacent Nature to a random spot in range 3
+
+| Watch Tower (Frontier)
+| Apiary (Nature)
+| When created, +10 per Nature in range 5
+
+| Stone Lantern (Frontier)
+| Apiary (Nature)
+| 1 reroll each time a Nature is created adjacent to it
+
+How to put them together:
+Ranch: Put Apiary, Hunting Lodge, and Farmyard in range 2 (all are Husbandry and can go on Ground). With 1 of each, 40×3 = 120 or more. With Agricultural Tome (+0.5 Mult), 180 or more after Mult
+Scarecrow: Put Wheat Field, Fruit Orchard, Sunflower Field, Farmyard, and Herb Garden in range 5 (all are Farm and can go on Ground). Those 5 give 30×5 = 150 or more
+Herb Garden and Herbalist: Herb Garden counts as Herbs. Create a Herb Garden adjacent to a Herbalist and the Herbalist triggers, scoring +30 per Herbs in range 2 (including the Herb Garden)
+Watch Tower: Counts Nature in range 5. That includes Apiary, Hunting Lodge, Forester, and Grove, plus the map’s Forest, Flowers, Herbs, and Berry Bushes
+The other 4 links come from buildings you unlock by raising guild level. The Lv in parentheses is the guild level needed to unlock them.
+Windmill (Agricultural Lv6) → Herbalist, Shaman
+Composter (Lv4), Grain Silo (Lv10) → Herb Garden
+Tannery (Frontier Lv4) → Apiary, Ranch, Farmyard
+In our run (difficulty rank Explorer), this pair reached the 8th milestone (10,000 points). Weeks and score start over each time you complete a milestone.
+|  | Milestone (goal)
+| Week reached
+| Score at that point
+
+| 1st (500)
+| Week 6
+| 580
+
+| 2nd (900)
+| Week 5
+| 1,210
+
+| 3rd (1,400)
+| Week 5
+| 2,050
+
+| 4th (2,000)
+| Week 4
+| 2,270
+
+| 5th (3,000)
+| Week 6
+| 3,490
+
+| 6th (4,500)
+| Week 6
+| 5,060
+
+| 7th (6,500)
+| Week 8
+| 6,950
+
+| 8th (10,000)
+| Week 10 (used 2 extra weeks)
+| 10,630
+
+Main scorers: Creating a Herb Garden next to a Herbalist for +120, Ranch for +160, and Watch Tower at +210 in the preview before placing
+Cross-guild points: Scarecrow counted 3 Farmyards and a Herb Garden (Frontier) for +120. Ranch counted Farmyards and Hunting Lodge (Frontier), 4 in total, for +160
+
+Even with the same pair, the points changed a lot from map to map. On another map with few flowers and forests, we reached the first 500 points only in week 10 after using extra weeks, and on a snow map we had 180 points as of week 3. Each of these is an example from a single run and can’t be used to compare how strong pairs are.
+
+=== When Commercial Is Available
+Commercial’s links center on the 4 Stalls and Marketplace. When created, a Stall scores points for each target in its range. Stalls and Marketplace go only on Ground.
+|  | Building
+| What it counts (range)
+| When it appears
+
+| Botanist’s Stall
+| +10 per Nature or Resource (range 3)
+| From the start
+
+| Grocer’s Stall
+| +20 per Farm, Crop, or Residence (range 4)
+| After the 1st
+
+| Supplies Stall
+| +20 per Manufacturer, Training, or Engineering (range 4)
+| After the 1st
+
+| Deli Stall
+| +20 per Husbandry, Fishing, or Healing (range 4)
+| After the 1st
+
+Marketplace (from after the 1st): When created, when triggered by another building, and every 5 weeks, it triggers adjacent Stalls. When created, it also gives you a Blueprint for a random one of the 4 Stalls. Each time a Stall triggers, it recounts its range and scores. If you equip the heirloom Bolt of Silk (Commercial Lv3), the trigger extends to every Stall adjacent to any Marketplace
+What Grocer’s Stall counts when paired with Agricultural: Agricultural’s Wheat Field, Fruit Orchard, Sunflower Field, Farmyard, Picker’s Hut, and Gardener’s Cottage. Example: with Wheat Field, Fruit Orchard, Sunflower Field, and Picker’s Hut in range 4, 20×4 = 80 or more
+Below are the other guild’s buildings that Supplies Stall and Deli Stall count. Those without a Lv are counted from Lv0.
+|  | Paired with
+| Supplies Stall
+| Deli Stall
+
+| Industrial
+| Mine, Quarry, Smelter, Workshop; Blacksmith (Lv2), Carpenter (Lv4), Factory (Lv10)
+| None
+
+| Martial
+| Archery Range, Barracks, Training Ring, Jousting Arena, Arsenal; Ballista (Lv2)
+| Field Hospital; Academy (Lv4), Stable (Lv6)
+
+| Frontier
+| Herbalist; Tannery (Lv4)
+| Hunting Lodge, Herbalist, Herb Garden; Trapper’s Lodge (Lv2), Witch’s Hut (Lv8)
+
+| Agricultural
+| Windmill (Lv6)
+| Apiary, Ranch, Farmyard
+
+| Maritime
+| Canal (Lv10)
+| Fishing Hut, Fish Trap, Seaweed Farm, Trawler, Fishing Boat, Fish Farm
+
+| Civic
+| Mason
+| Church (Lv2)
+
+In Agricultural + Commercial, Agricultural’s Scarecrow and Sunflower Field count Commercial’s Vineyard and Cotton Field (Farm, Crop).
+
+=== Industrial + Commercial
+6 linked buildings, 3 from each guild.
+Commercial → Industrial: Circus (Lv4) → Slums, Outpost. Grocer’s Stall → Nitrary, Slums, Outpost. Supplies Stall → Mine, Carpenter, Smelter, Blacksmith, Workshop, Quarry, Factory
+Industrial → Commercial: Sawmill → Brewery. Nitrary → Gold Pan. Blacksmith → Circus, Brewery
+With 1 each of Smelter and Workshop, plus Mine (next to Rocks) and Quarry placed on Sand, in range 4 of a Supplies Stall (Ground), you get 20×4 = 80 or more. This only works where range 4 includes Sand. Nitrary also targets Gold Pan, which is Nature, for removal.
+
+=== Frontier + Industrial in the Early Game
+The links run one way, from Industrial to Frontier: 5 of them. By this way of counting, Frontier has 0 buildings that affect Industrial. Frontier’s buildings serve as scoring material for Industrial’s buildings.
+The first milestone’s goal is 500 points, with a base of 8 weeks. The heirloom Hourglass adds 1 week, and Crystal Ball takes 1 week away. This goal doesn’t change with difficulty rank.
+|  | Building (when it appears, Lv)
+| What it affects (when it appears, Lv)
+
+| Nitrary (from the start, Lv0; goes only on Sand)
+| Hunting Lodge (from the start), Forester (after the 1st), Grove (after the 2nd). Nature
+
+| Tool Shed (after the 2nd, Lv0)
+| Woodcutter, Watch Tower (after the 2nd), Forester (after the 1st). Woodworking
+
+| Sawmill (after the 2nd, Lv0; triggers it)
+| Tannery (after the 2nd, Lv4)
+
+| Blacksmith (after the 2nd, Lv2)
+| Herbalist (from the start), Tannery (after the 2nd, Lv4). Manufacturer, Training
+
+| Carpenter (after the 2nd, Lv4)
+| Woodcutter, Watch Tower, Forester. Woodworking
+
+Leaving out buildings that don’t pick a partner, such as Campfire and Outpost, the only link by this article’s count that works in the weekly draw before you complete the 2nd milestone is Nitrary with Hunting Lodge and Forester.
+2 links work at Lv0: Nitrary and Tool Shed. Tool Shed, Sawmill, Blacksmith, and Carpenter appear from after the 2nd. Blacksmith needs Lv2, and Carpenter and the partner Tannery need Lv4.
+What to place:
+From the start of the run: Put Nitrary on Sand with Nature such as Forest in range 3. When created, when triggered by another building, and every 2 weeks, it removes 1 random Nature or Resource building in range 3 for +50. Hunting Lodge is Nature too, so if you put it in range 3 it may get removed. Hunting Lodge scores +10 per Forest, so when Nitrary removes Forest, its count drops. Forester creates 1 Forest in range 2 every 3 weeks
+After the 2nd: Put Woodcutter, Forester, and Watch Tower in Tool Shed’s range 4. When a Resource is created in its range 4, Tool Shed gets +10 per Engineering, Woodworking, or Resource in range 4. The Resource that set it off (Lumber, Ore, Rocks) is counted too. Example: when a Lumberyard (Ground, adjacent to Forest) creates Lumber in range 4, Woodcutter, Forester, Watch Tower, and the Lumber give 10×4 = 40 or more
+Nitrary and Tool Shed: If you put them in the same area, Nitrary may remove Forester (Nature) or Lumber, Ore, and Rocks (Resource), cutting down what Tool Shed counts
+Once your levels go up: Blacksmith gets +80 per Manufacturer or Training in range 4 every 8 weeks. Carpenter gets +20 per Woodworking or Ship in range 2 every 4 weeks
+
+=== Pairs Whose Guilds Barely Link Early On
+For the 9 pairs in the table, leaving out buildings that don’t pick a partner, such as Campfire, Banner, and Outpost, not a single link works in the weekly draw before you complete the 2nd milestone. Even if you stay at Lv0, from after the 2nd, as many links work as the table’s “Working at Lv0” column shows.
+|  | Pair
+| Linked buildings
+| Working at Lv0 (after the 2nd)
+
+| Agricultural + Martial
+| 3
+| 1
+
+| Civic + Martial
+| 3
+| 1
+
+| Maritime + Industrial
+| 5
+| 1
+
+| Maritime + Martial
+| 5
+| 1
+
+| Maritime + Civic
+| 4
+| 2
+
+| Civic + Industrial
+| 4
+| 4
+
+| Civic + Frontier
+| 7
+| 4
+
+| Agricultural + Frontier
+| 9
+| 5
+
+| Industrial + Martial
+| 9
+| 5
+
+The first-run pair, Agricultural + Frontier, is in this table too. Early on, each guild’s buildings score by counting the map’s Flowers, Forest and so on, and from after the 2nd, Ranch, Scarecrow and others count the other guild’s buildings.
+With Agricultural + Martial, in 2 of our runs that went as far as the 3rd and the 4th milestone, each guild’s buildings scored by counting their own materials. Apiary counts Flowers, Barracks counts Rocks, and Training Ring counts empty Sand.
+For the 3 pairs that players on the Steam forums said they got stuck with, here are the Lv0 links that work before you complete the 2nd milestone. This is about when buildings enter the weekly draw; whether you actually draw them is random.
+Industrial + Commercial: 3, Nitrary, Grocer’s Stall, and Supplies Stall
+Martial + Commercial: 2, Grocer’s Stall and Supplies Stall
+Agricultural + Frontier: 0
+
+=== Martial + Commercial: Lining Up Stalls and Marketplace
+Plaza (Neutral. Masterwork. It enters the weekly draw from after you complete the 2nd milestone (stage name Tiny Hamlet). Sometimes it’s already on the map from the start): Its only effect is that adjacent buildings aren’t subject to “placement limits based on range”. It scores nothing and doesn’t trigger Stalls
+What the limit is: You can’t place a building if one of the same type is in its range. Next to a Plaza, you can place a Stall even if a Stall of the same type is in range
+There are 7 links.
+Commercial → Martial: Circus → Barracks, Academy. Grocer’s Stall → Barracks, Academy. Supplies Stall → Archery Range, Barracks, Training Ring, Arsenal, Jousting Arena (Lv0), Ballista (Lv2). Deli Stall → Field Hospital (Lv0), Academy (Lv4), Stable (Lv6)
+Martial → Commercial: Sparring Dummy → Circus (triggers it). Academy, Field Hospital → Apothecary, Circus
+How to place them is below. Even with Plaza at the center, Stall points don’t come from Plaza.
+Terrain: Stalls, Marketplace, and Arsenal go only on Ground, and Barracks and Training Ring only on Sand. To get Barracks and Training Ring into a Supplies Stall’s range 4, you need a spot where range 4 includes Sand. Arsenal needs an adjacent Fortification building. Barracks has Fortification as a sub-category
+Example: With 1 each of Archery Range and Jousting Arena (Ground or Sand) in a Supplies Stall’s range 4, 20×2 = 40 or more. Add Barracks and Training Ring for 80 or more, and Arsenal for 100 or more
+From Martial to Commercial: At Lv0, only Field Hospital affects Apothecary. When triggered, it gives Healing and Training in range 3 +0.2 Mult. Circus (Lv4), which Sparring Dummy triggers, and Academy (Lv4) need levels
+
+=== Chains Within a Guild
+Chains that stay within a guild, and trigger buildings that don’t pick a partner.
+|  | Guild
+| Trigger chain within the same guild (source → targets)
+| Buildings that trigger without picking a partner
+
+| Industrial
+| Sawmill → Mine, Carpenter, Smelter, Blacksmith, Quarry, Factory
+| Outpost: when created and every 4 weeks, triggers 1 adjacent building whose only neighbor is Outpost
+
+| Maritime
+| Fish Trap → Seaweed Farm, Trawler, Fishing Boat, Fish Farm. Trawler → Fish Trap, Seaweed Farm, Fishing Boat, Fish Farm
+| None
+
+| Commercial
+| Marketplace → Grocer’s Stall, Supplies Stall, Deli Stall, Botanist’s Stall
+| Brewery: when a building changes in range 2, 50% chance to trigger 1 adjacent building
+
+| Martial
+| Sparring Dummy → Archery Range, Barracks, Training Ring, Jousting Arena
+| Guard Tower: when a building is removed in range 4, triggers 1 adjacent building. Ballista: every 3 weeks, turns to a random direction and triggers the 1 tile it faces. Effigy Pyre: after 5 weeks, removes itself and triggers adjacent buildings
+
+| Frontier
+| Herb Garden → Herbalist, Witch’s Hut
+| None
+
+| Agricultural
+| None
+| Harvester: when another building is created in range 2, triggers 1 adjacent building
+
+| Civic
+| None
+| Treasury: when a building earns gold in range 7, triggers 1 adjacent building
+
+If you want to change your pair mid-run, the 4th vote for the councillor Politician lets you pick your guilds again. The council becomes available at Neutral Lv3 (2,000 XP in total), and Politician at Neutral Lv7 (8,000 XP in total).
+Other things guilds affect:
+Shop Blueprints and Rainbow Flag: Blueprints for buildings you can buy in the shop, and the draws while the heirloom Rainbow Flag (Neutral Lv11) is equipped, aren’t limited by when buildings appear, except for Irrigation, Inn, and each Temple wing. What can come up is buildings from every unlocked guild, plus Neutral’s Infrastructure buildings
+Bookshelf: With this heirloom equipped, Tomes of unlocked guilds you didn’t pick also enter the draws
+Dismiss rewards: Once Dismiss (the number of times you can take a building out of that run’s draws) is available, completing the 3rd milestone (stage name Quaint Village) gives +1 for each picked guild at Lv5 or higher, and completing the 6th (stage name Small City) gives +1 for each one at max level
+Maritime and hazards: When hazards (buildings that get in your town’s way) appear at difficulty rank Citizen and above, picking Maritime makes ocean tiles possible spots too, and adds Corrupted Temple to the candidates
+This applies to version v1.0.7a (Steam BuildID 25997697). Combolands: Roguelike Citybuilder is © Crux Games. Screenshots are used for guide commentary.
+Combolands guides
+Combolands Guide (all our guides)
+How to Pick Guilds (this article)
+Buildings Not Triggering, Negative Score, What Wall Does
+All 15 Councillors and Votes
+All Buildings
+📖 Back to the Combolands Guide
+
+SHAREPost
+Share
+Hatena
+LINE
+
+CATEGORY :
+Combolands (English)

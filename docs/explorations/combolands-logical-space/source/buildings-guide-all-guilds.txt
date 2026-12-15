@@ -1,0 +1,1199 @@
+SOURCE EXCERPT (not our words). deilru Combolands Buildings Guide, https://deilru.com/combolands-buildings-guide/, downloaded 2026-12-15.
+Contains: full article text. Text converted from HTML; table cells appear as lines.
+
+Home
+Combolands Guide
+
+=== Combolands Buildings Guide: All 132 Buildings by Guild – Effects, Values, and Unlock Lv
+2026-11-29
+SHARE
+Post
+Share
+Hatena
+LINE
+
+日本語 · English
+This guide puts the 132 buildings that come up in the weekly draws of Combolands: Roguelike Citybuilder into tables by guild. Above each building name is its in-game icon, and the small text right below the name is its rarity. The right column gives the effect and values, when the building enters the draws, and the guild Lv that makes it available. If a building isn’t showing up, see When a Building Doesn’t Show Up.
+How to read the tables
+Agricultural: 16 buildings
+Civic: 17 buildings
+Commercial: 17 buildings
+Maritime: 16 buildings
+Industrial: 15 buildings
+Martial: 15 buildings
+Frontier: 15 buildings
+Neutral (shared slot): 12 buildings
+Arcane and Rogues
+Common rules
+When a building doesn’t show up
+Buildings the game creates, and hazards
+Frequently looked-up buildings
+
+=== How to Read the Tables
+Building name: As shown in the game. The small text right below the name is its rarity
+Categories: The line below that lists the building’s subcategories. Counts in effects such as “for each Nature” refer to these categories. Some effects count by guild name (main category) instead, such as Galleon’s “for each Martial”
+Values: Base values in this version. “+80” is points before the Mult is applied, and “+0.5 Mult” is added to the Mult. They change with heirlooms, councillor votes, paints, Building Upgrades and so on
+Range, every N weeks, when built: A range is a circle, and the number of tiles is under “Common Rules”. Every N weeks is an interval counted at the end of each week. A when-built effect fires once at the end of the week you place the building
+When it appears: When the building enters the weekly draws. “From the start” means from the start of the run. “After the 1st”, “After the 2nd” and “After the 3rd” mean after you complete that milestone
+Lv: The building becomes available once that guild reaches that Lv. Lv0 means it’s available from the start, as long as you can pick that guild
+Condition: Written in small text only for buildings that have a condition to meet besides timing and Lv
+Placed on: Buildings without this line go on Ground. Limits and exceptions for buildings with a range are under “Common Rules”
+
+=== Agricultural: 16 Buildings
+|  | Building
+| Effect, when it appears, unlock
+
+|
+Apiary
+Common
+Nature, Husbandry
+| Every 5 weeks, +10 for each Flowers in range 3. A grown Sunflower Field also counts as Flowers
+From the start, Lv0
+Placed on: Ground, Sand. No duplicate in range 3
+
+|
+Picker’s Hut
+Common
+Residence
+| When there are Berry Bushes in range 2, +20 for each Berry Bush in range 2. Those Berry Bushes turn into Empty Bushes
+From the start, Lv0. Can’t be triggered
+No duplicate in range 2
+
+|
+Farmyard
+Common
+Husbandry, Farm
+| When built, +30 for each empty adjacent Ground tile (tiles with a Plateau on them included). It also creates Manure on 1 random tile among them
+After the 1st, Lv0
+
+|
+Fruit Orchard
+Common
+Crop, Farm
+| Takes 3 weeks to grow. +70 when it grows. +1 to its own Mult for each adjacent Apiary (an Apiary can’t be placed with another Apiary in range 3, so normally just 1)
+After the 1st, Lv0
+
+|
+Wheat Field
+Common
+Crop, Farm
+| Takes 3 weeks to grow. When it grows, gain 1 Reroll and 1 Remove
+After the 2nd, Lv0
+
+|
+Ranch
+Common
+Husbandry, Entertainment
+| Every 4 weeks, +40 for each Husbandry in range 2
+After the 2nd, Lv0
+No duplicate in range 2
+
+|
+Windmill
+Uncommon
+Manufacturer
+| Each time an adjacent Crop grows and changes on its own, +40 for each Residence or Training in range 4
+After the 2nd, Lv6
+No duplicate in range 4
+
+|
+Granary
+Rare
+Provisioner
+| When built, any grown Wheat Field, Fruit Orchard, Sunflower Field, Cotton Field or Vineyard in range 3 goes back to before it grew. Their when-grown effects don’t fire. Berry Bushes don’t change
+After the 2nd, Lv2
+No duplicate in range 3
+
+|
+Scarecrow
+Uncommon
+Arcane
+| Every 5 weeks, +30 for each Farm in range 5
+After the 2nd, Lv0
+Placed on: Ground, Sand. No duplicate in range 5
+
+|
+Gardener’s Cottage
+Uncommon
+Residence
+| Every 5 weeks, copies 1 adjacent Nature onto an empty tile in range 3 whose terrain that building can go on (if there is none, onto a tile that can be overwritten)
+After the 2nd, Lv0
+Placed on: Ground, Sand. No duplicate in range 3
+
+|
+Harvester
+Rare
+Woodworking
+| Each time another building is created in range 2, triggers 1 random adjacent building (excluding the building that set it off)
+After the 2nd, Lv0
+Placed on: Ground, Sand. No duplicate in range 2
+
+|
+Sunflower Field
+Uncommon
+Crop, Farm
+| Takes 3 weeks to grow (1 week with an adjacent Irrigator). Its +30 for each other Crop in range 3 comes when it grows, every 3 weeks after it has grown (every week with an adjacent Irrigator), and when another building triggers it. Also counts as Flowers
+After the 2nd, Lv0
+No duplicate in range 3
+
+|
+Composter
+Common
+| Each time a building is removed in range 3, +0.1 Mult to every Farm in range 3. Adjacent Manure is removed automatically at the end of the week
+After the 2nd, Lv4
+Placed on: Ground, Sand. No duplicate in range 3
+
+|
+Reservoir
+Rare
+Irrigator
+| When built, gain an Irrigation Blueprint. Adjacent Crops grow in 1 week
+After the 2nd, Lv8. Condition: no Reservoir in your town. Can’t be triggered
+
+|
+Irrigation
+Rare
+Irrigator
+| Other adjacent buildings count as Farm. Adjacent Crops grow in 1 week. Built connected to a Reservoir or Irrigation (doesn’t connect diagonally). Up to 3 per placement
+After the 2nd, Lv8. Condition: a Reservoir is in your town. Can’t be triggered
+
+|
+Grain Silo
+Masterwork
+Provisioner
+| Every 5 weeks, gain 1 Blueprint (1 use) of a random adjacent Farm. Max once per week
+After the 2nd, Lv10
+
+=== Civic: 17 Buildings
+|  | Building
+| Effect, when it appears, unlock
+
+|
+Plot
+Common
+Residence, House
+| At the end of the week, if it’s within range of or adjacent to an Irrigator (Well, Fountain, Reservoir, Irrigation), +80 and it turns into a Hut. The later changes are in the note below the table
+From the start, Lv0
+
+|
+Fountain
+Common
+Irrigator
+| Each time an adjacent building causes a change, 10% chance of 1 gold. Adjacent Crops grow in 1 week. Its range as an Irrigator is 2
+From the start, Lv0
+No duplicate in range 2
+
+|
+Kitchen
+Common
+Provisioner
+| Every 4 weeks, +10 for each Common in range 4
+After the 1st, Lv0
+No duplicate in range 4
+
+|
+Town Hall
+Rare
+Monument
+| When built, +50 for each connected Residence
+After the 2nd, Lv0
+No duplicate in range 6
+
+|
+Park
+Common
+Nature, Residence
+| Adjacent Nature counts as both Residence and Common
+After the 2nd, Lv0. Can’t be triggered
+
+|
+Tax Collector
+Common
+| Every 5 weeks, turns 1 random House (other than a Plot) in range 2 back into a Plot
+After the 2nd, Lv0
+No duplicate in range 2
+
+|
+Obelisk
+Uncommon
+Monument
+| +0.5 Mult to adjacent buildings. Building it on top of another Obelisk gives adjacent buildings another +0.5 Mult
+After the 2nd, Lv0. Can’t be triggered
+
+|
+Statue
+Uncommon
+Monument, Sacred
+| When built, gain 1 vote for a random councillor on the council. Can only be built adjacent to Nature. Max once per week
+After the 2nd, Lv0. Condition: the council is available
+
+|
+Mason
+Common
+Engineering
+| When built, gain 1 random Building Upgrade. Can only be built adjacent to another building that isn’t Nature. Max once per week
+After the 2nd, Lv0
+Placed on: Ground, Sand
+
+|
+Church
+Uncommon
+Sacred, Monument, Healing
+| Every 4 weeks, +30 for each Sacred in range 5
+After the 2nd, Lv2
+No duplicate in range 5
+
+|
+Graveyard
+Rare
+Ruins, Sacred
+| Each time an adjacent building is removed, gain 1 random Blueprint of the same rarity (only when you have a free consumable slot). Up to 3 times per week
+After the 2nd, Lv4. Can’t be triggered
+
+|
+Inn
+Uncommon
+Entertainment, Residence
+| When built, the next building draw offers only Rare and Masterwork buildings. Can only be built adjacent to a Residence or Training
+After the 2nd, Lv8. Condition: 2 or more Rare buildings are in the draws. Can’t be triggered
+No duplicate in range 4
+
+|
+Treasury
+Masterwork
+Monument
+| Each time another building in range 7 earns gold, triggers 1 random adjacent building (excluding the building that set it off and other Treasuries)
+After the 2nd, Lv10
+No duplicate in range 7
+
+|
+Temple Wing
+Rare
+Monument, Sacred
+| 4 types: Temple North-West Wing, Temple North-East Wing, Temple South-West Wing and Temple South-East Wing. Build all 4 adjacent to each other in the correct positions to gain a special Legendary heirloom. Built wings can’t be removed
+Lv6. Condition: from after the 3rd, one at a time, in the order north-west → north-east → south-west → south-east. Can’t be triggered
+
+Plot through Estate all have the Residence and House categories. At the end of the week, if a house tile is within range of, or adjacent to, the building its stage needs, it gains points and moves to the next stage. If another building triggers it, it gains the points and moves to the next stage even without meeting the condition. Hut and later stages can’t be built; they only come from a Plot changing.
+|  | House
+| Changes when within range of or adjacent to
+| Points when it changes
+
+| Plot
+| Irrigator
+| +80 (into Hut)
+
+| Hut
+| Provisioner
+| +100 (into Homestead)
+
+| Homestead
+| Healing or Trader
+| +130 (into Tenement)
+
+| Tenement
+| Entertainment or Training
+| +170 (into Townhouse)
+
+| Townhouse
+| Luxury or Sacred
+| +220 (into Estate)
+
+| Estate
+| Final stage
+| +250 each time it’s triggered
+
+=== Commercial: 17 Buildings
+|  | Building
+| Effect, when it appears, unlock
+
+|
+Botanist’s Stall
+Common
+Stall
+| When built, +10 for each Nature or Resource in range 3
+From the start, Lv0
+No duplicate in range 3
+
+|
+Gold Pan
+Common
+Nature
+| When built, 2 gold. Can only be built adjacent to Forest
+From the start, Lv0
+
+|
+Marketplace
+Common
+Trader, Provisioner
+| Every 5 weeks, triggers all adjacent Stalls. When built, gain 1 random Stall Blueprint
+After the 1st, Lv0
+No duplicate in range 5
+
+|
+Deli Stall
+Common
+Stall
+| When built, +20 for each Husbandry, Fishing or Healing in range 4
+After the 1st, Lv0
+No duplicate in range 4
+
+|
+Grocer’s Stall
+Common
+Stall
+| When built, +20 for each Farm, Crop or Residence in range 4
+After the 1st, Lv0
+No duplicate in range 4
+
+|
+Supplies Stall
+Common
+Stall
+| When built, +20 for each Manufacturer, Training or Engineering in range 4
+After the 1st, Lv0
+No duplicate in range 4
+
+|
+Vineyard
+Common
+Crop, Farm, Luxury
+| Takes 3 weeks to grow. 1 gold when it grows. Up to 2 per placement
+After the 2nd, Lv0
+
+|
+Cotton Field
+Common
+Crop, Farm
+| Takes 3 weeks to grow. When it grows, +0.2 Mult to every adjacent building
+After the 2nd, Lv0
+
+|
+Brewery
+Uncommon
+Entertainment, Manufacturer
+| Each time a building changes in range 2, 50% chance to trigger 1 random adjacent building (excluding the building that set it off)
+After the 2nd, Lv0
+Placed on: Ground, Sand. No duplicate in range 2
+
+|
+Apothecary
+Uncommon
+Healing, Trader
+| Every 4 weeks, creates 1 Herbs on a random adjacent tile. Nature in range 3 counts as Healing, and gives 1 gold when removed
+After the 2nd, Lv0
+No duplicate in range 3
+
+|
+Reliquary
+Rare
+Monument
+| Every 3 weeks, points equal to the total sell value of your equipped heirlooms ×30. Can only be built adjacent to Rocks
+After the 2nd, Lv0
+
+|
+Jeweller
+Rare
+Trader, Luxury
+| Every 3 weeks, removes 1 random adjacent building and raises the sell value of all your equipped heirlooms by 1 (by 3 if the removed building is Luxury)
+After the 2nd, Lv0
+
+|
+Lodging House
+Common
+Residence
+| When built, gain 1 random Residence Blueprint from any unlocked guild. Max once per week
+After the 2nd, Lv2
+
+|
+Circus
+Uncommon
+Entertainment, Training
+| Each time a building in range 4 earns gold, +20 for each Residence in range 4
+After the 2nd, Lv4
+Placed on: Ground, Sand. No duplicate in range 4
+
+|
+Balloon Trader
+Rare
+Trader
+| Other buildings in range 4 count as Luxury
+After the 2nd, Lv6. Can’t be triggered
+Placed on: Ground, Sand. No duplicate in range 4
+
+|
+Bank
+Uncommon
+Luxury, Monument
+| Each time a building in range 4 gains a Reroll or Remove, 1 gold
+After the 2nd, Lv8
+No duplicate in range 4
+
+|
+Vault
+Masterwork
+Luxury, Ruins
+| Every 3 weeks, points equal to your gold ×10. Can’t be placed adjacent to any other building
+After the 2nd, Lv10
+
+=== Maritime: 16 Buildings
+|  | Building
+| Effect, when it appears, unlock
+
+|
+Fishing Boat
+Common
+Fishing, Ship
+| Every 4 weeks, +20 for each Nature in range 2
+From the start, Lv0
+Placed on: Shoreline, Ocean. No duplicate in range 2
+
+|
+Fish Trap
+Common
+Fishing
+| When built, triggers every Fishing in range 5 (excluding other Fish Traps)
+After the 1st, Lv0
+Placed on: Ocean. No duplicate in range 5
+
+|
+Fishing Hut
+Common
+Fishing
+| Adds the part of Fishing Hut’s own Mult above 1 to the Mult of Fishing in range 5. Doesn’t affect other Fishing Huts
+After the 2nd, Lv0. Can’t be triggered
+Placed on: Shoreline. No duplicate in range 5
+
+|
+Trawler
+Uncommon
+Fishing, Ship
+| Every 5 weeks, triggers 1 random Fishing in range 5 (excluding other Trawlers). Built on a tile where all of range 2 around it is Ocean or Shoreline
+After the 2nd, Lv0
+Placed on: Ocean. No duplicate in range 5
+
+|
+Seaweed Farm
+Common
+Farm, Fishing
+| Every 5 weeks, +10 for each empty Ocean tile in range 2
+From the start, Lv0
+Placed on: Shoreline. No duplicate in range 2
+
+|
+Fish Farm
+Common
+Fishing, Farm
+| Every 3 weeks, creates 1 Fish on an empty Ocean tile in range 2
+After the 1st, Lv0
+Placed on: Ocean. No duplicate in range 2
+
+|
+Port
+Uncommon
+Trader
+| Every 5 weeks, +30 for each Ship, Trader or Luxury in range 5. When built, gain a Plateau Blueprint with 2 uses
+After the 2nd, Lv0
+Placed on: Shoreline. No duplicate in range 5
+
+|
+Crane
+Rare
+| When a Crane is inside a Ship’s range, that Ship’s range gains a range-7 circle centered on the Crane
+After the 2nd, Lv0. Can’t be triggered
+Placed on: Shoreline, Sand. No duplicate in range 7
+
+|
+Clipper
+Rare
+Ship, Trader
+| Every 5 weeks, 1 gold for every 3 Trader, Manufacturer or Luxury buildings in range 4 (remainder rounded down)
+After the 2nd, Lv0
+Placed on: Ocean. No duplicate in range 4
+
+|
+Kelp Field
+Common
+Nature
+| 1 Reroll when removed. Up to 3 per placement
+After the 2nd, Lv0
+Placed on: Ocean
+
+|
+Quay
+Uncommon
+| Other adjacent buildings count as Ship. Built connected to a Port, Crane or another Quay (doesn’t connect diagonally). Up to 3 per placement
+After the 2nd, Lv2. Condition: a Port, Crane or Quay is in your town. Can’t be triggered
+Placed on: Shoreline, Ocean
+
+|
+Warehouse
+Uncommon
+Provisioner
+| Each time another building in range 3 scores, it stores that score, and when triggered, releases it all at once as its own score (excluding what other Warehouses score). The stored value is the score multiplied by the scoring building’s Mult and rounded. It goes back to 0 after releasing
+After the 2nd, Lv6
+No duplicate in range 3
+
+|
+Ocean Shrine
+Rare
+Sacred, Ruins
+| Every 5 weeks, creates 5 Kelp Fields on random Ocean tiles in range 5. Nature in range 5 counts as Sacred
+After the 2nd, Lv4
+Placed on: Ocean. No duplicate in range 5
+
+|
+Trading Post
+Common
+Trader
+| Every 5 weeks, +10 for each differently named building in range 5 (natural objects and itself included), counted once per name
+After the 2nd, Lv8
+No duplicate in range 5
+
+|
+Lighthouse
+Masterwork
+Monument
+| Cuts the weeks until Ships in range 8 trigger by 3
+After the 2nd, Lv10. Can’t be triggered
+No duplicate in range 8
+
+|
+Canal
+Uncommon
+Engineering
+| Counts as Ocean. Can be built over. Up to 5 per placement
+After the 2nd, Lv10. Can’t be triggered
+
+=== Industrial: 15 Buildings
+|  | Building
+| Effect, when it appears, unlock
+
+|
+Nitrary
+Common
+Farm
+| Every 2 weeks, removes 1 random Nature or Resource in range 3, +50 for each one removed
+From the start, Lv0
+Placed on: Sand. No duplicate in range 3
+
+|
+Stockpile
+Common
+| When built, +10 for each empty Sand or Ground tile in range 2
+From the start, Lv0
+No duplicate in range 2
+
+|
+Outpost
+Common
+Residence, Fortification
+| Every 4 weeks, triggers 1 random adjacent building whose only neighbor among its surrounding 8 tiles is the Outpost. Outpost itself isn’t triggered by other buildings
+After the 1st, Lv0. Can’t be triggered
+Placed on: Ground, Sand
+
+|
+Quarry
+Common
+Engineering
+| Every 3 weeks, creates 1 Rocks on a random tile in range 2
+After the 1st, Lv0
+Placed on: Sand. No duplicate in range 2
+
+|
+Lumberyard
+Common
+Woodworking
+| Every 4 weeks, creates 1 Lumber on a random adjacent tile. Can only be built adjacent to Forest
+After the 2nd, Lv0
+
+|
+Mine
+Common
+Engineering
+| Every 4 weeks, creates 1 Ore on a random adjacent tile. Can only be built adjacent to Rocks
+After the 2nd, Lv0
+Placed on: Sand
+
+|
+Tool Shed
+Common
+Provisioner
+| Each time a Resource is created in range 4, +10 for each Engineering, Woodworking or Resource in range 4
+After the 2nd, Lv0
+Placed on: Ground, Sand. No duplicate in range 4
+
+|
+Sawmill
+Uncommon
+Woodworking
+| Every 3 weeks, triggers up to 1 Engineering or Manufacturer in range 3. Each time it removes an adjacent Lumber at the end of a week, it gets 1 more target (stacks)
+After the 2nd, Lv0
+No duplicate in range 3
+
+|
+Smelter
+Uncommon
+Engineering
+| Every 3 weeks, +40. At the end of each week, removes up to 1 adjacent Ore (Gold Ore too) and gains +1 Mult (stacks)
+After the 2nd, Lv0
+Placed on: Ground, Sand
+
+|
+Workshop
+Rare
+Training
+| Each time a Resource is removed in range 4, 1 gold
+After the 2nd, Lv0
+No duplicate in range 4
+
+|
+Blacksmith
+Rare
+Engineering, Manufacturer
+| Every 8 weeks, +80 for each Manufacturer or Training in range 4. At the end of each week, removes up to 1 adjacent Ore (Gold Ore too), and its maximum wait drops by 1 week (stacks; never below 1 week)
+After the 2nd, Lv2
+Placed on: Ground, Sand. No duplicate in range 4
+
+|
+Carpenter
+Uncommon
+Woodworking, Manufacturer
+| Every 4 weeks, +20 for each Woodworking or Ship in range 2. At the end of each week, removes up to 1 adjacent Lumber and gains +1 range (stacks)
+After the 2nd, Lv4
+Placed on: Ground, Sand. No duplicate in range 2
+
+|
+Slums
+Uncommon
+Residence
+| Every week, once for each connected group of Slums, 30% chance to create another Slums on 1 random tile adjacent to the group. Both the connection and Slums’ own adjacency use only the 4 tiles above, below, left and right, not diagonals. Up to 2 per placement
+After the 2nd, Lv6. Can’t be triggered
+
+|
+Depot
+Rare
+Trader
+| Each time a Resource is created in range 5, removes it and creates a copy adjacent to the Depot (only when there’s a spot to place it)
+After the 2nd, Lv8. Can’t be triggered
+No duplicate in range 5
+
+|
+Factory
+Masterwork
+Manufacturer, Engineering
+| Every 7 weeks, opens 1 random pack for free. Can only be built where 5 or more Industrial buildings are adjacent. Max once per week
+After the 2nd, Lv10
+
+=== Martial: 15 Buildings
+|  | Building
+| Effect, when it appears, unlock
+
+|
+Barracks
+Common
+Training, Fortification, Residence
+| Every 3 weeks, +20 for each Rocks in range 2
+From the start, Lv0
+Placed on: Sand. No duplicate in range 2
+
+|
+Training Ring
+Common
+Training
+| When built, +10 for each empty Sand tile in range 2
+From the start, Lv0
+Placed on: Sand. No duplicate in range 2
+
+|
+Sparring Dummy
+Common
+| When built, gain 1 Remove and trigger every Training in range 3
+After the 1st, Lv0
+Placed on: Sand. No duplicate in range 3
+
+|
+Banner
+Common
+| Only when removed, +0.3 Mult to every adjacent building
+After the 1st, Lv0. Can’t be triggered
+Placed on: Ground, Sand
+
+|
+Archery Range
+Common
+Woodworking, Training
+| Every 4 weeks, +30 for each Husbandry or Woodworking in range 3
+After the 2nd, Lv0
+Placed on: Ground, Sand. No duplicate in range 3
+
+|
+Effigy Pyre
+Common
+Entertainment
+| After 5 weeks, removes itself and triggers every adjacent building
+After the 2nd, Lv0. Can’t be triggered
+Placed on: Ground, Sand
+
+|
+Jousting Arena
+Uncommon
+Entertainment, Training
+| Each time an adjacent building is removed, 1 gold
+After the 2nd, Lv0
+Placed on: Ground, Sand. No duplicate in range 2
+
+|
+Arsenal
+Rare
+Manufacturer
+| Every 3 weeks, 1 Remove. Can only be built adjacent to a Fortification
+After the 2nd, Lv0
+
+|
+Guard Tower
+Rare
+Fortification
+| Each time a building is removed in range 4, triggers 1 random adjacent building (excluding the building that set it off)
+After the 2nd, Lv0
+No duplicate in range 4
+
+|
+Field Hospital
+Uncommon
+Healing
+| When it triggers, +0.2 Mult to every Healing and Training in range 3
+After the 2nd, Lv0
+Placed on: Ground, Sand. No duplicate in range 3
+
+|
+Ballista
+Uncommon
+Engineering
+| Every 3 weeks, turns to a random direction and triggers the 1 tile it faces
+After the 2nd, Lv2
+Placed on: Ground, Sand
+
+|
+Academy
+Common
+Healing, Residence
+| Every 5 weeks, +30 for each Training or Healing in range 4
+After the 2nd, Lv4
+No duplicate in range 4
+
+|
+Stable
+Uncommon
+Husbandry
+| An adjacent building that has a range gains a range-4 circle centered on the Stable. Doesn’t affect other adjacent Stables
+After the 2nd, Lv6. Can’t be triggered
+No duplicate in range 4
+
+|
+Galleon
+Rare
+Ship
+| Every 5 weeks, +60 for each Martial in range 4
+After the 2nd, Lv8
+Placed on: Ocean. No duplicate in range 4
+
+|
+Fortress
+Masterwork
+Fortification, Monument
+| Each time a building is removed in range 5, +30 for each Fortification or Ship in range 5
+After the 2nd, Lv10
+No duplicate in range 5
+
+=== Frontier: 15 Buildings
+|  | Building
+| Effect, when it appears, unlock
+
+|
+Woodcutter
+Common
+Woodworking
+| Every 3 weeks, removes 1 Forest in range 2, +80
+After the 2nd, Lv0
+No duplicate in range 2
+
+|
+Hunting Lodge
+Common
+Nature, Husbandry
+| Every 3 weeks, +10 for each Forest in range 2
+From the start, Lv0
+No duplicate in range 2
+
+|
+Herbalist
+Common
+Healing, Training
+| When built, +30 for each Herbs in range 2. Herb Garden also counts as Herbs
+From the start, Lv0
+No duplicate in range 2
+
+|
+Herb Garden
+Common
+Farm, Healing
+| When built, gain 1 Reroll and trigger every adjacent Healing (excluding other Herb Gardens). Also counts as Herbs
+After the 1st, Lv0
+
+|
+Forester
+Common
+Nature, Woodworking
+| Every 3 weeks, creates 1 Forest on a random tile in range 2
+After the 1st, Lv0
+No duplicate in range 2
+
+|
+Campfire
+Common
+| +1 Mult to every adjacent building. Turns into Ash after 5 weeks
+After the 1st, Lv0. Can’t be triggered
+Placed on: Ground, Sand
+
+|
+Watch Tower
+Uncommon
+Fortification, Woodworking
+| When built, +10 for each Nature in range 5. When removed, creates Forest on adjacent empty Ground and Plateau tiles
+After the 2nd, Lv0
+No duplicate in range 5
+
+|
+Stone Lantern
+Uncommon
+Sacred
+| Each time Nature is created adjacent to it, 1 Reroll
+After the 2nd, Lv0
+
+|
+Shaman
+Rare
+Sacred, Residence
+| Each time another building in range 4 gains a Reroll, +20 for each Frontier in range 4
+After the 2nd, Lv0
+Placed on: Ground, Sand. No duplicate in range 4
+
+|
+Grove
+Rare
+Nature
+| Every 3 weeks, 1 Reroll. Can only be built adjacent to Forest
+After the 2nd, Lv0
+
+|
+Trapper’s Lodge
+Common
+Husbandry
+| Other adjacent buildings count as Husbandry
+After the 2nd, Lv2. Can’t be triggered
+Placed on: Sand
+
+|
+Tannery
+Uncommon
+Manufacturer
+| Every 4 weeks, +30 for each Husbandry in range 5
+After the 2nd, Lv4
+Placed on: Ground, Sand. No duplicate in range 5
+
+|
+Palisade
+Uncommon
+Fortification
+| Tiles enclosed by Palisade count as Frontier instead of their original guild (doesn’t connect diagonally). Up to 9 per placement
+After the 2nd, Lv6. Can’t be triggered
+Placed on: Ground, Sand
+
+|
+Witch’s Hut
+Rare
+Healing, Arcane
+| Each time a building is created in range 3 (including when Witch’s Hut itself is built), +50 for each Healing or Sacred in range 3
+After the 2nd, Lv8
+No duplicate in range 3
+
+|
+Shrine
+Masterwork
+Sacred, Monument
+| Every 3 weeks, points equal to the number of Rerolls you have ×50. Can only be built where 3 or more Nature are adjacent
+After the 2nd, Lv10
+
+=== Neutral (Shared Slot): 12 Buildings
+|  | Building
+| Effect, when it appears, unlock
+
+|
+Well
+Common
+Infrastructure, Irrigator
+| Adjacent Crops grow in 1 week instead of the usual number of weeks. Its range as an Irrigator is 4
+After the 1st, Lv0. Can’t be triggered
+No duplicate in range 4
+
+|
+Lamppost
+Uncommon
+Infrastructure
+| Cuts the weeks until adjacent buildings trigger by 1
+After the 1st, Lv0. Can’t be triggered
+Placed on: Ground, Sand
+
+|
+Wall
+Uncommon
+Infrastructure, Fortification
+| +3 Mult to tiles enclosed by Walls (doesn’t connect diagonally). Up to 6 per placement
+After the 2nd, Lv0. Can’t be triggered
+
+|
+Railway
+Rare
+Infrastructure
+| Adjacent tiles count as adjacent to every connected Railway (doesn’t connect diagonally). Up to 4 per placement
+After the 2nd, Lv0. Can’t be triggered
+
+|
+Plateau
+Rare
+Infrastructure, Engineering
+| Counts as Ground. Can be built over. Up to 5 per placement
+After the 2nd, Lv0. Can’t be triggered
+Placed on: Sand, Shoreline, Ocean
+
+|
+Plaza
+Masterwork
+Infrastructure, Monument
+| Adjacent buildings aren’t subject to the placement limit from range
+After the 2nd, Lv0. Can’t be triggered
+
+|
+Scaffolding
+Uncommon
+Infrastructure, Engineering
+| +1 Mult to the building built on top of it. Can be built over
+After the 2nd, Lv0. Can’t be triggered
+
+|
+Sewer
+Uncommon
+Infrastructure
+| When built, removes every adjacent building that isn’t Infrastructure
+After the 2nd, Lv0. Can’t be triggered
+
+|
+Town Bell
+Uncommon
+Infrastructure
+| +1 range to adjacent buildings (only those that have a range)
+After the 2nd, Lv0. Can’t be triggered
+
+|
+Way Station
+Masterwork
+Infrastructure
+| Every 5 weeks, triggers 1 random adjacent building. Also counts as Railway. Each time a Neutral building is created adjacent to it, its wait drops by 1 week
+After the 2nd, Lv0. Can’t be triggered
+
+|
+Conduit
+Rare
+Infrastructure, Arcane
+| When it triggers, triggers up to 2 other buildings in range 3. The building that set it off and Conduit itself aren’t targeted
+After the 2nd, Lv0
+Placed on: Ground, Sand. No duplicate in range 3
+
+|
+Post Office
+Masterwork
+Infrastructure
+| When the tile directly below it triggers, triggers the tile directly above it
+After the 2nd, Lv0. Can’t be triggered
+
+=== Arcane and Rogues
+Both are hidden guilds that don’t appear on the guild selection screen. Arcane buildings enter the weekly draws while the councillor Wizard has 1 or more votes, and Rogues buildings while Spymaster has 1 or more votes. They have no timing limit and no guild Lv. For how to put in votes, see All 15 Councillors and Votes. Rogues’ Bandit Camp, Hideout and Pirate Ship score negative points.
+Arcane (5 buildings)
+|  | Building
+| Effect, when it appears, unlock
+
+|
+Wizard’s Tower
+Uncommon
+Monument
+| When built, gain 1 random Potion. Can’t be built adjacent to any other building. Max once per week
+No duplicate in range 4
+
+|
+Nomad’s Wagon
+Uncommon
+Trader, Residence
+| Every 3 weeks, removes itself and creates a Nomad’s Wagon on an adjacent tile
+Can’t be triggered
+Placed on: Ground, Sand
+
+|
+Faerie Ring
+Rare
+Nature
+| Every 7 weeks, triggers 1 random adjacent building
+Can’t be triggered
+
+|
+Portal
+Masterwork
+Monument
+| Tiles adjacent to a Portal count as adjacent to every Portal
+Can’t be triggered
+
+|
+Enclave
+Rare
+Monument
+| When built, +0.2 Enchantment. Can only be placed on Ground next to a Sand tile (the description says “Adjacent to a cliff”). Max once per week
+
+Rogues (4 buildings)
+|  | Building
+| Effect, when it appears, unlock
+
+|
+Bandit Camp
+Common
+| Every 3 weeks, triggers 1 random adjacent building that can be triggered, -150 for each building it triggered
+Placed on: Ground, Sand
+
+|
+Pirate Ship
+Uncommon
+Ship
+| Every 3 weeks, creates 1 Treasure Chest on a land tile in range 5 (empty or overwritable), -100 only when it manages to create one
+Placed on: Ocean. No duplicate in range 5
+
+|
+Treasure Chest
+Common
+| 5 gold when removed
+Placed on: Sand
+
+|
+Hideout
+Uncommon
+| Each time an adjacent building scores positive points, -100 and 1 gold
+Placed on: Ground, Sand. No duplicate in range 2
+
+=== Common Rules
+Mult: Added on top of 1, so Wall’s +3 makes ×4. Apiary, Hunting Lodge, Forester and some other buildings with the Nature category do take a Mult
+Buildings that don’t take a Mult: The 10 the game creates (Forest, Flowers, Herbs, Berry Bush, Empty Bush, Fish, Lumber, Ore, Gold Ore and Rocks), plus these from the tables: Irrigation, Reservoir, Railway, Campfire, Wall, Palisade, Plaza, Kelp Field, Plateau, Canal, the 4 Temple wings and Obelisk
+Tiles in a range: The count excludes the building’s own tile
+|  | Range
+| Tiles
+| Range
+| Tiles
+
+| 2
+| 20
+| 6
+| 136
+
+| 3
+| 36
+| 7
+| 176
+
+| 4
+| 60
+| 8
+| 220
+
+| 5
+| 96
+|
+|
+
+Counting: Effects like “for each Husbandry” count the buildings in range one by one. A building with 2 of the categories is still counted only once within one effect. A building doesn’t count itself. Only Trading Post counts itself as 1 name
+Adjacent: The 8 surrounding tiles (diagonals included). For Slums, adjacent means the 4 tiles above, below, left and right. Railway’s adjacency is also 8 tiles, but the extension to connected Railways starts from the tiles above, below, left and right. Connections for Wall, Palisade, Railway, Irrigation and Quay (marked “doesn’t connect diagonally”), and for Slums and Town Hall, use only up, down, left and right
+Triggering: When another building triggers a building, that building’s effect happens once. Every-N-weeks buildings fire without waiting, and when-built buildings fire even after they’ve been placed. Brewery’s 50% and Fountain’s 10% rolls still apply. Buildings set not to accept triggers, and Picker’s Hut and Depot, which have no trigger type, are marked “Can’t be triggered” in the tables
+Trigger candidates: Buildings that trigger a random adjacent building leave out themselves and the building that set them off (the trigger source, or the building that was created, changed, earned gold or was removed). By default, effects fire up to 10 times per week, even for buildings where no limit is written
+“Creates on a random tile” effects: Apothecary, Lumberyard, Mine, Quarry, Forester, Fish Farm, Ocean Shrine and Corrupted Mine prefer an empty tile of the set terrain, and if there isn’t one, create on a tile that can be overwritten. Rocks can’t be overwritten. Ocean Shrine’s 5 and Corrupted Mine’s 3 each go on a different tile
+Buildings that compete for the same thing: Smelter and Blacksmith (adjacent Ore), Sawmill and Carpenter (adjacent Lumber), Woodcutter and buildings that count Forest, Nitrary and buildings that count or use Nature and Resource (Rocks, Ore, Gold Ore and Lumber included), and Fish Farm and Seaweed Farm, which counts empty Ocean. Which one acts first depends on the end-of-week processing order (“End-of-Week Trigger Order” in Buildings Not Triggering, Negative Score, What Wall Does)
+Every N weeks: Many of these buildings also fire once at the end of the week they’re placed. The ones that don’t are Sawmill, Ballista, Nomad’s Wagon, Vault, and Sunflower Field, which starts counting once it has grown
+Placement limit from range: A building with a range can’t be placed if the same building is within its range. For example, a Picker’s Hut can’t be placed if another Picker’s Hut is in its range. The limit doesn’t apply in these cases:
+Adjacent to a Plaza
+While you have that guild’s Lv0 heirloom, for the next 5 buildings of that guild you build. The heirlooms are Plow for Agricultural, Fishing Net for Maritime, Mortar and Pestle for Frontier, Legion Flag for Martial, Guild Seal for Commercial, Building Codes for Civic, and Gearwheel for Industrial
+Sunflower Field and Apiary while you have the heirloom Bouquet
+While you have the heirloom Nesting Dolls, you can place a building on top of a building of the same type
+Ground and Sand: Buildings that can go on only one of Ground or Sand can go on both with the heirloom Fertilizer
+Stacking waits and ranges: Even when Lamppost and Lighthouse shorten the maximum wait, it never goes below 1 week. Way Station cuts the weeks currently remaining, separately from that floor. Lamppost, Town Bell and Campfire stack once for each one adjacent. Lighthouse stacks once for each Lighthouse in your town, as long as the Ship is inside the range of any one of them. The weekly stacking effects of Smelter, Carpenter, Blacksmith and Sawmill grow by the number of materials removed. By default, Smelter, Carpenter and Blacksmith remove up to 1 per week, and Sawmill up to its stacked number of targets
+
+=== When a Building Doesn’t Show Up
+
+The Compendium shows buildings you can use as icons and buildings you can’t use yet as “?” slots. The “?” slots on this screen are the buildings at Lv1 or higher in the tables.
+The guild isn’t unlocked: Only Agricultural and Frontier can be picked from the start. Martial unlocks once you start 1 run. Maritime unlocks when you equip 45 heirlooms, Civic when you use consumables 30 times, Commercial when you earn 200 gold in total, and Industrial when you build 2,000 buildings (buildings and natural objects created by effects count too). Arcane and Rogues become available through councillor votes
+A guild you didn’t pick: Only the buildings of the 2 guilds you pick each run and of the shared slot enter the weekly draws (except Arcane and Rogues, which join through councillor votes). Blueprints bought in the shop and draws from the heirloom Rainbow Flag aren’t bound by this. Show guild contents at the bottom right of the guild selection screen shows the buildings of your 2 picked guilds. For choosing them, see How to Pick Guilds
+Guild Lv too low: A building doesn’t enter the draws until the guild reaches the Lv in the tables. Guild Lv goes up at the end of a run
+Its time hasn’t come yet: Each building is set to appear from the start, after the 1st, or after the 2nd. The Temple wings come after the 3rd. For example, Railway is a shared-slot building at Lv0, but it enters the draws only after you complete the 2nd milestone. Well and Lamppost appear from after the 1st. Arcane and Rogues have no timing limit and appear once the votes are in
+Buildings with a condition: Quay, Reservoir, Irrigation, Inn, Statue and the Temple wings appear only when the “Condition” in the tables is met. Arcane and Rogues buildings appear only when the votes described at the start of their section are in
+Dismissed buildings: A building taken out with Dismiss (the number of times you can take a building out of that run’s draws) doesn’t appear
+Odds: Base odds go down in the order Common, Uncommon, Rare, Masterwork. As your milestones progress, Common drops a little and Uncommon and above rise, but the order doesn’t change. The 4 Stalls are halved. Buildings you unlocked in your previous run become more likely. The heirlooms Lucky Clover (for Monument buildings) and Old Blueprint also change the odds. Nothing changes the weights based on the types of buildings standing in your town, so having a Mine doesn’t make Smelter more likely
+
+=== Buildings the Game Creates, and Hazards
+The following 24 are buildings the game creates or that other buildings change into. They don’t appear in the draws.
+Natural resources (10): Forest, Flowers and Herbs (Nature); Berry Bush and Empty Bush (Nature, Crop); Fish (Nature, Fishing); Lumber (Resource, Woodworking); Ore (Resource, Engineering); Gold Ore (Resource, Engineering, Luxury); Rocks (Resource). Gold Ore gives 1 gold when removed
+Fields before they grow (5): The not-yet-grown forms of Wheat Field, Fruit Orchard, Sunflower Field, Vineyard and Cotton Field
+Houses (5): Hut, Homestead, Tenement, Townhouse, Estate
+Others (4): Ash (what Campfire turns into; turns back into Campfire when triggered), Manure (1 gold when removed), Ruin (removing it gives a Building Upgrade), Magical Ruin (removing it gives a Potion)
+Hazards are 8 hostile buildings. Each one gains +1 range every 5 weeks (up to range 7; Corrupted Tower only when there’s a target to swap). You can remove one by paying 5 gold.
+|  | Hazard
+| Effect (starting range is 2)
+
+| Corrupted Mine
+| Every 5 weeks, creates 3 Rocks on random tiles in range
+
+| Corrupted Lantern
+| Adds 2 weeks to the wait until buildings in range trigger
+
+| Corrupted Tower
+| Every 5 weeks, changes 1 building in range into a random building of the same rarity
+
+| Corrupted Obelisk
+| Buildings can’t be placed in its range
+
+| Corrupted Fort
+| Every 5 weeks, removes 2 random buildings in range
+
+| Corrupted Shrine
+| -2 range to buildings in its range
+
+| Corrupted Grove
+| Buildings in range can’t gain Reroll, Remove, Dismiss, gold or Enchantment
+
+| Corrupted Temple
+| Same effect as Corrupted Fort. Fort is placed on Ground, and Temple on Ocean
+
+=== Frequently Looked-Up Buildings
+Wall: Enclosing 1 tile takes 8 Walls around it. Walls don’t block adjacency or range. For how to enclose, with diagrams, see Buildings Not Triggering, Negative Score, What Wall Does
+Warehouse and Wild Warehouse: Warehouse’s category is Provisioner, not Fishing, so Fish Trap and Trawler normally don’t target it. Making it Wild with Rainbow Paint makes it count as every category, so they target it. What to check when a Wild Warehouse doesn’t trigger is under “Warehouse and Wild Warehouse” in Buildings Not Triggering, Negative Score, What Wall Does
+Wheat Field, Fruit Orchard, Vineyard and the like: A grown field doesn’t go back to its pre-grown form on its own. Harvesting it with Granary sends it back to before it grew, and it grows again
+Nitrary and Forester: Forester is Nature too, so Nitrary targets it as well as Forest
+Clipper: The “3” is the effect’s target count. Using Plumbing (a Building Upgrade that adds to the target count) makes it 4, so you need more buildings for 1 gold
+This applies to version v1.0.7a (Steam BuildID 25997697). The values in the tables are the base values in this version. Combolands: Roguelike Citybuilder is © Crux Games. Images are used for guide commentary.
+Combolands guides
+Combolands Guide (all our guides)
+How to Pick Guilds
+Buildings Not Triggering, Negative Score, What Wall Does
+All 15 Councillors and Votes
+All Buildings (this article)
+📖 Back to the Combolands Guide
+
+SHAREPost
+Share
+Hatena
+LINE
+
+CATEGORY :
+Combolands (English)

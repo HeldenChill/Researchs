@@ -1,0 +1,259 @@
+SOURCE EXCERPT (not our words). deilru Combolands Triggers Guide, https://deilru.com/combolands-triggers-guide/, downloaded 2026-12-15.
+Contains: full article text. Text converted from HTML; table cells appear as lines.
+
+Home
+Combolands Guide
+
+=== Combolands Triggers Guide: Why Buildings Don’t Trigger, Why Your Score Goes Negative, What Wall Does – Trigger Order, Adjacency and Range
+2026-11-29
+SHARE
+Post
+Share
+Hatena
+LINE
+
+日本語 · English
+If a building in Combolands: Roguelike Citybuilder isn’t triggering, your score goes negative, or a Wall seems pointless, this guide covers the likely causes and how to check each one.
+When a building doesn’t trigger
+Buildings that can’t be triggered
+Warehouse and Wild Warehouse
+When your score goes negative
+What Wall does
+Marketplace and Scaffolding
+The weekly trigger cap (10 times)
+When a turn drags on or triggers won’t stop
+End-of-week trigger order
+How adjacency and range are counted
+How scoring works
+
+=== When a Building Doesn’t Trigger
+Four things to check first.
+The opening words of a building’s effect text tell you when it runs. The types are in the table below. A building that has only “When triggered” runs only when something triggers it
+In the info panel of the building that does the triggering, check its range or adjacency and which category it triggers
+Buildings on the “Buildings that can’t be triggered” list (natural resources, hazards and so on) aren’t triggered by other buildings
+Normally, check whether the building has already used up that week’s cap (10 times). Details are in the “The Weekly Trigger Cap (10 Times)” section
+|  | Effect text opening
+| When it runs
+
+| Triggers every N weeks
+| At the end of every N-th week. Apiary, Marketplace, Bandit Camp and others also run when placed and when triggered
+
+| Triggers when created
+| If you place it yourself, at the end of the week you placed it. After that, it runs when triggered
+
+| Every N weeks / Whenever…
+| Trawler runs every 5 weeks. Post Office relays the trigger of the building directly below it
+
+| Passively
+| An always-on effect. Warehouse stores points scored within its range
+
+| When triggered
+| Runs only when triggered. Conduit, Field Hospital and others
+
+|  | Trigger exception
+| What it does
+
+| Wild (Rainbow Paint)
+| Matches every category
+
+| Ghost Paint
+| Changes the category the painted building searches for to any category that is on the map. The painted building’s own category doesn’t change
+
+| Triggers that ignore range and adjacency
+| Drafting Ruler; Marketplace under Bolt of Silk (it doesn’t check adjacency to the Marketplace that triggered, and a Stall that isn’t adjacent to any Marketplace is excluded); Flanged Mace, Archmage’s Staff and others
+
+=== Buildings That Can’t Be Triggered
+The following 59 aren’t triggered by other buildings.
+|  | Group
+| Names
+
+| Natural resources (10)
+| Forest, Flowers, Herbs, Berry Bush, Empty Bush, Fish, Lumber, Ore, Gold Ore, Rocks
+
+| Hazards (8)
+| Corrupted Mine, Corrupted Lantern, Corrupted Tower, Corrupted Obelisk, Corrupted Fort, Corrupted Shrine, Corrupted Grove, Corrupted Temple
+
+| Temple wings (4)
+| The North-West, North-East, South-West and South-East Wings
+
+| Placed buildings (37)
+| Well, Fishing Hut, Campfire, Nomad’s Wagon, Graveyard, Lamppost, Quay, Crane, Reservoir, Irrigation, Park, Wall, Faerie Ring, Stable, Railway, Inn, Town Bell, Portal, Trapper’s Lodge, Lighthouse, Plateau, Plaza, Scaffolding, Sewer, Way Station, Effigy Pyre, Banner, Slums, Post Office, Ruin, Magical Ruin, Palisade, Manure, Balloon Trader, Outpost, Obelisk, Canal
+
+=== Warehouse and Wild Warehouse
+A Wild Warehouse is a Warehouse that Rainbow Paint has made Wild (treated as every category and every guild). Warehouse unlocks at Maritime Lv6, and Rainbow Paint at Neutral (the shared slot) Lv4. What follows is untested in the actual game.
+|  | Situation
+| What happens
+
+| It doesn’t run on its own
+| It doesn’t run at the end of the week or when placed. Only when triggered does it release the points it has stored
+
+| The stored total is 0 or below
+| Storing also adds negative scores, so something like a Hideout (−100) within range 3 can push it to 0 or below. It releases only while the stored total is positive. At 0 or below, being triggered does nothing
+
+| Storing uses up the cap
+| Each time a building other than a Warehouse within range 3 scores, the Warehouse stores the points, and each time uses 1 of its 10 runs per week. Once 10 scores have happened in range, it doesn’t run that week from any trigger except Activation Philtre
+
+| The triggering building doesn’t match
+| As the table below shows, buildings that look for targets by category normally don’t target a Warehouse
+
+Whether a Warehouse is targeted depends on the building that triggers.
+|  | How targets are chosen
+| Buildings
+| Is a Warehouse targeted?
+
+| Any category
+| Brewery, Faerie Ring, Guard Tower, Harvester, Treasury, Way Station, Conduit, Effigy Pyre, Bandit Camp, Ballista (the single tile it faces), Outpost (conditional), Post Office (pairs the building directly above with the one directly below)
+| Targeted if it meets each building’s range, adjacency or other conditions
+
+| Searches by category
+| Fish Trap and Trawler (Fishing), Marketplace (Stall), Sparring Dummy (Training), Herb Garden (Healing), Sawmill (Engineering, Manufacturer)
+| Normally not targeted. Targeted if it is Wild, or if Ghost Paint has set the building’s search category to match the Warehouse
+
+Nothing in Fish Trap’s processing excludes a Warehouse as a fish trap. What Fish Trap doesn’t trigger is mainly other Fish Traps and buildings that can’t be triggered. Fish Trap runs when built and when triggered, so a Wild Warehouse placed afterward isn’t reached unless another building triggers the Fish Trap.
+Stored points already have the multiplier of the building that scored them applied, and the Warehouse’s own multiplier is applied again on release.
+
+=== When Your Score Goes Negative
+The main causes of a negative score are the 3 buildings of Rogues (a hidden guild) and the Ingots heirloom, which gives a negative multiplier. Fawkes Mask is the heirloom that flips the signs of the 3 Rogues buildings.
+|  | Building
+| When it goes negative
+
+| Bandit Camp
+| When placed, every 3 weeks and when triggered, it triggers 1 adjacent triggerable building, and each time it costs −150
+
+| Hideout
+| Each time an adjacent building produces positive points, −100 and +1 gold. One Hideout can run up to 10 times per week
+
+| Pirate Ship
+| When placed, every 3 weeks and when triggered, it creates a Treasure Chest on land within range 5 and costs −100
+
+Rogues buildings enter the draw only while the councillor Spymaster has received votes. The 3 buildings in this section, Fawkes Mask and Ingots are untested in the actual game.
+Fawkes Mask flips the sign: With this heirloom equipped, the signs of the 3 Rogues buildings flip. When the building’s multiplier is positive, it adds instead of subtracting
+Ingots’ negative multiplier: This heirloom gives −3 to the multiplier of a building with paint applied. A building with no other multiplier added becomes 1−3 = −2, which turns positive points negative
+There is no floor on the score: If the week’s total is negative, the current score goes down. How multipliers add up is covered in “How Scoring Works”
+In a week your score went negative, check whether the buildings producing −150 or −100 are the three above, or whether a painted building has Ingots. If so, they are candidate causes.
+
+=== What Wall Does
+Without Pennant, enclosing buildings with Wall adds +3 to the Mult of the buildings inside (buildings that can take a multiplier; natural resources in Nature and Resource don’t). The in-game encyclopedia text reads “Any tile inside an enclosed area of Wall gains +3 mult / Does not connect diagonally”, and it was the same in actual play.
+In the game’s data, adjacency and range bonuses aren’t cut off by a Wall. Range was the same in actual play: the range of an enclosed building reached past the Walls (see the Watch Tower example below). Adjacency across a Wall is untested in the actual game.
+
+Because Walls don’t connect diagonally, enclosing 1 tile takes 8 Walls around it. With only the 4 Walls above, below, left and right, the outside gets in through the diagonal gaps. Enclosing a building with 8 Walls fills all 8 tiles adjacent to it, so it doesn’t work with buildings that rely on adjacency, such as Campfire. You can place up to 6 Walls at a time, so an 8-Wall enclosure uses Wall twice. For each Transmutor you hold, you can place 1 more Wall.
+
+Inside 8 Walls matches actual play: Enclosing a Watch Tower with 8 Walls showed x4 (1+3) in the info panel. x4.5, stacked with another multiplier such as a Tome, is untested in the actual game
+Range reaches past the Walls: Clicking the same Watch Tower showed its range spreading past the Walls unchanged. +10 appeared on 15 Nature spots within range, and the tower showed +600 (+10 × 15 = 150, times 4, the same x4 as inside the Walls)
+
+4 and 6 Walls match actual play too: With 6 Walls, +3 wasn’t applied. With 4 Walls above, below, left and right of an Apiary, and with 6 Walls at the northwest, north, west, southwest, south and east, the Mult stayed at the x1.5 from Agricultural Tome
+
+How to place: Select Wall in your hand and “6 left to place” appears, so you can place 6 Walls. Discard the rest with “Skip Remaining”
+Conditions: Wall is placed on Ground. With Fertilizer or Red Clay, it can also be placed on Sand
+
+=== Marketplace and Scaffolding
+Marketplace triggers the Stalls in its 8 adjacent tiles every 5 weeks, when placed and when triggered. Stalls are Grocer’s Stall, Supplies Stall, Deli Stall and Botanist’s Stall. Diagonal neighbors count, and so do adjacencies extended along the track. A Wild building counts as a Stall. A Marketplace with Ghost Paint triggers buildings of the category you chose instead of Stalls. A Stall that has used up its cap doesn’t run.
+Bolt of Silk: With this heirloom, when a Marketplace triggers, every Stall on the map that is next to any Marketplace (except Stalls that have used up their cap) is targeted. Stalls next to other Marketplaces are included
+Marketplace doesn’t trigger Scaffolding: Scaffolding isn’t a Stall, and no building triggers it
+Put Scaffolding under the Stall: If you build a Stall on top of Scaffolding, the Scaffolding is replaced and the Stall gets +1 Mult
+
+=== The Weekly Trigger Cap (10 Times)
+The cap: Each building can run up to 10 times per week. The exceptions are Graveyard at 3 times, and Mason, Wizard’s Tower, Grain Silo, Factory, Lodging House, Enclave and Statue at 1 time each. It resets at the start of every week
+How the cap gets used: A run uses the cap when its process returns a positive value. Some buildings use it even when nothing happens: Fish Trap, Marketplace and others use it even when they have 0 targets. Bandit Camp, Pirate Ship, Conduit, Warehouse and others don’t use it if nothing happens
+Exception: Triggers from Activation Philtre (a potion) don’t use the cap and work even on buildings that have used it up
+
+=== When a Turn Drags On or Triggers Won’t Stop
+The trigger cap is 10 times per week for each building (see “The Weekly Trigger Cap (10 Times)”).
+|  | What’s in the chain
+| Does it stop?
+
+| Building triggers
+| It stops when each building reaches its weekly cap. However, if a building is created in the middle of the chain, the new building has its own cap, so it may not stop. Triggers from Activation Philtre are an exception too
+
+| Processes that don’t use the cap
+| Most processes don’t use the cap if nothing happens. Some buildings don’t use it even when an effect other than scoring happens: Wheat Field doesn’t use it when it issues Reroll and Remove. If a process that only piles up events repeats, the cap doesn’t stop it
+
+| Heirlooms
+| Heirlooms aren’t triggered, and the heirloom processing itself has no limit on the number of times. A process in which an heirloom triggers buildings is stopped by the buildings’ cap
+
+Here is what the data can tell you about “is it broken?”. If trigger lines keep moving between buildings while points keep coming out, it’s a chain of building triggers. Points continuing to come out doesn’t by itself mean it will end (if a building is created midway, the new building has its own cap, and processes that don’t use the cap aren’t stopped by it). If it goes on with no points coming out, it may be a repeating process that doesn’t use the cap. This is untested in the actual game, and we can’t determine which of the two a turn that takes over 10 minutes is.
+To cut the wait when a chain is long, there are 2 options.
+Automatic speedup: Each time a process returns a positive value, the wait shrinks by 2%. It also shrinks for Warehouse storing, for Activation Philtre triggers, which don’t use the cap, and for heirloom processing. In Endless it is 4%
+Game Speed: The Game Speed setting has 4 steps: 0.5x, 1x, 1.35x and 1.75x. At the fastest setting, the wait is shorter
+
+=== End-of-Week Trigger Order
+
+Triggers are processed last-in, first-out. Triggers, scoring and construction that happen midway are processed first. A chain dives deep and then comes back. Because of last-in, first-out, buildings and heirlooms that react to construction run before the “when placed” trigger of the new building. This is untested in the actual game.
+Buildings that run on their own at the end of the week line up in 5 tiers. Buildings that run only when placed or triggered (Field Hospital, Granary and others) and buildings that react to events such as construction or removal (Depot, Graveyard and others) have no place in this order: they cut in when the trigger or event happens.
+|  | Order
+| Buildings
+
+| Earliest
+| Wheat Field, Sunflower Field, Fruit Orchard, Vineyard and Cotton Field in the waiting-to-grow state, Sawmill, Carpenter, Smelter, Blacksmith, Pirate Ship, Ballista, Factory, Empty Bush
+
+| Slightly early
+| Well, Fountain, Way Station
+
+| Standard
+| Buildings that run at the end of the week, other than those above and below
+
+| Slightly late
+| Forester, Quarry, Nitrary, Nomad’s Wagon, Ocean Shrine, Corrupted hazards
+
+| Latest
+| Lumberyard, Picker’s Hut, Campfire, Mine
+
+Within the same tier, the order is random every week. Within these end-of-week triggers, the buildings built this week run last (this is separate from the “when placed” trigger in ① of the diagram).
+
+=== How Adjacency and Range Are Counted
+
+Adjacent means the 8 surrounding tiles, diagonals included. In the image above, the 2 diagonal tiles in the bottom row also get +30.
+
+Range is a circle determined by distance from the center. A diagonal tile isn’t in range 1; it comes in at range 2. Range 2 is the 5×5 square with its four corners missing, 20 tiles; range 3 is 36 tiles; range 5 is 96 tiles. Ranges 2, 3 and 5 had the same shapes in actual play.
+
+Range 1: Only the 4 tiles above, below, left and right. It comes from things like Reduced Range (a −1 curse). Untested in the actual game
+Not cut off by water or Walls: The range display also covers water and reaches past Walls. This was the same in actual play (for Walls, see “What Wall Does”). Whether terrain cuts it off is untested in the actual game
+Exceptions: Slums’ adjacency is the 4 tiles above, below, left and right. Railway, Way Station and Portal extend adjacency along the track
+Range changes: Range is widened by Winch, Town Bell, Stable, Crane, Carpenter, Spyglass (+1 to all buildings for each one you hold) and others, and by councillor effects, and it shrinks near a Corrupted Shrine. A councillor example is Warrior: with 2 or more votes, the range of Training buildings gets +1 for every 3 adjacent Nature buildings
+
+=== How Scoring Works
+
+A building’s score is the sum of its effect values. Negative values are added too
+Multiply by the building’s Mult and round. Exactly .5 rounds to the even side (12.5→12, 13.5→14)
+Multiply the week’s total by the Enchantment multiplier and round the same way. The multiplier drops by 0.1 at the end of each week and stops at 1
+Add the result to the current score. There is no floor
+The Mult starts from a base of 1, and each item is added on top. Nature and Resource buildings, and Campfire, Wall, Plaza and others, don’t take a Mult.
+|  | Main things added to the Mult
+| Value added
+
+| An adjacent Campfire
+| +1 each. It showed x2 in actual play. Campfire turns into Ash after 5 weeks and the Mult disappears. Ash turns back into Campfire when triggered
+
+| Tomes such as Agricultural Tome
+| +0.5 to buildings of that category (Peculiar Tome gives +0.25 to Uncommon buildings). It showed x1.5 in actual play
+
+| Inside a Wall
+| +3 (without Pennant)
+
+| Councillor votes
+| To buildings of that councillor’s category: +0.25 for 1 or 2 votes, +0.5 for 3 or 4 votes, and 0.25×(votes−2) for 5 or more. Merchant is excluded, and Wild isn’t added
+
+| A building built on Scaffolding
+| +1
+
+| Ingots
+| −3 to buildings with paint
+
+The Mult shows in red in the building’s info panel. Stacking 2 or more of these items is untested in the actual game.
+The preview before placing and the actual addition can differ. The Picker’s Hut preview was +60 (3 Berry Bushes × 20), but the actual addition was +40. The third Berry Bush had turned into an Empty Bush (waiting to grow) the previous week, and only the preview counted it.
+This applies to version v1.0.7a (Steam BuildID 25997697). Combolands: Roguelike Citybuilder is © Crux Games. Screenshots are used for guide commentary.
+Combolands guides
+Combolands Guide (all our guides)
+How to Pick Guilds
+Buildings Not Triggering, Negative Score, What Wall Does (this article)
+All 15 Councillors and Votes
+All Buildings
+📖 Back to the Combolands Guide
+
+SHAREPost
+Share
+Hatena
+LINE
+
+CATEGORY :
+Combolands (English)

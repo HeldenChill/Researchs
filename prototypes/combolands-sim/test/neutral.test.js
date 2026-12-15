@@ -24,7 +24,10 @@ test('all 27 rows validate and names are unique; guilds are right', () => {
 
 test('Well exists, cannot be activated, and has no effect when no Crop is present', () => {
   assert.equal(rowOf('Well').activatable, false);
-  assert.deepEqual(rowOf('Well').rules, []);
+  // Task 6 (CL-14 batch 2): Well now has its Crop rule. With no Crop present it changes nothing: a Quarry
+  // (not a Crop) beside a Well keeps wait 3.
+  const w = fromAscii(['WQ.'], { W: 'Well', Q: 'Quarry' });
+  assert.equal(waitOf(w, pieceAt(w, 1, 0), 3), 3);
 });
 
 test('Lamppost: a Quarry (wait 3) beside 1 Lamppost has wait 2, beside 2 has wait 1, never 0; cannot be activated', () => {
