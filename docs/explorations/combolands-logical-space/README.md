@@ -13,7 +13,7 @@ Status 2026-12-14: Pass 1 drafted. P2 to P4 checked on paper; P5 to P7 PENDING (
 | [04 Gates](04-gates.md) | P2, P3, P4 on paper; P5 to P7 pre-registered, PENDING | Drafted |
 | [05 Game layer](05-game-layer.md) | G-1 to G-16, loops, findings for sandbox-to-game | Drafted |
 | [07 Ontology check and lessons](07-ontology-check-and-lessons.md) | 9 traps, hazards H-1 to H-6, lesson proposals LP-1 to LP-5 | Drafted |
-| [08 Primitives and interaction depth](08-primitives-and-interaction-depth.md) | Primitives (CL-3), coverage check, interaction depth finding, one extra Pass 2 test, stress test on 14 buildings | CL-3 and CL-4 approved |
+| [08 Primitives and interaction depth](08-primitives-and-interaction-depth.md) | Primitives (CL-3), coverage check, interaction depth finding, one extra Pass 2 test, stress test on 14 buildings | CL-3 to CL-5 approved |
 | [Visual overview](Combolands-Logical-Space-Overview.html) | Animated HTML overview in the Forest_Bloom overview style | Built |
 | [source/](source/) | Imported claude.ai artifacts (S-1, S-2) | Imported |
 
@@ -25,6 +25,7 @@ There is no file 06: the market study was cut (CL-2).
 | CL-2 | 2026-12-14 | Gameplay only, no market study |
 | CL-3 | 2026-12-15 | Primitive set in [08](08-primitives-and-interaction-depth.md): `connect` and `boost` separate, enclosure is a Wall parameter |
 | CL-4 | 2026-12-15 | Add `modify`; a counter may live on a piece; `duplicate range` widens to `placement rule`; value source is a parameter |
+| CL-5 | 2026-12-15 | `filter` tests any target property; depending on success is a parameter |
 | Approach | 2026-12-14 | Paper decomposition now; simulation is Pass 2 |
 
 Open questions: CQ-1 to CQ-8 in [03](03-basis-state-action-operators.md) section 8; CQ-9 (can an item raise the enchantment multiplier?) and CQ-10 (Ghost and Rainbow paint on one building) in [04](04-gates.md).

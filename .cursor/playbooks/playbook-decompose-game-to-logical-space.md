@@ -1,6 +1,6 @@
 # Playbook: Phân Rã Một Game Bất Kỳ Thành Không Gian Logic Chuẩn Tắc
 
-> **Phiên bản:** v3.10, 2026-12-14 (thêm bài học ca Combolands, kiểm toán game có sẵn từ nguồn thứ cấp, vào mục 4: sổ khác biệt nguồn, giới hạn kích hoạt, thứ tự ngẫu nhiên trong lớp ưu tiên, sơn là hành động sửa dữ liệu luật, kiểm toán lớp biến sandbox thành game, bản xem HTML. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.9, 2026-12-10 (bổ sung bài học về bối cảnh cho người học mới, giá trị của khái niệm, nối ví dụ, phát theo yêu cầu và kiểm tra vận dụng vào mục 4). v3.8, 2026-12-10 (thêm bài học từ sổ học DSP vào mục 4). v3.7, 2026-12-10 (v3.6 + bài học ca không phải game đầu tiên, tri thức DSP, vào mục 4: hỏi mục đích, tri thức trước lớp người học sau, phép thử phủ chương, dẫn xuất và định lý, đọc PDF. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.6, 2026-11-28 (v3.5 + bài học phiên con mồi Sandworm, màn dài và bão theo pha vào mục 4: kế hoạch cho Gemini, thứ tự trong một tick, thân dạng chuỗi, dùng chung vật lý cho mọi thực thể. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.5, 2026-11-27 (v3.4 + mục 2D "chỉnh luật điều khiển trên bản chơi được" và bài học demo Driver Sandworm vào mục 4. Mục 2D cũng là **thực hành từ một ca**; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.4, 2026-11-26 (v3.3 + mục 2C "từ không gian logic sang việc phát triển" và bài học dựng rung 0, rung 1 Sandworm vào mục 4. Mục 2C là **thực hành từ một ca**, không phải nguyên tắc lý thuyết; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.3, 2026-11-26 (v3.2 + bài học ca Co-op Sandworm Survival vào mục 4; quy trình 13 bước **không đổi**, không thêm nguyên tắc, cổng hay thước đo; lõi hiện là `v0.3.1-draft`). v3.2, 2026-11-13 (v3.1 + bài học ca mẫu lát cắt Forest_Bloom vào mục 4; quy trình 13 bước **chưa đổi**, chờ duyệt [đề xuất v0.4](../plans/design/2026-11-12-logical-space-v0.4-prune-proposal.md)). v3.1, 2026-11-03 (v3.0 + bài học cuối phiên: mục 2B, mẹo Bước 0, bài học tích lũy). Khớp với lý thuyết lõi `2026-11-03-logical-space-v0.3-draft`.
+> **Phiên bản:** v3.11, 2026-12-15 (thêm bài học phiên giảng tích chập, thảo luận tuyến tính và bộ primitive Combolands vào mục 4. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.10, 2026-12-14 (thêm bài học ca Combolands, kiểm toán game có sẵn từ nguồn thứ cấp, vào mục 4: sổ khác biệt nguồn, giới hạn kích hoạt, thứ tự ngẫu nhiên trong lớp ưu tiên, sơn là hành động sửa dữ liệu luật, kiểm toán lớp biến sandbox thành game, bản xem HTML. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.9, 2026-12-10 (bổ sung bài học về bối cảnh cho người học mới, giá trị của khái niệm, nối ví dụ, phát theo yêu cầu và kiểm tra vận dụng vào mục 4). v3.8, 2026-12-10 (thêm bài học từ sổ học DSP vào mục 4). v3.7, 2026-12-10 (v3.6 + bài học ca không phải game đầu tiên, tri thức DSP, vào mục 4: hỏi mục đích, tri thức trước lớp người học sau, phép thử phủ chương, dẫn xuất và định lý, đọc PDF. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.6, 2026-11-28 (v3.5 + bài học phiên con mồi Sandworm, màn dài và bão theo pha vào mục 4: kế hoạch cho Gemini, thứ tự trong một tick, thân dạng chuỗi, dùng chung vật lý cho mọi thực thể. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.5, 2026-11-27 (v3.4 + mục 2D "chỉnh luật điều khiển trên bản chơi được" và bài học demo Driver Sandworm vào mục 4. Mục 2D cũng là **thực hành từ một ca**; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.4, 2026-11-26 (v3.3 + mục 2C "từ không gian logic sang việc phát triển" và bài học dựng rung 0, rung 1 Sandworm vào mục 4. Mục 2C là **thực hành từ một ca**, không phải nguyên tắc lý thuyết; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.3, 2026-11-26 (v3.2 + bài học ca Co-op Sandworm Survival vào mục 4; quy trình 13 bước **không đổi**, không thêm nguyên tắc, cổng hay thước đo; lõi hiện là `v0.3.1-draft`). v3.2, 2026-11-13 (v3.1 + bài học ca mẫu lát cắt Forest_Bloom vào mục 4; quy trình 13 bước **chưa đổi**, chờ duyệt [đề xuất v0.4](../plans/design/2026-11-12-logical-space-v0.4-prune-proposal.md)). v3.1, 2026-11-03 (v3.0 + bài học cuối phiên: mục 2B, mẹo Bước 0, bài học tích lũy). Khớp với lý thuyết lõi `2026-11-03-logical-space-v0.3-draft`.
 > **Đóng băng 2026-11-12:** không thêm nguyên tắc, thước đo, cổng hay loại catalog mới cho tới khi ca mẫu lát cắt Forest_Bloom báo cáo. Xem [plan](../plans/implement/2026-11-12-forest-bloom-slice-reference-case.md).
 > **Phạm vi:** Playbook cấp Base Theory (Universal Playbook áp dụng cho mọi game).
 > **Lý thuyết lõi:** [Logical-Space-Base-Theory.md](../../docs/theory/Logical-Space-Base-Theory.md) — định nghĩa, nguyên tắc L1–L17, thang basis (mục 4.1), danh mục I1–I6 và M1–M6, cổng P0–P7.
@@ -562,6 +562,39 @@ Nổi sinh trong mô phỏng và niềm vui của người chơi là **hai tuyê
 | Bản xem HTML theo mẫu có sẵn | **Đọc trang mẫu và sao nguyên CSS, thanh điều hướng, bộ timeline trước khi viết nội dung.** Liệt kê mọi mục của mẫu thành danh sách kiểm; ca này bỏ sót mục "từng không gian chi tiết" ở lần dựng đầu. Mỗi không gian cần một hoạt ảnh và một sơ đồ ba cột (ghi vào, basis, đọc ra) |
 | Kiểm tra bản HTML | **Phục vụ qua máy chủ cục bộ để kiểm bằng trình duyệt tự động,** vì công cụ chặn đường dẫn `file://`. Tua từng hoạt ảnh tới giữa, chụp màn hình, đọc lỗi console. Lỗi hay gặp: chữ tràn hộp, mũi tên cắt qua hộp, thuộc tính dùng `to` mà chưa `init`, lệnh `sed` thay chuỗi trúng cả văn bản khác |
 | Nhập artifact claude.ai | **Đọc rồi lưu nội dung vào thư mục nguồn.** Doc xuất Markdown dạng base64; ghi base64 ra tệp rồi giải mã và so số byte với kết quả xuất thay vì gõ lại văn bản |
+
+### Bài học từ phiên giảng tích chập, 2026-12-15
+
+| Tình huống | Cách làm rút ra |
+|-----------|-----------------|
+| Người học đọc xong bài mà vẫn chưa hiểu | **Mở bằng bài toán mà ý tưởng giải quyết.** Ví dụ tiếng vọng cho thấy cơ chế nhưng không cho thấy vì sao cần tích chập. Dựng tình huống người học muốn một điều và các cách hiển nhiên đều hỏng (muốn bài hát nghe như thu trong nhà thờ: tới đó hát, ghi mọi âm có thể, tự thêm tiếng vọng), rồi mới tới lối ra, cơ chế và tên gọi |
+| Ví dụ quá đối xứng | **Chọn số sao cho mỗi bộ phận của công thức lộ ra.** Trọng số [1, 1] che mất phép nhân tỷ lệ và phép lật. Trọng số [1, ½, ¼] làm cả hai hiện ra |
+| Đọc công thức tổng | **Nói rõ vai trò từng chỉ số.** `n` do người hỏi chọn và đứng yên, `k` là biến đếm đi qua quá khứ, `n − k` là tuổi. Công thức dễ bị đọc thành "nhân hai số lấy từ n và k". Hình cây thước trượt giải được chỗ này |
+| Chẩn đoán chỗ mù | **Mỗi lượt một câu hỏi dự đoán, cho người học chọn phần còn mờ.** Câu trả lời của họ chỉ ra bước tiếp theo tốt hơn việc giảng thêm |
+| Đổi ngữ cảnh ứng dụng | **Ứng dụng mới cần câu chuyện riêng.** Nhảy từ tiếng vọng sang đạo hàm làm mất mạch cho tới khi kể thành vị trí và vận tốc xe. Phân biệt `h` đo được (phòng) với `h` tự chọn để hỏi tín hiệu |
+| Người học tự khái quát | **Xác nhận rồi vạch đúng ranh giới.** "Tích lũy" rộng hơn tích chập: lãi suất đổi giữa năm vẫn tích lũy nhưng không có một dấu vân tay chung |
+
+### Bài học về tuyến tính và độ sâu tương tác, 2026-12-15
+
+| Tình huống | Cách làm rút ra |
+|-----------|-----------------|
+| Hỏi phép phân tích kiểu Fourier có dùng cho hệ phi tuyến không | **Tách mô tả đầy đủ khỏi dự đoán rẻ.** Một phép thử xung dự đoán mọi thứ chỉ khi hệ tuyến tính và bất biến. Hàm hữu hạn trên bit luôn khai triển được bằng Boolean Fourier, giá phải trả là số hạng. Không viện Gödel cho giới hạn này; game hữu hạn gặp vấn đề chi phí |
+| "Thêm basis là thành tuyến tính" | **Phi tuyến không mất đi mà chuyển vào cách mã hóa đặc trưng.** Số hạng tương tác chỉ có nghĩa khi đã nêu rõ bộ đặc trưng |
+| Đánh giá độ sâu | **Giả thuyết, chưa kiểm:** hỏi đặc trưng nào người chơi đọc được bằng mắt, đặc trưng nào phải chạy game mới biết. Ở Combolands là `targets` và `Mult` so với `runs` |
+
+### Bài học từ việc lập bộ primitive Combolands, 2026-12-15
+
+Thực hành từ một ca, kiểm trên giấy.
+
+| Tình huống | Cách làm rút ra |
+|-----------|-----------------|
+| Đề xuất bộ primitive | **Mỗi từ phải qua ba phép thử:** bỏ đi thì mất cơ chế, không ghép được từ từ khác, người chơi thấy và đoán được. Ca này nhóm thành Khi nào, Chọn gì, Làm gì, Giới hạn |
+| Kiểm bộ từ bằng sổ cơ chế | **Chưa đủ.** Sổ tóm tắt cho qua, nhưng 14 công trình khó nhất chỉ 2 cái vừa, lộ ra thiếu động từ sửa luật (`modify`). Thử trên các hàng nội dung khó nhất |
+| Sửa bộ từ cho vừa mẫu đã thử | **Việc vừa sau đó không phải bằng chứng.** Đóng băng bộ từ, viết luật trượt trước khi đọc mẫu mới, rút mẫu theo quy tắc máy móc |
+| Người chấm cũng là người đặt từ | **Từ quá rộng thì luôn đạt.** Phép thử chặt hơn là chương trình chạy được từng hàng chỉ từ từ và tham số, và đếm số loại tham số |
+| Phân loại "chỉ sửa dữ liệu" | **Nếu có thứ sửa dữ liệu thì phải gọi tên động từ sửa nó** |
+| Cần đọc trọn nguồn web | **Công cụ tóm tắt cắt trang dài.** Tải trang công khai vào thư mục rỗng, phân tích bằng `python -I`, và đối chiếu lại câu trích |
+| Để chủ dự án theo dõi và trả lời | **Bảng thảo luận ngay trong trang tổng quan:** bài toán, bộ chọn ví dụ, câu hỏi mở có mã và đề xuất, mục đã chốt. Chủ dự án trả lời theo mã |
 
 ---
 

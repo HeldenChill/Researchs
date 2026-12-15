@@ -15,7 +15,9 @@ Owner used English, caveman mode. First **non-game** case for the theory (core v
 
 ## 2026-12-15: Convolution walkthrough added
 
-The accepted echo lesson (h = [1, 1]) did not give full understanding: equal weights hid scaling and the flip. A predict-and-check dialogue worked: tails table with h = [1, ½, ¼], then `n` as the chosen "now", `k` as a walking counter and `n − k` as age. The owner's turning point: `n` stands still while `k` slides along a ruler; the formula had read as "multiply two numbers from n and k". The derivative example `[1, −1]` confused until told as a car's position and speed. The walkthrough is now a static section under the Convolution lesson in `study-overview.html`; the original lesson is unchanged. Uncommitted on `main`.
+The accepted echo lesson (h = [1, 1]) did not give full understanding: equal weights hid scaling and the flip. A predict-and-check dialogue worked: tails table with h = [1, ½, ¼], then `n` as the chosen "now", `k` as a walking counter and `n − k` as age. The owner's turning point: `n` stands still while `k` slides along a ruler; the formula had read as "multiply two numbers from n and k". The derivative example `[1, −1]` confused until told as a car's position and speed. The walkthrough is now a static section under the Convolution lesson in `study-overview.html`; the original lesson is unchanged. Committed as `20fd1b0` on `explore/combolands-primitives`.
+
+Later the same day: the owner said the echo example does not show **why** convolution is needed. Proposed opening, **not yet added** to the notebook: make a bedroom recording sound like a cathedral by recording one click there. The owner then asked about impulse responses of programs, Fourier limits and linearization; that discussion led to the Combolands primitive work in [the Combolands memory](2026-12-14-combolands-logical-space-session.md). Lessons are in playbook v3.11.
 
 ## Source
 

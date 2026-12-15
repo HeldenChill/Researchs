@@ -1,8 +1,8 @@
 # 08 — Primitives and interaction depth
 
-Date: 2026-12-15. Status: **paper discussion**. Nothing here is simulated or playtested. Section 1 was **approved by the owner on 2026-12-15 (CL-3, extended by CL-4)**; [03](03-basis-state-action-operators.md) is unchanged. It names the values inside the trigger, reach and effect fields that 03 already chose.
+Date: 2026-12-15. Status: **paper discussion**. Nothing here is simulated or playtested. Section 1 was **approved by the owner on 2026-12-15 (CL-3, extended by CL-4 and CL-5)**; [03](03-basis-state-action-operators.md) is unchanged. It names the values inside the trigger, reach and effect fields that 03 already chose.
 
-## 1. Primitives (CL-3, CL-4)
+## 1. Primitives (CL-3, CL-4, CL-5)
 
 A primitive is kept only if it passes three tests: removing it leaves some mechanic inexpressible, it cannot be composed from the others, and the player can see and predict it.
 
@@ -22,7 +22,7 @@ flowchart LR
 | When | `every N weeks` | timed, growth | CM-24, CM-32 |
 | When | `on signal` | another piece fired, removal, reroll, gold, activation | CM-24 |
 | Select | `reach` | adjacent, range, direction, global | CM-25, CM-28, CM-33 |
-| Select | `filter` | tags wanted | CM-29 |
+| Select | `filter` | tests any property of a target: tags, can be triggered, neighbours | CM-29 |
 | Select | `connect` | changes what counts as adjacent: rail, portal, linked houses | CM-26, CM-27 |
 | Do | `add` | to any counter | CM-30 |
 | Do | `boost` | Mult on a target | CM-35, CM-56 |
@@ -40,6 +40,7 @@ Parameters of a building row, not primitives:
 | `activatable` | whether others can trigger it | CM-23 |
 | `takes Mult` | whether `boost` applies | CM-38 |
 | `chance` or `random` | random direction or random result | CM-33, CM-54 |
+| depends on success | a `Do` runs only if the previous one succeeded | section 5 |
 | value source | a value read from the game or the signal, such as gold or the removed piece's rarity; a signal also names its sender | section 4 |
 | enclosure condition | Wall only: its `boost` applies to enclosed tiles | CM-37 |
 
@@ -113,3 +114,39 @@ The earlier draft said paint, perks and heirlooms "edit data" and so are not pri
 Status: PR-1 to PR-4 **approved by the owner on 2026-12-15 (CL-4)** and applied to section 1.
 
 The 14 buildings now fit on paper. That is not independent evidence, because the additions were chosen to fit them. The real test is the unread buildings (Arcane, Rogues) and a fresh sample that played no part in choosing the words.
+
+## 5. Held-out stress test
+
+### 5.1 Rule, written before reading the sample (2026-12-15)
+
+- **Words frozen** at CL-4: `cell`, `piece`, `counter`; `placed`, `every N weeks`, `on signal`; `reach`, `filter`, `connect`; `add`, `boost`, `change`, `activate`, `modify`; `cap`, `placement rule`.
+- **Sample:** every Arcane and Rogues building, plus every 5th remaining building in page order, after removing the 14 of section 4.
+- **Fail:** a building whose rule needs a word not on the list.
+- **Recorded separately:** a new kind of parameter; a rule too unclear to judge.
+- **Reading:** any fail means the word set is not closed.
+
+### 5.2 Result (2026-12-15, paper judgement by Claude)
+
+The page was downloaded whole, so Arcane and Rogues are now read. Sample: 31 rows (9 Arcane and Rogues, 22 by the every-5th rule). One sampled row, Tenement, is a step of the house upgrade table rather than a full building entry.
+
+| Outcome | Count | Rows |
+|---|---|---|
+| Needs a new word | **0** | none |
+| Needs a word's meaning widened | 1 | Outpost: target chosen by its neighbours, but `filter` was defined as tags |
+| Needs a new kind of parameter | 1 | Pirate Ship: the penalty applies only if the creation succeeded |
+| Judged from a fragment | 1 | Tenement |
+| Fits as written | 28 | all others |
+
+By the rule in 5.1 the word set did not fail. Two follow-ups were **approved by the owner on 2026-12-15 (CL-5)** and applied to section 1:
+
+- **PR-5:** `filter` tests any property of a target (tags, can be triggered, neighbours).
+- **PR-6:** a `Do` may depend on whether the previous one succeeded, as a parameter.
+
+How much this shows is limited:
+
+- The judge also wrote the words.
+- `modify` and "value source" are broad enough to absorb almost any rule, so passing is weak evidence. A stricter test is Pass 2: can a program run each row from words and parameters alone, and how many parameter kinds does that take?
+- 22 rows are about a fifth of the buildings left after section 4.
+
+Side finding for [04](04-gates.md) CQ-9: Enclave gives +0.2 Enchantment when built, so a building can raise the multiplier.
+

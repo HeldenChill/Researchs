@@ -911,7 +911,7 @@ flowchart LR
       <section class="panel" id="discuss">
         <h2>Discussion board: can a few words say every building?</h2>
         <p><strong>The problem.</strong> Combolands has 132 buildings. Nobody can hold 132 rules in their head, or check how they interact one by one. If a short list of words can spell every building, we can reason about the words. A building the words cannot spell shows a word we are missing.</p>
-        <p class="meta">Done: paper decomposition · words approved (CL-3, CL-4) · 72-mechanic check · 14 hardest buildings. Next: buildings not yet read. Not started: simulator (Pass 2).</p>
+        <p class="meta">Done: paper decomposition · words approved (CL-3, CL-4) · 72-mechanic check · 14 hardest buildings · held-out test of 31 rows. Pass 2 (simulator) in design. Not started: simulator (Pass 2).</p>
 
         <h3>1. Read a building as a sentence</h3>
         <p><strong>When</strong> something happens, <strong>select</strong> some targets, <strong>do</strong> something to them, within a <strong>limit</strong>. Pick a building: its words light up.</p>
@@ -933,7 +933,8 @@ flowchart LR
         <p>The first two can be seen. Runs cannot: there is no reach preview and no trigger order on screen. Pass 2 can measure how much score lives there.</p>
 
         <h3>3. Open for your answer</h3>
-        <p>Nothing waiting. Name a building you think the words cannot spell.</p>
+        <p><strong>Held-out test.</strong> Words frozen first, then 31 rows read that played no part in choosing them: 28 fit, none needed a new word, 1 needs a wider meaning, 1 a new setting, 1 is only a fragment. This is weak evidence: <code>modify</code> is broad and the judge wrote the words.</p>
+        <p>Nothing waiting on the words.</p>
 
         <h3>4. Settled</h3>
         <ul>
@@ -941,8 +942,9 @@ flowchart LR
           <li><strong>CL-2</strong> gameplay only, no market study.</li>
           <li><strong>CL-3</strong> the words above; <code>connect</code> and <code>boost</code> are separate; wall enclosure is a Wall setting.</li>
           <li><strong>CL-4</strong> add <code>modify</code>; a counter may live on one piece; <code>placement rule</code> replaces duplicate range; a value read from the game is a setting, not a word.</li>
+          <li><strong>CL-5</strong> <code>filter</code> may test any property of a target; "only if it succeeded" is a setting.</li>
         </ul>
-        <p class="meta">Source for building rules: <a href="https://deilru.com/combolands-buildings-guide/">deilru buildings guide</a>, about 121 of 132 entries read, not runtime-verified. Full record: <a href="08-primitives-and-interaction-depth.md">file 08</a>.</p>
+        <p class="meta">Source for building rules: <a href="https://deilru.com/combolands-buildings-guide/">deilru buildings guide</a>, whole page read for the held-out test, not runtime-verified. Full record: <a href="08-primitives-and-interaction-depth.md">file 08</a>.</p>
       </section>
     </main>
   </div>

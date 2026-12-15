@@ -20,18 +20,20 @@
 - Built by assembling scratch parts (body, detail generator, scenes); checked in Chrome through `python -m http.server 8791` (file:// is blocked for automation): 12 animations mount, 10 diagrams render, no console errors.
 - First build missed the per-space section; owner noticed. Lesson recorded in playbook.
 
-## State
-- All uncommitted on `explore/combolands`. Playbook bumped to v3.10 (Combolands lessons in section 4).
+## 2026-12-15: primitives, stress tests, board
+Full record in `docs/explorations/combolands-logical-space/08-primitives-and-interaction-depth.md`.
+- Word set after CL-3 to CL-5: `cell`, `piece`, `counter` (may live on a piece); `placed`, `every N weeks`, `on signal`; `reach`, `filter` (any target property), `connect`; `add`, `boost`, `change`, `activate`, `modify`; `cap`, `placement rule`. Value source and "depends on success" are parameters; wall enclosure is a Wall parameter.
+- Stress test 1: 14 hardest buildings, 2 fit CL-3 as is, which produced `modify` and CL-4. Stress test 2, words frozen first: 31 held-out rows, no new word, gave PR-5 and PR-6. Weak evidence: judge wrote the words, `modify` is broad.
+- Finding (hypothesis): depth sits in `runs` (chains), which the player cannot see; `targets` and `Mult` are readable.
+- Side finding: Enclave raises Enchantment, so CQ-9 is answered yes from S-5 (04-gates not yet edited).
+- Discussion board is the last section of the overview HTML (`#discuss`); owner asked for an intuitive page to track and discuss there.
 
-## 2026-12-15: primitives (CL-3)
-- Owner approved the primitive set in `docs/explorations/combolands-logical-space/08-primitives-and-interaction-depth.md`: When (placed, every N weeks, on signal), Select (reach, filter, connect), Do (add, boost, change, activate), Limit (cap, duplicate range); enclosure is a Wall parameter. Checked against CM-1 to CM-72, not the 132 buildings.
-- Finding: a count of interaction terms is meaningless without naming features; depth sits in `runs` (chains), which the player cannot see. Pass 2 extra test: score predicted without chains versus full sim.
-- Stress test on 14 hardest buildings (about 121 of 132 read): only Reservoir and Plot fit CL-3 as is. Owner approved all four fixes (CL-4): `modify` verb, counter on a piece, `placement rule`, value source as parameter. Next test: Arcane, Rogues and a held-out sample.
-- Discussion board added to the overview HTML (`#discuss`): owner tracks and answers by ID there.
-- Uncommitted on `main`.
+## State at end of 2026-12-15 session
+- Branch `explore/combolands-primitives`; commits `20fd1b0` (DSP notebook) and `88cc9e0` (Combolands through CL-4). Not pushed.
+- Stress test 2, CL-5, playbook v3.11 and memory updates committed after those on the owner's request. Not pushed.
 
 ## Next session
-1. Owner review of `00` and `05`.
-2. Decide Pass 2 (headless simulator for P5, P6: M6 best vs random cell, dominant engine).
-3. Decide and start the Forest_Bloom mapping: which Combolands game-layer elements (scarcity, quota, hand, rule editors) transfer to Forest_Bloom.
-4. Open questions CQ-1 to CQ-10.
+1. **Pass 2, waiting for one answer.** Brainstorming skill, first message sent. Question: what should the simulator answer first? A chain slice, Industrial plus Neutral, 27 buildings (recommended); B all 132; C encode words only. Claude's call: Node, `prototypes/combolands-sim/`. Then approaches, design doc, owner approval, writing-plans. No code written.
+2. Gate thresholds are already pre-registered in `04-gates.md`; add the chain-share test from file 08 section 3. CQ-2, CQ-7, CQ-8 are unknown, so results describe our reconstruction.
+3. Building rules source: https://deilru.com/combolands-buildings-guide/ (download again; the parsed copy was in a temporary folder).
+4. Owner review of `00` and `05`; Forest_Bloom mapping (own gate).
