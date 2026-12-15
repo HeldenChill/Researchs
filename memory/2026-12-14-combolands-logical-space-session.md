@@ -23,6 +23,13 @@
 ## State
 - All uncommitted on `explore/combolands`. Playbook bumped to v3.10 (Combolands lessons in section 4).
 
+## 2026-12-15: primitives (CL-3)
+- Owner approved the primitive set in `docs/explorations/combolands-logical-space/08-primitives-and-interaction-depth.md`: When (placed, every N weeks, on signal), Select (reach, filter, connect), Do (add, boost, change, activate), Limit (cap, duplicate range); enclosure is a Wall parameter. Checked against CM-1 to CM-72, not the 132 buildings.
+- Finding: a count of interaction terms is meaningless without naming features; depth sits in `runs` (chains), which the player cannot see. Pass 2 extra test: score predicted without chains versus full sim.
+- Stress test on 14 hardest buildings (about 121 of 132 read): only Reservoir and Plot fit CL-3 as is. Owner approved all four fixes (CL-4): `modify` verb, counter on a piece, `placement rule`, value source as parameter. Next test: Arcane, Rogues and a held-out sample.
+- Discussion board added to the overview HTML (`#discuss`): owner tracks and answers by ID there.
+- Uncommitted on `main`.
+
 ## Next session
 1. Owner review of `00` and `05`.
 2. Decide Pass 2 (headless simulator for P5, P6: M6 best vs random cell, dominant engine).

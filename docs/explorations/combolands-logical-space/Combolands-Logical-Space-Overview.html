@@ -112,6 +112,16 @@
     .gate { fill: var(--green-soft); }
     .portrait-label { font: 500 19px var(--display); fill: var(--ink); text-anchor: middle; }
     .portrait-value { font: 500 17px var(--mono); fill: var(--muted); text-anchor: middle; }
+    .pb-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; margin: 1rem 0; }
+    .pb-col { border: 2px solid var(--wall); padding: .6rem .7rem; background: var(--paper); }
+    .pb-col strong { display: block; font: 700 1.05rem var(--display); }
+    .pb-part, .pb-list button { display: inline-block; margin: .2rem .2rem 0 0; padding: .18rem .5rem; border: 1px solid var(--wall); background: var(--surface); color: var(--ink); font: .82rem var(--mono); }
+    .pb-part.on { background: var(--blue-soft); border: 2px solid var(--blue); font-weight: 500; }
+    .pb-list button { cursor: pointer; }
+    .pb-list button[data-fit="yes"] { border-left: 6px solid var(--green); }
+    .pb-list button[data-fit="no"] { border-left: 6px solid var(--amber); }
+    .pb-list button[aria-pressed="true"] { background: var(--blue-soft); outline: 2px solid var(--blue); }
+    @media (max-width: 820px) { .pb-row { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 820px) {
       .shell { display: block; }
       .rail { position: static; height: auto; padding: 1rem; border-right: 0; border-bottom: 2px solid var(--wall); }
@@ -202,6 +212,7 @@
         <a href="#evidence">Gates and evidence</a>
         <a href="#game">From sandbox to game</a>
         <a href="#sources">Source documents</a>
+        <a href="#discuss">Discussion board</a>
       </nav>
     </aside>
     <main>
@@ -893,7 +904,45 @@ flowchart LR
           <li><a href="04-gates.md">Gates P2 to P7</a></li>
           <li><a href="05-game-layer.md">Sandbox-to-game layer</a></li>
           <li><a href="07-ontology-check-and-lessons.md">Ontology check and lessons</a></li>
+          <li><a href="08-primitives-and-interaction-depth.md">Primitives, depth and stress test</a></li>
         </ul>
+      </section>
+
+      <section class="panel" id="discuss">
+        <h2>Discussion board: can a few words say every building?</h2>
+        <p><strong>The problem.</strong> Combolands has 132 buildings. Nobody can hold 132 rules in their head, or check how they interact one by one. If a short list of words can spell every building, we can reason about the words. A building the words cannot spell shows a word we are missing.</p>
+        <p class="meta">Done: paper decomposition · words approved (CL-3, CL-4) · 72-mechanic check · 14 hardest buildings. Next: buildings not yet read. Not started: simulator (Pass 2).</p>
+
+        <h3>1. Read a building as a sentence</h3>
+        <p><strong>When</strong> something happens, <strong>select</strong> some targets, <strong>do</strong> something to them, within a <strong>limit</strong>. Pick a building: its words light up.</p>
+        <div class="pb-list" id="pb-list" role="group" aria-label="Buildings"></div>
+        <p class="meta">Green edge: the first word set (CL-3) was enough. Amber edge: it needed the CL-4 additions. All fit now on paper, but the additions were chosen to fit these, so this does not prove the set is complete.</p>
+        <div class="pb-row" id="pb-words"></div>
+        <div class="callout" aria-live="polite"><p id="pb-story"></p></div>
+
+        <h3>2. Where the depth hides</h3>
+        <p>A Barracks near 3 rocks, +10 each. The numbers are an illustration.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Step</th><th scope="col">Score</th><th scope="col">How you learn it</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">3 targets × 10</th><td>30</td><td>Look around the building</td></tr>
+            <tr><th scope="row">Walled in, Mult ×4</th><td>120</td><td>Look at walls and bonuses</td></tr>
+            <tr><th scope="row">Triggered twice, 2 runs</th><td>240</td><td>Play out the whole queue</td></tr>
+          </tbody>
+        </table></div>
+        <p>The first two can be seen. Runs cannot: there is no reach preview and no trigger order on screen. Pass 2 can measure how much score lives there.</p>
+
+        <h3>3. Open for your answer</h3>
+        <p>Nothing waiting. Name a building you think the words cannot spell.</p>
+
+        <h3>4. Settled</h3>
+        <ul>
+          <li><strong>CL-1</strong> research documents in English.</li>
+          <li><strong>CL-2</strong> gameplay only, no market study.</li>
+          <li><strong>CL-3</strong> the words above; <code>connect</code> and <code>boost</code> are separate; wall enclosure is a Wall setting.</li>
+          <li><strong>CL-4</strong> add <code>modify</code>; a counter may live on one piece; <code>placement rule</code> replaces duplicate range; a value read from the game is a setting, not a word.</li>
+        </ul>
+        <p class="meta">Source for building rules: <a href="https://deilru.com/combolands-buildings-guide/">deilru buildings guide</a>, about 121 of 132 entries read, not runtime-verified. Full record: <a href="08-primitives-and-interaction-depth.md">file 08</a>.</p>
       </section>
     </main>
   </div>
@@ -994,6 +1043,62 @@ flowchart LR
       }, { threshold: 0.35 }).observe(box);
       show(0);
     });
+  </script>
+  <script>
+    (() => {
+      const words = {
+        When: ['placed', 'every N weeks', 'on signal'],
+        Select: ['reach', 'filter', 'connect'],
+        Do: ['add', 'boost', 'change', 'activate', 'modify'],
+        Limit: ['cap', 'placement rule'],
+      };
+      // [name, words used, fits approved set, story]
+      const items = [
+        ['Barracks', ['reach', 'filter', 'add'], true, 'Scores 10 for each rock in reach. The plainest sentence. Its When was not checked.'],
+        ['Reservoir', ['placement rule'], true, '"Condition: no Reservoir in your town." A duplicate range as wide as the map, which a placement rule covers.'],
+        ['Plot', ['on signal', 'reach', 'filter', 'add', 'change'], true, 'Next to water it scores and turns into a Hut. Stages are a chain of change.'],
+        ["Gardener's Cottage", ['reach', 'filter', 'change'], false, '"copies 1 adjacent Nature onto an empty tile in range 3". What gets created is read from the selected piece (PR-4).'],
+        ['Harvester', ['on signal', 'reach', 'activate'], false, 'Triggers a random neighbour, but not the one that set it off. The signal must say who sent it (PR-4).'],
+        ['Treasury', ['on signal', 'reach', 'activate'], false, 'Fires when gold is earned nearby and skips the source and other Treasuries. Needs signal details (PR-4).'],
+        ['Graveyard', ['on signal', 'reach', 'add', 'cap'], false, 'Reward rarity matches the removed neighbour. The value comes from the signal (PR-4).'],
+        ['Irrigation', ['connect', 'modify'], false, '"Other adjacent buildings count as Farm." It rewrites neighbours\' tags (PR-1).'],
+        ['Stable', ['reach', 'filter', 'modify'], false, 'Gives neighbours an extra range circle. It rewrites their reach (PR-1).'],
+        ['Blacksmith', ['every N weeks', 'modify'], false, '"its maximum wait drops by 1 week". It rewrites its own timer (PR-1).'],
+        ['Jeweller', ['reach', 'change', 'modify'], false, 'Removes a neighbour, then raises the sell value of your heirlooms (PR-1).'],
+        ['Granary', ['reach', 'change'], false, 'Sends grown buildings back to before they grew. Each piece must remember its stage and timer (PR-2).'],
+        ['Warehouse', ['on signal', 'add'], false, 'Stores score and releases it later. The memory sits on the piece (PR-2).'],
+        ['Temple Wing', ['placement rule'], false, 'Four wings placed in a fixed order and position (PR-3).'],
+        ['Vault', ['add', 'placement rule'], false, 'Scores your gold times 10 and may not touch any building (PR-3, PR-4).'],
+      ];
+      const list = document.getElementById('pb-list');
+      const grid = document.getElementById('pb-words');
+      const story = document.getElementById('pb-story');
+      function show(index) {
+        const [name, used, , text] = items[index];
+        [...list.children].forEach((b, i) => b.setAttribute('aria-pressed', i === index));
+        grid.replaceChildren(...Object.entries(words).map(([group, parts]) => {
+          const col = document.createElement('div');
+          col.className = 'pb-col';
+          col.append(Object.assign(document.createElement('strong'), { textContent: group }));
+          col.append(...parts.map(part => {
+            const on = used.includes(part);
+            const chip = Object.assign(document.createElement('span'), { textContent: part });
+            chip.className = 'pb-part' + (on ? ' on' : '');
+            chip.textContent = on ? '✓ ' + part : part;
+            return chip;
+          }));
+          return col;
+        }));
+        story.textContent = name + ': ' + text;
+      }
+      list.append(...items.map(([name, , fits], i) => {
+        const b = Object.assign(document.createElement('button'), { type: 'button', textContent: name });
+        b.dataset.fit = fits ? 'yes' : 'no';
+        b.onclick = () => show(i);
+        return b;
+      }));
+      show(0);
+    })();
   </script>
   <script>
     // Tiny timeline engine: every frame is a pure function of time, so the progress bar can seek.
