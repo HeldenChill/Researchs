@@ -1,0 +1,41 @@
+// The 12 Neutral buildings as data. Rules paraphrased from the guide.
+const self = { reach: 'self' };
+const row = (r) => ({ guild: 'Neutral', tier: 'standard', activatable: false, ...r });
+
+export const neutralRows = [
+  row({ name: 'Well', tags: ['Infrastructure', 'Irrigator'], noDuplicateRange: 4,
+    note: 'Adjacent Crops grow in 1 week. Inert in this slice: no Crops exist.', rules: [] }),
+  row({ name: 'Lamppost', tags: ['Infrastructure'],
+    note: 'Cuts the weeks until adjacent buildings trigger by 1 (stacks, never below 1).',
+    rules: [{ when: { kind: 'passive' }, select: { reach: 'adjacent' }, do: [{ word: 'modify', what: 'wait', by: -1 }] }] }),
+  row({ name: 'Wall', tags: ['Infrastructure', 'Fortification'], takesMult: false,
+    note: '+3 Mult to tiles enclosed by Walls (no diagonal connection).',
+    rules: [{ when: { kind: 'passive' }, select: { reach: 'enclosed' }, do: [{ word: 'boost', value: 3 }] }] }),
+  row({ name: 'Railway', tags: ['Infrastructure', 'Railway'], takesMult: false,
+    note: 'Adjacent tiles count as adjacent to every connected Railway. Built into the adjacent reach by the Railway tag.', rules: [] }),
+  row({ name: 'Plateau', tags: ['Infrastructure', 'Engineering'], takesMult: false, layer: 'base', placedOn: ['sand', 'ocean'], terrainOverride: 'ground', builtOver: true,
+    note: 'Counts as Ground. Can be built over.', rules: [] }),
+  row({ name: 'Plaza', tags: ['Infrastructure', 'Monument'], takesMult: false, exemptsDuplicateRange: true,
+    note: 'Adjacent buildings ignore the duplicate-range placement limit.', rules: [] }),
+  row({ name: 'Scaffolding', tags: ['Infrastructure', 'Engineering'], takesMult: false, layer: 'base', builtOver: true,
+    note: '+1 Mult to the building built on top. Can be built over.',
+    rules: [{ when: { kind: 'passive' }, select: { reach: 'here' }, do: [{ word: 'boost', value: 1 }] }] }),
+  row({ name: 'Sewer', tags: ['Infrastructure'],
+    note: 'When built, removes every adjacent building that is not Infrastructure.',
+    rules: [{ when: { kind: 'placed' }, select: { reach: 'adjacent', filter: { building: true, notTags: ['Infrastructure'] }, pick: 'all' }, do: [{ word: 'change', op: 'remove' }] }] }),
+  row({ name: 'Town Bell', tags: ['Infrastructure'],
+    note: '+1 range to adjacent buildings that have a range.',
+    rules: [{ when: { kind: 'passive' }, select: { reach: 'adjacent' }, do: [{ word: 'modify', what: 'range', by: 1 }] }] }),
+  row({ name: 'Way Station', tags: ['Infrastructure', 'Railway'],
+    note: 'Every 5 weeks activates 1 random adjacent building. Counts as Railway. Each Neutral building created beside it cuts its remaining wait by 1.',
+    rules: [
+      { when: { kind: 'every', n: 5 }, select: { reach: 'adjacent', filter: { canBeActivated: true }, pick: 1 }, do: [{ word: 'activate' }] },
+      { when: { kind: 'signal', event: 'created', reach: 'adjacent', filter: { guild: 'Neutral' } }, do: [{ word: 'modify', what: 'timer', by: -1, select: self }] },
+    ] }),
+  row({ name: 'Conduit', tags: ['Infrastructure', 'Arcane'], activatable: true, noDuplicateRange: 3,
+    note: 'When activated, activates up to 2 other buildings in range 3, never the one that set it off.',
+    rules: [{ when: { kind: 'signal', event: 'activated' }, select: { reach: 'range', range: 3, filter: { canBeActivated: true }, pick: 2, excludeSource: true }, do: [{ word: 'activate' }] }] }),
+  row({ name: 'Post Office', tags: ['Infrastructure'],
+    note: 'When the building directly below runs, activates the building directly above. Assumption CQ-11: any run of the building below.',
+    rules: [{ when: { kind: 'signal', event: 'ran', reach: 'direction', direction: 'below' }, select: { reach: 'direction', direction: 'above', filter: { canBeActivated: true } }, do: [{ word: 'activate' }] }] }),
+];

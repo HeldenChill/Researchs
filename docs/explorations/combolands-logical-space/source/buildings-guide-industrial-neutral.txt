@@ -1,0 +1,187 @@
+SOURCE EXCERPT (not our words). deilru Combolands Buildings Guide, https://deilru.com/combolands-buildings-guide/, downloaded 2026-12-15.
+Contains: Industrial table, Neutral table, Common Rules section. Text converted from HTML; table cells appear as lines.
+
+=== INDUSTRIAL ===
+Industrial: 15 Buildings
+ | 
+ | Building | Effect, when it appears, unlock
+ | 
+Nitrary
+Common
+Farm | Every 2 weeks, removes 1 random Nature or Resource in range 3, +50 for each one removed
+From the start, Lv0
+Placed on: Sand. No duplicate in range 3
+ | 
+Stockpile
+Common | When built, +10 for each empty Sand or Ground tile in range 2
+From the start, Lv0
+No duplicate in range 2
+ | 
+Outpost
+Common
+Residence, Fortification | Every 4 weeks, triggers 1 random adjacent building whose only neighbor among its surrounding 8 tiles is the Outpost. Outpost itself isn’t triggered by other buildings
+After the 1st, Lv0. Can’t be triggered
+Placed on: Ground, Sand
+ | 
+Quarry
+Common
+Engineering | Every 3 weeks, creates 1 Rocks on a random tile in range 2
+After the 1st, Lv0
+Placed on: Sand. No duplicate in range 2
+ | 
+Lumberyard
+Common
+Woodworking | Every 4 weeks, creates 1 Lumber on a random adjacent tile. Can only be built adjacent to Forest
+After the 2nd, Lv0
+ | 
+Mine
+Common
+Engineering | Every 4 weeks, creates 1 Ore on a random adjacent tile. Can only be built adjacent to Rocks
+After the 2nd, Lv0
+Placed on: Sand
+ | 
+Tool Shed
+Common
+Provisioner | Each time a Resource is created in range 4, +10 for each Engineering, Woodworking or Resource in range 4
+After the 2nd, Lv0
+Placed on: Ground, Sand. No duplicate in range 4
+ | 
+Sawmill
+Uncommon
+Woodworking | Every 3 weeks, triggers up to 1 Engineering or Manufacturer in range 3. Each time it removes an adjacent Lumber at the end of a week, it gets 1 more target (stacks)
+After the 2nd, Lv0
+No duplicate in range 3
+ | 
+Smelter
+Uncommon
+Engineering | Every 3 weeks, +40. At the end of each week, removes up to 1 adjacent Ore (Gold Ore too) and gains +1 Mult (stacks)
+After the 2nd, Lv0
+Placed on: Ground, Sand
+ | 
+Workshop
+Rare
+Training | Each time a Resource is removed in range 4, 1 gold
+After the 2nd, Lv0
+No duplicate in range 4
+ | 
+Blacksmith
+Rare
+Engineering, Manufacturer | Every 8 weeks, +80 for each Manufacturer or Training in range 4. At the end of each week, removes up to 1 adjacent Ore (Gold Ore too), and its maximum wait drops by 1 week (stacks; never below 1 week)
+After the 2nd, Lv2
+Placed on: Ground, Sand. No duplicate in range 4
+ | 
+Carpenter
+Uncommon
+Woodworking, Manufacturer | Every 4 weeks, +20 for each Woodworking or Ship in range 2. At the end of each week, removes up to 1 adjacent Lumber and gains +1 range (stacks)
+After the 2nd, Lv4
+Placed on: Ground, Sand. No duplicate in range 2
+ | 
+Slums
+Uncommon
+Residence | Every week, once for each connected group of Slums, 30% chance to create another Slums on 1 random tile adjacent to the group. Both the connection and Slums’ own adjacency use only the 4 tiles above, below, left and right, not diagonals. Up to 2 per placement
+After the 2nd, Lv6. Can’t be triggered
+ | 
+Depot
+Rare
+Trader | Each time a Resource is created in range 5, removes it and creates a copy adjacent to the Depot (only when there’s a spot to place it)
+After the 2nd, Lv8. Can’t be triggered
+No duplicate in range 5
+ | 
+Factory
+Masterwork
+Manufacturer, Engineering | Every 7 weeks, opens 1 random pack for free. Can only be built where 5 or more Industrial buildings are adjacent. Max once per week
+After the 2nd, Lv10
+
+=== NEUTRAL ===
+Neutral (Shared Slot): 12 Buildings
+ | 
+ | Building | Effect, when it appears, unlock
+ | 
+Well
+Common
+Infrastructure, Irrigator | Adjacent Crops grow in 1 week instead of the usual number of weeks. Its range as an Irrigator is 4
+After the 1st, Lv0. Can’t be triggered
+No duplicate in range 4
+ | 
+Lamppost
+Uncommon
+Infrastructure | Cuts the weeks until adjacent buildings trigger by 1
+After the 1st, Lv0. Can’t be triggered
+Placed on: Ground, Sand
+ | 
+Wall
+Uncommon
+Infrastructure, Fortification | +3 Mult to tiles enclosed by Walls (doesn’t connect diagonally). Up to 6 per placement
+After the 2nd, Lv0. Can’t be triggered
+ | 
+Railway
+Rare
+Infrastructure | Adjacent tiles count as adjacent to every connected Railway (doesn’t connect diagonally). Up to 4 per placement
+After the 2nd, Lv0. Can’t be triggered
+ | 
+Plateau
+Rare
+Infrastructure, Engineering | Counts as Ground. Can be built over. Up to 5 per placement
+After the 2nd, Lv0. Can’t be triggered
+Placed on: Sand, Shoreline, Ocean
+ | 
+Plaza
+Masterwork
+Infrastructure, Monument | Adjacent buildings aren’t subject to the placement limit from range
+After the 2nd, Lv0. Can’t be triggered
+ | 
+Scaffolding
+Uncommon
+Infrastructure, Engineering | +1 Mult to the building built on top of it. Can be built over
+After the 2nd, Lv0. Can’t be triggered
+ | 
+Sewer
+Uncommon
+Infrastructure | When built, removes every adjacent building that isn’t Infrastructure
+After the 2nd, Lv0. Can’t be triggered
+ | 
+Town Bell
+Uncommon
+Infrastructure | +1 range to adjacent buildings (only those that have a range)
+After the 2nd, Lv0. Can’t be triggered
+ | 
+Way Station
+Masterwork
+Infrastructure | Every 5 weeks, triggers 1 random adjacent building. Also counts as Railway. Each time a Neutral building is created adjacent to it, its wait drops by 1 week
+After the 2nd, Lv0. Can’t be triggered
+ | 
+Conduit
+Rare
+Infrastructure, Arcane | When it triggers, triggers up to 2 other buildings in range 3. The building that set it off and Conduit itself aren’t targeted
+After the 2nd, Lv0
+Placed on: Ground, Sand. No duplicate in range 3
+ | 
+Post Office
+Masterwork
+Infrastructure | When the tile directly below it triggers, triggers the tile directly above it
+After the 2nd, Lv0. Can’t be triggered
+
+=== COMMON RULES ===
+Common Rules
+Mult: Added on top of 1, so Wall’s +3 makes ×4. Apiary, Hunting Lodge, Forester and some other buildings with the Nature category do take a Mult
+Buildings that don’t take a Mult: The 10 the game creates (Forest, Flowers, Herbs, Berry Bush, Empty Bush, Fish, Lumber, Ore, Gold Ore and Rocks), plus these from the tables: Irrigation, Reservoir, Railway, Campfire, Wall, Palisade, Plaza, Kelp Field, Plateau, Canal, the 4 Temple wings and Obelisk
+Tiles in a range: The count excludes the building’s own tile | 
+ | Range | Tiles | Range | Tiles
+ | 2 | 20 | 6 | 136
+ | 3 | 36 | 7 | 176
+ | 4 | 60 | 8 | 220
+ | 5 | 96 | | 
+Counting: Effects like “for each Husbandry” count the buildings in range one by one. A building with 2 of the categories is still counted only once within one effect. A building doesn’t count itself. Only Trading Post counts itself as 1 name
+Adjacent: The 8 surrounding tiles (diagonals included). For Slums, adjacent means the 4 tiles above, below, left and right. Railway’s adjacency is also 8 tiles, but the extension to connected Railways starts from the tiles above, below, left and right. Connections for Wall, Palisade, Railway, Irrigation and Quay (marked “doesn’t connect diagonally”), and for Slums and Town Hall, use only up, down, left and right
+Triggering: When another building triggers a building, that building’s effect happens once. Every-N-weeks buildings fire without waiting, and when-built buildings fire even after they’ve been placed. Brewery’s 50% and Fountain’s 10% rolls still apply. Buildings set not to accept triggers, and Picker’s Hut and Depot, which have no trigger type, are marked “Can’t be triggered” in the tables
+Trigger candidates: Buildings that trigger a random adjacent building leave out themselves and the building that set them off (the trigger source, or the building that was created, changed, earned gold or was removed). By default, effects fire up to 10 times per week, even for buildings where no limit is written
+“Creates on a random tile” effects: Apothecary, Lumberyard, Mine, Quarry, Forester, Fish Farm, Ocean Shrine and Corrupted Mine prefer an empty tile of the set terrain, and if there isn’t one, create on a tile that can be overwritten. Rocks can’t be overwritten. Ocean Shrine’s 5 and Corrupted Mine’s 3 each go on a different tile
+Buildings that compete for the same thing: Smelter and Blacksmith (adjacent Ore), Sawmill and Carpenter (adjacent Lumber), Woodcutter and buildings that count Forest, Nitrary and buildings that count or use Nature and Resource (Rocks, Ore, Gold Ore and Lumber included), and Fish Farm and Seaweed Farm, which counts empty Ocean. Which one acts first depends on the end-of-week processing order (“End-of-Week Trigger Order” in Buildings Not Triggering, Negative Score, What Wall Does)
+Every N weeks: Many of these buildings also fire once at the end of the week they’re placed. The ones that don’t are Sawmill, Ballista, Nomad’s Wagon, Vault, and Sunflower Field, which starts counting once it has grown
+Placement limit from range: A building with a range can’t be placed if the same building is within its range. For example, a Picker’s Hut can’t be placed if another Picker’s Hut is in its range. The limit doesn’t apply in these cases:
+Adjacent to a Plaza
+While you have that guild’s Lv0 heirloom, for the next 5 buildings of that guild you build. The heirlooms are Plow for Agricultural, Fishing Net for Maritime, Mortar and Pestle for Frontier, Legion Flag for Martial, Guild Seal for Commercial, Building Codes for Civic, and Gearwheel for Industrial
+Sunflower Field and Apiary while you have the heirloom Bouquet
+While you have the heirloom Nesting Dolls, you can place a building on top of a building of the same type
+Ground and Sand: Buildings that can go on only one of Ground or Sand can go on both with the heirloom Fertilizer
+Stacking waits and ranges: Even when Lamppost and Lighthouse shorten the maximum wait, it never goes below 1 week. Way Station cuts the weeks currently remaining, separately from that floor. Lamppost, Town Bell and Campfire stack once for each one adjacent. Lighthouse stacks once for each Lighthouse in your town, as long as the Ship is inside the range of any one of them. The weekly stacking effects of Smelter, Carpenter, Blacksmith and Sawmill grow by the number of materials removed. By default, Smelter, Carpenter and Blacksmith remove up to 1 per week, and Sawmill up to its stacked number of targets

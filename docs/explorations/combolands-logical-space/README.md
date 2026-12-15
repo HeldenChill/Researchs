@@ -15,7 +15,8 @@ Status 2026-12-14: Pass 1 drafted. P2 to P4 checked on paper; P5 to P7 PENDING (
 | [07 Ontology check and lessons](07-ontology-check-and-lessons.md) | 9 traps, hazards H-1 to H-6, lesson proposals LP-1 to LP-5 | Drafted |
 | [08 Primitives and interaction depth](08-primitives-and-interaction-depth.md) | Primitives (CL-3), coverage check, interaction depth finding, one extra Pass 2 test, stress test on 14 buildings | CL-3 to CL-5 approved |
 | [Visual overview](Combolands-Logical-Space-Overview.html) | Animated HTML overview in the Forest_Bloom overview style | Built |
-| [source/](source/) | Imported claude.ai artifacts (S-1, S-2) | Imported |
+| [source/](source/) | Imported claude.ai artifacts (S-1, S-2), and the Industrial and Neutral rule excerpt of the deilru guide (2026-12-15) | Imported |
+| [Pass 2 simulator](../../../prototypes/combolands-sim/) | Node simulator of the 27 Industrial and Neutral buildings; [design](../../../.cursor/plans/design/2026-12-15-combolands-sim.md), [plan](../../../.cursor/plans/implement/2026-12-15-combolands-sim.md) | Built, 83 tests green; sweep not finished (too slow, see memory) |
 
 There is no file 06: the market study was cut (CL-2).
 
@@ -26,9 +27,15 @@ There is no file 06: the market study was cut (CL-2).
 | CL-3 | 2026-12-15 | Primitive set in [08](08-primitives-and-interaction-depth.md): `connect` and `boost` separate, enclosure is a Wall parameter |
 | CL-4 | 2026-12-15 | Add `modify`; a counter may live on a piece; `duplicate range` widens to `placement rule`; value source is a parameter |
 | CL-5 | 2026-12-15 | `filter` tests any target property; depending on success is a parameter |
+| CL-6 | 2026-12-15 | Pass 2 scope A (Industrial plus Neutral, 27 buildings), buildings as data rows over the CL-5 words; chain share bar 30%, claim depth in chains only if the activate share alone clears it. Sample size: 10 seeds then 25, not the registered 200 (proposal, owner agreed to run 10 first) |
+| CL-7 | 2026-12-15 | Cap rule in the simulator: every run that is not refused counts toward the cap, zero-score runs included (fixes a two-Depot endless loop). `countsWhenZero` no longer has an effect |
+| CL-8 | 2026-12-15 | Pass 3 scope: all of Combolands (132 buildings, 15 councillors, paints, perks, heirlooms, potions). Goal: cover with the fewest primitives, then reduce |
+| CL-9 | 2026-12-15 | Covered = row written in words, passes `validateRow`, no `custom`, no unknown kind; every new word gets one program-run sample test (pick C) |
+| CL-10 | 2026-12-15 | Pass 3 approach 1: data rows in the simulator format, guild by guild, word approvals in one batch per guild |
+| CL-11 | 2026-12-15 | Depth, I6 (best versus random) and sweeps set aside: "best" may not be best enough, needs research first |
 | Approach | 2026-12-14 | Paper decomposition now; simulation is Pass 2 |
 
-Open questions: CQ-1 to CQ-8 in [03](03-basis-state-action-operators.md) section 8; CQ-9 (can an item raise the enchantment multiplier?) and CQ-10 (Ghost and Rainbow paint on one building) in [04](04-gates.md).
+Open questions: CQ-1 to CQ-8 in [03](03-basis-state-action-operators.md) section 8; CQ-11 (Post Office: which event of the building below counts, 2026-12-15); CQ-9 (can an item raise the enchantment multiplier?) and CQ-10 (Ghost and Rainbow paint on one building) in [04](04-gates.md).
 
 Next gates, each needs owner approval: Pass 2 headless simulator for P5 and P6; mapping Combolands' game layer onto Forest_Bloom.
 

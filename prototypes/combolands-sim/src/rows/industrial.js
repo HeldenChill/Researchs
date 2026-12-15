@@ -1,0 +1,70 @@
+// The 15 Industrial buildings as data. Rules paraphrased from the guide (source/buildings-guide-industrial-neutral.txt).
+const add = (value, extra = {}) => ({ word: 'add', value, ...extra });
+const every = (n, extra = {}) => ({ kind: 'every', n, ...extra });
+const self = { reach: 'self' };
+const ore = { kind: ['Ore', 'GoldOre'] };
+const row = (r) => ({ guild: 'Industrial', tier: 'standard', ...r });
+
+export const industrialRows = [
+  row({ name: 'Nitrary', tags: ['Farm'], placedOn: ['sand'], noDuplicateRange: 3,
+    note: 'Every 2 weeks removes 1 random Nature or Resource in range 3, +50 per removal.',
+    rules: [{ when: every(2), select: { reach: 'range', range: 3, filter: { tags: ['Nature', 'Resource'] }, pick: 1 }, do: [{ word: 'change', op: 'remove' }, add(50, { per: 'removed' })] }] }),
+  row({ name: 'Stockpile', tags: [], noDuplicateRange: 2,
+    note: 'When built, +10 per empty Sand or Ground tile in range 2.',
+    rules: [{ when: { kind: 'placed' }, select: { reach: 'range', range: 2, filter: { tileEmpty: true }, pick: 'all' }, do: [add(10, { per: 'target' })] }] }),
+  row({ name: 'Outpost', tags: ['Residence', 'Fortification'], activatable: false,
+    note: 'Every 4 weeks activates 1 random adjacent building whose only neighbour is the Outpost.',
+    rules: [{ when: every(4), select: { reach: 'adjacent', filter: { neighbours: { only: 'self' }, canBeActivated: true }, pick: 1 }, do: [{ word: 'activate' }] }] }),
+  row({ name: 'Quarry', tags: ['Engineering'], placedOn: ['sand'], noDuplicateRange: 2,
+    note: 'Every 3 weeks creates 1 Rocks on a random tile in range 2, empty tile first.',
+    rules: [{ when: every(3), select: { reach: 'range', range: 2, filter: { tileOrOverwritable: true }, pick: 1, preferEmpty: true }, do: [{ word: 'change', op: 'create', kind: 'Rocks' }] }] }),
+  row({ name: 'Lumberyard', tags: ['Woodworking'], tier: 'latest',
+    needs: [{ adjacent: { filter: { kind: 'Forest' }, min: 1 } }],
+    note: 'Every 4 weeks creates 1 Lumber on a random adjacent tile. Only built next to Forest.',
+    rules: [{ when: every(4), select: { reach: 'adjacent', filter: { tileOrOverwritable: true }, pick: 1, preferEmpty: true }, do: [{ word: 'change', op: 'create', kind: 'Lumber' }] }] }),
+  row({ name: 'Mine', tags: ['Engineering'], tier: 'latest', placedOn: ['sand'],
+    needs: [{ adjacent: { filter: { kind: 'Rocks' }, min: 1 } }],
+    note: 'Every 4 weeks creates 1 Ore on a random adjacent tile. Only built next to Rocks.',
+    rules: [{ when: every(4), select: { reach: 'adjacent', filter: { tileOrOverwritable: true }, pick: 1, preferEmpty: true }, do: [{ word: 'change', op: 'create', kind: 'Ore' }] }] }),
+  row({ name: 'Tool Shed', tags: ['Provisioner'], noDuplicateRange: 4,
+    note: 'Each time a Resource is created in range 4, +10 per Engineering, Woodworking or Resource in range 4.',
+    rules: [{ when: { kind: 'signal', event: 'created', range: 4, filter: { tags: ['Resource'] } }, select: { reach: 'range', range: 4, filter: { tags: ['Engineering', 'Woodworking', 'Resource'] }, pick: 'all' }, do: [add(10, { per: 'target' })] }] }),
+  row({ name: 'Sawmill', tags: ['Woodworking'], tier: 'earliest', noDuplicateRange: 3,
+    note: 'Every 3 weeks activates up to 1 Engineering or Manufacturer in range 3 (not on its placement week). Each week it removes 1 adjacent Lumber and gains 1 more target.',
+    rules: [
+      { when: every(3, { alsoOnPlaceWeek: false }), select: { reach: 'range', range: 3, filter: { tags: ['Engineering', 'Manufacturer'], canBeActivated: true }, pick: 1, growsWith: 'targets' }, do: [{ word: 'activate' }] },
+      { when: every(1), select: { reach: 'adjacent', filter: { kind: 'Lumber' }, pick: 1 }, do: [{ word: 'change', op: 'remove' }, { word: 'modify', what: 'targets', by: 1, select: self, onlyIfPrevious: true }] },
+    ] }),
+  row({ name: 'Smelter', tags: ['Engineering'], tier: 'earliest',
+    note: 'Every 3 weeks +40. Each week removes up to 1 adjacent Ore and gains +1 Mult (stacks).',
+    rules: [
+      { when: every(3), do: [add(40)] },
+      { when: every(1), select: { reach: 'adjacent', filter: ore, pick: 1 }, do: [{ word: 'change', op: 'remove' }, { word: 'boost', value: 1, select: self, onlyIfPrevious: true }] },
+    ] }),
+  row({ name: 'Workshop', tags: ['Training'], noDuplicateRange: 4,
+    note: 'Each time a Resource is removed in range 4, 1 gold.',
+    rules: [{ when: { kind: 'signal', event: 'removed', range: 4, filter: { tags: ['Resource'] } }, do: [add(1, { to: 'gold' })] }] }),
+  row({ name: 'Blacksmith', tags: ['Engineering', 'Manufacturer'], tier: 'earliest', noDuplicateRange: 4,
+    note: 'Every 8 weeks +80 per Manufacturer or Training in range 4. Each week removes up to 1 adjacent Ore and its wait drops by 1 (stacks, never below 1).',
+    rules: [
+      { when: every(8), select: { reach: 'range', range: 4, filter: { tags: ['Manufacturer', 'Training'] }, pick: 'all' }, do: [add(80, { per: 'target' })] },
+      { when: every(1), select: { reach: 'adjacent', filter: ore, pick: 1 }, do: [{ word: 'change', op: 'remove' }, { word: 'modify', what: 'wait', by: -1, select: self, onlyIfPrevious: true }] },
+    ] }),
+  row({ name: 'Carpenter', tags: ['Woodworking', 'Manufacturer'], tier: 'earliest', noDuplicateRange: 2,
+    note: 'Every 4 weeks +20 per Woodworking or Ship in range 2. Each week removes up to 1 adjacent Lumber and gains +1 range (stacks).',
+    rules: [
+      { when: every(4), select: { reach: 'range', range: 2, filter: { tags: ['Woodworking', 'Ship'] }, pick: 'all' }, do: [add(20, { per: 'target' })] },
+      { when: every(1), select: { reach: 'adjacent', filter: { kind: 'Lumber' }, pick: 1 }, do: [{ word: 'change', op: 'remove' }, { word: 'modify', what: 'range', by: 1, select: self, onlyIfPrevious: true }] },
+    ] }),
+  row({ name: 'Slums', tags: ['Residence'], activatable: false,
+    note: 'Every week, once per orthogonally connected group, 30% chance to create another Slums next to the group. Outside the words: see custom.js.',
+    rules: [{ when: every(1), do: [{ word: 'custom', name: 'slumsSpread' }] }] }),
+  row({ name: 'Depot', tags: ['Trader'], activatable: false, noDuplicateRange: 5,
+    note: 'Each time a Resource is created in range 5, removes it and creates a copy next to the Depot (only if there is a free tile).',
+    rules: [{ when: { kind: 'signal', event: 'created', range: 5, filter: { tags: ['Resource'] } }, select: { reach: 'event' },
+      do: [{ word: 'change', op: 'create', kind: 'event', select: { reach: 'adjacent', filter: { tileEmpty: true }, pick: 1 } }, { word: 'change', op: 'remove', onlyIfPrevious: true }] }] }),
+  row({ name: 'Factory', tags: ['Manufacturer', 'Engineering'], tier: 'earliest', cap: 1,
+    needs: [{ adjacent: { filter: { guild: 'Industrial' }, min: 5 } }],
+    note: 'Every 7 weeks opens 1 random pack for free. Only built where 5 or more Industrial buildings are adjacent. Max once per week.',
+    rules: [{ when: every(7), do: [add(1, { to: 'packs' })] }] }),
+];
