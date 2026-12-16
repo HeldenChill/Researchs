@@ -15,6 +15,8 @@ Design: `.cursor/plans/design/2026-12-16-forest-bloom-word-game.md`. Plan: `.cur
 | 05-hand-play.md | 3 seasons played by hand | approved (G3) |
 | 06-word-expansion-1.md | Predator (Strangler Fig, blight), rhythm (Yew, mature), soil (Alder): 14 to 17 words | approved (FBG-12) |
 | 07-sim-results.md | Phase 2 simulator: 20-seed sweeps, natural Vitality curve, knobs, findings | waiting on owner (FBG-13) |
+| 08-breeding-modes.md | Breeding experiment: hand, graft, sprout, grove, bank compared | waiting on owner |
+| ForestBloom-Word-Game-Explainer.html | Animated explainer of the whole game and the breeding modes (source `prototypes/forestbloom-explainer`) | built |
 
 ## Phase 1 result
 

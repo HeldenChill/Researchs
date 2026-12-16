@@ -27,3 +27,6 @@ FBG-12: word expansion 1 approved (Strangler Fig, Yew, Alder; FBW-15 target age,
 
 ## Update: FBG-13 built
 No caps (caller-once natural stop), 80 seasons 12x12, planner bot (1-year lookahead, ~2 min/run). 27 tests. Planner year-4 median 2132 vs greedy 728; year 20 close (4841 vs 4265). Linden breeding floods stall 4 of 12 runs (no seedling cap); best runs mix Yew/Fig/Rowan (up to 43590). Blight median 50. Owner questions: breeding brake, targets base. Results 07 section 7.
+
+## Update 2026-12-17: breeding experiment and explainer
+Draw fix (3 fresh presets a season, seedlings on top) multiplied year-20 median ~10x. 5 breeding modes compared (08): hand best median but gamble, graft and bank steadiest, sprout explodes into blight, grove weakest; forest ends with 2 to 8 trees, levels die with trees. Open: breeding as how a line outlives its trees. Explainer `docs/explorations/forest-bloom-word-game/ForestBloom-Word-Game-Explainer.html` (source prototypes/forestbloom-explainer, Fraunces + Atkinson, verb colours shared with Combolands explainer).

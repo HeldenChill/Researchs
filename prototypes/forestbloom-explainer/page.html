@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forest_Bloom: a forest written in 17 words</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Tag colours name the kind of tree; verb colours are shared with the Combolands explainer. */
+:root {
+  --paper: #E5E9DF; --panel: #F2F4EE; --ink: #2A2B24; --muted: #555A4E; --line: #C5CCBD;
+  --broadleaf: #4F7F33; --conifer: #2C5A4E; --flowering: #B8507F; --deadwood: #7D6A55; --blight: #6A4A78;
+  --when: #6C4BB5; --select: #157A6E;
+  --add: #C25E0A; --change: #B23A48; --boost: #2A63C9; --modify: #B0307E; --activate: #9A7400;
+  --display: "Fraunces", Georgia, serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.62 var(--body); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.05; margin: 0 0 .45em; font-variation-settings: "SOFT" 100; }
+h1 { font-size: clamp(2.8rem, 6.5vw, 5.4rem); font-weight: 900; letter-spacing: -.02em; max-width: 13ch; }
+h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); font-weight: 700; }
+h3 { font-size: 1.3rem; font-weight: 700; }
+p, li { max-width: 66ch; }
+code { font-family: var(--mono); font-size: .86em; }
+a { color: var(--ink); text-underline-offset: 3px; }
+
+main { max-width: 1180px; margin: 0 auto; padding: 0 22px 90px; }
+section { padding-top: 84px; }
+.lead { font-size: 1.3rem; line-height: 1.5; max-width: 50ch; }
+.muted { color: var(--muted); }
+
+/* Hero: the forest itself is the first thing you see. */
+.hero { display: grid; gap: 30px; padding-top: 56px; }
+.hero-text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 48px; align-items: end; }
+.hero-text h1 { margin: 0; }
+@media (max-width: 900px) { .hero-text { grid-template-columns: 1fr; } }
+.hero nav { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 22px; font-size: .95rem; }
+
+/* Animation frame */
+.mc { margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+.mc-canvas canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.mc-bar { display: flex; gap: 12px; align-items: center; padding: 8px 14px; background: var(--panel); border-top: 1px solid var(--line); }
+.mc-bar button { font: 700 .9rem var(--body); padding: 6px 14px; border-radius: 999px; border: 0; background: var(--ink); color: #fff; cursor: pointer; min-width: 76px; }
+.mc-bar input { flex: 1; accent-color: var(--broadleaf); }
+figcaption { padding: 10px 16px 14px; font-size: .95rem; color: var(--muted); background: var(--panel); }
+
+/* Two-column text blocks */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; }
+@media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+
+table { border-collapse: collapse; width: 100%; font-size: .96rem; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--body); font-weight: 700; color: var(--muted); }
+td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.scroll { overflow-x: auto; }
+
+/* Word chips: colour = kind of word */
+.words { display: grid; grid-template-columns: max-content 1fr; gap: 10px 22px; align-items: baseline; margin-top: 18px; }
+.words dt { font-weight: 700; color: var(--muted); }
+.words dd { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.w { display: inline-block; padding: 3px 12px; border-radius: 999px; color: #fff; font-weight: 700; font-size: .92rem; }
+.w.when { background: var(--when); } .w.sel { background: var(--select); } .w.set { background: var(--muted); }
+.w.add { background: var(--add); } .w.boost { background: var(--boost); } .w.change { background: var(--change); }
+.w.activate { background: var(--activate); } .w.modify { background: var(--modify); }
+.w.new { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+
+/* Tree list: each tree marked by its tag colour */
+.trees { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 4px 28px; }
+.trees li { padding: 12px 0 12px 22px; border-bottom: 1px solid var(--line); position: relative; max-width: none; }
+.trees li::before { content: ""; position: absolute; left: 0; top: 19px; width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+.trees b { font-family: var(--display); font-size: 1.15rem; }
+
+/* Season order: a real sequence, so it is numbered */
+.order { counter-reset: s; list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 2px; }
+.order li { counter-increment: s; display: grid; grid-template-columns: 2.4em 1fr; gap: 6px; padding: 9px 0; border-bottom: 1px solid var(--line); max-width: 74ch; }
+.order li::before { content: counter(s); font-family: var(--display); font-weight: 900; font-size: 1.35rem; color: var(--broadleaf); line-height: 1.2; }
+
+/* Breeding mode tabs */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 14px; }
+.tabs button { font: 700 1rem var(--body); padding: 8px 18px; border-radius: 999px; border: 2px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
+.mode { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 28px; align-items: start; }
+@media (max-width: 900px) { .mode { grid-template-columns: 1fr; } }
+.mode-text h3 { margin-top: 0; }
+
+.open { border-left: 4px solid var(--flowering); padding: 6px 0 6px 18px; margin-top: 26px; }
+footer { margin-top: 60px; font-size: .9rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+
+<section class="hero" aria-labelledby="title">
+  <div class="hero-text">
+    <h1 id="title">A forest written in 17 words</h1>
+    <div>
+    <p class="lead">Forest_Bloom now plays like Combolands: plant one tree a season, watch the trees set each other off, and grow Vitality. The difference is the trees. None is hand-made: each one is a short sentence built from a small set of words, and new trees are born on the board.</p>
+    <nav aria-label="Sections"><a href="#from">From Combolands</a><a href="#words">The words</a><a href="#trees">The trees</a><a href="#season">A season</a><a href="#death">Life and death</a><a href="#breeding">Breeding</a><a href="#modes">Breeding modes</a><a href="#found">What the simulator found</a></nav>
+    </div>
+  </div>
+  <figure class="mc" data-scene="season" data-label="Season 1 of the paper hand-play: a Birch is planted, Oak fires twice for 240 Vitality, Linden makes a seedling, an old Birch becomes a snag.">
+    <div class="mc-canvas"></div>
+    <div class="mc-bar"><button type="button" data-play>Play</button><input type="range" min="0" value="0" data-scrub aria-label="Scrub the season animation"></div>
+    <figcaption>Season 1 of the hand-played game, with its real numbers. The simulator reproduces it exactly: 240, then 480, then 700.</figcaption>
+  </figure>
+</section>
+
+<section id="from" aria-labelledby="h-from">
+  <h2 id="h-from">What came from Combolands, and what is new</h2>
+  <div class="split">
+    <div>
+      <h3>Kept</h3>
+      <ul>
+        <li>The five verbs and nothing else: <span class="w add">add</span> <span class="w boost">boost</span> <span class="w change">change</span> <span class="w activate">activate</span> <span class="w modify">modify</span>.</li>
+        <li>Every rule has the same shape: something happens, the rule picks what it acts on, then it acts.</li>
+        <li>How you play: a small hand, one placement per turn, chains of trees setting each other off, a score that only rises.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>New</h3>
+      <ul>
+        <li>Trees are not written one by one. A tree is a genome: a few slots, each filled with a word. Named trees are just preset fillings.</li>
+        <li>Trees age and die. A dead tree leaves a snag that blocks its cell.</li>
+        <li>Trees breed. A child takes each part from one parent, so new trees appear that nobody designed.</li>
+        <li>Vitality replaces score. The old Forest_Bloom simulation (water, nutrient and toxin fields) was an experiment; its ideas became trees and words.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="words" aria-labelledby="h-words">
+  <h2 id="h-words">The 17 words</h2>
+  <p>A word joins only if a tree cannot be written without it, and only if it passes three tests: it is needed, it cannot be built from other words, and a player can see what it does. Combolands needed 56 words; the forest has 17. Outlined words came with the second pass (predator, rhythm, soil).</p>
+  <dl class="words">
+    <dt>Do</dt><dd><span class="w add">add</span><span class="w boost">boost</span><span class="w change">change</span><span class="w activate">activate</span><span class="w modify">modify</span></dd>
+    <dt>When</dt><dd><span class="w when">every N seasons</span><span class="w when">always</span><span class="w new">mature after M</span></dd>
+    <dt>Where</dt><dd><span class="w sel">range r</span><span class="w sel">roots</span></dd>
+    <dt>Which</dt><dd><span class="w sel">tags</span><span class="w sel">pick N</span></dd>
+    <dt>Settings</dt><dd><span class="w set">create child</span><span class="w set">remove</span><span class="w set">timer</span><span class="w new">target age</span><span class="w new">to soil</span></dd>
+  </dl>
+  <p class="muted">Not words, on purpose: <i>adjacent</i> is just range 1; a death signal is covered by Rowan clearing snags every season; tag names such as broadleaf are values of the word <i>tags</i>.</p>
+  <figure class="mc" data-scene="sentence" data-label="The four slots of a rule, filled to make Oak, Willow, Linden and Strangler Fig.">
+    <div class="mc-canvas"></div>
+    <div class="mc-bar"><button type="button" data-play>Play</button><input type="range" min="0" value="0" data-scrub aria-label="Scrub the sentence animation"></div>
+    <figcaption>Same four slots, different words, different trees.</figcaption>
+  </figure>
+</section>
+
+<section id="trees" aria-labelledby="h-trees">
+  <h2 id="h-trees">The nine trees</h2>
+  <p>Six came from the first pass; each has one verb as its main act. Three came from the second pass. The dot shows a tree's tag colour.</p>
+  <ul class="trees">
+    <li style="--c: var(--broadleaf)"><b>Oak</b>, feeder. Every 2 seasons, adds 10 for each broadleaf tree next to it. Lives 12 seasons.</li>
+    <li style="--c: var(--broadleaf)"><b>Birch</b>, multiplier. Always boosts its neighbours by ×0.5. Lives only 4.</li>
+    <li style="--c: var(--broadleaf)"><b>Aspen</b>, relay. Every 3 seasons, wakes every tree joined to it by roots.</li>
+    <li style="--c: var(--flowering)"><b>Linden</b>, pollinator. Every 2 seasons, pairs with a flowering tree within 2 and makes a child.</li>
+    <li style="--c: var(--flowering)"><b>Rowan</b>, decomposer. Every season, clears snags next to it, +20 each.</li>
+    <li style="--c: var(--broadleaf)"><b>Willow</b>, shaper. Always makes its neighbours fire one season sooner.</li>
+    <li style="--c: var(--broadleaf)"><b>Strangler Fig</b>, predator. Every 2 seasons, kills a broadleaf neighbour and scores 10 × its age.</li>
+    <li style="--c: var(--conifer)"><b>Yew</b>, slow giant. Silent for 4 seasons, then every season +15 for each tree within 2.</li>
+    <li style="--c: var(--broadleaf)"><b>Alder</b>, soil maker. Every 2 seasons, enriches the soil under its neighbours: +0.25 multiplier per soil.</li>
+  </ul>
+</section>
+
+<section id="season" aria-labelledby="h-season">
+  <h2 id="h-season">What happens in one season</h2>
+  <ol class="order">
+    <li><span><b>Draw.</b> You get 3 fresh trees from the pool. Seedlings you kept stay on top of them.</span></li>
+    <li><span><b>Plant.</b> One tree on any empty cell. A snag cell is not empty.</span></li>
+    <li><span><b>Count down.</b> Every timed tree counts down; trees at zero fire, oldest first.</span></li>
+    <li><span><b>Chain.</b> Firing trees add, boost, change, wake or reshape others. A tree answers each caller only once a season, so every chain ends on its own.</span></li>
+    <li><span><b>Age.</b> Every tree grows one season older. At its lifespan it becomes a snag.</span></li>
+    <li><span><b>Blight spreads.</b> Blight takes living neighbours that share its tag.</span></li>
+    <li><span><b>Births settle.</b> What a birth becomes depends on the breeding mode (below).</span></li>
+  </ol>
+</section>
+
+<section id="death" aria-labelledby="h-death">
+  <h2 id="h-death">Life, death and the predator</h2>
+  <p>Death is part of the board. A tree that dies of age leaves a snag; Rowan turns snags into Vitality. Strangler Fig kills on purpose, and the age of its victim decides everything: an old tree pays big and leaves a clean snag, a young one pays little and leaves blight.</p>
+  <figure class="mc" data-scene="kill" data-label="Strangler Fig kills an old Oak for 100 and a clean snag, then a young Oak for 20 and blight that spreads through a broadleaf family; a conifer Yew survives.">
+    <div class="mc-canvas"></div>
+    <div class="mc-bar"><button type="button" data-play>Play</button><input type="range" min="0" value="0" data-scrub aria-label="Scrub the predator animation"></div>
+    <figcaption>Right kill, wrong kill. Mixing tags (broadleaf next to conifer) is the only wall blight cannot cross.</figcaption>
+  </figure>
+</section>
+
+<section id="breeding" aria-labelledby="h-breeding">
+  <h2 id="h-breeding">How a child is made</h2>
+  <p>Breeding uses no new verb: a Linden's rule is <span class="w change">change: create child</span>. The child has six parts. A coin picks which parent gives each whole part. If the parts do not fit (a boost with a timer, say), the child takes the timing of the parent its action came from. One time in ten a mutation moves a part one step, for example range 2 to range 3. It never invents a word.</p>
+  <figure class="mc" data-scene="child" data-label="Linden and Rowan's parts side by side; a coin moves each part into the child; a check and a mutation follow.">
+    <div class="mc-canvas"></div>
+    <div class="mc-bar"><button type="button" data-play>Play</button><input type="range" min="0" value="0" data-scrub aria-label="Scrub the child animation"></div>
+    <figcaption>The first child of the hand-played game: a Rowan-like tree with Linden's timing and reach.</figcaption>
+  </figure>
+</section>
+
+<section id="modes" aria-labelledby="h-modes">
+  <h2 id="h-modes">Breeding modes: what should a birth become?</h2>
+  <p>Without limits, a forest of breeders makes four or five children a season. As hand cards they piled up and, under the old draw rule, blocked fresh trees, and the score froze. You asked for breeding to be a signature mechanic instead, so five versions were tried, each on 8 games of 80 seasons with the planning bot.</p>
+  <div class="tabs" id="mode-tabs" role="tablist" aria-label="Breeding modes">
+    <button type="button" role="tab" data-key="hand">Hand</button>
+    <button type="button" role="tab" data-key="graft">Graft</button>
+    <button type="button" role="tab" data-key="sprout">Sprout</button>
+    <button type="button" role="tab" data-key="grove">Grove</button>
+    <button type="button" role="tab" data-key="bank">Bank</button>
+  </div>
+  <div class="mode">
+    <figure class="mc" id="mode-host" data-label="The selected breeding mode acted out on a small board.">
+      <div class="mc-canvas"></div>
+      <div class="mc-bar"><button type="button" data-play>Play</button><input type="range" min="0" value="0" data-scrub aria-label="Scrub the breeding mode animation"></div>
+    </figure>
+    <div class="mode-text" aria-live="polite">
+      <div data-mode-text="hand"><h3>Hand</h3><p>The child is a card. You plant it later with your one placement.</p><p class="muted">Best median at year 20 (56,223) but the widest spread: 2,773 to 73,188.</p></div>
+      <div data-mode-text="graft" hidden><h3>Graft</h3><p>The child merges into the parent that scores, else the partner. That tree gains a level: +0.5 multiplier each.</p><p class="muted">Steady: worst game 14,468. Levels die with their tree.</p></div>
+      <div data-mode-text="sprout" hidden><h3>Sprout</h3><p>The child roots itself next to its parent and acts after 2 seasons. No free cell, no child.</p><p class="muted">81 births and 73 blight snags a game: families stand together and fall together.</p></div>
+      <div data-mode-text="grove" hidden><h3>Grove</h3><p>Sprout, plus four trees sharing a tag in a 2 × 2 square fuse into one tree with 3 levels.</p><p class="muted">Weakest: 18,133. Fusing throws away three scoring trees.</p></div>
+      <div data-mode-text="bank" hidden><h3>Bank</h3><p>Each birth is a seed in a store. Hazel, a test tree, scores 0.2 × seeds for each neighbour.</p><p class="muted">Fastest start (4,150 at year 4) and steadiest (worst 17,883), partly because Hazel is an extra tree.</p></div>
+    </div>
+  </div>
+  <div class="scroll">
+  <table>
+    <caption class="muted" style="text-align:left; padding-bottom:8px">Medians over 8 games each. Vitality at year 4 and year 20; living trees left at the end.</caption>
+    <thead><tr><th scope="col">Mode</th><th scope="col">Year 4</th><th scope="col">Year 20</th><th scope="col">Worst / best</th><th scope="col">Births</th><th scope="col">Blight snags</th><th scope="col">Trees at end</th></tr></thead>
+    <tbody>
+      <tr><td>Hand</td><td class="n">1,118</td><td class="n">56,223</td><td class="n">2,773 / 73,188</td><td class="n">22</td><td class="n">33</td><td class="n">2</td></tr>
+      <tr><td>Graft</td><td class="n">1,615</td><td class="n">37,915</td><td class="n">14,468 / 81,133</td><td class="n">25</td><td class="n">29</td><td class="n">6</td></tr>
+      <tr><td>Sprout</td><td class="n">1,735</td><td class="n">29,380</td><td class="n">7,515 / 76,668</td><td class="n">81</td><td class="n">73</td><td class="n">5</td></tr>
+      <tr><td>Grove</td><td class="n">1,393</td><td class="n">18,133</td><td class="n">7,508 / 29,603</td><td class="n">22</td><td class="n">46</td><td class="n">7</td></tr>
+      <tr><td>Bank</td><td class="n">4,150</td><td class="n">38,026</td><td class="n">17,883 / 67,940</td><td class="n">10</td><td class="n">27</td><td class="n">8</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="found" aria-labelledby="h-found">
+  <h2 id="h-found">What the simulator found</h2>
+  <div class="split">
+    <div>
+      <ul>
+        <li><b>The draw fix mattered most.</b> Three fresh trees every season, seedlings on top, raised the year-20 median from 4,841 to 56,223.</li>
+        <li><b>The planning bot plays far better early.</b> It looks one year ahead and avoids most blight traps: 2,133 against 728 at year 4.</li>
+        <li><b>Chains end on their own.</b> With no fire cap, the "answer each caller once" rule stopped every loop; the typical longest chain was 35 to 52 fires a game.</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li><b>The forest does not grow.</b> After 80 plantings, only 2 to 8 trees are alive. Lifespans, blight and kills keep it turning over.</li>
+        <li><b>Nothing a line builds survives its trees.</b> Levels, families and groves vanish with death.</li>
+        <li><b>Blight is the real threat.</b> 27 to 73 blight snags a game, in every mode.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="open">
+    <h3>Open question for you</h3>
+    <p>The last two findings point at one idea: breeding could be how a line outlives its trees, and so how the forest grows over 20 years. A sprouted child could keep its parent's levels, or banked seeds could regrow a dead tree. Which mode feels closest to your forest, and what would you change in it?</p>
+  </div>
+  <footer>Built from <code>docs/explorations/forest-bloom-word-game/</code> 01 to 08 and the simulator in <code>prototypes/forestbloom-sim</code>. Animation source: <code>prototypes/forestbloom-explainer</code> (Motion Canvas 3.17.2, rebuilt with <code>node build.mjs</code>). Nothing here is playtested; the simulator shows the rules run together, not that the game is fun.</footer>
+</section>
+</main>
+<script>/*__BUNDLE__*/</script>
+</body>
+</html>
