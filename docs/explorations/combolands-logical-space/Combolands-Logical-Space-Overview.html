@@ -911,7 +911,7 @@ flowchart LR
       <section class="panel" id="discuss">
         <h2>Discussion board: can a few words say every building?</h2>
         <p><strong>The problem.</strong> Combolands has 132 buildings. Nobody can hold 132 rules in their head, or check how they interact one by one. If a short list of words can spell every building, we can reason about the words. A building the words cannot spell shows a word we are missing.</p>
-        <p class="meta">Done: paper decomposition · words approved (CL-3, CL-4) · 72-mechanic check · 14 hardest buildings · held-out test of 31 rows. Pass 2 (simulator) in design. Not started: simulator (Pass 2).</p>
+        <p class="meta">Done: paper decomposition · words approved (CL-3, CL-4) · 72-mechanic check · 14 hardest buildings · held-out test of 31 rows · Pass 2 simulator · Pass 3 all 132 buildings, councillors and modifiers run from words (CL-12 to CL-17, 78 words) · reduce phase 78 to 56 words, built and committed (CL-18 to CL-24). Open: RD-2, owner review.</p>
 
         <h3>1. Read a building as a sentence</h3>
         <p><strong>When</strong> something happens, <strong>select</strong> some targets, <strong>do</strong> something to them, within a <strong>limit</strong>. Pick a building: its words light up.</p>
@@ -1016,7 +1016,7 @@ flowchart LR
             <tr><th scope="row">CL-24</th><td>Other</td><td>rarity and coveredBy filter dropped; bySource and byMove become <code>cause</code></td><td>59 to 56</td></tr>
           </tbody>
         </table></div>
-        <p class="meta">Done: RD-1 stage B built, behaviour unchanged. Open: RD-3 commit, waiting on the owner. RD-2 the 20 kept added words may still fold later (for example <code>minVotes</code> if <code>if</code> gains a counter test).</p>
+        <p class="meta">Done: RD-1 stage B built, behaviour unchanged · RD-3 committed 2026-12-16 on branch explore/combolands-reduce (2d39987), not pushed. Open: RD-2 the 20 kept added words may still fold later (for example <code>minVotes</code> if <code>if</code> gains a counter test).</p>
 
         <h3>4. Settled</h3>
         <ul>
