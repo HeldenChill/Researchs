@@ -61,7 +61,9 @@ export function fire(state, tree, i, queue) {
         if (step.to === 'soil') cell.soil += amount;
         else state.vitality += amount * multiplier(state, tree);
       } else if (step.verb === 'activate') {
-        if (target && target !== tree && target.alive && target.fires < state.cfg.fireCap && target.genome.rules.some((r) => r.when.every)) toQueue.push(target);
+        if (target && target !== tree && target.alive && target.fires < state.cfg.fireCap) {
+          target.genome.rules.forEach((r, j) => { if (r.when.every && !(r.when.mature > target.age)) toQueue.push({ tree: target, i: j }); });
+        }
       } else if (step.verb === 'change' && step.op === 'remove') {
         if (cell.tree) killTree(state, cell.tree, 'removed');
         else cell.snag = null;
@@ -70,7 +72,7 @@ export function fire(state, tree, i, queue) {
       }
     }
   }
-  toQueue.sort((a, b) => a.order - b.order);
+  toQueue.sort((a, b) => a.tree.order - b.tree.order);
   queue.push(...toQueue);
   tree.fires++;
   state.log.push({ season: state.season, tree: tree.genome.name, id: tree.id, fire: tree.fires,
