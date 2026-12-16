@@ -15,6 +15,7 @@ Status 2026-12-14: Pass 1 drafted. P2 to P4 checked on paper; P5 to P7 PENDING (
 | [07 Ontology check and lessons](07-ontology-check-and-lessons.md) | 9 traps, hazards H-1 to H-6, lesson proposals LP-1 to LP-5 | Drafted |
 | [08 Primitives and interaction depth](08-primitives-and-interaction-depth.md) | Primitives (CL-3), coverage check, interaction depth finding, one extra Pass 2 test, stress test on 14 buildings | CL-3 to CL-5 approved |
 | [Visual overview](Combolands-Logical-Space-Overview.html) | Animated HTML overview in the Forest_Bloom overview style | Built |
+| [Pass 3 explainer](Combolands-Pass3-Primitives-Explainer.html) | Pass 3 words, five verbs, 9 objects built from words, registry and coverage; live Motion Canvas animations (source `prototypes/combolands-explainer`) | Built 2026-12-16 |
 | [source/](source/) | Imported claude.ai artifacts (S-1, S-2), and the Industrial and Neutral rule excerpt of the deilru guide (2026-12-15) | Imported |
 | [Pass 2 simulator](../../../prototypes/combolands-sim/) | Node simulator of the 27 Industrial and Neutral buildings; [design](../../../.cursor/plans/design/2026-12-15-combolands-sim.md), [plan](../../../.cursor/plans/implement/2026-12-15-combolands-sim.md) | Built, 83 tests green; sweep not finished (too slow, see memory) |
 

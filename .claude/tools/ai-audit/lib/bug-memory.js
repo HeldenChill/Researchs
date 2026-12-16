@@ -155,6 +155,7 @@ function scanText(text, source) {
       continue;
     }
 
+    if (!trimmed) continue;
     if (!trimmed.startsWith('|')) {
       inLedgerTable = false;
       inHistoryTable = false;

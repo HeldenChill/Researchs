@@ -1,5 +1,6 @@
 ---
-description: Bug records use an indexed domain memory collection; audit reports use a project-owned audit catalog; shared sync delivers policy and tools only
+name: bug-memory-and-audits
+description: Use when filing, searching or updating a bug record, or writing or cataloguing an audit report
 ---
 # Rule: Bug Memory and Audit Organization
 

@@ -8,7 +8,7 @@
 ```mermaid
 flowchart LR
     Root[Root project orientation] --> Rules[Relevant policy bodies]
-    Prompt[Claude prompt] --> Hook[Compact domain hubs]
+    Prompt[Claude session start] --> Hook[Compact domain hubs]
     Hook --> Index[Search canonical registry]
     Index --> Memory[Read matching memory]
     Rules --> Work[Authorized work]
@@ -23,8 +23,8 @@ Work inline unless the user explicitly requests delegation. This procedure does 
 2. **Keep policy concise.** Keep rules that constrain decisions in `.claude/rules/`. Move detailed explanations to project docs, durable facts to indexed memories, and repeatable recipes to a playbook. Preserve the policy and a reachable pointer before removing duplicate prose. A `paths:` rule can be conditional; not every rule body is always loaded in every client.
 3. **Use one memory registry.** Keep a two-column `## Memory index` in `.cursor/memory/mem-arch-assemblies-canonical.md`, with Project registrations inside `LOCAL-MEMORY-INDEX`. Use a few `HUB:` entry rows. The current hook emits hubs and a lookup instruction, not the full index. Verify every important hub fits its 3,000-character budget; do not place essential routing after the first non-fitting row.
 4. **Keep root registries generated.** Preserve project orientation outside `GENERATED:REGISTRY` boundaries. Update the owning rule's `description:` when its summary misses essential policy, then regenerate. Do not replace the registry with a hand-maintained conditional-rule table.
-5. **Respect ownership.** Universal changes belong in shared source; package rules/hooks/tools/skills belong in package `AI~/` source and require versioned adoption; Project rules/values/memories belong in the project. Do not slim generated outputs by hand. Settings are generated from shared base plus installed package fragments.
-6. **Review before pulling.** Resolve required packages first. Preview sync, review every retirement/generated change and warning, then apply only approved scope. Preserve customized retired content before deliberate migration. Shared pull is not transactional: retirements precede package discovery.
+5. **Respect ownership.** Universal changes belong in shared source; package rules/hooks/tools/skills belong in package `AI~/` source and require versioned adoption; Project rules/values/memories belong in the project. Do not slim generated outputs by hand. The settings hooks key is generated from shared base plus installed package fragments; existing project keys outside hooks are preserved.
+6. **Review before pulling.** Resolve required packages first. Preview sync, review every retirement/generated change and warning, then apply only approved scope. Preserve customized retired content before deliberate migration. Shared pull is not transactional. Package discovery gates retirement; unresolved packages skip retirement and package/settings generation, while manifest copies and root-adapter generation still run.
 7. **Verify reachability, not only size.** Compare load snapshots/policy anchors, run the index checker, check relevant literal skill/playbook paths and rerun WhatIf. Smaller context is acceptable only if important knowledge and policy remain reachable. Record evidence and scoped commits.
 
 ## Read-only checks from target project root

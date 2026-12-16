@@ -17,13 +17,22 @@ function readText(p) {
 
 function toSlash(s) { return String(s).replace(/\\/g, '/'); }
 
+// Memory index path: project.config.json MEMORY_MASTER_INDEX if it is a safe relative path, else the default.
+function indexRel(root) {
+  try {
+    const v = JSON.parse(fs.readFileSync(path.join(root, 'project.config.json'), 'utf8').replace(/^﻿/, '')).MEMORY_MASTER_INDEX;
+    if (typeof v === 'string' && v && !path.isAbsolute(v) && !/^[\\/]/.test(v) && !v.includes('..')) return toSlash(v);
+  } catch { /* missing or invalid config */ }
+  return INDEX_REL;
+}
+
 function re(pattern) {
   if (pattern.startsWith('(?i)')) return new RegExp(pattern.slice(4), 'i');
   return new RegExp(pattern);
 }
 
 function parseRegistry(root) {
-  const text = readText(path.join(root, INDEX_REL));
+  const text = readText(path.join(root, indexRel(root)));
   if (text == null) return null;
   const s = text.indexOf(BEGIN);
   const e = text.indexOf(END);
@@ -89,6 +98,6 @@ function linkSources(root) {
 }
 
 module.exports = {
-  INDEX_REL, LEDGER_REL, readText, toSlash, re, parseRegistry,
+  INDEX_REL, LEDGER_REL, readText, toSlash, re, indexRel, parseRegistry,
   listMemoryFiles, extractLinks, ledgerIds, linkSources,
 };

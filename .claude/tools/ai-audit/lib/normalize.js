@@ -46,6 +46,44 @@ function fromCodex(text) {
   return { events, answer };
 }
 
+const GEMINI_TOOL = {
+  read_file: ['Read', 'file_path', 'Path'],
+  run_command: ['Bash', 'command', 'CommandLine'],
+  write_file: ['Write', 'file_path', 'Path'],
+  edit_file: ['Edit', 'file_path', 'Path'],
+};
+
+function fromGemini(text) {
+  const events = [];
+  let answer = '';
+  let errors = 0;
+  for (const o of lines(text)) {
+    if (o.type === 'PLANNER_RESPONSE') {
+      if (Array.isArray(o.tool_calls)) {
+        for (const tc of o.tool_calls) {
+          const mapping = GEMINI_TOOL[tc.name];
+          if (mapping) {
+            const [normName, targetKey, sourceKey] = mapping;
+            const val = tc.args ? tc.args[sourceKey] : '';
+            events.push({ kind: 'tool', name: normName, input: { [targetKey]: val || '' } });
+          } else {
+            events.push({ kind: 'tool', name: tc.name, input: {} });
+          }
+        }
+      }
+      if (typeof o.content === 'string') {
+        events.push({ kind: 'text', text: o.content });
+        answer = o.content;
+      }
+    } else if (o.type === 'GENERIC') {
+      if (o.status === 'ERROR') {
+        errors++;
+      }
+    }
+  }
+  return { events, answer, errors };
+}
+
 function toolPath(e) {
   if (!e || e.kind !== 'tool') return '';
   const p = e.input.file_path || e.input.path || e.input.notebook_path || '';
@@ -59,4 +97,4 @@ function isRead(e, rx) {
   return false;
 }
 
-module.exports = { fromClaude, fromCodex, isRead, toolPath };
+module.exports = { fromClaude, fromCodex, fromGemini, isRead, toolPath, GEMINI_TOOL };

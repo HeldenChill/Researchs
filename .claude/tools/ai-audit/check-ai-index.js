@@ -8,14 +8,14 @@ const lib = require('./lib/index');
 const bugs = require('./lib/bug-memory');
 const audits = require('./lib/audit-catalog');
 
-const SELF = path.basename(lib.INDEX_REL);
-
 function check(root) {
   const findings = [];
   const add = (kind, detail) => findings.push({ kind, detail });
 
   const reg = lib.parseRegistry(root);
-  if (reg && reg.missingSentinels) add('indexSentinelsMissing', lib.INDEX_REL);
+  const rel = lib.indexRel(root);
+  const SELF = path.posix.basename(rel);
+  if (reg && reg.missingSentinels) add('indexSentinelsMissing', rel);
   if (reg && !reg.missingSentinels) {
     const set = new Set(reg.rows);
     for (const f of lib.listMemoryFiles(root)) {

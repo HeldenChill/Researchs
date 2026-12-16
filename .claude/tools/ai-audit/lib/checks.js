@@ -82,7 +82,7 @@ const HANDLERS = {
     const missing = changedMatching(ctx, '^\\.cursor/memory/.*\\.md$')
       .map((p) => path.posix.basename(p))
       .filter((f) => {
-        if (f === path.posix.basename(lib.INDEX_REL)) return false;
+        if (f === path.posix.basename(lib.indexRel(ctx.root))) return false;
         if (f === path.posix.basename(lib.LEDGER_REL)) return false;
         if (declaredByHub.has(f)) return false;
         if (rows.has(f)) return false;

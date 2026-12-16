@@ -15,3 +15,8 @@ ehthumbs.db
 .superpowers/
 .correction-verification/
 .claude/settings.local.json
+/.claude/skills/gemini-executor-workflow
+/.claude/skills/bug-memory-and-audits
+/.claude/skills/animation-basics
+/.claude/skills/motion-canvas
+/.claude/skills/motion-canvas-agent

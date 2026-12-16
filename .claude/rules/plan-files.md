@@ -1,5 +1,6 @@
 ---
 description: Write specs to `.cursor/plans/design/` and step-by-step plans to `.cursor/plans/implement/` as `YYYY-MM-DD-<name>.md`, never to `docs/superpowers/` or the default Claude plans folder
+core: true
 ---
 # Rule: Plan Files
 

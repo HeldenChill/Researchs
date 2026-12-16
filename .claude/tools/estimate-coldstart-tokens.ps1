@@ -28,7 +28,7 @@ function Read-FileTokens([string]$path, [string]$label) {
 
 # Derive the Claude auto-memory project slug from the project root path.
 # Claude Code format: lowercase drive letter + "--" + rest of path with "\" -> "-", casing preserved.
-# e.g. "G:\Unity\Project\Foo" -> "g--Unity-Project-Foo"
+# e.g. drive G plus \Unity\Project\Foo -> "g--Unity-Project-Foo"
 function Get-MemorySlug([string]$path) {
     # Normalise to backslashes, strip trailing separator
     $path = $path.TrimEnd('\', '/')
@@ -55,7 +55,7 @@ if (Test-Path $rulesDir) {
     }
 }
 
-# --- Hooks (loaded on every UserPromptSubmit) ---
+# --- Hooks (files under .claude/hooks; the memory hook runs once at SessionStart) ---
 $hooksDir = "$ProjectRoot\.claude\hooks"
 if (Test-Path $hooksDir) {
     Get-ChildItem "$hooksDir\*" | Sort-Object Name | ForEach-Object {

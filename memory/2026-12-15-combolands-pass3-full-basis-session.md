@@ -62,3 +62,9 @@ Shore uses 8 neighbours; Fish placedOn ocean; Warehouse release moved to `trigge
 
 ## Lessons
 Playbook section 4, two blocks: "Bài học từ Pass 3 Combolands, phủ cơ sở toàn game (lô 1 và 2)" (v3.14) and "lô 3 đến 5" (v3.15), plus the execution-workflow block added at v3.15.
+
+## 2026-12-16 addendum: Pass 3 explainer page
+- Built `docs/explorations/combolands-logical-space/Combolands-Pass3-Primitives-Explainer.html` (one file, ~2.4 MB, Motion Canvas 3.17.2 inlined, live canvas, no video; owner confirmed live canvas OK).
+- Source `prototypes/combolands-explainer/`: `gen-data.mjs` reads sim rows + registry into `src/data.json`; `node build.mjs` bundles (esbuild) into the HTML; `shot.mjs` = headless Chrome screenshot check (puppeteer-core, CLICK/ONLY env).
+- Scenes: hero 175 items onto 5 verbs (counts add 99, change 40, boost 32, modify 29, activate 18), grammar, 5 Do-word stories, growth 28 to 78, 9 showcase objects (spec in `src/objects.ts`).
+- Shared config pulled into Research from claude-unity-shared main ff06804 (retired rules now skills; motion-canvas skills linked). Uncommitted.

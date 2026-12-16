@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combolands in 78 words: Pass 3 explained</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+/* Colour is grammar: one colour per kind of word, the same in text, chips and every animation. */
+:root {
+  --paper: #E9EEEA; --panel: #F6F8F6; --ink: #18303A; --muted: #4F636C; --line: #C3CFCA;
+  --when: #6C4BB5; --select: #157A6E; --do: #18303A; --limit: #5B6770; --thing: #7A5C3A;
+  /* Each Do word has its own colour, the same as in every animation. */
+  --add: #C25E0A; --change: #B23A48; --boost: #2A63C9; --modify: #B0307E; --activate: #9A7400;
+  --display: "Bricolage Grotesque", "Segoe UI", sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 var(--body); }
+a { color: var(--ink); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.08; margin: 0 0 .5em; }
+h1 { font-size: clamp(2.6rem, 6vw, 5rem); font-weight: 800; letter-spacing: -.03em; max-width: 14ch; }
+h2 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); font-weight: 800; letter-spacing: -.02em; }
+h3 { font-size: 1.25rem; font-weight: 700; }
+p, li { max-width: 68ch; }
+code { font-family: var(--mono); font-size: .88em; }
+
+/* Key bar: the five colours, always on screen. */
+.key { position: sticky; top: 0; z-index: 4; display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center;
+  padding: 10px max(20px, calc((100vw - 1160px) / 2)); background: #E9EEEAee; backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); font-size: .9rem; }
+.key strong { font-family: var(--display); font-size: 1rem; margin-right: auto; }
+.key span { display: inline-flex; align-items: center; gap: 7px; }
+.key span i + i { margin-left: -5px; }
+.key i { width: 14px; height: 14px; border-radius: 5px; display: inline-block; }
+.key .fresh i { background: transparent; border: 2px dashed var(--ink); }
+.key nav { display: flex; gap: 14px; flex-wrap: wrap; width: 100%; font-size: .86rem; }
+.key nav a { color: var(--muted); text-decoration: none; }
+.key nav a:hover { color: var(--ink); text-decoration: underline; }
+
+main { max-width: 1160px; margin: 0 auto; padding: 0 20px 80px; }
+section { padding: 72px 0 0; }
+.lead { font-size: 1.28rem; line-height: 1.5; max-width: 52ch; }
+.hero { display: grid; gap: 28px; padding-top: 48px; }
+.hero-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: end; }
+@media (max-width: 860px) { .hero-top { grid-template-columns: 1fr; } }
+.facts { display: grid; grid-template-columns: repeat(3, auto); gap: 4px 28px; justify-content: start; margin: 0; }
+.facts dt { font-family: var(--display); font-weight: 800; font-size: 2.2rem; line-height: 1; }
+.facts dd { margin: 0 0 14px; color: var(--muted); font-size: .95rem; grid-row: 2; }
+
+/* Animation frame */
+.mc { margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.mc-canvas canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.mc-bar { display: flex; gap: 12px; align-items: center; padding: 8px 14px; background: var(--panel); border-top: 1px solid var(--line); }
+.mc-bar button { font: 600 .9rem var(--body); padding: 6px 14px; border-radius: 8px; border: 1px solid var(--ink); background: var(--ink); color: #fff; cursor: pointer; min-width: 74px; }
+.mc-bar input { flex: 1; accent-color: var(--do); }
+figcaption { font-size: .92rem; color: var(--muted); padding: 10px 14px 12px; background: var(--panel); }
+
+/* Word chips in text */
+.w { font-family: var(--mono); font-size: .84em; font-weight: 600; padding: 1px 8px; border-radius: 99px; color: #fff; white-space: nowrap; }
+.w.when { background: var(--when); } .w.select { background: var(--select); } .w.do { background: var(--do); } .v-add { background: var(--add) !important; } .v-change { background: var(--change) !important; } .v-boost { background: var(--boost) !important; } .v-modify { background: var(--modify) !important; } .v-activate { background: var(--activate) !important; } .w.limit { background: var(--limit); } .w.thing { background: var(--thing); }
+
+.tests { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; margin: 28px 0; border-top: 2px solid var(--ink); }
+.tests div { padding: 14px 18px 4px 0; }
+.tests b { display: block; font-family: var(--display); font-size: 1.15rem; }
+
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 700; border-bottom: 2px solid var(--ink); }
+td code { color: #fff; padding: 2px 8px; border-radius: 99px; font-weight: 600; }
+.k-word { background: var(--do); } .k-when { background: var(--when); } .k-reach, .k-filter { background: var(--select); }
+.k-terrain { background: var(--thing); } .k-parameter, .k-rowKey, .k-ruleKey { background: var(--limit); }
+.base-grid { display: grid; grid-template-columns: 9rem 1fr; gap: 12px 18px; margin: 24px 0; }
+.base-grid dt { font-family: var(--display); font-weight: 700; font-size: 1.1rem; }
+.base-grid dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* Tabs */
+[role=tablist] { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 12px; }
+[role=tablist] button { font: 600 .95rem var(--body); padding: 7px 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+[role=tablist] button[aria-selected=true] { background: var(--ink); border-color: var(--ink); color: #fff; }
+#do-tabs button { font-family: var(--mono); }
+#do-tabs button[aria-selected=true] { color: #fff; }
+#do-tabs [data-key=add] { color: var(--add); border-color: var(--add); } #do-tabs [data-key=add][aria-selected=true] { background: var(--add); color: #fff; }
+#do-tabs [data-key=boost] { color: var(--boost); border-color: var(--boost); } #do-tabs [data-key=boost][aria-selected=true] { background: var(--boost); color: #fff; }
+#do-tabs [data-key=change] { color: var(--change); border-color: var(--change); } #do-tabs [data-key=change][aria-selected=true] { background: var(--change); color: #fff; }
+#do-tabs [data-key=activate] { color: var(--activate); border-color: var(--activate); } #do-tabs [data-key=activate][aria-selected=true] { background: var(--activate); color: #fff; }
+#do-tabs [data-key=modify] { color: var(--modify); border-color: var(--modify); } #do-tabs [data-key=modify][aria-selected=true] { background: var(--modify); color: #fff; }
+
+.steps { list-style: none; padding: 0; margin: 28px 0; display: grid; gap: 0; counter-reset: s; }
+.steps li { display: grid; grid-template-columns: 3.2rem 1fr; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); max-width: none; }
+.steps li::before { counter-increment: s; content: counter(s); font: 800 1.9rem/1 var(--display); color: var(--do); }
+.steps b { font-family: var(--display); font-size: 1.1rem; }
+
+.object { display: grid; gap: 18px; }
+.object .side { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 6px 28px; align-items: start; }
+.object .side > div > h3 { margin-top: 0; }
+@media (max-width: 900px) { .object .side { grid-template-columns: 1fr; } }
+.side { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; font-size: .95rem; }
+.side blockquote { margin: 0 0 14px; padding-left: 12px; border-left: 4px solid var(--ink); font-style: italic; }
+.side pre { margin: 0; white-space: pre-wrap; font: 500 .76rem/1.5 var(--mono); background: #fff; border-radius: 8px; padding: 10px; overflow-x: auto; }
+.muted { color: var(--muted); }
+
+.reg-tools { display: flex; gap: 14px; align-items: center; margin: 16px 0; }
+.reg-tools select { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--ink); background: var(--panel); }
+.reg-scroll { max-height: 560px; overflow: auto; border-top: 2px solid var(--ink); }
+.reg-scroll th { position: sticky; top: 0; background: var(--paper); }
+
+.cover { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+@media (max-width: 900px) { .cover { grid-template-columns: 1fr; } }
+.cover-row { display: grid; grid-template-columns: 8.5rem 1fr; gap: 10px; align-items: center; padding: 5px 0; }
+.cover-label { font-size: .88rem; color: var(--muted); }
+.cover-cells { display: flex; flex-wrap: wrap; gap: 4px; }
+.cell { width: 22px; height: 22px; border-radius: 5px; border: 0; background: var(--g); cursor: pointer; padding: 0; }
+.cell.custom { background: transparent; border: 2px dashed var(--do); }
+.cell[aria-pressed=true] { outline: 3px solid var(--ink); outline-offset: 2px; }
+.gate { border: 2px solid var(--ink); border-radius: 16px; padding: 22px 26px; margin-top: 24px; background: var(--panel); }
+footer { margin-top: 80px; padding-top: 18px; border-top: 1px solid var(--line); font-size: .88rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="key">
+  <strong>Combolands, Pass 3</strong>
+  <span><i style="background:var(--when)"></i>When</span>
+  <span><i style="background:var(--select)"></i>Select (reach, filter)</span>
+  <span><i style="background:var(--add)"></i><i style="background:var(--change)"></i><i style="background:var(--boost)"></i><i style="background:var(--modify)"></i><i style="background:var(--activate)"></i>Do, one colour per verb</span>
+  <span><i style="background:var(--limit)"></i>Settings and limits</span>
+  <span><i style="background:var(--thing)"></i>Things and terrain</span>
+  <span class="fresh"><i></i>Added in Pass 3</span>
+  <nav aria-label="Sections">
+    <a href="#grammar">The grammar</a><a href="#verbs">Five verbs</a><a href="#process">How the pass ran</a>
+    <a href="#growth">Growth</a><a href="#objects">Building an object</a><a href="#registry">All 78 words</a>
+    <a href="#coverage">Coverage</a><a href="#next">What is left</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="title">
+  <div class="hero-top">
+    <h1 id="title">Every piece of Combolands, written in 78 words</h1>
+    <div>
+      <p class="lead">Pass 3 took every building, councillor and item in the game and rewrote it as a short sentence. The goal was to find the smallest vocabulary that can say all of them, and to let a simulator prove each sentence runs.</p>
+      <dl class="facts">
+        <dt>175</dt><dt>174</dt><dt>5</dt>
+        <dd>things rewritten</dd><dd>run by the simulator</dd><dd>verbs, unchanged</dd>
+      </dl>
+    </div>
+  </div>
+  <figure class="mc" data-scene="verbs" data-label="Every item in the game as a square; each verb lights the items that use it.">
+    <div class="mc-canvas"></div>
+    <div class="mc-bar"><button type="button" data-play>Play</button><input type="range" min="0" value="0" data-scrub aria-label="Scrub animation"></div>
+    <figcaption>Each square is one item, coloured by guild. Counts come from the simulator's rows: one item can use several verbs.</figcaption>
+  </figure>
+</section>
+
+<section id="grammar" aria-labelledby="h-grammar">
+  <h2 id="h-grammar">The grammar: when, select, do</h2>
+  <p>Every rule in the game has the same shape. Something happens (<span class="w when">when</span>), the rule picks what it acts on (<span class="w select">select</span>), then it acts (<span class="w do">do</span>). A building is one or more of these sentences, plus a few settings such as where it may be placed.</p>
+  <p>A word earns a place only if it passes three tests, set before Pass 1 and kept through Pass 3:</p>
+  <div class="tests">
+    <div><b>Needed</b>Remove it and some rule can no longer be written.</div>
+    <div><b>Not composite</b>It cannot be built from the other words.</div>
+    <div><b>Visible</b>A player can see it and predict what it does.</div>
+  </div>
+  <p>Pass 3 started from 28 approved words (decision CL-5):</p>
+  <dl class="base-grid">
+    <dt>Do</dt><dd><span class="w do v-add">add</span><span class="w do v-boost">boost</span><span class="w do v-change">change</span><span class="w do v-activate">activate</span><span class="w do v-modify">modify</span></dd>
+    <dt>When</dt><dd><span class="w when">placed</span><span class="w when">every</span><span class="w when">signal</span><span class="w when">passive</span></dd>
+    <dt>Reach</dt><dd><span class="w select">adjacent</span><span class="w select">orth</span><span class="w select">range</span><span class="w select">self</span><span class="w select">here</span><span class="w select">direction</span><span class="w select">enclosed</span><span class="w select">event</span><span class="w select">global</span></dd>
+    <dt>Filter</dt><dd><span class="w select">tags</span><span class="w select">notTags</span><span class="w select">building</span><span class="w select">kind</span><span class="w select">tileEmpty</span><span class="w select">tileOrOverwritable</span><span class="w select">terrain</span><span class="w select">neighbours</span><span class="w select">canBeActivated</span><span class="w select">guild</span></dd>
+  </dl>
+  <figure class="mc" data-scene="grammar" data-label="Three sentences built from the word bank; a created signal chains Lumberyard into Tool Shed.">
+    <div class="mc-canvas"></div>
+    <div class="mc-bar"><button type="button" data-play>Play</button><input type="range" min="0" value="0" data-scrub aria-label="Scrub animation"></div>
+    <figcaption>Chains are not a separate word. A Do that changes the board sends a signal, and another rule's When listens for it.</figcaption>
+  </figure>
+</section>
+
+<section id="verbs" aria-labelledby="h-verbs">
+  <h2 id="h-verbs">The five verbs</h2>
+  <p>Only five words actually change the game. Everything else in the vocabulary decides when they run, on what, and by how much. Pick a verb to see it act on a small board.</p>
+  <div role="tablist" id="do-tabs" aria-label="Do words">
+    <button type="button" role="tab" data-key="add">add</button><button type="button" role="tab" data-key="boost">boost</button>
+    <button type="button" role="tab" data-key="change">change</button><button type="button" role="tab" data-key="activate">activate</button>
+    <button type="button" role="tab" data-key="modify">modify</button>
+  </div>
+  <figure class="mc" id="do-host" data-label="The selected Do word acting on a small board.">
+    <div class="mc-canvas"></div>
+    <div class="mc-bar"><button type="button" data-play>Play</button><input type="range" min="0" value="0" data-scrub aria-label="Scrub animation"></div>
+  </figure>
+  <p><span class="w do v-boost">boost</span> could be written as <span class="w do v-modify">modify</span> on Mult. It stays separate because it is the most common case and the one players read first.</p>
+</section>
+
+<section id="process" aria-labelledby="h-process">
+  <h2 id="h-process">How the pass ran</h2>
+  <p>The rule for Pass 3 was simple: write every item as a data row in the existing words. A new word was allowed only when a real item could not be written without it, and each new word needed your approval before it was built.</p>
+  <ol class="steps">
+    <li><span><b>Write the rows, guild by guild.</b> Five batches: Arcane and Rogues, Agricultural and Maritime, Civic and Commercial, Martial and Frontier, then councillors and items.</span></li>
+    <li><span><b>Hold any row that does not fit.</b> The row waits; the gap becomes a written proposal naming the item that forced it.</span></li>
+    <li><span><b>Owner gate.</b> You approved each batch of proposals: CL-12, CL-14, CL-15, CL-16, CL-17.</span></li>
+    <li><span><b>Build the word with one sample test.</b> Every new registry entry has its own test file, and a test checks none is missing.</span></li>
+    <li><span><b>Covered means the simulator runs it.</b> Batch 1 showed the validator passed rows the interpreter would partly ignore, so CL-13 raised the bar: a row counts only if the simulator runs it without errors.</span></li>
+  </ol>
+</section>
+
+<section id="growth" aria-labelledby="h-growth">
+  <h2 id="h-growth">From 28 words to 78</h2>
+  <p>The vocabulary grew by 50 entries. None of them is a verb. They are settings, value sources, signals and filters: where, when and how much.</p>
+  <figure class="mc" data-scene="growth" data-label="Bar chart of registry size by batch, with the verb count flat at five, then a breakdown by kind.">
+    <div class="mc-canvas"></div>
+    <div class="mc-bar"><button type="button" data-play>Play</button><input type="range" min="0" value="0" data-scrub aria-label="Scrub animation"></div>
+    <figcaption>Batch sizes: base 28, then +6, +15, +13, +4, +12. One structural addition, off-board pieces, came with the councillors.</figcaption>
+  </figure>
+</section>
+
+<section id="objects" aria-labelledby="h-objects">
+  <h2 id="h-objects">Building an object from words</h2>
+  <p>Nine objects, picked so that each one shows a different part of the vocabulary. Chips with a dashed border are words Pass 3 added, labelled with the decision that approved them. The code beside the animation is the real row in the simulator.</p>
+  <div role="tablist" id="object-tabs" aria-label="Showcase objects"></div>
+  <div class="object">
+    <figure class="mc" id="object-host" data-label="The selected object's rules as chips, acted out on a board.">
+      <div class="mc-canvas"></div>
+      <div class="mc-bar"><button type="button" data-play>Play</button><input type="range" min="0" value="0" data-scrub aria-label="Scrub animation"></div>
+    </figure>
+    <aside class="side" aria-live="polite">
+      <div><h3>What it shows</h3><p id="object-teaches"></p></div>
+      <div><h3>Source text</h3><blockquote id="object-source"></blockquote></div>
+      <div><h3>Row in the simulator</h3><pre><code id="object-code"></code></pre></div>
+    </aside>
+  </div>
+</section>
+
+<section id="registry" aria-labelledby="h-registry">
+  <h2 id="h-registry">All 78 words</h2>
+  <p>Read from <code>prototypes/combolands-sim/src/registry.js</code> when this page was built. Each entry after the base names the item that forced it.</p>
+  <div class="reg-tools">
+    <label for="reg-filter">Show</label>
+    <select id="reg-filter">
+      <option value="all">every word</option><option value="new">only Pass 3 additions</option>
+      <option value="CL-5">CL-5 base</option><option value="CL-12">CL-12 Arcane, Rogues</option>
+      <option value="CL-14">CL-14 Agricultural, Maritime</option><option value="CL-15">CL-15 Civic, Commercial</option>
+      <option value="CL-16">CL-16 Martial, Frontier</option><option value="CL-17">CL-17 councillors, items</option>
+    </select>
+    <span id="reg-count" class="muted"></span>
+  </div>
+  <div class="reg-scroll">
+    <table><thead><tr><th>Word</th><th>Kind</th><th>Forced by</th><th>Approval</th></tr></thead><tbody id="reg-body"></tbody></table>
+  </div>
+</section>
+
+<section id="coverage" aria-labelledby="h-coverage">
+  <h2 id="h-coverage">Coverage</h2>
+  <p>One square per item, grouped as the simulator groups them. Every square is a row the simulator runs, except Slums, marked with a dashed outline: its spreading rule still uses a custom handler from Pass 2. Select a square to read its row.</p>
+  <div class="cover">
+    <div id="cover-grid"></div>
+    <aside class="side" id="cover-detail" aria-live="polite"></aside>
+  </div>
+  <p class="muted">Not counted: paints, perks, heirlooms and potions that have no source text. Their full lists were not found, so they are not written. Out of scope by CL-11: draws, shop, consumable slots, milestones and hazards.</p>
+</section>
+
+<section id="next" aria-labelledby="h-next">
+  <h2 id="h-next">What is left</h2>
+  <p>The cover is done: the five verbs carried the whole game. The open question is whether 78 entries is too many. Several look like one idea split into pieces.</p>
+  <ul>
+    <li>Eight separate counters (potions, blueprints, votes, upgrades, paints, heirlooms and others) could become one keyed counter.</li>
+    <li><code>onlyIf</code>, <code>ifTarget</code> and <code>minVotes</code> are all conditions and could become one condition word.</li>
+    <li><code>perEach</code>, <code>perAround</code> and <code>distinctKind</code> all say how much per something and could become one general per.</li>
+  </ul>
+  <div class="gate">
+    <h3>Waiting on you</h3>
+    <p>Start the reduce phase? It would get its own brainstorm and plan. Nothing in this page is playtested; the simulator runs every row, which shows the words can express the game, not that the game is fun.</p>
+  </div>
+  <footer>Built from <code>docs/explorations/combolands-logical-space/09-full-basis-cover.md</code> and the rows in <code>prototypes/combolands-sim</code>. Animation source: <code>prototypes/combolands-explainer</code> (Motion Canvas 3.17.2, rebuilt with <code>node gen-data.mjs && node build.mjs</code>).</footer>
+</section>
+</main>
+<script>/*__BUNDLE__*/</script>
+</body>
+</html>
