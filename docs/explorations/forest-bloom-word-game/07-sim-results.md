@@ -68,3 +68,46 @@ An empty board with 4 trees placed makes about 40 Vitality in year 1, so the 400
 ## 6. Owner gate
 
 Decide the start values (targets, board size, caps) and whether to add a smarter agent before tuning further. Recorded as FBG-13.
+
+## 7. After FBG-13: no caps, 80 seasons on 12 x 12, planner bot
+
+Rules changed by the owner (FBG-13): no fire cap (a tree answers each caller once per season), no seedling cap, 20 years on 12 x 12. Targets off. The planner bot tries every hand tree on every legal cell within 2 of the forest (plus 6 far cells) and keeps the one with the best Vitality over the next 4 seasons. Planner runs take about 2 minutes each, so it ran 12 seeds.
+
+`node src/report.mjs 20 agent=greedy`
+
+config overrides: agent=greedy; 20 runs in 413555 ms
+
+**Summary:** win rate 20/20; median Vitality at years 4, 8, 12, 16, 20: 727.5, 1997.5, 3390, 4030, 4265; median births 18; median blight snags 57; median max chain 13
+
+`node src/report.mjs 3 agent=planner start=1` (and start=4, 7, 10), 12 seeds:
+
+| seed | Vitality at years 4, 8, 12, 16, 20 | years passed | births | distinct born | top line (share) | blight snags | max chain |
+|---|---|---|---|---|---|---|---|
+| 1 | 2665, 5796.25, 6377.5, 6377.5, 6377.5 | 20 | 220 | 23 | bred Linden line (71%) | 8 | 13 |
+| 2 | 1542.5, 2917.5, 3302.5, 4617.5, 4657.5 | 20 | 47 | 15 | bred Linden line (100%) | 51 | 9 |
+| 3 | 460, 4025, 4577.5, 4577.5, 4577.5 | 20 | 274 | 37 | bred Linden line (75%) | 19 | 15 |
+| 4 | 7045, 9315, 10365, 10485, 11400 | 20 | 33 | 18 | Linden x Rowan g1 (50%) | 50 | 16 |
+| 5 | 260, 3702.5, 6438.75, 9373.75, 15493.75 | 20 | 21 | 17 | Rowan (33%) | 50 | 31 |
+| 6 | 2132.5, 4460, 4645, 4645, 4645 | 20 | 262 | 21 | bred Linden line (29%) | 0 | 7 |
+| 7 | 1122.5, 1702.5, 4228.75, 4601.25, 4841.25 | 20 | 7 | 7 | none (0%) | 60 | 15 |
+| 8 | 380, 1790, 2680, 3100, 3100 | 20 | 84 | 19 | bred Linden line (33%) | 33 | 12 |
+| 9 | 9622.5, 14022.5, 37388.75, 40672.5, 43590 | 20 | 0 | 0 | Yew (29%) | 23 | 28 |
+| 10 | 2361.25, 3348.75, 3743.75, 4655, 4655 | 20 | 37 | 15 | Yew (100%) | 60 | 7 |
+| 11 | 1070, 3335, 3335, 3335, 3335 | 20 | 198 | 27 | bred Linden line (25%) | 0 | 9 |
+| 12 | 3072.5, 11140, 14030, 15357.5, 16582.5 | 20 | 14 | 10 | Strangler Fig (20%) | 54 | 30 |
+
+Planner medians over 12 seeds (worked from the table): Vitality at years 4 and 20: **2132.5** and **4841.25**; blight snags **50**; births 47 (seeds 1, 3, 6, 11 above 190).
+
+### Findings
+
+1. **The planner is 3 times better early, not late.** Year 4 median 2132.5 against greedy 727.5. By year 20 the medians are close (4841 against 4265).
+2. **Without a seedling cap, Linden lines flood the board.** In 6 of 12 planner runs Vitality stops growing for the last 4 to 12 years (seeds 1, 3, 6, 8, 10, 11). In 4 of them (1, 3, 6, 11) bred Linden lines (Linden x Rowan crosses) made 190 to 274 children, filled the cells and scored nothing; seeds 8 and 10 stall with less breeding (cause not traced). The flood is the new space pressure, but it ends scoring instead of making choices. A natural brake is needed (owner's dislike of limits stands); candidates: a child needs an empty cell next to its parents, or breeding costs the parent age.
+3. **The best runs mix engines.** Seeds 9 (43590, no births at all), 12 and 5 reach 15000 to 43000 with Yew, Strangler Fig and Rowan as top lines and chains of 28 to 31 fires. Without the cap, long chains pay.
+4. **Blight stays high even for the planner** (median 50). A one-year lookahead sees the first ring but not slow spread in a large forest, and the Fig reward is often worth it inside the horizon.
+5. **No cap, no runaway.** The caller rule ended every chain; longest chain 31 fires.
+6. **Bred names grow without bound** (`Linden x Linden g1 x ...`). Display problem only; shortened in the table above.
+
+### Owner questions
+
+- Brake for breeding floods: a child needs an empty cell next to its parents, or breeding costs the parent age, or something else?
+- Year targets: still off. The planner curve (median 2132 at year 4) or the greedy curve (728) as the base?
