@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Combolands in 78 words: Pass 3 explained</title>
+<title>Combolands in 56 words: Pass 3 explained</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600&display=swap">
 <style>
@@ -132,7 +132,7 @@ footer { margin-top: 80px; padding-top: 18px; border-top: 1px solid var(--line);
   <span class="fresh"><i></i>Added in Pass 3</span>
   <nav aria-label="Sections">
     <a href="#grammar">The grammar</a><a href="#verbs">Five verbs</a><a href="#process">How the pass ran</a>
-    <a href="#growth">Growth</a><a href="#objects">Building an object</a><a href="#registry">All 78 words</a>
+    <a href="#growth">Growth</a><a href="#objects">Building an object</a><a href="#registry">All 56 words</a>
     <a href="#coverage">Coverage</a><a href="#next">What is left</a>
   </nav>
 </header>
@@ -140,9 +140,9 @@ footer { margin-top: 80px; padding-top: 18px; border-top: 1px solid var(--line);
 <main>
 <section class="hero" aria-labelledby="title">
   <div class="hero-top">
-    <h1 id="title">Every piece of Combolands, written in 78 words</h1>
+    <h1 id="title">Every piece of Combolands, written in 56 words</h1>
     <div>
-      <p class="lead">Pass 3 took every building, councillor and item in the game and rewrote it as a short sentence. The goal was to find the smallest vocabulary that can say all of them, and to let a simulator prove each sentence runs.</p>
+      <p class="lead">Pass 3 took every building, councillor and item in the game and rewrote it as a short sentence. The goal was to find the smallest vocabulary that can say all of them, and to let a simulator prove each sentence runs. The cover needed 78 words; the reduce phase then cut them to 56 without changing what any item does.</p>
       <dl class="facts">
         <dt>175</dt><dt>174</dt><dt>5</dt>
         <dd>things rewritten</dd><dd>run by the simulator</dd><dd>verbs, unchanged</dd>
@@ -203,22 +203,24 @@ footer { margin-top: 80px; padding-top: 18px; border-top: 1px solid var(--line);
     <li><span><b>Owner gate.</b> You approved each batch of proposals: CL-12, CL-14, CL-15, CL-16, CL-17.</span></li>
     <li><span><b>Build the word with one sample test.</b> Every new registry entry has its own test file, and a test checks none is missing.</span></li>
     <li><span><b>Covered means the simulator runs it.</b> Batch 1 showed the validator passed rows the interpreter would partly ignore, so CL-13 raised the bar: a row counts only if the simulator runs it without errors.</span></li>
+    <li><span><b>Reduce.</b> With the cover done, a word was dropped only if other words already said it. Paper first (groups A1 to A7, CL-18 to CL-24), then code. The base 28 stayed fixed.</span></li>
+    <li><span><b>Golden snapshot.</b> Before any code change, one seeded 20-week run per item was frozen (scores per week, log length, town counters). It matched exactly after every group, so behaviour did not change.</span></li>
   </ol>
 </section>
 
 <section id="growth" aria-labelledby="h-growth">
-  <h2 id="h-growth">From 28 words to 78</h2>
-  <p>The vocabulary grew by 50 entries. None of them is a verb. They are settings, value sources, signals and filters: where, when and how much.</p>
-  <figure class="mc" data-scene="growth" data-label="Bar chart of registry size by batch, with the verb count flat at five, then a breakdown by kind.">
+  <h2 id="h-growth">From 28 words to 78, then down to 56</h2>
+  <p>The cover grew the vocabulary by 50 entries. None of them is a verb. They are settings, value sources, signals and filters: where, when and how much. The reduce removed 30 of them and added 8 general words in their place, so 28 added words remain.</p>
+  <figure class="mc" data-scene="growth" data-label="Bar chart of registry size by batch, then the reduce bar from 78 to 56, with the verb count flat at five, then a breakdown of the 56 by kind.">
     <div class="mc-canvas"></div>
     <div class="mc-bar"><button type="button" data-play>Play</button><input type="range" min="0" value="0" data-scrub aria-label="Scrub animation"></div>
-    <figcaption>Batch sizes: base 28, then +6, +15, +13, +4, +12. One structural addition, off-board pieces, came with the councillors.</figcaption>
+    <figcaption>Batch sizes: base 28, then +6, +15, +13, +4, +12 to reach 78. The reduce, CL-18 to CL-24, then took it to 56 (−4, −1, −5, −3, −2, −4, −3). One structural addition, off-board pieces, came with the councillors and stayed.</figcaption>
   </figure>
 </section>
 
 <section id="objects" aria-labelledby="h-objects">
   <h2 id="h-objects">Building an object from words</h2>
-  <p>Nine objects, picked so that each one shows a different part of the vocabulary. Chips with a dashed border are words Pass 3 added, labelled with the decision that approved them. The code beside the animation is the real row in the simulator.</p>
+  <p>Nine objects, picked so that each one shows a different part of the vocabulary. Chips with a dashed border are words Pass 3 added, labelled with the decision that approved them; where the reduce merged a word, the label is the reduce decision. The code beside the animation is the real row in the simulator.</p>
   <div role="tablist" id="object-tabs" aria-label="Showcase objects"></div>
   <div class="object">
     <figure class="mc" id="object-host" data-label="The selected object's rules as chips, acted out on a board.">
@@ -234,7 +236,7 @@ footer { margin-top: 80px; padding-top: 18px; border-top: 1px solid var(--line);
 </section>
 
 <section id="registry" aria-labelledby="h-registry">
-  <h2 id="h-registry">All 78 words</h2>
+  <h2 id="h-registry">All 56 words</h2>
   <p>Read from <code>prototypes/combolands-sim/src/registry.js</code> when this page was built. Each entry after the base names the item that forced it.</p>
   <div class="reg-tools">
     <label for="reg-filter">Show</label>
@@ -243,6 +245,9 @@ footer { margin-top: 80px; padding-top: 18px; border-top: 1px solid var(--line);
       <option value="CL-5">CL-5 base</option><option value="CL-12">CL-12 Arcane, Rogues</option>
       <option value="CL-14">CL-14 Agricultural, Maritime</option><option value="CL-15">CL-15 Civic, Commercial</option>
       <option value="CL-16">CL-16 Martial, Frontier</option><option value="CL-17">CL-17 councillors, items</option>
+      <option value="CL-19">CL-19 reduce: if</option><option value="CL-20">CL-20 reduce: per, read</option>
+      <option value="CL-21">CL-21 reduce: needs bound</option><option value="CL-22">CL-22 reduce: reach circle</option>
+      <option value="CL-23">CL-23 reduce: added, changed op</option><option value="CL-24">CL-24 reduce: cause</option>
     </select>
     <span id="reg-count" class="muted"></span>
   </div>
@@ -262,18 +267,20 @@ footer { margin-top: 80px; padding-top: 18px; border-top: 1px solid var(--line);
 </section>
 
 <section id="next" aria-labelledby="h-next">
-  <h2 id="h-next">What is left</h2>
-  <p>The cover is done: the five verbs carried the whole game. The open question is whether 78 entries is too many. Several look like one idea split into pieces.</p>
+  <h2 id="h-next">The reduce, and what is left</h2>
+  <p>The reduce asked whether 78 entries was too many. Most cuts came from one rule used again and again: a name (a counter, a field, an event, a reading) is an instance of a word, not a word. A word stays only when it adds behaviour.</p>
   <ul>
-    <li>Eight separate counters (potions, blueprints, votes, upgrades, paints, heirlooms and others) could become one keyed counter.</li>
-    <li><code>onlyIf</code>, <code>ifTarget</code> and <code>minVotes</code> are all conditions and could become one condition word.</li>
-    <li><code>perEach</code>, <code>perAround</code> and <code>distinctKind</code> all say how much per something and could become one general per.</li>
+    <li>Counter names such as potions, blueprints, votes and paints are instances of base <code>add</code>, not words (CL-18).</li>
+    <li><code>onlyIf</code> and <code>ifTarget</code> became one <code>if</code> (CL-19). <code>minVotes</code> stayed: it gates passive rules, which <code>if</code> cannot.</li>
+    <li><code>perEach</code>, <code>perAround</code>, <code>distinctKind</code> and boost-per-target became one <code>per</code>; stored amounts, event amounts and own Mult became one <code>value {read, times}</code> (CL-20).</li>
+    <li>Needs settings became one bound with <code>min</code>/<code>max</code> (CL-21); the reach pair became one reach circle (CL-22); <code>grown</code>, <code>gained</code> and <code>scored</code> became <code>added {to}</code> and <code>changed {op}</code> (CL-23); <code>bySource</code> and <code>byMove</code> became <code>cause</code> (CL-24).</li>
   </ul>
+  <p>Result: 78 to 56. The base 28 and the five verbs are unchanged. 180 of 180 simulator tests pass, and the golden snapshot matched after every group.</p>
   <div class="gate">
-    <h3>Waiting on you</h3>
-    <p>Start the reduce phase? It would get its own brainstorm and plan. Nothing in this page is playtested; the simulator runs every row, which shows the words can express the game, not that the game is fun.</p>
+    <h3>Still open</h3>
+    <p>Slums still runs on a custom handler. Seven rows (Trawler, Irrigation, Quay, Factory, Inn, Mason, Arsenal) have no legal cell on the snapshot island, so the snapshot does not exercise them. Cutting base words would be a separate pass. Nothing in this page is playtested; the simulator runs every row, which shows the words can express the game, not that the game is fun.</p>
   </div>
-  <footer>Built from <code>docs/explorations/combolands-logical-space/09-full-basis-cover.md</code> and the rows in <code>prototypes/combolands-sim</code>. Animation source: <code>prototypes/combolands-explainer</code> (Motion Canvas 3.17.2, rebuilt with <code>node gen-data.mjs && node build.mjs</code>).</footer>
+  <footer>Built from <code>docs/explorations/combolands-logical-space/09-full-basis-cover.md</code>, <code>10-reduce-phase.md</code> and the rows in <code>prototypes/combolands-sim</code>. Animation source: <code>prototypes/combolands-explainer</code> (Motion Canvas 3.17.2, rebuilt with <code>node gen-data.mjs && node build.mjs</code>).</footer>
 </section>
 </main>
 <script>/*__BUNDLE__*/</script>

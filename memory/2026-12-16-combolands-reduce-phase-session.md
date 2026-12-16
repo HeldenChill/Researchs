@@ -49,3 +49,8 @@ Paper count: **78 → 68**. Recorded in README decision table, design record dec
 - New shapes in code: `if` (rule and step, `from:'targets'`), `per {select, count, each}`, `value {read, times}` (`counter:<name>`, `store`, `event`, `ownMultAbove1`, `councilMult`), needs `{reach, r, filter, min, max}` with `'all'`, modify `{what:'reach', circle, anywhere}` and `{what:'guild', set}`, events `added {to}` and `changed {op}`, `neighbours {reach:'coveredBy'}`, `when.cause: 'source'|'move'`. Piece counter `stored` renamed `store`.
 - Weak spot: 7 rows have no legal cell on snapshot island (Trawler, Irrigation, Quay, Factory, Inn, Mason, Arsenal).
 - Open: owner review in browser (PENDING), commit on owner GO. Nothing committed.
+
+## Update 2026-12-16 (final): committed and merged
+
+- Owner GO given. Commits on `main` (pushed, in sync with `origin/main`): `2d39987 feat(combolands): reduce word set 78 to 56, behaviour unchanged`, `2d85952 docs(combolands): board status after reduce commit`. Remote branch `origin/explore/combolands-reduce` still exists.
+- Reduce phase closed. Owner browser review status not recorded. No next gate set; cutting base 28 words = separate later pass.
