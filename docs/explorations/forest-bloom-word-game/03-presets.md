@@ -22,6 +22,16 @@ const PRESETS = [
   { name: 'Willow', tags: ['broadleaf'], lifespan: 6,
     rules: [{ when: { always: true }, reach: { range: 1 },
               do: [{ verb: 'modify', what: 'timer', by: -1 }] }] },
+  // Word expansion 1 (06, FBG-12)
+  { name: 'Strangler Fig', tags: ['broadleaf'], lifespan: 10,
+    rules: [{ when: { every: 2 }, reach: { range: 1 }, filter: { tags: ['broadleaf'] }, pick: 1,
+              do: [{ verb: 'change', op: 'remove' }, { verb: 'add', amount: { read: 'target age', times: 10 } }] }] },
+  { name: 'Yew', tags: ['conifer'], lifespan: 12,
+    rules: [{ when: { every: 1, mature: 4 }, reach: { range: 2 },
+              do: [{ verb: 'add', amount: 15 }] }] },
+  { name: 'Alder', tags: ['broadleaf'], lifespan: 8,
+    rules: [{ when: { every: 2 }, reach: { range: 1 },
+              do: [{ verb: 'add', amount: 1, to: 'soil' }] }] },
 ];
 ```
 
@@ -38,4 +48,8 @@ Tag choices: Rowan is flowering only, so Oak does not feed on it; Linden is the 
 | Rowan | 1 add, 3 change, 6 every, 8 range, 10 tags, 13 remove |
 | Willow | 5 modify, 7 always, 8 range, 14 timer |
 
-All 14 words are used; no word outside FBW-1 to FBW-14.
+| Strangler Fig | 1 add, 3 change, 6 every, 8 range, 10 tags, 11 pick, 13 remove, 15 target age |
+| Yew | 1 add, 6 every, 8 range, 16 mature |
+| Alder | 1 add, 6 every, 8 range, 17 to soil |
+
+All 17 words are used; no word outside FBW-1 to FBW-17. Fig is broadleaf, so a young Fig killed by another Fig spreads broadleaf blight.

@@ -13,6 +13,7 @@ Design: `.cursor/plans/design/2026-12-16-forest-bloom-word-game.md`. Plan: `.cur
 | 03-presets.md | 6 preset trees as slot fills | approved (G3) |
 | 04-operators.md | Season order, breeding, mutation, snags, keep picks, caps | approved (G3) |
 | 05-hand-play.md | 3 seasons played by hand | approved (G3) |
+| 06-word-expansion-1.md | Predator (Strangler Fig, blight), rhythm (Yew, mature), soil (Alder): 14 to 17 words | approved (FBG-12) |
 
 ## Phase 1 result
 
@@ -37,6 +38,7 @@ Design: `.cursor/plans/design/2026-12-16-forest-bloom-word-game.md`. Plan: `.cur
 | FBG-9 | Word set approved (G2): 14 words FBW-1 to FBW-14 and the tree slot schema in 02 |
 | FBG-10 | Bred children may remove living trees. Removing must pay a big reward in the right case and be a nightmare in the wrong case (mechanism open) |
 | FBG-11 | Phase 1 approved (G3). New words may be added when they create a new combo or a new balance tool; 14 words may be too tight a space |
+| FBG-12 | Word expansion 1 approved: trees Strangler Fig, Yew, Alder; words FBW-15 to FBW-17; operator rules clean-or-blight, blight spread, soil bonus |
 
 ## Basis words
 
@@ -56,3 +58,6 @@ Design: `.cursor/plans/design/2026-12-16-forest-bloom-word-game.md`. Plan: `.cur
 | FBW-12 | create child | change setting | Linden | FBG-9 |
 | FBW-13 | remove | change setting | Rowan | FBG-9 |
 | FBW-14 | timer | modify setting | Willow | FBG-9 |
+| FBW-15 | target age | amount source | Strangler Fig | FBG-12 |
+| FBW-16 | mature M | when gate | Yew | FBG-12 |
+| FBW-17 | to soil | add setting | Alder | FBG-12 |

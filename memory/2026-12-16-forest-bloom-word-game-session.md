@@ -20,3 +20,4 @@ FBG-1 5 verbs + when/select/do. FBG-2 discrete word layer, FB sim not the engine
 
 ## Update: G3 approved
 FBG-10: bred children may remove living trees; big reward right case, nightmare wrong case (mechanism open). FBG-11: new words allowed for new combos or balance; 14 may be too tight. Phase 1 committed.
+FBG-12: word expansion 1 approved (Strangler Fig, Yew, Alder; FBW-15 target age, FBW-16 mature, FBW-17 to soil; blight and soil are operator rules). 17 words, 9 presets. Next: phase 2 simulator plan.
