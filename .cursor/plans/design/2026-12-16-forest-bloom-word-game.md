@@ -151,3 +151,14 @@ Expected first candidates, to be earned, not assumed: when (`placed`, `every`, s
 | Word set creeps per tree | Three tests; owner gate per new word |
 | Combos unreadable once mutated | Mutation only to neighbouring values; lineage shown |
 | Board clogs with snags | Decompose words; optional slow decay |
+
+## Amendment FBG-13 (2026-12-16, after phase 2 results)
+
+| Change | Rule |
+|---|---|
+| No fire cap (owner) | Replaced by a natural stop (*my call*): a tree answers each caller once per season. An activation from a tree that already called it this season is ignored. Each tree fires at most once by its timer plus once per distinct caller, so every chain ends |
+| No seedling cap (owner) | Every child goes to the hand |
+| Longer, bigger forest (owner) | 80 seasons (20 years) on a 12 x 12 board, so the forest fills like a Combolands island (about 80 placements) |
+| Smarter bot (owner) | Looks 3 seasons ahead per candidate (placement, then 2 seasons with no placement) and picks the best Vitality gain; candidates are legal cells within 2 of a tree or snag, plus a few far cells. A blight that kills scorers shows up inside the horizon |
+| Year targets | Kept as a rule; set later from the new curve. Sweeps run with targets off |
+| Golden test | The 05 hand-play test keeps fire cap 2 and seedling cap 1 (the rules it was played under) |

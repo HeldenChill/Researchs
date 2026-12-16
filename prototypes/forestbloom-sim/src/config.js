@@ -1,5 +1,6 @@
 // Start values (plan Global Constraints). The sweep overrides them.
 export const CONFIG = {
-  fireCap: 2, seedlingCap: 1, keepPicks: 1, mutationChance: 0.1, handSize: 3, boardSize: 10,
-  seasonsPerYear: 4, years: 4, targets: [400, 1000, 2000, 3500], soilBonus: 0.25, oldAgeMargin: 2,
+  // FBG-13: no fire cap, no seedling cap (Infinity), 80 seasons on 12 x 12, targets off until set from the curve.
+  fireCap: Infinity, seedlingCap: Infinity, keepPicks: 1, mutationChance: 0.1, handSize: 3, boardSize: 12,
+  seasonsPerYear: 4, years: 20, targets: [], soilBonus: 0.25, oldAgeMargin: 2,
 };

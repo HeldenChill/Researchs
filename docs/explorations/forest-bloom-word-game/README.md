@@ -40,6 +40,7 @@ Design: `.cursor/plans/design/2026-12-16-forest-bloom-word-game.md`. Plan: `.cur
 | FBG-10 | Bred children may remove living trees. Removing must pay a big reward in the right case and be a nightmare in the wrong case (mechanism open) |
 | FBG-11 | Phase 1 approved (G3). New words may be added when they create a new combo or a new balance tool; 14 words may be too tight a space |
 | FBG-12 | Word expansion 1 approved: trees Strangler Fig, Yew, Alder; words FBW-15 to FBW-17; operator rules clean-or-blight, blight spread, soil bonus |
+| FBG-13 | Remove fire cap and seedling cap; natural stop: a tree answers each caller once per season. 80 seasons on 12 x 12. Smarter bot (3-season lookahead) before tuning |
 
 ## Basis words
 

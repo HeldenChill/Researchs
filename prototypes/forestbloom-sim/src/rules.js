@@ -61,7 +61,9 @@ export function fire(state, tree, i, queue) {
         if (step.to === 'soil') cell.soil += amount;
         else state.vitality += amount * multiplier(state, tree);
       } else if (step.verb === 'activate') {
-        if (target && target !== tree && target.alive && target.fires < state.cfg.fireCap) {
+        // FBG-13 natural stop: a tree answers each caller once per season.
+        if (target && target !== tree && target.alive && target.fires < state.cfg.fireCap && !target.calledBy.has(tree.id)) {
+          target.calledBy.add(tree.id);
           target.genome.rules.forEach((r, j) => { if (r.when.every && !(r.when.mature > target.age)) toQueue.push({ tree: target, i: j }); });
         }
       } else if (step.verb === 'change' && step.op === 'remove') {

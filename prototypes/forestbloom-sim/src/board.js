@@ -44,7 +44,7 @@ export function canPlace(state, x, y) {
 }
 
 export function placeTree(state, genome, x, y, { age = 0, countdown } = {}) {
-  const tree = { id: state.nextId++, genome, x, y, age, countdown: [], fires: 0, order: state.nextOrder++, alive: true };
+  const tree = { id: state.nextId++, genome, x, y, age, countdown: [], fires: 0, calledBy: new Set(), order: state.nextOrder++, alive: true };
   state.cells.get(key(x, y)).tree = tree;
   state.trees.push(tree);
   tree.countdown = genome.rules.map((r, i) => (countdown ? countdown[i] : r.when.every ? effectiveN(state, tree, i) : 0));

@@ -28,7 +28,7 @@ export function runSeason(state, placement) {
     state.stats.types.add(placement.genome.name);
     placed = true;
   }
-  for (const t of state.trees) t.fires = 0;
+  for (const t of state.trees) { t.fires = 0; t.calledBy = new Set(); }
   const queue = [];
   for (const t of state.trees) t.genome.rules.forEach((r, i) => {
     if (!r.when.every || r.when.mature > t.age) return;

@@ -29,7 +29,7 @@ export function runGame(seed, cfg = CONFIG, agent = greedyAgent) {
       if (!kept.has(g.name)) { kept.add(g.name); s.pool.push(structuredClone(g)); }
     }
     vitalityByYear.push(s.vitality);
-    if (s.vitality < cfg.targets[year]) break;
+    if (cfg.targets[year] !== undefined && s.vitality < cfg.targets[year]) break;
     yearsPassed = year + 1;
   }
   const counts = {};
