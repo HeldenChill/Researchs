@@ -35,7 +35,7 @@ const PRESETS = [
 ];
 ```
 
-Tag choices: Rowan is flowering only, so Oak does not feed on it; Linden is the only tree with both tags, so it is the bridge between Oak's broadleaf web and the flowering web. `conifer` is in the value list for mutation but no preset has it yet.
+Tag choices: Rowan is flowering only, so Oak does not feed on it; Linden is the only tree with both tags, so it is the bridge between Oak's broadleaf web and the flowering web. Yew is the only conifer, so blight from a broadleaf kill cannot cross it.
 
 ## Words used
 
@@ -47,9 +47,8 @@ Tag choices: Rowan is flowering only, so Oak does not feed on it; Linden is the 
 | Linden | 3 change, 6 every, 8 range, 10 tags, 11 pick, 12 create child |
 | Rowan | 1 add, 3 change, 6 every, 8 range, 10 tags, 13 remove |
 | Willow | 5 modify, 7 always, 8 range, 14 timer |
-
 | Strangler Fig | 1 add, 3 change, 6 every, 8 range, 10 tags, 11 pick, 13 remove, 15 target age |
 | Yew | 1 add, 6 every, 8 range, 16 mature |
 | Alder | 1 add, 6 every, 8 range, 17 to soil |
 
-All 17 words are used; no word outside FBW-1 to FBW-17. Fig is broadleaf, so a young Fig killed by another Fig spreads broadleaf blight.
+All 17 words are used; no word outside FBW-1 to FBW-17. Fig is broadleaf, so a young Fig killed by another Fig spreads broadleaf blight. Fig's `target age` is read from the victim as it is removed.
