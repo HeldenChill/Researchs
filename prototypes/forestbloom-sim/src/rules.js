@@ -28,7 +28,7 @@ export { auras };
 export function multiplier(state, tree) {
   let m = 1;
   for (const { step } of auras(state, tree)) if (step.verb === 'boost') m += step.amount;
-  return m + state.cfg.soilBonus * state.cells.get(`${tree.x},${tree.y}`).soil;
+  return m + state.cfg.soilBonus * state.cells.get(`${tree.x},${tree.y}`).soil + state.cfg.graftBonus * (tree.level ?? 0);
 }
 
 // Target cells. A `deadwood` filter matches snags only; any other filter, or none, matches living trees only.
@@ -57,7 +57,8 @@ export function fire(state, tree, i, queue) {
     const age = target?.age ?? 0;
     for (const step of rule.do) {
       if (step.verb === 'add') {
-        const amount = typeof step.amount === 'object' ? age * step.amount.times : step.amount;
+        const amount = typeof step.amount !== 'object' ? step.amount
+          : step.amount.read === 'seeds' ? (state.seeds ?? 0) * step.amount.times : age * step.amount.times;
         if (step.to === 'soil') cell.soil += amount;
         else state.vitality += amount * multiplier(state, tree);
       } else if (step.verb === 'activate') {
@@ -70,7 +71,7 @@ export function fire(state, tree, i, queue) {
         if (cell.tree) killTree(state, cell.tree, 'removed');
         else cell.snag = null;
       } else if (step.verb === 'change' && step.op === 'create child') {
-        if (target) state.born.push(breed(tree.genome, target.genome, state.rng, state.cfg));
+        if (target) state.born.push({ child: breed(tree.genome, target.genome, state.rng, state.cfg), parent: tree, partner: target });
       }
     }
   }

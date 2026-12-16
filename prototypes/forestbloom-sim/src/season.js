@@ -60,9 +60,49 @@ export function runSeason(state, placement) {
   }
   state.trees = state.trees.filter((t) => t.alive);
   state.stats.births += state.born.length;
-  for (const g of state.born) state.stats.bornKinds.add(JSON.stringify([g.tags, g.lifespan, g.rules]));
-  for (const g of state.born.slice(0, cfg.seedlingCap)) state.hand.push(g);
+  for (const b of state.born) state.stats.bornKinds.add(JSON.stringify([b.child.tags, b.child.lifespan, b.child.rules]));
+  settleBirths(state);
   state.born = [];
   state.season++;
   return { vitalityGained: state.vitality - start, placed };
+}
+
+// Breeding experiment 08: what a birth becomes, by cfg.breedMode.
+function settleBirths(state) {
+  const cfg = state.cfg;
+  const mode = cfg.breedMode;
+  if (mode === 'hand') { for (const b of state.born.slice(0, cfg.seedlingCap)) state.hand.push(b.child); return; }
+  if (mode === 'bank') { state.seeds += state.born.length; return; }
+  if (mode === 'graft') {
+    const scores = (t) => t.genome.rules.some((r) => r.do.some((d) => d.verb === 'add' || d.verb === 'boost'));
+    for (const { parent, partner } of state.born) {
+      const alive = [parent, partner].filter((t) => t.alive);
+      const to = alive.find(scores) ?? (partner.alive ? partner : alive[0]);
+      if (to) to.level = (to.level ?? 0) + 1;
+    }
+    return;
+  }
+  // sprout and grove: the child grows next to its parent as a sapling; no free cell, the seed is lost.
+  for (const { child, parent } of state.born) {
+    const cell = inRange(state, parent.x, parent.y, 1).find((c) => !c.tree && !c.snag);
+    if (!cell) continue;
+    child.rules.forEach((r) => { if (r.when.every) r.when.mature = Math.max(r.when.mature ?? 0, cfg.sproutMature); });
+    placeTree(state, child, cell.x, cell.y);
+  }
+  if (mode === 'grove') fuseGroves(state);
+}
+
+// A 2 x 2 square of living trees sharing a non-deadwood tag fuses: top-left gains groveLevels, the other 3 leave cleanly.
+function fuseGroves(state) {
+  for (let y = 0; y < state.size - 1; y++) for (let x = 0; x < state.size - 1; x++) {
+    const cells = [[x, y], [x + 1, y], [x, y + 1], [x + 1, y + 1]].map(([a, b]) => state.cells.get(key(a, b)));
+    if (!cells.every((c) => c.tree)) continue;
+    const shared = cells[0].tree.genome.tags.filter((t) => cells.every((c) => c.tree.genome.tags.includes(t)));
+    if (!shared.length) continue;
+    const keep = cells[0].tree;
+    keep.level = (keep.level ?? 0) + state.cfg.groveLevels;
+    for (const c of cells.slice(1)) { c.tree.alive = false; c.tree = null; }
+    state.trees = state.trees.filter((t) => t.alive);
+    state.stats.groves = (state.stats.groves ?? 0) + 1;
+  }
 }

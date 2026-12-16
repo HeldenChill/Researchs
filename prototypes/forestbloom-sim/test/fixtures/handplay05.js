@@ -4,7 +4,7 @@ import { presetByName } from '../../src/presets.js';
 import { CONFIG } from '../../src/config.js';
 
 export function handplayStart() {
-  const s = makeState(1, { ...CONFIG, boardSize: 6, fireCap: 2, seedlingCap: 1 }); // 05 was played with these caps
+  const s = makeState(1, { ...CONFIG, boardSize: 6, fireCap: 2, seedlingCap: 1, breedMode: 'hand' }); // 05 was played with these rules
   placeTree(s, presetByName('Oak'), 2, 2, { age: 2, countdown: [1] });
   placeTree(s, presetByName('Birch'), 1, 2, { age: 3 });
   placeTree(s, presetByName('Aspen'), 3, 2, { age: 1, countdown: [1] });

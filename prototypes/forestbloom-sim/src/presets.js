@@ -31,3 +31,7 @@ export const PRESETS = [
 ];
 
 export const presetByName = (name) => structuredClone(PRESETS.find((p) => p.name === name));
+
+// Breeding experiment 08, bank mode only: cashes in the seed counter (not an approved preset).
+export const HAZEL = { name: 'Hazel', tags: ['broadleaf'], lifespan: 10,
+  rules: [{ when: { every: 2 }, reach: { range: 1 }, do: [{ verb: 'add', amount: { read: 'seeds', times: 0.2 } }] }] };
