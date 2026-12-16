@@ -7,7 +7,7 @@ const gain = (to, v = 1) => ({ word: 'add', value: v, to });
 const G = (filter) => ({ reach: 'global', filter, pick: 'all' });
 const P = (minVotes, filter, d) => ({ when: { kind: 'passive' }, minVotes, select: { reach: 'global', filter }, do: [d] });
 const mult = (name, targets, v2, v4, rules = []) => row({ name, note: `Mult to ${targets.join(', ')} by vote count. Vote 2: ${v2}. Vote 4: ${v4}.`, councilTargets: targets,
-  rules: [{ when: { kind: 'passive' }, minVotes: 1, select: { reach: 'global', filter: { building: true, tags: targets } }, do: [{ word: 'boost', value: 'councilMult' }] }, ...rules] });
+  rules: [{ when: { kind: 'passive' }, minVotes: 1, select: { reach: 'global', filter: { building: true, tags: targets } }, do: [{ word: 'boost', value: { read: 'councilMult' } }] }, ...rules] });
 
 export const councilRows = [
   mult('Admiral', ['Ship', 'Fortification'], 'heirloom Captain\'s Hat (count only)', 'Ship range +2', [
@@ -32,11 +32,11 @@ export const councilRows = [
   mult('Fool', ['Entertainment', 'Stall'], '1 Entertainment Blueprint pack (count only)', 'heirloom Jester\'s Hat (count only)', [
     vote(2, gain('blueprints')), vote(4, gain('heirlooms'))]),
   mult('Warrior', ['Training', 'Woodworking'], 'Training range +1 per 3 adjacent Nature', 'each time you build Woodworking, 1 Remove', [
-    { when: { kind: 'signal', event: 'created', reach: 'global', byMove: true, filter: { tags: ['Woodworking'] } }, minVotes: 4, do: [{ word: 'add', value: 1, to: 'removes' }] },
-    { when: { kind: 'passive' }, minVotes: 2, select: { reach: 'global', filter: { building: true, tags: ['Training'] } }, do: [{ word: 'modify', what: 'range', by: 1, perAround: { filter: { tags: ['Nature'] }, each: 3 } }] }]),
+    { when: { kind: 'signal', event: 'created', reach: 'global', cause: 'move', filter: { tags: ['Woodworking'] } }, minVotes: 4, do: [{ word: 'add', value: 1, to: 'removes' }] },
+    { when: { kind: 'passive' }, minVotes: 2, select: { reach: 'global', filter: { building: true, tags: ['Training'] } }, do: [{ word: 'modify', what: 'range', by: 1, per: { select: { from: 'target', reach: 'adjacent', filter: { tags: ['Nature'] } }, each: 3 } }] }]),
   mult('Inventor', ['Engineering', 'Provisioner'], 'each time a building in a Provisioner range triggers, 5% chance of 1 Reroll', 'building Engineering gives adjacent buildings +0.1 Mult', [
-    { when: { kind: 'signal', event: 'ran', reach: 'global', filter: { coveredBy: { tags: ['Provisioner'] } } }, minVotes: 2, do: [{ ...gain('rerolls'), chance: 0.05 }] },
-    { when: { kind: 'signal', event: 'created', reach: 'global', byMove: true, filter: { tags: ['Engineering'] } }, minVotes: 4, select: { reach: 'adjacent', from: 'event', filter: { building: true }, pick: 'all' }, do: [{ word: 'boost', value: 0.1 }] }]),
+    { when: { kind: 'signal', event: 'ran', reach: 'global', filter: { neighbours: { reach: 'coveredBy', tags: ['Provisioner'] } } }, minVotes: 2, do: [{ ...gain('rerolls'), chance: 0.05 }] },
+    { when: { kind: 'signal', event: 'created', reach: 'global', cause: 'move', filter: { tags: ['Engineering'] } }, minVotes: 4, select: { reach: 'adjacent', from: 'event', filter: { building: true }, pick: 'all' }, do: [{ word: 'boost', value: 0.1 }] }]),
   row({ name: 'Merchant', councilTargets: ['Trader'], note: 'No Mult. Votes 1, 3 and each from 5: 5 gold. From vote 2: each time a Trader triggers, 25% chance of 1 gold. Vote 4: shop 25% cheaper (out of scope). ',
     rules: [vote([1, 3, '5+'], gain('gold', 5)),
       { when: { kind: 'signal', event: 'ran', reach: 'global', filter: { tags: ['Trader'] } }, minVotes: 2, do: [{ ...gain('gold'), chance: 0.25 }] }] }),

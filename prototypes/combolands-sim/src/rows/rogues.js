@@ -17,7 +17,7 @@ export const roguesRows = [
     rules: [{ when: { kind: 'signal', event: 'removed', reach: 'self' }, do: [{ word: 'add', value: 5, to: 'gold' }] }] }),
   row({ name: 'Hideout', tags: [], placedOn: ['ground', 'sand'], noDuplicateRange: 2,
     note: 'Each time an adjacent building scores positive points, -100 and 1 gold.',
-    rules: [{ when: { kind: 'signal', event: 'scored', reach: 'adjacent', filter: { amount: '>0' } }, do: [{ word: 'add', value: -100 }, { word: 'add', value: 1, to: 'gold' }] }] }),
+    rules: [{ when: { kind: 'signal', event: 'added', reach: 'adjacent', filter: { to: ['score'], amount: '>0' } }, do: [{ word: 'add', value: -100 }, { word: 'add', value: 1, to: 'gold' }] }] }),
 ];
 
 // Batch 1 rows held at the gate were approved as CL-12 and moved into roguesRows.

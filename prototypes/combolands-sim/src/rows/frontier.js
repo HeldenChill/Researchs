@@ -33,9 +33,9 @@ export const frontierRows = [
     rules: [{ when: { kind: 'signal', event: 'created', reach: 'adjacent', filter: { tags: ['Nature'] } }, do: [add(1, { to: 'rerolls' })] }] }),
   row({ name: 'Shaman', tags: ['Sacred', 'Residence'], placedOn: ['ground', 'sand'], noDuplicateRange: 4,
     note: 'Each time another building in range 4 gains a Reroll, +20 per Frontier in range 4 (by guild).',
-    rules: [{ when: { kind: 'signal', event: 'gained', range: 4, filter: { counter: ['rerolls'] } }, select: range(4, { guild: 'Frontier' }), do: [add(20, { per: 'target' })] }] }),
+    rules: [{ when: { kind: 'signal', event: 'added', range: 4, filter: { to: ['rerolls'] } }, select: range(4, { guild: 'Frontier' }), do: [add(20, { per: 'target' })] }] }),
   row({ name: 'Grove', tags: ['Nature'],
-    needs: [{ adjacent: { filter: { kind: 'Forest' }, min: 1 } }],
+    needs: [{ reach: 'adjacent', filter: { kind: 'Forest' }, min: 1 }],
     note: 'Every 3 weeks, 1 Reroll. Only adjacent to Forest.',
     rules: [{ when: every(3), do: [add(1, { to: 'rerolls' })] }] }),
   row({ name: "Trapper's Lodge", tags: ['Husbandry'], placedOn: ['sand'],
@@ -48,9 +48,9 @@ export const frontierRows = [
     note: 'Each time a building is created in range 3, and when it is built itself, +50 per Healing or Sacred in range 3.',
     rules: [witch({ kind: 'signal', event: 'created', range: 3, filter: { building: true } }), witch({ kind: 'placed' })] }),
   row({ name: 'Shrine', tags: ['Sacred', 'Monument'],
-    needs: [{ adjacent: { filter: { tags: ['Nature'] }, min: 3 } }],
+    needs: [{ reach: 'adjacent', filter: { tags: ['Nature'] }, min: 3 }],
     note: 'Every 3 weeks, points = Rerolls you have x 50. Only where 3 or more Nature are adjacent.',
-    rules: [{ when: every(3), do: [add({ counter: 'rerolls', times: 50 })] }] }),
+    rules: [{ when: every(3), do: [add({ read: 'counter:rerolls', times: 50 })] }] }),
   row({ name: 'Campfire', tags: [], placedOn: ['ground', 'sand'],
     note: '+1 Mult to every adjacent building. Turns into Ash after 5 weeks (Ash turns back when triggered, created.js).',
     rules: [
@@ -59,7 +59,7 @@ export const frontierRows = [
     ] }),
   row({ name: 'Palisade', tags: ['Fortification'], placedOn: ['ground', 'sand'], connects: 'orth',
     note: 'Tiles enclosed by Palisade count as Frontier instead of their own guild (no diagonal connection). Up to 9 per placement (draw, out of scope).',
-    rules: [{ when: { kind: 'passive' }, select: { reach: 'enclosed' }, do: [{ word: 'modify', what: 'guild', guild: 'Frontier' }] }] }),
+    rules: [{ when: { kind: 'passive' }, select: { reach: 'enclosed' }, do: [{ word: 'modify', what: 'guild', set: 'Frontier' }] }] }),
 ];
 
 export const frontierHeld = [];

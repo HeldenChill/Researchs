@@ -31,7 +31,7 @@ function deliverEvents(s, causeId) {
     if (ev.type === 'removed' && ev.piece) {
       rowOf(ev.piece.kind).rules.forEach((rule, i) => {
         if (rule.when.kind === 'signal' && rule.when.event === 'removed' && rule.when.reach === 'self') {
-          out.push({ piece: ev.piece, kind: 'signal', rules: [i], causeId, sourceId: ev.sourceId, event: ev, afterRemoval: true });
+          out.push({ piece: ev.piece, kindAt: ev.piece.kind, kind: 'signal', rules: [i], causeId, sourceId: ev.sourceId, event: ev, afterRemoval: true });
         }
       });
     }
@@ -40,7 +40,7 @@ function deliverEvents(s, causeId) {
       const cp = s.offboard.find((q) => q.kind === ev.kind && q.layer === 'council');
       rowOf(ev.kind).rules.forEach((rule, i) => {
         const n = rule.when.kind === 'vote' ? [].concat(rule.when.n) : [];
-        if (n.some((k) => k === ev.votes || (k === '5+' && ev.votes >= 5))) out.push({ piece: cp, kind: 'signal', rules: [i], causeId, sourceId: ev.sourceId, event: ev });
+        if (n.some((k) => k === ev.votes || (k === '5+' && ev.votes >= 5))) out.push({ piece: cp, kindAt: cp.kind, kind: 'signal', rules: [i], causeId, sourceId: ev.sourceId, event: ev });
       });
       continue;
     }
@@ -48,13 +48,13 @@ function deliverEvents(s, causeId) {
       if (ev.sourceId === piece.id) continue;
       rowOf(piece.kind).rules.forEach((rule, i) => {
         const w = rule.when;
-        // CL-15 P3-k: 'changed' hears every create, remove and transform.
+        // CL-15 P3-k, CL-23: 'changed' hears creates and removes too (op create, remove); transform and grow emit 'changed'.
         if ((rule.minVotes ?? 0) > (piece.counters.votes ?? 0)) return; // CL-17 P5-c
-        if (w.byMove && ev.sourceId != null) return; // CL-17 P5-g: only what a placement move built
-        if (w.kind !== 'signal' || !(w.event === ev.type || (w.event === 'changed' && ['created', 'removed', 'transformed'].includes(ev.type)))) return;
+        if (w.cause === 'move' && ev.sourceId != null) return; // CL-17 P5-g, CL-24: only what a placement move built
+        if (w.kind !== 'signal' || !(w.event === ev.type || (w.event === 'changed' && ['created', 'removed'].includes(ev.type)))) return;
         const reach = w.reach ?? (w.range ? 'range' : 'adjacent');
-        // CL-15 P3-d: bySource tests reach on the piece that caused the change (none for a move).
-        if (w.bySource) {
+        // CL-15 P3-d: cause 'source' (CL-24, was bySource) tests reach on the piece that caused the change (none for a move).
+        if (w.cause === 'source') {
           const src = ev.sourceId == null ? null : allPieces(s).find((q) => q.id === ev.sourceId);
           if (!src || !tileInReach(s, piece, { reach, range: w.range, direction: w.direction }, src.x, src.y)) return;
         } else if (!tileInReach(s, piece, { reach, range: w.range, direction: w.direction }, ev.x, ev.y)) return;
@@ -62,7 +62,7 @@ function deliverEvents(s, causeId) {
         const t = { x: ev.x, y: ev.y, piece: subject && subject.kind === ev.kind ? subject : { id: -1, kind: ev.kind, x: ev.x, y: ev.y, layer: 'top', counters: {} } };
         if (w.reach === 'self' && w.event === 'removed') return; // only the removed piece itself, above
         if (w.filter && !matchFilter(s, t, w.filter, { self: piece, event: ev })) return;
-        out.push({ piece, kind: 'signal', rules: [i], causeId, sourceId: ev.sourceId, event: ev });
+        out.push({ piece, kindAt: piece.kind, kind: 'signal', rules: [i], causeId, sourceId: ev.sourceId, event: ev });
       });
     }
   }
@@ -95,32 +95,36 @@ function executeRule(s, piece, rule, item, entryId) {
     if (d.onlyIfPrevious && !prevOk) continue;
     if (d.chance != null && !(s.rng.next() < d.chance)) { prevOk = false; continue; } // CL-15 P3-c
     // CL-15 P3-n: the step runs only if a target the rule picked (before any removal) matches.
-    if (d.ifTarget && !ruleTargets.some((t) => t.piece && matchFilter(s, t, d.ifTarget, { self: piece }))) continue;
+    // CL-19: step `if` is a select that must find a target; from 'targets' tests the targets the rule picked (no new pick).
+    if (d.if && !(d.if.from === 'targets'
+      ? ruleTargets.some((t) => t.piece && matchFilter(s, t, d.if.filter, { self: piece }))
+      : targetsOf(s, piece, d.if, tctx).length > 0)) continue;
     // Targets were picked before earlier effects ran; drop pieces an earlier effect removed.
     const tg = (d.select ? pick(d.select) : ruleTargets).filter((t) => !t.piece || exists(s, t.piece));
     switch (d.word) {
       case 'add': {
         let n = d.per === 'target' ? tg.length : d.per === 'removed' ? removed : d.per === 'created' ? created : 1;
-        if (d.per === 'distinctKind') { // CL-14 P2-p
-          const names = new Set(tg.filter((t) => t.piece).map((t) => t.piece.kind));
-          if (d.includeSelf) names.add(piece.kind);
-          n = names.size;
+        // CL-20: per { select?, count?, each? }: count the rule targets (or a select), pieces or distinct kinds, per each.
+        if (d.per && typeof d.per === 'object') {
+          const pool = d.per.select ? targetsOf(s, piece, d.per.select, tctx) : tg;
+          if (d.per.count === 'kinds') {
+            const names = new Set(pool.filter((t) => t.piece).map((t) => t.piece.kind));
+            if (d.per.includeSelf) names.add(piece.kind);
+            n = names.size;
+          } else n = pool.length;
+          if (d.per.each) n = Math.floor(n / d.per.each);
         }
-        if (d.perEach) n = Math.floor(n / d.perEach); // CL-14 P2-n
-        // CL-14 P2-o: value sources 'eventAmount' (scored amount after Mult) and 'stored' (this piece's store).
-        const v = d.value === 'eventAmount' ? (item.event?.amountAfterMult ?? 0) : d.value === 'stored' ? (piece.counters.stored || 0)
-          : typeof d.value === 'object' ? (s[d.value.counter] ?? 0) * (d.value.times ?? 1) : d.value; // object: CL-15 P3-m
+        const v = readValue(s, piece, d.value, item);
         const amount = v * n;
         if (d.to === 'councilVote') { // CL-17 P5-a: votes from rules (Politician, Spymaster, Statuette)
           for (let k = 0; k < amount; k++) { const c = pickCouncillor(s, piece, d.councillor, item); if (c) castVote(s, c, piece.id); }
-        } else if (d.to === 'stored') piece.counters.stored = (piece.counters.stored || 0) + amount;
+        } else if (d.to === 'store') piece.counters.store = (piece.counters.store || 0) + amount; // CL-20: own piece store
         else if ((d.to ?? 'score') === 'score') value += amount;
         else {
           s[d.to] += amount;
           // CL-15 P3-i: a gain on a town counter is a signal at the earner's tile.
-          if (amount > 0) s.events.push({ type: 'gained', counter: d.to, amount, kind: piece.kind, x: piece.x, y: piece.y, sourceId: piece.id });
+          if (amount > 0) s.events.push({ type: 'added', to: d.to, amount, kind: piece.kind, x: piece.x, y: piece.y, sourceId: piece.id });
         }
-        if (d.reset) piece.counters.stored = 0;
         prevOk = true;
         break;
       }
@@ -150,9 +154,9 @@ function executeRule(s, piece, rule, item, entryId) {
             created++; n++;
           } else if (d.op === 'transform' && t.piece) {
             transformPiece(s, t.piece, d.kind); initPiece(s, t.piece); n++;
-            s.events.push({ type: 'transformed', kind: t.piece.kind, x: t.piece.x, y: t.piece.y, sourceId: piece.id }); // CL-15 P3-k
+            s.events.push({ type: 'changed', op: 'transform', kind: t.piece.kind, x: t.piece.x, y: t.piece.y, sourceId: piece.id }); // CL-15 P3-k
             // CL-14 P2-b: a piece its own rule transforms has grown.
-            if (t.piece.id === piece.id) s.events.push({ type: 'grown', kind: piece.kind, x: piece.x, y: piece.y, sourceId: piece.id });
+            if (t.piece.id === piece.id) s.events.push({ type: 'changed', op: 'grow', kind: piece.kind, x: piece.x, y: piece.y, sourceId: piece.id });
           }
         }
         prevOk = n > 0;
@@ -162,7 +166,7 @@ function executeRule(s, piece, rule, item, entryId) {
         let any = false;
         for (const t of tg) {
           if (!t.piece || rowOf(t.piece.kind).activatable === false) continue;
-          children.push({ piece: t.piece, kind: 'activate', rules: nonPassiveRules(t.piece), causeId: entryId, sourceId: piece.id });
+          children.push({ piece: t.piece, kindAt: t.piece.kind, kind: 'activate', rules: nonPassiveRules(t.piece), causeId: entryId, sourceId: piece.id });
           any = true;
         }
         prevOk = any;
@@ -196,14 +200,24 @@ function executeRule(s, piece, rule, item, entryId) {
   return { value, children, targets: nTargets };
 }
 
+// CL-20: value is a number or { read, times }: a town counter, this piece's store, or the signal's score after Mult.
+function readValue(s, piece, value, item) {
+  if (typeof value !== 'object' || value === null) return value;
+  const r = value.read;
+  const base = r.startsWith('counter:') ? (s[r.slice(8)] ?? 0) : r === 'store' ? (piece.counters.store || 0) : r === 'event' ? (item.event?.amountAfterMult ?? 0) : 0;
+  return base * (value.times ?? 1);
+}
+
 function runItem(s, ctx, item) {
   const piece = item.piece;
   if (!exists(s, piece) && !item.afterRemoval) return;
   if (++ctx.count > MAX_RUNS_PER_WEEK) { ctx.terminated = false; ctx.stack.length = 0; return; }
+  // A piece that changed kind after this run was queued (a Crop grew) skips it: rule indices belong to the old kind.
+  if (item.kindAt && item.kindAt !== piece.kind) return;
   const row = rowOf(piece.kind);
-  // CL-15 P3-a: a rule with onlyIf runs only if that select finds a target; an activation skips the check.
+  // CL-15 P3-a, CL-19: a rule with if runs only if that select finds a target; an activation skips the check.
   if (item.kind !== 'activate') {
-    const kept = item.rules.filter((i) => !row.rules[i].onlyIf || targetsOf(s, piece, row.rules[i].onlyIf, { event: item.event }).length > 0);
+    const kept = item.rules.filter((i) => !row.rules[i].if || targetsOf(s, piece, row.rules[i].if, { event: item.event }).length > 0);
     for (const i of item.rules) if (!kept.includes(i) && item.kind === 'base' && row.rules[i].when.kind === 'every') piece.counters[`wait${i}`] = waitOf(s, piece, row.rules[i].when.n);
     if (kept.length === 0) return;
     item = { ...item, rules: kept };
@@ -227,7 +241,7 @@ function runItem(s, ctx, item) {
   s.events.push({ type: 'ran', kind: piece.kind, x: piece.x, y: piece.y, sourceId: piece.id });
   // CL-12 P1-f: a run that scored sends its raw amount (before Mult).
   // CL-14 P2-o: it also carries the amount after the Mult at run time (roundEven(raw x Mult)).
-  if (entry.raw !== 0) s.events.push({ type: 'scored', amount: entry.raw, amountAfterMult: roundEven(entry.raw * mult0), kind: piece.kind, x: piece.x, y: piece.y, sourceId: piece.id });
+  if (entry.raw !== 0) s.events.push({ type: 'added', to: 'score', amount: entry.raw, amountAfterMult: roundEven(entry.raw * mult0), kind: piece.kind, x: piece.x, y: piece.y, sourceId: piece.id });
   children = [...children, ...deliverEvents(s, entry.id)];
   pushChildren(s, ctx, children);
 }
@@ -268,7 +282,7 @@ export function playWeek(s, move) {
     dueIds.push(np.id);
     pushChildren(s, ctx, deliverEvents(s, null)); // listeners run after the building's own on-create
     const placed = rowOf(np.kind).rules.map((r, i) => (r.when.kind === 'placed' ? i : -1)).filter((i) => i >= 0);
-    if (placed.length) ctx.stack.push({ piece: np, kind: 'base', rules: placed, causeId: null, sourceId: null });
+    if (placed.length) ctx.stack.push({ piece: np, kindAt: np.kind, kind: 'base', rules: placed, causeId: null, sourceId: null });
     drain(s, ctx);
   }
 
@@ -278,7 +292,7 @@ export function playWeek(s, move) {
       const row = rowOf(piece.kind);
       if (row.tier !== tier) continue;
       const idx = dueRuleIndexes(s, piece);
-      if (idx.length) { items.push({ piece, kind: 'base', rules: idx, causeId: null, sourceId: null }); dueIds.push(piece.id); }
+      if (idx.length) { items.push({ piece, kindAt: piece.kind, kind: 'base', rules: idx, causeId: null, sourceId: null }); dueIds.push(piece.id); }
     }
     for (const item of s.rng.shuffle(items)) { ctx.stack.push(item); drain(s, ctx); }
     if (!ctx.terminated) break;

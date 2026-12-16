@@ -1003,6 +1003,21 @@ flowchart LR
           </tbody>
         </table></div>
 
+        <p><strong>Pass 3 reduce phase, on paper (CL-18 to CL-24), 2026-12-16.</strong> Do we need all 78 words? Each added word got a verdict: drop (other words already say it), merge (several become one general word) or keep. 78 become 56: base 28 unchanged, 30 added words removed, 8 general words added. Built 2026-12-16: the simulator runs with 56 words, 180 tests pass, and a frozen run of all 175 items matched exactly after every change. Full record in <a href="10-reduce-phase.md">10-reduce-phase.md</a>.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">ID</th><th scope="col">Group</th><th scope="col">Decision</th><th scope="col">Count</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">CL-18</th><td>Counters</td><td>potions, blueprints, votes, paints, heirloomValue are counter names, not words</td><td>78 to 74</td></tr>
+            <tr><th scope="row">CL-19</th><td>Conditions</td><td><code>onlyIf</code> and <code>ifTarget</code> become one <code>if</code></td><td>74 to 73</td></tr>
+            <tr><th scope="row">CL-20</th><td>How much</td><td>4 count words become <code>per</code>; 3 value words become <code>read</code></td><td>73 to 68</td></tr>
+            <tr><th scope="row">CL-21</th><td>Needs</td><td>needs uses base reaches (<code>orth</code>, <code>global</code>, <code>range</code>) and one bound</td><td>68 to 65</td></tr>
+            <tr><th scope="row">CL-22</th><td>Modify</td><td>guild is a field name; reach pair becomes one reach circle; sign kept</td><td>65 to 63</td></tr>
+            <tr><th scope="row">CL-23</th><td>Signals</td><td>events <code>added</code> and <code>changed {op}</code>; councilMult into <code>read</code>; triggered, vote, minVotes kept</td><td>63 to 59</td></tr>
+            <tr><th scope="row">CL-24</th><td>Other</td><td>rarity and coveredBy filter dropped; bySource and byMove become <code>cause</code></td><td>59 to 56</td></tr>
+          </tbody>
+        </table></div>
+        <p class="meta">Done: RD-1 stage B built, behaviour unchanged. Open: RD-3 commit, waiting on the owner. RD-2 the 20 kept added words may still fold later (for example <code>minVotes</code> if <code>if</code> gains a counter test).</p>
+
         <h3>4. Settled</h3>
         <ul>
           <li><strong>CL-1</strong> research documents in English.</li>
@@ -1016,6 +1031,7 @@ flowchart LR
           <li><strong>CL-16</strong> batch 4 (Martial, Frontier): P4-a to P4-d as recommended.</li>
           <li><strong>CL-15</strong> batch 3 (Civic, Commercial): P3-a to P3-n as recommended.</li>
           <li><strong>CL-14</strong> batch 2 (Agricultural, Maritime): P2-a to P2-p as recommended; Shoreline is an Ocean tile next to land.</li>
+          <li><strong>CL-18 to CL-24</strong> reduce phase on paper: 78 words to 56, no new Do word (see table above).</li>
         </ul>
         <p class="meta">Source for building rules: <a href="https://deilru.com/combolands-buildings-guide/">deilru buildings guide</a>, whole page read for the held-out test, not runtime-verified. Full record: <a href="08-primitives-and-interaction-depth.md">file 08</a>.</p>
       </section>

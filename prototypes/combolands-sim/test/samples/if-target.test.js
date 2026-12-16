@@ -5,7 +5,7 @@ import { allPieces } from '../../src/state.js';
 import { fromAscii } from '../helpers.js';
 import { withRows, reset } from './_setup.js';
 
-test('ifTarget (P3-n, CL-15): Jeweller raises heirloom value by 3 when the removed building is Luxury, else 1', () => {
+test('if from targets (P3-n, CL-15, now CL-19): Jeweller raises heirloom value by 3 when the removed building is Luxury, else 1', () => {
   // Source: Jeweller "removes 1 random adjacent building and raises the sell value ... by 1 (by 3 if ... Luxury)".
   // Expected-value reasoning: fires in the 4th playWeek. Board 1: only neighbour is a Bank (Luxury): removed, +1 +2 = 3.
   // Board 2: only neighbour is a Church (not Luxury): removed, +1.

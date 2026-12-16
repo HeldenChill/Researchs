@@ -8,7 +8,7 @@ import { withRows, reset } from './_setup.js';
 const trigger = { name: 'Test Trigger', guild: null, tier: 'standard', tags: [], note: 'test only: when built, activates adjacent Plots.',
   rules: [{ when: { kind: 'placed' }, select: { reach: 'adjacent', filter: { kind: 'Plot' }, pick: 'all' }, do: [{ word: 'activate' }] }] };
 
-test('onlyIf (P3-a, CL-15): a Plot with no Irrigator does not run; triggered, it changes anyway', () => {
+test('rule if (P3-a, CL-15, now CL-19): a Plot with no Irrigator does not run; triggered, it changes anyway', () => {
   // Source: "If another building triggers it, it gains the points and moves to the next stage even without meeting the condition."
   // Expected-value reasoning: Plot at (0,0), no Irrigator anywhere. Its every-1 rule is due in week 2 (fromAscii
   // countdown 1,0). Weeks 1 and 2: the check fails, so the rule does not run at all: no log entry for the Plot,

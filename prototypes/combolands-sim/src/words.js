@@ -76,16 +76,19 @@ function passiveEffects(s, piece, word, what) {
       if (!passiveTargetIds(s, src).has(piece.id)) continue;
       // CL-14 P2-k: a value read from the game (CL-4 setting): the source's own Mult above 1.
       if (d.per === 'level') out.push({ ...d, value: d.value * (1 + (src.piece.counters.level || 0)) }); // CL-15 P3-g
-      else if (d.value === 'councilMult') { // CL-17 P5-d: the council vote table; Wild buildings get none (source)
+      else if (d.value?.read === 'councilMult') { // CL-17 P5-d, CL-23 read: the council vote table; Wild buildings get none (source)
         if (piece.paint && rowOf(piece.paint).paint === 'rainbow') continue;
         const v = src.piece.counters.votes ?? 0;
         out.push({ ...d, value: v <= 0 ? 0 : v <= 2 ? 0.25 : v <= 4 ? 0.5 : 0.75 + 0.25 * (v - 5) });
-      } else if (d.value === 'ownMultAbove1') out.push({ ...d, value: Math.max(0, multOf(s, src.piece) - 1) });
+      } else if (d.value?.read === 'ownMultAbove1') out.push({ ...d, value: Math.max(0, multOf(s, src.piece) - 1) }); // CL-20 read
       else out.push(d);
-      // CL-17 P5-f: perAround scales the amount by matching tiles around the target (adjacent, or its own range), per each.
-      if (d.perAround) {
-        const e = out[out.length - 1];
-        const k = Math.floor(aroundCount(s, piece, d.perAround) / (d.perAround.each ?? 1));
+      // CL-20 per: from 'target' counts matching tiles around the receiving piece (adjacent, or its own range), per each
+      // (was perAround, CL-17 P5-f); without from it counts the select from the source (was boost per target to self).
+      if (d.per && typeof d.per === 'object' && d.per.select) {
+        const e = out[out.length - 1], sel = d.per.select;
+        const raw = sel.from === 'target' ? aroundCount(s, piece, { filter: sel.filter, range: sel.reach === 'range' ? sel.range : undefined })
+          : targetsOf(s, src.piece, sel, { raw: true }).length;
+        const k = Math.floor(raw / (d.per.each ?? 1));
         out[out.length - 1] = e.word === 'modify' ? { ...e, by: e.by * k } : { ...e, value: e.value * k };
       }
     }
@@ -106,10 +109,10 @@ function withReachCircles(s, piece, base) {
     for (const d of src.rule.do) {
       if (d.word !== 'modify' || d.what !== 'reach') continue;
       if (!passiveTargetIds(s, src).has(piece.id)) continue;
-      // CL-16 P4-c: whenInRange false (Stable) skips the check that the modifier stands in the range (Crane).
-      if (d.whenInRange !== false && !base.some((t) => t.x === src.piece.x && t.y === src.piece.y)) continue;
+      // CL-22: anywhere (Stable) skips the check that the modifier stands in the range (Crane).
+      if (!d.anywhere && !base.some((t) => t.x === src.piece.x && t.y === src.piece.y)) continue;
       const seen = new Set(out.map((t) => `${t.x},${t.y}`));
-      out = [...out, ...tilesInRange(src.piece.x, src.piece.y, d.range, s.w, s.h).filter((t) => !(t.x === piece.x && t.y === piece.y) && !seen.has(`${t.x},${t.y}`))];
+      out = [...out, ...tilesInRange(src.piece.x, src.piece.y, d.circle, s.w, s.h).filter((t) => !(t.x === piece.x && t.y === piece.y) && !seen.has(`${t.x},${t.y}`))];
     }
   }
   return out;
@@ -139,7 +142,7 @@ export function baseTagsOf(piece) {
 // CL-16 P4-d: a passive 'modify guild' (Palisade) replaces the row's guild; the last one wins.
 export function guildOf(s, piece) {
   const ds = passiveEffects(s, piece, 'modify', 'guild');
-  return ds.length ? ds[ds.length - 1].guild : rowOf(piece.kind).guild;
+  return ds.length ? ds[ds.length - 1].set : rowOf(piece.kind).guild; // CL-22: guild is a field name, value in set
 }
 export function tagsOf(s, piece) {
   const tags = baseTagsOf(piece);
@@ -290,7 +293,11 @@ export function matchFilter(s, t, filter, ctx = {}) {
   if (filter.terrain && !terrainIn(s, t.x, t.y, filter.terrain)) return false;
   // CL-12 P1-f: amount tests the score a scored signal carries.
   if (filter.amount === '>0' && !(ctx.event?.amount > 0)) return false;
-  if (filter.counter && !filter.counter.includes(ctx.event?.counter)) return false; // CL-15 P3-i
+  if (filter.to && !filter.to.includes(ctx.event?.to)) return false; // CL-23: where an 'added' landed (was counter, CL-15 P3-i)
+  if (filter.op) { // CL-23: which change landed; created and removed events carry it by type
+    const op = ctx.event?.op ?? (ctx.event?.type === 'created' ? 'create' : ctx.event?.type === 'removed' ? 'remove' : undefined);
+    if (!filter.op.includes(op)) return false;
+  }
   // CL-15 P3-j: every offset tile holds its kind (offsets from this tile).
   if (filter.pattern && !filter.pattern.every((o) => pieceAt(s, t.x + o.dx, t.y + o.dy)?.kind === o.kind)) return false;
   const p = t.piece;
@@ -307,12 +314,14 @@ export function matchFilter(s, t, filter, ctx = {}) {
   if (filter.notTags && filter.notTags.some((tag) => (tg ?? tagsOf(s, p)).includes(tag))) return false;
   if (filter.canBeActivated && rowOf(p.kind).activatable === false) return false;
   // CL-17 P5-e: neighbours.tags / neighbours.terrain: some adjacent tile has a piece with one of the tags / that terrain.
-  if (filter.neighbours?.tags && !adjacent8(p.x, p.y, s.w, s.h).some((q) => { const n = pieceAt(s, q.x, q.y); return n && filter.neighbours.tags.some((tag) => (ctx.raw ? baseTagsOf(n) : tagsOf(s, n)).includes(tag)); })) return false;
-  if (filter.neighbours?.terrain && !adjacent8(p.x, p.y, s.w, s.h).some((q) => terrainIn(s, q.x, q.y, filter.neighbours.terrain))) return false;
-  // CL-17 P5-h: the tile is in the range of (or adjacent to) a piece with one of the tags.
-  if (filter.coveredBy) {
+  const nbAdj = filter.neighbours && (filter.neighbours.reach ?? 'adjacent') === 'adjacent';
+  if (nbAdj && filter.neighbours.tags && !adjacent8(p.x, p.y, s.w, s.h).some((q) => { const n = pieceAt(s, q.x, q.y); return n && filter.neighbours.tags.some((tag) => (ctx.raw ? baseTagsOf(n) : tagsOf(s, n)).includes(tag)); })) return false;
+  if (nbAdj && filter.neighbours.terrain && !adjacent8(p.x, p.y, s.w, s.h).some((q) => terrainIn(s, q.x, q.y, filter.neighbours.terrain))) return false;
+  // CL-17 P5-h, CL-24: neighbours with reach coveredBy: the tile is in the range of (or adjacent to) a piece with one
+  // of the tags (base tags, as before).
+  if (filter.neighbours?.reach === 'coveredBy') {
     const covers = reachTiles(s, { id: -1, x: t.x, y: t.y }, { reach: 'coveredBy' }, ctx.raw).map((q) => pieceAt(s, q.x, q.y)).filter(Boolean);
-    if (!covers.some((c) => filter.coveredBy.tags.some((tag) => baseTagsOf(c).includes(tag)))) return false;
+    if (!covers.some((c) => filter.neighbours.tags.some((tag) => baseTagsOf(c).includes(tag)))) return false;
   }
   if (filter.neighbours?.only === 'self') {
     const around = adjacent8(p.x, p.y, s.w, s.h).map((q) => pieceAt(s, q.x, q.y)).filter(Boolean);
@@ -366,15 +375,21 @@ export function pickTargets(s, piece, targets, select) {
 function countMatching(s, tiles, filter) {
   return tiles.filter((p) => matchFilter(s, { x: p.x, y: p.y, piece: pieceAt(s, p.x, p.y) }, filter)).length;
 }
-// One needs entry: adjacent (orth CL-14 P2-g) or global (town count, CL-14 P2-f).
+// CL-21: one needs entry = { reach, r?, filter, min?, max? }. Reach is a CL-5 reach counted from the cell with plain
+// geometry (no rails, no reach circles: nothing is placed yet). min and max are a number or 'all' (every counted tile).
+function needTiles(s, x, y, n) {
+  switch (n.reach ?? 'adjacent') {
+    case 'global': { const out = []; for (let j = 0; j < s.h; j++) for (let i = 0; i < s.w; i++) out.push({ x: i, y: j }); return out; }
+    case 'orth': return orth4(x, y, s.w, s.h);
+    case 'range': return tilesInRange(x, y, n.r, s.w, s.h);
+    default: return adjacent8(x, y, s.w, s.h);
+  }
+}
 function needMet(s, x, y, n) {
-  // CL-14 P2-l: every tile in range r (the tile itself included) has one of the listed terrains.
-  if (n.range) return tilesInRange(x, y, n.range.r, s.w, s.h).every((p) => terrainIn(s, p.x, p.y, n.range.allTerrain));
-  let tiles, spec;
-  if (n.global) { spec = n.global; tiles = []; for (let j = 0; j < s.h; j++) for (let i = 0; i < s.w; i++) tiles.push({ x: i, y: j }); }
-  else { spec = n.adjacent; tiles = spec.orth ? orth4(x, y, s.w, s.h) : adjacent8(x, y, s.w, s.h); }
-  const k = countMatching(s, tiles, spec.filter);
-  return k >= (spec.min ?? 0) && k <= (spec.max ?? Infinity);
+  const tiles = needTiles(s, x, y, n);
+  const k = countMatching(s, tiles, n.filter);
+  const bound = (b, dflt) => (b === 'all' ? tiles.length : b ?? dflt);
+  return k >= bound(n.min, 0) && k <= bound(n.max, Infinity);
 }
 
 export function legalCells(s, kind) {
@@ -401,16 +416,16 @@ export function legalCells(s, kind) {
 
 // ---------- validation: names every key or word outside the frozen shapes ----------
 export const ROW_KEYS = ['name', 'tags', 'tier', 'cap', 'countsWhenZero', 'activatable', 'takesMult', 'layer', 'placedOn', 'builtOver', 'noDuplicateRange', 'needs', 'guild', 'terrainOverride', 'exemptsDuplicateRange', 'overwritable', 'connects', 'range', 'stacksOnSelf', 'unremovable', 'councilTargets', 'paint', 'rules', 'note'];
-const RULE_KEYS = ['when', 'select', 'do', 'params', 'note', 'onlyIf', 'minVotes'];
+const RULE_KEYS = ['when', 'select', 'do', 'params', 'note', 'if', 'minVotes'];
 const WHEN_KINDS = ['placed', 'every', 'signal', 'passive', 'triggered', 'vote']; // triggered: CL-16 P4-a, runs only on activation
-const WHEN_KEYS = ['kind', 'n', 'alsoOnPlaceWeek', 'event', 'filter', 'reach', 'range', 'direction', 'bySource', 'byMove'];
+const WHEN_KEYS = ['kind', 'n', 'alsoOnPlaceWeek', 'event', 'filter', 'reach', 'range', 'direction', 'cause'];
 const SELECT_KEYS = ['from', 'reach', 'range', 'filter', 'pick', 'preferEmpty', 'excludeSource', 'excludeEvent', 'direction', 'growsWith'];
 const REACHES = ['connected', 'coveredBy', 'adjacent', 'orth', 'range', 'self', 'here', 'direction', 'enclosed', 'event', 'global'];
-const FILTER_KEYS = ['tags', 'notTags', 'building', 'kind', 'tileEmpty', 'tileOrOverwritable', 'terrain', 'neighbours', 'canBeActivated', 'guild', 'amount', 'notKind', 'counter', 'pattern', 'coveredBy', 'painted'];
-const DO_COMMON = ['word', 'select', 'onlyIfPrevious', 'chance', 'ifTarget'];
-const DO_WORDS = { add: [...DO_COMMON, 'value', 'per', 'to', 'perEach', 'includeSelf', 'reset', 'councillor'], boost: [...DO_COMMON, 'value', 'per', 'to', 'perAround'], change: [...DO_COMMON, 'op', 'kind'], activate: [...DO_COMMON], modify: [...DO_COMMON, 'what', 'by', 'stacks', 'tags', 'range', 'whenInRange', 'guild', 'perAround'], custom: [...DO_COMMON, 'name'] };
+const FILTER_KEYS = ['tags', 'notTags', 'building', 'kind', 'tileEmpty', 'tileOrOverwritable', 'terrain', 'neighbours', 'canBeActivated', 'guild', 'amount', 'notKind', 'to', 'op', 'pattern', 'painted'];
+const DO_COMMON = ['word', 'select', 'onlyIfPrevious', 'chance', 'if'];
+const DO_WORDS = { add: [...DO_COMMON, 'value', 'per', 'to', 'councillor'], boost: [...DO_COMMON, 'value', 'per', 'to'], change: [...DO_COMMON, 'op', 'kind'], activate: [...DO_COMMON], modify: [...DO_COMMON, 'what', 'by', 'stacks', 'tags', 'circle', 'anywhere', 'set', 'per'], custom: [...DO_COMMON, 'name'] };
 const TIERS = ['earliest', 'early', 'standard', 'late', 'latest'];
-export const PARAMETER_KEYS = ['tier', 'countsWhenZero', 'activatable', 'takesMult', 'layer', 'guild', 'terrainOverride', 'overwritable', 'alsoOnPlaceWeek', 'pick', 'preferEmpty', 'excludeSource', 'excludeEvent', 'per', 'perEach', 'includeSelf', 'stacks', 'onlyIfPrevious', 'direction', 'growsWith'];
+export const PARAMETER_KEYS = ['tier', 'countsWhenZero', 'activatable', 'takesMult', 'layer', 'guild', 'terrainOverride', 'overwritable', 'alsoOnPlaceWeek', 'pick', 'preferEmpty', 'excludeSource', 'excludeEvent', 'per', 'stacks', 'onlyIfPrevious', 'direction', 'growsWith'];
 
 export function validateRow(row) {
   const errs = [];
@@ -418,7 +433,7 @@ export function validateRow(row) {
   for (const k of Object.keys(row)) if (!ROW_KEYS.includes(k)) errs.push(`${nm}: unknown row key ${k}`);
   if (!TIERS.includes(row.tier)) errs.push(`${nm}: bad tier ${row.tier}`);
   const checkFilter = (f, where) => { if (f) for (const k of Object.keys(f)) if (!FILTER_KEYS.includes(k)) errs.push(`${nm}: unknown filter key ${k} in ${where}`); };
-  for (const n of row.needs ?? []) checkFilter((n.adjacent ?? n.global)?.filter, 'needs'); // n.range has no filter
+  for (const n of row.needs ?? []) checkFilter(n.filter, 'needs');
   (row.rules ?? []).forEach((rule, i) => {
     for (const k of Object.keys(rule)) if (!RULE_KEYS.includes(k)) errs.push(`${nm}: unknown rule key ${k}`);
     if (!WHEN_KINDS.includes(rule.when?.kind)) errs.push(`${nm}: unknown when ${rule.when?.kind}`);

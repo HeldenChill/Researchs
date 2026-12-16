@@ -5,7 +5,7 @@ import { fromAscii } from '../helpers.js';
 import { withRows, reset } from './_setup.js';
 
 const listener = { name: 'Source Listener', guild: null, tier: 'standard', tags: [], note: 'test only',
-  rules: [{ when: { kind: 'signal', event: 'changed', reach: 'adjacent', bySource: true }, do: [{ word: 'add', value: 1, to: 'gold' }] }] };
+  rules: [{ when: { kind: 'signal', event: 'changed', reach: 'adjacent', cause: 'source' }, do: [{ word: 'add', value: 1, to: 'gold' }] }] };
 const maker = (name, direction) => ({ name, guild: null, tier: 'standard', tags: [], note: 'test only: creates a Forest beside it.',
   rules: [{ when: { kind: 'placed' }, select: { reach: 'direction', direction, filter: { tileEmpty: true } }, do: [{ word: 'change', op: 'create', kind: 'Forest' }] }] });
 

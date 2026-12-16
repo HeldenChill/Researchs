@@ -15,7 +15,7 @@ export const createdRows = [
     rules: [{ when: every(3, { alsoOnPlaceWeek: false }), select: { reach: 'range', range: 3, filter: { tags: ['Crop'] }, pick: 'all' }, do: [add(30, { per: 'target' })] }] }),
   row({ name: 'Fruit Orchard (grown)', tags: ['Crop', 'Farm'],
     note: 'Grown Fruit Orchard: +1 own Mult per adjacent Apiary.',
-    rules: [{ when: { kind: 'passive' }, select: { reach: 'adjacent', filter: { kind: 'Apiary' }, pick: 'all' }, do: [{ word: 'boost', value: 1, per: 'target', to: 'self' }] }] }),
+    rules: [{ when: { kind: 'passive' }, select: { reach: 'self' }, do: [{ word: 'boost', value: 1, per: { select: { reach: 'adjacent', filter: { kind: 'Apiary' }, pick: 'all' } } }] }] }),
   row({ name: 'Vineyard (grown)', tags: ['Crop', 'Farm', 'Luxury'], note: 'Grown Vineyard: no further effect.', rules: [] }),
   row({ name: 'Cotton Field (grown)', tags: ['Crop', 'Farm'], note: 'Grown Cotton Field: no further effect.', rules: [] }),
   row({ name: 'Ash', tags: [], note: 'What Campfire turns into; turns back into Campfire when triggered.',

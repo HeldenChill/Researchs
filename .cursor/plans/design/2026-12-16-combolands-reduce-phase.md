@@ -1,6 +1,6 @@
 # Combolands Pass 3 reduce phase (design)
 
-Date: 2026-12-16. Branch `explore/combolands-primitives`. Follows the full-basis cover (`2026-12-15-combolands-full-basis.md`, CL-12 to CL-17).
+Date: 2026-12-16. Branch `explore/combolands-reduce` (from main). Follows the full-basis cover (`2026-12-15-combolands-full-basis.md`, CL-12 to CL-17).
 
 ## Intent
 The cover found 78 registry words that build all 175 items (132 buildings, 12 created kinds, 15 councillors, 16 modifiers). Many of the 50 added words were one-off patches. Goal: find the words that are really needed. A word is dropped only when other words already say the same thing.
@@ -69,3 +69,14 @@ Owner gate per group, as with CL-12 to CL-17. Each approved group gets an ID sta
 
 ## Left to the plan
 Exact order of groups, the scoring-equality harness, test file names.
+
+## Decision log
+| ID | Decision |
+|---|---|
+| CL-18 | A1 counters: 4 drop, heirloomValue split (value-from-counter to A3) |
+| CL-19 | A2 conditions: onlyIf + ifTarget merge into `if`; minVotes to A6 |
+| CL-20 | A3: 4 count words into `per`, 3 value words into `read`; councilMult to A6 |
+| CL-21 | A4: needs orth, global dropped into base reaches; max + allTerrain merged into needs bound; 68 to 65 |
+| CL-22 | A5: modify guild dropped, reach pair merged into reach circle, sign kept; 65 to 63 |
+| CL-23 | A6: removed self dropped, added and changed merges, councilMult into read, triggered vote minVotes kept; 63 to 59 |
+| CL-24 | A7: rarity, coveredBy filter dropped; bySource + byMove into cause; 16 kept; 59 to 56 |

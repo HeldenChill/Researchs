@@ -7,7 +7,7 @@ const asList = (k) => (k == null ? [] : Array.isArray(k) ? k : [k]);
 function kindsOf(row) {
   const out = [];
   const fromFilter = (f) => { if (f) out.push(...asList(f.kind)); };
-  for (const n of row.needs ?? []) fromFilter((n.adjacent ?? n.global)?.filter);
+  for (const n of row.needs ?? []) fromFilter(n.filter);
   for (const rule of row.rules ?? []) {
     fromFilter(rule.when?.filter);
     fromFilter(rule.select?.filter);
@@ -20,18 +20,18 @@ function kindsOf(row) {
 }
 
 // Checks validateRow does not make, for parts of a row week.js would silently ignore (found in batch 1).
-const EVENTS = ['created', 'removed', 'ran', 'activated', 'scored', 'grown', 'transformed', 'changed', 'gained']; // grown CL-14; transformed, changed CL-15 // state.js and week.js; activated = run by activate; scored CL-12
+const EVENTS = ['created', 'removed', 'ran', 'activated', 'added', 'changed']; // CL-23: added = scored + gained, changed = transformed + grown // grown CL-14; transformed, changed CL-15 // state.js and week.js; activated = run by activate; scored CL-12
+// Counter names: instances of base `add to`, not words (CL-18).
 const COUNTERS = ['score', 'gold', 'potions', 'blueprints', 'votes', 'upgrades', 'heirloomValue', 'heirlooms', 'councilVote', 'paints', 'packs', 'rerolls', 'removes', 'enchant']; // potions CL-12 // makeState in state.js
-const NEEDS_KEYS = ['filter', 'min', 'max', 'orth']; // max CL-12, orth CL-14
-const NEED_SCOPES = ['adjacent', 'global', 'range']; // global, range CL-14
+const NEEDS_KEYS = ['reach', 'r', 'filter', 'min', 'max']; // CL-21
+const NEED_REACHES = ['adjacent', 'orth', 'range', 'global'];
 
 function interpreterErrors(row) {
   const errs = [];
   const nm = row.name ?? '?';
   for (const n of row.needs ?? []) {
-    for (const k of Object.keys(n)) if (!NEED_SCOPES.includes(k)) errs.push(`${nm}: needs scope ${k} is ignored`);
-    for (const k of Object.keys(n.range ?? {})) if (!['r', 'allTerrain'].includes(k)) errs.push(`${nm}: needs key ${k} is ignored`);
-    for (const k of Object.keys(n.adjacent ?? n.global ?? {})) if (!NEEDS_KEYS.includes(k) || (k === 'orth' && !n.adjacent)) errs.push(`${nm}: needs key ${k} is ignored`);
+    for (const k of Object.keys(n)) if (!NEEDS_KEYS.includes(k)) errs.push(`${nm}: needs key ${k} is ignored`);
+    if (!NEED_REACHES.includes(n.reach ?? 'adjacent')) errs.push(`${nm}: needs reach ${n.reach} is ignored`);
   }
   for (const rule of row.rules ?? []) {
     const w = rule.when ?? {};
@@ -39,7 +39,7 @@ function interpreterErrors(row) {
       if (!EVENTS.includes(w.event)) errs.push(`${nm}: event ${w.event} is never sent`);
     }
     for (const d of rule.do ?? []) {
-      if (d.word === 'add' && d.to != null && d.to !== 'stored' && !COUNTERS.includes(d.to)) errs.push(`${nm}: counter ${d.to} does not exist`);
+      if (d.word === 'add' && d.to != null && d.to !== 'store' && !COUNTERS.includes(d.to)) errs.push(`${nm}: counter ${d.to} does not exist`);
     }
   }
   return errs;

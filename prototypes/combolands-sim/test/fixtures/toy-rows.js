@@ -9,7 +9,7 @@ export const toyRows = [
   { ...base, name: 'ToyDup', tags: ['Toy'], noDuplicateRange: 2, rules: [] },
   { ...base, name: 'ToyPlaza', tags: ['Infra'], exemptsDuplicateRange: true, rules: [] },
   { ...base, name: 'ToySandOnly', tags: ['Toy'], placedOn: ['sand'], rules: [] },
-  { ...base, name: 'ToyNeedsForest', tags: ['Toy'], needs: [{ adjacent: { filter: { kind: 'Forest' }, min: 1 } }], rules: [] },
+  { ...base, name: 'ToyNeedsForest', tags: ['Toy'], needs: [{ reach: 'adjacent', filter: { kind: 'Forest' }, min: 1 }], rules: [] },
 ];
 
 const add = (value, extra = {}) => ({ word: 'add', value, ...extra });

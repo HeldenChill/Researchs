@@ -409,3 +409,5 @@ Category finding: every item here has **no tile**. The 5 words reach tiles, so n
 - Lumber Axe needed no new word: a passive `modify targets` now adds to the pick (it was only read as a counter).
 - A vote from a rule picks its councillor: `matchingSeated` (Statuette), `randomOtherSeated` (Spymaster), `randomOther` (Politician; every council row counts as unlocked, unlocks being out of scope).
 - Rainbow and Ghost Paint rows carry a `paint` key and no rules; `paintPiece` applies them.
+
+**After this file:** the reduce phase cut the 78 words to 56 with behaviour unchanged, see [10-reduce-phase.md](10-reduce-phase.md).

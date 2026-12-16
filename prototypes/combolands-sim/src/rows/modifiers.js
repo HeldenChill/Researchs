@@ -10,10 +10,10 @@ export const modifierRows = [
   row({ name: 'Honeypot', note: 'guilds-guide.txt: Apiary range +1; Apiary +0.3 Mult per Flowers in range.',
     rules: [
       { when: { kind: 'passive' }, select: { reach: 'global', filter: { kind: 'Apiary' } }, do: [{ word: 'modify', what: 'range', by: 1 }] },
-      { when: { kind: 'passive' }, select: { reach: 'global', filter: { kind: 'Apiary' } }, do: [{ word: 'boost', value: 0.3, perAround: { filter: { tags: ['Flowers'] }, range: 'own' } }] },
+      { when: { kind: 'passive' }, select: { reach: 'global', filter: { kind: 'Apiary' } }, do: [{ word: 'boost', value: 0.3, per: { select: { from: 'target', reach: 'range', range: 'own', filter: { tags: ['Flowers'] } } } }] },
     ] }),
   row({ name: 'Harvest Basket', note: 'guilds-guide.txt: each Stall +0.5 Mult per other Stall adjacent to it.',
-    rules: [{ when: { kind: 'passive' }, select: { reach: 'global', filter: { tags: ['Stall'] } }, do: [{ word: 'boost', value: 0.5, perAround: { filter: { tags: ['Stall'] } } }] }] }),
+    rules: [{ when: { kind: 'passive' }, select: { reach: 'global', filter: { tags: ['Stall'] } }, do: [{ word: 'boost', value: 0.5, per: { select: { from: 'target', reach: 'adjacent', filter: { tags: ['Stall'] } } } }] }] }),
   row({ name: 'Lumber Axe', note: 'guilds-guide.txt: Woodcutter and Forester each take 1 more target.',
     rules: [{ when: { kind: 'passive' }, select: { reach: 'global', filter: { kind: ['Woodcutter', 'Forester'] } }, do: [{ word: 'modify', what: 'targets', by: 1 }] }] }),
   row({ name: 'Harpoon', note: 'guilds-guide.txt: +1 Mult to Martial buildings adjacent to Ocean.',
@@ -23,7 +23,7 @@ export const modifierRows = [
   row({ name: 'Fawkes Mask', note: 'triggers-guide.txt: flips the signs of the 3 Rogues buildings (Bandit Camp, Hideout, Pirate Ship).',
     rules: [{ when: { kind: 'passive' }, select: { reach: 'global', filter: { kind: ['Bandit Camp', 'Hideout', 'Pirate Ship'] } }, do: [{ word: 'modify', what: 'sign' }] }] }),
   row({ name: 'Statuette', note: 'council-guide.txt: 20% when you build; if the building category is a Mult target of a seated councillor, a vote for that councillor.',
-    rules: [{ when: { kind: 'signal', event: 'created', reach: 'global', byMove: true, filter: { building: true } }, do: [{ word: 'add', value: 1, to: 'councilVote', councillor: 'matchingSeated', chance: 0.2 }] }] }),
+    rules: [{ when: { kind: 'signal', event: 'created', reach: 'global', cause: 'move', filter: { building: true } }, do: [{ word: 'add', value: 1, to: 'councilVote', councillor: 'matchingSeated', chance: 0.2 }] }] }),
   row({ name: 'Rainbow Paint', note: 'triggers-guide.txt: the painted building is Wild: matches every category (and guild). Applied with paintPiece (the consumable use itself is out of scope).', paint: 'rainbow' }),
   row({ name: 'Ghost Paint', note: 'triggers-guide.txt: changes the category the painted building searches for to any category on the map; its own category does not change. Applied with paintPiece and args from, to.', paint: 'ghost' }),
 ];

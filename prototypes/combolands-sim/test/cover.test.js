@@ -42,7 +42,7 @@ test('cover: signal event the interpreter never sends is not covered', () => {
   assert.ok(r.rows[0].errors.some((e) => /event noSuchEvent/.test(e)));
 });
 test('cover: needs key other than filter and min is not covered', () => {
-  const r = coverageReport([one({ needs: [{ adjacent: { filter: { building: true }, most: 0 } }] })]);
+  const r = coverageReport([one({ needs: [{ reach: 'adjacent', filter: { building: true }, most: 0 }] })]);
   assert.equal(r.rows[0].covered, false);
 });
 test('cover: add to a counter the state does not have is not covered', () => {

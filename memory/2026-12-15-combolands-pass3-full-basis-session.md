@@ -68,3 +68,6 @@ Playbook section 4, two blocks: "Bài học từ Pass 3 Combolands, phủ cơ s�
 - Source `prototypes/combolands-explainer/`: `gen-data.mjs` reads sim rows + registry into `src/data.json`; `node build.mjs` bundles (esbuild) into the HTML; `shot.mjs` = headless Chrome screenshot check (puppeteer-core, CLICK/ONLY env).
 - Scenes: hero 175 items onto 5 verbs (counts add 99, change 40, boost 32, modify 29, activate 18), grammar, 5 Do-word stories, growth 28 to 78, 9 showcase objects (spec in `src/objects.ts`).
 - Shared config pulled into Research from claude-unity-shared main ff06804 (retired rules now skills; motion-canvas skills linked). Uncommitted.
+
+## 2026-12-16 later
+Reduce phase started: see [2026-12-16-combolands-reduce-phase-session.md](2026-12-16-combolands-reduce-phase-session.md). Task 10 gate passed.

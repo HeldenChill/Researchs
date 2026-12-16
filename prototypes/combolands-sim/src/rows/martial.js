@@ -29,7 +29,7 @@ export const martialRows = [
     note: 'Each time an adjacent building is removed, 1 gold.',
     rules: [{ when: { kind: 'signal', event: 'removed', reach: 'adjacent', filter: { building: true } }, do: [add(1, { to: 'gold' })] }] }),
   row({ name: 'Arsenal', tags: ['Manufacturer'],
-    needs: [{ adjacent: { filter: { tags: ['Fortification'] }, min: 1 } }],
+    needs: [{ reach: 'adjacent', filter: { tags: ['Fortification'] }, min: 1 }],
     note: 'Every 3 weeks, 1 Remove. Only adjacent to a Fortification.',
     rules: [{ when: every(3), do: [add(1, { to: 'removes' })] }] }),
   row({ name: 'Guard Tower', tags: ['Fortification'], noDuplicateRange: 4,
@@ -52,7 +52,7 @@ export const martialRows = [
     rules: [{ when: every(3), select: { reach: 'direction', direction: 'random', filter: { canBeActivated: true } }, do: [{ word: 'activate' }] }] }),
   row({ name: 'Stable', tags: ['Husbandry'], noDuplicateRange: 4,
     note: 'An adjacent building that has a range gains a range-4 circle centred on the Stable; not other adjacent Stables.',
-    rules: [{ when: { kind: 'passive' }, select: { reach: 'adjacent', filter: { building: true, notKind: ['Stable'] } }, do: [{ word: 'modify', what: 'reach', range: 4, whenInRange: false }] }] }),
+    rules: [{ when: { kind: 'passive' }, select: { reach: 'adjacent', filter: { building: true, notKind: ['Stable'] } }, do: [{ word: 'modify', what: 'reach', circle: 4, anywhere: true }] }] }),
 ];
 
 export const martialHeld = [];
