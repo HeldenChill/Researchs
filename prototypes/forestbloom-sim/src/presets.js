@@ -1,0 +1,33 @@
+// The 9 presets, copied verbatim from docs/explorations/forest-bloom-word-game/03-presets.md.
+export const PRESETS = [
+  { name: 'Oak', tags: ['broadleaf'], lifespan: 12,
+    rules: [{ when: { every: 2 }, reach: { range: 1 }, filter: { tags: ['broadleaf'] },
+              do: [{ verb: 'add', amount: 10 }] }] },
+  { name: 'Birch', tags: ['broadleaf'], lifespan: 4,
+    rules: [{ when: { always: true }, reach: { range: 1 },
+              do: [{ verb: 'boost', amount: 0.5 }] }] },
+  { name: 'Aspen', tags: ['broadleaf'], lifespan: 8,
+    rules: [{ when: { every: 3 }, reach: { roots: true },
+              do: [{ verb: 'activate' }] }] },
+  { name: 'Linden', tags: ['broadleaf', 'flowering'], lifespan: 8,
+    rules: [{ when: { every: 2 }, reach: { range: 2 }, filter: { tags: ['flowering'] }, pick: 1,
+              do: [{ verb: 'change', op: 'create child' }] }] },
+  { name: 'Rowan', tags: ['flowering'], lifespan: 10,
+    rules: [{ when: { every: 1 }, reach: { range: 1 }, filter: { tags: ['deadwood'] },
+              do: [{ verb: 'change', op: 'remove' }, { verb: 'add', amount: 20 }] }] },
+  { name: 'Willow', tags: ['broadleaf'], lifespan: 6,
+    rules: [{ when: { always: true }, reach: { range: 1 },
+              do: [{ verb: 'modify', what: 'timer', by: -1 }] }] },
+  // Word expansion 1 (06, FBG-12)
+  { name: 'Strangler Fig', tags: ['broadleaf'], lifespan: 10,
+    rules: [{ when: { every: 2 }, reach: { range: 1 }, filter: { tags: ['broadleaf'] }, pick: 1,
+              do: [{ verb: 'change', op: 'remove' }, { verb: 'add', amount: { read: 'target age', times: 10 } }] }] },
+  { name: 'Yew', tags: ['conifer'], lifespan: 12,
+    rules: [{ when: { every: 1, mature: 4 }, reach: { range: 2 },
+              do: [{ verb: 'add', amount: 15 }] }] },
+  { name: 'Alder', tags: ['broadleaf'], lifespan: 8,
+    rules: [{ when: { every: 2 }, reach: { range: 1 },
+              do: [{ verb: 'add', amount: 1, to: 'soil' }] }] },
+];
+
+export const presetByName = (name) => structuredClone(PRESETS.find((p) => p.name === name));
