@@ -1,5 +1,7 @@
 // Rule pieces: timers, multiplier, targets, fire.
-import { inRange } from './board.js';
+import { inRange, rootsOf } from './board.js';
+import { killTree } from './season.js';
+import { breed } from './breed.js';
 
 // `every` plus all `modify timer` from living `always` trees whose range holds this tree; minimum 1.
 export function effectiveN(state, tree, i) {
@@ -22,3 +24,55 @@ function* auras(state, tree) {
   }
 }
 export { auras };
+
+export function multiplier(state, tree) {
+  let m = 1;
+  for (const { step } of auras(state, tree)) if (step.verb === 'boost') m += step.amount;
+  return m + state.cfg.soilBonus * state.cells.get(`${tree.x},${tree.y}`).soil;
+}
+
+// Target cells. A `deadwood` filter matches snags only; any other filter, or none, matches living trees only.
+export function selectTargets(state, tree, rule) {
+  const cells = rule.reach.roots
+    ? rootsOf(state, tree).map((t) => state.cells.get(`${t.x},${t.y}`))
+    : inRange(state, tree.x, tree.y, rule.reach.range);
+  const tags = rule.filter?.tags;
+  let out = tags?.includes('deadwood')
+    ? cells.filter((c) => c.snag && c.snag.tags.some((t) => tags.includes(t)))
+    : cells.filter((c) => c.tree && (!tags || c.tree.genome.tags.some((t) => tags.includes(t))));
+  if (typeof rule.pick === 'number' && out.length > rule.pick) {
+    const keep = new Set(state.rng.shuffle(out).slice(0, rule.pick));
+    out = out.filter((c) => keep.has(c));
+  }
+  return out;
+}
+
+export function fire(state, tree, i, queue) {
+  const rule = tree.genome.rules[i];
+  const targets = selectTargets(state, tree, rule);
+  const before = state.vitality;
+  const toQueue = [];
+  for (const cell of targets) {
+    const target = cell.tree;
+    const age = target?.age ?? 0;
+    for (const step of rule.do) {
+      if (step.verb === 'add') {
+        const amount = typeof step.amount === 'object' ? age * step.amount.times : step.amount;
+        if (step.to === 'soil') cell.soil += amount;
+        else state.vitality += amount * multiplier(state, tree);
+      } else if (step.verb === 'activate') {
+        if (target && target !== tree && target.alive && target.fires < state.cfg.fireCap && target.genome.rules.some((r) => r.when.every)) toQueue.push(target);
+      } else if (step.verb === 'change' && step.op === 'remove') {
+        if (cell.tree) killTree(state, cell.tree, 'removed');
+        else cell.snag = null;
+      } else if (step.verb === 'change' && step.op === 'create child') {
+        if (target) state.born.push(breed(tree.genome, target.genome, state.rng, state.cfg));
+      }
+    }
+  }
+  toQueue.sort((a, b) => a.order - b.order);
+  queue.push(...toQueue);
+  tree.fires++;
+  state.log.push({ season: state.season, tree: tree.genome.name, id: tree.id, fire: tree.fires,
+    targets: targets.map((c) => `${c.x},${c.y}`), vitality: state.vitality, gained: state.vitality - before });
+}
