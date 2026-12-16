@@ -21,3 +21,6 @@ FBG-1 5 verbs + when/select/do. FBG-2 discrete word layer, FB sim not the engine
 ## Update: G3 approved
 FBG-10: bred children may remove living trees; big reward right case, nightmare wrong case (mechanism open). FBG-11: new words allowed for new combos or balance; 14 may be too tight. Phase 1 committed.
 FBG-12: word expansion 1 approved (Strangler Fig, Yew, Alder; FBW-15 target age, FBW-16 mature, FBW-17 to soil; blight and soil are operator rules). 17 words, 9 presets. Next: phase 2 simulator plan.
+
+## Update: phase 2 simulator built
+`prototypes/forestbloom-sim/` 23/23 tests, golden 05 hand-play exact (240, 480, 700). Results in 07: start targets 10x too high (median curve 40, 140, 480, 750; proposed 30, 110, 380, 600); greedy agent triggers blight often (median 9 snags); fire cap barely matters for greedy play; breeding rare but explosive (Linden lines); board stays sparse. Waiting on owner FBG-13.
