@@ -10,7 +10,7 @@ export function makeState(seed, cfg = CONFIG) {
   const cells = new Map();
   for (let y = 0; y < cfg.boardSize; y++) for (let x = 0; x < cfg.boardSize; x++) cells.set(key(x, y), { x, y, tree: null, snag: null, soil: 0 });
   return { cfg, size: cfg.boardSize, cells, trees: [], vitality: 0, season: 0, hand: [], pool: structuredClone(PRESETS),
-    rng: makeRng(seed), nextId: 1, nextOrder: 0, born: [], log: [], stats: { births: 0, blightSnags: 0, maxChain: 0, types: new Set() } };
+    rng: makeRng(seed), nextId: 1, nextOrder: 0, born: [], log: [], stats: { births: 0, blightSnags: 0, maxChain: 0, types: new Set(), bornKinds: new Set() } };
 }
 
 // Cells at Chebyshev distance 1..r, self excluded, in cell order (y then x).

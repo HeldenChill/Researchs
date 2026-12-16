@@ -60,6 +60,7 @@ export function runSeason(state, placement) {
   }
   state.trees = state.trees.filter((t) => t.alive);
   state.stats.births += state.born.length;
+  for (const g of state.born) state.stats.bornKinds.add(JSON.stringify([g.tags, g.lifespan, g.rules]));
   for (const g of state.born.slice(0, cfg.seedlingCap)) state.hand.push(g);
   state.born = [];
   state.season++;
