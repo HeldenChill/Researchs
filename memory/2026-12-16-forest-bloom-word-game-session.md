@@ -1,0 +1,22 @@
+# Session 2026-12-16 (latest): Forest_Bloom word game, phase 1 paper
+
+Owner direction: Forest_Bloom plays like Combolands (hand of 3, place 1 tree per season, chains, Vitality vs rising yearly target), keeps the 5 verbs, but trees are genomes of word slots built from a small basis word set; new trees come from breeding and mutation on the board. Current FB continuous sim is an experiment, not kept as engine.
+
+## Branch and state
+- Branch `explore/forest-bloom-word-game` from `main`. Nothing committed. Also carries uncommitted earlier work: reduce memory update (CLAUDE.md, reduce session file) and Combolands explainer update to 56 words.
+- Hub: `docs/explorations/forest-bloom-word-game/README.md` (01 to 05 written).
+- Design (approved): `.cursor/plans/design/2026-12-16-forest-bloom-word-game.md`. Plan: `.cursor/plans/implement/2026-12-16-forest-bloom-word-game-phase1-paper.md` (Tasks 0 to 5 done, Task 6 waits on G3).
+- Superseded draft: `.cursor/plans/design/2026-12-16-combolands-to-forest-bloom-mapping.md` (owner: missed direction).
+
+## Owner decisions
+FBG-1 5 verbs + when/select/do. FBG-2 discrete word layer, FB sim not the engine. FBG-3 breeding on board, seedling cap per season. FBG-4 fixed lifespan, death to snag. FBG-5 Vitality only rises, yearly target. FBG-6 paper first, then fresh small sim. FBG-7 bred type joins draw pool only with a keep pick (K per year). FBG-8 six trees: Oak feeder, Birch multiplier, Aspen relay, Linden pollinator, Rowan decomposer, Willow shaper. FBG-9 14 words FBW-1 to FBW-14 + slot schema.
+
+## Result
+14 words write all 6 presets; hand-play 3 seasons, no missing word. Findings: Aspen pair is the engine (per-tree cap 2 is the knob); Linden breeds twice a season; breeding can make a predator (S2-1 removes living flowering trees, owner to decide allow or repair rule); targets need the sim; activation does not reset timers.
+
+## Next
+1. Owner gate G3 on 03 to 05 + the predator question; commit on GO.
+2. Then phase 2 simulator plan (`prototypes/forestbloom-sim/`, copy only engine pieces from combolands-sim), not started without GO.
+
+## Update: G3 approved
+FBG-10: bred children may remove living trees; big reward right case, nightmare wrong case (mechanism open). FBG-11: new words allowed for new combos or balance; 14 may be too tight. Phase 1 committed.
