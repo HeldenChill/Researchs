@@ -53,7 +53,9 @@ function addAmount(state, tree, step, cell) {
 
 export function runWaves(state, seeds) {
   const cfg = state.cfg;
-  let fires = seeds.map((f) => ({ ...f, event: f.event ?? 'timer' }));
+  const pending = state.events;
+  state.events = [];
+  let fires = [...seeds.map((f) => ({ ...f, event: f.event ?? 'timer' })), ...pending.flatMap((ev) => listenersOf(state, ev))];
   let waves = 0, fizzles = 0;
   while (fires.length) {
     if (waves >= cfg.waveCap) { state.stats.waveCapHits++; break; }

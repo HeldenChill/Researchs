@@ -7,7 +7,7 @@ export function killTree(state, tree, cause) {
   const blight = cause === 'removed' && !old;
   const cell = state.cells.get(key(tree.x, tree.y));
   cell.tree = null;
-  cell.snag = blight ? { tags: ['deadwood', 'blight', ...tree.genome.tags], blight: true } : { tags: ['deadwood'], blight: false };
+  cell.snag = blight ? { tags: ['deadwood', 'blight', ...tree.genome.tags], blight: true, fromId: tree.id } : { tags: ['deadwood'], blight: false, fromId: tree.id };
   if (blight) state.stats.blightSnags++;
   tree.alive = false;
   state.trees = state.trees.filter((t) => t !== tree);
@@ -16,7 +16,7 @@ export function killTree(state, tree, cause) {
 import { canPlace, placeTree, inRange } from './board.js';
 import { effectiveN, fire } from './rules.js';
 import { boardBreed } from './boardbreed.js';
-import { runWaves } from './waves.js';
+import { runWaves, emit } from './waves.js';
 
 const kinTags = (tags) => tags.filter((t) => t !== 'deadwood' && t !== 'blight');
 
@@ -26,11 +26,12 @@ export function runSeason(state, placement) {
   const start = state.vitality;
   let placed = false;
   if (placement && canPlace(state, placement.x, placement.y)) {
-    placeTree(state, placement.genome, placement.x, placement.y);
+    const placedTree = placeTree(state, placement.genome, placement.x, placement.y);
+    if (cfg.chainMode === 'waves') emit(state, 'neighbor planted', placedTree, placedTree, placedTree);
     state.stats.types.add(placement.genome.name);
     placed = true;
   }
-  for (const t of state.trees) { t.fires = 0; t.calledBy = new Set(); t.cooldown = Math.max(0, (t.cooldown ?? 0) - 1); }
+  for (const t of state.trees) { t.fires = 0; t.calledBy = new Set(); t.cooldown = Math.max(0, (t.cooldown ?? 0) - 1); t.asleep = false; }
   const queue = [];
   for (const t of state.trees) t.genome.rules.forEach((r, i) => {
     if (!r.when.every || r.when.mature > t.age) return;
@@ -41,7 +42,6 @@ export function runSeason(state, placement) {
   let chain = 0;
   if (cfg.chainMode === 'waves') {
     state.answered = new Set();
-    state.events = [];
     chain = runWaves(state, queue).waves;
   } else while (queue.length) {
     const { tree, i } = queue.shift();
@@ -50,7 +50,8 @@ export function runSeason(state, placement) {
     chain++;
   }
   state.stats.maxChain = Math.max(state.stats.maxChain, chain);
-  for (const t of [...state.trees]) { t.age++; if (t.age >= t.genome.lifespan) killTree(state, t, 'age'); }
+  const deaths = [];
+  for (const t of [...state.trees]) { t.age++; if (t.age >= t.genome.lifespan) { killTree(state, t, 'age'); deaths.push(t); } }
   // Blight spread: one ring, from the board before this step.
   const blights = [...state.cells.values()].filter((c) => c.snag?.blight);
   const turn = new Set();
@@ -60,12 +61,18 @@ export function runSeason(state, placement) {
   for (const t of turn) {
     const cell = state.cells.get(key(t.x, t.y));
     cell.tree = null;
-    cell.snag = { tags: ['deadwood', 'blight', ...t.genome.tags], blight: true };
+    cell.snag = { tags: ['deadwood', 'blight', ...t.genome.tags], blight: true, fromId: t.id };
     t.alive = false;
+    deaths.push(t);
     state.stats.blightSnags++;
   }
   state.trees = state.trees.filter((t) => t.alive);
   boardBreed(state);
+  if (cfg.chainMode === 'waves') {
+    // End-of-season run: age and blight deaths, board births. Same answered set as the main run.
+    for (const t of deaths) emit(state, 'death', t, null, t);
+    runWaves(state, []);
+  }
   state.stats.births += state.born.length;
   for (const b of state.born) state.stats.bornKinds.add(JSON.stringify([b.child.tags, b.child.lifespan, b.child.rules]));
   settleBirths(state);
@@ -94,7 +101,7 @@ function settleBirths(state) {
     const cell = inRange(state, parent.x, parent.y, 1).find((c) => !c.tree && !c.snag);
     if (!cell) continue;
     child.rules.forEach((r) => { if (r.when.every) r.when.mature = Math.max(r.when.mature ?? 0, cfg.sproutMature); });
-    placeTree(state, child, cell.x, cell.y);
+    placeTree(state, child, cell.x, cell.y, { asleep: true });
   }
   if (mode === 'grove') fuseGroves(state);
 }

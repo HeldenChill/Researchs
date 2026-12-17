@@ -1,6 +1,7 @@
 // FBG-14 board breeding: any two adjacent trees, both past their own breedAge and off cooldown.
 import { inRange } from './board.js';
 import { breed } from './breed.js';
+import { emit } from './waves.js';
 
 const ready = (t) => t.alive && t.age > t.genome.breedAge && (t.cooldown ?? 0) <= 0;
 
@@ -26,6 +27,7 @@ export function boardBreed(state) {
     const [parent, partner] = a.age > b.age || (a.age === b.age && a.order < b.order) ? [a, b] : [b, a];
     state.born.push({ child: breed(parent.genome, partner.genome, state.rng, state.cfg), parent, partner });
     startCooldown(a); startCooldown(b);
+    if (state.cfg.chainMode === 'waves') emit(state, 'birth', parent, partner, parent);
     n++;
   }
   return n;

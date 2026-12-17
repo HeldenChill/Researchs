@@ -68,3 +68,50 @@ test('wave cap counted', () => {
   runSeason(s, null);
   assert.equal(s.stats.waveCapHits, 1);
 });
+
+// Task 3: event sources outside the chain.
+const on = (type) => g(`On ${type}`, ['conifer'], { when: { on: type }, reach: { range: 1 }, do: [{ verb: 'add', amount: 10 }] });
+test('neighbor planted fires', () => {
+  const s = waves();
+  placeTree(s, on('neighbor planted'), 2, 2);
+  runSeason(s, { genome: presetByName('Oak'), x: 3, y: 2 });
+  // Listener adds 10 to the new Oak (only tree in range). Oak timer not due (N 2).
+  assert.equal(s.vitality, 10);
+});
+test('placed tree does not hear itself', () => {
+  const s = waves();
+  runSeason(s, { genome: on('neighbor planted'), x: 2, y: 2 });
+  assert.equal(s.vitality, 0);
+});
+test('age death emits second run', () => {
+  const s = waves();
+  placeTree(s, presetByName('Birch'), 2, 2, { age: 3 });
+  const l = placeTree(s, L(), 3, 2);
+  placeTree(s, L(), 4, 2);
+  runSeason(s, null);
+  // Birch dies of age (4). L(3,2) hears, adds 10 to L(4,2); L(4,2) is 2 away from the Birch, does not hear.
+  assert.equal(s.vitality, 10);
+  assert.equal(s.chainLog.filter((e) => e.listenerId === l.id && e.event === 'death').length, 1);
+});
+test('newborn sleeps', () => {
+  const s = waves({ breedMode: 'sprout' });
+  placeTree(s, presetByName('Linden'), 2, 2, { countdown: [1] });
+  placeTree(s, presetByName('Oak'), 3, 2, { age: 3, countdown: [9] });
+  runSeason(s, null);
+  const child = s.trees.find((t) => t.genome.lineage);
+  assert.ok(child, 'sprout placed');
+  assert.equal(child.asleep, true);
+  runSeason(s, null);
+  assert.equal(child.asleep, false);
+});
+test('remove emits after snag clear', () => {
+  const s = waves();
+  s.cells.get('3,2').snag = { tags: ['deadwood'], blight: false, fromId: 99 };
+  placeTree(s, presetByName('Rowan'), 2, 2, { countdown: [1] });
+  const r = placeTree(s, on('remove'), 4, 3);
+  placeTree(s, presetByName('Yew'), 5, 3);
+  runSeason(s, null);
+  // Rowan add 20 then clears snag; listener (1 from snag) adds 10 to the Yew. 30.
+  assert.equal(s.vitality, 30);
+  assert.equal(s.chainLog.filter((e) => e.listenerId === r.id).length, 1);
+});
