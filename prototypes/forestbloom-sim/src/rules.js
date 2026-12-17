@@ -1,5 +1,6 @@
 // Rule pieces: timers, multiplier, targets, fire.
-import { inRange, rootsOf } from './board.js';
+import { rootsOf } from './board.js';
+import { covers, reachCells } from './reach.js';
 import { killTree } from './season.js';
 import { breed } from './breed.js';
 import { startCooldown } from './boardbreed.js';
@@ -17,8 +18,7 @@ function* auras(state, tree) {
     if (src === tree) continue;
     for (const r of src.genome.rules) {
       if (!r.when.always) continue;
-      const reach = r.reach.range ?? 1;
-      if (Math.max(Math.abs(src.x - tree.x), Math.abs(src.y - tree.y)) > reach) continue;
+      if (!covers(r.reach, tree.x - src.x, tree.y - src.y)) continue;
       if (r.filter && !r.filter.tags.some((t) => tree.genome.tags.includes(t))) continue;
       for (const step of r.do) yield { src, step };
     }
@@ -36,7 +36,7 @@ export function multiplier(state, tree) {
 export function selectTargets(state, tree, rule) {
   const cells = rule.reach.roots
     ? rootsOf(state, tree).map((t) => state.cells.get(`${t.x},${t.y}`))
-    : inRange(state, tree.x, tree.y, rule.reach.range);
+    : reachCells(state, tree.x, tree.y, rule.reach);
   const tags = rule.filter?.tags;
   let out = tags?.includes('deadwood')
     ? cells.filter((c) => c.snag && c.snag.tags.some((t) => tags.includes(t)))

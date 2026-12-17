@@ -1,5 +1,6 @@
 // Snapshot wave chain engine (design 2026-12-17 T4 to T7). Used when cfg.chainMode === 'waves'.
 import { rootsOf } from './board.js';
+import { covers } from './reach.js';
 import { selectTargets, multiplier } from './rules.js';
 import { killTree } from './season.js';
 import { breed } from './breed.js';
@@ -20,7 +21,7 @@ const mature = (t, r) => !(r.when.mature > t.age);
 // Does listener's rule reach cover the event cell? Roots: the cell touches the listener or one of its roots.
 function hears(state, t, rule, cell) {
   if (rule.reach.roots) return [t, ...rootsOf(state, t)].some((u) => dist(u, cell) <= 1);
-  return dist(t, cell) <= (rule.reach.range ?? 1);
+  return (cell.x === t.x && cell.y === t.y) || covers(rule.reach, cell.x - t.x, cell.y - t.y);
 }
 
 // Listeners for one event, gated by T6 once per event.
