@@ -1,0 +1,176 @@
+// One short looping scene per word whose meaning is motion (doc 12, explainer section).
+// Left: word and one line; right: a small board. Highlights keep the original colour and add a bright outline.
+import { makeScene2D, Node, Rect, Txt } from '@motion-canvas/2d';
+import { all, easeOutCubic, ThreadGenerator, Vector2, waitFor } from '@motion-canvas/core';
+import { Board, CELL, float, leave, link, pop, pulse, snag, tree } from '../kit';
+import { C, FONT, PART, TAG, VERB } from '../theme';
+
+const OUTLINE = '#FFD23F';
+
+type Ctx = { view: Node; b: Board; put: (n: Node, x: number, y: number) => Node; note: (t: string) => ThreadGenerator };
+
+function word(title: string, colour: string, line: string, body: (c: Ctx) => ThreadGenerator, cols = 5, rows = 3) {
+  return makeScene2D(function* (view) {
+    view.add(new Rect({ x: -600, y: -250, offset: [-1, -1], width: 14, height: 70, radius: 7, fill: colour }));
+    view.add(new Txt({ x: -570, y: -250, offset: [-1, -1], text: title, fontFamily: FONT.display, fontWeight: 700, fontSize: 52, fill: C.ink }));
+    view.add(new Txt({ x: -600, y: -150, offset: [-1, -1], text: line, width: 460, textWrap: true, fontFamily: FONT.body, fontSize: 28, lineHeight: 40, fill: C.ink }));
+    const noteTxt = new Txt({ x: -600, y: 200, offset: [-1, 0], text: '', width: 480, textWrap: true, fontFamily: FONT.mono, fontSize: 24, fill: colour });
+    view.add(noteTxt);
+    const b = new Board(cols, rows, new Vector2(260, 30), view);
+    const put = (n: Node, x: number, y: number) => { n.position(b.at(x, y)); b.root.add(n); return n; };
+    const note = function* (t: string) { noteTxt.text(t); noteTxt.opacity(0); yield* noteTxt.opacity(1, 0.3); };
+    yield* body({ view, b, put, note });
+    yield* waitFor(1);
+  });
+}
+
+// Bright outline on cells, faded in and later removed.
+function* mark(b: Board, cells: [number, number][], colour = OUTLINE): ThreadGenerator {
+  const rs = cells.map(([x, y]) => new Rect({ position: b.at(x, y), size: CELL - 4, radius: 12, stroke: colour, lineWidth: 6, opacity: 0 }));
+  rs.forEach((r) => b.root.add(r));
+  yield* all(...rs.map((r) => r.opacity(1, 0.3)));
+}
+const label = (text: string, colour = C.ink, size = 22) => new Txt({ text, fontFamily: FONT.body, fontWeight: 700, fontSize: size, fill: colour });
+const card = (text: string, fill = TAG.broadleaf) => { const n = new Rect({ width: 62, height: 78, radius: 8, fill, stroke: '#fff', lineWidth: 3 }); n.add(label(text, '#fff', 14)); return n; };
+
+export const every = word('every N', PART.when, 'Fires once each N seasons, at season end.', function* ({ b, put, note }) {
+  const oak = put(tree('Oak'), 2, 1); put(tree('Birch'), 1, 1); put(tree('Aspen'), 3, 1);
+  const s = put(label('season 0', C.muted, 26), 2, -0.7);
+  for (let i = 1; i <= 4; i++) {
+    (s as Txt).text(`season ${i}`);
+    yield* waitFor(0.5);
+    if (i % 2 === 0) { yield* all(pulse(oak), float(b.root, '+10', b.at(1, 1), VERB.add), float(b.root, '+10', b.at(3, 1), VERB.add)); }
+  }
+  yield* note('Oak: every 2 → fires in seasons 2 and 4');
+});
+
+export const on = word('on E', PART.when, 'Fires when event E happens in reach: planted, death, remove, activate, birth, choose.', function* ({ b, put, note }) {
+  const aspen = put(tree('Aspen'), 2, 1);
+  const oak = tree('Oak'); put(oak, 3, 1); yield* pop(oak);
+  yield* link(b.root, b.at(3, 1), b.at(2, 1), PART.when);
+  yield* all(pulse(aspen), mark(b, [[2, 1]]));
+  yield* note('Aspen: on planted → it heard the new Oak');
+});
+
+export const reaches = word('reaches C L', PART.when, 'A gate: passes only if counter C is at least L. "not" flips it.', function* ({ b, put, note }) {
+  const yew = put(tree('Yew'), 2, 1); put(tree('Oak'), 3, 1);
+  const age = put(label('age 1', C.muted, 26), 2, -0.7) as Txt;
+  for (let a = 1; a <= 5; a++) {
+    age.text(`age ${a}`); yield* waitFor(0.45);
+    if (a >= 4) { if (a === 4) yield* mark(b, [[2, 1]]); yield* all(pulse(yew), float(b.root, '+15', b.at(3, 1), VERB.add)); }
+  }
+  yield* note('Yew: self reaches age 4 → silent until 4');
+});
+
+export const range = word('range r', PART.select, 'Cells within distance r of the source: 0, 1, 2, 3 or all.', function* ({ b, put, note }) {
+  put(tree('Oak'), 2, 2);
+  yield* note('range 1');
+  yield* mark(b, [[1, 1], [2, 1], [3, 1], [1, 2], [3, 2], [1, 3], [2, 3], [3, 3]], PART.select);
+  yield* waitFor(0.8);
+  yield* note('range 2: one ring wider');
+  yield* mark(b, [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [0, 1], [4, 1], [0, 2], [4, 2], [0, 3], [4, 3], [0, 4], [1, 4], [2, 4], [3, 4], [4, 4]]);
+}, 5, 5);
+
+export const roots = word('roots', PART.select, 'Living trees joined to the source through touching living trees.', function* ({ b, put, note }) {
+  const chain = [[0, 1], [1, 1], [2, 1], [2, 2]].map(([x, y]) => put(tree('Aspen'), x, y));
+  put(tree('Oak'), 4, 1);
+  yield* mark(b, [[0, 1], [1, 1], [2, 1], [2, 2]], PART.select);
+  for (const t of chain) yield* pulse(t);
+  yield* note('the Oak at the far side has a gap: not joined');
+});
+
+export const inPlace = word('in P', PART.select, 'Things in place P: board, hand, store, pool.', function* ({ view, note }) {
+  const places = ['board', 'hand', 'store', 'pool'];
+  const boxes = places.map((p, i) => {
+    const r = new Rect({ x: -80 + i * 170, y: 220, width: 150, height: 110, radius: 14, fill: C.panel, stroke: C.line, lineWidth: 3 });
+    r.add(new Txt({ text: p, y: -70, fontFamily: FONT.body, fontSize: 22, fill: C.muted }));
+    r.add(card('seed')); view.add(r); return r;
+  });
+  yield* all(boxes[2].stroke(OUTLINE, 0.3), boxes[2].lineWidth(7, 0.3));
+  yield* note('W9: in store, cards → every stored seed ages');
+}, 0, 0);
+
+export const event = word('event', PART.select, 'The source and the affected thing of the event that fired this sentence.', function* ({ b, put, note }) {
+  put(tree('Linden'), 1, 1); put(tree('Birch'), 2, 1);
+  const child = put(card('child', TAG.flowering), 4, 1);
+  yield* pop(child);
+  yield* mark(b, [[1, 1], [2, 1]]);
+  yield* note('W7: on birth, event → both parents, nobody else');
+});
+
+export const pick = word('pick N by W', PART.select, 'Keeps N targets chosen by random, oldest or player.', function* ({ b, put, note }) {
+  put(tree('Linden'), 2, 1);
+  const ages = [[1, 1, 2], [3, 1, 6], [2, 0, 4], [2, 2, 1]];
+  for (const [x, y, a] of ages) { put(tree('Oak'), x, y); put(label(`${a}`, C.ink, 20), x + 0.35, y - 0.35); }
+  yield* note('pick 1 by oldest → age 6');
+  yield* mark(b, [[3, 1]]);
+});
+
+export const activate = word('activate', VERB.activate, 'Target fires its every rules now, and its on activate rules.', function* ({ b, put, note }) {
+  put(tree('Elder'), 1, 1); const oak = put(tree('Oak'), 2, 1); put(tree('Birch'), 3, 1);
+  yield* link(b.root, b.at(1, 1), b.at(2, 1), VERB.activate);
+  yield* all(pulse(oak), float(b.root, '+10', b.at(3, 1), VERB.add));
+  yield* note('Oak fires now, not waiting for its timer');
+});
+
+export const remove = word('remove', VERB.change, 'Target leaves: a tree becomes a snag; a snag or a card disappears.', function* ({ b, put, note }) {
+  put(tree('Fig'), 1, 1); const oak = put(tree('Oak'), 2, 1);
+  yield* link(b.root, b.at(1, 1), b.at(2, 1), VERB.change);
+  yield* leave(oak);
+  const s = put(snag(), 2, 1); yield* pop(s);
+  yield* note('tree → snag; snag → gone');
+  yield* leave(s);
+});
+
+export const createChild = word('create child', VERB.change, 'A new card bred from source and target, sent TO a place.', function* ({ view, b, put, note }) {
+  put(tree('Linden'), 1, 1); put(tree('Rowan'), 2, 1);
+  const store = new Rect({ x: 520, y: 260, width: 160, height: 110, radius: 14, fill: C.panel, stroke: C.line, lineWidth: 3 });
+  store.add(new Txt({ text: 'store', y: -70, fontFamily: FONT.body, fontSize: 22, fill: C.muted })); view.add(store);
+  const c = card('child', TAG.flowering); c.position(b.at(1.5, 1).add(b.root.position())); view.add(c); yield* pop(c);
+  yield* c.position(store.position(), 0.7, easeOutCubic);
+  yield* note('create child to store: mixes both parents');
+});
+
+export const createCopy = word('create copy', VERB.change, 'A new card copied from the target card, sent TO a place.', function* ({ view, note }) {
+  const pool = new Rect({ x: 0, y: 220, width: 160, height: 110, radius: 14, fill: C.panel, stroke: C.line, lineWidth: 3 });
+  const hand = new Rect({ x: 420, y: 220, width: 160, height: 110, radius: 14, fill: C.panel, stroke: C.line, lineWidth: 3 });
+  pool.add(new Txt({ text: 'pool', y: -70, fontFamily: FONT.body, fontSize: 22, fill: C.muted })); pool.add(card('Oak'));
+  hand.add(new Txt({ text: 'hand', y: -70, fontFamily: FONT.body, fontSize: 22, fill: C.muted }));
+  view.add(pool); view.add(hand);
+  const c = card('Oak'); c.position(pool.position()); view.add(c);
+  yield* c.position(hand.position(), 0.7, easeOutCubic);
+  yield* note('W11: copy, the original stays (child would mix two)');
+}, 0, 0);
+
+export const modifyTimer = word('modify timer', VERB.modify, "Target's every N changes by AMOUNT (minimum 1).", function* ({ b, put, note }) {
+  put(tree('Willow'), 1, 1); put(tree('Oak'), 2, 1);
+  const t = put(label('every 2', PART.when, 22), 2, 1.7) as Txt;
+  yield* link(b.root, b.at(1, 1), b.at(2, 1), VERB.modify);
+  t.text('every 1'); yield* mark(b, [[2, 1]]);
+  yield* note('Willow: modify timer −1 → Oak fires every season');
+});
+
+export const modifyTags = word('modify tags', VERB.modify, 'Target gains tags AMOUNT: tag values or "mine" (the source tags).', function* ({ b, put, note }) {
+  const s = put(snag(), 2, 1);
+  yield* waitFor(0.4);
+  yield* leave(s);
+  const s2 = put(snag(true), 2, 1); yield* pop(s2);
+  put(label('+ blight + broadleaf', TAG.blight, 20), 2, 1.7);
+  yield* note('W3: modify tags blight + mine');
+});
+
+export const read = word('read V × k', VERB.add, 'The amount is value V times k.', function* ({ b, put, note }) {
+  put(tree('Fig'), 1, 1); const oak = put(tree('Oak'), 2, 1); put(label('age 5', C.muted, 20), 2, 1.7);
+  yield* link(b.root, b.at(1, 1), b.at(2, 1), VERB.change);
+  yield* leave(oak);
+  yield* float(b.root, '+50', b.at(2, 1), VERB.add);
+  yield* note('add read age × 10 = 5 × 10 = 50');
+});
+
+export const to = word('to C', VERB.add, 'The counter or place that receives the step.', function* ({ b, put, note }) {
+  put(tree('Alder'), 1, 1);
+  const soil = put(label('soil 0', TAG.deadwood, 22), 2, 1.6) as Txt;
+  yield* float(b.root, '+1', b.at(2, 1), C.soil);
+  soil.text('soil 1'); yield* mark(b, [[2, 1]]);
+  yield* note('Alder: add 1 to soil, not to vitality');
+});

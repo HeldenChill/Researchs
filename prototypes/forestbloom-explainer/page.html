@@ -97,6 +97,23 @@ td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
 td.id { font-weight: 700; white-space: nowrap; }
 .open { border-left: 4px solid var(--flowering); padding: 6px 0 6px 18px; margin-top: 26px; }
 footer { margin-top: 60px; font-size: .9rem; color: var(--muted); }
+
+/* Vocabulary (doc 12): slot strip, word cards, sentence cards */
+.strip { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0; }
+.strip span { padding: 8px 14px; border-radius: 10px; color: #fff; font-weight: 700; font-size: .9rem; }
+.vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; margin-top: 18px; }
+.vcard { border: 2px solid var(--line); border-left: 10px solid var(--c); border-radius: 16px; padding: 14px 16px; background: var(--panel); }
+.vcard.anim { grid-column: span 2; } @media (max-width: 900px) { .vcard.anim { grid-column: auto; } }
+.vcard h3 { margin: 0 0 4px; font-family: var(--display); font-size: 1.3rem; }
+.vcard .slot { font-size: .75rem; font-weight: 700; color: var(--c); text-transform: uppercase; letter-spacing: .05em; }
+.vcard .ex { font-family: var(--mono); font-size: .84rem; color: var(--muted); }
+.vcard .mc { margin-top: 10px; }
+.badge { font-size: .7rem; font-weight: 700; padding: 1px 8px; border-radius: 9px; margin-left: 8px; vertical-align: middle; border: 1.5px solid var(--ink); }
+.badge.new { background: var(--ink); color: #fff; }
+.scard { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--panel); }
+.scard b { font-family: var(--display); } .scard .actor { font-size: 1.2rem; margin-right: 6px; }
+.scard code { display: block; margin-top: 6px; white-space: normal; }
+details.laws summary { cursor: pointer; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -107,7 +124,7 @@ footer { margin-top: 60px; font-size: .9rem; color: var(--muted); }
     <h1 id="title">A forest written in 22 words</h1>
     <div>
     <p class="lead">Forest_Bloom now plays like Combolands: plant one tree a season, watch the trees set each other off, and grow Vitality. The difference is the trees. None is hand-made: each one is a short sentence built from a small set of words, and new trees are born on the board.</p>
-    <p class="muted"><b>Update 2026-12-17:</b> trees can now react to each other (five new trigger words, chains in waves, four reaction trees), and a season will allow several placements paid with seed energy. Sections from <a href="#react">Reaction words</a> on are new; earlier sections describe the classic rules, which still run as the default.</p>
+    <p class="muted"><b>Update 2026-12-17:</b> trees can now react to each other (five new trigger words, chains in waves, four reaction trees), and a season will allow several placements paid with seed energy. Sections from <a href="#react">Reaction words</a> on are new; the <a href="#shape">sentence shape and 23 words</a> (doc 12) are now the vocabulary authority; earlier sections describe the classic rules, which still run as the default.</p>
     <nav aria-label="Sections"><a href="#from">From Combolands</a><a href="#words">The words</a><a href="#trees">The trees</a><a href="#season">A season</a><a href="#death">Life and death</a><a href="#breeding">Breeding</a><a href="#modes">Breeding modes</a><a href="#found">What the simulator found</a><a href="#react">Reaction words</a><a href="#waves">Chains in waves</a><a href="#rtrees">Reaction trees</a><a href="#place">Many placements</a><a href="#bots">Bots and next tests</a><a href="#board">Discussion board</a></nav>
     </div>
   </div>
@@ -142,7 +159,7 @@ footer { margin-top: 60px; font-size: .9rem; color: var(--muted); }
 </section>
 
 <section id="words" aria-labelledby="h-words">
-  <h2 id="h-words">The 17 words</h2>
+  <h2 id="h-words">The 17 words <span class="status">superseded by <a href="#vocab">the 23 words</a></span></h2>
   <p>A word joins only if a tree cannot be written without it, and only if it passes three tests: it is needed, it cannot be built from other words, and a player can see what it does. Combolands needed 56 words; the forest has 17. Outlined words came later: the second pass (predator, rhythm, soil) and, on 2026-12-17, the five reaction triggers. 17 + 5 = 22.</p>
   <dl class="words">
     <dt>Do</dt><dd><span class="w add">add</span><span class="w boost">boost</span><span class="w change">change</span><span class="w activate">activate</span><span class="w modify">modify</span></dd>
@@ -421,6 +438,37 @@ footer { margin-top: 60px; font-size: .9rem; color: var(--muted); }
       <tr><td class="id">Open</td><td>Sprout birth cap; runaway game 667,055; merge of branch feat/forestbloom-triggers</td><td>Open</td></tr>
     </tbody>
   </table></div>
+</section>
+
+<section id="shape" aria-labelledby="h-shape">
+  <h2 id="h-shape">One sentence shape for tree, world and player <span class="status">built, doc 12</span></h2>
+  <p><b>The problem:</b> by doc 11 the forest did many things no word described: trees aged and died, blight spread, soil boosted trees, mature neighbours bred, hands were dealt. All of it lived in code, so a player reading the cards could not see half the rules. <b>The fix:</b> every behaviour is a sentence with the same slots, and every slot is filled by a visible word. How sentences resolve is a short list of fixed laws, kept out of sight.</p>
+  <div class="strip" aria-label="Sentence slots in order">
+    <span style="background:var(--ink)">ACTOR</span><span style="background:var(--when)">WHEN</span><span style="background:var(--when)">CONDITION</span><span style="background:var(--select)">REACH</span><span style="background:var(--select)">KIND</span><span style="background:var(--select)">FILTER</span><span style="background:var(--select)">SELECT</span><span style="background:var(--change)">DO</span><span style="background:var(--add)">AMOUNT</span><span style="background:var(--add)">TO</span>
+  </div>
+  <div class="vgrid" id="shape-examples"></div>
+</section>
+
+<section id="vocab" aria-labelledby="h-vocab">
+  <h2 id="h-vocab">The 23 words <span class="status">built, doc 12</span></h2>
+  <p>A word enters only if the other words cannot build it. Numbers, tag names, events, counters, places and kinds are values, not words. <i>mature</i> left the list: it is <code>reaches age M</code>. Cards with an animation are words whose meaning is movement.</p>
+  <div class="vgrid" id="vocab-cards"></div>
+</section>
+
+<section id="world" aria-labelledby="h-world">
+  <h2 id="h-world">The world's sentences</h2>
+  <p>Fixed, the same in every game. Each replaces a piece of code that used to have no word.</p>
+  <div class="vgrid" id="world-cards"></div>
+</section>
+
+<section id="player" aria-labelledby="h-player">
+  <h2 id="h-player">The player's sentences</h2>
+  <div class="vgrid" id="player-cards"></div>
+</section>
+
+<section id="laws" aria-labelledby="h-laws">
+  <h2 id="h-laws">The laws (hidden from the player)</h2>
+  <details class="laws"><summary>Show the 12 laws</summary><ol id="law-list"></ol></details>
 </section>
 </main>
 <script>/*__BUNDLE__*/</script>
