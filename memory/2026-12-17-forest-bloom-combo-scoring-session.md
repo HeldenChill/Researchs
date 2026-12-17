@@ -1,6 +1,6 @@
 # Forest_Bloom session: combo scoring, soil, combo lab, rarity measure (2026-12-17, evening)
 
-**RESUME HERE.** Next step proposed, owner has not answered yet: test an **Aspen that wakes only the trees beside it** (range 1, at most 8) instead of its whole root network, then rerun the rarity table below. If 5-step combos still pay far below about half of "fair", add length to the score.
+**Earlier session.** Continue from [reach results](2026-12-18-forest-bloom-reach-results-session.md): the narrower Aspen was tested and weakens wide clusters; the rarity target is retired.
 
 Branch `main`. The simulator (`prototypes/forestbloom-sim/src`) is **unchanged**. This session is committed on main, not pushed. Follows [vocabulary and reach shapes](2026-12-17-forest-bloom-vocab-shapes-session.md) (that work is now on main and level with the local `origin/main` ref). Soil language design: [tree and soil note](2026-12-17-forest-bloom-tree-soil-session.md), decisions 12 to 24.
 

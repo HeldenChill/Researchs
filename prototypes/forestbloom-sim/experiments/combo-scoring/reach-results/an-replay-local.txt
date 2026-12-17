@@ -1,0 +1,24 @@
+### B with adjacent-only listening, deep, 16 seasons (hand seed 6, engine seed 101)
+
+Peak in season 15: 1,245 points x 197.25 = 245,576. 8 steps, 60 fires, 17 distinct trees, 0 remote hearings. Without Elder-caused fires: 83,083.
+
+Fires per step: 1: Aspen 3 / 2: Oak 9, Alder 12, Yew 6, Linden 3, Strangler Fig 3 / 3: Rowan 1 / 4: Elder 1 / 5: Oak 2, Alder 4, Yew 2, Linden 1, Strangler Fig 1 / 6: Rowan 1 / 7: Elder 1 / 8: Oak 2, Alder 4, Yew 2, Linden 1, Strangler Fig 1
+
+Placements, `season: tree x,y` (seeds paid): 1: Oak 5,6; 2: Rowan 5,8; 4: Aspen 5,9; 5: Yew 7,6; 6: Alder 5,5; 7: Oak 6,4; 8: Alder 6,7; 9: Alder 6,5; 9: Yew 6,6 (1); 11: Elder 4,10; 12: Aspen 3,9; 12: Oak 3,8 (1); 13: Alder 6,8; 13: Aspen 4,8 (1); 14: Linden 7,7; 14: Elder 5,7 (1); 15: Strangler Fig 4,9
+
+### B with adjacent-only listening, deep, 32 seasons (hand seed 4, engine seed 101)
+
+Peak in season 25: 2,960 points x 436.00 = 1,290,560. 8 steps, 126 fires, 23 distinct trees, 0 remote hearings. Without Elder-caused fires: 92,126.
+
+Fires per step: 1: Aspen 3 / 2: Alder 12, Oak 6, Hawthorn 6, Yew 3, Strangler Fig 3, Linden 3 / 3: Rowan 3 / 4: Elder 8 / 5: Alder 24, Oak 12, Hawthorn 12, Yew 6, Strangler Fig 6, Linden 6 / 6: Rowan 1 / 7: Elder 2 / 8: Alder 3, Oak 2, Hawthorn 2, Yew 1, Strangler Fig 1, Linden 1
+
+Placements, `season: tree x,y` (seeds paid): 1: Aspen 2,3; 2: Aspen 3,5; 4: Willow 1,4; 5: Elder 5,3; 6: Linden 5,2; 7: Aspen 7,3; 8: Birch 8,7; 8: Elder 2,9 (1); 9: Elder 4,7; 9: Hawthorn 4,5 (1); 10: Elder 5,7; 11: Hawthorn 6,5; 11: Elder 2,6 (1); 12: Rowan 4,9; 12: Aspen 7,5 (1); 13: Alder 3,9; 14: Alder 5,5; 14: Aspen 4,8 (1); 14: Oak 7,4 (2); 15: Oak 6,4; 15: Rowan 1,7 (1); 16: Willow 5,6; 16: Linden 9,6 (1); 18: Alder 5,4; 19: Willow 6,3; 19: Linden 10,3 (1); 20: Elder 5,8; 20: Aspen 2,8 (1); 21: Elder 3,7; 21: Yew 3,6 (1); 22: Willow 8,0; 22: Birch 8,2 (1); 22: Linden 6,9 (2); 23: Elder 4,10; 23: Oak 9,8 (1); 24: Alder 4,4; 24: Aspen 2,7 (1); 25: Strangler Fig 3,8
+
+### B with adjacent-only listening, wide, 32 seasons (hand seed 5, engine seed 101)
+
+Peak in season 28: 2,910 points x 481.25 = 1,400,438. 2 steps, 90 fires, 20 distinct trees, 0 remote hearings. Without Elder-caused fires: 1,400,438.
+
+Fires per step: 1: Aspen 6 / 2: Alder 30, Hawthorn 6, Oak 30, Linden 6, Yew 12
+
+Placements, `season: tree x,y` (seeds paid): 2: Hawthorn 3,3; 3: Elder 8,5; 4: Yew 7,8; 6: Linden 9,5; 9: Hawthorn 5,2; 9: Oak 6,4 (1); 10: Willow 6,1; 11: Strangler Fig 7,9; 11: Aspen 7,6 (1); 12: Strangler Fig 11,4; 12: Elder 7,10 (1); 13: Yew 5,7; 14: Alder 6,6; 14: Aspen 4,6 (1); 15: Alder 5,5; 16: Willow 4,5; 17: Oak 5,4; 17: Aspen 4,7 (1); 18: Yew 5,6; 18: Elder 0,4 (1); 19: Willow 8,4; 19: Aspen 3,8 (1); 21: Rowan 11,1; 22: Alder 6,3; 22: Aspen 3,6 (1); 23: Birch 5,8; 24: Oak 6,5; 25: Aspen 2,7; 25: Aspen 4,8 (1); 26: Oak 7,5; 26: Birch 3,9 (1); 26: Willow 7,7 (2); 27: Linden 7,4; 27: Alder 4,2 (1); 28: Alder 2,8; 28: Birch 2,5 (1); 28: Oak 3,7 (2)
+

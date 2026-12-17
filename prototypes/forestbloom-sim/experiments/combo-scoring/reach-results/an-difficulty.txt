@@ -1,0 +1,16 @@
+24 seasons deep A (4 builds): move kept 72% break 24% fine 42% | substitute kept 71% break 28% fine 49% | delay kept 87% break 12% fine 76% | critical 6.3 of 26
+24 seasons wide A (6 builds): move kept 72% break 25% fine 47% | substitute kept 78% break 19% fine 53% | delay kept 82% break 17% fine 63% | critical 4.8 of 24
+24 seasons wide C (6 builds): move kept 74% break 25% fine 43% | substitute kept 80% break 19% fine 49% | delay kept 84% break 16% fine 57% | critical 4.8 of 25
+32 seasons deep A (6 builds): move kept 77% break 23% fine 54% | substitute kept 82% break 19% fine 60% | delay kept 91% break 9% fine 74% | critical 6.5 of 35
+32 seasons wide A (6 builds): move kept 77% break 21% fine 55% | substitute kept 81% break 17% fine 61% | delay kept 89% break 13% fine 83% | critical 4.8 of 33
+24 seasons deep C (4 builds): move kept 59% break 37% fine 29% | substitute kept 65% break 31% fine 29% | delay kept 72% break 22% fine 54% | critical 9.0 of 29
+24 seasons deep Base (5 builds): move kept 72% break 26% fine 34% | substitute kept 82% break 22% fine 51% | delay kept 77% break 22% fine 50% | critical 5.2 of 27
+32 seasons wide C (6 builds): move kept 77% break 22% fine 46% | substitute kept 83% break 18% fine 52% | delay kept 90% break 10% fine 70% | critical 5.5 of 36
+24 seasons deep B (5 builds): move kept 63% break 34% fine 27% | substitute kept 69% break 25% fine 31% | delay kept 73% break 24% fine 50% | critical 8.6 of 32
+32 seasons deep C (6 builds): move kept 86% break 23% fine 42% | substitute kept 81% break 25% fine 43% | delay kept 89% break 20% fine 63% | critical 8.2 of 39
+32 seasons deep Base (6 builds): move kept 95% break 13% fine 57% | substitute kept 104% break 15% fine 64% | delay kept 91% break 10% fine 73% | critical 2.3 of 37
+24 seasons wide Base (6 builds): move kept 76% break 15% fine 32% | substitute kept 79% break 16% fine 51% | delay kept 84% break 13% fine 63% | critical 3.3 of 34
+24 seasons wide B (6 builds): move kept 72% break 20% fine 33% | substitute kept 77% break 19% fine 46% | delay kept 78% break 24% fine 57% | critical 4.8 of 34
+32 seasons wide Base (6 builds): move kept 78% break 12% fine 40% | substitute kept 84% break 13% fine 56% | delay kept 84% break 13% fine 69% | critical 3.8 of 42
+32 seasons deep B (6 builds): move kept 75% break 20% fine 36% | substitute kept 82% break 18% fine 46% | delay kept 90% break 8% fine 71% | critical 5.5 of 46
+32 seasons wide B (6 builds): move kept 79% break 13% fine 41% | substitute kept 83% break 15% fine 53% | delay kept 87% break 11% fine 64% | critical 4.3 of 43

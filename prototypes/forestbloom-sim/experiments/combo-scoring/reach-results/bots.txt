@@ -1,0 +1,57 @@
+50 / 480 6s
+100 / 480 9s
+150 / 480 11s
+200 / 480 14s
+250 / 480 15s
+300 / 480 16s
+350 / 480 17s
+400 / 480 18s
+450 / 480 18s
+x1 farmer Base | n 10 fail 0 caps 0 waves 7 | V med 49,049 min 9,126 max 218,593 | planted 54% top 2,341 depth 3 | 2-step 75% 5+ 1% tail 16% elder 14%
+x1 farmer A | n 10 fail 0 caps 0 waves 6 | V med 19,609 min 6,538 max 60,874 | planted 16% top 541 depth 2 | 2-step 71% 5+ 5% tail 20% elder 14%
+x1 farmer B | n 10 fail 0 caps 0 waves 7 | V med 67,871 min 9,956 max 2,861,870 | planted 56% top 9,978 depth 3.5 | 2-step 56% 5+ 7% tail 36% elder 33%
+x1 farmer C | n 10 fail 0 caps 0 waves 7 | V med 22,396 min 7,368 max 232,771 | planted 14% top 844 depth 2 | 2-step 45% 5+ 11% tail 50% elder 50%
+x1 network Base | n 10 fail 0 caps 0 waves 5 | V med 5,200 min 1,913 max 147,300 | planted 44% top 430 depth 2 | 2-step 91% 5+ 0% tail 4% elder 1%
+x1 network A | n 10 fail 0 caps 0 waves 4 | V med 3,605 min 1,810 max 10,895 | planted 5% top 75 depth 2 | 2-step 82% 5+ 0% tail 8% elder 3%
+x1 network B | n 10 fail 0 caps 0 waves 6 | V med 8,805 min 145 max 305,695 | planted 25% top 300 depth 2 | 2-step 86% 5+ 0% tail 6% elder 3%
+x1 network C | n 10 fail 0 caps 0 waves 7 | V med 4,024 min 1,930 max 25,951 | planted 3% top 75 depth 2 | 2-step 78% 5+ 0% tail 14% elder 11%
+x1 spreader Base | n 10 fail 0 caps 0 waves 6 | V med 4,573 min 1,295 max 56,028 | planted 17% top 277 depth 2 | 2-step 85% 5+ 0% tail 4% elder 4%
+x1 spreader A | n 10 fail 0 caps 0 waves 7 | V med 3,291 min 1,295 max 24,856 | planted 2% top 23 depth 2 | 2-step 81% 5+ 0% tail 4% elder 4%
+x1 spreader B | n 10 fail 0 caps 0 waves 6 | V med 9,464 min 1,535 max 238,086 | planted 19% top 388 depth 2 | 2-step 66% 5+ 1% tail 20% elder 20%
+x1 spreader C | n 10 fail 0 caps 0 waves 6 | V med 5,125 min 1,361 max 28,989 | planted 1% top 41 depth 2 | 2-step 60% 5+ 0% tail 28% elder 24%
+x1 saver Base | n 10 fail 0 caps 0 waves 4 | V med 6,819 min 1,605 max 17,299 | planted 35% top 405 depth 2 | 2-step 87% 5+ 0% tail 8% elder 0%
+x1 saver A | n 10 fail 0 caps 0 waves 3 | V med 3,094 min 1,605 max 5,445 | planted 8% top 84 depth 2 | 2-step 94% 5+ 0% tail 1% elder 0%
+x1 saver B | n 10 fail 0 caps 0 waves 5 | V med 7,843 min 1,605 max 24,555 | planted 41% top 441 depth 2 | 2-step 86% 5+ 0% tail 6% elder 3%
+x1 saver C | n 10 fail 0 caps 0 waves 6 | V med 3,028 min 1,605 max 6,219 | planted 5% top 84 depth 2 | 2-step 92% 5+ 0% tail 2% elder 1%
+x2 farmer Base | n 10 fail 0 caps 0 waves 8 | V med 17,045,819 min 18,944 max 80,711,864 | planted 98% top 815,431 depth 2.5 | 2-step 74% 5+ 15% tail 7% elder 3%
+x2 farmer A | n 10 fail 0 caps 0 waves 7 | V med 81,415 min 12,835 max 243,739 | planted 13% top 3,663 depth 3 | 2-step 60% 5+ 7% tail 32% elder 30%
+x2 farmer B | n 10 fail 0 caps 0 waves 7 | V med 56,333,378 min 73,009 max 297,192,261 | planted 66% top 2,793,019 depth 5 | 2-step 28% 5+ 33% tail 64% elder 63%
+x2 farmer C | n 10 fail 0 caps 0 waves 7 | V med 3,166,903 min 65,203 max 49,998,931 | planted 7% top 215,224 depth 6 | 2-step 2% 5+ 13% tail 97% elder 97%
+x2 network Base | n 10 fail 0 caps 0 waves 5 | V med 64,148 min 2,511 max 6,005,051 | planted 68% top 3,428 depth 2 | 2-step 87% 5+ 0% tail 5% elder 0%
+x2 network A | n 10 fail 0 caps 0 waves 5 | V med 7,898 min 905 max 24,684 | planted 2% top 193 depth 2 | 2-step 86% 5+ 0% tail 7% elder 1%
+x2 network B | n 10 fail 0 caps 0 waves 8 | V med 227,914 min 4,834 max 17,145,789 | planted 54% top 3,454 depth 2 | 2-step 74% 5+ 0% tail 19% elder 17%
+x2 network C | n 10 fail 0 caps 0 waves 6 | V med 15,776 min 4,123 max 53,620 | planted 3% top 160 depth 2 | 2-step 58% 5+ 0% tail 30% elder 20%
+x2 spreader Base | n 10 fail 0 caps 0 waves 7 | V med 74,659 min 3,863 max 23,169,269 | planted 58% top 9,199 depth 3 | 2-step 77% 5+ 0% tail 7% elder 4%
+x2 spreader A | n 10 fail 0 caps 0 waves 7 | V med 8,902 min 2,813 max 180,458 | planted 9% top 204 depth 2.5 | 2-step 90% 5+ 0% tail 6% elder 5%
+x2 spreader B | n 10 fail 0 caps 0 waves 9 | V med 1,193,471 min 4,463 max 15,259,958 | planted 46% top 86,425 depth 4 | 2-step 38% 5+ 14% tail 48% elder 43%
+x2 spreader C | n 10 fail 0 caps 0 waves 7 | V med 17,834 min 2,813 max 7,773,220 | planted 6% top 1,719 depth 2 | 2-step 40% 5+ 6% tail 50% elder 49%
+x2 saver Base | n 10 fail 0 caps 0 waves 5 | V med 80,104 min 3,323 max 38,631,130 | planted 62% top 7,624 depth 2 | 2-step 94% 5+ 0% tail 1% elder 0%
+x2 saver A | n 10 fail 0 caps 0 waves 6 | V med 9,515 min 4,470 max 28,926 | planted 4% top 284 depth 2 | 2-step 93% 5+ 0% tail 3% elder 2%
+x2 saver B | n 10 fail 0 caps 0 waves 7 | V med 76,596 min 3,323 max 42,985,640 | planted 31% top 2,413 depth 2 | 2-step 67% 5+ 0% tail 30% elder 10%
+x2 saver C | n 10 fail 0 caps 0 waves 6 | V med 18,000 min 4,470 max 118,836 | planted 7% top 300 depth 2 | 2-step 63% 5+ 0% tail 29% elder 15%
+x3 farmer Base | n 10 fail 0 caps 0 waves 8 | V med 13,336,046 min 158,046 max 354,619,556 | planted 97% top 659,460 depth 3 | 2-step 83% 5+ 6% tail 3% elder 2%
+x3 farmer A | n 10 fail 0 caps 0 waves 8 | V med 155,089 min 38,391 max 583,033 | planted 9% top 3,292 depth 3 | 2-step 51% 5+ 5% tail 43% elder 41%
+x3 farmer B | n 10 fail 0 caps 0 waves 7 | V med 261,233,326 min 4,089,108 max 2,183,974,675 | planted 51% top 13,633,926 depth 5 | 2-step 12% 5+ 34% tail 85% elder 84%
+x3 farmer C | n 10 fail 0 caps 0 waves 7 | V med 53,537,658 min 1,411,053 max 861,552,043 | planted 7% top 3,052,298 depth 7 | 2-step 0% 5+ 22% tail 100% elder 100%
+x3 network Base | n 10 fail 0 caps 0 waves 7 | V med 1,837,944 min 2,991 max 209,855,043 | planted 91% top 165,489 depth 2.5 | 2-step 75% 5+ 0% tail 13% elder 0%
+x3 network A | n 10 fail 0 caps 0 waves 7 | V med 19,251 min 2,991 max 84,620 | planted 6% top 150 depth 2 | 2-step 83% 5+ 0% tail 9% elder 0%
+x3 network B | n 10 fail 0 caps 0 waves 7 | V med 482,959 min 4,116 max 306,121,520 | planted 78% top 93,674 depth 3.5 | 2-step 57% 5+ 2% tail 27% elder 11%
+x3 network C | n 10 fail 0 caps 0 waves 6 | V med 34,081 min 4,116 max 4,257,340 | planted 5% top 239 depth 2 | 2-step 45% 5+ 0% tail 50% elder 26%
+x3 spreader Base | n 10 fail 0 caps 0 waves 6 | V med 2,578,961 min 2,670 max 671,319,758 | planted 92% top 167,521 depth 2 | 2-step 83% 5+ 1% tail 5% elder 2%
+x3 spreader A | n 10 fail 0 caps 0 waves 5 | V med 57,611 min 2,648 max 198,078 | planted 2% top 289 depth 2 | 2-step 69% 5+ 0% tail 25% elder 24%
+x3 spreader B | n 10 fail 0 caps 0 waves 7 | V med 3,876,643 min 2,670 max 2,550,478,811 | planted 31% top 269,103 depth 3 | 2-step 31% 5+ 20% tail 61% elder 56%
+x3 spreader C | n 10 fail 0 caps 0 waves 7 | V med 5,897,976 min 2,648 max 2,474,109,684 | planted 0% top 2,913 depth 3.5 | 2-step 1% 5+ 20% tail 98% elder 92%
+x3 saver Base | n 10 fail 0 caps 0 waves 5 | V med 34,436 min 5,670 max 63,111,018 | planted 33% top 1,788 depth 2 | 2-step 92% 5+ 0% tail 5% elder 1%
+x3 saver A | n 10 fail 0 caps 0 waves 6 | V med 29,811 min 5,670 max 241,313 | planted 2% top 529 depth 2 | 2-step 88% 5+ 0% tail 7% elder 1%
+x3 saver B | n 10 fail 0 caps 0 waves 5 | V med 129,406 min 5,680 max 106,677,358 | planted 46% top 15,715 depth 3 | 2-step 50% 5+ 0% tail 37% elder 16%
+x3 saver C | n 10 fail 0 caps 0 waves 6 | V med 97,186 min 5,680 max 2,518,335 | planted 0% top 88 depth 2.5 | 2-step 40% 5+ 0% tail 52% elder 41%

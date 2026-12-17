@@ -14,3 +14,4 @@ node rarity.mjs    # every hand card on every free cell: chance and score of eac
 
 - `engine.patch`: logs cell, soil, path and reaction for each fire; Yew `range 2 cross`; `cfg.soilTimerOnly` (Alder makes no soil when woken). `cfg.soilCombo` and `pathCurve` are the rejected path multiplier, off by default.
 - `report.txt`: full output of `report.mjs` on 2026-12-17.
+- `reach.patch` (apply after `engine.patch`) and `reach-*.mjs`: Aspen and Elder reach experiment, results in [reach-report.md](reach-report.md).

@@ -1,0 +1,126 @@
+diff -ru a/board.js b/board.js
+--- a/board.js	2026-12-17 23:07:04.229166400 +0700
++++ b/board.js	2026-12-17 23:10:40.782318300 +0700
+@@ -6,11 +6,17 @@
+ 
+ export const key = (x, y) => `${x},${y}`;
+ 
++// REACH SPIKE: cfg.reachOf = { Aspen: reach, Elder: reach } replaces preset reaches before any hand is dealt.
++function withReach(state) {
++  for (const [name, reach] of Object.entries(state.cfg.reachOf ?? {})) state.pool.find((g) => g.name === name).rules[0].reach = structuredClone(reach);
++  return state;
++}
++
+ export function makeState(seed, cfg = CONFIG) {
+   const cells = new Map();
+   for (let y = 0; y < cfg.boardSize; y++) for (let x = 0; x < cfg.boardSize; x++) cells.set(key(x, y), { x, y, tree: null, snag: null, soil: 0 });
+-  return { cfg, size: cfg.boardSize, cells, trees: [], vitality: 0, season: 0, hand: [], pool: structuredClone(cfg.breedMode === 'bank' ? [...PRESETS, HAZEL] : cfg.presetSet === 'reaction' ? REACTION_PRESETS : PRESETS), seeds: 0,
+-    rng: makeRng(seed), nextId: 1, nextOrder: 0, store: [], energy: 0, placementsThisSeason: 0, nextStoreId: 1, born: [], log: [], chainLog: [], events: [], answered: new Set(), stats: { extraPlacements: 0, converted: 0, hybridsPlanted: 0, poolPlanted: 0, storeMax: 0, waveCapHits: 0, maxWaves: 0, gainPlayer: 0, gainAuto: 0, fizzles: 0, placements: 0, births: 0, blightSnags: 0, maxChain: 0, types: new Set(), bornKinds: new Set() } };
++  return withReach({ cfg, size: cfg.boardSize, cells, trees: [], vitality: 0, season: 0, hand: [], pool: structuredClone(cfg.breedMode === 'bank' ? [...PRESETS, HAZEL] : cfg.presetSet === 'reaction' ? REACTION_PRESETS : PRESETS), seeds: 0,
++    rng: makeRng(seed), nextId: 1, nextOrder: 0, store: [], energy: 0, placementsThisSeason: 0, nextStoreId: 1, born: [], log: [], chainLog: [], events: [], answered: new Set(), stats: { extraPlacements: 0, converted: 0, hybridsPlanted: 0, poolPlanted: 0, storeMax: 0, waveCapHits: 0, maxWaves: 0, gainPlayer: 0, gainAuto: 0, fizzles: 0, placements: 0, births: 0, blightSnags: 0, maxChain: 0, types: new Set(), bornKinds: new Set() } });
+ }
+ 
+ // Cells at Chebyshev distance 1..r, self excluded, in cell order (y then x).
+@@ -25,7 +31,16 @@
+ }
+ 
+ // Living trees joined to `tree` by a chain of touching living trees; snags break chains.
++// REACH SPIKE: memo per living-tree list (killTree replaces the array, placeTree grows it), same results, faster.
++const memo = new WeakMap();
+ export function rootsOf(state, tree) {
++  let m = memo.get(state.trees);
++  if (!m || m.len !== state.trees.length) memo.set(state.trees, m = { len: state.trees.length, by: new Map() });
++  let out = m.by.get(tree.id);
++  if (!out) m.by.set(tree.id, out = floodRoots(state, tree));
++  return out;
++}
++function floodRoots(state, tree) {
+   const seen = new Set([tree.id]);
+   const stack = [tree];
+   const out = [];
+diff -ru a/rules.js b/rules.js
+--- a/rules.js	2026-12-17 23:07:04.229677900 +0700
++++ b/rules.js	2026-12-17 23:10:40.792066700 +0700
+@@ -16,6 +16,7 @@
+ function* auras(state, tree) {
+   for (const src of state.trees) {
+     if (src === tree) continue;
++    if (Math.abs(src.x - tree.x) > 3 || Math.abs(src.y - tree.y) > 3) continue; // REACH SPIKE: no reach exceeds 3
+     for (const r of src.genome.rules) {
+       if (!r.when.always) continue;
+       const aura = r.reach.roots ? { range: 1 } : r.reach; // roots aura: range 1, as before shapes
+diff -ru a/waves.js b/waves.js
+--- a/waves.js	2026-12-17 23:07:04.230684100 +0700
++++ b/waves.js	2026-12-17 23:10:40.806273400 +0700
+@@ -11,8 +11,8 @@
+ const rankOf = (step) => (step.verb === 'change' ? RANK[step.op] : RANK[step.verb]);
+ const dist = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
+ 
+-export function emit(state, type, source, affected, cell, origin = 'auto', path = []) {
+-  state.events.push({ path, origin, type, sourceId: source?.id ?? source ?? null, affectedId: affected?.id ?? affected ?? null, cell: { x: cell.x, y: cell.y } });
++export function emit(state, type, source, affected, cell, origin = 'auto', path = [], cause = null) {
++  state.events.push({ cause, path, origin, type, sourceId: source?.id ?? source ?? null, affectedId: affected?.id ?? affected ?? null, cell: { x: cell.x, y: cell.y } });
+ }
+ 
+ const awake = (t) => t.alive && !t.asleep;
+@@ -20,6 +20,7 @@
+ 
+ // Does listener's rule reach cover the event cell? Roots: the cell touches the listener or one of its roots.
+ function hears(state, t, rule, cell) {
++  if (rule.reach.roots && state.cfg.localListen) return dist(t, cell) <= 1; // REACH SPIKE diagnostic only
+   if (rule.reach.roots) return [t, ...rootsOf(state, t)].some((u) => dist(u, cell) <= 1);
+   return (cell.x === t.x && cell.y === t.y) || covers(rule.reach, cell.x - t.x, cell.y - t.y);
+ }
+@@ -28,6 +29,7 @@
+ function listenersOf(state, ev) {
+   const out = [];
+   for (const t of state.trees) {
++    if (ev.type === 'activate' ? ev.affectedId !== t.id : !t.genome.rules.some((r) => r.when.on === ev.type)) continue; // REACH SPIKE: cheap skip
+     if (!awake(t)) continue;
+     const key = `${t.id}|${ev.type}|${ev.sourceId}|${ev.affectedId}`;
+     if (state.answered.has(key)) continue;
+@@ -40,7 +42,7 @@
+     });
+     if (!rules.length) continue;
+     state.answered.add(key);
+-    for (const i of rules) out.push({ tree: t, i, event: ev.type, origin: ev.origin, path: ev.path });
++    for (const i of rules) out.push({ tree: t, i, event: ev.type, origin: ev.origin, path: ev.path, cause: ev.cause, heard: ev.cell });
+   }
+   return out;
+ }
+@@ -71,12 +73,13 @@
+       const targets = selectTargets(state, tree, rule);
+       const entry = { season: state.season, wave: waves, listenerId: tree.id, name: tree.genome.name, rule: i, event: f.event, origin: f.origin,
+         targets: targets.map((c) => `${c.x},${c.y}`), fizzled: [], gained: 0 };
++      entry.cause = f.cause ?? null; entry.remote = !!f.heard && f.event !== 'activate' && dist(tree, f.heard) > 1; // REACH SPIKE
+       state.chainLog.push(entry);
+       // SPIKE: path = cells of the trees that led here; their soil multiplies this fire's gain.
+       const up = f.path ?? [];
+       const soilM = (k) => 1 + cfg.soilBonus * (cfg.pathCurve ?? ((x) => x))(state.cells.get(k).soil);
+       const combo = cfg.soilCombo ? (cfg.soilCombo === 'once' ? [...new Set(up)].filter((k) => k !== `${tree.x},${tree.y}`) : up).reduce((m, k) => m * soilM(k), 1) : 1;
+-      entry.combo = combo; entry.runNo = state.runNo; entry.cell = `${tree.x},${tree.y}`; entry.soil = state.cells.get(entry.cell).soil; entry.own = multiplier(state, tree); entry.do = JSON.stringify(rule.do); entry.ages = targets.map((c) => c.tree?.age ?? "snag"); entry.up = up.map((k) => [k, state.cells.get(k).soil]); entry.path = [...up, `${tree.x},${tree.y}`];
++      entry.combo = combo; entry.runNo = state.runNo; entry.cell = `${tree.x},${tree.y}`; entry.soil = state.cells.get(entry.cell).soil; entry.own = multiplier(state, tree); if (!cfg.slim) { entry.do = JSON.stringify(rule.do); entry.ages = targets.map((c) => c.tree?.age ?? "snag"); entry.up = up.map((k) => [k, state.cells.get(k).soil]); } entry.path = cfg.slim ? [] : [...up, `${tree.x},${tree.y}`];
+       tree.fires++;
+       for (const cell of targets) for (const step of rule.do) {
+         if (step.verb === 'boost' || step.verb === 'modify') continue; // auras: read by multiplier and effectiveN
+@@ -99,16 +102,16 @@
+           if (entry.origin === 'player') state.stats.gainPlayer += p.amount; else state.stats.gainAuto += p.amount;
+         }
+       } else if (step.verb === 'activate') {
+-        if (cell.tree !== tree) emit(state, 'activate', tree, cell.tree, cell, entry.origin, entry.path);
++        if (cell.tree !== tree) emit(state, 'activate', tree, cell.tree, cell, entry.origin, entry.path, entry);
+       } else if (step.op === 'remove') {
+-        if (cell.tree) { const dead = cell.tree; killTree(state, dead, 'removed'); emit(state, 'death', dead, tree, cell, entry.origin, entry.path); }
+-        else { const from = cell.snag.fromId ?? null; cell.snag = null; emit(state, 'remove', from, tree, cell, entry.origin, entry.path); }
++        if (cell.tree) { const dead = cell.tree; killTree(state, dead, 'removed'); emit(state, 'death', dead, tree, cell, entry.origin, entry.path, entry); }
++        else { const from = cell.snag.fromId ?? null; cell.snag = null; emit(state, 'remove', from, tree, cell, entry.origin, entry.path, entry); }
+       } else if (step.op === 'create child') {
+         if (tree.alive) {
+           const target = cell.tree;
+           state.born.push({ child: breed(tree.genome, target.genome, state.rng, cfg), parent: tree, partner: target });
+           for (const t of [tree, target]) { t.genome.lifespan -= 1; startCooldown(t); }
+-          emit(state, 'birth', tree, target, cell, entry.origin, entry.path);
++          emit(state, 'birth', tree, target, cell, entry.origin, entry.path, entry);
+         }
+       }
+     }

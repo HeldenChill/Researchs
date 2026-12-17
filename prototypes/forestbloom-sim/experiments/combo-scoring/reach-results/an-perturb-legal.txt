@@ -1,0 +1,16 @@
+
+## Construction difficulty, legal (mean share of Vitality kept; break = change keeps under 50%)
+ 8 seasons, max 8 placements, max 0 seeds wide Base: move 73% (break 29%, fine 57%) | substitute 77% (break 25%, fine 61%) | delay 42% (break 74%, fine 19%) | critical 5.3 of 17
+ 8 seasons, max 8 placements, max 0 seeds wide A: move 63% (break 42%, fine 45%) | substitute 72% (break 29%, fine 52%) | delay 35% (break 70%, fine 3%) | critical 5.0 of 14
+ 8 seasons, max 8 placements, max 0 seeds wide B: move 73% (break 29%, fine 57%) | substitute 77% (break 25%, fine 61%) | delay 42% (break 74%, fine 19%) | critical 5.3 of 17
+ 8 seasons, max 8 placements, max 0 seeds wide C: move 63% (break 42%, fine 45%) | substitute 72% (break 29%, fine 52%) | delay 35% (break 70%, fine 3%) | critical 5.0 of 14
+ 16 seasons, max 20 placements, max 6 seeds wide Base: move 76% (break 18%, fine 37%) | substitute 76% (break 16%, fine 46%) | delay 67% (break 21%, fine 23%) | critical 2.7 of 24
+ 16 seasons, max 20 placements, max 6 seeds wide A: move 75% (break 25%, fine 51%) | substitute 80% (break 18%, fine 62%) | delay 79% (break 21%, fine 54%) | critical 5.0 of 26
+ 16 seasons, max 20 placements, max 6 seeds wide B: move 77% (break 18%, fine 41%) | substitute 78% (break 16%, fine 49%) | delay 64% (break 35%, fine 32%) | critical 3.0 of 26
+ 16 seasons, max 20 placements, max 6 seeds wide C: move 75% (break 25%, fine 52%) | substitute 83% (break 16%, fine 66%) | delay 80% (break 20%, fine 59%) | critical 5.0 of 28
+ 16 seasons, max 20 placements, max 6 seeds deep Base: move 74% (break 29%, fine 53%) | substitute 84% (break 21%, fine 62%) | delay 67% (break 35%, fine 32%) | critical 5.0 of 33
+ 16 seasons, max 20 placements, max 6 seeds deep A: move 64% (break 39%, fine 41%) | substitute 73% (break 28%, fine 54%) | delay 79% (break 17%, fine 62%) | critical 7.0 of 27
+ 16 seasons, max 20 placements, max 6 seeds deep B: move 70% (break 27%, fine 39%) | substitute 73% (break 25%, fine 44%) | delay 63% (break 38%, fine 36%) | critical 6.0 of 28
+ 16 seasons, max 20 placements, max 6 seeds deep C: move 57% (break 36%, fine 29%) | substitute 68% (break 28%, fine 41%) | delay 51% (break 49%, fine 26%) | critical 6.3 of 25
+ 24 seasons, max 34 placements, max 16 seeds wide Base: move 79% (break 13%, fine 45%) | substitute 84% (break 13%, fine 60%) | delay 81% (break 17%, fine 59%) | critical 2.3 of 43
+ 24 seasons, max 34 placements, max 16 seeds wide A: move 80% (break 20%, fine 61%) | substitute 84% (break 13%, fine 68%) | delay 79% (break 21%, fine 58%) | critical 5.0 of 37

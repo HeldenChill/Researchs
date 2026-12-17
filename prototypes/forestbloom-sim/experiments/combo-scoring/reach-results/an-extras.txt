@@ -1,0 +1,88 @@
+
+## Representative legal winners: actual cost, cumulative, repeat
+ 8 seasons, max 8 placements, max 0 seeds wide Base: peak 9,030 season 8 placed 8 seeds 0 | cells 8 trees + 0 snags, soil 95, deaths 0 | next plantings 303%, 90% | cumulative 11,743, planted part 96% | med cumulative (6 seeds) 2,239
+ 8 seasons, max 8 placements, max 0 seeds wide A: peak 2,375 season 8 placed 8 seeds 0 | cells 8 trees + 0 snags, soil 20, deaths 0 | next plantings 99%, 51% | cumulative 3,255, planted part 92% | med cumulative (6 seeds) 1,531
+ 8 seasons, max 8 placements, max 0 seeds wide B: peak 9,030 season 8 placed 8 seeds 0 | cells 8 trees + 0 snags, soil 95, deaths 0 | next plantings 303%, 90% | cumulative 11,743, planted part 96% | med cumulative (6 seeds) 2,239
+ 8 seasons, max 8 placements, max 0 seeds wide C: peak 2,375 season 8 placed 8 seeds 0 | cells 8 trees + 0 snags, soil 20, deaths 0 | next plantings 99%, 51% | cumulative 3,255, planted part 92% | med cumulative (6 seeds) 1,531
+ 8 seasons, max 8 placements, max 0 seeds any Base: peak 8,125 season 8 placed 8 seeds 0 | cells 8 trees + 0 snags, soil 47, deaths 0 | next plantings 297%, 179% | cumulative 10,963, planted part 97% | med cumulative (6 seeds) 2,269
+ 8 seasons, max 8 placements, max 0 seeds any A: peak 3,195 season 8 placed 8 seeds 0 | cells 6 trees + 0 snags, soil 60, deaths 2 | next plantings 0% | cumulative 3,255, planted part 100% | med cumulative (6 seeds) 2,104
+ 8 seasons, max 8 placements, max 0 seeds any B: peak 8,125 season 8 placed 8 seeds 0 | cells 8 trees + 0 snags, soil 47, deaths 0 | next plantings 297%, 179% | cumulative 10,963, planted part 97% | med cumulative (6 seeds) 2,843
+ 8 seasons, max 8 placements, max 0 seeds any C: peak 3,015 season 8 placed 8 seeds 0 | cells 6 trees + 0 snags, soil 67, deaths 2 | next plantings 0% | cumulative 3,075, planted part 100% | med cumulative (6 seeds) 2,033
+ 16 seasons, max 20 placements, max 6 seeds wide Base: peak 1.50M season 15 placed 19 seeds 6 | cells 13 trees + 6 snags, soil 718, deaths 6 | next plantings 25%, 3% | cumulative 3.00M, planted part 100% | med cumulative (6 seeds) 1.92M
+ 16 seasons, max 20 placements, max 6 seeds wide A: peak 20,188 season 16 placed 20 seeds 4 | cells 14 trees + 6 snags, soil 194, deaths 6 | next plantings 10%, 0% | cumulative 28,890, planted part 86% | med cumulative (6 seeds) 17,081
+ 16 seasons, max 20 placements, max 6 seeds wide B: peak 1.50M season 15 placed 19 seeds 6 | cells 13 trees + 6 snags, soil 718, deaths 6 | next plantings 25%, 3% | cumulative 3.00M, planted part 100% | med cumulative (6 seeds) 1.74M
+ 16 seasons, max 20 placements, max 6 seeds wide C: peak 21,160 season 15 placed 18 seeds 4 | cells 8 trees + 10 snags, soil 189, deaths 10 | next plantings 0% | cumulative 28,580, planted part 96% | med cumulative (6 seeds) 23,438
+ 16 seasons, max 20 placements, max 6 seeds deep Base: peak 176,250 season 15 placed 18 seeds 3 | cells 15 trees + 0 snags, soil 237, deaths 3 | next plantings 78%, 81% | cumulative 258,198, planted part 98% | med cumulative (2 seeds) 229,191
+ 16 seasons, max 20 placements, max 6 seeds deep A: peak 13,840 season 15 placed 20 seeds 5 | cells 15 trees + 1 snags, soil 154, deaths 5 | next plantings 26%, 22% | cumulative 15,080, planted part 93% | med cumulative (2 seeds) 24,749
+ 16 seasons, max 20 placements, max 6 seeds deep B: peak 2.16M season 15 placed 20 seeds 5 | cells 18 trees + 0 snags, soil 708, deaths 2 | next plantings 81%, 57% | cumulative 3.92M, planted part 100% | med cumulative (5 seeds) 1.36M
+ 16 seasons, max 20 placements, max 6 seeds deep C: peak 236,688 season 16 placed 20 seeds 5 | cells 17 trees + 0 snags, soil 295, deaths 3 | next plantings 0% | cumulative 288,446, planted part 82% | med cumulative (4 seeds) 114,946
+ 16 seasons, max 20 placements, max 6 seeds any Base: peak 1.58M season 15 placed 20 seeds 6 | cells 10 trees + 10 snags, soil 703, deaths 10 | next plantings 5%, 2% | cumulative 4.16M, planted part 100% | med cumulative (6 seeds) 1.81M
+ 16 seasons, max 20 placements, max 6 seeds any A: peak 27,405 season 15 placed 20 seeds 6 | cells 16 trees + 1 snags, soil 160, deaths 4 | next plantings 2%, 4% | cumulative 30,204, planted part 94% | med cumulative (6 seeds) 20,533
+ 16 seasons, max 20 placements, max 6 seeds any B: peak 1.98M season 15 placed 20 seeds 5 | cells 19 trees + 0 snags, soil 680, deaths 1 | next plantings 96%, 12% | cumulative 3.41M, planted part 100% | med cumulative (6 seeds) 2.19M
+ 16 seasons, max 20 placements, max 6 seeds any C: peak 210,270 season 16 placed 20 seeds 4 | cells 13 trees + 2 snags, soil 175, deaths 7 | next plantings 0% | cumulative 263,573, planted part 99% | med cumulative (6 seeds) 83,762
+ 24 seasons, max 34 placements, max 16 seeds wide Base: peak 6.14M season 24 placed 34 seeds 14 | cells 27 trees + 7 snags, soil 1589, deaths 7 | next plantings 103%, 95% | cumulative 19.27M, planted part 100% | med cumulative (6 seeds) 19.41M
+ 24 seasons, max 34 placements, max 16 seeds wide A: peak 48,450 season 23 placed 34 seeds 13 | cells 26 trees + 8 snags, soil 180, deaths 8 | next plantings 9%, 11% | cumulative 73,023, planted part 83% | med cumulative (6 seeds) 31,189
+ 24 seasons, max 34 placements, max 16 seeds wide B: peak 6.98M season 24 placed 34 seeds 11 | cells 28 trees + 6 snags, soil 1675, deaths 6 | next plantings 63%, 58% | cumulative 37.20M, planted part 100% | med cumulative (6 seeds) 17.82M
+ 24 seasons, max 34 placements, max 16 seeds wide C: peak 73,485 season 23 placed 30 seeds 8 | cells 23 trees + 3 snags, soil 496, deaths 7 | next plantings 24%, 17% | cumulative 1.31M, planted part 6% | med cumulative (6 seeds) 41,063
+ 24 seasons, max 34 placements, max 16 seeds deep Base: peak 2.67M season 24 placed 33 seeds 15 | cells 25 trees + 2 snags, soil 1019, deaths 8 | next plantings 49%, 19% | cumulative 5.43M, planted part 99% | med cumulative (5 seeds) 347,590
+ 24 seasons, max 34 placements, max 16 seeds deep A: peak 46,313 season 24 placed 33 seeds 11 | cells 22 trees + 5 snags, soil 144, deaths 11 | next plantings 3%, 2% | cumulative 47,573, planted part 98% | med cumulative (4 seeds) 26,072
+ 24 seasons, max 34 placements, max 16 seeds deep B: peak 16.81M season 24 placed 34 seeds 14 | cells 28 trees + 2 snags, soil 1704, deaths 6 | next plantings 63%, 68% | cumulative 30.99M, planted part 78% | med cumulative (5 seeds) 11.39M
+ 24 seasons, max 34 placements, max 16 seeds deep C: peak 2.75M season 24 placed 34 seeds 12 | cells 19 trees + 6 snags, soil 657, deaths 15 | next plantings 28%, 0% | cumulative 6.39M, planted part 43% | med cumulative (4 seeds) 1.91M
+ 24 seasons, max 34 placements, max 16 seeds any Base: peak 5.57M season 24 placed 34 seeds 12 | cells 23 trees + 8 snags, soil 1263, deaths 11 | next plantings 99%, 29% | cumulative 20.12M, planted part 100% | med cumulative (6 seeds) 17.87M
+ 24 seasons, max 34 placements, max 16 seeds any A: peak 48,450 season 23 placed 34 seeds 13 | cells 26 trees + 8 snags, soil 180, deaths 8 | next plantings 9%, 11% | cumulative 73,023, planted part 83% | med cumulative (6 seeds) 37,464
+ 24 seasons, max 34 placements, max 16 seeds any B: peak 15.98M season 21 placed 34 seeds 15 | cells 29 trees + 2 snags, soil 2089, deaths 5 | next plantings 94%, 50% | cumulative 33.92M, planted part 70% | med cumulative (6 seeds) 12.91M
+ 24 seasons, max 34 placements, max 16 seeds any C: peak 4.60M season 21 placed 34 seeds 16 | cells 23 trees + 7 snags, soil 886, deaths 11 | next plantings 0% | cumulative 7.08M, planted part 65% | med cumulative (6 seeds) 1.35M
+ 32 seasons, max 48 placements, max 30 seeds wide Base: peak 10.00M season 26 placed 40 seeds 19 | cells 31 trees + 7 snags, soil 1611, deaths 9 | next plantings 69%, 69% | cumulative 40.16M, planted part 100% | med cumulative (6 seeds) 33.30M
+ 32 seasons, max 48 placements, max 30 seeds wide A: peak 80,080 season 26 placed 32 seeds 12 | cells 17 trees + 13 snags, soil 308, deaths 15 | next plantings 7%, 5% | cumulative 117,233, planted part 82% | med cumulative (6 seeds) 44,791
+ 32 seasons, max 48 placements, max 30 seeds wide B: peak 12.28M season 26 placed 42 seeds 19 | cells 32 trees + 7 snags, soil 1718, deaths 10 | next plantings 143%, 97% | cumulative 57.96M, planted part 97% | med cumulative (6 seeds) 52.03M
+ 32 seasons, max 48 placements, max 30 seeds wide C: peak 70,760 season 28 placed 41 seeds 15 | cells 23 trees + 9 snags, soil 552, deaths 18 | next plantings 0% | cumulative 2.43M, planted part 3% | med cumulative (6 seeds) 241,600
+ 32 seasons, max 48 placements, max 30 seeds deep Base: peak 1.34M season 27 placed 42 seeds 18 | cells 29 trees + 12 snags, soil 1406, deaths 13 | next plantings 41%, 15% | cumulative 14.03M, planted part 99% | med cumulative (6 seeds) 1.81M
+ 32 seasons, max 48 placements, max 30 seeds deep A: peak 41,633 season 26 placed 35 seeds 12 | cells 23 trees + 9 snags, soil 135, deaths 12 | next plantings 0%, 0% | cumulative 54,050, planted part 82% | med cumulative (6 seeds) 31,974
+ 32 seasons, max 48 placements, max 30 seeds deep B: peak 32.23M season 26 placed 43 seeds 23 | cells 32 trees + 7 snags, soil 1988, deaths 11 | next plantings 73%, 54% | cumulative 89.82M, planted part 89% | med cumulative (6 seeds) 40.84M
+ 32 seasons, max 48 placements, max 30 seeds deep C: peak 7.44M season 30 placed 48 seeds 23 | cells 33 trees + 7 snags, soil 909, deaths 15 | next plantings 0%, 84% | cumulative 22.28M, planted part 33% | med cumulative (6 seeds) 3.19M
+ 32 seasons, max 48 placements, max 30 seeds any Base: peak 17.38M season 26 placed 44 seeds 22 | cells 28 trees + 15 snags, soil 1890, deaths 16 | next plantings 16%, 14% | cumulative 63.55M, planted part 100% | med cumulative (6 seeds) 51.59M
+ 32 seasons, max 48 placements, max 30 seeds any A: peak 74,874 season 26 placed 35 seeds 12 | cells 20 trees + 14 snags, soil 283, deaths 15 | next plantings 7%, 0% | cumulative 95,741, planted part 89% | med cumulative (6 seeds) 47,853
+ 32 seasons, max 48 placements, max 30 seeds any B: peak 39.49M season 30 placed 48 seeds 26 | cells 35 trees + 7 snags, soil 2207, deaths 13 | next plantings 82%, 87% | cumulative 99.06M, planted part 91% | med cumulative (6 seeds) 47.77M
+ 32 seasons, max 48 placements, max 30 seeds any C: peak 6.78M season 26 placed 42 seeds 19 | cells 25 trees + 9 snags, soil 1044, deaths 17 | next plantings 0%, 0% | cumulative 14.91M, planted part 46% | med cumulative (6 seeds) 1.89M
+
+## Static winners replayed: local listening (diagnostic), soil 4 everywhere, next plantings
+ 6 trees wide Base: 3,645 | local listening 48% | soil 4 x2.00 | next 178%, 249% | species Birch 1, Aspen 3, Yew 2, plant Birch
+ 6 trees wide A: 2,310 | local listening 100% | soil 4 x2.29 | next 58%, 19% | species Oak 1, Birch 2, Aspen 3, plant Oak
+ 6 trees wide B: 3,645 | local listening 48% | soil 4 x2.00 | next 178%, 249% | species Birch 1, Aspen 3, Yew 2, plant Birch
+ 6 trees wide C: 2,310 | local listening 100% | soil 4 x2.29 | next 58%, 19% | species Oak 1, Birch 2, Aspen 3, plant Oak
+ 6 trees deep Base: 1,420 | local listening 55% | soil 4 x3.25 | next 59%, 59% | species Aspen 2, Rowan 1, Strangler Fig 1, Yew 1, Elder 1, plant Birch
+ 6 trees deep A: 1,269 | local listening 100% | soil 4 x3.49 | next 0% | species Birch 1, Aspen 1, Rowan 1, Strangler Fig 1, Alder 1, Elder 1, plant Strangler Fig
+ 6 trees deep B: 1,673 | local listening 0% | soil 4 x4.42 | next 0% | species Aspen 2, Rowan 1, Strangler Fig 2, Alder 1, plant Elder
+ 6 trees deep C: 1,598 | local listening 31% | soil 4 x2.49 | next 0% | species Birch 2, Aspen 1, Strangler Fig 1, Yew 1, Elder 1, plant Rowan
+ 10 trees wide Base: 33,750 | local listening 18% | soil 4 x2.11 | next 137%, 91% | species Birch 1, Aspen 5, Yew 4, plant Birch
+ 10 trees wide A: 8,840 | local listening 100% | soil 4 x2.08 | next 41%, 25% | species Oak 1, Birch 3, Aspen 4, Yew 2, plant Oak
+ 10 trees wide B: 33,750 | local listening 18% | soil 4 x2.11 | next 137%, 91% | species Birch 1, Aspen 5, Yew 4, plant Birch
+ 10 trees wide C: 8,840 | local listening 100% | soil 4 x2.08 | next 41%, 25% | species Oak 1, Birch 3, Aspen 4, Yew 2, plant Oak
+ 10 trees deep Base: 22,843 | local listening 28% | soil 4 x2.70 | next 0% | species Aspen 4, Rowan 1, Strangler Fig 3, Alder 1, Elder 1, plant Alder
+ 10 trees deep A: 4,936 | local listening 100% | soil 4 x3.20 | next 3%, 0% | species Birch 1, Aspen 3, Rowan 1, Strangler Fig 2, Yew 1, Alder 1, Elder 1, plant Elder
+ 10 trees deep B: 41,595 | local listening 67% | soil 4 x2.07 | next 0% | species Aspen 5, Strangler Fig 2, Alder 2, Elder 1, plant Rowan
+ 10 trees deep C: 22,014 | local listening 12% | soil 4 x2.80 | next 0% | species Aspen 1, Strangler Fig 3, Alder 2, Elder 4, plant Rowan
+ 16 trees wide Base: 206,460 | local listening 15% | soil 4 x2.01 | next 123%, 98% | species Birch 2, Aspen 8, Yew 6, plant Birch
+ 16 trees wide A: 24,320 | local listening 100% | soil 4 x2.26 | next 7%, 7% | species Oak 2, Birch 5, Aspen 5, Strangler Fig 1, Yew 3, plant Oak
+ 16 trees wide B: 206,460 | local listening 15% | soil 4 x2.01 | next 123%, 98% | species Birch 2, Aspen 8, Yew 6, plant Birch
+ 16 trees wide C: 24,320 | local listening 100% | soil 4 x2.26 | next 7%, 7% | species Oak 2, Birch 5, Aspen 5, Strangler Fig 1, Yew 3, plant Oak
+ 16 trees deep Base: 127,227 | local listening 3% | soil 4 x2.17 | next 25%, 16% | species Aspen 7, Rowan 2, Strangler Fig 2, Yew 1, Alder 3, Elder 1, plant Strangler Fig
+ 16 trees deep A: 16,522 | local listening 100% | soil 4 x2.29 | next 12%, 6% | species Birch 5, Aspen 3, Strangler Fig 1, Yew 4, Elder 2, Hawthorn 1, plant Rowan
+ 16 trees deep B: 268,830 | local listening 14% | soil 4 x1.75 | next 7%, 7% | species Oak 1, Aspen 6, Rowan 1, Strangler Fig 1, Yew 1, Alder 3, Elder 3, plant Strangler Fig
+ 16 trees deep C: 210,359 | local listening 5% | soil 4 x1.94 | next 0% | species Aspen 1, Rowan 1, Strangler Fig 3, Yew 1, Alder 3, Elder 7, plant Alder
+ 24 trees wide Base: 1.05M | local listening 3% | soil 4 x1.97 | next 27%, 33% | species Oak 1, Birch 4, Aspen 12, Strangler Fig 1, Yew 6, plant Strangler Fig
+ 24 trees wide A: 33,620 | local listening 100% | soil 4 x2.46 | next 4%, 2% | species Oak 3, Birch 6, Aspen 5, Linden 1, Rowan 1, Willow 1, Strangler Fig 2, Yew 3, Alder 1, Hawthorn 1, plant Oak
+ 24 trees wide B: 1.05M | local listening 3% | soil 4 x1.97 | next 27%, 33% | species Oak 1, Birch 4, Aspen 12, Strangler Fig 1, Yew 6, plant Strangler Fig
+ 24 trees wide C: 33,620 | local listening 100% | soil 4 x2.46 | next 4%, 2% | species Oak 3, Birch 6, Aspen 5, Linden 1, Rowan 1, Willow 1, Strangler Fig 2, Yew 3, Alder 1, Hawthorn 1, plant Oak
+ 24 trees deep Base: 649,825 | local listening 1% | soil 4 x2.00 | next 4%, 1% | species Aspen 9, Rowan 2, Strangler Fig 5, Yew 1, Alder 6, Elder 1, plant Hawthorn
+ 24 trees deep A: 28,135 | local listening 100% | soil 4 x2.17 | next 16%, 3% | species Oak 2, Birch 4, Aspen 4, Linden 1, Rowan 1, Strangler Fig 1, Yew 4, Alder 3, Elder 4, plant Birch
+ 24 trees deep B: 1.64M | local listening 0% | soil 4 x1.58 | next 398%, 663% | species Aspen 7, Rowan 1, Strangler Fig 1, Yew 5, Alder 3, Elder 7, plant Alder
+ 24 trees deep C: 1.27M | local listening 0% | soil 4 x1.69 | next 0% | species Aspen 1, Rowan 2, Strangler Fig 4, Yew 1, Alder 4, Elder 11, Hawthorn 1, plant Strangler Fig
+ 36 trees wide Base: 4.04M | local listening 0% | soil 4 x2.03 | next 118%, 136% | species Oak 1, Birch 6, Aspen 17, Yew 12, plant Birch
+ 36 trees wide A: 45,095 | local listening 100% | soil 4 x1.90 | next 3%, 5% | species Oak 4, Birch 10, Aspen 5, Linden 2, Willow 3, Strangler Fig 3, Yew 5, Alder 1, Elder 1, Hawthorn 2, plant Oak
+ 36 trees wide B: 4.04M | local listening 0% | soil 4 x2.03 | next 118%, 136% | species Oak 1, Birch 6, Aspen 17, Yew 12, plant Birch
+ 36 trees wide C: 45,095 | local listening 100% | soil 4 x1.90 | next 3%, 5% | species Oak 4, Birch 10, Aspen 5, Linden 2, Willow 3, Strangler Fig 3, Yew 5, Alder 1, Elder 1, Hawthorn 2, plant Oak
+ 36 trees deep Base: 3.52M | local listening 0% | soil 4 x1.96 | next 16%, 6% | species Oak 1, Birch 1, Aspen 15, Rowan 2, Strangler Fig 6, Yew 5, Alder 4, Elder 2, plant Alder
+ 36 trees deep A: 41,747 | local listening 100% | soil 4 x2.37 | next 0% | species Birch 9, Aspen 2, Rowan 5, Willow 1, Strangler Fig 5, Yew 4, Alder 2, Elder 8, plant Strangler Fig
+ 36 trees deep B: 15.36M | local listening 0% | soil 4 x1.31 | next 79%, 124% | species Aspen 11, Rowan 1, Strangler Fig 2, Yew 7, Alder 6, Elder 9, plant Alder
+ 36 trees deep C: 7.65M | local listening 5% | soil 4 x1.42 | next 0% | species Birch 1, Aspen 1, Rowan 5, Willow 1, Strangler Fig 7, Yew 3, Alder 6, Elder 12, plant Strangler Fig

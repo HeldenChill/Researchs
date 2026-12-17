@@ -1,0 +1,92 @@
+
+## static-elder1
+
+6 trees
+ wide Base met 6/6 best 3,645 med 3,476 | best: train 3,645 holdmet 100% depth 2.0 fires 9 trees 5 P 405 B 9.0 tail 0% elder 0% elderfires 0.0 remote 1.0
+ wide A    met 6/6 best 2,310 med 2,275 | best: train 2,310 holdmet 100% depth 2.0 fires 9 trees 5 P 330 B 7.0 tail 0% elder 0% elderfires 0.0 remote 0.0
+ wide B    met 6/6 best 3,645 med 3,476 | best: train 3,645 holdmet 100% depth 2.0 fires 9 trees 5 P 405 B 9.0 tail 0% elder 0% elderfires 0.0 remote 1.0
+ wide C    met 6/6 best 2,310 med 2,275 | best: train 2,310 holdmet 100% depth 2.0 fires 9 trees 5 P 330 B 7.0 tail 0% elder 0% elderfires 0.0 remote 0.0
+ deep Base met 6/6 best 1,436 med 1,148 | best: train 1,347 holdmet 96% depth 7.0 fires 15 trees 7 P 240 B 5.6 tail 91% elder 60% elderfires 2.0 remote 1.0
+ deep A    met 6/6 best 1,287 med 1,039 | best: train 1,542 holdmet 100% depth 7.0 fires 13 trees 6 P 247 B 6.3 tail 90% elder 66% elderfires 3.0 remote 0.0
+ deep B    met 6/6 best 2,049 med 1,431 | best: train 2,090 holdmet 92% depth 7.0 fires 17 trees 7 P 380 B 5.5 tail 92% elder 62% elderfires 3.7 remote 2.7
+ deep C    met 6/6 best 1,682 med 1,458 | best: train 1,688 holdmet 100% depth 5.7 fires 11 trees 6 P 375 B 4.5 tail 73% elder 36% elderfires 2.0 remote 2.0
+ any  Base met 6/6 best 3,645 med 3,439 | best: train 3,645 holdmet 100% depth 2.0 fires 9 trees 5 P 405 B 9.0 tail 0% elder 0% elderfires 0.0 remote 1.0
+ any  A    met 6/6 best 2,310 med 1,999 | best: train 2,310 holdmet 100% depth 2.0 fires 9 trees 5 P 330 B 7.0 tail 0% elder 0% elderfires 0.0 remote 0.0
+ any  B    met 6/6 best 3,645 med 3,413 | best: train 3,645 holdmet 100% depth 2.0 fires 9 trees 5 P 405 B 9.0 tail 0% elder 0% elderfires 0.0 remote 1.0
+ any  C    met 6/6 best 2,145 med 1,665 | best: train 2,145 holdmet 100% depth 2.0 fires 9 trees 5 P 330 B 6.5 tail 0% elder 0% elderfires 0.0 remote 0.0
+ effect wide: Aspen local x0.65, Elder roots x1.00, both x0.65, interaction x1.00
+ effect deep: Aspen local x0.90, Elder roots x1.25, both x1.27, interaction x1.13
+ effect any: Aspen local x0.58, Elder roots x0.99, both x0.48, interaction x0.84
+ deep / wide (median): Base 0.33  A 0.46  B 0.41  C 0.64
+
+10 trees
+ wide Base met 6/6 best 33,750 med 28,950 | best: train 33,750 holdmet 100% depth 2.0 fires 25 trees 9 P 1500 B 22.5 tail 0% elder 0% elderfires 0.0 remote 3.0
+ wide A    met 6/6 best 8,400 med 7,011 | best: train 8,400 holdmet 100% depth 2.0 fires 17 trees 9 P 700 B 12.0 tail 0% elder 0% elderfires 0.0 remote 0.0
+ wide B    met 6/6 best 33,750 med 28,950 | best: train 33,750 holdmet 100% depth 2.0 fires 25 trees 9 P 1500 B 22.5 tail 0% elder 0% elderfires 0.0 remote 3.0
+ wide C    met 6/6 best 8,400 med 7,011 | best: train 8,400 holdmet 100% depth 2.0 fires 17 trees 9 P 700 B 12.0 tail 0% elder 0% elderfires 0.0 remote 0.0
+ deep Base met 6/6 best 22,461 med 14,618 | best: train 24,487 holdmet 100% depth 5.7 fires 35 trees 11 P 1087 B 22.5 tail 98% elder 18% elderfires 4.0 remote 2.0
+ deep A    met 6/6 best 5,916 med 4,070 | best: train 6,097 holdmet 92% depth 6.3 fires 19 trees 9 P 467 B 13.1 tail 82% elder 25% elderfires 2.0 remote 0.0
+ deep B    met 6/6 best 43,064 med 31,480 | best: train 46,810 holdmet 100% depth 6.3 fires 41 trees 11 P 1207 B 38.8 tail 99% elder 25% elderfires 7.0 remote 10.0
+ deep C    met 6/6 best 13,141 med 7,408 | best: train 14,107 holdmet 100% depth 7.0 fires 27 trees 9 P 573 B 24.3 tail 99% elder 98% elderfires 9.3 remote 7.7
+ any  Base met 6/6 best 30,240 med 27,420 | best: train 30,240 holdmet 100% depth 2.0 fires 24 trees 9 P 1440 B 21.0 tail 0% elder 0% elderfires 0.0 remote 5.0
+ any  A    met 6/6 best 7,590 med 7,260 | best: train 7,590 holdmet 100% depth 2.0 fires 15 trees 8 P 690 B 11.0 tail 0% elder 0% elderfires 0.0 remote 0.0
+ any  B    met 6/6 best 30,750 med 27,825 | best: train 30,750 holdmet 100% depth 2.0 fires 25 trees 9 P 1500 B 20.5 tail 0% elder 0% elderfires 0.0 remote 4.0
+ any  C    met 6/6 best 17,871 med 13,831 | best: train 26,913 holdmet 100% depth 7.0 fires 33 trees 9 P 1027 B 26.0 tail 100% elder 99% elderfires 13.3 remote 10.3
+ effect wide: Aspen local x0.24, Elder roots x1.00, both x0.24, interaction x1.00
+ effect deep: Aspen local x0.28, Elder roots x2.15, both x0.51, interaction x0.85
+ effect any: Aspen local x0.26, Elder roots x1.01, both x0.50, interaction x1.88
+ deep / wide (median): Base 0.50  A 0.58  B 1.09  C 1.06
+
+16 trees
+ wide Base met 6/6 best 180,950 med 158,250 | best: train 180,950 holdmet 100% depth 2.0 fires 60 trees 15 P 3850 B 47.0 tail 0% elder 0% elderfires 0.0 remote 9.0
+ wide A    met 6/6 best 17,085 med 15,793 | best: train 17,085 holdmet 100% depth 2.0 fires 16 trees 8 P 1005 B 17.0 tail 0% elder 0% elderfires 0.0 remote 0.0
+ wide B    met 6/6 best 180,950 med 158,250 | best: train 180,950 holdmet 100% depth 2.0 fires 60 trees 15 P 3850 B 47.0 tail 0% elder 0% elderfires 0.0 remote 9.0
+ wide C    met 6/6 best 17,085 med 15,793 | best: train 17,085 holdmet 100% depth 2.0 fires 16 trees 8 P 1005 B 17.0 tail 0% elder 0% elderfires 0.0 remote 0.0
+ deep Base met 6/6 best 194,057 med 133,592 | best: train 202,800 holdmet 100% depth 5.0 fires 72 trees 17 P 2600 B 78.0 tail 99% elder 4% elderfires 3.0 remote 6.0
+ deep A    met 6/6 best 11,644 med 8,980 | best: train 14,925 holdmet 100% depth 6.3 fires 28 trees 13 P 1007 B 14.7 tail 92% elder 18% elderfires 3.0 remote 0.0
+ deep B    met 6/6 best 212,872 med 149,150 | best: train 229,233 holdmet 100% depth 5.0 fires 77 trees 17 P 2513 B 91.0 tail 100% elder 11% elderfires 7.7 remote 9.7
+ deep C    met 6/6 best 56,220 med 40,063 | best: train 65,868 holdmet 100% depth 7.0 fires 48 trees 15 P 1468 B 43.1 tail 100% elder 99% elderfires 14.0 remote 8.7
+ any  Base met 6/6 best 211,410 med 185,863 | best: train 211,410 holdmet 100% depth 2.0 fires 54 trees 14 P 3915 B 54.0 tail 0% elder 0% elderfires 0.0 remote 7.0
+ any  A    met 6/6 best 25,693 med 18,536 | best: train 25,693 holdmet 100% depth 2.0 fires 19 trees 10 P 1195 B 21.5 tail 0% elder 0% elderfires 0.0 remote 0.0
+ any  B    met 6/6 best 187,425 med 154,756 | best: train 187,425 holdmet 100% depth 2.0 fires 56 trees 14 P 3570 B 52.5 tail 0% elder 0% elderfires 0.0 remote 5.0
+ any  C    met 6/6 best 38,118 med 25,952 | best: train 37,049 holdmet 100% depth 7.0 fires 36 trees 13 P 1128 B 32.8 tail 97% elder 95% elderfires 8.7 remote 4.3
+ effect wide: Aspen local x0.10, Elder roots x1.00, both x0.10, interaction x1.00
+ effect deep: Aspen local x0.07, Elder roots x1.12, both x0.30, interaction x4.00
+ effect any: Aspen local x0.10, Elder roots x0.83, both x0.14, interaction x1.68
+ deep / wide (median): Base 0.84  A 0.57  B 0.94  C 2.54
+
+24 trees
+ wide Base met 6/6 best 1.00M med 678,930 | best: train 1.00M holdmet 100% depth 2.0 fires 110 trees 20 P 8415 B 119.0 tail 0% elder 0% elderfires 0.0 remote 10.0
+ wide A    met 6/6 best 41,730 med 29,445 | best: train 41,730 holdmet 100% depth 2.0 fires 31 trees 17 P 1605 B 26.0 tail 0% elder 0% elderfires 0.0 remote 0.0
+ wide B    met 6/6 best 1.00M med 678,930 | best: train 1.00M holdmet 100% depth 2.0 fires 110 trees 20 P 8415 B 119.0 tail 0% elder 0% elderfires 0.0 remote 10.0
+ wide C    met 6/6 best 41,730 med 29,445 | best: train 41,730 holdmet 100% depth 2.0 fires 31 trees 17 P 1605 B 26.0 tail 0% elder 0% elderfires 0.0 remote 0.0
+ deep Base met 6/6 best 755,422 med 620,573 | best: train 727,353 holdmet 100% depth 5.0 fires 137 trees 24 P 5925 B 122.5 tail 82% elder 3% elderfires 2.7 remote 9.0
+ deep A    met 6/6 best 34,659 med 11,343 | best: train 39,088 holdmet 96% depth 7.0 fires 34 trees 16 P 1533 B 25.5 tail 71% elder 23% elderfires 2.0 remote 0.0
+ deep B    met 6/6 best 1.07M med 827,046 | best: train 1.06M holdmet 100% depth 5.0 fires 158 trees 25 P 7010 B 151.0 tail 99% elder 57% elderfires 8.0 remote 18.0
+ deep C    met 6/6 best 92,565 med 72,911 | best: train 92,565 holdmet 100% depth 5.0 fires 44 trees 20 P 2805 B 33.0 tail 91% elder 91% elderfires 2.0 remote 1.0
+ any  Base met 6/6 best 948,480 med 820,779 | best: train 948,480 holdmet 100% depth 2.0 fires 132 trees 22 P 9120 B 104.0 tail 0% elder 0% elderfires 0.0 remote 8.0
+ any  A    met 6/6 best 35,760 med 25,793 | best: train 35,760 holdmet 100% depth 2.0 fires 26 trees 13 P 1490 B 24.0 tail 0% elder 0% elderfires 0.0 remote 0.0
+ any  B    met 6/6 best 1.09M med 800,625 | best: train 1.10M holdmet 100% depth 7.0 fires 156 trees 25 P 4542 B 242.3 tail 100% elder 43% elderfires 16.0 remote 19.0
+ any  C    met 6/6 best 102,839 med 79,169 | best: train 99,282 holdmet 100% depth 7.0 fires 56 trees 20 P 2207 B 45.0 tail 96% elder 94% elderfires 11.3 remote 9.7
+ effect wide: Aspen local x0.04, Elder roots x1.00, both x0.04, interaction x1.00
+ effect deep: Aspen local x0.02, Elder roots x1.33, both x0.12, interaction x4.82
+ effect any: Aspen local x0.03, Elder roots x0.98, both x0.10, interaction x3.15
+ deep / wide (median): Base 0.91  A 0.39  B 1.22  C 2.48
+
+36 trees
+ wide Base met 6/6 best 3.95M med 2.96M | best: train 3.94M holdmet 100% depth 2.0 fires 256 trees 31 P 17147 B 230.0 tail 0% elder 0% elderfires 0.0 remote 15.0
+ wide A    met 6/6 best 69,533 med 41,254 | best: train 69,533 holdmet 100% depth 2.0 fires 33 trees 17 P 1905 B 36.5 tail 0% elder 0% elderfires 0.0 remote 0.0
+ wide B    met 6/6 best 3.95M med 2.96M | best: train 3.94M holdmet 100% depth 2.0 fires 256 trees 31 P 17147 B 230.0 tail 0% elder 0% elderfires 0.0 remote 15.0
+ wide C    met 6/6 best 69,533 med 41,254 | best: train 69,533 holdmet 100% depth 2.0 fires 33 trees 17 P 1905 B 36.5 tail 0% elder 0% elderfires 0.0 remote 0.0
+ deep Base met 6/6 best 3.62M med 3.08M | best: train 3.62M holdmet 100% depth 5.0 fires 266 trees 35 P 10030 B 361.0 tail 86% elder 2% elderfires 2.0 remote 13.0
+ deep A    met 6/6 best 45,563 med 32,290 | best: train 57,013 holdmet 71% depth 6.7 fires 48 trees 24 P 2010 B 28.0 tail 90% elder 29% elderfires 2.0 remote 0.0
+ deep B    met 6/6 best 6.29M med 3.91M | best: train 6.37M holdmet 100% depth 5.0 fires 342 trees 37 P 12865 B 495.0 tail 100% elder 41% elderfires 12.0 remote 27.0
+ deep C    met 6/6 best 237,972 med 150,482 | best: train 251,498 holdmet 100% depth 7.0 fires 92 trees 31 P 3323 B 75.3 tail 100% elder 100% elderfires 23.3 remote 20.0
+ any  Base met 6/6 best 4.38M med 2.92M | best: train 4.38M holdmet 100% depth 2.0 fires 240 trees 30 P 16500 B 265.5 tail 0% elder 0% elderfires 0.0 remote 13.0
+ any  A    met 6/6 best 76,865 med 45,694 | best: train 80,219 holdmet 100% depth 5.0 fires 39 trees 21 P 2520 B 31.8 tail 14% elder 12% elderfires 1.0 remote 0.0
+ any  B    met 6/6 best 5.03M med 2.85M | best: train 5.02M holdmet 100% depth 5.0 fires 343 trees 37 P 14520 B 346.0 tail 100% elder 88% elderfires 6.0 remote 19.0
+ any  C    met 6/6 best 198,342 med 178,120 | best: train 291,427 holdmet 100% depth 7.0 fires 96 trees 30 P 2885 B 101.0 tail 100% elder 99% elderfires 24.0 remote 21.3
+ effect wide: Aspen local x0.01, Elder roots x1.00, both x0.01, interaction x1.00
+ effect deep: Aspen local x0.01, Elder roots x1.27, both x0.05, interaction x3.67
+ effect any: Aspen local x0.02, Elder roots x0.97, both x0.06, interaction x4.00
+ deep / wide (median): Base 1.04  A 0.78  B 1.32  C 3.65

@@ -1,0 +1,47 @@
+8 Base: wide 1,351 deep 0 found 0/6, deep>wide 0/6 [0.00 0.00 0.00 0.00 0.00 0.00]
+    wide: steps 2.0 fires 10 elder fires 0.0 distinct elders 0.0 elder share 0% | placed 8 seeds 0 | cumulative 1,592 planted 91%
+8 A: wide 941 deep 0 found 1/6, deep>wide 1/6 [0.00 0.00 3.52 0.00 0.00 0.00]
+    wide: steps 2.0 fires 8 elder fires 0.0 distinct elders 0.0 elder share 0% | placed 8 seeds 0 | cumulative 1,433 planted 92%
+    deep: steps 7.0 fires 11 elder fires 2.0 distinct elders 1.0 elder share 66% | placed 8 seeds 0 | cumulative 3,199 planted 100%
+8 B: wide 1,351 deep 0 found 1/6, deep>wide 0/6 [0.00 0.00 0.92 0.00 0.00 0.00]
+    wide: steps 2.0 fires 10 elder fires 0.0 distinct elders 0.0 elder share 0% | placed 8 seeds 0 | cumulative 1,592 planted 91%
+    deep: steps 5.0 fires 11 elder fires 1.0 distinct elders 1.0 elder share 64% | placed 8 seeds 0 | cumulative 1,436 planted 95%
+8 C: wide 941 deep 0 found 1/6, deep>wide 1/6 [0.00 0.00 3.35 0.00 0.00 0.00]
+    wide: steps 2.0 fires 8 elder fires 0.0 distinct elders 0.0 elder share 0% | placed 8 seeds 0 | cumulative 1,433 planted 92%
+    deep: steps 7.0 fires 12 elder fires 2.0 distinct elders 1.0 elder share 70% | placed 8 seeds 0 | cumulative 3,012 planted 100%
+16 Base: wide 134,429 deep 1,813 found 3/6, deep>wide 1/6 [0.00 0.03 1.65 0.00 0.00 0.05]
+    wide: steps 2.0 fires 39 elder fires 0.0 distinct elders 0.0 elder share 0% | placed 20 seeds 5 | cumulative 190,633 planted 98%
+    deep: steps 5.0 fires 24 elder fires 2.0 distinct elders 1.0 elder share 28% | placed 20 seeds 5 | cumulative 16,296 planted 87%
+16 A: wide 12,208 deep 2,271 found 4/6, deep>wide 2/6 [0.00 2.05 0.73 0.00 0.06 1.24]
+    wide: steps 2.0 fires 14 elder fires 0.0 distinct elders 0.0 elder share 0% | placed 19 seeds 5 | cumulative 19,314 planted 90%
+    deep: steps 5.5 fires 14 elder fires 1.5 distinct elders 1.5 elder share 65% | placed 20 seeds 5 | cumulative 19,856 planted 89%
+16 B: wide 180,100 deep 80,273 found 4/6, deep>wide 3/6 [0.00 1.25 4.06 0.00 1.56 0.63]
+    wide: steps 2.0 fires 43 elder fires 0.0 distinct elders 0.0 elder share 0% | placed 20 seeds 5 | cumulative 251,447 planted 98%
+    deep: steps 6.4 fires 56 elder fires 2.4 distinct elders 2.4 elder share 79% | placed 20 seeds 4 | cumulative 184,037 planted 88%
+16 C: wide 12,208 deep 30,534 found 5/6, deep>wide 4/6 [0.34 15.07 6.46 0.00 2.65 4.07]
+    wide: steps 2.0 fires 14 elder fires 0.0 distinct elders 0.0 elder share 0% | placed 19 seeds 5 | cumulative 19,314 planted 90%
+    deep: steps 7.5 fires 28 elder fires 4.0 distinct elders 3.0 elder share 86% | placed 20 seeds 5 | cumulative 36,068 planted 96%
+24 Base: wide 597,102 deep 30,851 found 3/6, deep>wide 0/6 [0.00 0.22 0.00 0.00 0.55 0.32]
+    wide: steps 2.0 fires 63 elder fires 0.0 distinct elders 0.0 elder share 0% | placed 34 seeds 14 | cumulative 826,439 planted 97%
+    deep: steps 5.4 fires 52 elder fires 3.4 distinct elders 3.0 elder share 49% | placed 30 seeds 10 | cumulative 247,148 planted 93%
+24 A: wide 29,509 deep 19,349 found 4/6, deep>wide 2/6 [0.00 0.34 0.00 1.41 0.80 2.07]
+    wide: steps 2.0 fires 18 elder fires 0.0 distinct elders 0.0 elder share 0% | placed 29 seeds 8 | cumulative 49,243 planted 84%
+    deep: steps 7.4 fires 24 elder fires 4.8 distinct elders 2.8 elder share 62% | placed 33 seeds 11 | cumulative 33,674 planted 90%
+24 B: wide 505,608 deep 303,041 found 3/6, deep>wide 3/6 [0.00 2.35 0.00 0.00 1.78 2.24]
+    wide: steps 2.0 fires 57 elder fires 0.0 distinct elders 0.0 elder share 0% | placed 34 seeds 14 | cumulative 697,818 planted 97%
+    deep: steps 6.8 fires 93 elder fires 4.0 distinct elders 4.0 elder share 78% | placed 31 seeds 11 | cumulative 712,043 planted 94%
+24 C: wide 31,680 deep 27,027 found 4/6, deep>wide 2/6 [0.00 0.71 0.00 0.59 17.01 13.06]
+    wide: steps 2.0 fires 18 elder fires 0.0 distinct elders 0.0 elder share 0% | placed 33 seeds 13 | cumulative 48,749 planted 85%
+    deep: steps 7.0 fires 65 elder fires 6.0 distinct elders 4.5 elder share 96% | placed 33 seeds 13 | cumulative 282,422 planted 87%
+32 Base: wide 690,984 deep 66,376 found 5/6, deep>wide 1/6 [0.00 0.14 0.05 1.05 0.00 0.14]
+    wide: steps 2.0 fires 71 elder fires 0.0 distinct elders 0.0 elder share 0% | placed 40 seeds 17 | cumulative 956,008 planted 98%
+    deep: steps 6.0 fires 33 elder fires 2.6 distinct elders 2.0 elder share 44% | placed 44 seeds 21 | cumulative 178,084 planted 93%
+32 A: wide 29,072 deep 19,066 found 5/6, deep>wide 1/6 [0.98 0.00 0.18 2.59 0.51 0.26]
+    wide: steps 2.0 fires 16 elder fires 0.0 distinct elders 0.0 elder share 0% | placed 39 seeds 12 | cumulative 51,646 planted 84%
+    deep: steps 7.5 fires 20 elder fires 2.5 distinct elders 2.0 elder share 62% | placed 41 seeds 15 | cumulative 29,883 planted 87%
+32 B: wide 592,040 deep 1.09M found 6/6, deep>wide 2/6 [6.44 0.71 0.67 5.84 0.90 0.82]
+    wide: steps 2.0 fires 67 elder fires 0.0 distinct elders 0.0 elder share 0% | placed 41 seeds 16 | cumulative 867,415 planted 96%
+    deep: steps 6.3 fires 104 elder fires 4.4 distinct elders 3.9 elder share 85% | placed 45 seeds 18 | cumulative 1.24M planted 93%
+32 C: wide 43,602 deep 164,198 found 5/6, deep>wide 4/6 [30.17 0.00 0.42 2.72 3.69 6.00]
+    wide: steps 2.0 fires 19 elder fires 0.0 distinct elders 0.0 elder share 0% | placed 41 seeds 15 | cumulative 61,973 planted 66%
+    deep: steps 7.2 fires 67 elder fires 5.0 distinct elders 5.0 elder share 98% | placed 43 seeds 20 | cumulative 232,866 planted 87%

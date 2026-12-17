@@ -1,0 +1,12 @@
+16 seasons deep B local (2 builds): move kept 65% break 30% fine 30% | substitute kept 72% break 32% fine 42% | delay kept 74% break 33% fine 56% | critical 5.0 of 19
+16 seasons deep Base local (2 builds): move kept 63% break 31% fine 25% | substitute kept 79% break 22% fine 47% | delay kept 71% break 30% fine 39% | critical 3.5 of 18
+16 seasons wide B local (6 builds): move kept 68% break 25% fine 32% | substitute kept 71% break 25% fine 41% | delay kept 68% break 33% fine 44% | critical 5.2 of 20
+16 seasons wide Base local (6 builds): move kept 67% break 29% fine 32% | substitute kept 72% break 26% fine 40% | delay kept 64% break 39% fine 41% | critical 4.8 of 20
+24 seasons deep B local (3 builds): move kept 65% break 32% fine 24% | substitute kept 67% break 30% fine 33% | delay kept 78% break 21% fine 54% | critical 8.0 of 26
+24 seasons deep Base local (3 builds): move kept 67% break 28% fine 32% | substitute kept 72% break 26% fine 41% | delay kept 80% break 20% fine 61% | critical 6.3 of 27
+24 seasons wide B local (6 builds): move kept 73% break 23% fine 40% | substitute kept 77% break 20% fine 53% | delay kept 76% break 23% fine 54% | critical 5.7 of 31
+24 seasons wide Base local (6 builds): move kept 73% break 19% fine 36% | substitute kept 78% break 20% fine 51% | delay kept 82% break 16% fine 60% | critical 4.7 of 29
+32 seasons deep B local (5 builds): move kept 72% break 21% fine 37% | substitute kept 74% break 23% fine 46% | delay kept 85% break 11% fine 64% | critical 6.8 of 36
+32 seasons deep Base local (5 builds): move kept 77% break 17% fine 43% | substitute kept 81% break 20% fine 55% | delay kept 86% break 14% fine 72% | critical 4.8 of 36
+32 seasons wide B local (6 builds): move kept 77% break 14% fine 44% | substitute kept 80% break 16% fine 53% | delay kept 90% break 6% fine 75% | critical 4.3 of 38
+32 seasons wide Base local (6 builds): move kept 76% break 20% fine 45% | substitute kept 80% break 16% fine 56% | delay kept 85% break 14% fine 70% | critical 4.7 of 38
