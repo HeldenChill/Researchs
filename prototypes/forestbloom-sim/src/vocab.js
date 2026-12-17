@@ -145,3 +145,48 @@ export function validateSentence(s) {
   }
   return { ok: errors.length === 0, errors };
 }
+
+// ---- Engine genome to sentence (read-only view; the engine keeps its own format) ----
+const EVENT_ALIAS = { 'neighbor planted': 'planted' };
+const READ_ALIAS = { 'target age': 'target.age' };
+
+function amountOf(a) {
+  if (a === undefined || typeof a !== 'object' || a === null || Array.isArray(a)) return a;
+  const out = { read: READ_ALIAS[a.read] ?? a.read };
+  if (a.times !== undefined) out.times = a.times;
+  if (a.plus !== undefined) out.plus = a.plus;
+  return out;
+}
+
+export function ruleToSentence(rule) {
+  const r = structuredClone(rule);
+  const s = { actor: 'tree' };
+  const w = r.when ?? {};
+  if ('on' in w) s.when = { on: EVENT_ALIAS[w.on] ?? w.on };
+  else if (w.always) s.when = { always: true };
+  else s.when = { every: w.every };
+  if (w.mature !== undefined) s.condition = [{ of: 'self', counter: 'age', reaches: w.mature }];
+  s.reach = r.reach?.roots ? { roots: true } : { range: r.reach?.range ?? 1 };
+  const tags = r.filter?.tags;
+  const steps = r.do ?? [];
+  if (tags?.includes('deadwood')) s.kind = 'snags';
+  else if (steps.some((d) => d.to === 'soil')) s.kind = 'cells';
+  else s.kind = 'trees';
+  const kept = tags?.filter((t) => t !== 'deadwood');
+  if (kept?.length) s.filter = { tags: kept };
+  if (typeof r.pick === 'number') {
+    const forced = steps.some((d) => d.verb === 'change' && d.op === 'create child');
+    s.select = { pick: r.pick, by: forced ? 'oldest' : 'random' };
+  }
+  s.do = steps.map((d) => {
+    const o = { verb: d.verb };
+    if (d.op !== undefined) o.op = d.op;
+    if (d.verb === 'modify') { o.what = d.what; if (d.by !== undefined) o.amount = d.by; }
+    else if (d.amount !== undefined) o.amount = amountOf(d.amount);
+    if (d.to !== undefined) o.to = d.to;
+    return o;
+  });
+  return s;
+}
+
+export const genomeToSentences = (genome) => (genome.rules ?? []).map(ruleToSentence);

@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { WORDS, validateSentence } from '../src/vocab.js';
+import { WORDS, validateSentence, genomeToSentences } from '../src/vocab.js';
+import { PRESETS, REACTION_PRESETS, HAZEL } from '../src/presets.js';
+import { breed } from '../src/breed.js';
+import { makeRng } from '../src/rng.js';
+import { CONFIG } from '../src/config.js';
 
 test('23 words, mature merged out', () => {
   assert.equal(WORDS.length, 23);
@@ -35,4 +39,35 @@ test('every N at least 1', () => {
 test('player end season has no step', () => {
   assert.equal(validateSentence({ actor: 'player', when: { on: 'choose' }, reach: { range: 0 }, do: [] }).ok, true);
   assert.equal(validateSentence({ ...oak, do: [] }).ok, false);
+});
+
+// Task 3: engine genome to sentence translator
+test('all presets translate and validate', () => {
+  for (const g of [...PRESETS, ...REACTION_PRESETS, HAZEL])
+    for (const s of genomeToSentences(g)) assert.deepEqual(validateSentence(s).errors, [], g.name);
+});
+test('design section 5 spot checks', () => {
+  const by = (n) => genomeToSentences(REACTION_PRESETS.find((g) => g.name === n))[0];
+  assert.deepEqual(by('Aspen').when, { on: 'planted' });
+  assert.equal(by('Rowan').kind, 'snags');
+  assert.equal(by('Rowan').filter, undefined);
+  assert.deepEqual(by('Linden').select, { pick: 1, by: 'oldest' });
+  assert.ok(!by('Linden').do.some((d) => d.to === 'lifespan'));
+  assert.deepEqual(by('Strangler Fig').select, { pick: 1, by: 'random' });
+  assert.deepEqual(by('Yew').condition, [{ of: 'self', counter: 'age', reaches: 4 }]);
+  assert.equal(by('Alder').kind, 'cells');
+});
+test('translator does not mutate input', () => {
+  const g = structuredClone(REACTION_PRESETS);
+  for (const x of g) genomeToSentences(x);
+  assert.deepEqual(g, REACTION_PRESETS);
+});
+test('every bred child validates', () => {
+  const rng = makeRng(7);
+  const pool = REACTION_PRESETS;
+  for (let i = 0; i < 2000; i++) {
+    const a = pool[i % pool.length], b = pool[(i * 7 + 3) % pool.length];
+    const c = breed(a, b, rng, { ...CONFIG, mutationChance: 1 });
+    for (const s of genomeToSentences(c)) assert.deepEqual(validateSentence(s).errors, [], JSON.stringify(c.rules));
+  }
 });
