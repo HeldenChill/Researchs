@@ -27,7 +27,7 @@ export function runSeason(state, placement) {
   let placed = false;
   if (placement && canPlace(state, placement.x, placement.y)) {
     const placedTree = placeTree(state, placement.genome, placement.x, placement.y);
-    if (cfg.chainMode === 'waves') emit(state, 'neighbor planted', placedTree, placedTree, placedTree);
+    if (cfg.chainMode === 'waves') emit(state, 'neighbor planted', placedTree, placedTree, placedTree, 'player');
     state.stats.types.add(placement.genome.name);
     placed = true;
   }

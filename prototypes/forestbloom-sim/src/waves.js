@@ -10,8 +10,8 @@ const RANK = { add: 0, boost: 1, modify: 2, activate: 3, 'create child': 4, remo
 const rankOf = (step) => (step.verb === 'change' ? RANK[step.op] : RANK[step.verb]);
 const dist = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 
-export function emit(state, type, source, affected, cell) {
-  state.events.push({ type, sourceId: source?.id ?? source ?? null, affectedId: affected?.id ?? affected ?? null, cell: { x: cell.x, y: cell.y } });
+export function emit(state, type, source, affected, cell, origin = 'auto') {
+  state.events.push({ origin, type, sourceId: source?.id ?? source ?? null, affectedId: affected?.id ?? affected ?? null, cell: { x: cell.x, y: cell.y } });
 }
 
 const awake = (t) => t.alive && !t.asleep;
@@ -39,7 +39,7 @@ function listenersOf(state, ev) {
     });
     if (!rules.length) continue;
     state.answered.add(key);
-    for (const i of rules) out.push({ tree: t, i, event: ev.type });
+    for (const i of rules) out.push({ tree: t, i, event: ev.type, origin: ev.origin });
   }
   return out;
 }
@@ -55,7 +55,7 @@ export function runWaves(state, seeds) {
   const cfg = state.cfg;
   const pending = state.events;
   state.events = [];
-  let fires = [...seeds.map((f) => ({ ...f, event: f.event ?? 'timer' })), ...pending.flatMap((ev) => listenersOf(state, ev))];
+  let fires = [...seeds.map((f) => ({ ...f, event: f.event ?? 'timer', origin: 'auto' })), ...pending.flatMap((ev) => listenersOf(state, ev))];
   let waves = 0, fizzles = 0;
   while (fires.length) {
     if (waves >= cfg.waveCap) { state.stats.waveCapHits++; break; }
@@ -67,7 +67,7 @@ export function runWaves(state, seeds) {
       if (!awake(tree)) continue;
       const rule = tree.genome.rules[i];
       const targets = selectTargets(state, tree, rule);
-      const entry = { season: state.season, wave: waves, listenerId: tree.id, name: tree.genome.name, rule: i, event: f.event,
+      const entry = { season: state.season, wave: waves, listenerId: tree.id, name: tree.genome.name, rule: i, event: f.event, origin: f.origin,
         targets: targets.map((c) => `${c.x},${c.y}`), fizzled: [], gained: 0 };
       state.chainLog.push(entry);
       tree.fires++;
@@ -83,21 +83,24 @@ export function runWaves(state, seeds) {
       const { tree, step, cell, entry } = p;
       const valid = p.lockedId !== null ? cell.tree?.id === p.lockedId && cell.tree.alive : cell.snag && cell.snag === p.snag;
       const needsTarget = !(step.verb === 'add' && step.to === 'soil'); // T4: soil adds need only the cell
-      if (needsTarget && !valid) { entry.fizzled.push(`${cell.x},${cell.y}`); fizzles++; continue; }
+      if (needsTarget && !valid) { entry.fizzled.push(`${cell.x},${cell.y}`); fizzles++; state.stats.fizzles++; continue; }
       if (step.verb === 'add') {
         if (step.to === 'soil') cell.soil += p.amount;
-        else { state.vitality += p.amount; entry.gained += p.amount; }
+        else {
+          state.vitality += p.amount; entry.gained += p.amount;
+          if (entry.origin === 'player') state.stats.gainPlayer += p.amount; else state.stats.gainAuto += p.amount;
+        }
       } else if (step.verb === 'activate') {
-        if (cell.tree !== tree) emit(state, 'activate', tree, cell.tree, cell);
+        if (cell.tree !== tree) emit(state, 'activate', tree, cell.tree, cell, entry.origin);
       } else if (step.op === 'remove') {
-        if (cell.tree) { const dead = cell.tree; killTree(state, dead, 'removed'); emit(state, 'death', dead, tree, cell); }
-        else { const from = cell.snag.fromId ?? null; cell.snag = null; emit(state, 'remove', from, tree, cell); }
+        if (cell.tree) { const dead = cell.tree; killTree(state, dead, 'removed'); emit(state, 'death', dead, tree, cell, entry.origin); }
+        else { const from = cell.snag.fromId ?? null; cell.snag = null; emit(state, 'remove', from, tree, cell, entry.origin); }
       } else if (step.op === 'create child') {
         if (tree.alive) {
           const target = cell.tree;
           state.born.push({ child: breed(tree.genome, target.genome, state.rng, cfg), parent: tree, partner: target });
           for (const t of [tree, target]) { t.genome.lifespan -= 1; startCooldown(t); }
-          emit(state, 'birth', tree, target, cell);
+          emit(state, 'birth', tree, target, cell, entry.origin);
         }
       }
     }

@@ -4,9 +4,10 @@ import { runSeason } from './season.js';
 import { makeRng } from './rng.js';
 
 export function cloneState(state) {
-  const { rng, log, ...rest } = state;
+  const { rng, log, chainLog, ...rest } = state;
   const copy = structuredClone(rest);
   copy.log = []; // lookahead does not need history
+  copy.chainLog = [];
   copy.rng = makeRng(rng.state());
   return copy;
 }

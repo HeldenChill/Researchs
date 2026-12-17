@@ -42,3 +42,17 @@ test('09 weak trace: 0', () => {
   runSeason(s, { genome: R('Oak'), x: 0, y: 5 });
   assert.equal(s.vitality, 0);
 });
+test('origin split: bloom is all player-started', () => {
+  const s = board();
+  runSeason(s, { genome: R('Oak'), x: 3, y: 0 });
+  assert.equal(s.stats.gainPlayer, 275);
+  assert.equal(s.stats.gainAuto, 0);
+});
+test('origin split: timer chain is autonomous', () => {
+  const s = makeState(1, { ...CONFIG, chainMode: 'waves' });
+  placeTree(s, R('Oak'), 2, 2, { countdown: [1] });
+  placeTree(s, R('Oak'), 3, 2, { countdown: [9] });
+  runSeason(s, null);
+  assert.equal(s.stats.gainAuto, 10);
+  assert.equal(s.stats.gainPlayer, 0);
+});
