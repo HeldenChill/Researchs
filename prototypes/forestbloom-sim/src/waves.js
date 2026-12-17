@@ -82,8 +82,9 @@ export function runWaves(state, seeds) {
     for (const p of planned) {
       const { tree, step, cell, entry } = p;
       const valid = p.lockedId !== null ? cell.tree?.id === p.lockedId && cell.tree.alive : cell.snag && cell.snag === p.snag;
-      const needsTarget = !(step.verb === 'add' && step.to === 'soil'); // T4: soil adds need only the cell
-      if (needsTarget && !valid) { entry.fizzled.push(`${cell.x},${cell.y}`); fizzles++; state.stats.fizzles++; continue; }
+      const needsTarget = !(step.verb === 'add' && step.to === 'soil');
+      const noTree = step.verb === 'change' && step.op === 'create child' && !cell.tree; // bred deadwood SELECT + create child // T4: soil adds need only the cell
+      if ((needsTarget && !valid) || noTree) { entry.fizzled.push(`${cell.x},${cell.y}`); fizzles++; state.stats.fizzles++; continue; }
       if (step.verb === 'add') {
         if (step.to === 'soil') cell.soil += p.amount;
         else {

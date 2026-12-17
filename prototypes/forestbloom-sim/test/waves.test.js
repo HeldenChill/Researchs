@@ -115,3 +115,12 @@ test('remove emits after snag clear', () => {
   assert.equal(s.vitality, 30);
   assert.equal(s.chainLog.filter((e) => e.listenerId === r.id).length, 1);
 });
+test('create child on a snag fizzles, no crash', () => {
+  const s = waves();
+  s.cells.get('3,2').snag = { tags: ['deadwood'], blight: false, fromId: 99 };
+  // Bred mix: deadwood SELECT with create child DO.
+  const t = placeTree(s, g('Mix', ['flowering'], { when: { every: 1 }, reach: { range: 1 }, filter: { tags: ['deadwood'] }, do: [{ verb: 'change', op: 'create child' }] }), 2, 2, { countdown: [1] });
+  runSeason(s, null);
+  assert.equal(s.chainLog.find((e) => e.listenerId === t.id).fizzled.length, 1);
+  assert.equal(s.stats.births, 0);
+});
