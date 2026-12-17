@@ -39,3 +39,9 @@ Forest_Bloom plays like Combolands (hand, place 1 per season, chains, Vitality o
 
 ## Lessons
 Playbook v3.19, block "Bài học từ trò chơi chữ Forest_Bloom".
+
+## 2026-12-17 FBG-14 board breeding
+- Only Linden could breed (partner had to be flowering). Owner: board rule for any 2 adjacent trees, age > own `breedAge`, per-tree `breedCooldown` (owner picked cooldown over board cap / soil cost). Linden forces breed ignoring readiness, both trees -1 lifespan.
+- Branch `explore/forest-bloom-board-breeding` (from main), committed, not pushed. Design + plan `.cursor/plans/{design,implement}/2026-12-17-forest-bloom-board-breeding.md`. `src/boardbreed.js`; 46/46 tests, golden unchanged.
+- Rerun 4 seeds: no flood in hand/graft/bank (<1 birth/season); sprout up to 228 births (placed children breed); grove up to ~75000 year-20 median.
+- Open: sprout flood cap?, deferred minors (repeat forced breed via activate; pick all).
