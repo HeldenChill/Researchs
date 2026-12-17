@@ -35,7 +35,7 @@ export function rolloutValue(state, placement, horizon) {
 }
 
 // Candidate cells: legal cells within 2 of a tree or snag, plus `far` evenly spaced legal cells (all legal cells on an empty board).
-function candidates(state, far) {
+export function candidates(state, far) {
   const legal = [...state.cells.values()].filter((c) => canPlace(state, c.x, c.y));
   const occupied = [...state.cells.values()].filter((c) => c.tree || c.snag);
   if (!occupied.length) return legal;
