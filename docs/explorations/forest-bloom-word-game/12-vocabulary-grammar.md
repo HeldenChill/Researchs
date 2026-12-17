@@ -32,6 +32,17 @@ flowchart LR
 | AMOUNT | how much | the step's number |
 | TO | which counter or place receives | vitality (add), board (create) |
 
+**Reach shapes (2026-12-17, RS-1 to RS-6).** `range r` takes a shape value: **square** (every cell within r, the default), **cross** (4 straight lines of length r), **diagonal** (4 diagonal lines of length r). `range 0` and `range all` take no shape. One reach may list up to 3 range parts, each with its own r and shape; law L13 joins them. Shape is a value, so the word count stays 23.
+
+```
+range 2 cross            range 1 diagonal         range 2 cross, range 1 diagonal
+. . # . .                . . . . .                . . # . .
+. . # . .                . # . # .                . # # # .
+# # T # #                . . T . .                # # T # #
+. . # . .                . # . # .                . # # # .
+. . # . .                . . . . .                . . # . .
+```
+
 World sentences may add one second reach clause, `then REACH KIND FILTER`, to act from each first target on its neighbours (O1). Tree and player sentences cannot.
 
 **Values are not words**: numbers, tag names, event names, counters, places, kinds. Same rule as tag values in 02.
@@ -46,7 +57,7 @@ Status: kept (as in 02, 06, 09), widened (same word, more values), new.
 | FBW-7 | always | WHEN | aura that holds while the source lives | Birch: always, boost 0.5 | kept |
 | FBW-18 | on E | WHEN | fires when event E happens in reach (planted, death, remove, activate, birth, choose) | Aspen: on planted | widened |
 | FBW-19 | reaches C L [not] | CONDITION | passes if counter C is at least L; `not` flips | Yew: self reaches age 4 | new |
-| FBW-8 | range r | REACH | cells within distance r (0, 1, 2, 3, all) | Yew: range 2 | widened |
+| FBW-8 | range r | REACH | cells within distance r (0, 1, 2, 3, all), in shape square (default), cross or diagonal; a reach may list up to 3 range parts (L13) | Yew: range 2; range 2 cross, range 1 diagonal | widened |
 | FBW-9 | roots | REACH | living trees joined to the source through touching trees | Aspen: roots, activate | kept |
 | FBW-20 | in P | REACH | things in place P (board, hand, store, pool) | W9: in store, cards, add 1 to age | new |
 | FBW-21 | event | REACH | the source and affected thing of the firing event | W7: on birth, event, add −1 to lifespan | new |
@@ -145,6 +156,7 @@ Linden's lifespan cost is not in its sentence: W7 charges it (O2).
 | L10 | `create child`: each slot from one parent, repair for aura verbs, one-step mutation with mutationChance. |
 | L11 | Breeding pairs per season: each tree at most once; pairs ordered by age sum, then lower order. Visible part: `pick 1 by oldest` (O3). |
 | L12 | A rejected player sentence changes nothing. |
+| L13 | The parts of a reach add up; a cell counts once. |
 
 ## 6. Discussion board
 
@@ -153,5 +165,7 @@ Linden's lifespan cost is not in its sentence: W7 charges it (O2).
 | O1 | Blight spread as two-reach world sentence, no new word | decided 2026-12-17 |
 | O2 | Lifespan cost only for births from tree sentences | decided 2026-12-17 |
 | O3 | Pair order is law L11, visible `pick 1 by oldest` | decided 2026-12-17 |
+| RS-1 to RS-6 | Reach shapes square, cross, diagonal by arm; up to 3 parts; L13; presets stay square; shape mutation behind `shapeMutation`, off | decided 2026-12-17 |
 | D1 | Named phrases (approach C, e.g. `sacrifice` as a card) | deferred until playtest |
 | D2 | Engine runs world sentences from data, numbers must match doc 11 | later gate |
+| D3 | Sweep shapeMutation on vs off (seeds 1 to 10, doc 11 setup) before any default change | next gate |

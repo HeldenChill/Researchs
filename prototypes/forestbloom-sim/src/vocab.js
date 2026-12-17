@@ -7,7 +7,7 @@ export const WORDS = [
   { id: 'FBW-7', word: 'always', slot: 'WHEN', status: 'kept', meaning: 'an aura: holds while the source lives, never fires as an event' },
   { id: 'FBW-18', word: 'on E', slot: 'WHEN', status: 'widened', meaning: 'fires when event E happens in reach' },
   { id: 'FBW-19', word: 'reaches C L', slot: 'CONDITION', status: 'new', meaning: 'passes only if counter C is at least L; not flips it' },
-  { id: 'FBW-8', word: 'range r', slot: 'REACH', status: 'widened', meaning: 'cells within distance r (0, 1, 2, 3, all)' },
+  { id: 'FBW-8', word: 'range r', slot: 'REACH', status: 'widened', meaning: 'cells within distance r, in shape square (default), cross or diagonal; a reach may list up to 3 range parts (L13)' },
   { id: 'FBW-9', word: 'roots', slot: 'REACH', status: 'kept', meaning: 'living trees joined to the source by touching living trees' },
   { id: 'FBW-20', word: 'in P', slot: 'REACH', status: 'new', meaning: 'things in place P: board, hand, store, pool' },
   { id: 'FBW-21', word: 'event', slot: 'REACH', status: 'new', meaning: 'the source and the affected thing of the event that fired this sentence' },
@@ -35,6 +35,7 @@ export const VALUES = {
   kinds: ['trees', 'snags', 'cells', 'cards'],
   counters: ['vitality', 'soil', 'energy', 'age', 'lifespan', 'cooldown', 'placements'],
   choosers: ['random', 'oldest', 'player'],
+  shapes: ['square', 'cross', 'diagonal'],
 };
 
 const VERBS = ['add', 'boost', 'change', 'activate', 'modify'];
@@ -79,12 +80,25 @@ function checkCondition(c, errors) {
   }
 }
 
+function checkRangePart(p, slot, errors) {
+  keysOnly(p, ['range', 'shape'], slot, errors);
+  if (!RANGES.includes(p.range)) errors.push(`${slot}: bad range ${p.range}`);
+  if (p.shape !== undefined) {
+    if (!VALUES.shapes.includes(p.shape)) errors.push(`${slot}: unknown shape "${p.shape}"`);
+    else if (p.range === 0 || p.range === 'all') errors.push(`${slot}: range ${p.range} takes no shape`);
+  }
+}
+
 function checkReach(r, slot, errors) {
   if (typeof r !== 'object' || r === null) { errors.push(`${slot}: required`); return; }
-  const forms = ['range', 'roots', 'in', 'event'].filter((k) => k in r);
-  if (forms.length !== 1) errors.push(`${slot}: exactly one of range, roots, in, event`);
-  keysOnly(r, ['range', 'roots', 'in', 'event'], slot, errors);
-  if ('range' in r && !RANGES.includes(r.range)) errors.push(`${slot}: bad range ${r.range}`);
+  const forms = ['range', 'parts', 'roots', 'in', 'event'].filter((k) => k in r);
+  if (forms.length !== 1) errors.push(`${slot}: exactly one of range, parts, roots, in, event`);
+  if ('range' in r) checkRangePart(r, slot, errors);
+  else keysOnly(r, ['parts', 'roots', 'in', 'event'], slot, errors);
+  if ('parts' in r) {
+    if (!(Array.isArray(r.parts) && r.parts.length >= 1 && r.parts.length <= 3)) errors.push(`${slot}: parts needs 1 to 3 range parts`);
+    else for (const p of r.parts) checkRangePart(p, slot, errors);
+  }
   if ('roots' in r && r.roots !== true) errors.push(`${slot}: roots must be true`);
   if ('event' in r && r.event !== true) errors.push(`${slot}: event must be true`);
   if ('in' in r && !(Array.isArray(r.in) && r.in.length && r.in.every((p) => VALUES.places.includes(p))))
@@ -167,7 +181,7 @@ export function ruleToSentence(rule) {
   else if (w.always) s.when = { always: true };
   else s.when = { every: w.every };
   if (w.mature !== undefined) s.condition = [{ of: 'self', counter: 'age', reaches: w.mature }];
-  s.reach = r.reach?.roots ? { roots: true } : { range: r.reach?.range ?? 1 };
+  s.reach = r.reach?.roots ? { roots: true } : r.reach?.parts ? structuredClone(r.reach) : { range: r.reach?.range ?? 1, ...(r.reach?.shape ? { shape: r.reach.shape } : {}) };
   const tags = r.filter?.tags;
   const steps = r.do ?? [];
   if (tags?.includes('deadwood')) s.kind = 'snags';
@@ -262,4 +276,5 @@ export const LAWS = [
   ['L10', 'create child mixing: each slot from one parent, repair for aura verbs, one-step mutation with mutationChance.'],
   ['L11', 'Breeding pairs per season: each tree at most once; pairs ordered by age sum, then lower order.'],
   ['L12', 'A rejected player sentence changes nothing.'],
+  ['L13', 'The parts of a reach add up; a cell counts once.'],
 ].map(([id, text]) => ({ id, text }));

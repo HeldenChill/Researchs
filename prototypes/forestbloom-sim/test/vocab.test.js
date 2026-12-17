@@ -76,7 +76,7 @@ test('every bred child validates', () => {
 test('13 world, 3 player, 12 laws, all valid', () => {
   assert.deepEqual(WORLD_SENTENCES.map((s) => s.id), Array.from({ length: 13 }, (_, i) => `W${i + 1}`));
   assert.deepEqual(PLAYER_SENTENCES.map((s) => s.id), ['P1', 'P2', 'P3']);
-  assert.equal(LAWS.length, 12);
+  assert.equal(LAWS.length, 13);
   for (const s of [...WORLD_SENTENCES, ...PLAYER_SENTENCES]) assert.deepEqual(validateSentence(s).errors, [], s.id);
 });
 test('only W4 uses then', () => {
@@ -112,4 +112,33 @@ test('every word is used by at least one sentence', () => {
     'FBW-17': steps.some((d) => d.to),
   };
   assert.deepEqual(WORDS.filter((w) => !used[w.id]).map((w) => w.id), []);
+});
+
+// Reach shapes (design 2026-12-17-forest-bloom-reach-shapes)
+test('shape limits', () => {
+  const s = (reach) => validateSentence({ ...oak, reach }).ok;
+  assert.equal(s({ range: 2, shape: 'cross' }), true);
+  assert.equal(s({ parts: [{ range: 2, shape: 'cross' }, { range: 1, shape: 'diagonal' }] }), true);
+  assert.equal(s({ range: 0, shape: 'cross' }), false);
+  assert.equal(s({ range: 'all', shape: 'square' }), false);
+  assert.equal(s({ range: 1, shape: 'star' }), false);
+  assert.equal(s({ parts: [] }), false);
+  assert.equal(s({ parts: [{ range: 1 }, { range: 1 }, { range: 1 }, { range: 1 }] }), false);
+  assert.equal(s({ roots: true, shape: 'cross' }), false);
+});
+test('13 laws, L13 joins reach parts', () => {
+  assert.equal(LAWS.length, 13);
+  assert.equal(LAWS[12].text, 'The parts of a reach add up; a cell counts once.');
+});
+test('shaped bred children validate', () => {
+  const rng = makeRng(9);
+  for (let i = 0; i < 2000; i++) {
+    const a = REACTION_PRESETS[i % 11], b = REACTION_PRESETS[(i * 3 + 1) % 11];
+    const c = breed(a, b, rng, { ...CONFIG, mutationChance: 1, shapeMutation: true });
+    const d = breed(c, c, rng, { ...CONFIG, mutationChance: 1, shapeMutation: true });
+    for (const s of genomeToSentences(d)) {
+      assert.deepEqual(validateSentence(s).errors, [], JSON.stringify(d.rules[0].reach));
+      assert.deepEqual(s.reach, d.rules[0].reach); // translator keeps shape and parts
+    }
+  }
 });
