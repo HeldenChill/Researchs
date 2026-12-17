@@ -6,7 +6,8 @@ Run in this folder (Git Bash):
 
 ```
 cp -r ../../src srcx
-patch -p1 -d srcx < engine.patch
+sed -i 's/\r$//' srcx/*.js                              # Windows line endings break the patch
+tr -d '\r' < engine.patch | patch -p1 -d srcx
 node report.mjs    # 4 bots, 10 seeds, 3 lifespans: today's rule against the new rule
 node rarity.mjs    # every hand card on every free cell: chance and score of each combo length, about 2 minutes
 ```
