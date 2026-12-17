@@ -5,6 +5,6 @@ export const CONFIG = {
   seasonsPerYear: 4, years: 20, targets: [], soilBonus: 0.25, oldAgeMargin: 2,
   // Breeding experiment (08): hand | graft | sprout | grove | bank. drawMode fresh = 3 new presets each season (option 3).
   // Reaction triggers (2026-12-17 T1 to T9): queue = old engine, waves = snapshot waves.
-  chainMode: 'queue', waveCap: 200,
+  chainMode: 'queue', waveCap: 200, presetSet: 'classic',
   breedMode: 'hand', drawMode: 'fresh', graftBonus: 0.5, sproutMature: 2, groveLevels: 3, hazelTimes: 0.2,
 };
