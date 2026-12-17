@@ -11,4 +11,6 @@ export const CONFIG = {
   seasonMode: 'single', energyYield: 1,
   // Snag rot: seasons a snag lasts before it clears by itself. Infinity = off.
   snagRot: Infinity,
+  // Lifespan scale (owner pick C, 2026-12-17): a tree lives genome lifespan x lifeScale seasons.
+  lifeScale: 1,
 };

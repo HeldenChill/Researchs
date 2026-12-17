@@ -1,9 +1,12 @@
 // Season order, death and blight.
 import { key } from './board.js';
 
+// Life length in seasons: genome lifespan x cfg.lifeScale (1 = unchanged).
+export const lifeOf = (state, tree) => tree.genome.lifespan * (state.cfg.lifeScale ?? 1);
+
 // age: normal snag. removed: old (age >= lifespan - oldAgeMargin) gives a normal snag, young a blight snag.
 export function killTree(state, tree, cause) {
-  const old = tree.age >= tree.genome.lifespan - state.cfg.oldAgeMargin;
+  const old = tree.age >= lifeOf(state, tree) - state.cfg.oldAgeMargin;
   const blight = cause === 'removed' && !old;
   const cell = state.cells.get(key(tree.x, tree.y));
   cell.tree = null;
@@ -36,7 +39,7 @@ export function tickTimers(state) {
 // Aging deaths, then one ring of blight spread from the board before this step; returns all deaths.
 export function ageAndBlight(state) {
   const deaths = [];
-  for (const t of [...state.trees]) { t.age++; if (t.age >= t.genome.lifespan) { killTree(state, t, 'age'); deaths.push(t); } }
+  for (const t of [...state.trees]) { t.age++; if (t.age >= lifeOf(state, t)) { killTree(state, t, 'age'); deaths.push(t); } }
   const blights = [...state.cells.values()].filter((c) => c.snag?.blight);
   const turn = new Set();
   for (const b of blights) for (const c of inRange(state, b.x, b.y, 1)) {

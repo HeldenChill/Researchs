@@ -11,7 +11,8 @@ const SEEDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const arg = (name) => { const i = process.argv.indexOf(name); return i < 0 ? undefined : process.argv[i + 1]; };
 const snagRot = arg('--snagRot') ? Number(arg('--snagRot')) : Infinity;
 const withOld = !process.argv.includes('--no-old');
-const ECO = { ...ECONOMY_CFG, snagRot };
+const lifeScale = arg('--lifeScale') ? Number(arg('--lifeScale')) : 1;
+const ECO = { ...ECONOMY_CFG, snagRot, lifeScale };
 const LIMIT_MS = 120000;
 const median = (xs) => { const s = [...xs].sort((a, b) => a - b); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const r1 = (x) => Math.round(x * 10) / 10;
@@ -20,11 +21,11 @@ const rows = [];
 const runners = [
   ...Object.entries(BOTS).map(([name, bot]) => [name, (seed) => runEconomyGame(seed, ECO, bot)]),
   ...(withOld ? [['old single', (seed) => {
-    const r = runGame(seed, { ...CONFIG, chainMode: 'waves', presetSet: 'reaction', snagRot }, greedyAgent);
+    const r = runGame(seed, { ...CONFIG, chainMode: 'waves', presetSet: 'reaction', snagRot, lifeScale }, greedyAgent);
     return { ...r, placements: null, extraPlacements: 0, hybridsPlanted: null, converted: 0, storeEnd: null, storeMax: null, boardFill: r.treesAtEnd / 144 };
   }]] : []),
 ];
-console.log(`snagRot: ${snagRot}`);
+console.log(`snagRot: ${snagRot}, lifeScale: ${lifeScale}`);
 for (const [name, run] of runners) {
   const results = [];
   const t0 = Date.now();

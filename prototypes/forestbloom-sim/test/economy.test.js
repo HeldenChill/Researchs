@@ -98,3 +98,13 @@ test('snagRot off by default: snag stays', () => {
   assert.ok(s.cells.get('4,4').snag);
   assert.equal(s.cells.get('4,4').snag.age, undefined);
 });
+
+test('lifeScale 2: Birch (lifespan 4) lives 8 seasons', () => {
+  const s = makeState(1, { ...CONFIG, chainMode: 'waves', presetSet: 'reaction', seasonMode: 'multi', lifeScale: 2 });
+  placeTree(s, P('Birch'), 4, 4);
+  for (let i = 0; i < 7; i++) endSeason(s);
+  assert.equal(s.trees.length, 1); // age 7 < 4 x 2
+  endSeason(s);
+  assert.equal(s.trees.length, 0); // age 8 reaches 8
+  assert.equal(s.cells.get('4,4').snag.blight, false); // age death: normal snag
+});
