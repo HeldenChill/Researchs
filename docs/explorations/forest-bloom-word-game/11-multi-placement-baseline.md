@@ -127,3 +127,47 @@ Owner rejected births sprouting on the board (it takes forest control from the p
 3. Vitality runs away: farmer median 1,845,261.3 at x2, max 16,369,406.3 at x3. Longer-lived trees breed more (births 48.5 to 274), which buys more extras (41.5 to 132). Economy needs a brake before x2 or more is usable.
 4. Spreader recovers at x2 and x3 (trees live long enough to gain neighbours).
 5. Greedy barely moves (never buys extras); the gap to paying bots widens.
+
+## Addendum: best seed, longest chain, peak forest (lifeScale 3, 2026-12-17)
+
+Owner keeps the exploding economy (no brake). Analysis scripts in scratchpad, same code as commit e1e83ef.
+
+### Best seed: farmer seed 6, final Vitality 16,369,406.25
+
+| Source (tree, event, origin) | Fires | Vitality |
+|---|---:|---:|
+| Yew, activate, player | 2,968 | 12,340,796 |
+| Yew, timer, auto | 426 | 1,763,580 |
+| Hawthorn, activate, player | 3,240 | 1,191,324 |
+| Oak, activate, player | 921 | 854,005 |
+
+Not a long combo: deepest chain in this seed is 5 waves. The engine is width x repeats x soil:
+1. One Aspen joined to a 29-tree root network; each placement beside it activates all 29.
+2. E1 per-placement scope lets the network re-fire on every one of ~10 placements a season (season 21: 389 player fires, max 5 waves).
+3. Soil never depletes: Alder lives 24 seasons at x3; one cell reached 392 soil. A Yew on 381 soil has multiplier 96.25; biggest single fire 15 x 20 targets x 96 = 28,800.
+4. Vitality per year: 100, 2,093, 17,705, 327,023, 1,355,068, peak 2,278,554 in year 7, dips when the first network dies, rebuilds to 911,868 in year 17.
+
+### Longest chain: farmer seed 8, season 65, 8 waves, 39 fires, gain 37,428 (player-started)
+
+| Wave | Who fired | Gain |
+|---|---|---:|
+| 1 | Aspen on neighbor planted | 0 |
+| 2 | 7 Yew, 7 Hawthorn, 3 Oak, 2 Alder, 1 Linden, 1 Strangler Fig on activate | 30,965 |
+| 3 | 2 Rowan on death | 795 |
+| 4 | 2 Elder on remove | 0 |
+| 5 | Hawthorn, Strangler Fig, Yew on activate | 2,978 |
+| 6 | 2 Rowan on death | 1,460 |
+| 7 | 2 Elder on remove | 0 |
+| 8 | 3 Hawthorn, Alder, Yew, Strangler Fig on activate | 1,230 |
+
+The intended reaction loop works: Strangler Fig kills, Rowan clears the snag on death, Elder hears the remove and activates, Fig kills again. It ran twice before running out of targets. But 83% of the gain lands in wave 2 (the Aspen fan-out); deep waves pay little. Max waves per bot: farmer 8, network 6, spreader 6, saver 5.
+
+### Peak forest: network seed 4, season 73, 72 living trees
+
+72 trees + 72 snags = all 144 cells full. Every one of the 72 trees is a Hawthorn-line hybrid (for example "Hawthorn x Elder g1 x Hawthorn x Hawthorn g1 g2", up to generation 5); 30 distinct names. Peak trees per bot: network 72, spreader 63, farmer 52, saver 39. The board fills only at x3 and turns into a Hawthorn monoculture.
+
+### Open
+
+- Deep chains pay little next to wide fan-out; if long combos should be the star, deep waves need more reward (or fan-out less).
+- Soil depletion stays open; today soil is the main multiplier.
+- Hawthorn-line monoculture at peak: check whether breeding converges on Hawthorn in every seed.
