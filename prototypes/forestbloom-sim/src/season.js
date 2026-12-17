@@ -16,6 +16,7 @@ export function killTree(state, tree, cause) {
 import { canPlace, placeTree, inRange } from './board.js';
 import { effectiveN, fire } from './rules.js';
 import { boardBreed } from './boardbreed.js';
+import { runWaves } from './waves.js';
 
 const kinTags = (tags) => tags.filter((t) => t !== 'deadwood' && t !== 'blight');
 
@@ -38,7 +39,11 @@ export function runSeason(state, placement) {
     if (t.countdown[i] <= 0) { queue.push({ tree: t, i }); t.countdown[i] = n; }
   });
   let chain = 0;
-  while (queue.length) {
+  if (cfg.chainMode === 'waves') {
+    state.answered = new Set();
+    state.events = [];
+    chain = runWaves(state, queue).waves;
+  } else while (queue.length) {
     const { tree, i } = queue.shift();
     if (!tree.alive || tree.fires >= cfg.fireCap) continue;
     fire(state, tree, i, queue);

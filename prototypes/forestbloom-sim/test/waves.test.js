@@ -1,0 +1,70 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { makeState, placeTree } from '../src/board.js';
+import { runSeason } from '../src/season.js';
+import { presetByName } from '../src/presets.js';
+import { CONFIG } from '../src/config.js';
+import { handplayStart } from './fixtures/handplay05.js';
+
+const waves = (extra = {}) => makeState(1, { ...CONFIG, chainMode: 'waves', ...extra });
+const g = (name, tags, rule) => ({ name, tags, lifespan: 12, breedAge: 6, breedCooldown: 3, rules: [rule] });
+const L = () => g('L', ['conifer'], { when: { on: 'death' }, reach: { range: 1 }, do: [{ verb: 'add', amount: 10 }] });
+const relay = () => g('R', ['conifer'], { when: { on: 'activate' }, reach: { range: 1 }, do: [{ verb: 'activate' }] });
+const loopBoard = (extra) => {
+  const s = waves(extra);
+  placeTree(s, presetByName('Aspen'), 1, 1, { countdown: [1] });
+  placeTree(s, relay(), 2, 1);
+  placeTree(s, relay(), 3, 1);
+  return s;
+};
+
+test('two listeners one death', () => {
+  const s = waves();
+  placeTree(s, presetByName('Strangler Fig'), 1, 1, { countdown: [1] });
+  placeTree(s, presetByName('Oak'), 2, 1, { age: 3, countdown: [9] });
+  const a = placeTree(s, L(), 3, 0), b = placeTree(s, L(), 3, 1);
+  runSeason(s, null);
+  // Fig add before remove: 3 x 10 = 30. Oak death heard by both L; each L adds 10 to the other L. 30 + 10 + 10.
+  assert.equal(s.vitality, 50);
+  assert.equal(s.chainLog.filter((e) => e.listenerId === a.id).length, 1);
+  assert.equal(s.chainLog.filter((e) => e.listenerId === b.id).length, 1);
+});
+test('verb order kill last', () => {
+  const s = waves();
+  placeTree(s, presetByName('Strangler Fig'), 1, 1, { countdown: [1] });
+  const t = placeTree(s, g('T', ['broadleaf', 'flowering'], { when: { every: 9 }, reach: { range: 1 }, do: [{ verb: 'add', amount: 10 }] }), 2, 1);
+  placeTree(s, g('A', ['conifer'], { when: { every: 1 }, reach: { range: 1 }, filter: { tags: ['flowering'] }, do: [{ verb: 'activate' }] }), 3, 1, { countdown: [1] });
+  runSeason(s, null);
+  // Wave 1: activate applies (T queued), then remove kills T; Fig add 0 x 10. Wave 2 skips dead T.
+  assert.equal(s.vitality, 0);
+  assert.equal(t.alive, false);
+  assert.equal(s.chainLog.filter((e) => e.listenerId === t.id).length, 0);
+});
+test('locked target fizzles', () => {
+  const s = waves();
+  const f1 = placeTree(s, presetByName('Strangler Fig'), 1, 1, { countdown: [1] });
+  const f2 = placeTree(s, presetByName('Strangler Fig'), 3, 1, { countdown: [1] });
+  placeTree(s, presetByName('Oak'), 2, 1, { age: 3, countdown: [9] });
+  runSeason(s, null);
+  // Both adds first (Oak alive): 30 + 30. F1 remove kills Oak; F2 remove fizzles.
+  assert.equal(s.vitality, 60);
+  assert.equal(s.chainLog.flatMap((e) => e.fizzled).length, 1);
+  assert.equal(s.chainLog.find((e) => e.listenerId === f2.id).fizzled.length, 1);
+  assert.equal(s.chainLog.find((e) => e.listenerId === f1.id).fizzled.length, 0);
+});
+test('activate loop ends', () => {
+  const s = loopBoard();
+  runSeason(s, null);
+  assert.ok(s.stats.maxWaves < 10, `waves ${s.stats.maxWaves}`);
+  assert.equal(s.stats.waveCapHits, 0);
+});
+test('queue mode unchanged', () => {
+  const s = handplayStart();
+  runSeason(s, { genome: presetByName('Birch'), x: 3, y: 1 });
+  assert.equal(s.vitality, 240);
+});
+test('wave cap counted', () => {
+  const s = loopBoard({ waveCap: 2 });
+  runSeason(s, null);
+  assert.equal(s.stats.waveCapHits, 1);
+});
