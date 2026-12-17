@@ -9,18 +9,18 @@ const OUTLINE = '#FFD23F';
 
 type Ctx = { view: Node; b: Board; put: (n: Node, x: number, y: number) => Node; note: (t: string) => ThreadGenerator };
 
-function word(title: string, colour: string, line: string, body: (c: Ctx) => ThreadGenerator, cols = 5, rows = 3) {
+function word(_title: string, colour: string, _line: string, body: (c: Ctx) => ThreadGenerator, cols = 5, rows = 3) {
+  // The page shows the word and its meaning beside the canvas, so the canvas holds only the board and one result line.
   return makeScene2D(function* (view) {
-    view.add(new Rect({ x: -600, y: -250, offset: [-1, -1], width: 14, height: 70, radius: 7, fill: colour }));
-    view.add(new Txt({ x: -570, y: -250, offset: [-1, -1], text: title, fontFamily: FONT.display, fontWeight: 700, fontSize: 52, fill: C.ink }));
-    view.add(new Txt({ x: -600, y: -150, offset: [-1, -1], text: line, width: 460, textWrap: true, fontFamily: FONT.body, fontSize: 28, lineHeight: 40, fill: C.ink }));
-    const noteTxt = new Txt({ x: -600, y: 200, offset: [-1, 0], text: '', width: 480, textWrap: true, fontFamily: FONT.mono, fontSize: 24, fill: colour });
+    const noteTxt = new Txt({ x: 0, y: 290, text: '', width: 1100, textAlign: 'center', fontFamily: FONT.body, fontWeight: 700, fontSize: 40, fill: colour });
     view.add(noteTxt);
-    const b = new Board(cols, rows, new Vector2(260, 30), view);
+    const stage = new Node({ y: -30, scale: cols > 3 && rows > 3 ? 1.15 : 1.5 });
+    view.add(stage);
+    const b = new Board(cols, rows, new Vector2(0, 0), stage);
     const put = (n: Node, x: number, y: number) => { n.position(b.at(x, y)); b.root.add(n); return n; };
     const note = function* (t: string) { noteTxt.text(t); noteTxt.opacity(0); yield* noteTxt.opacity(1, 0.3); };
-    yield* body({ view, b, put, note });
-    yield* waitFor(1);
+    yield* body({ view: stage, b, put, note });
+    yield* waitFor(1.2);
   });
 }
 
@@ -82,7 +82,7 @@ export const roots = word('roots', PART.select, 'Living trees joined to the sour
 export const inPlace = word('in P', PART.select, 'Things in place P: board, hand, store, pool.', function* ({ view, note }) {
   const places = ['board', 'hand', 'store', 'pool'];
   const boxes = places.map((p, i) => {
-    const r = new Rect({ x: -80 + i * 170, y: 220, width: 150, height: 110, radius: 14, fill: C.panel, stroke: C.line, lineWidth: 3 });
+    const r = new Rect({ x: -255 + i * 170, y: 0, width: 150, height: 110, radius: 14, fill: C.panel, stroke: C.line, lineWidth: 3 });
     r.add(new Txt({ text: p, y: -70, fontFamily: FONT.body, fontSize: 22, fill: C.muted }));
     r.add(card('seed')); view.add(r); return r;
   });
@@ -124,16 +124,16 @@ export const remove = word('remove', VERB.change, 'Target leaves: a tree becomes
 
 export const createChild = word('create child', VERB.change, 'A new card bred from source and target, sent TO a place.', function* ({ view, b, put, note }) {
   put(tree('Linden'), 1, 1); put(tree('Rowan'), 2, 1);
-  const store = new Rect({ x: 520, y: 260, width: 160, height: 110, radius: 14, fill: C.panel, stroke: C.line, lineWidth: 3 });
+  const store = new Rect({ x: 330, y: 0, width: 160, height: 110, radius: 14, fill: C.panel, stroke: C.line, lineWidth: 3 });
   store.add(new Txt({ text: 'store', y: -70, fontFamily: FONT.body, fontSize: 22, fill: C.muted })); view.add(store);
-  const c = card('child', TAG.flowering); c.position(b.at(1.5, 1).add(b.root.position())); view.add(c); yield* pop(c);
+  const c = card('child', TAG.flowering); c.position(b.at(1.5, 1)); view.add(c); yield* pop(c);
   yield* c.position(store.position(), 0.7, easeOutCubic);
   yield* note('create child to store: mixes both parents');
 });
 
 export const createCopy = word('create copy', VERB.change, 'A new card copied from the target card, sent TO a place.', function* ({ view, note }) {
-  const pool = new Rect({ x: 0, y: 220, width: 160, height: 110, radius: 14, fill: C.panel, stroke: C.line, lineWidth: 3 });
-  const hand = new Rect({ x: 420, y: 220, width: 160, height: 110, radius: 14, fill: C.panel, stroke: C.line, lineWidth: 3 });
+  const pool = new Rect({ x: -200, y: 0, width: 160, height: 110, radius: 14, fill: C.panel, stroke: C.line, lineWidth: 3 });
+  const hand = new Rect({ x: 200, y: 0, width: 160, height: 110, radius: 14, fill: C.panel, stroke: C.line, lineWidth: 3 });
   pool.add(new Txt({ text: 'pool', y: -70, fontFamily: FONT.body, fontSize: 22, fill: C.muted })); pool.add(card('Oak'));
   hand.add(new Txt({ text: 'hand', y: -70, fontFamily: FONT.body, fontSize: 22, fill: C.muted }));
   view.add(pool); view.add(hand);

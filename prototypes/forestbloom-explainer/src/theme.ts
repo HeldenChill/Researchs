@@ -1,6 +1,6 @@
 // Forest_Bloom explainer palette. Verb colours are the same as the Combolands explainer: a verb keeps its colour across both pages.
 export const C = {
-  paper: '#E5E9DF', panel: '#F2F4EE', ink: '#2A2B24', muted: '#5D6156', line: '#C5CCBD',
+  paper: '#E9EDE5', panel: '#F6F8F3', ink: '#1E2A23', muted: '#56625A', line: '#C9D1C6',
   ground: '#D3DBC6', soil: '#8B6A45',
 };
 export const TAG: Record<string, string> = {
@@ -8,7 +8,7 @@ export const TAG: Record<string, string> = {
 };
 export const VERB: Record<string, string> = { add: '#C25E0A', change: '#B23A48', boost: '#2A63C9', modify: '#B0307E', activate: '#9A7400' };
 export const FONT = {
-  display: 'Fraunces, Georgia, serif',
+  display: 'Bricolage Grotesque, Segoe UI, sans-serif',
   body: 'Atkinson Hyperlegible, Segoe UI, sans-serif',
   mono: 'JetBrains Mono, Consolas, monospace',
 };
