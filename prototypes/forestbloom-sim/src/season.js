@@ -15,6 +15,7 @@ export function killTree(state, tree, cause) {
 
 import { canPlace, placeTree, inRange } from './board.js';
 import { effectiveN, fire } from './rules.js';
+import { boardBreed } from './boardbreed.js';
 
 const kinTags = (tags) => tags.filter((t) => t !== 'deadwood' && t !== 'blight');
 
@@ -28,7 +29,7 @@ export function runSeason(state, placement) {
     state.stats.types.add(placement.genome.name);
     placed = true;
   }
-  for (const t of state.trees) { t.fires = 0; t.calledBy = new Set(); }
+  for (const t of state.trees) { t.fires = 0; t.calledBy = new Set(); t.cooldown = Math.max(0, (t.cooldown ?? 0) - 1); }
   const queue = [];
   for (const t of state.trees) t.genome.rules.forEach((r, i) => {
     if (!r.when.every || r.when.mature > t.age) return;
@@ -59,6 +60,7 @@ export function runSeason(state, placement) {
     state.stats.blightSnags++;
   }
   state.trees = state.trees.filter((t) => t.alive);
+  boardBreed(state);
   state.stats.births += state.born.length;
   for (const b of state.born) state.stats.bornKinds.add(JSON.stringify([b.child.tags, b.child.lifespan, b.child.rules]));
   settleBirths(state);
