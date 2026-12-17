@@ -89,6 +89,12 @@ td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
 @media (max-width: 900px) { .mode { grid-template-columns: 1fr; } }
 .mode-text h3 { margin-top: 0; }
 
+.grid6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; max-width: 520px; margin: 14px 0; font-size: .78rem; }
+.grid6 div { border: 1px solid var(--muted); border-radius: 4px; min-height: 42px; padding: 3px; text-align: center; line-height: 1.15; }
+.grid6 .t { background: color-mix(in srgb, var(--c) 22%, transparent); border-color: var(--c); font-weight: 700; }
+.grid6 .p { box-shadow: inset 0 0 0 3px var(--ink); font-weight: 900; }
+.status { display: inline-block; font-size: .72rem; font-weight: 700; padding: 1px 7px; border-radius: 9px; border: 1.5px solid var(--ink); margin-left: 6px; vertical-align: middle; }
+td.id { font-weight: 700; white-space: nowrap; }
 .open { border-left: 4px solid var(--flowering); padding: 6px 0 6px 18px; margin-top: 26px; }
 footer { margin-top: 60px; font-size: .9rem; color: var(--muted); }
 </style>
@@ -98,10 +104,11 @@ footer { margin-top: 60px; font-size: .9rem; color: var(--muted); }
 
 <section class="hero" aria-labelledby="title">
   <div class="hero-text">
-    <h1 id="title">A forest written in 17 words</h1>
+    <h1 id="title">A forest written in 22 words</h1>
     <div>
     <p class="lead">Forest_Bloom now plays like Combolands: plant one tree a season, watch the trees set each other off, and grow Vitality. The difference is the trees. None is hand-made: each one is a short sentence built from a small set of words, and new trees are born on the board.</p>
-    <nav aria-label="Sections"><a href="#from">From Combolands</a><a href="#words">The words</a><a href="#trees">The trees</a><a href="#season">A season</a><a href="#death">Life and death</a><a href="#breeding">Breeding</a><a href="#modes">Breeding modes</a><a href="#found">What the simulator found</a></nav>
+    <p class="muted"><b>Update 2026-12-17:</b> trees can now react to each other (five new trigger words, chains in waves, four reaction trees), and a season will allow several placements paid with seed energy. Sections from <a href="#react">Reaction words</a> on are new; earlier sections describe the classic rules, which still run as the default.</p>
+    <nav aria-label="Sections"><a href="#from">From Combolands</a><a href="#words">The words</a><a href="#trees">The trees</a><a href="#season">A season</a><a href="#death">Life and death</a><a href="#breeding">Breeding</a><a href="#modes">Breeding modes</a><a href="#found">What the simulator found</a><a href="#react">Reaction words</a><a href="#waves">Chains in waves</a><a href="#rtrees">Reaction trees</a><a href="#place">Many placements</a><a href="#bots">Bots and next tests</a><a href="#board">Discussion board</a></nav>
     </div>
   </div>
   <figure class="mc" data-scene="season" data-label="Season 1 of the paper hand-play: a Birch is planted, Oak fires twice for 240 Vitality, Linden makes a seedling, an old Birch becomes a snag.">
@@ -136,15 +143,16 @@ footer { margin-top: 60px; font-size: .9rem; color: var(--muted); }
 
 <section id="words" aria-labelledby="h-words">
   <h2 id="h-words">The 17 words</h2>
-  <p>A word joins only if a tree cannot be written without it, and only if it passes three tests: it is needed, it cannot be built from other words, and a player can see what it does. Combolands needed 56 words; the forest has 17. Outlined words came with the second pass (predator, rhythm, soil).</p>
+  <p>A word joins only if a tree cannot be written without it, and only if it passes three tests: it is needed, it cannot be built from other words, and a player can see what it does. Combolands needed 56 words; the forest has 17. Outlined words came later: the second pass (predator, rhythm, soil) and, on 2026-12-17, the five reaction triggers. 17 + 5 = 22.</p>
   <dl class="words">
     <dt>Do</dt><dd><span class="w add">add</span><span class="w boost">boost</span><span class="w change">change</span><span class="w activate">activate</span><span class="w modify">modify</span></dd>
     <dt>When</dt><dd><span class="w when">every N seasons</span><span class="w when">always</span><span class="w new">mature after M</span></dd>
+    <dt>When, reacting</dt><dd><span class="w new">on neighbor planted</span><span class="w new">on activate</span><span class="w new">on death</span><span class="w new">on birth</span><span class="w new">on remove</span></dd>
     <dt>Where</dt><dd><span class="w sel">range r</span><span class="w sel">roots</span></dd>
     <dt>Which</dt><dd><span class="w sel">tags</span><span class="w sel">pick N</span></dd>
     <dt>Settings</dt><dd><span class="w set">create child</span><span class="w set">remove</span><span class="w set">timer</span><span class="w new">target age</span><span class="w new">to soil</span></dd>
   </dl>
-  <p class="muted">Not words, on purpose: <i>adjacent</i> is just range 1; a death signal is covered by Rowan clearing snags every season; tag names such as broadleaf are values of the word <i>tags</i>.</p>
+  <p class="muted">Not words, on purpose: <i>adjacent</i> is just range 1; tag names such as broadleaf are values of the word <i>tags</i>.</p>
   <figure class="mc" data-scene="sentence" data-label="The four slots of a rule, filled to make Oak, Willow, Linden and Strangler Fig.">
     <div class="mc-canvas"></div>
     <div class="mc-bar"><button type="button" data-play>Play</button><input type="range" min="0" value="0" data-scrub aria-label="Scrub the sentence animation"></div>
@@ -290,7 +298,129 @@ footer { margin-top: 60px; font-size: .9rem; color: var(--muted); }
     <h3>Open question for you</h3>
     <p>The last two findings point at one idea: breeding could be how a line outlives its trees, and so how the forest grows over 20 years. A sprouted child could keep its parent's levels, or banked seeds could regrow a dead tree. Which mode feels closest to your forest, and what would you change in it?</p>
   </div>
-  <footer>Built from <code>docs/explorations/forest-bloom-word-game/</code> 01 to 08 and the simulator in <code>prototypes/forestbloom-sim</code>. Animation source: <code>prototypes/forestbloom-explainer</code> (Motion Canvas 3.17.2, rebuilt with <code>node build.mjs</code>). Nothing here is playtested; the simulator shows the rules run together, not that the game is fun.</footer>
+  <footer>Built from <code>docs/explorations/forest-bloom-word-game/</code> 01 to 10 and the simulator in <code>prototypes/forestbloom-sim</code>. Animation source: <code>prototypes/forestbloom-explainer</code> (Motion Canvas 3.17.2, rebuilt with <code>node build.mjs</code>). Nothing here is playtested; the simulator shows the rules run together, not that the game is fun.</footer>
+</section>
+
+<section id="react" aria-labelledby="h-react">
+  <h2 id="h-react">Reaction words: trees that answer each other <span class="status">built</span></h2>
+  <p><b>The problem:</b> every tree fired on a clock (<i>every N</i>, <i>always</i>). Trees never answered each other, so one good placement could not set off a long chain across the forest. <b>The fix:</b> five new When words. Each is set off by something already in the game, so a player can see why a tree fired.</p>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Word</th><th scope="col">Fires when</th><th scope="col">Who hears it</th></tr></thead>
+    <tbody>
+      <tr><td><span class="w new">on neighbor planted</span></td><td>the player places a tree</td><td>trees whose reach covers the new tree (not the new tree itself)</td></tr>
+      <tr><td><span class="w new">on activate</span></td><td>another tree wakes this tree</td><td>only the woken tree</td></tr>
+      <tr><td><span class="w new">on death</span></td><td>a tree dies (killed, old age or blight)</td><td>trees whose reach covers the dead tree; the source is the dead tree</td></tr>
+      <tr><td><span class="w new">on birth</span></td><td>two trees breed</td><td>trees whose reach covers the older parent</td></tr>
+      <tr><td><span class="w new">on remove</span></td><td>a snag is cleared</td><td>trees whose reach covers the snag cell</td></tr>
+    </tbody>
+  </table></div>
+  <p>Death and remove are two events: a tree dies (one signal), later its snag is cleared (a second signal). A child takes When, Which and Do each as a whole block from one parent; mutation can move a trigger one step along the list. <b>Kept for later tests:</b> on boost, on planted, on connection, on new tag, on network growth, and the target <i>the killer</i>.</p>
+</section>
+
+<section id="waves" aria-labelledby="h-waves">
+  <h2 id="h-waves">Chains in waves <span class="status">built</span></h2>
+  <p><b>The problem:</b> with many reacting trees, the order of firing could decide the result in hidden ways, and loops could run forever. <b>The fix:</b> chains resolve in waves, with five rules.</p>
+  <ol class="order">
+    <li><span><b>Snapshot.</b> Each wave reads the board as it was at the wave's start; all its changes land together. Cell position never matters.</span></li>
+    <li><span><b>Verb order.</b> When actions hit the same tree: add, boost, modify, activate, create child first; kill and remove last. Growth happens before death.</span></li>
+    <li><span><b>Locked target.</b> A tree picks its target when it is triggered. If the target is gone when the action lands, the action fizzles and the replay shows a broken link.</span></li>
+    <li><span><b>Once per event.</b> A tree answers each event (type + source + affected tree) once. Each placement has its own count, so a second placement next to the same network fires it again; loops inside one chain still stop.</span></li>
+    <li><span><b>Newborns sleep.</b> A tree born during a chain cannot react until next season. A 200-wave cap exists only to catch bugs; it was never hit in 26 simulated games.</span></li>
+  </ol>
+  <p class="muted">Score stays (base + boosts) × soil multiplier, finished together with the soil formula. Boost lives on the tree; soil is the multiplier. "Each placement has its own count" is decided (E1) but not yet built.</p>
+</section>
+
+<section id="rtrees" aria-labelledby="h-rtrees">
+  <h2 id="h-rtrees">Reaction trees, and one placement worth 275 <span class="status">built, approved</span></h2>
+  <ul class="trees">
+    <li style="--c: var(--broadleaf)"><b>Aspen</b>, starter (reworked). When a tree is planted next to it, wakes every tree joined by roots.</li>
+    <li style="--c: var(--flowering)"><b>Rowan</b>, relay (reworked). When a neighbour dies, clears its snag, +20.</li>
+    <li style="--c: var(--flowering)"><b>Elder</b>, bridge (new). When a snag next to it is cleared, wakes its neighbours.</li>
+    <li style="--c: var(--conifer)"><b>Hawthorn</b>, amplifier (new). Each time it is woken, +5 for each neighbour.</li>
+  </ul>
+  <p>Same 6 × 6 board, same hand (one Oak). Only the cell changes. Timers are set so nothing fires on its own.</p>
+  <div class="grid6" role="img" aria-label="Traced 6 by 6 board with placement cells B and W">
+    <div></div><div></div><div></div><div class="p">B</div><div></div><div></div>
+    <div></div><div class="t" style="--c:var(--broadleaf)">Oak</div><div class="t" style="--c:var(--broadleaf)">Oak</div><div class="t" style="--c:var(--broadleaf)">Aspen</div><div class="t" style="--c:var(--broadleaf)">Oak</div><div></div>
+    <div></div><div></div><div class="t" style="--c:var(--conifer)">Hawthorn</div><div></div><div class="t" style="--c:var(--broadleaf)">Fig</div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div class="t" style="--c:var(--broadleaf)">old Oak</div>
+    <div></div><div></div><div></div><div></div><div class="t" style="--c:var(--flowering)">Rowan</div><div class="t" style="--c:var(--flowering)">Elder</div>
+    <div class="p">W</div><div></div><div></div><div class="t" style="--c:var(--broadleaf)">Oak</div><div class="t" style="--c:var(--broadleaf)">Oak</div><div></div>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Wave</th><th scope="col">Placement at B (next to Aspen)</th><th scope="col">Vitality</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td>Aspen hears the planting, wakes all 11 trees joined by roots</td><td class="n">0</td></tr>
+      <tr><td class="n">2</td><td>Oaks score, Hawthorn +15, Fig kills the old Oak for 100</td><td class="n">245</td></tr>
+      <tr><td class="n">3</td><td>Rowan hears the death, clears the snag, +20</td><td class="n">265</td></tr>
+      <tr><td class="n">4</td><td>Elder hears the snag cleared, wakes its neighbours</td><td class="n">265</td></tr>
+      <tr><td class="n">5</td><td>An Oak answers Elder's call (a new event), +10</td><td class="n">275</td></tr>
+    </tbody>
+  </table></div>
+  <p>Placing the same Oak at <b>W</b>: nobody hears it. <b>Vitality 0.</b> One well-chosen cell is the whole difference.</p>
+</section>
+
+<section id="place" aria-labelledby="h-place">
+  <h2 id="h-place">Many placements a season, paid with seed energy <span class="status">designed, not built</span></h2>
+  <p><b>The problem:</b> breeding makes far more children than one placement a season can use. Bred cards piled up in the hand and the board stayed thin. Planting children automatically grew out of control and took the choice away from the player. <b>The fix:</b> keep one free placement, and let the player buy more by sacrificing bred seeds.</p>
+  <ol class="order">
+    <li><span><b>Draw.</b> 3 fresh pool cards. Stored hybrids are also playable. No refill during the season.</span></li>
+    <li><span><b>Free placement.</b> Plant one card from either source. Its chain resolves at once; you see the result before choosing again.</span></li>
+    <li><span><b>Extra placements.</b> Each one costs energy: 1, then 2, then 3… Converting a stored hybrid gives 1 energy. Starter cards never convert. The price resets next season.</span></li>
+    <li><span><b>Season end.</b> Timers fire, trees age and die, blight spreads, neighbours breed, then one season-end chain runs.</span></li>
+    <li><span><b>Newborns to storage.</b> Children made this season (even during your first chain) can only be planted or converted next season. Stored seeds never expire in the first test.</span></li>
+  </ol>
+  <div class="scroll"><table>
+    <caption class="muted" style="text-align:left; padding-bottom:8px">k extra plays cost 1 + 2 + … + k = k(k+1)/2 energy. Past 3 plays, the extra cards must be hybrids too.</caption>
+    <thead><tr><th scope="col">Plays this season</th><th scope="col">Energy needed</th><th scope="col">Hybrids planted (at least)</th><th scope="col">Stored seeds needed</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+      <tr><td class="n">2</td><td class="n">1</td><td class="n">0</td><td class="n">1</td></tr>
+      <tr><td class="n">3</td><td class="n">3</td><td class="n">0</td><td class="n">3</td></tr>
+      <tr><td class="n">4</td><td class="n">6</td><td class="n">1</td><td class="n">7</td></tr>
+      <tr><td class="n">6</td><td class="n">15</td><td class="n">3</td><td class="n">18</td></tr>
+      <tr><td class="n">10</td><td class="n">45</td><td class="n">7</td><td class="n">52</td></tr>
+    </tbody>
+  </table></div>
+  <p>Every child is a choice: plant it, keep it, or burn it for another placement. Rising prices reward a productive forest without a hard cap. Early on, with no hybrids yet, a season has just one placement; that is accepted.</p>
+  <p class="muted">Later experiments, one factor at a time: energy by rarity (1/2/3/5/8 or 1/1/2/2/3), hybrids drawn from the pool may convert, all placements committed before any resolves, stored seeds that expire or lose value. Rarity, discovery badges (NEW!, Unproven, Familiar) and suggested sacrifices are ideas for the playable test, not for the simulator.</p>
+</section>
+
+<section id="bots" aria-labelledby="h-bots">
+  <h2 id="h-bots">What the reaction simulator found, and the next test</h2>
+  <div class="scroll"><table>
+    <caption class="muted" style="text-align:left; padding-bottom:8px">80 seasons, 12 × 12, one placement a season. Medians.</caption>
+    <thead><tr><th scope="col">Run</th><th scope="col">Games</th><th scope="col">Vitality</th><th scope="col">Waves</th><th scope="col">Player-started</th><th scope="col">Trees at end</th></tr></thead>
+    <tbody>
+      <tr><td>Classic rules, simple bot</td><td class="n">20</td><td class="n">3,270</td><td class="n">–</td><td class="n">–</td><td class="n">3</td></tr>
+      <tr><td>Reaction rules, simple bot</td><td class="n">20</td><td class="n">2,638</td><td class="n">3</td><td class="n">0%</td><td class="n">2</td></tr>
+      <tr><td>Reaction rules, planning bot</td><td class="n">6</td><td class="n">17,604</td><td class="n">3</td><td class="n">1%</td><td class="n">9</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>Chains end by rule.</b> No game hit the safety cap.</li>
+    <li><b>Bots never build a chain on purpose.</b> They do not grow a root network next to an Aspen, so chains stay at 3 waves and almost nothing is player-started. The target feel is about 75% player-started.</li>
+    <li><b>One planning game ran away to 667,055.</b> To be explained before tuning.</li>
+  </ul>
+  <p><b>Next:</b> several bots with different play styles, because the new choices (plant, keep, burn, where) open many strategies. Proposed styles: network builder (grows roots around a starter tree, then fires it), fuel farmer (breeds to burn seeds for many placements), saver (keeps hybrids, plays few), spreader (many small networks), and the old one-season bot as a baseline.</p>
+</section>
+
+<section id="board" aria-labelledby="h-board">
+  <h2 id="h-board">Discussion board</h2>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">ID</th><th scope="col">Question</th><th scope="col">Pick</th></tr></thead>
+    <tbody>
+      <tr><td class="id">T1 to T9</td><td>Triggers, inheritance, fizzle, wave order, once per event, newborns, death source, boost</td><td>Decided and built</td></tr>
+      <tr><td class="id">E1</td><td>Does a second placement re-fire the same network?</td><td>Yes: each placement has its own event count</td></tr>
+      <tr><td class="id">E2</td><td>When do timers fire with several placements?</td><td>Once, at season end</td></tr>
+      <tr><td class="id">E3</td><td>Only one placement until hybrids exist?</td><td>Accepted</td></tr>
+      <tr><td class="id">E4</td><td>First build scope</td><td>Economy core only: placements, energy, storage, conversion</td></tr>
+      <tr><td class="id">E5</td><td>Bots</td><td>Several play styles</td></tr>
+      <tr><td class="id">E6</td><td>Split the season into placement steps and a season-end step</td><td>Approved</td></tr>
+      <tr><td class="id">Open</td><td>Soil properties, soil multiplier formula, soil wearing out</td><td>Waiting for simulation</td></tr>
+      <tr><td class="id">Open</td><td>Sprout birth cap; runaway game 667,055; merge of branch feat/forestbloom-triggers</td><td>Open</td></tr>
+    </tbody>
+  </table></div>
 </section>
 </main>
 <script>(()=>{var tj=Object.create;var au=Object.defineProperty;var ej=Object.getOwnPropertyDescriptor;var rj=Object.getOwnPropertyNames;var ij=Object.getPrototypeOf,nj=Object.prototype.hasOwnProperty;var M=(r,t,e)=>()=>{if(e)throw e[0];try{return r&&(t=r(r=0)),t}catch(i){throw e=[i],i}};var L=(r,t)=>()=>{try{return t||r((t={exports:{}}).exports,t),t.exports}catch(e){throw t=0,e}},oj=(r,t)=>{for(var e in t)au(r,e,{get:t[e],enumerable:!0})},sj=(r,t,e,i)=>{if(t&&typeof t=="object"||typeof t=="function")for(let n of rj(t))!nj.call(r,n)&&n!==e&&au(r,n,{get:()=>t[n],enumerable:!(i=ej(t,n))||i.enumerable});return r};var V5=(r,t,e)=>(e=r!=null?tj(ij(r)):{},sj(t||!r||!r.__esModule?au(e,"default",{value:r,enumerable:!0}):e,r));var I4,l8,x7=M(()=>{I4=class{constructor(){this.subscribable=new l8(this),this.subscribers=new Set}subscribe(t){return this.subscribers.add(t),()=>this.unsubscribe(t)}unsubscribe(t){this.subscribers.delete(t)}clear(){this.subscribers.clear()}notifySubscribers(t){return[...this.subscribers].map(e=>e(t))}},l8=class{constructor(t){this.dispatcher=t}subscribe(t){return this.dispatcher.subscribe(t)}unsubscribe(t){this.dispatcher.unsubscribe(t)}}});var a9,sy=M(()=>{x7();a9=class extends I4{async dispatch(t){await Promise.all(this.notifySubscribers(t))}}});var dt,ay=M(()=>{x7();dt=class extends I4{dispatch(t){this.notifySubscribers(t)}}});var l9,ly=M(()=>{x7();l9=class extends I4{constructor(){super(...arguments),this.value=!1}raise(){this.value||(this.value=!0,this.notifySubscribers())}reset(){this.value=!1}isRaised(){return this.value}subscribe(t){let e=super.subscribe(t);return this.value&&t(),e}}});var G2,lu,Qy=M(()=>{x7();G2=class extends I4{get current(){return this.value}set current(t){this.value=t,this.notifySubscribers(t)}constructor(t){super(),this.value=t,this.subscribable=new lu(this)}subscribe(t,e=!0){let i=super.subscribe(t);return e&&t(this.value),i}},lu=class extends l8{get current(){return this.dispatcher.current}subscribe(t,e=!0){return this.dispatcher.subscribe(t,e)}}});var ie=M(()=>{sy();ay();x7();ly();Qy()});var E2,j4=M(()=>{ie();E2=class{get onChanged(){return this.value.subscribable}get onDisabled(){return this.disabled.subscribable}constructor(t,e){this.name=t,this.initial=e,this.type=void 0,this.spacing=!1,this.description="",this.disabled=new G2(!1),this.value=new G2(e)}get(){return this.value.current}set(t){this.value.current=this.parse(t)}parse(t){return t}serialize(){return this.value.current}clone(){return new this.constructor(this.name,this.get())}disable(t=!0){return this.disabled.current=t,this}space(t=!0){return this.spacing=t,this}describe(t){return this.description=t,this}}});var Qu,qe,Ty=M(()=>{ie();j4();Qu=class extends E2{get onFieldsChanged(){return this.event.subscribable}constructor(t,e){let i=new Map(Object.entries(e));super(t,Object.fromEntries(Array.from(i,([n,o])=>[n,o.get()]))),this.type=Object,this.ignoreChange=!1,this.customFields={},this.handleChange=()=>{this.ignoreChange||(this.value.current={...this.transform("get"),...this.customFields})},this.event=new G2([...i.values()]),this.fields=i;for(let[n,o]of this.fields)Object.defineProperty(this,n,{value:o}),o.onChanged.subscribe(this.handleChange)}set(t){this.ignoreChange=!0;for(let[e,i]of Object.entries(t)){let n=this.fields.get(e);n?n.set(i):this.customFields[e]=i}this.ignoreChange=!1,this.handleChange()}serialize(){return{...this.transform("serialize"),...this.customFields}}clone(){let t=new this.constructor(this.name,this.transform("clone"));return t.set(structuredClone(this.customFields)),t}transform(t){return Object.fromEntries(Array.from(this.fields,([i,n])=>[i,n[t]()]))}},qe=Qu});var nr,uy=M(()=>{j4();nr=class extends E2{constructor(){super(...arguments),this.type=Boolean}parse(t){return!!t}}});var C5,Tu=M(()=>{C5=class extends Error{constructor(t,e){typeof t=="string"?(super(t),this.remarks=e):(super(t.message),this.remarks=t.remarks,this.object=t.object,this.durationMs=t.durationMs,this.inspect=t.inspect)}}});var cy=M(()=>{});var L7,hy=M(()=>{L7=class{constructor(){this.resolveCurrent=null,this.current=null}async acquire(){for(;this.current;)await this.current;this.current=new Promise(t=>{this.resolveCurrent=t})}release(){this.current=null,this.resolveCurrent?.(),this.resolveCurrent=null}}});function _5(){let r=Q9.at(-1);if(!r)throw new Error("The scene is not available in the current context.");return r}function fy(r){Q9.push(r)}function dy(r){if(Q9.pop()!==r)throw new Error("startScene/endScene were called out of order.")}function v1(){return Q9.at(-1)?.logger??console}var Q9,T9=M(()=>{Q9=[]});function qt(){let r=uu.at(-1);if(!r)throw new C5("The thread is not available in the current context.",`<p><code>useThread()</code> can only be called from within generator functions.
