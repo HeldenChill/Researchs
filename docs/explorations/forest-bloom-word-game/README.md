@@ -17,6 +17,7 @@ Design: `.cursor/plans/design/2026-12-16-forest-bloom-word-game.md`. Plan: `.cur
 | 07-sim-results.md | Phase 2 simulator: 20-seed sweeps, natural Vitality curve, knobs, findings | waiting on owner (FBG-13) |
 | 08-breeding-modes.md | Breeding experiment: hand, graft, sprout, grove, bank compared | waiting on owner |
 | 11-multi-placement-baseline.md | Multi-placement economy baseline: 5 bots vs old single-placement loop | waiting on owner |
+| 12-vocabulary-grammar.md | Vocabulary authority: one sentence shape, 23 words, world and player sentences, laws L1 to L12 | waiting on owner |
 | ForestBloom-Word-Game-Explainer.html | Animated explainer of the whole game and the breeding modes (source `prototypes/forestbloom-explainer`) | built |
 
 ## Phase 1 result

@@ -1,3 +1,5 @@
+> Superseded for vocabulary by [12-vocabulary-grammar.md](12-vocabulary-grammar.md) (2026-12-17). Kept for history.
+
 # 02. Basis word set
 
 Plan Task 2. Words are earned by the six approved trees (FBG-8). Start empty; a word enters only if a tree cannot be written without it and it passes all three tests:

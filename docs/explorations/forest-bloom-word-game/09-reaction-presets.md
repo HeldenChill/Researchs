@@ -1,3 +1,5 @@
+> Superseded for vocabulary by [12-vocabulary-grammar.md](12-vocabulary-grammar.md) (2026-12-17). Kept for history.
+
 # 09: Reaction presets proposal (plan Task 5, OWNER GATE)
 
 Status: **proposal, awaiting owner approval.** Design: `.cursor/plans/design/2026-12-17-forest-bloom-tree-triggers.md` (T1 to T9). Engine: `chainMode: 'waves'`. All numbers below come from running the wave engine (branch `feat/forestbloom-triggers`), not from mental arithmetic.

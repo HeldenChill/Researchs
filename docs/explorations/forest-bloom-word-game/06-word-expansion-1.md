@@ -1,3 +1,5 @@
+> Superseded for vocabulary by [12-vocabulary-grammar.md](12-vocabulary-grammar.md) (2026-12-17). Kept for history.
+
 # 06. Word expansion 1: predator, rhythm, soil
 
 FBG-11 allows new words when they create a new combo or a new balance tool. Same method as 01 and 02: tree intents first, then the words they earn, then the three tests. Owner picked the starting set: predator pair, one rhythm word, soil.
