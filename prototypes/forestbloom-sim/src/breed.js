@@ -7,6 +7,8 @@ export const MUTATION_LISTS = {
   pick: [1, 2, 'all'],
   add: [5, 10, 20],
   boost: [0.5, 1],
+  breedAge: [1, 2, 3, 4, 5, 6],
+  breedCooldown: [2, 3, 4, 5],
 };
 
 const reachKey = (r) => (r.roots ? 'roots' : `range ${r.range}`);
@@ -25,6 +27,8 @@ export function mutate(genome, rng) {
   const g = structuredClone(genome);
   const r = g.rules[0];
   const parts = ['tags', 'lifespan', 'reach'];
+  if (typeof g.breedAge === 'number') parts.push('breedAge');
+  if (typeof g.breedCooldown === 'number') parts.push('breedCooldown');
   if (r.when.every) parts.push('every');
   if (typeof r.pick === 'number' || r.pick === 'all') parts.push('pick');
   r.do.forEach((s, i) => {
@@ -36,6 +40,7 @@ export function mutate(genome, rng) {
   else if (part === 'lifespan') g.lifespan = step(MUTATION_LISTS.lifespan, g.lifespan, rng);
   else if (part === 'every') r.when.every = step(MUTATION_LISTS.every, r.when.every, rng);
   else if (part === 'reach') r.reach = reachOf(step(MUTATION_LISTS.reach, reachKey(r.reach), rng));
+  else if (part === 'breedAge' || part === 'breedCooldown') g[part] = step(MUTATION_LISTS[part], g[part], rng);
   else if (part === 'pick') r.pick = step(MUTATION_LISTS.pick, r.pick, rng);
   else {
     const [kind, i] = part.split(':');
@@ -60,6 +65,8 @@ export function breed(a, b, rng, cfg) {
   rule.do = doSteps;
   const gen = Math.max(a.lineage?.gen ?? 0, b.lineage?.gen ?? 0) + 1;
   let child = { name: '', tags: [...coin().tags], lifespan: coin().lifespan, rules: [rule], lineage: { parents: [a.name, b.name], gen } };
+  child.breedAge = coin().breedAge ?? Math.max(1, Math.round(child.lifespan / 2));
+  child.breedCooldown = coin().breedCooldown ?? 3;
   if (rng.next() < cfg.mutationChance) child = mutate(child, rng);
   child.name = `${a.name} x ${b.name} g${gen}`;
   return child;
