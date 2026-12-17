@@ -159,7 +159,7 @@ footer { margin-top: 60px; font-size: .9rem; color: var(--muted); }
     <li style="--c: var(--broadleaf)"><b>Oak</b>, feeder. Every 2 seasons, adds 10 for each broadleaf tree next to it. Lives 12 seasons.</li>
     <li style="--c: var(--broadleaf)"><b>Birch</b>, multiplier. Always boosts its neighbours by ×0.5. Lives only 4.</li>
     <li style="--c: var(--broadleaf)"><b>Aspen</b>, relay. Every 3 seasons, wakes every tree joined to it by roots.</li>
-    <li style="--c: var(--flowering)"><b>Linden</b>, pollinator. Every 2 seasons, pairs with a flowering tree within 2 and makes a child.</li>
+    <li style="--c: var(--flowering)"><b>Linden</b>, pollinator. Every 2 seasons, forces its oldest neighbour to breed, even when it is not ready. Both lose 1 season of life.</li>
     <li style="--c: var(--flowering)"><b>Rowan</b>, decomposer. Every season, clears snags next to it, +20 each.</li>
     <li style="--c: var(--broadleaf)"><b>Willow</b>, shaper. Always makes its neighbours fire one season sooner.</li>
     <li style="--c: var(--broadleaf)"><b>Strangler Fig</b>, predator. Every 2 seasons, kills a broadleaf neighbour and scores 10 × its age.</li>
@@ -193,11 +193,26 @@ footer { margin-top: 60px; font-size: .9rem; color: var(--muted); }
 
 <section id="breeding" aria-labelledby="h-breeding">
   <h2 id="h-breeding">How a child is made</h2>
-  <p>Breeding uses no new verb: a Linden's rule is <span class="w change">change: create child</span>. The child has six parts. A coin picks which parent gives each whole part. If the parts do not fit (a boost with a timer, say), the child takes the timing of the parent its action came from. One time in ten a mutation moves a part one step, for example range 2 to range 3. It never invents a word.</p>
+  <p>Breeding uses no new verb. Any two neighbours can breed (see below), and Linden's <span class="w change">change: create child</span> forces it. The child has six parts. A coin picks which parent gives each whole part. If the parts do not fit (a boost with a timer, say), the child takes the timing of the parent its action came from. One time in ten a mutation moves a part one step, for example range 2 to range 3. It never invents a word.</p>
   <figure class="mc" data-scene="child" data-label="Linden and Rowan's parts side by side; a coin moves each part into the child; a check and a mutation follow.">
     <div class="mc-canvas"></div>
     <div class="mc-bar"><button type="button" data-play>Play</button><input type="range" min="0" value="0" data-scrub aria-label="Scrub the child animation"></div>
     <figcaption>The first child of the hand-played game: a Rowan-like tree with Linden's timing and reach.</figcaption>
+  </figure>
+</section>
+
+<section id="who" aria-labelledby="h-who">
+  <h2 id="h-who">Who can breed (FBG-14)</h2>
+  <p><b>The problem:</b> only Linden had <span class="w change">create child</span>, and its partner had to be flowering, so only Linden and Rowan ever bred. Seven of nine trees never passed on a part. <b>The fix:</b> breeding is a board rule. Two words go into every tree: <span class="w new">breedAge</span> and <span class="w new">breedCooldown</span>. Children inherit both, and both can mutate.</p>
+  <ul>
+    <li>Two trees next to each other breed at season end when <b>both</b> are older than their own breedAge (Birch 2, Willow 3, Aspen, Linden and Alder 4, Rowan and Fig 5, Oak and Yew 6).</li>
+    <li>After breeding, both rest for breedCooldown seasons (3). A tree breeds at most once a season; the oldest pair goes first.</li>
+    <li>Linden forces a breed with its oldest neighbour, ready or not. Both trees lose 1 season of life.</li>
+  </ul>
+  <figure class="mc" data-scene="board" data-label="Only Linden and Rowan bred before; now two Oaks breed once both pass age 6, then rest 3 seasons; Linden forces a young Birch to breed and both lose a season of life.">
+    <div class="mc-canvas"></div>
+    <div class="mc-bar"><button type="button" data-play>Play</button><input type="range" min="0" value="0" data-scrub aria-label="Scrub the who-can-breed animation"></div>
+    <figcaption>The rest after breeding is what stops a crowded forest from breeding every season.</figcaption>
   </figure>
 </section>
 
@@ -237,6 +252,20 @@ footer { margin-top: 60px; font-size: .9rem; color: var(--muted); }
     </tbody>
   </table>
   </div>
+  <div class="scroll">
+  <table>
+    <caption class="muted" style="text-align:left; padding-bottom:8px">After FBG-14 (any neighbours breed, rest 3 seasons). Only 4 games each, so read this as a direction. Median = mean of the middle two.</caption>
+    <thead><tr><th scope="col">Mode</th><th scope="col">Year 20</th><th scope="col">Worst / best</th><th scope="col">Births</th><th scope="col">Births before</th><th scope="col">Trees at end</th></tr></thead>
+    <tbody>
+      <tr><td>Hand</td><td class="n">~47,500</td><td class="n">2,285 / 201,098</td><td class="n">14 to 56</td><td class="n">22</td><td class="n">1 to 9</td></tr>
+      <tr><td>Graft</td><td class="n">~25,900</td><td class="n">12,379 / 44,470</td><td class="n">29 to 45</td><td class="n">25</td><td class="n">1 to 9</td></tr>
+      <tr><td>Sprout</td><td class="n">~34,500</td><td class="n">27,803 / 67,223</td><td class="n">67 to 228</td><td class="n">81</td><td class="n">11 to 15</td></tr>
+      <tr><td>Grove</td><td class="n">~75,000</td><td class="n">18,503 / 180,756</td><td class="n">51 to 118</td><td class="n">22</td><td class="n">7 to 13</td></tr>
+      <tr><td>Bank</td><td class="n">~44,000</td><td class="n">24,401 / 70,884</td><td class="n">32 to 42</td><td class="n">10</td><td class="n">3 to 8</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Hand, graft and bank stay under one birth a season: no flood. Sprout and grove still climb, because children on the board breed in turn. Grove gains the most, since more births make more 2 × 2 fusions. Sprout may need its own limit.</p>
 </section>
 
 <section id="found" aria-labelledby="h-found">

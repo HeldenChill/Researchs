@@ -3,9 +3,10 @@ import season from './scenes/season';
 import sentence from './scenes/sentence';
 import kill from './scenes/kill';
 import child from './scenes/child';
+import boardBreed from './scenes/board';
 import * as modes from './scenes/modes';
 
-const SCENES: Record<string, any> = { season, sentence, kill, child };
+const SCENES: Record<string, any> = { season, sentence, kill, child, board: boardBreed };
 document.querySelectorAll<HTMLElement>('figure.mc[data-scene]').forEach((f) => mountScene(f, SCENES[f.dataset.scene!], 'scene-' + f.dataset.scene));
 
 // Breeding modes: one host, tabs swap the scene and the text beside it.
