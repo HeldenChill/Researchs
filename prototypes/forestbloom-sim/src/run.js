@@ -43,6 +43,6 @@ export function runGame(seed, cfg = CONFIG, agent = greedyAgent) {
   return { seed, vitalityByYear, yearsPassed, won: yearsPassed === cfg.years, births: s.stats.births,
     distinctTypes: s.stats.bornKinds.size, topLine, topLineShare: s.trees.length ? topCount / s.trees.length : 0,
     blightSnags: s.stats.blightSnags, maxChain: s.stats.maxChain,
-    groves: s.stats.groves ?? 0, seeds: s.seeds, maxLevel: Math.max(0, ...s.trees.map((t) => t.level ?? 0)), treesAtEnd: s.trees.length,
+    groves: s.stats.groves ?? 0, seeds: s.seeds, maxLevel: Math.max(0, ...s.trees.map((t) => t.level ?? 0)), treesAtEnd: s.trees.length, snagsAtEnd: [...s.cells.values()].filter((c) => c.snag).length,
     gainPlayer: s.stats.gainPlayer, gainAuto: s.stats.gainAuto, fizzles: s.stats.fizzles, waveCapHits: s.stats.waveCapHits, maxWaves: s.stats.maxWaves, finalVitality: s.vitality };
 }

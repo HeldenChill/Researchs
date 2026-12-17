@@ -51,6 +51,12 @@ export function ageAndBlight(state) {
     state.stats.blightSnags++;
   }
   state.trees = state.trees.filter((t) => t.alive);
+  // Snag rot (2026-12-17 test): a snag disappears after cfg.snagRot seasons. Off (Infinity) by default. No event emitted.
+  if (Number.isFinite(state.cfg.snagRot)) for (const c of state.cells.values()) {
+    if (!c.snag) continue;
+    c.snag.age = (c.snag.age ?? 0) + 1;
+    if (c.snag.age >= state.cfg.snagRot) c.snag = null;
+  }
   return deaths;
 }
 

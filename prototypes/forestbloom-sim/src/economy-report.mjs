@@ -7,18 +7,24 @@ import { greedyAgent } from './agent.js';
 import { CONFIG } from './config.js';
 
 const SEEDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+// CLI: --snagRot N (default off), --no-old (skip the slow old single loop).
+const arg = (name) => { const i = process.argv.indexOf(name); return i < 0 ? undefined : process.argv[i + 1]; };
+const snagRot = arg('--snagRot') ? Number(arg('--snagRot')) : Infinity;
+const withOld = !process.argv.includes('--no-old');
+const ECO = { ...ECONOMY_CFG, snagRot };
 const LIMIT_MS = 120000;
 const median = (xs) => { const s = [...xs].sort((a, b) => a - b); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const r1 = (x) => Math.round(x * 10) / 10;
 
 const rows = [];
 const runners = [
-  ...Object.entries(BOTS).map(([name, bot]) => [name, (seed) => runEconomyGame(seed, ECONOMY_CFG, bot)]),
-  ['old single', (seed) => {
-    const r = runGame(seed, { ...CONFIG, chainMode: 'waves', presetSet: 'reaction' }, greedyAgent);
+  ...Object.entries(BOTS).map(([name, bot]) => [name, (seed) => runEconomyGame(seed, ECO, bot)]),
+  ...(withOld ? [['old single', (seed) => {
+    const r = runGame(seed, { ...CONFIG, chainMode: 'waves', presetSet: 'reaction', snagRot }, greedyAgent);
     return { ...r, placements: null, extraPlacements: 0, hybridsPlanted: null, converted: 0, storeEnd: null, storeMax: null, boardFill: r.treesAtEnd / 144 };
-  }],
+  }]] : []),
 ];
+console.log(`snagRot: ${snagRot}`);
 for (const [name, run] of runners) {
   const results = [];
   const t0 = Date.now();
@@ -32,11 +38,11 @@ for (const [name, run] of runners) {
   const v = results.map((r) => r.finalVitality);
   const share = median(results.map((r) => (r.gainPlayer + r.gainAuto ? r.gainPlayer / (r.gainPlayer + r.gainAuto) : 0)));
   rows.push([name, med('finalVitality'), r1(Math.min(...v)), r1(Math.max(...v)), med('placements'), med('extraPlacements'), med('births'),
-    med('hybridsPlanted'), med('converted'), med('storeEnd'), med('storeMax'), med('treesAtEnd'), r1(median(results.map((r) => r.boardFill)) * 100) + '%', r1(share * 100) + '%',
+    med('hybridsPlanted'), med('converted'), med('storeEnd'), med('storeMax'), med('treesAtEnd'), med('snagsAtEnd'), r1(median(results.map((r) => r.boardFill)) * 100) + '%', r1(share * 100) + '%',
     med('maxWaves'), med('waveCapHits'), `${Math.round((Date.now() - t0) / 1000)} s, ${results.length} seeds${stopped ? ', ' + stopped : ''}`]);
   console.error(`done ${name}`);
 }
 const head = ['bot', 'final V (median)', 'min V', 'max V', 'placements', 'extras', 'births', 'hybrids planted', 'converted', 'store end', 'store max',
-  'trees', 'board fill', 'player gain share', 'max waves', 'wave cap hits', 'time'];
+  'trees', 'snags', 'board fill', 'player gain share', 'max waves', 'wave cap hits', 'time'];
 console.log(`| ${head.join(' | ')} |\n|${head.map(() => '---').join('|')}|`);
 for (const r of rows) console.log(`| ${r.join(' | ')} |`);

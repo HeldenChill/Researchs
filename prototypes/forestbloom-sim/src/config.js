@@ -9,4 +9,6 @@ export const CONFIG = {
   breedMode: 'hand', drawMode: 'fresh', graftBonus: 0.5, sproutMature: 2, groveLevels: 3, hazelTimes: 0.2,
   // Multi-placement economy (design 2026-12-17): single = runSeason, multi = src/economy.js. Yield per converted seed.
   seasonMode: 'single', energyYield: 1,
+  // Snag rot: seasons a snag lasts before it clears by itself. Infinity = off.
+  snagRot: Infinity,
 };

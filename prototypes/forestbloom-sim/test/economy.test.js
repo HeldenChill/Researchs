@@ -82,3 +82,19 @@ test('store item used once', () => {
   assert.equal(s.stats.hybridsPlanted, 1);
   assert.equal(play(s, { from: 'store', id: 1, x: 6, y: 6 }).reason, 'no such card');
 });
+
+test('snag rots after snagRot seasons', () => {
+  const s = makeState(1, { ...CONFIG, chainMode: 'waves', presetSet: 'reaction', seasonMode: 'multi', snagRot: 2 });
+  s.cells.get('4,4').snag = { tags: ['deadwood'], blight: false };
+  endSeason(s);
+  assert.ok(s.cells.get('4,4').snag); // 1 season old
+  endSeason(s);
+  assert.equal(s.cells.get('4,4').snag, null); // 2 seasons: gone, cell plantable
+});
+test('snagRot off by default: snag stays', () => {
+  const s = multi();
+  s.cells.get('4,4').snag = { tags: ['deadwood'], blight: false };
+  for (let i = 0; i < 20; i++) endSeason(s);
+  assert.ok(s.cells.get('4,4').snag);
+  assert.equal(s.cells.get('4,4').snag.age, undefined);
+});

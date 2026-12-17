@@ -19,6 +19,6 @@ export function runEconomyGame(seed, cfg, bot) {
   const st = s.stats;
   return { seed, finalVitality: s.vitality, vitalityByYear, placements: st.placements, extraPlacements: st.extraPlacements,
     births: st.births, hybridsPlanted: st.hybridsPlanted, poolPlanted: st.poolPlanted, converted: st.converted,
-    storeEnd: s.store.length, storeMax: st.storeMax, treesAtEnd: s.trees.length, boardFill: s.trees.length / s.cells.size,
+    storeEnd: s.store.length, storeMax: st.storeMax, treesAtEnd: s.trees.length, snagsAtEnd: [...s.cells.values()].filter((c) => c.snag).length, boardFill: s.trees.length / s.cells.size,
     gainPlayer: st.gainPlayer, gainAuto: st.gainAuto, maxWaves: st.maxWaves, waveCapHits: st.waveCapHits };
 }
