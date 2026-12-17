@@ -9,7 +9,10 @@ export const MUTATION_LISTS = {
   boost: [0.5, 1],
   breedAge: [1, 2, 3, 4, 5, 6],
   breedCooldown: [2, 3, 4, 5],
+  on: ['neighbor planted', 'activate', 'death', 'birth', 'remove'],
 };
+
+export const TRIGGERS = MUTATION_LISTS.on;
 
 const reachKey = (r) => (r.roots ? 'roots' : `range ${r.range}`);
 const reachOf = (k) => (k === 'roots' ? { roots: true } : { range: Number(k.split(' ')[1]) });
@@ -30,6 +33,7 @@ export function mutate(genome, rng) {
   if (typeof g.breedAge === 'number') parts.push('breedAge');
   if (typeof g.breedCooldown === 'number') parts.push('breedCooldown');
   if (r.when.every) parts.push('every');
+  if (r.when.on) parts.push('on');
   if (typeof r.pick === 'number' || r.pick === 'all') parts.push('pick');
   r.do.forEach((s, i) => {
     if (s.verb === 'add' && typeof s.amount === 'number' && s.to !== 'soil') parts.push(`add:${i}`);
@@ -38,6 +42,7 @@ export function mutate(genome, rng) {
   const part = rng.pick(parts);
   if (part === 'tags') g.tags = [...new Set(g.tags.map((t) => step(MUTATION_LISTS.tags, t, rng)))];
   else if (part === 'lifespan') g.lifespan = step(MUTATION_LISTS.lifespan, g.lifespan, rng);
+  else if (part === 'on') r.when.on = step(MUTATION_LISTS.on, r.when.on, rng);
   else if (part === 'every') r.when.every = step(MUTATION_LISTS.every, r.when.every, rng);
   else if (part === 'reach') r.reach = reachOf(step(MUTATION_LISTS.reach, reachKey(r.reach), rng));
   else if (part === 'breedAge' || part === 'breedCooldown') g[part] = step(MUTATION_LISTS[part], g[part], rng);
