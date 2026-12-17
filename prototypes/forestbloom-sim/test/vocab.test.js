@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { WORDS, validateSentence, genomeToSentences } from '../src/vocab.js';
+import { WORDS, validateSentence, genomeToSentences, WORLD_SENTENCES, PLAYER_SENTENCES, LAWS } from '../src/vocab.js';
 import { PRESETS, REACTION_PRESETS, HAZEL } from '../src/presets.js';
 import { breed } from '../src/breed.js';
 import { makeRng } from '../src/rng.js';
@@ -70,4 +70,46 @@ test('every bred child validates', () => {
     const c = breed(a, b, rng, { ...CONFIG, mutationChance: 1 });
     for (const s of genomeToSentences(c)) assert.deepEqual(validateSentence(s).errors, [], JSON.stringify(c.rules));
   }
+});
+
+// Task 4: world and player sentences as data
+test('13 world, 3 player, 12 laws, all valid', () => {
+  assert.deepEqual(WORLD_SENTENCES.map((s) => s.id), Array.from({ length: 13 }, (_, i) => `W${i + 1}`));
+  assert.deepEqual(PLAYER_SENTENCES.map((s) => s.id), ['P1', 'P2', 'P3']);
+  assert.equal(LAWS.length, 12);
+  for (const s of [...WORLD_SENTENCES, ...PLAYER_SENTENCES]) assert.deepEqual(validateSentence(s).errors, [], s.id);
+});
+test('only W4 uses then', () => {
+  assert.deepEqual(WORLD_SENTENCES.filter((s) => s.then).map((s) => s.id), ['W4']);
+});
+test('lifespan cost only in W7', () => {
+  const trees = REACTION_PRESETS.flatMap(genomeToSentences).map((s) => ({ ...s, id: 'tree' }));
+  const all = [...WORLD_SENTENCES, ...PLAYER_SENTENCES, ...trees];
+  const hits = all.filter((s) => s.do.some((d) => d.to === 'lifespan')).map((s) => s.id);
+  assert.deepEqual(hits, ['W7']);
+});
+test('every sentence names the code it replaces', () => {
+  for (const s of [...WORLD_SENTENCES, ...PLAYER_SENTENCES]) assert.match(s.replaces, /src\/\w+\.js/, s.id);
+});
+test('every word is used by at least one sentence', () => {
+  const all = [...WORLD_SENTENCES, ...PLAYER_SENTENCES, ...REACTION_PRESETS.flatMap(genomeToSentences)];
+  const steps = all.flatMap((s) => s.do);
+  const reaches = all.flatMap((s) => [s.reach, s.then?.reach].filter(Boolean));
+  const isRead = (a) => a && typeof a === 'object' && !Array.isArray(a) && 'read' in a;
+  const used = {
+    'FBW-6': all.some((s) => 'every' in s.when), 'FBW-7': all.some((s) => s.when.always),
+    'FBW-18': all.some((s) => 'on' in s.when), 'FBW-19': all.some((s) => s.condition?.length),
+    'FBW-8': reaches.some((r) => 'range' in r), 'FBW-9': reaches.some((r) => r.roots),
+    'FBW-20': reaches.some((r) => r.in), 'FBW-21': reaches.some((r) => r.event),
+    'FBW-22': all.some((s) => s.kind), 'FBW-10': all.some((s) => s.filter || s.then?.filter),
+    'FBW-11': all.some((s) => s.select),
+    'FBW-1': steps.some((d) => d.verb === 'add'), 'FBW-2': steps.some((d) => d.verb === 'boost'),
+    'FBW-3': steps.some((d) => d.verb === 'change'), 'FBW-13': steps.some((d) => d.op === 'remove'),
+    'FBW-12': steps.some((d) => d.op === 'create child'), 'FBW-23': steps.some((d) => d.op === 'create copy'),
+    'FBW-4': steps.some((d) => d.verb === 'activate'), 'FBW-5': steps.some((d) => d.verb === 'modify'),
+    'FBW-14': steps.some((d) => d.what === 'timer'), 'FBW-24': steps.some((d) => d.what === 'tags'),
+    'FBW-15': steps.some((d) => isRead(d.amount)) || all.some((s) => s.condition?.some((c) => isRead(c.reaches))),
+    'FBW-17': steps.some((d) => d.to),
+  };
+  assert.deepEqual(WORDS.filter((w) => !used[w.id]).map((w) => w.id), []);
 });

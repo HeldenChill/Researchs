@@ -108,7 +108,8 @@ function checkSelect(s, errors) {
 }
 
 function checkStep(d, errors) {
-  keysOnly(d, ['verb', 'op', 'what', 'amount', 'to'], 'DO', errors);
+  keysOnly(d, ['verb', 'op', 'what', 'amount', 'to', 'condition'], 'DO', errors);
+  if (d.condition !== undefined) checkCondition(d.condition, errors);
   if (!VERBS.includes(d.verb)) { errors.push(`DO: unknown verb "${d.verb}"`); return; }
   if (d.verb === 'change' ? !CHANGE_OPS.includes(d.op) : d.op !== undefined) errors.push(`DO: change needs op ${CHANGE_OPS.join(', ')}; got "${d.op}"`);
   if (d.verb === 'modify' ? !MODIFY_WHAT.includes(d.what) : d.what !== undefined) errors.push(`DO: modify needs what ${MODIFY_WHAT.join(', ')}; got "${d.what}"`);
@@ -190,3 +191,75 @@ export function ruleToSentence(rule) {
 }
 
 export const genomeToSentences = (genome) => (genome.rules ?? []).map(ruleToSentence);
+
+// ---- World and player sentences (doc 12 section 4), data only: the engine still runs its own code ----
+const r = (read, extra = {}) => ({ read, ...extra });
+const ALL_TREES = { reach: { in: ['board'] }, kind: 'trees' };
+
+export const WORLD_SENTENCES = [
+  { id: 'W1', actor: 'world', when: { every: 1 }, ...ALL_TREES, do: [{ verb: 'add', amount: 1, to: 'age' }],
+    replaces: 'tree age++ in ageAndBlight, src/season.js' },
+  { id: 'W2', actor: 'world', when: { every: 1 }, condition: [{ of: 'target', counter: 'age', reaches: r('target.lifespan', { times: 'lifeScale' }) }],
+    ...ALL_TREES, do: [{ verb: 'change', op: 'remove' }], replaces: 'lifespan death in ageAndBlight, src/season.js' },
+  { id: 'W3', actor: 'world', when: { on: 'death' }, condition: [{ of: 'target', counter: 'age', reaches: r('target.lifespan', { plus: -2 }), not: true }],
+    reach: { event: true }, kind: 'snags', do: [{ verb: 'modify', what: 'tags', amount: ['blight', 'mine'] }],
+    replaces: 'clean or blight snag in killTree, src/season.js' },
+  { id: 'W4', actor: 'world', when: { every: 1 }, reach: { in: ['board'] }, kind: 'snags', filter: { tags: ['blight'] },
+    then: { reach: { range: 1 }, kind: 'trees', filter: { tags: ['mine'] } },
+    do: [{ verb: 'change', op: 'remove' }, { verb: 'modify', what: 'tags', amount: ['blight', 'mine'] }],
+    replaces: 'blight spread in ageAndBlight, src/season.js (O1 two-reach form)' },
+  { id: 'W5', actor: 'world', when: { always: true }, ...ALL_TREES, do: [{ verb: 'boost', amount: r('cell.soil', { times: 'soilBonus' }) }],
+    replaces: 'soil term in multiplier, src/rules.js' },
+  { id: 'W6', actor: 'world', when: { every: 1 },
+    condition: [{ of: 'self', counter: 'age', reaches: r('self.breedAge') }, { of: 'self', counter: 'cooldown', reaches: 1, not: true }],
+    ...ALL_TREES, select: { pick: 1, by: 'oldest' },
+    do: [{ verb: 'change', op: 'create child', to: 'store' }, { verb: 'add', amount: r('self.breedCooldown'), to: 'cooldown' }],
+    replaces: 'boardBreed, src/boardbreed.js (pair order is law L11, O3)' },
+  { id: 'W7', actor: 'world', when: { on: 'birth' }, reach: { event: true }, kind: 'trees', onlyFrom: 'tree sentence',
+    do: [{ verb: 'add', amount: -1, to: 'lifespan' }, { verb: 'add', amount: r('target.breedCooldown'), to: 'cooldown' }],
+    replaces: 'forced breed cost in fire, src/rules.js and startCooldown, src/boardbreed.js (O2: tree-sentence births only)' },
+  { id: 'W8', actor: 'world', when: { every: 1 }, ...ALL_TREES, do: [{ verb: 'add', amount: -1, to: 'cooldown' }],
+    replaces: 'cooldown tick in boardBreed, src/boardbreed.js' },
+  { id: 'W9', actor: 'world', when: { every: 1 }, reach: { in: ['store'] }, kind: 'cards', do: [{ verb: 'add', amount: 1, to: 'age' }],
+    replaces: 'seed availability in availableSeeds, src/economy.js' },
+  { id: 'W10', actor: 'world', when: { every: 1 }, reach: { in: ['hand'] }, kind: 'cards', do: [{ verb: 'change', op: 'remove' }],
+    replaces: 'hand discard in startSeason, src/economy.js' },
+  { id: 'W11', actor: 'world', when: { every: 1 }, reach: { in: ['pool'] }, kind: 'cards', select: { pick: 'handSize', by: 'random' },
+    do: [{ verb: 'change', op: 'create copy', to: 'hand' }], replaces: 'fresh hand in startSeason, src/economy.js' },
+  { id: 'W12', actor: 'world', when: { every: 1 }, reach: { range: 0 },
+    do: [{ verb: 'add', amount: r('self.energy', { times: -1 }), to: 'energy' }, { verb: 'add', amount: r('self.placements', { times: -1 }), to: 'placements' }],
+    replaces: 'season resets in startSeason, src/economy.js' },
+  { id: 'W13', actor: 'world', when: { every: 1 }, reach: { in: ['board'] }, kind: 'snags',
+    do: [{ verb: 'add', amount: 1, to: 'age' }, { verb: 'change', op: 'remove', condition: [{ of: 'target', counter: 'age', reaches: r('snagRot') }] }],
+    replaces: 'snag rot in ageAndBlight, src/season.js (off when snagRot is Infinity)' },
+];
+
+export const PLAYER_SENTENCES = [
+  { id: 'P1', name: 'plant', actor: 'player', when: { on: 'choose' },
+    condition: [{ of: 'self', counter: 'energy', reaches: r('self.placements') }],
+    reach: { in: ['hand', 'store'] }, kind: 'cards', select: { pick: 1, by: 'player' },
+    do: [{ verb: 'change', op: 'create copy', to: 'board' }, { verb: 'change', op: 'remove' },
+         { verb: 'add', amount: r('self.placements', { times: -1 }), to: 'energy' }, { verb: 'add', amount: 1, to: 'placements' }],
+    replaces: 'play, src/economy.js (store cards need age 1: W9 plus availableSeeds)' },
+  { id: 'P2', name: 'sacrifice', actor: 'player', when: { on: 'choose' }, condition: [{ of: 'target', counter: 'age', reaches: 1 }],
+    reach: { in: ['store'] }, kind: 'cards', select: { pick: 1, by: 'player' },
+    do: [{ verb: 'change', op: 'remove' }, { verb: 'add', amount: r('energyYield'), to: 'energy' }],
+    replaces: 'pay list in play, src/economy.js' },
+  { id: 'P3', name: 'end season', actor: 'player', when: { on: 'choose' }, reach: { range: 0 }, do: [],
+    replaces: 'endSeason, src/economy.js (law L1 does the work)' },
+];
+
+export const LAWS = [
+  ['L1', 'Season = play phase (player sentences, each placement a chain) then season end (world and tree every sentences, then deaths, then breeding, then the end chain). Player choosing P3 starts season end.'],
+  ['L2', 'Chains resolve in waves: collect all fires against an unchanged board, then apply.'],
+  ['L3', 'Apply order inside a wave: add, boost, modify, activate, create child, remove (helpful first, removal last).'],
+  ['L4', 'Locked targets: a step whose target changed or left during the wave fizzles.'],
+  ['L5', 'Once per event: a listener answers each (event type, source, affected) once per chain scope. Scope = one placement chain, or the season-end run (E1).'],
+  ['L6', 'A tree never hears its own planted.'],
+  ['L7', 'Wave cap 200 per chain.'],
+  ['L8', 'Multiplier = 1 + boosts + soil term; it scales only add to Vitality.'],
+  ['L9', 'every N countdown clamps to the current N; minimum N is 1.'],
+  ['L10', 'create child mixing: each slot from one parent, repair for aura verbs, one-step mutation with mutationChance.'],
+  ['L11', 'Breeding pairs per season: each tree at most once; pairs ordered by age sum, then lower order.'],
+  ['L12', 'A rejected player sentence changes nothing.'],
+].map(([id, text]) => ({ id, text }));
