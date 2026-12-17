@@ -10,12 +10,23 @@ export const MUTATION_LISTS = {
   breedAge: [1, 2, 3, 4, 5, 6],
   breedCooldown: [2, 3, 4, 5],
   on: ['neighbor planted', 'activate', 'death', 'birth', 'remove'],
+  shape: ['square', 'cross', 'diagonal'],
 };
 
 export const TRIGGERS = MUTATION_LISTS.on;
 
-const reachKey = (r) => (r.roots ? 'roots' : `range ${r.range}`);
-const reachOf = (k) => (k === 'roots' ? { roots: true } : { range: Number(k.split(' ')[1]) });
+// Reach mutation steps the range of the first part (or the single range); shape and other parts are kept.
+const first = (r) => (r.parts ? r.parts[0] : r);
+const reachKey = (r) => (r.roots ? 'roots' : `range ${first(r).range}`);
+function reachOf(k, old) {
+  if (k === 'roots') return { roots: true };
+  const range = Number(k.split(' ')[1]);
+  if (old.roots) return { range };
+  const next = structuredClone(old);
+  first(next).range = range;
+  return next;
+}
+const MAX_PARTS = 3;
 
 // One step to a neighbour in the list; at an end, the only neighbour.
 function step(list, value, rng) {
@@ -26,7 +37,7 @@ function step(list, value, rng) {
   return list[i + (rng.next() < 0.5 ? -1 : 1)];
 }
 
-export function mutate(genome, rng) {
+export function mutate(genome, rng, cfg = {}) {
   const g = structuredClone(genome);
   const r = g.rules[0];
   const parts = ['tags', 'lifespan', 'reach'];
@@ -35,6 +46,7 @@ export function mutate(genome, rng) {
   if (r.when.every) parts.push('every');
   if (r.when.on) parts.push('on');
   if (typeof r.pick === 'number' || r.pick === 'all') parts.push('pick');
+  if (cfg.shapeMutation && !r.reach.roots) parts.push('shape', 'parts'); // off: no new parts, same RNG draws
   r.do.forEach((s, i) => {
     if (s.verb === 'add' && typeof s.amount === 'number' && s.to !== 'soil') parts.push(`add:${i}`);
     if (s.verb === 'boost') parts.push(`boost:${i}`);
@@ -44,7 +56,20 @@ export function mutate(genome, rng) {
   else if (part === 'lifespan') g.lifespan = step(MUTATION_LISTS.lifespan, g.lifespan, rng);
   else if (part === 'on') r.when.on = step(MUTATION_LISTS.on, r.when.on, rng);
   else if (part === 'every') r.when.every = step(MUTATION_LISTS.every, r.when.every, rng);
-  else if (part === 'reach') r.reach = reachOf(step(MUTATION_LISTS.reach, reachKey(r.reach), rng));
+  else if (part === 'reach') r.reach = reachOf(step(MUTATION_LISTS.reach, reachKey(r.reach), rng), r.reach);
+  else if (part === 'shape') {
+    const ps = r.reach.parts ?? [r.reach];
+    const q = ps[ps.length > 1 ? Math.floor(rng.next() * ps.length) : 0];
+    q.shape = step(MUTATION_LISTS.shape, q.shape ?? 'square', rng);
+  } else if (part === 'parts') {
+    const ps = r.reach.parts ?? [{ ...r.reach }];
+    if (ps.length < MAX_PARTS && (ps.length === 1 || rng.next() < 0.5)) {
+      const last = ps[ps.length - 1]; // new part: last part with its shape one step on, so it adds cells
+      ps.push({ range: last.range, shape: step(MUTATION_LISTS.shape, last.shape ?? 'square', rng) });
+    }
+    else ps.pop();
+    r.reach = ps.length === 1 ? ps[0] : { parts: ps };
+  }
   else if (part === 'breedAge' || part === 'breedCooldown') g[part] = step(MUTATION_LISTS[part], g[part], rng);
   else if (part === 'pick') r.pick = step(MUTATION_LISTS.pick, r.pick, rng);
   else {
@@ -72,7 +97,7 @@ export function breed(a, b, rng, cfg) {
   let child = { name: '', tags: [...coin().tags], lifespan: coin().lifespan, rules: [rule], lineage: { parents: [a.name, b.name], gen } };
   child.breedAge = coin().breedAge ?? Math.max(1, Math.round(child.lifespan / 2));
   child.breedCooldown = coin().breedCooldown ?? 3;
-  if (rng.next() < cfg.mutationChance) child = mutate(child, rng);
+  if (rng.next() < cfg.mutationChance) child = mutate(child, rng, cfg);
   child.name = `${a.name} x ${b.name} g${gen}`;
   return child;
 }

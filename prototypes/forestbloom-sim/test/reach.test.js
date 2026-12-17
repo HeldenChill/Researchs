@@ -79,3 +79,37 @@ test('shaped tree still hears on its own cell', () => {
   assert.equal(heard(6, 6), 1);
   assert.equal(heard(6, 5), 0);
 });
+
+// Task 3: breeding and shape mutation
+import { breed, MUTATION_LISTS } from '../src/breed.js';
+import { REACTION_PRESETS } from '../src/presets.js';
+import { makeRng } from '../src/rng.js';
+import { createHash } from 'node:crypto';
+
+const children = (n, seed, cfg) => {
+  const rng = makeRng(seed), p = REACTION_PRESETS, out = [];
+  for (let i = 0; i < n; i++) out.push(breed(p[i % p.length], p[(i * 5 + 2) % p.length], rng, { ...CONFIG, mutationChance: 1, ...cfg }));
+  return out;
+};
+test('off: same children as before', () => {
+  assert.equal(CONFIG.shapeMutation, false);
+  // Hash captured on breed.js before the shape change (commit after Task 2), seed 11, 500 children.
+  assert.equal(createHash('sha1').update(JSON.stringify(children(500, 11, {}))).digest('hex'), 'ee46f86f56cd60ac3693f5cbb71abe997890bef1');
+});
+test('on: shapes and parts appear, never more than 3 parts', () => {
+  assert.deepEqual(MUTATION_LISTS.shape, ['square', 'cross', 'diagonal']);
+  // Shapes step one place per mutation (square to cross to diagonal), so diagonal needs a second generation.
+  const gen1 = children(2000, 3, { shapeMutation: true });
+  const rng = makeRng(4);
+  const gen2 = gen1.map((c, i) => breed(c, gen1[(i * 7 + 1) % gen1.length], rng, { ...CONFIG, mutationChance: 1, shapeMutation: true }));
+  const parts = [...gen1, ...gen2].map((c) => reachParts(c.rules[0].reach));
+  assert.ok(parts.some((ps) => ps.some((q) => q.shape === 'cross')));
+  assert.ok(parts.some((ps) => ps.some((q) => q.shape === 'diagonal')));
+  assert.ok(parts.some((ps) => ps.length === 2));
+  assert.ok(parts.every((ps) => ps.length <= 3));
+});
+test('child copies a shaped reach whole', () => {
+  const reach = { parts: [{ range: 2, shape: 'cross' }, { range: 1, shape: 'diagonal' }] };
+  const a = oakWith(reach);
+  for (let seed = 1; seed <= 20; seed++) assert.deepEqual(breed(a, a, makeRng(seed), { ...CONFIG, mutationChance: 0 }).rules[0].reach, reach);
+});

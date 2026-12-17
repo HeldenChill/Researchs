@@ -1,7 +1,7 @@
 // Start values (plan Global Constraints). The sweep overrides them.
 export const CONFIG = {
   // FBG-13: no fire cap, no seedling cap (Infinity), 80 seasons on 12 x 12, targets off until set from the curve.
-  fireCap: Infinity, seedlingCap: Infinity, keepPicks: 1, mutationChance: 0.1, handSize: 3, boardSize: 12,
+  fireCap: Infinity, seedlingCap: Infinity, keepPicks: 1, mutationChance: 0.1, shapeMutation: false, handSize: 3, boardSize: 12,
   seasonsPerYear: 4, years: 20, targets: [], soilBonus: 0.25, oldAgeMargin: 2,
   // Breeding experiment (08): hand | graft | sprout | grove | bank. drawMode fresh = 3 new presets each season (option 3).
   // Reaction triggers (2026-12-17 T1 to T9): queue = old engine, waves = snapshot waves.
