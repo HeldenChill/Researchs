@@ -39,7 +39,9 @@ const readTxt = (a: any): string => {
   return num(a);
 };
 const condTxt = (g: any) => `${g.of === 'self' ? '' : g.of + ' '}${g.counter} ${g.not ? 'not ' : ''}reaches ${readTxt(g.reaches)}`;
-const reachTxt = (r: any) => (r.roots ? 'roots' : r.event ? 'event' : r.in ? 'in ' + r.in.join(' or ') : `range ${r.range}`);
+const partTxt = (p: any) => `range ${p.range}${p.shape && p.shape !== 'square' ? ' ' + p.shape : ''}`;
+// One tile per range part (L13: parts add up), one tile for other reaches.
+const reachTxts = (r: any): string[] => (r.roots ? ['roots'] : r.event ? ['event'] : r.in ? ['in ' + r.in.join(' or ')] : (r.parts ?? [r]).map(partTxt));
 const stepVerb = (d: any) => (d.verb === 'change' ? d.op : d.verb === 'modify' ? `modify ${d.what}` : d.verb);
 const stepTxt = (d: any) => `${stepVerb(d)}${d.amount !== undefined ? ' ' + readTxt(d.amount) : ''}${d.to ? ' to ' + d.to : ''}${d.condition ? ' if ' + d.condition.map(condTxt).join(', ') : ''}`;
 
@@ -50,13 +52,13 @@ export function sentenceTiles(s: any): string {
   const t: string[] = [tile(s.actor, 'var(--actor)')];
   t.push(tile('every' in s.when ? `every ${s.when.every}` : s.when.always ? 'always' : `on ${s.when.on}`, 'var(--when)'));
   for (const g of s.condition ?? []) t.push(tile(condTxt(g), 'var(--when)'));
-  t.push(tile(reachTxt(s.reach), 'var(--select)'));
+  for (const x of reachTxts(s.reach)) t.push(tile(x, 'var(--select)'));
   if (s.kind) t.push(tile(s.kind, 'var(--select)'));
   if (s.filter) t.push(tile('tags ' + s.filter.tags.join(', '), 'var(--select)'));
   if (s.select) t.push(tile(`pick ${s.select.pick} by ${s.select.by}`, 'var(--select)'));
   if (s.then) {
     t.push(tile('then', 'transparent', 'then'));
-    t.push(tile(reachTxt(s.then.reach), 'var(--select)'));
+    for (const x of reachTxts(s.then.reach)) t.push(tile(x, 'var(--select)'));
     if (s.then.kind) t.push(tile(s.then.kind, 'var(--select)'));
     if (s.then.filter) t.push(tile('tags ' + s.then.filter.tags.join(', '), 'var(--select)'));
   }
@@ -88,6 +90,10 @@ function colourOf(w: any): string {
   return GROUPS.find(([, , slots]) => slots.includes(w.slot))![1];
 }
 
+// No preset uses shapes yet (presets stay square), so the range entry shows a bred-style example.
+const SHAPED_EXAMPLE = { label: 'a shaped Oak (example, not a preset)', actor: 'tree', when: { every: 2 },
+  reach: { parts: [{ range: 2, shape: 'cross' }, { range: 1, shape: 'diagonal' }] }, kind: 'trees', filter: { tags: ['broadleaf'] }, do: [{ verb: 'add', amount: 10 }] };
+
 const row = (who: string, sub: string, s: any, note = '', dot = '') =>
   `<li><div class="who">${dot}${esc(who)}<small>${esc(sub)}</small></div><div>${sentenceTiles(s)}${note ? `<p class="note">${esc(note)}</p>` : ''}</div></li>`;
 
@@ -104,7 +110,7 @@ export function renderVocab(): void {
     const words = WORDS.filter((w: any) => slots.includes(w.slot));
     return `<div class="slotgroup" style="--c:${c}"><h3>${esc(title)}</h3>` + words.map((w: any) => {
       const key = ANIMATED[w.id];
-      const ex = all.find(USES[w.id]);
+      const ex = w.id === 'FBW-8' ? SHAPED_EXAMPLE : all.find(USES[w.id]);
       const status = w.status === 'new' ? '<span class="new">new</span>' : `<span>${w.status}</span>`;
       return `<article class="entry${key ? '' : ' still'}" style="--c:${colourOf(w)}"><div><h4>${esc(w.word)}${status}</h4>` +
         `<p>${esc(w.meaning)}</p>${ex ? `<div class="ex">Used by ${esc(ex.label)}:</div>${sentenceTiles(ex)}` : ''}</div>` +

@@ -62,13 +62,30 @@ export const reaches = word('reaches C L', PART.when, 'A gate: passes only if co
   yield* note('Yew: self reaches age 4 → silent until 4');
 });
 
-export const range = word('range r', PART.select, 'Cells within distance r of the source: 0, 1, 2, 3 or all.', function* ({ b, put, note }) {
+export const range = word('range r', PART.select, 'Cells within distance r, in a shape.', function* ({ b, put, note }) {
   put(tree('Oak'), 2, 2);
-  yield* note('range 1');
-  yield* mark(b, [[1, 1], [2, 1], [3, 1], [1, 2], [3, 2], [1, 3], [2, 3], [3, 3]], PART.select);
-  yield* waitFor(0.8);
-  yield* note('range 2: one ring wider');
-  yield* mark(b, [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [0, 1], [4, 1], [0, 2], [4, 2], [0, 3], [4, 3], [0, 4], [1, 4], [2, 4], [3, 4], [4, 4]]);
+  const cells = (pred: (dx: number, dy: number) => boolean) => {
+    const o: [number, number][] = [];
+    for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) { const dx = x - 2, dy = y - 2; if ((dx || dy) && pred(dx, dy)) o.push([x, y]); }
+    return o;
+  };
+  const sq = (r: number) => (dx: number, dy: number) => Math.max(Math.abs(dx), Math.abs(dy)) <= r;
+  const cr = (r: number) => (dx: number, dy: number) => (dx === 0 || dy === 0) && sq(r)(dx, dy);
+  const dg = (r: number) => (dx: number, dy: number) => Math.abs(dx) === Math.abs(dy) && sq(r)(dx, dy);
+  const steps: [string, (dx: number, dy: number) => boolean, string][] = [
+    ['range 1: square, every cell around', sq(1), PART.select],
+    ['range 2 cross: straight lines', cr(2), PART.select],
+    ['range 2 diagonal: corner lines', dg(2), PART.select],
+    ['range 2 cross, range 1 diagonal: parts add up', (dx, dy) => cr(2)(dx, dy) || dg(1)(dx, dy), OUTLINE],
+  ];
+  for (const [text, pred, colour] of steps) {
+    const marks = cells(pred).map(([x, y]) => new Rect({ position: b.at(x, y), size: CELL - 4, radius: 12, stroke: colour, lineWidth: 6, opacity: 0 }));
+    marks.forEach((m) => b.root.add(m));
+    yield* all(note(text), ...marks.map((m) => m.opacity(1, 0.3)));
+    yield* waitFor(1.6);
+    yield* all(...marks.map((m) => m.opacity(0, 0.25)));
+    marks.forEach((m) => m.remove());
+  }
 }, 5, 5);
 
 export const roots = word('roots', PART.select, 'Living trees joined to the source through touching living trees.', function* ({ b, put, note }) {
