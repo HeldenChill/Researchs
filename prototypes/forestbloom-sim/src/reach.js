@@ -1,0 +1,37 @@
+// Reach shapes (design 2026-12-17-forest-bloom-reach-shapes, RS-1 to RS-4, law L13).
+// A range reach is 1 to 3 parts; each part covers cells within r in a shape. Parts add up; a cell counts once.
+export const SHAPES = ['square', 'cross', 'diagonal'];
+
+// { range, shape? } or { parts: [{ range, shape? }] } -> parts with shape filled in. Roots and other reaches -> [].
+export function reachParts(reach) {
+  if (!reach || reach.roots) return [];
+  const list = reach.parts ?? [reach];
+  return list.map((p) => ({ range: p.range ?? 1, shape: p.shape ?? 'square' }));
+}
+
+function partCovers({ range, shape }, dx, dy) {
+  const ax = Math.abs(dx), ay = Math.abs(dy);
+  if (Math.max(ax, ay) > range) return false;
+  if (shape === 'cross') return dx === 0 || dy === 0;
+  if (shape === 'diagonal') return ax === ay;
+  return true;
+}
+
+// Does the reach cover the cell at offset (dx, dy) from its source? The source cell itself never.
+export function covers(reach, dx, dy) {
+  if (dx === 0 && dy === 0) return false;
+  return reachParts(reach).some((p) => partCovers(p, dx, dy));
+}
+
+// Board cells covered, each once, in cell order (y then x), same order as inRange for a square reach.
+export function reachCells(state, x, y, reach) {
+  const parts = reachParts(reach);
+  const r = Math.max(0, ...parts.map((p) => p.range));
+  const out = [];
+  for (let yy = y - r; yy <= y + r; yy++) for (let xx = x - r; xx <= x + r; xx++) {
+    if (!covers(reach, xx - x, yy - y)) continue;
+    const c = state.cells.get(`${xx},${yy}`);
+    if (c) out.push(c);
+  }
+  return out;
+}
