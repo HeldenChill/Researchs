@@ -40,8 +40,12 @@ Forest_Bloom plays like Combolands (hand, place 1 per season, chains, Vitality o
 ## Lessons
 Playbook v3.19, block "Bài học từ trò chơi chữ Forest_Bloom".
 
-## 2026-12-17 FBG-14 board breeding
-- Only Linden could breed (partner had to be flowering). Owner: board rule for any 2 adjacent trees, age > own `breedAge`, per-tree `breedCooldown` (owner picked cooldown over board cap / soil cost). Linden forces breed ignoring readiness, both trees -1 lifespan.
-- Branch `explore/forest-bloom-board-breeding` (from main), committed, not pushed. Design + plan `.cursor/plans/{design,implement}/2026-12-17-forest-bloom-board-breeding.md`. `src/boardbreed.js`; 46/46 tests, golden unchanged.
-- Rerun 4 seeds: no flood in hand/graft/bank (<1 birth/season); sprout up to 228 births (placed children breed); grove up to ~75000 year-20 median.
-- Open: sprout flood cap?, deferred minors (repeat forced breed via activate; pick all).
+## 2026-12-17 FBG-14 board breeding (merged to main, not pushed)
+- **Problem found:** only Linden had `create child`, partner filter `flowering` (Linden, Rowan only) → 7 of 9 genomes never bred; doc 08 mixed only 2 lines.
+- **Owner decisions (FBG-14):** breeding = board rule, any 2 adjacent trees (range 1) with age > own `breedAge`; rate limit = per-tree `breedCooldown` (owner rejected board cap and soil cost); Linden `create child` forces breed with oldest neighbour ignoring readiness, both lose 1 lifespan. "Mature" had no stage before (only `mature: N` word on Yew).
+- **My calls (in design doc):** breedAge ≈ lifespan/2 (Birch 2, Willow 3, Aspen/Linden/Alder 4, Rowan/Fig 5, Oak/Yew 6, Hazel 5), cooldown 3; mutate lists breedAge 1-6, cooldown 2-5; each tree once per pass, oldest pair first; pass at season end after aging/blight; cooldown ticks at season start; forced breed sets cooldown; Linden flowering filter dropped.
+- **Built:** design `.cursor/plans/design/2026-12-17-forest-bloom-board-breeding.md`, plan `.cursor/plans/implement/...same name`; `src/boardbreed.js` (`boardBreed`, `startCooldown`), changes in presets/breed/season/board/rules. 46/46 tests; golden hand-play unchanged (no fixture regen). Branch `explore/forest-bloom-board-breeding` fast-forward merged to main; not pushed, branch not deleted.
+- **Rerun (planner, 4 seeds, outputs `prototypes/forestbloom-sim/out/fbg14/`, uncommitted):** year-20 ~ hand 47500 (2285 to 201098), graft 25900, sprout 34500, grove 75000 (was 18133), bank 44000. Births: hand/graft/bank <1 per season (no flood); sprout up to 228, grove up to 118 (placed children breed). Doc 08 section added.
+- **Explainer:** new section "Who can breed (FBG-14)" + Motion Canvas scene `prototypes/forestbloom-explainer/src/scenes/board.tsx` (problem → age gate → rest → Linden forced), Linden text, FBG-14 table; HTML rebuilt (`a7b6d93`). Needed `npm ci` in explainer.
+- **Open:** sprout/grove birth cap?; push main; deferred minors: Linden activated by several callers force-breeds each time (−1 lifespan each), child with create child + pick all force-breeds every neighbour.
+- Lessons: playbook v3.20 block "Bài học từ sinh sản theo luật bàn cờ Forest_Bloom (FBG-14)".
