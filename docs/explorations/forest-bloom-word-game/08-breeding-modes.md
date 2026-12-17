@@ -34,3 +34,24 @@ For comparison, before the draw fix (07 section 7, 12 seeds): year 20 median 484
 8. **Levels vanish with death.** Graft levels exist during play, but by the end every levelled tree has died (max level at end 0), so a line's growth is lost.
 
 Limits: 8 seeds, so medians are rough; one planner bot; mode rules are first guesses.
+
+## After FBG-14: breeding as a board rule
+
+Rule: any two adjacent trees with age over their own `breedAge` and cooldown ready breed at season end (each tree once, oldest pair first), then wait `breedCooldown` (3) seasons. Linden forces a breed with its oldest neighbour at a cost of 1 lifespan to both. Design `.cursor/plans/design/2026-12-17-forest-bloom-board-breeding.md`.
+
+Run: planner, **4 seeds** per mode (1 to 4), 80 seasons on 12 x 12, targets off; outputs `prototypes/forestbloom-sim/out/fbg14/` (not committed). Median = mean of the middle two of 4.
+
+| Mode | Vitality year 20 (median) | Worst / best | Births (range) | Births before (8 seeds) | Living trees at end |
+|---|---|---|---|---|---|
+| hand | ~47500 | 2285 / 201098 | 14 to 56 | 22 | 1 to 9 |
+| graft | ~25900 | 12379 / 44470 | 29 to 45 | 25 | 1 to 9 |
+| sprout | ~34500 | 27803 / 67223 | **67 to 228** | 81 | 11 to 15 |
+| grove | ~75000 | 18503 / 180756 | 51 to 118 | 22 | 7 to 13 |
+| bank | ~44000 | 24401 / 70884 | 32 to 42 | 10 | 3 to 8 |
+
+Findings (4 seeds, read as direction only):
+1. With the cooldown, births stay under 1 per season in hand, graft and bank. No flood.
+2. Sprout and grove place children on the board, and those children breed in turn. Sprout reaches 2.9 births per season in its worst seed. The cooldown slows each tree, but the number of trees keeps growing.
+3. Grove improves most (18133 before, about 75000 now). More births make more 2 x 2 fusions.
+4. Bank births rise from 10 to about 35 now that every tree can breed, not only Linden.
+5. Hand spread is huge (2285 to 201098). One seed builds a breeding engine, others die out.

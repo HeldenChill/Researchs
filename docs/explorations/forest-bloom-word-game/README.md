@@ -43,6 +43,7 @@ Design: `.cursor/plans/design/2026-12-16-forest-bloom-word-game.md`. Plan: `.cur
 | FBG-11 | Phase 1 approved (G3). New words may be added when they create a new combo or a new balance tool; 14 words may be too tight a space |
 | FBG-12 | Word expansion 1 approved: trees Strangler Fig, Yew, Alder; words FBW-15 to FBW-17; operator rules clean-or-blight, blight spread, soil bonus |
 | FBG-13 | Remove fire cap and seedling cap; natural stop: a tree answers each caller once per season. 80 seasons on 12 x 12. Smarter bot (3-season lookahead) before tuning |
+| FBG-14 | Breeding is a board rule: any two adjacent trees with age over their own `breedAge` and cooldown ready breed (each once per season, oldest pair first); per-tree `breedCooldown` after breeding. Linden `create child` forces a breed with its oldest neighbour, ignoring readiness, and both trees lose 1 lifespan. Design `.cursor/plans/design/2026-12-17-forest-bloom-board-breeding.md` |
 
 ## Basis words
 
