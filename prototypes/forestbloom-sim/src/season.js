@@ -20,17 +20,8 @@ import { runWaves, emit } from './waves.js';
 
 const kinTags = (tags) => tags.filter((t) => t !== 'deadwood' && t !== 'blight');
 
-// One season, order as 04 section 1.
-export function runSeason(state, placement) {
-  const cfg = state.cfg;
-  const start = state.vitality;
-  let placed = false;
-  if (placement && canPlace(state, placement.x, placement.y)) {
-    const placedTree = placeTree(state, placement.genome, placement.x, placement.y);
-    if (cfg.chainMode === 'waves') emit(state, 'neighbor planted', placedTree, placedTree, placedTree, 'player');
-    state.stats.types.add(placement.genome.name);
-    placed = true;
-  }
+// Per-tree season reset, then timer countdowns; returns the timer fire queue.
+export function tickTimers(state) {
   for (const t of state.trees) { t.fires = 0; t.calledBy = new Set(); t.cooldown = Math.max(0, (t.cooldown ?? 0) - 1); t.asleep = false; }
   const queue = [];
   for (const t of state.trees) t.genome.rules.forEach((r, i) => {
@@ -39,20 +30,13 @@ export function runSeason(state, placement) {
     t.countdown[i] = Math.min(t.countdown[i], n) - 1;
     if (t.countdown[i] <= 0) { queue.push({ tree: t, i }); t.countdown[i] = n; }
   });
-  let chain = 0;
-  if (cfg.chainMode === 'waves') {
-    state.answered = new Set();
-    chain = runWaves(state, queue).waves;
-  } else while (queue.length) {
-    const { tree, i } = queue.shift();
-    if (!tree.alive || tree.fires >= cfg.fireCap) continue;
-    fire(state, tree, i, queue);
-    chain++;
-  }
-  state.stats.maxChain = Math.max(state.stats.maxChain, chain);
+  return queue;
+}
+
+// Aging deaths, then one ring of blight spread from the board before this step; returns all deaths.
+export function ageAndBlight(state) {
   const deaths = [];
   for (const t of [...state.trees]) { t.age++; if (t.age >= t.genome.lifespan) { killTree(state, t, 'age'); deaths.push(t); } }
-  // Blight spread: one ring, from the board before this step.
   const blights = [...state.cells.values()].filter((c) => c.snag?.blight);
   const turn = new Set();
   for (const b of blights) for (const c of inRange(state, b.x, b.y, 1)) {
@@ -67,6 +51,33 @@ export function runSeason(state, placement) {
     state.stats.blightSnags++;
   }
   state.trees = state.trees.filter((t) => t.alive);
+  return deaths;
+}
+
+// One season, order as 04 section 1.
+export function runSeason(state, placement) {
+  const cfg = state.cfg;
+  const start = state.vitality;
+  let placed = false;
+  if (placement && canPlace(state, placement.x, placement.y)) {
+    const placedTree = placeTree(state, placement.genome, placement.x, placement.y);
+    if (cfg.chainMode === 'waves') emit(state, 'neighbor planted', placedTree, placedTree, placedTree, 'player');
+    state.stats.types.add(placement.genome.name);
+    placed = true;
+  }
+  const queue = tickTimers(state);
+  let chain = 0;
+  if (cfg.chainMode === 'waves') {
+    state.answered = new Set();
+    chain = runWaves(state, queue).waves;
+  } else while (queue.length) {
+    const { tree, i } = queue.shift();
+    if (!tree.alive || tree.fires >= cfg.fireCap) continue;
+    fire(state, tree, i, queue);
+    chain++;
+  }
+  state.stats.maxChain = Math.max(state.stats.maxChain, chain);
+  const deaths = ageAndBlight(state);
   boardBreed(state);
   if (cfg.chainMode === 'waves') {
     // End-of-season run: age and blight deaths, board births. Same answered set as the main run.

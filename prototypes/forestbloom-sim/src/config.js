@@ -7,4 +7,6 @@ export const CONFIG = {
   // Reaction triggers (2026-12-17 T1 to T9): queue = old engine, waves = snapshot waves.
   chainMode: 'queue', waveCap: 200, presetSet: 'classic',
   breedMode: 'hand', drawMode: 'fresh', graftBonus: 0.5, sproutMature: 2, groveLevels: 3, hazelTimes: 0.2,
+  // Multi-placement economy (design 2026-12-17): single = runSeason, multi = src/economy.js. Yield per converted seed.
+  seasonMode: 'single', energyYield: 1,
 };
