@@ -39,7 +39,7 @@ const readTxt = (a: any): string => {
   return num(a);
 };
 const condTxt = (g: any) => `${g.of === 'self' ? '' : g.of + ' '}${g.counter} ${g.not ? 'not ' : ''}reaches ${readTxt(g.reaches)}`;
-const partTxt = (p: any) => `range ${p.range}${p.shape && p.shape !== 'square' ? ' ' + p.shape : ''}`;
+const partTxt = (p: any) => (p.range === 0 || p.range === 'all' ? `range ${p.range}` : `range ${p.range} ${p.shape ?? 'square'}`);
 // One tile per range part (L13: parts add up), one tile for other reaches.
 const reachTxts = (r: any): string[] => (r.roots ? ['roots'] : r.event ? ['event'] : r.in ? ['in ' + r.in.join(' or ')] : (r.parts ?? [r]).map(partTxt));
 const stepVerb = (d: any) => (d.verb === 'change' ? d.op : d.verb === 'modify' ? `modify ${d.what}` : d.verb);
