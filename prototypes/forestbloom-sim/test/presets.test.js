@@ -17,3 +17,11 @@ test('presetByName returns a copy', () => {
   const a = presetByName('Oak'); a.tags.push('x');
   assert.deepEqual(presetByName('Oak').tags, ['broadleaf']);
 });
+test('presets have breed words', async () => {
+  const { HAZEL } = await import('../src/presets.js');
+  const want = { Oak: 6, Birch: 2, Aspen: 4, Linden: 4, Rowan: 5, Willow: 3, 'Strangler Fig': 5, Yew: 6, Alder: 4 };
+  for (const p of PRESETS) { assert.equal(p.breedAge, want[p.name], p.name); assert.equal(p.breedCooldown, 3); }
+  assert.equal(HAZEL.breedAge, 5); assert.equal(HAZEL.breedCooldown, 3);
+  const l = presetByName('Linden').rules[0];
+  assert.equal(l.filter, undefined); assert.deepEqual(l.reach, { range: 1 });
+});
