@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forest_Bloom: combo lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500;12..96,75..100,700;12..96,75..100,800&display=swap">
+<style>
+/* Same system as the word game explainer: lichen ground, spruce ink, verb colours. Orange is always points, blue is always boost. */
+:root {
+  --ground: #E9EDE5; --leaf: #F6F8F3; --ink: #1E2A23; --muted: #56625A; --rule: #C9D1C6;
+  --select: #157A6E; --add: #C25E0A; --boost: #2A63C9; --here: #E0A800;
+  --head: "Bricolage Grotesque", "Segoe UI", sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 17px/1.5 var(--body); }
+:focus-visible { outline: 3px solid var(--select); outline-offset: 3px; border-radius: 4px; }
+h1, h2 { font-family: var(--head); font-weight: 800; line-height: 1.05; margin: 0; letter-spacing: -.01em; font-stretch: 82%; }
+h1 { font-size: clamp(2rem, 3.6vw, 3rem); margin-bottom: 14px; }
+p { max-width: 66ch; }
+.muted { color: var(--muted); }
+
+.page { display: grid; grid-template-columns: 270px minmax(0, 1fr); max-width: 1440px; margin: 0 auto; }
+.rail { padding: 28px 18px 40px 28px; font-size: .94rem; }
+.rail fieldset { border: 0; margin: 0 0 20px; padding: 0; min-width: 0; }
+.rail legend { font-family: var(--head); font-weight: 700; font-size: 1.05rem; padding: 0; margin-bottom: 6px; }
+.rail label.opt { display: block; padding: 3px 0; cursor: pointer; }
+.rail input { accent-color: var(--select); }
+.rail input[type=radio], .rail input[type=checkbox] { margin: 0 7px 0 0; }
+.palette { display: flex; flex-wrap: wrap; gap: 8px; }
+.palette label { cursor: pointer; position: relative; }
+.palette input { position: absolute; opacity: 0; inset: 0; }
+.palette span { display: block; padding: 5px 10px; border-radius: 6px; background: var(--c); color: #fff; font-weight: 700; font-size: .88rem; }
+.palette input:checked + span { box-shadow: 0 0 0 2px var(--ground), 0 0 0 5px var(--here); }
+.palette input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 5px; }
+#card { margin: 12px 0 0; min-height: 4.5em; }
+
+main { padding: 28px 36px 80px 20px; min-width: 0; }
+main section { padding-top: 56px; }
+main section h2 { font-size: 1.9rem; }
+/* The canvas covers board and totals, so numbers can travel from a tree into its total. */
+#stage { position: relative; display: grid; grid-template-columns: minmax(0, min(620px, calc(100vh - 170px))) minmax(260px, 1fr); gap: 34px; }
+#board { display: grid; grid-template-columns: repeat(8, 1fr); aspect-ratio: 1; }
+#board button { background: none; border: 0; padding: 0; cursor: pointer; border-radius: 10px; }
+#fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#inspect { margin: 10px 0 0; min-height: 1.5em; }
+#title { font-size: 1.7rem; }
+#now { margin: 6px 0 14px; min-height: 3em; }
+.total { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; border-top: 1px solid var(--rule); padding: 4px 0; }
+.total b { font-family: var(--head); font-weight: 800; font-stretch: 80%; font-size: clamp(2.2rem, 4.4vw, 3.8rem); line-height: 1.12; font-variant-numeric: tabular-nums; transform-origin: right center; }
+.total.p { color: var(--add); }
+.total.m { color: var(--boost); }
+.total.m b::before { content: "× "; font-weight: 500; }
+.total.v { border-top: 3px solid var(--ink); }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.bar button, .bar select { font: 700 .92rem var(--body); padding: 8px 14px; border-radius: 6px; border: 0; background: var(--ink); color: #fff; cursor: pointer; }
+.bar .quiet { background: var(--leaf); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--muted); }
+.bar button:disabled { opacity: .45; cursor: default; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 22px; margin: 16px 0 0; }
+.stats div { display: flex; justify-content: space-between; }
+.stats dt { color: var(--muted); }
+.stats dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+#sum { font-weight: 700; font-size: 1.15rem; min-height: 1.5em; margin: 20px 0 0; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { color: var(--muted); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td small { display: block; color: var(--muted); font-size: .86rem; font-weight: 400; }
+td.pts { color: var(--add); font-weight: 700; }
+td.bst { color: var(--boost); font-weight: 700; }
+#rows tr:hover { background: var(--leaf); }
+
+@media (max-width: 1100px) { #stage { grid-template-columns: minmax(0, 1fr); gap: 20px; } #board { max-width: 620px; } }
+@media (max-width: 820px) { .page { grid-template-columns: minmax(0, 1fr); } .rail { order: 2; padding: 10px 16px 40px; } main { padding: 20px 16px 30px; } }
+</style>
+</head>
+<body>
+<div class="page">
+<aside class="rail" aria-label="Lab controls">
+  <fieldset><legend>Board</legend>
+    <label class="opt"><input type="radio" name="scene" value="example" checked>The worked example</label>
+    <label class="opt"><input type="radio" name="scene" value="single">One tree, no combo</label>
+    <label class="opt"><input type="radio" name="scene" value="grown">A grown forest</label>
+    <label class="opt"><input type="radio" name="scene" value="empty">Empty board</label>
+  </fieldset>
+  <fieldset><legend>Tree to plant</legend><div class="palette" id="palette"></div><p id="card"></p></fieldset>
+  <fieldset><legend>Clicking a cell will</legend>
+    <label class="opt"><input type="radio" name="tool" value="plant" checked>Plant and react</label>
+    <label class="opt"><input type="radio" name="tool" value="set">Set up a tree, no reaction</label>
+    <label class="opt" id="ageRow" hidden>Age <output id="ageOut">4</output> <input id="age" type="range" min="0" max="20" value="4"></label>
+    <label class="opt"><input type="radio" name="tool" value="soil">Add 4 soil</label>
+    <label class="opt"><input type="radio" name="tool" value="clear">Clear the cell</label>
+  </fieldset>
+  <label class="opt"><input type="checkbox" id="rot">Snags rot away after 8 seasons</label>
+</aside>
+<main>
+  <h1>Plant one tree. Watch two totals.</h1>
+  <div id="stage">
+    <div>
+      <div id="board" role="group" aria-label="Forest, 8 by 8 cells"></div>
+      <p id="inspect" class="muted">The number on a cell is its soil.</p>
+    </div>
+    <div>
+      <h2 id="title">Your move</h2>
+      <p id="now" role="status"></p>
+      <div class="total p"><span>Points</span><b id="points">0</b></div>
+      <div class="total m"><span>Multiplier</span><b id="mult">1</b></div>
+      <div class="total v"><span>Vitality</span><b id="vitality">0</b></div>
+      <div class="bar">
+        <button type="button" id="season">End season</button>
+        <button type="button" id="run" aria-pressed="false">Run</button>
+        <button type="button" id="pause" class="quiet" aria-pressed="false">Pause</button>
+        <button type="button" id="step" class="quiet">Step</button>
+        <button type="button" id="undo" class="quiet">Undo</button>
+        <button type="button" id="best" class="quiet">Find best cell</button>
+        <select id="speed" class="quiet" aria-label="Speed"><option value="0.5">Half speed</option><option value="1" selected>Normal speed</option><option value="2">Double speed</option><option value="5">5 times speed</option></select>
+      </div>
+      <dl class="stats">
+        <div><dt>Forest total</dt><dd id="forest">0</dd></div><div><dt>Season</dt><dd id="seasonNo">1</dd></div>
+        <div><dt>Trees</dt><dd id="trees">0</dd></div><div><dt>Seeds</dt><dd id="seeds">0</dd></div>
+      </dl>
+    </div>
+    <canvas id="fx" aria-hidden="true"></canvas>
+  </div>
+  <p id="sum"></p>
+  <div id="ledger" class="scroll" hidden><table>
+    <thead><tr><th class="n" scope="col">Step</th><th scope="col">What fired</th><th class="n" scope="col">Points</th><th class="n" scope="col">Boost</th><th class="n" scope="col">Reaction so far</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <section aria-labelledby="h-rule">
+    <h2 id="h-rule">One rule for every reaction</h2>
+    <p>A reaction is everything one cause sets off. Your planting is one cause. At season end, each tree whose timer runs out is its own cause.</p>
+    <p>Every time a tree fires, it adds its points and its boost. Boost is the soil under it divided by 4, plus 0.5 for each Birch beside it. When nothing else reacts, Vitality is all points times the multiplier, which is 1 plus all boosts.</p>
+    <p class="muted">Trees, chains, deaths and seeds come from the project simulator. The scoring rule is a proposal and is not in the simulator yet. This lab also uses the cross-shaped Yew and double lifespans. Your own plantings are free; the farmer bot pays with seeds.</p>
+  </section>
+</main>
+</div>
+<script>/*__BUNDLE__*/</script>
+</body>
+</html>

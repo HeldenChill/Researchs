@@ -1,0 +1,101 @@
+diff -ru a/presets.js b/presets.js
+--- a/presets.js	2026-12-17 22:48:08.156208400 +0700
++++ b/presets.js	2026-12-17 22:48:08.262017600 +0700
+@@ -23,7 +23,7 @@
+     rules: [{ when: { every: 2 }, reach: { range: 1 }, filter: { tags: ['broadleaf'] }, pick: 1,
+               do: [{ verb: 'change', op: 'remove' }, { verb: 'add', amount: { read: 'target age', times: 10 } }] }] },
+   { name: 'Yew', tags: ['conifer'], lifespan: 12, breedAge: 6, breedCooldown: 3,
+-    rules: [{ when: { every: 1, mature: 4 }, reach: { range: 2 },
++    rules: [{ when: { every: 1, mature: 4 }, reach: { range: 2, shape: 'cross' },
+               do: [{ verb: 'add', amount: 15 }] }] },
+   { name: 'Alder', tags: ['broadleaf'], lifespan: 8, breedAge: 4, breedCooldown: 3,
+     rules: [{ when: { every: 2 }, reach: { range: 1 },
+diff -ru a/rules.js b/rules.js
+--- a/rules.js	2026-12-17 22:48:08.192260200 +0700
++++ b/rules.js	2026-12-17 22:48:08.272759300 +0700
+@@ -30,7 +30,7 @@
+ export function multiplier(state, tree) {
+   let m = 1;
+   for (const { step } of auras(state, tree)) if (step.verb === 'boost') m += step.amount;
+-  return m + state.cfg.soilBonus * state.cells.get(`${tree.x},${tree.y}`).soil + state.cfg.graftBonus * (tree.level ?? 0);
++  return m + state.cfg.soilBonus * (state.cfg.ownCurve ?? ((x) => x))(state.cells.get(`${tree.x},${tree.y}`).soil) + state.cfg.graftBonus * (tree.level ?? 0);
+ }
+ 
+ // Target cells. A `deadwood` filter matches snags only; any other filter, or none, matches living trees only.
+diff -ru a/waves.js b/waves.js
+--- a/waves.js	2026-12-17 22:48:08.241865100 +0700
++++ b/waves.js	2026-12-17 22:48:08.294650300 +0700
+@@ -11,8 +11,8 @@
+ const rankOf = (step) => (step.verb === 'change' ? RANK[step.op] : RANK[step.verb]);
+ const dist = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
+ 
+-export function emit(state, type, source, affected, cell, origin = 'auto') {
+-  state.events.push({ origin, type, sourceId: source?.id ?? source ?? null, affectedId: affected?.id ?? affected ?? null, cell: { x: cell.x, y: cell.y } });
++export function emit(state, type, source, affected, cell, origin = 'auto', path = []) {
++  state.events.push({ path, origin, type, sourceId: source?.id ?? source ?? null, affectedId: affected?.id ?? affected ?? null, cell: { x: cell.x, y: cell.y } });
+ }
+ 
+ const awake = (t) => t.alive && !t.asleep;
+@@ -40,7 +40,7 @@
+     });
+     if (!rules.length) continue;
+     state.answered.add(key);
+-    for (const i of rules) out.push({ tree: t, i, event: ev.type, origin: ev.origin });
++    for (const i of rules) out.push({ tree: t, i, event: ev.type, origin: ev.origin, path: ev.path });
+   }
+   return out;
+ }
+@@ -58,6 +58,7 @@
+   state.events = [];
+   let fires = [...seeds.map((f) => ({ ...f, event: f.event ?? 'timer', origin: 'auto' })), ...pending.flatMap((ev) => listenersOf(state, ev))];
+   let waves = 0, fizzles = 0;
++  state.runNo = (state.runNo ?? 0) + 1;
+   while (fires.length) {
+     if (waves >= cfg.waveCap) { state.stats.waveCapHits++; break; }
+     waves++;
+@@ -71,11 +72,16 @@
+       const entry = { season: state.season, wave: waves, listenerId: tree.id, name: tree.genome.name, rule: i, event: f.event, origin: f.origin,
+         targets: targets.map((c) => `${c.x},${c.y}`), fizzled: [], gained: 0 };
+       state.chainLog.push(entry);
++      // SPIKE: path = cells of the trees that led here; their soil multiplies this fire's gain.
++      const up = f.path ?? [];
++      const soilM = (k) => 1 + cfg.soilBonus * (cfg.pathCurve ?? ((x) => x))(state.cells.get(k).soil);
++      const combo = cfg.soilCombo ? (cfg.soilCombo === 'once' ? [...new Set(up)].filter((k) => k !== `${tree.x},${tree.y}`) : up).reduce((m, k) => m * soilM(k), 1) : 1;
++      entry.combo = combo; entry.runNo = state.runNo; entry.cell = `${tree.x},${tree.y}`; entry.soil = state.cells.get(entry.cell).soil; entry.own = multiplier(state, tree); entry.do = JSON.stringify(rule.do); entry.ages = targets.map((c) => c.tree?.age ?? "snag"); entry.up = up.map((k) => [k, state.cells.get(k).soil]); entry.path = [...up, `${tree.x},${tree.y}`];
+       tree.fires++;
+       for (const cell of targets) for (const step of rule.do) {
+         if (step.verb === 'boost' || step.verb === 'modify') continue; // auras: read by multiplier and effectiveN
+         planned.push({ tree, step, cell, entry, lockedId: cell.tree?.id ?? null, snag: cell.snag,
+-          amount: step.verb === 'add' ? addAmount(state, tree, step, cell) : 0 });
++          amount: step.verb === 'add' ? addAmount(state, tree, step, cell) * (step.to === 'soil' ? 1 : combo) : 0 });
+       }
+     }
+     planned.sort((a, b) => rankOf(a.step) - rankOf(b.step) || a.tree.order - b.tree.order || a.cell.y - b.cell.y || a.cell.x - b.cell.x);
+@@ -87,22 +93,22 @@
+       const noTree = step.verb === 'change' && step.op === 'create child' && !cell.tree; // bred deadwood SELECT + create child // T4: soil adds need only the cell
+       if ((needsTarget && !valid) || noTree) { entry.fizzled.push(`${cell.x},${cell.y}`); fizzles++; state.stats.fizzles++; continue; }
+       if (step.verb === 'add') {
+-        if (step.to === 'soil') cell.soil += p.amount;
++        if (step.to === 'soil') { if (!(cfg.soilTimerOnly && entry.event === 'activate')) cell.soil += p.amount; }
+         else {
+           state.vitality += p.amount; entry.gained += p.amount;
+           if (entry.origin === 'player') state.stats.gainPlayer += p.amount; else state.stats.gainAuto += p.amount;
+         }
+       } else if (step.verb === 'activate') {
+-        if (cell.tree !== tree) emit(state, 'activate', tree, cell.tree, cell, entry.origin);
++        if (cell.tree !== tree) emit(state, 'activate', tree, cell.tree, cell, entry.origin, entry.path);
+       } else if (step.op === 'remove') {
+-        if (cell.tree) { const dead = cell.tree; killTree(state, dead, 'removed'); emit(state, 'death', dead, tree, cell, entry.origin); }
+-        else { const from = cell.snag.fromId ?? null; cell.snag = null; emit(state, 'remove', from, tree, cell, entry.origin); }
++        if (cell.tree) { const dead = cell.tree; killTree(state, dead, 'removed'); emit(state, 'death', dead, tree, cell, entry.origin, entry.path); }
++        else { const from = cell.snag.fromId ?? null; cell.snag = null; emit(state, 'remove', from, tree, cell, entry.origin, entry.path); }
+       } else if (step.op === 'create child') {
+         if (tree.alive) {
+           const target = cell.tree;
+           state.born.push({ child: breed(tree.genome, target.genome, state.rng, cfg), parent: tree, partner: target });
+           for (const t of [tree, target]) { t.genome.lifespan -= 1; startCooldown(t); }
+-          emit(state, 'birth', tree, target, cell, entry.origin);
++          emit(state, 'birth', tree, target, cell, entry.origin, entry.path);
+         }
+       }
+     }

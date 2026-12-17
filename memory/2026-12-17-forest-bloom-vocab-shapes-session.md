@@ -1,6 +1,6 @@
 # Forest_Bloom session — vocabulary built, explainer redesign, reach shapes — 2026-12-17
 
-**RESUME HERE.** Branch `feat/forestbloom-reach-shapes` (from main, 8 commits ahead, not pushed, not merged). 121/121 sim tests. Owner had fast-forwarded `feat/forestbloom-economy` into `main` mid-session; design+plan commit `e96c842` for shapes landed on main (docs only). Next gates: D3 sweep `shapeMutation` on vs off (seeds 1 to 10, doc 11 setup) before any default change; D2 engine runs world sentences from data (doc 11 numbers must match); then option B (give presets real shapes) if owner wants. Owner browser check of explainer still PENDING. Playbook v3.25. Follows [economy + vocabulary note](2026-12-17-forest-bloom-economy-vocabulary-session.md).
+**Superseded as resume point** by [combo scoring](2026-12-17-forest-bloom-combo-scoring-session.md); this work is now on main. State when written: Branch `feat/forestbloom-reach-shapes` (from main, 8 commits ahead, not pushed, not merged). 121/121 sim tests. Owner had fast-forwarded `feat/forestbloom-economy` into `main` mid-session; design+plan commit `e96c842` for shapes landed on main (docs only). Next gates: D3 sweep `shapeMutation` on vs off (seeds 1 to 10, doc 11 setup) before any default change; D2 engine runs world sentences from data (doc 11 numbers must match); then option B (give presets real shapes) if owner wants. Owner browser check of explainer still PENDING. Playbook v3.25. Follows [economy + vocabulary note](2026-12-17-forest-bloom-economy-vocabulary-session.md).
 
 ## 1. Vocabulary grammar (built)
 

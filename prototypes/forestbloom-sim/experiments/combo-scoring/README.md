@@ -1,0 +1,15 @@
+# Combo scoring experiment (2026-12-17)
+
+Measurements behind `memory/2026-12-17-forest-bloom-combo-scoring-session.md`. The scripts need a patched copy of the simulator, named `srcx` (ignored by git). The real `src` is not changed.
+
+Run in this folder (Git Bash):
+
+```
+cp -r ../../src srcx
+patch -p1 -d srcx < engine.patch
+node report.mjs    # 4 bots, 10 seeds, 3 lifespans: today's rule against the new rule
+node rarity.mjs    # every hand card on every free cell: chance and score of each combo length, about 2 minutes
+```
+
+- `engine.patch`: logs cell, soil, path and reaction for each fire; Yew `range 2 cross`; `cfg.soilTimerOnly` (Alder makes no soil when woken). `cfg.soilCombo` and `pathCurve` are the rejected path multiplier, off by default.
+- `report.txt`: full output of `report.mjs` on 2026-12-17.

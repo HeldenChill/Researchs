@@ -1,0 +1,84 @@
+x1 farmer | today | med 23,797 min 6,740 max 46,584 | steps 1:50.5% 2:31.8% 3:10.8% 4+:4.9% | planted 31.4% | top combo med 5.0% worst 7.0% | richest soil 20 | longest 7
+   best game top combo: 180 pts x 1.0 = 1,395, 3 fires 1 steps | points: Yew 51.6%, Rowan 21.5%, Oak 12.6%, Hawthorn 12.4%, Strangler Fig 1.9%
+x1 farmer | new soil/4 | med 52,892 min 9,436 max 221,583 | steps 1:23.7% 2:41.2% 3:19.8% 4+:11.0% | planted 50.5% | top combo med 7.9% worst 17.5% | richest soil 20 | longest 7
+   best game top combo: 710 pts x 54.5 = 38,695, 24 fires 2 steps | points: Yew 51.6%, Rowan 21.5%, Oak 12.6%, Hawthorn 12.4%, Strangler Fig 1.9% | boost: Yew 27.0%, Rowan 17.0%, Oak 15.7%, Hawthorn 12.5%, Alder 10.8%
+x1 farmer | new soil=1 timer | med 71,598 min 14,338 max 309,253 | steps 1:22.6% 2:39.8% 3:19.5% 4+:10.5% | planted 54.9% | top combo med 9.0% worst 22.6% | richest soil 9.5 | longest 7
+   best game top combo: 245 pts x 70.0 = 17,150, 11 fires 3 steps | points: Yew 51.6%, Rowan 21.5%, Oak 12.6%, Hawthorn 12.4%, Strangler Fig 1.9% | boost: Yew 27.8%, Rowan 16.4%, Oak 15.2%, Alder 12.1%, Hawthorn 10.3%
+   same games: true
+x1 network | today | med 4,451 min 1,473 max 34,013 | steps 1:50.4% 2:29.8% 3:8.8% 4+:1.0% | planted 31.6% | top combo med 5.2% worst 19.0% | richest soil 14 | longest 5
+   best game top combo: 290 pts x 1.0 = 2,020, 16 fires 2 steps | points: hybrids 35.2%, Yew 28.5%, Rowan 14.4%, Oak 13.3%, Hawthorn 7.1%
+x1 network | new soil/4 | med 5,885 min 1,968 max 152,966 | steps 1:38.4% 2:42.9% 3:9.1% 4+:2.0% | planted 43.8% | top combo med 10.8% worst 34.6% | richest soil 14 | longest 5
+   best game top combo: 290 pts x 55.3 = 16,023, 16 fires 2 steps | points: hybrids 35.2%, Yew 28.5%, Rowan 14.4%, Oak 13.3%, Hawthorn 7.1% | boost: hybrids 28.1%, Yew 27.8%, Oak 14.8%, Aspen 8.8%, Alder 7.0%
+x1 network | new soil=1 timer | med 11,958 min 2,210 max 93,613 | steps 1:39.7% 2:46.4% 3:11.1% 4+:1.9% | planted 36.8% | top combo med 9.8% worst 35.1% | richest soil 6 | longest 5
+   best game top combo: 210 pts x 41.0 = 8,610, 12 fires 3 steps | points: hybrids 35.2%, Yew 28.5%, Rowan 14.4%, Oak 13.3%, Hawthorn 7.1% | boost: hybrids 29.7%, Yew 22.6%, Oak 14.3%, Alder 8.7%, Aspen 7.0%
+   same games: true
+x1 spreader | today | med 4,223 min 1,265 max 10,009 | steps 1:75.4% 2:13.7% 3:11.9% 4+:0.0% | planted 12.0% | top combo med 13.0% worst 18.8% | richest soil 9 | longest 6
+   best game top combo: 280 pts x 1.0 = 1,505, 22 fires 2 steps | points: Yew 52.3%, Rowan 30.8%, Oak 10.3%, Hawthorn 3.5%, Strangler Fig 2.6%
+x1 spreader | new soil/4 | med 4,863 min 1,295 max 56,028 | steps 1:66.7% 2:20.1% 3:17.5% 4+:0.0% | planted 17.0% | top combo med 20.1% worst 36.5% | richest soil 9 | longest 6
+   best game top combo: 280 pts x 60.5 = 16,940, 22 fires 2 steps | points: Yew 52.3%, Rowan 30.8%, Oak 10.3%, Hawthorn 3.5%, Strangler Fig 2.6% | boost: Yew 27.8%, Oak 24.2%, Rowan 12.8%, Alder 11.0%, Aspen 7.4%
+x1 spreader | new soil=1 timer | med 8,393 min 1,685 max 71,255 | steps 1:57.6% 2:23.7% 3:17.3% 4+:0.0% | planted 15.5% | top combo med 22.0% worst 45.0% | richest soil 6.5 | longest 6
+   best game top combo: 280 pts x 59.5 = 16,660, 22 fires 2 steps | points: Yew 52.3%, Rowan 30.8%, Oak 10.3%, Hawthorn 3.5%, Strangler Fig 2.6% | boost: Yew 28.7%, Oak 24.1%, Rowan 15.0%, Alder 10.5%, Aspen 5.6%
+   same games: true
+x1 saver | today | med 5,809 min 1,603 max 10,558 | steps 1:66.9% 2:22.1% 3:6.3% 4+:0.0% | planted 25.2% | top combo med 5.9% worst 10.0% | richest soil 13 | longest 4
+   best game top combo: 240 pts x 1.0 = 615, 11 fires 3 steps | points: Yew 35.8%, hybrids 34.3%, Rowan 15.4%, Oak 9.6%, Hawthorn 3.3%
+x1 saver | new soil/4 | med 6,867 min 1,605 max 17,339 | steps 1:55.5% 2:27.9% 3:10.4% 4+:0.0% | planted 34.9% | top combo med 6.6% worst 12.1% | richest soil 13 | longest 4
+   best game top combo: 240 pts x 8.8 = 2,100, 11 fires 3 steps | points: Yew 35.8%, hybrids 34.3%, Rowan 15.4%, Oak 9.6%, Hawthorn 3.3% | boost: Yew 31.5%, hybrids 19.5%, Oak 13.3%, Aspen 10.0%, Linden 6.1%
+x1 saver | new soil=1 timer | med 8,781 min 1,838 max 15,703 | steps 1:54.1% 2:27.1% 3:11.1% 4+:0.0% | planted 31.6% | top combo med 8.1% worst 21.8% | richest soil 6.5 | longest 4
+   best game top combo: 240 pts x 7.0 = 1,680, 11 fires 3 steps | points: Yew 35.8%, hybrids 34.3%, Rowan 15.4%, Oak 9.6%, Hawthorn 3.3% | boost: Yew 29.8%, hybrids 23.6%, Oak 10.1%, Rowan 8.9%, Alder 8.5%
+   same games: true
+x2 farmer | today | med 877,872 min 13,961 max 2,860,438 | steps 1:18.5% 2:56.4% 3:9.2% 4+:6.7% | planted 76.6% | top combo med 2.2% worst 6.1% | richest soil 163.5 | longest 8
+   best game top combo: 3,150 pts x 1.0 = 44,795, 84 fires 3 steps | points: Yew 64.5%, Hawthorn 19.9%, Oak 10.6%, Rowan 4.2%, Strangler Fig 0.8%
+x2 farmer | new soil/4 | med 17,098,432 min 19,054 max 80,743,926 | steps 1:1.1% 2:72.6% 3:9.9% 4+:14.8% | planted 97.6% | top combo med 4.3% worst 21.9% | richest soil 163.5 | longest 8
+   best game top combo: 3,150 pts x 1095.8 = 3,451,613, 84 fires 3 steps | points: Yew 64.5%, Hawthorn 19.9%, Oak 10.6%, Rowan 4.2%, Strangler Fig 0.8% | boost: Yew 35.7%, Hawthorn 21.3%, Oak 19.2%, Aspen 7.7%, Alder 6.7%
+x2 farmer | new soil=1 timer | med 6,729,050 min 39,170 max 27,990,460 | steps 1:1.3% 2:71.4% 3:11.0% 4+:13.4% | planted 97.1% | top combo med 4.4% worst 33.7% | richest soil 23 | longest 8
+   best game top combo: 2,240 pts x 326.0 = 730,240, 68 fires 2 steps | points: Yew 64.5%, Hawthorn 19.9%, Oak 10.6%, Rowan 4.2%, Strangler Fig 0.8% | boost: Yew 34.4%, Oak 22.7%, Hawthorn 18.0%, Alder 7.2%, Aspen 6.8%
+   same games: true
+x2 network | today | med 16,778 min 2,511 max 550,973 | steps 1:44.7% 2:43.6% 3:4.0% 4+:3.1% | planted 56.5% | top combo med 3.5% worst 12.7% | richest soil 38 | longest 5
+   best game top combo: 2,380 pts x 1.0 = 18,533, 62 fires 2 steps | points: hybrids 83.9%, Yew 8.4%, Hawthorn 4.0%, Oak 2.6%, Rowan 1.0%
+x2 network | new soil/4 | med 65,321 min 2,511 max 6,008,471 | steps 1:18.3% 2:68.7% 3:2.3% 4+:2.1% | planted 67.0% | top combo med 11.0% worst 18.4% | richest soil 38 | longest 5
+   best game top combo: 2,425 pts x 285.0 = 691,125, 77 fires 2 steps | points: hybrids 83.9%, Yew 8.4%, Hawthorn 4.0%, Oak 2.6%, Rowan 1.0% | boost: hybrids 31.8%, Aspen 18.1%, Yew 14.1%, Hawthorn 12.0%, Alder 11.6%
+x2 network | new soil=1 timer | med 79,778 min 3,063 max 1,198,385 | steps 1:26.9% 2:60.2% 3:2.6% 4+:1.2% | planted 66.7% | top combo med 10.4% worst 35.6% | richest soil 11 | longest 5
+   best game top combo: 2,425 pts x 52.5 = 127,313, 77 fires 2 steps | points: hybrids 83.9%, Yew 8.4%, Hawthorn 4.0%, Oak 2.6%, Rowan 1.0% | boost: hybrids 44.3%, Oak 14.1%, Aspen 12.7%, Hawthorn 10.8%, Alder 8.4%
+   same games: true
+x2 spreader | today | med 27,901 min 3,728 max 747,913 | steps 1:52.3% 2:23.6% 3:16.3% 4+:0.0% | planted 32.6% | top combo med 3.1% worst 7.0% | richest soil 32.5 | longest 7
+   best game top combo: 1,600 pts x 1.0 = 17,605, 54 fires 2 steps | points: Yew 59.6%, Hawthorn 17.8%, Rowan 8.5%, Oak 7.5%, hybrids 5.4%
+x2 spreader | new soil/4 | med 78,144 min 3,903 max 23,296,220 | steps 1:16.7% 2:37.4% 3:24.2% 4+:0.0% | planted 57.7% | top combo med 8.5% worst 37.2% | richest soil 32.5 | longest 7
+   best game top combo: 1,600 pts x 645.0 = 1,032,000, 54 fires 2 steps | points: Yew 59.6%, Hawthorn 17.8%, Rowan 8.5%, Oak 7.5%, hybrids 5.4% | boost: Hawthorn 21.5%, Alder 17.6%, Yew 16.1%, Oak 13.4%, hybrids 9.8%
+x2 spreader | new soil=1 timer | med 121,071 min 5,448 max 8,226,415 | steps 1:20.2% 2:37.5% 3:24.1% 4+:0.0% | planted 58.5% | top combo med 9.1% worst 37.5% | richest soil 5.5 | longest 7
+   best game top combo: 1,600 pts x 213.5 = 341,600, 54 fires 2 steps | points: Yew 59.6%, Hawthorn 17.8%, Rowan 8.5%, Oak 7.5%, hybrids 5.4% | boost: Yew 21.0%, Hawthorn 16.7%, Oak 15.3%, Alder 15.3%, Rowan 8.1%
+   same games: true
+x2 saver | today | med 20,912 min 3,258 max 204,573 | steps 1:54.1% 2:25.1% 3:3.7% 4+:0.1% | planted 44.8% | top combo med 5.3% worst 13.7% | richest soil 20 | longest 5
+   best game top combo: 2,595 pts x 1.0 = 12,378, 59 fires 3 steps | points: hybrids 74.0%, Yew 13.7%, Oak 4.9%, Hawthorn 3.9%, Rowan 3.0%
+x2 saver | new soil/4 | med 82,200 min 3,323 max 38,631,130 | steps 1:23.3% 2:34.5% 3:4.1% 4+:0.0% | planted 61.4% | top combo med 10.5% worst 25.8% | richest soil 20 | longest 5
+   best game top combo: 5,000 pts x 1004.5 = 5,022,500, 365 fires 3 steps | points: hybrids 74.0%, Yew 13.7%, Oak 4.9%, Hawthorn 3.9%, Rowan 3.0% | boost: hybrids 70.1%, Oak 16.7%, Hawthorn 4.1%, Aspen 3.4%, Yew 2.7%
+x2 saver | new soil=1 timer | med 120,713 min 3,323 max 736,025 | steps 1:23.8% 2:32.9% 3:4.4% 4+:0.1% | planted 50.3% | top combo med 16.0% worst 25.1% | richest soil 10.5 | longest 5
+   best game top combo: 930 pts x 154.5 = 143,685, 24 fires 2 steps | points: hybrids 74.0%, Yew 13.7%, Oak 4.9%, Hawthorn 3.9%, Rowan 3.0% | boost: hybrids 57.0%, Oak 15.5%, Hawthorn 9.7%, Yew 7.0%, Alder 3.2%
+   same games: true
+x3 farmer | today | med 908,561 min 89,129 max 7,396,976 | steps 1:24.9% 2:60.4% 3:9.9% 4+:4.4% | planted 69.0% | top combo med 2.1% worst 4.6% | richest soil 140 | longest 8
+   best game top combo: 5,350 pts x 1.0 = 101,219, 139 fires 5 steps | points: Yew 73.2%, Hawthorn 18.3%, Oak 5.4%, Rowan 2.4%, Strangler Fig 0.6%
+x3 farmer | new soil/4 | med 13,383,932 min 163,070 max 354,623,136 | steps 1:1.7% 2:81.8% 3:6.6% 4+:7.1% | planted 96.6% | top combo med 4.6% worst 16.6% | richest soil 140 | longest 8
+   best game top combo: 5,830 pts x 2069.8 = 12,066,643, 128 fires 3 steps | points: Yew 73.2%, Hawthorn 18.3%, Oak 5.4%, Rowan 2.4%, Strangler Fig 0.6% | boost: Yew 34.3%, Hawthorn 26.6%, Oak 17.6%, Alder 8.6%, Aspen 7.4%
+x3 farmer | new soil=1 timer | med 13,266,744 min 373,008 max 55,633,593 | steps 1:1.7% 2:79.8% 3:7.1% 4+:6.7% | planted 96.4% | top combo med 4.4% worst 17.6% | richest soil 30 | longest 8
+   best game top combo: 3,800 pts x 289.0 = 1,098,200, 104 fires 2 steps | points: Yew 73.2%, Hawthorn 18.3%, Oak 5.4%, Rowan 2.4%, Strangler Fig 0.6% | boost: Yew 34.4%, Hawthorn 27.3%, Oak 14.1%, Alder 9.0%, Aspen 7.0%
+   same games: true
+x3 network | today | med 138,117 min 2,991 max 4,821,935 | steps 1:29.6% 2:31.8% 3:10.9% 4+:4.9% | planted 74.4% | top combo med 3.2% worst 8.1% | richest soil 87 | longest 7
+   best game top combo: 2,905 pts x 1.0 = 127,835, 117 fires 3 steps | points: hybrids 72.2%, Yew 17.5%, Oak 5.4%, Hawthorn 4.2%, Rowan 0.4%
+x3 network | new soil/4 | med 1,850,294 min 2,991 max 210,087,161 | steps 1:5.2% 2:62.6% 3:11.5% 4+:8.2% | planted 90.4% | top combo med 7.6% worst 39.9% | richest soil 87 | longest 7
+   best game top combo: 3,180 pts x 3042.3 = 9,674,355, 118 fires 4 steps | points: hybrids 72.2%, Yew 17.5%, Oak 5.4%, Hawthorn 4.2%, Rowan 0.4% | boost: hybrids 48.1%, Yew 21.4%, Oak 19.9%, Hawthorn 7.4%, Aspen 1.0%
+x3 network | new soil=1 timer | med 1,272,554 min 3,543 max 122,717,723 | steps 1:8.4% 2:50.8% 3:13.4% 4+:8.8% | planted 84.0% | top combo med 7.9% worst 52.1% | richest soil 19.5 | longest 7
+   best game top combo: 3,180 pts x 2957.0 = 9,403,260, 118 fires 4 steps | points: hybrids 72.2%, Yew 17.5%, Oak 5.4%, Hawthorn 4.2%, Rowan 0.4% | boost: hybrids 65.1%, Yew 13.0%, Oak 12.2%, Hawthorn 6.6%, Rowan 1.4%
+   same games: true
+x3 spreader | today | med 219,028 min 2,653 max 8,464,471 | steps 1:36.3% 2:31.6% 3:13.3% 4+:2.3% | planted 60.4% | top combo med 2.4% worst 4.8% | richest soil 75.5 | longest 6
+   best game top combo: 4,240 pts x 1.0 = 137,845, 107 fires 3 steps | points: Yew 70.6%, Hawthorn 14.7%, hybrids 8.1%, Oak 3.9%, Rowan 2.1%
+x3 spreader | new soil/4 | med 2,597,090 min 2,670 max 671,381,478 | steps 1:6.1% 2:53.0% 3:14.1% 4+:2.4% | planted 91.2% | top combo med 6.1% worst 11.2% | richest soil 75.5 | longest 6
+   best game top combo: 4,240 pts x 3762.8 = 15,954,060, 107 fires 3 steps | points: Yew 70.6%, Hawthorn 14.7%, hybrids 8.1%, Oak 3.9%, Rowan 2.1% | boost: Yew 34.5%, Alder 24.1%, hybrids 15.7%, Hawthorn 11.4%, Oak 5.5%
+x3 spreader | new soil=1 timer | med 2,289,886 min 2,673 max 201,111,528 | steps 1:6.5% 2:52.9% 3:14.1% 4+:2.4% | planted 90.3% | top combo med 6.4% worst 10.6% | richest soil 17 | longest 6
+   best game top combo: 4,240 pts x 1023.0 = 4,337,520, 107 fires 3 steps | points: Yew 70.6%, Hawthorn 14.7%, hybrids 8.1%, Oak 3.9%, Rowan 2.1% | boost: Yew 38.1%, Alder 24.7%, Hawthorn 11.2%, hybrids 10.8%, Oak 5.8%
+   same games: true
+x3 saver | today | med 24,472 min 5,640 max 1,642,730 | steps 1:77.7% 2:8.2% 3:3.4% 4+:0.0% | planted 14.8% | top combo med 3.0% worst 7.1% | richest soil 30.5 | longest 5
+   best game top combo: 2,900 pts x 1.0 = 60,644, 85 fires 2 steps | points: hybrids 73.4%, Yew 17.1%, Hawthorn 3.3%, Oak 3.0%, Rowan 2.9%
+x3 saver | new soil/4 | med 35,239 min 5,670 max 63,127,248 | steps 1:53.5% 2:13.3% 3:4.7% 4+:0.0% | planted 32.0% | top combo med 6.1% worst 14.3% | richest soil 30.5 | longest 5
+   best game top combo: 2,900 pts x 1253.0 = 3,633,700, 85 fires 2 steps | points: hybrids 73.4%, Yew 17.1%, Hawthorn 3.3%, Oak 3.0%, Rowan 2.9% | boost: hybrids 66.5%, Hawthorn 11.2%, Aspen 6.0%, Alder 5.8%, Oak 5.3%
+x3 saver | new soil=1 timer | med 74,911 min 5,670 max 23,952,893 | steps 1:52.6% 2:14.8% 3:5.1% 4+:0.0% | planted 30.0% | top combo med 6.0% worst 14.3% | richest soil 19 | longest 5
+   best game top combo: 2,820 pts x 336.0 = 947,520, 72 fires 2 steps | points: hybrids 73.4%, Yew 17.1%, Hawthorn 3.3%, Oak 3.0%, Rowan 2.9% | boost: hybrids 61.5%, Hawthorn 9.3%, Oak 8.0%, Alder 6.8%, Yew 5.8%
+   same games: true
