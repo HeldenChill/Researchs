@@ -113,3 +113,10 @@ test('child copies a shaped reach whole', () => {
   const a = oakWith(reach);
   for (let seed = 1; seed <= 20; seed++) assert.deepEqual(breed(a, a, makeRng(seed), { ...CONFIG, mutationChance: 0 }).rules[0].reach, reach);
 });
+
+test('always tree with roots reach keeps its old range-1 aura', () => {
+  const s = makeState(1);
+  placeTree(s, tree('Birch', ['broadleaf'], { when: { always: true }, reach: { roots: true }, do: [{ verb: 'boost', amount: 0.5 }] }), 5, 5);
+  const n = placeTree(s, presetByName('Oak'), 6, 6);
+  assert.equal(multiplier(s, n), 1.5);
+});

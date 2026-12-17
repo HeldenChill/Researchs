@@ -18,7 +18,8 @@ function* auras(state, tree) {
     if (src === tree) continue;
     for (const r of src.genome.rules) {
       if (!r.when.always) continue;
-      if (!covers(r.reach, tree.x - src.x, tree.y - src.y)) continue;
+      const aura = r.reach.roots ? { range: 1 } : r.reach; // roots aura: range 1, as before shapes
+      if (!covers(aura, tree.x - src.x, tree.y - src.y)) continue;
       if (r.filter && !r.filter.tags.some((t) => tree.genome.tags.includes(t))) continue;
       for (const step of r.do) yield { src, step };
     }
