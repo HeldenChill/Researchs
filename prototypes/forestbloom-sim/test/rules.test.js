@@ -30,10 +30,34 @@ test('Fig with no broadleaf in range does nothing', () => {
   assert.equal(s.vitality, 0);
   assert.ok(s.cells.get('3,2').tree);
 });
-test('Linden with no flowering partner makes no child', () => {
+test('Linden forces young partner', () => {
+  const s = makeState(1);
+  const l = placeTree(s, presetByName('Linden'), 2, 2, { countdown: [1] });
+  const o = placeTree(s, presetByName('Oak'), 3, 2);
+  fire(s, l, 0, []);
+  assert.equal(s.born.length, 1);
+  assert.equal(l.genome.lifespan, 7); assert.equal(o.genome.lifespan, 11);
+  assert.equal(l.cooldown, 3); assert.equal(o.cooldown, 3);
+});
+test('Linden picks oldest neighbour', () => {
   const s = makeState(1);
   const l = placeTree(s, presetByName('Linden'), 2, 2);
-  placeTree(s, presetByName('Oak'), 3, 2);
+  placeTree(s, presetByName('Oak'), 3, 2, { age: 1 });
+  const b = placeTree(s, presetByName('Birch'), 1, 2, { age: 3 });
+  fire(s, l, 0, []);
+  assert.equal(s.born[0].partner, b);
+});
+test('Linden alone makes no child', () => {
+  const s = makeState(1);
+  const l = placeTree(s, presetByName('Linden'), 2, 2);
   fire(s, l, 0, []);
   assert.equal(s.born.length, 0);
+});
+test('forced breed can kill', async () => {
+  const { runSeason } = await import('../src/season.js');
+  const s = makeState(1);
+  placeTree(s, presetByName('Linden'), 2, 2, { countdown: [1] });
+  const b = placeTree(s, presetByName('Birch'), 3, 2, { age: 2 });
+  runSeason(s, null);
+  assert.equal(b.genome.lifespan, 3); assert.equal(b.alive, false);
 });

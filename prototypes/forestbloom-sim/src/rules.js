@@ -2,6 +2,7 @@
 import { inRange, rootsOf } from './board.js';
 import { killTree } from './season.js';
 import { breed } from './breed.js';
+import { startCooldown } from './boardbreed.js';
 
 // `every` plus all `modify timer` from living `always` trees whose range holds this tree; minimum 1.
 export function effectiveN(state, tree, i) {
@@ -40,7 +41,11 @@ export function selectTargets(state, tree, rule) {
   let out = tags?.includes('deadwood')
     ? cells.filter((c) => c.snag && c.snag.tags.some((t) => tags.includes(t)))
     : cells.filter((c) => c.tree && (!tags || c.tree.genome.tags.some((t) => tags.includes(t))));
-  if (typeof rule.pick === 'number' && out.length > rule.pick) {
+  const forced = rule.do.some((d) => d.verb === 'change' && d.op === 'create child');
+  if (forced && typeof rule.pick === 'number') {
+    // FBG-14 forced breed: oldest neighbours first, ties by lower order.
+    out = [...out].sort((a, b) => b.tree.age - a.tree.age || a.tree.order - b.tree.order).slice(0, rule.pick);
+  } else if (typeof rule.pick === 'number' && out.length > rule.pick) {
     const keep = new Set(state.rng.shuffle(out).slice(0, rule.pick));
     out = out.filter((c) => keep.has(c));
   }
@@ -71,7 +76,11 @@ export function fire(state, tree, i, queue) {
         if (cell.tree) killTree(state, cell.tree, 'removed');
         else cell.snag = null;
       } else if (step.verb === 'change' && step.op === 'create child') {
-        if (target) state.born.push({ child: breed(tree.genome, target.genome, state.rng, state.cfg), parent: tree, partner: target });
+        // FBG-14: forced breed ignores readiness; both lose 1 lifespan and start cooldown.
+        if (target && target.alive && tree.alive) {
+          state.born.push({ child: breed(tree.genome, target.genome, state.rng, state.cfg), parent: tree, partner: target });
+          for (const t of [tree, target]) { t.genome.lifespan -= 1; startCooldown(t); }
+        }
       }
     }
   }
