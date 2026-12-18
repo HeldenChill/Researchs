@@ -14,4 +14,5 @@ node rarity.mjs    # every hand card on every free cell: chance and score of eac
 
 - `engine.patch`: logs cell, soil, path and reaction for each fire; Yew `range 2 cross`; `cfg.soilTimerOnly` (Alder makes no soil when woken). `cfg.soilCombo` and `pathCurve` are the rejected path multiplier, off by default.
 - `report.txt`: full output of `report.mjs` on 2026-12-17.
+- `report-d.mjs`, `report-d.txt`, [report-d.md](report-d.md): shape D against today and CS-1 (2026-12-19). Build `srcd` like `srcx`, but from the current `src` (it has `fireOnce`), then add the waker log: see `srcd/waves.js`, lines with `waveDue`. Kept out of git like `srcx`.
 - `reach.patch` (apply after `engine.patch`) and `reach-*.mjs`: Aspen and Elder reach experiment, results in [reach-report.md](reach-report.md).

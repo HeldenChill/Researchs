@@ -1,0 +1,60 @@
+x1 farmer   | today T6    | med     13K min   6,855 max     34K | fires 376.5 | steps 1:60.1% 2:23.6% 3:15.0% 4+:1.2% | planted 20.9% | top combo med 4.5% worst 7.8% | longest 7
+x1 farmer   | CS-1 T6     | med     26K min   8,795 max     79K | fires 376.5 | steps 1:35.1% 2:33.4% 3:22.1% 4+:1.4% | planted 39.6% | top combo med 9.5% worst 18.7% | longest 7
+x1 farmer   | today once  | med     16K min   5,555 max     39K | fires 434 | steps 1:57.5% 2:19.0% 3:10.9% 4+:3.8% | planted 23.3% | top combo med 3.5% worst 6.0% | longest 4
+x1 farmer   | CS-1 once   | med     30K min   8,900 max    113K | fires 434 | steps 1:31.1% 2:26.7% 3:21.4% 4+:7.8% | planted 41.4% | top combo med 8.3% worst 12.3% | longest 4
+x1 farmer   | D once      | med     29K min   7,416 max     91K | fires 434 | steps 1:38.3% 2:21.0% 3:23.3% 4+:5.1% | planted 34.4% | top combo med 11.9% worst 18.0% | longest 4 | max m 3, fires m>1 2.5% | best top combo 11K 11 fires 4 steps, hub Aspen
+x1 network  | today T6    | med   3,359 min   1,781 max     10K | fires 174.5 | steps 1:71.7% 2:13.0% 3:8.4% 4+:0.0% | planted 5.9% | top combo med 8.4% worst 14.6% | longest 4
+x1 network  | CS-1 T6     | med   3,871 min   1,941 max     18K | fires 174.5 | steps 1:59.9% 2:14.6% 3:14.0% 4+:0.0% | planted 9.0% | top combo med 13.2% worst 27.5% | longest 4
+x1 network  | today once  | med   3,264 min   1,701 max   5,913 | fires 184 | steps 1:81.9% 2:14.2% 3:3.9% 4+:0.0% | planted 6.2% | top combo med 4.5% worst 11.3% | longest 4
+x1 network  | CS-1 once   | med   3,596 min   1,858 max     11K | fires 184 | steps 1:73.4% 2:16.3% 3:3.9% 4+:0.0% | planted 7.9% | top combo med 7.1% worst 23.5% | longest 4
+x1 network  | D once      | med   3,331 min   1,714 max   9,810 | fires 184 | steps 1:78.9% 2:14.1% 3:4.1% 4+:0.0% | planted 6.5% | top combo med 6.2% worst 17.6% | longest 4 | max m 2, fires m>1 0.0% | best top combo 1,727 9 fires 3 steps, hub Aspen
+x1 spreader | today T6    | med   3,270 min   1,265 max     12K | fires 215 | steps 1:74.8% 2:11.1% 3:9.4% 4+:0.1% | planted 3.3% | top combo med 8.8% worst 18.8% | longest 5
+x1 spreader | CS-1 T6     | med   3,501 min   1,295 max     22K | fires 215 | steps 1:67.4% 2:14.9% 3:15.2% 4+:0.2% | planted 4.3% | top combo med 14.5% worst 36.5% | longest 5
+x1 spreader | today once  | med   3,942 min   1,225 max     12K | fires 257 | steps 1:75.6% 2:12.5% 3:7.3% 4+:0.5% | planted 9.4% | top combo med 5.8% worst 18.8% | longest 4
+x1 spreader | CS-1 once   | med   4,981 min   1,255 max     21K | fires 257 | steps 1:64.3% 2:19.7% 3:11.5% 4+:0.4% | planted 19.6% | top combo med 13.4% worst 20.7% | longest 4
+x1 spreader | D once      | med   4,372 min   1,255 max     16K | fires 257 | steps 1:67.1% 2:16.3% 3:11.1% 4+:0.4% | planted 16.5% | top combo med 9.2% worst 20.7% | longest 4 | max m 2, fires m>1 0.0% | best top combo 1,509 11 fires 2 steps, hub Aspen
+x1 saver    | today T6    | med   4,247 min     798 max   9,731 | fires 223.5 | steps 1:74.6% 2:19.4% 3:1.6% 4+:0.0% | planted 12.8% | top combo med 6.4% worst 13.8% | longest 5
+x1 saver    | CS-1 T6     | med   4,457 min     798 max     13K | fires 223.5 | steps 1:72.1% 2:21.2% 3:2.1% 4+:0.0% | planted 18.6% | top combo med 8.2% worst 15.4% | longest 5
+x1 saver    | today once  | med   3,246 min     788 max   4,971 | fires 212.5 | steps 1:76.8% 2:17.1% 3:0.0% 4+:0.0% | planted 14.7% | top combo med 5.2% worst 12.7% | longest 4
+x1 saver    | CS-1 once   | med   3,663 min     788 max   5,900 | fires 212.5 | steps 1:74.7% 2:21.5% 3:0.0% 4+:0.0% | planted 20.7% | top combo med 5.3% worst 14.3% | longest 4
+x1 saver    | D once      | med   3,577 min     788 max   5,558 | fires 212.5 | steps 1:74.8% 2:20.3% 3:0.0% 4+:0.0% | planted 20.5% | top combo med 6.1% worst 12.7% | longest 4 | max m 2, fires m>1 0.0% | best top combo 375 8 fires 2 steps, hub Aspen
+x2 farmer   | today T6    | med     71K min     14K max    193K | fires 1103 | steps 1:58.4% 2:15.1% 3:10.9% 4+:4.1% | planted 24.2% | top combo med 3.0% worst 6.1% | longest 7
+x2 farmer   | CS-1 T6     | med    289K min     19K max    781K | fires 1103 | steps 1:16.3% 2:26.1% 3:20.7% 4+:9.9% | planted 61.0% | top combo med 12.6% worst 21.9% | longest 7
+x2 farmer   | today once  | med     57K min     13K max    251K | fires 898 | steps 1:66.8% 2:22.2% 3:9.4% 4+:3.5% | planted 26.8% | top combo med 3.0% worst 6.1% | longest 4
+x2 farmer   | CS-1 once   | med    162K min     18K max   1.79M | fires 898 | steps 1:24.4% 2:44.9% 3:13.6% 4+:12.7% | planted 71.7% | top combo med 11.0% worst 20.6% | longest 4
+x2 farmer   | D once      | med     64K min     14K max   1.51M | fires 898 | steps 1:57.6% 2:21.8% 3:11.5% 4+:6.4% | planted 33.6% | top combo med 7.8% worst 12.5% | longest 4 | max m 3, fires m>1 2.4% | best top combo 169K 21 fires 3 steps, hub Aspen
+x2 network  | today T6    | med   8,139 min   2,191 max     17K | fires 244 | steps 1:62.2% 2:22.1% 3:8.7% 4+:1.4% | planted 18.6% | top combo med 9.0% worst 15.8% | longest 5
+x2 network  | CS-1 T6     | med     11K min   2,191 max     56K | fires 244 | steps 1:41.5% 2:26.1% 3:7.4% 4+:1.1% | planted 34.4% | top combo med 17.9% worst 51.9% | longest 5
+x2 network  | today once  | med   9,150 min   1,921 max     15K | fires 310 | steps 1:71.9% 2:22.4% 3:1.8% 4+:0.0% | planted 18.8% | top combo med 5.5% worst 13.3% | longest 4
+x2 network  | CS-1 once   | med     12K min   1,921 max     30K | fires 310 | steps 1:53.7% 2:35.4% 3:1.7% 4+:0.0% | planted 38.8% | top combo med 11.5% worst 20.9% | longest 4
+x2 network  | D once      | med   9,734 min   1,921 max     23K | fires 310 | steps 1:66.3% 2:24.0% 3:1.7% 4+:0.0% | planted 24.8% | top combo med 8.6% worst 16.5% | longest 4 | max m 2, fires m>1 0.0% | best top combo 2,288 7 fires 3 steps, hub Aspen
+x2 spreader | today T6    | med     14K min   3,105 max     72K | fires 523 | steps 1:72.6% 2:11.3% 3:12.7% 4+:0.0% | planted 12.5% | top combo med 3.5% worst 5.5% | longest 8
+x2 spreader | CS-1 T6     | med     19K min   3,373 max   1.04M | fires 523 | steps 1:50.2% 2:15.1% 3:15.6% 4+:0.0% | planted 18.6% | top combo med 8.6% worst 18.4% | longest 8
+x2 spreader | today once  | med     14K min   3,020 max     28K | fires 498.5 | steps 1:77.1% 2:10.1% 3:5.9% 4+:0.1% | planted 7.8% | top combo med 3.2% worst 11.5% | longest 4
+x2 spreader | CS-1 once   | med     18K min   3,243 max     40K | fires 498.5 | steps 1:59.0% 2:19.2% 3:7.1% 4+:0.0% | planted 20.6% | top combo med 7.4% worst 18.4% | longest 4
+x2 spreader | D once      | med     16K min   3,224 max    126K | fires 498.5 | steps 1:55.4% 2:11.0% 3:6.1% 4+:0.0% | planted 11.1% | top combo med 6.2% worst 28.1% | longest 4 | max m 2, fires m>1 0.4% | best top combo 18K 3 fires 3 steps, hub Rowan
+x2 saver    | today T6    | med     11K min   6,483 max     27K | fires 400.5 | steps 1:70.5% 2:16.2% 3:5.7% 4+:1.6% | planted 13.2% | top combo med 6.3% worst 14.3% | longest 6
+x2 saver    | CS-1 T6     | med     18K min   7,189 max     80K | fires 400.5 | steps 1:51.2% 2:17.9% 3:7.7% 4+:1.9% | planted 17.1% | top combo med 13.2% worst 37.7% | longest 6
+x2 saver    | today once  | med   9,966 min   2,133 max     15K | fires 346.5 | steps 1:83.4% 2:13.3% 3:2.6% 4+:0.0% | planted 11.8% | top combo med 3.8% worst 6.4% | longest 5
+x2 saver    | CS-1 once   | med     11K min   2,373 max     25K | fires 346.5 | steps 1:62.3% 2:22.9% 3:3.4% 4+:0.0% | planted 17.6% | top combo med 10.9% worst 16.6% | longest 5
+x2 saver    | D once      | med     10K min   2,178 max     27K | fires 346.5 | steps 1:74.6% 2:13.7% 3:2.8% 4+:0.0% | planted 11.7% | top combo med 5.7% worst 23.1% | longest 5 | max m 2, fires m>1 0.0% | best top combo 5,040 3 fires 3 steps, hub Rowan
+x3 farmer   | today T6    | med    158K min     46K max    595K | fires 1487.5 | steps 1:62.0% 2:17.8% 3:14.4% 4+:6.4% | planted 27.4% | top combo med 3.4% worst 5.1% | longest 9
+x3 farmer   | CS-1 T6     | med    844K min     94K max  12.17M | fires 1487.5 | steps 1:11.4% 2:35.5% 3:26.7% 4+:15.5% | planted 80.4% | top combo med 10.6% worst 25.8% | longest 9
+x3 farmer   | today once  | med    120K min     33K max    259K | fires 1140.5 | steps 1:68.8% 2:20.6% 3:10.5% 4+:2.1% | planted 25.7% | top combo med 2.7% worst 4.3% | longest 6
+x3 farmer   | CS-1 once   | med    423K min     39K max   2.65M | fires 1140.5 | steps 1:15.7% 2:57.4% 3:19.6% 4+:4.8% | planted 78.7% | top combo med 11.9% worst 19.4% | longest 6
+x3 farmer   | D once      | med    241K min     34K max   1.40M | fires 1140.5 | steps 1:31.3% 2:35.4% 3:24.7% 4+:3.5% | planted 39.0% | top combo med 7.4% worst 27.9% | longest 6 | max m 4, fires m>1 2.0% | best top combo 87K 23 fires 4 steps, hub Aspen
+x3 network  | today T6    | med     12K min   2,991 max     67K | fires 467.5 | steps 1:67.5% 2:17.5% 3:6.2% 4+:5.8% | planted 10.0% | top combo med 6.4% worst 16.3% | longest 11
+x3 network  | CS-1 T6     | med     14K min   2,991 max    345K | fires 467.5 | steps 1:49.6% 2:23.4% 3:9.4% 4+:6.8% | planted 16.3% | top combo med 16.9% worst 39.9% | longest 11
+x3 network  | today once  | med     11K min     830 max     53K | fires 407.5 | steps 1:80.1% 2:14.8% 3:1.8% 4+:0.0% | planted 7.6% | top combo med 4.7% worst 16.1% | longest 5
+x3 network  | CS-1 once   | med     12K min     980 max    112K | fires 407.5 | steps 1:66.3% 2:19.9% 3:2.1% 4+:0.0% | planted 13.4% | top combo med 13.2% worst 20.2% | longest 5
+x3 network  | D once      | med     11K min     830 max     75K | fires 407.5 | steps 1:69.0% 2:17.7% 3:4.0% 4+:0.0% | planted 10.9% | top combo med 7.8% worst 18.0% | longest 5 | max m 2, fires m>1 0.0% | best top combo 6,652 11 fires 2 steps, hub Aspen x Hawthorn g1
+x3 spreader | today T6    | med     71K min   2,653 max    218K | fires 949.5 | steps 1:65.7% 2:8.8% 3:14.4% 4+:1.5% | planted 19.8% | top combo med 4.0% worst 8.5% | longest 5
+x3 spreader | CS-1 T6     | med    230K min   2,670 max   2.19M | fires 949.5 | steps 1:23.8% 2:18.4% 3:28.8% 4+:1.1% | planted 55.3% | top combo med 15.3% worst 37.9% | longest 5
+x3 spreader | today once  | med     47K min   2,633 max    156K | fires 686.5 | steps 1:79.7% 2:11.6% 3:5.0% 4+:0.8% | planted 15.5% | top combo med 3.1% worst 5.5% | longest 4
+x3 spreader | CS-1 once   | med    120K min   2,650 max    662K | fires 686.5 | steps 1:43.1% 2:27.7% 3:6.9% 4+:1.0% | planted 53.7% | top combo med 12.8% worst 21.3% | longest 4
+x3 spreader | D once      | med     48K min   2,650 max    300K | fires 686.5 | steps 1:72.2% 2:15.7% 3:6.9% 4+:0.9% | planted 21.3% | top combo med 5.9% worst 15.2% | longest 4 | max m 3, fires m>1 0.0% | best top combo 28K 31 fires 2 steps, hub Aspen
+x3 saver    | today T6    | med     21K min   5,640 max    115K | fires 552.5 | steps 1:82.1% 2:8.7% 3:4.5% 4+:1.2% | planted 3.1% | top combo med 2.9% worst 10.1% | longest 5
+x3 saver    | CS-1 T6     | med     36K min   5,670 max    639K | fires 552.5 | steps 1:68.9% 2:12.7% 3:11.9% 4+:2.1% | planted 8.0% | top combo med 6.9% worst 32.2% | longest 5
+x3 saver    | today once  | med     28K min   6,730 max     83K | fires 652.5 | steps 1:88.0% 2:9.7% 3:2.7% 4+:0.0% | planted 6.7% | top combo med 2.5% worst 8.0% | longest 4
+x3 saver    | CS-1 once   | med     32K min   6,760 max    257K | fires 652.5 | steps 1:72.3% 2:26.2% 3:3.8% 4+:0.0% | planted 21.9% | top combo med 8.7% worst 14.3% | longest 4
+x3 saver    | D once      | med     29K min   6,760 max    138K | fires 652.5 | steps 1:84.9% 2:13.3% 3:3.0% 4+:0.0% | planted 8.8% | top combo med 4.3% worst 12.6% | longest 4 | max m 3, fires m>1 0.0% | best top combo 8,353 12 fires 2 steps, hub Aspen
