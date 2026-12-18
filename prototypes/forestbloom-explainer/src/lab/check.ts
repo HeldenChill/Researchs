@@ -1,6 +1,13 @@
 // Self-check: node build of this file must print ok. Run: npm run lab:check
 import { botMove, bestCell, clone, exampleBoard, grownBoard, plant, season, singleBoard, newBoard } from './engine';
+import { scoreD } from './scored';
 const eq = (a: any, b: any, m: string) => { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`${m}: got ${JSON.stringify(a)}, want ${JSON.stringify(b)}`); };
+// Shape D: spec worked example R -> A -> B, 10 points each, x1.5, x2, x1.5: B 15, A 50, R 90.
+eq(scoreD([{ step: 1, points: 10, mult: 1.5, wakers: [] }, { step: 2, points: 10, mult: 2, wakers: [0] }, { step: 3, points: 10, mult: 1.5, wakers: [1] }]).value, [90, 50, 15], 'D chain');
+// Convergence: C woken by A and B in one wave, 10 points x1 -> m 2, value 20, each waker absorbs 10.
+const cv = scoreD([{ step: 1, points: 0, mult: 1, wakers: [] }, { step: 1, points: 0, mult: 1, wakers: [] }, { step: 2, points: 10, mult: 1, wakers: [0, 1] }]);
+eq([cv.value, cv.total], [[10, 10, 20], 20], 'D converge');
+eq(scoreD([{ step: 1, points: 30, mult: 2, wakers: [] }]).total, 60, 'root has no wakers');
 const ex = plant(exampleBoard(), 'Willow', 0, 5);
 for (const f of ex.fires) console.log(f.step, f.name, f.event, f.does, f.points, f.boost, f.totalPoints, f.totalMult, 'parent', f.parent);
 eq([ex.reactions.length, ex.reactions[0].points, ex.reactions[0].mult, ex.vitality, ex.today], [1, 190, 6.5, 1235, 360], 'example');
