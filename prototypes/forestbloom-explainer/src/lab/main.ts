@@ -49,7 +49,7 @@ const inspect = (x: number, y: number) => { $('inspect').textContent = describe(
 const labels = () => { for (const b of boardEl.children as any) b.setAttribute('aria-label', `Column ${+b.dataset.x + 1}, row ${+b.dataset.y + 1}. ${describe(+b.dataset.x, +b.dataset.y)}`); };
 
 // --- Totals and ledger
-function totals(points: number, mult: number, vitality: number, bump?: 'points' | 'mult') {
+function totals(points: number, mult: number, vitality: number, bump?: 'points' | 'mult' | 'vitality') {
   $('points').textContent = n(points); $('mult').textContent = n(mult); $('vitality').textContent = n(vitality);
   if (bump && !view.reduced) $(bump).animate([{ transform: 'scale(1.22)' }, { transform: 'scale(1)' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.3,1)' });
 }
@@ -73,8 +73,8 @@ function row(f: Fire, s: Script) {
   cell('n', String(f.step), '');
   cell('', f.name, `${why}, ${f.does}`);
   cell('n pts', f.points ? `+${n(f.points)}` : '0', f.pointsText);
-  cell('n bst', f.boost ? `+${n(f.boost)}` : '0', boost);
-  cell('n', `${n(f.totalPoints)} × ${n(f.totalMult)}`, s.reactions.length > 1 ? s.reactions[f.reaction].cause : '');
+  cell('n bst', `×${n(f.mult * f.m)}`, [boost, f.m > 1 ? `× ${f.m} wakers` : ''].filter(Boolean).join(', '));
+  cell('n', n(f.value), `(${n(f.points)} + ${n(f.absorbed)}) × ${n(f.mult * f.m)}${s.reactions.length > 1 ? ` · ${s.reactions[f.reaction].cause}` : ''}`);
   tr.addEventListener('pointerenter', () => { view.hover = { x: f.x, y: f.y }; });
   tr.addEventListener('pointerleave', () => { view.hover = null; });
   $('rows').append(tr);
@@ -87,7 +87,7 @@ async function show(s: Script) {
   clearLedger(); $('ledger').hidden = !s.fires.length;
   totals(0, 1, 0); $('title').textContent = s.title;
   const gap = Math.min(1.5, Math.max(0.12, 10 / Math.max(1, s.fires.length))), many = gap < 0.9; // long reactions overlap their fires
-  const part: number[] = s.reactions.map(() => 0);
+  // Phase 1, going out: each woken tree shows its multiplier; nothing scores yet.
   for (const st of s.stages) {
     if (st.note) {
       say(st.note === 'plant' ? s.title : st.note);
@@ -97,35 +97,46 @@ async function show(s: Script) {
     }
     const landing: Promise<void>[] = [];
     for (const i of st.fires) {
-      const f = s.fires[i], p = f.parent >= 0 ? s.fires[f.parent] : null;
+      const f = s.fires[i];
       if (stepping) { view.paused = true; stepping = false; syncPlay(); await view.wait(0.001); if (stale()) return; }
-      say(`Step ${f.step}: ${f.name} ${f.does}.`);
-      if (p && (p.x !== f.x || p.y !== f.y)) { const l = view.link(p, f, f.event === 'activate' ? 'activate' : 'change'); if (!many) await l; }
+      say(`Step ${f.step}: ${f.name} ${f.does}${f.m > 1 ? `, woken by ${f.m} trees at once` : ''}.`);
+      const links = f.wakers.map((w) => s.fires[w]).filter((p) => p.x !== f.x || p.y !== f.y).map((p) => view.link(p, f, f.event === 'activate' ? 'activate' : 'change'));
+      if (!many) await Promise.all(links);
       if (stale()) return;
       view.glow(f.x, f.y);
       for (const t of f.targets) view.ring(t.x, t.y, f.points ? 'add' : 'activate');
       row(f, s);
-      const land = (which: 'points' | 'mult', points: number, mult: number) => {
-        if (stale()) return;
-        part[f.reaction] = points * mult;
-        totals(points, mult, part.reduce((a, b) => a + b, 0), which);
-      };
-      if (f.points) landing.push(view.fly(f.x, f.y, `+${n(f.points)}`, 'add', $('points'), -1).then(() => land('points', f.totalPoints, f.totalMult - (f.boost ? f.boost : 0))));
-      if (f.boost) landing.push(view.fly(f.x, f.y, `+${n(f.boost)}`, 'boost', $('mult'), 1, f.points ? 1.3 : 1.1).then(() => land('mult', f.totalPoints, f.totalMult)));
+      landing.push(view.fly(f.x, f.y, `×${n(f.mult)}${f.m > 1 ? ` ×${f.m}` : ''}`, 'boost', $('mult'), 1));
       await view.wait(gap);
       if (stale()) return;
     }
     await Promise.all(landing); await view.morph(st.to);
     if (stale()) return;
   }
-  forest += s.vitality;
-  if (s.reactions.length === 1) {
-    const r = s.reactions[0]; totals(r.points, r.mult, r.vitality);
-    $('sum').textContent = `${n(r.points)} points × ${n(r.mult)} = ${n(r.vitality)} Vitality. Today’s game would give ${n(s.today)}.`;
-  } else if (s.reactions.length) {
-    $('vitality').textContent = n(s.vitality);
-    $('sum').textContent = `${s.reactions.length} separate reactions add up to ${n(s.vitality)} Vitality. Today’s game would give ${n(s.today)}.`;
+  // Phase 2, coming back: the last wave scores first; each tree gives its value back to the trees that woke it.
+  let got = 0;
+  for (const st of [...s.stages].reverse()) {
+    if (st.note) continue;
+    const landing: Promise<void>[] = [];
+    for (const i of [...st.fires].reverse()) {
+      const f = s.fires[i];
+      if (stepping) { view.paused = true; stepping = false; syncPlay(); await view.wait(0.001); if (stale()) return; }
+      say(`Step ${f.step}: ${f.name} gives ${n(f.value)}${f.wakers.length > 1 ? `, split ${f.wakers.length} ways` : ''}.`);
+      totals(f.points + f.absorbed, f.mult * f.m, got, 'points');
+      view.glow(f.x, f.y);
+      if (f.wakers.length) {
+        const back = f.wakers.map((w) => s.fires[w]).filter((p) => p.x !== f.x || p.y !== f.y).map((p) => view.link(f, p, 'add'));
+        if (!many) await Promise.all(back);
+      } else landing.push(view.fly(f.x, f.y, `+${n(f.value)}`, 'add', $('vitality'), 1).then(() => { if (!stale()) { got += f.value; totals(f.points + f.absorbed, f.mult * f.m, got, 'vitality'); } }));
+      await view.wait(gap);
+      if (stale()) return;
+    }
+    await Promise.all(landing);
+    if (stale()) return;
   }
+  forest += s.d;
+  $('vitality').textContent = n(s.d);
+  if (s.reactions.length) $('sum').textContent = `${s.reactions.length > 1 ? `${s.reactions.length} separate reactions: ` : ''}D gives ${n(s.d)} Vitality. CS-1 would give ${n(s.vitality)}, today’s game ${n(s.today)}.`;
   say(s.fires.length ? `Done: ${s.fires.length} fire${s.fires.length === 1 ? '' : 's'} in ${s.steps} step${s.steps === 1 ? '' : 's'}.`
     : s.title === 'The season ends' ? 'Nothing fired this season.' : 'Nothing reacted. Plant beside an Aspen’s group to start a combo.');
   view.show(snap(state)); labels(); status();
