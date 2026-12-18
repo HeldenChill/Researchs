@@ -1,6 +1,7 @@
 // Live board renderer: one world on one canvas, drawn every frame. Its clock can pause, step, speed up or rush.
 import { C, FONT, TAG, VERB } from '../theme';
 import { CellView, SIZE, Snap } from './engine';
+import { Juice, JUICE } from './juice';
 
 const easeInCubic = (p: number) => p ** 3;
 const easeOutCubic = (p: number) => 1 - (1 - p) ** 3;
@@ -17,7 +18,7 @@ const mix = (a: string, b: string, t: number) => {
 interface Token { kind: 'tree' | 'snag' | 'blight'; name: string; id: number; scale: number; glow: number }
 interface Vis { soil: number; tok: Token | null; gone: Token[]; ring: number; ringColour: string }
 type Draw = (g: CanvasRenderingContext2D, p: number) => void;
-type P = { x: number; y: number };
+export type P = { x: number; y: number };
 
 export class View {
   cells: Vis[] = [];
@@ -39,7 +40,7 @@ export class View {
 
   // Waits and effects run on simulation seconds, not wall time.
   wait(s: number) { return new Promise<void>((go) => this.waits.push({ at: this.now + s, go })); }
-  private play(d: number, draw: Draw) { return new Promise<void>((done) => this.fx.push({ t0: this.now, d, draw, done })); }
+  play(d: number, draw: Draw) { return new Promise<void>((done) => this.fx.push({ t0: this.now, d, draw, done })); }
   private tick(dt: number) {
     if (!this.paused) this.now += dt * (this.rush || this.reduced ? 40 : this.speed);
     const due = this.waits.filter((w) => w.at <= this.now);
@@ -108,6 +109,38 @@ export class View {
       g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill();
     });
   }
+  // --- Absorb juice: a woken tree hands its value back to the tree that woke it (shape D, phase 2).
+  // Every style ends with land(): the waker squashes, rings and sparks, so the hit reads the same.
+  absorb(style: Juice, a: P, b: P, text: string, d = 0.9): Promise<void> {
+    if (this.reduced) return this.link(a, b, 'add', 0.4);
+    const fly = JUICE[style](this, a, b, text, d);
+    return fly.then(() => this.land(b, text));
+  }
+  land(b: P, text = '') {
+    const t = this.vis(b.x, b.y).tok, B = () => this.centre(b.x, b.y), c = () => this.box().c;
+    if (t) this.play(0.35, (_, p) => { t.scale = p >= 1 ? 1 : 1 + 0.28 * Math.sin(Math.PI * p) * (1 - p); t.glow = 1 - p; });
+    const sparks = Array.from({ length: 9 }, (_, i) => ({ a: (i / 9) * Math.PI * 2 + Math.random() * 0.4, v: 0.6 + Math.random() * 0.6 }));
+    return this.play(0.45, (g, p) => {
+      const o = B(), r = c() * (0.3 + 0.5 * easeOutCubic(p));
+      g.globalAlpha = 1 - p; g.strokeStyle = VERB.add; g.lineWidth = 4 * (1 - p) + 1;
+      g.beginPath(); g.arc(o.x, o.y, r, 0, 7); g.stroke();
+      g.fillStyle = '#FFD23F';
+      for (const k of sparks) { const d = c() * 0.75 * k.v * easeOutCubic(p); g.beginPath(); g.arc(o.x + Math.cos(k.a) * d, o.y + Math.sin(k.a) * d, 3.2 * (1 - p) + 0.5, 0, 7); g.fill(); }
+      if (text) { g.globalAlpha = Math.min(1, (1 - p) * 3); g.font = `800 ${Math.max(13, c() * 0.24)}px ${FONT.display}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = VERB.add; g.fillText(`+${text}`, o.x, o.y - c() * (0.55 + 0.3 * p)); }
+    });
+  }
+  pill(g: CanvasRenderingContext2D, x: number, y: number, text: string, sx = 1, sy = 1, alpha = 1) {
+    const c = this.box().c;
+    g.save(); g.translate(x, y); g.scale(sx, sy); g.globalAlpha = alpha;
+    g.font = `800 ${Math.max(13, c * 0.24)}px ${FONT.display}`;
+    const w = g.measureText(text).width + 14, h = Math.max(20, c * 0.34);
+    g.fillStyle = VERB.add; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, h / 2); g.fill();
+    g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 0, 1);
+    g.restore();
+  }
+  tok(p: P) { return this.vis(p.x, p.y).tok; }
+  ends(a: P, b: P) { return { A: this.centre(a.x, a.y), B: this.centre(b.x, b.y), c: this.box().c }; }
+
   // A number lifts off its tree, hangs long enough to read, then arcs into a total.
   fly(x: number, y: number, text: string, verb: string, to: HTMLElement, side: number, d = 1.1) {
     return this.play(d, (g, p) => {

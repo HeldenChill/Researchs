@@ -1,6 +1,7 @@
 // Combo lab page: a live forest on the simulator's engine, with every reaction shown as two totals.
 import { bestCell, botMove, cellAt, clone, exampleBoard, Fire, free, grownBoard, newBoard, plant, Script, season, setUp, singleBoard, SIZE, snap } from './engine';
 import { colourOf, View } from './view';
+import { Juice, JUICE_NAMES } from './juice';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const n = (v: number) => v.toLocaleString('en-US', { maximumFractionDigits: 2 });
@@ -29,6 +30,21 @@ let state: any, forest = 0, picked = 'Willow', tool = 'plant', current = 'exampl
 let auto = false, busy = false, stepping = false, run = 0, loopId = 0;
 let history: { state: any; forest: number }[] = [];
 let chain: Promise<void> = Promise.resolve();
+// Absorb juice picker: the style of the give-back trip in phase 2. Remembered between visits.
+let juice: Juice = (localStorage.getItem('fb-juice') as Juice) in JUICE_NAMES ? localStorage.getItem('fb-juice') as Juice : 'slingshot';
+let last: Script | null = null;
+{
+  const sel = $<HTMLSelectElement>('juice');
+  for (const [k, label] of Object.entries(JUICE_NAMES)) sel.append(new Option(label, k, false, k === juice));
+  sel.addEventListener('change', () => { juice = sel.value as Juice; localStorage.setItem('fb-juice', juice); });
+  // Replay the last move with the chosen style. The board steps back to where the move started.
+  $('replay').addEventListener('click', () => {
+    if (!last || busy) return;
+    const s = last; forest -= s.d;
+    view.show(s.stages[0]?.from ?? snap(state));
+    chain = chain.then(() => show(s));
+  });
+}
 
 // --- Cells: real buttons laid over the board, so mouse, touch and keyboard all work.
 for (let y = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++) {
@@ -82,6 +98,7 @@ function row(f: Fire, s: Script) {
 
 // --- Play one recorded reaction on the live board. A newer load or undo makes this one stale.
 async function show(s: Script) {
+  last = s;
   const mine = ++run, stale = () => mine !== run;
   busy = true; view.hint = null;
   clearLedger(); $('ledger').hidden = !s.fires.length; view.tags.clear();
@@ -132,7 +149,7 @@ async function show(s: Script) {
     for (const f of fs) {
       view.glow(f.x, f.y);
       view.tags.set(`${f.x},${f.y}`, { text: n(f.value), verb: 'add' });
-      if (f.wakers.length) for (const p of f.wakers.map((w) => s.fires[w])) { if (p.x !== f.x || p.y !== f.y) moves.push(view.link(f, p, 'add')); }
+      if (f.wakers.length) for (const p of f.wakers.map((w) => s.fires[w])) { if (p.x !== f.x || p.y !== f.y) moves.push(view.absorb(juice, f, p, n(f.value / f.wakers.length))); }
       else { wave += f.value; moves.push(view.fly(f.x, f.y, `+${n(f.value)}`, 'add', $('vitality'), 1)); }
     }
     totals(fs.reduce((a, f) => a + f.points + f.absorbed, 0), fs.reduce((a, f) => Math.max(a, f.mult * f.m), 1), got, 'points');
