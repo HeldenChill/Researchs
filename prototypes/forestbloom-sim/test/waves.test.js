@@ -58,6 +58,20 @@ test('activate loop ends', () => {
   assert.ok(s.stats.maxWaves < 10, `waves ${s.stats.maxWaves}`);
   assert.equal(s.stats.waveCapHits, 0);
 });
+test('fire once ends ping-pong', () => {
+  const run = (extra) => {
+    const s = loopBoard(extra), c = {};
+    s.chainLog = []; const push = s.chainLog.push.bind(s.chainLog);
+    s.chainLog.push = (e) => { c[e.listenerId] = (c[e.listenerId] ?? 0) + 1; return push(e); };
+    runSeason(s, null);
+    return Object.values(c);
+  };
+  assert.ok(Math.max(...run()) > 1, 'T6 lets a relay fire again');
+  const once = run({ fireOnce: true });
+  assert.ok(once.length > 0);
+  assert.equal(Math.max(...once), 1);
+});
+
 test('queue mode unchanged', () => {
   const s = handplayStart();
   runSeason(s, { genome: presetByName('Birch'), x: 3, y: 1 });

@@ -29,7 +29,7 @@ function listenersOf(state, ev) {
   const out = [];
   for (const t of state.trees) {
     if (!awake(t)) continue;
-    const key = `${t.id}|${ev.type}|${ev.sourceId}|${ev.affectedId}`;
+    const key = state.cfg.fireOnce ? `${t.id}` : `${t.id}|${ev.type}|${ev.sourceId}|${ev.affectedId}`; // fireOnce: SF-6, lab only
     if (state.answered.has(key)) continue;
     const rules = [];
     t.genome.rules.forEach((r, i) => {
@@ -57,6 +57,7 @@ export function runWaves(state, seeds) {
   const pending = state.events;
   state.events = [];
   let fires = [...seeds.map((f) => ({ ...f, event: f.event ?? 'timer', origin: 'auto' })), ...pending.flatMap((ev) => listenersOf(state, ev))];
+  if (cfg.fireOnce) for (const f of seeds) state.answered.add(`${f.tree.id}`); // a timer fire counts as its one fire
   let waves = 0, fizzles = 0;
   while (fires.length) {
     if (waves >= cfg.waveCap) { state.stats.waveCapHits++; break; }
