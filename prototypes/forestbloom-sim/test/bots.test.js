@@ -44,3 +44,20 @@ test('bots stop on full board', () => {
     assert.equal(s.placementsThisSeason, 0, name);
   }
 });
+
+// scorer: tries every hand card on nearby cells and keeps the planting that scores most under cfg.scoring.
+test('scorer plants beside Aspen under D', () => {
+  const s = makeState(1, { ...CONFIG, chainMode: 'waves', presetSet: 'reaction', seasonMode: 'multi', scoring: 'd' });
+  placeTree(s, P('Aspen'), 2, 2, { age: 4 }); placeTree(s, P('Oak'), 3, 2, { age: 4 }); placeTree(s, P('Birch'), 4, 2, { age: 4 });
+  startSeason(s); s.hand = [P('Willow')];
+  BOTS.scorer(s);
+  const w = s.trees.find((t) => t.genome.name === 'Willow');
+  assert.ok(w && Math.max(Math.abs(w.x - 2), Math.abs(w.y - 2)) <= 1, `Willow at ${w?.x},${w?.y}`);
+  assert.ok(s.vitality > 0);
+});
+test('scorer spends no seeds when nothing scores', () => {
+  const s = seeded(3);
+  s.cfg = { ...s.cfg, scoring: 'd' };
+  BOTS.scorer(s);
+  assert.equal(s.store.length, 3);
+});

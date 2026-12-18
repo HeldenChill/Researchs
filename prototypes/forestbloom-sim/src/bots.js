@@ -114,4 +114,24 @@ function greedy(state) {
   if (top) play(state, { ...top.c, x: top.cell.x, y: top.cell.y });
 }
 
-export const BOTS = { greedy, network, farmer, saver, spreader };
+// Score chaser (2026-12-19): each placement tries every hand card on nearby cells on a copy of the game and keeps
+// the planting whose own reaction scores most under cfg.scoring (today, cs1 or d). Ties go to the most neighbours.
+// It pays seeds for an extra placement only when that planting scores. ponytail: immediate reaction only, no season lookahead.
+function scorer(state) {
+  for (;;) {
+    const need = Math.max(0, nextCost(state) - state.energy);
+    const pay = oldestSeeds(state, need);
+    if (!pay || !state.hand.length) return;
+    let top = null;
+    for (let index = 0; index < state.hand.length; index++) for (const cell of candidates(state, 6)) {
+      const s = cloneState(state), start = s.vitality;
+      if (!play(s, { from: 'hand', index, x: cell.x, y: cell.y, pay }).ok) continue;
+      const gain = s.vitality - start, tie = farmerScore(state, cell);
+      if (!top || gain > top.gain || (gain === top.gain && tie > top.tie)) top = { index, cell, gain, tie };
+    }
+    if (!top || (need > 0 && top.gain <= 0)) return;
+    if (!play(state, { from: 'hand', index: top.index, x: top.cell.x, y: top.cell.y, pay }).ok) return;
+  }
+}
+
+export const BOTS = { greedy, network, farmer, saver, spreader, scorer };
