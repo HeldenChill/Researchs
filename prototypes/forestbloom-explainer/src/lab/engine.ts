@@ -36,7 +36,7 @@ export interface Fire {
 }
 export interface Reaction { cause: string; points: number; mult: number; vitality: number; d: number }
 export interface Stage { from: Snap; to: Snap; fires: number[]; note?: string }
-export interface Script { title: string; stages: Stage[]; fires: Fire[]; reactions: Reaction[]; vitality: number; d: number; today: number; steps: number }
+export interface Script { origin?: { x: number; y: number }; title: string; stages: Stage[]; fires: Fire[]; reactions: Reaction[]; vitality: number; d: number; today: number; steps: number }
 
 export function newBoard(seed = 1, once = true): any {
   const s = makeState(seed, { ...CFG, fireOnce: once });
@@ -147,6 +147,7 @@ const close = (script: Script, state: any, start: number) => { script.vitality =
 // Plant one tree. Everything it sets off is one reaction.
 export function plant(state: any, name: string, x: number, y: number): Script {
   const script = blank(`You plant ${short(name)}`), start = state.vitality, from = snap(state);
+  script.origin = { x, y };
   const tree = placeTree(state, genome(state, name), x, y);
   script.stages.push({ from, to: snap(state), fires: [], note: 'plant' });
   state.answered = new Set();
@@ -188,6 +189,7 @@ export function botMove(state: any): Script | null {
   }
   if (!at) return null;
   const title = `The farmer plants ${short(card.name)}`, script = blank(title), start = state.vitality, from = snap(state);
+  script.origin = { x: at.x, y: at.y };
   record(state, script, () => play(state, { from: 'hand', index: 0, x: at.x, y: at.y, pay }), title);
   const after = script.stages[0]?.from ?? snap(state);
   script.stages.unshift({ from, to: after, fires: [], note: 'plant' });

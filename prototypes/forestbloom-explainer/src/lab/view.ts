@@ -23,6 +23,7 @@ export class View {
   cells: Vis[] = [];
   now = 0; speed = 1; rush = false; paused = false;
   hover: P | null = null; hint: P | null = null;
+  tags = new Map<string, { text: string; verb: string }>(); // badge that stays on a cell, e.g. a tree's multiplier
   reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   private fx: { draw: Draw; t0: number; d: number; done: () => void }[] = [];
   private waits: { at: number; go: () => void }[] = [];
@@ -60,6 +61,7 @@ export class View {
 
   // Jump to a board: drops anything still moving.
   show(snap: Snap) {
+    this.tags.clear();
     this.fx = [];
     for (const c of snap) {
       const v = this.vis(c.x, c.y);
@@ -148,6 +150,13 @@ export class View {
       g.fillStyle = '#5E4428'; g.textAlign = 'center'; g.textBaseline = 'middle';
       g.fillText(String(soil), X + c / 2 - w / 2 - 4, Y + c / 2 - h / 2 - 3);
     });
+    for (const [k, t] of this.tags) {
+      const [x, y] = k.split(',').map(Number), X = b.x + (x + 1) * c, Y = b.y + y * c;
+      g.globalAlpha = 1; g.font = `800 ${Math.max(11, c * 0.2)}px ${FONT.body}`;
+      const w = g.measureText(t.text).width + 10, h = Math.max(15, c * 0.27);
+      g.fillStyle = VERB[t.verb]; g.beginPath(); g.roundRect(X - w - 2, Y + 2, w, h, 5); g.fill();
+      g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t.text, X - w / 2 - 2, Y + 2 + h / 2 + 1);
+    }
     for (const f of [...this.fx]) {
       const p = Math.min(1, (this.now - f.t0) / f.d);
       g.save(); f.draw(g, p); g.restore();

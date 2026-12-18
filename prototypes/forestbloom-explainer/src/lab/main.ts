@@ -84,7 +84,7 @@ function row(f: Fire, s: Script) {
 async function show(s: Script) {
   const mine = ++run, stale = () => mine !== run;
   busy = true; view.hint = null;
-  clearLedger(); $('ledger').hidden = !s.fires.length;
+  clearLedger(); $('ledger').hidden = !s.fires.length; view.tags.clear();
   totals(0, 1, 0); $('title').textContent = s.title;
   const gap = Math.min(1.5, Math.max(0.12, 10 / Math.max(1, s.fires.length))), many = gap < 0.9; // long reactions overlap their fires
   // Phase 1, going out: each woken tree shows its multiplier; nothing scores yet.
@@ -95,22 +95,28 @@ async function show(s: Script) {
       if (stale()) return;
       continue;
     }
-    const landing: Promise<void>[] = [];
-    for (const i of st.fires) {
-      const f = s.fires[i];
-      if (stepping) { view.paused = true; stepping = false; syncPlay(); await view.wait(0.001); if (stale()) return; }
-      say(`Step ${f.step}: ${f.name} ${f.does}${f.m > 1 ? `, woken by ${f.m} trees at once` : ''}.`);
-      const links = f.wakers.map((w) => s.fires[w]).filter((p) => p.x !== f.x || p.y !== f.y).map((p) => view.link(p, f, f.event === 'activate' ? 'activate' : 'change'));
-      if (!many) await Promise.all(links);
-      if (stale()) return;
+    // A wave: every tree in it fires at the same time (SF-5).
+    if (stepping) { view.paused = true; stepping = false; syncPlay(); await view.wait(0.001); if (stale()) return; }
+    const fs = st.fires.map((i) => s.fires[i]), step = fs[0]?.step ?? 0;
+    say(`Wave ${step} goes out: ${fs.map((f) => `${f.name}${f.m > 1 ? ` (woken by ${f.m})` : ''}`).join(', ')}.`);
+    const links: Promise<void>[] = [];
+    for (const f of fs) {
+      const from = f.wakers.length ? f.wakers.map((w) => s.fires[w]) : s.origin && step === 1 ? [s.origin] : [];
+      for (const p of from) if (p.x !== f.x || p.y !== f.y) links.push(view.link(p, f, f.event === 'activate' ? 'activate' : 'change'));
+    }
+    await Promise.all(links);
+    if (stale()) return;
+    for (const f of fs) {
       view.glow(f.x, f.y);
       for (const t of f.targets) view.ring(t.x, t.y, f.points ? 'add' : 'activate');
+      view.tags.set(`${f.x},${f.y}`, { text: `×${n(f.mult * f.m)}`, verb: 'boost' });
       row(f, s);
-      landing.push(view.fly(f.x, f.y, `×${n(f.mult)}${f.m > 1 ? ` ×${f.m}` : ''}`, 'boost', $('mult'), 1));
-      await view.wait(gap);
-      if (stale()) return;
     }
-    await Promise.all(landing); await view.morph(st.to);
+    const top = fs.reduce((a, f) => Math.max(a, f.mult * f.m), 1);
+    totals(0, top, 0, 'mult');
+    await view.wait(Math.max(0.9, gap));
+    if (stale()) return;
+    await view.morph(st.to);
     if (stale()) return;
   }
   // Phase 2, coming back: the last wave scores first; each tree gives its value back to the trees that woke it.
@@ -124,6 +130,7 @@ async function show(s: Script) {
       say(`Step ${f.step}: ${f.name} gives ${n(f.value)}${f.wakers.length > 1 ? `, split ${f.wakers.length} ways` : ''}.`);
       totals(f.points + f.absorbed, f.mult * f.m, got, 'points');
       view.glow(f.x, f.y);
+      view.tags.set(`${f.x},${f.y}`, { text: n(f.value), verb: 'add' });
       if (f.wakers.length) {
         const back = f.wakers.map((w) => s.fires[w]).filter((p) => p.x !== f.x || p.y !== f.y).map((p) => view.link(f, p, 'add'));
         if (!many) await Promise.all(back);
@@ -134,6 +141,7 @@ async function show(s: Script) {
     await Promise.all(landing);
     if (stale()) return;
   }
+  view.tags.clear();
   forest += s.d;
   $('vitality').textContent = n(s.d);
   if (s.reactions.length) $('sum').textContent = `${s.reactions.length > 1 ? `${s.reactions.length} separate reactions: ` : ''}D gives ${n(s.d)} Vitality. CS-1 would give ${n(s.vitality)}, today’s game ${n(s.today)}.`;
