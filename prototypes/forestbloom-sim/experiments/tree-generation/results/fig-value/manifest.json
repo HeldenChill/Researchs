@@ -1,0 +1,55 @@
+{
+ "frozenAt": "2026-12-18T07:56:07.997Z",
+ "statement": "Written before any seed in 1001-1180 was run.",
+ "rule": "R1: play Fig on the sacrifice cell (legal cell with most broadleaf in range 1, ties by most trees) only when broadleaf blight touches that cell and every broadleaf beside it has 3 seasons or less to live; otherwise leave Fig unplayed.",
+ "whyThisRule": "Least harmful readable rule on historical data (about 1.00x when played on seeds 1-30, 0.98x on 451-480). Exploration found no rule with a repeatable gain, so the expected result is no benefit.",
+ "eligibility": "Up to 10 evenly spaced Fig hands per game in seasons 0-59 of the base farmer game, rosters A, B, D. All contexts count in policy values; unavailable or not fired = skip (0).",
+ "endpoints": {
+  "primaryReplication": "Policy value of R1 vs always skip at 12 seasons, fixed decision-season draws (fresh-fixed), each follower, rosters pooled.",
+  "primaryPlayerInformation": "Same with hidden draws varied (fresh-hidden).",
+  "success": "95% whole-seed bootstrap lower bound above 1 in both modes for a follower, AND ratio to avoid above 1 when played.",
+  "secondary": "6 and 20 seasons; vs avoid; vs same-cell inert body (diagnostic); whole games vs skip; foresight ceiling by split runs; matched-hand diagnostic."
+ },
+ "ties": "Log ratio uses log(1+gain). Context called better or worse only if |t|>2.093 over 20 runs and |log ratio|>0.05; else unclear.",
+ "sample": {
+  "contexts": "seeds 1001-1080 x A,B,D; K=20 continuations",
+  "matched": "1001-1030",
+  "fullGames": "1101-1180 x A,B,D, 80 seasons"
+ },
+ "stopping": "Fixed sample, no interim look, no extension.",
+ "seedsUsedBefore": [
+  "1-50",
+  "101-120",
+  "201-244",
+  "301-310",
+  "401-430",
+  "451-480",
+  "9001-9008 (combo lab)"
+ ],
+ "seedsUsedHere": {
+  "historicalReplay": [
+   "1-30",
+   "451-480"
+  ],
+  "confirmation": "1001-1080",
+  "wholeGames": "1101-1180"
+ },
+ "continuationBases": {
+  "historical": 2000000000,
+  "allCells": 3000000000,
+  "confirmation": 3000000000
+ },
+ "overlapCheck": "grep of experiment scripts, reports and manifests for seed ranges; none in 1001-1180",
+ "sha256": {
+  "fig-value/fv-lib.mjs": "ec1880b0a8e7ade9bbd5cc2c20cab75848d8bdc1b332d023a776273e2fac5738",
+  "fig-value/collect.mjs": "cf9709665be0b2ed6afdde38fa8e83b7d6acdaa4307281348ed98df7b6dd22b5",
+  "fig-value/explore.mjs": "ca72c269345c8b1d95a3f59e3fa1614971784220ad632f272294ac79d8dac9a9",
+  "fig-value/confirm.mjs": "e97e451723dd55d6cb27a4cf91ac99a4c7a493efa0a9039e84b8e45c012e6c20",
+  "fig-value/fullgame.mjs": "63a3a5a70988359d6f0b80e7f3fb52d07a7b59bfe519c385789ed98fc92f1da6",
+  "fig-value/confirm-queue.sh": "7d82470eb5d96e89e2f3d0b0dce6b4dc20ad41ffe7c8dafb6795de35aba587de",
+  "fig-value/full-queue.sh": "fc6b727bd4c049e32857b2e23a9262f92e687496452455b3744b6297c30c931b",
+  "audit/lib.mjs": "c144b0a1dacd3ee17825da38ffcb2afae1e48f7063d317460e1dd6066f9bf030",
+  "audit/fig-crn.mjs": "9e1c2aafaa9f6b69e1239bf21a4c75307359a4d6a64bfb4d54df75e335f006cc",
+  "fig-sacrifice.mjs": "6760492ea3f30fe8c9da6c34356d5400af388d15629c0c324fc1a53db5bb7154"
+ }
+}

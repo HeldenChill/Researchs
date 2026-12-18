@@ -1,0 +1,90 @@
+{
+ "engine": "guard",
+ "f5Seeds": "301-310",
+ "f6Seeds": "301-306",
+ "note": "F6 here is the old injected-card probe; zero = no measured sign reversal",
+ "rows": [
+  {
+   "roster": "A",
+   "size": 11,
+   "F5old": 1,
+   "F5hold": 2,
+   "viable": [
+    "Rowan",
+    "Yew"
+   ],
+   "F6old": 0.446969696969697,
+   "F6hold": 0.37121212121212116,
+   "f6Contexts": 24
+  },
+  {
+   "roster": "B",
+   "size": 16,
+   "F5old": 6,
+   "F5hold": 1,
+   "viable": [
+    "Yew"
+   ],
+   "F6old": 0.3333333333333334,
+   "F6hold": 0.5104166666666666,
+   "f6Contexts": 24
+  },
+  {
+   "roster": "D",
+   "size": 16,
+   "F5old": 0,
+   "F5hold": 4,
+   "viable": [
+    "Oak",
+    "Willow",
+    "Hawthorn",
+    "C10280"
+   ],
+   "F6old": 0.2604166666666667,
+   "F6hold": 0.6067708333333333,
+   "f6Contexts": 24
+  },
+  {
+   "roster": "E",
+   "size": 11,
+   "F5old": 1,
+   "F5hold": 1,
+   "viable": [
+    "C7390"
+   ],
+   "F6old": 0,
+   "F6hold": 0,
+   "f6Contexts": 24
+  },
+  {
+   "roster": "F2r2",
+   "size": 11,
+   "F5old": 0,
+   "F5hold": 0,
+   "viable": [],
+   "F6old": 0.4393939393939394,
+   "F6hold": 0.7083333333333333,
+   "f6Contexts": 24
+  },
+  {
+   "roster": "F2r3",
+   "size": 11,
+   "F5old": 0,
+   "F5hold": 0,
+   "viable": [],
+   "F6old": 0.6818181818181815,
+   "F6hold": 0.5681818181818182,
+   "f6Contexts": 24
+  },
+  {
+   "roster": "F4r2",
+   "size": 11,
+   "F5old": 0,
+   "F5hold": 0,
+   "viable": [],
+   "F6old": 0.6515151515151516,
+   "F6hold": 0.537878787878788,
+   "f6Contexts": 24
+  }
+ ]
+}

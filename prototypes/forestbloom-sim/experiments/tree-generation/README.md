@@ -330,3 +330,19 @@ Full tree lists (sentence, tags, engine rule), per-tree LOO, specialist results 
 | Q1 | Direct kill, deadwood and soil choices are not player actions in the engine. Add diagnostic forced interventions, or a player verb (design review)? |
 | Q2 | TG-7 birth runaway: guard kept, no rule. Its causal loop is confirmed (bred `on birth, create child`, lifespan death only at season end). Choose a design response later |
 | Q3 | Which Pareto rosters go to deeper study: F2 run 3 and F4 run 2 recommended (productive, inverting, different mechanisms) |
+
+## 12. Fig study and decision study (2026-12-18, after owner approval of R1-R5, Q1-Q3)
+
+Claude ran both studies; owner and Codex make the design decisions. No rule, roster, scoring or bot changed.
+
+- [Strangler Fig report](results/fig/REPORT.md): `loo.json` ratios reproduced exactly (5.268 / 4.324 / 5.511). The effect is larger on completed pairs alone (5.75 / 4.58 / 6.06), so it does not come from truncation. Fig removals are mostly young, so they make blight snags; blight spread is 3 to 7 times higher, while living trees and births collapse. In legal-play replays, deliberate sacrifice loses to avoiding it. Clearing blight (diagnostic only) doubles the following 12 to 20 seasons.
+- [Decision report](results/decisions/REPORT.md): single-rollout comparisons drift with the RNG. They now use common random numbers (5 continuation seeds) plus a noise category. On holdout seeds 201 to 240, F2 run 3 is 79% noise at 12 seasons, and its robust decisions reverse more than in A, B or A16. Its spread layout is near viable (0.78 holdout, 0.90 selection) and distinct, trading cumulative value for peak. Sacrifice and card priority are tactics within clustering. F5 and F6 do not hold on fresh seeds.
+- New files: `fig-study.mjs`, `fig-analyze.mjs`, `fig-replay.mjs`, `fig-sacrifice.mjs`, `fig-sacrifice-analyze.mjs`, `decisions.mjs`, `decisions-analyze.mjs`, `policies.mjs`, `policies-analyze.mjs`, `validate-f5f6.mjs`. Tests: `fig-check.mjs`, `decisions-check.mjs`. Engine `guardtrace` (make-variant.mjs) is the guard engine plus counters. `rosters.mjs` gains `STUDY` (F2r2, F2r3, F4r2, A16); `ROSTERS` is unchanged.
+
+### Metric audit (2026-12-18, later)
+
+`results/audit/REPORT.md` corrects and extends section 12. Scripts are in `audit/`; earlier result files are unchanged. Read it before quoting horizon flips, "placement matters", spread's 0.78 or the Fig conclusion.
+
+### Fig value study (2026-12-18, latest)
+
+`results/fig-value/REPORT.md`: can a player recognise a good Strangler Fig play? No reliable cue found on fresh seeds. Scripts are in `fig-value/`; the blind exercise is in `results/fig-value/exercise/`. It corrects the audit's "useful sacrifices exist".

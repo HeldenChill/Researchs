@@ -1,0 +1,1802 @@
+[
+ {
+  "set": "explore",
+  "roster": "A",
+  "seed": 1,
+  "season": 27,
+  "follower": "farmer",
+  "branch": "safe",
+  "hand": [
+   "Oak",
+   "Strangler Fig",
+   "Birch"
+  ],
+  "trees": 13,
+  "firstRatio": 1.4506296855673477,
+  "n": 20,
+  "freshRatio": 1.006310859588518,
+  "t": 0.07301708741504065
+ },
+ {
+  "set": "explore",
+  "roster": "A",
+  "seed": 2,
+  "season": 51,
+  "follower": "farmer",
+  "branch": "sacrifice",
+  "hand": [
+   "Aspen",
+   "Hawthorn",
+   "Strangler Fig"
+  ],
+  "trees": 13,
+  "firstRatio": 2.096038206448612,
+  "n": 20,
+  "freshRatio": 1.7730189262043046,
+  "t": 3.4811968901507786
+ },
+ {
+  "set": "explore",
+  "roster": "A",
+  "seed": 6,
+  "season": 25,
+  "follower": "farmer",
+  "branch": "sacrifice",
+  "hand": [
+   "Yew",
+   "Strangler Fig",
+   "Willow"
+  ],
+  "trees": 10,
+  "firstRatio": 1.1038746750585755,
+  "n": 20,
+  "freshRatio": 1.1312397172786948,
+  "t": 1.34798418904164
+ },
+ {
+  "set": "explore",
+  "roster": "A",
+  "seed": 8,
+  "season": 18,
+  "follower": "farmer",
+  "branch": "sacrifice",
+  "hand": [
+   "Elder",
+   "Strangler Fig",
+   "Elder"
+  ],
+  "trees": 7,
+  "firstRatio": 1.778988239256893,
+  "n": 20,
+  "freshRatio": 0.9259049830730138,
+  "t": -0.3282996891727426
+ },
+ {
+  "set": "explore",
+  "roster": "A",
+  "seed": 8,
+  "season": 18,
+  "follower": "farmer",
+  "branch": "safe",
+  "hand": [
+   "Elder",
+   "Strangler Fig",
+   "Elder"
+  ],
+  "trees": 7,
+  "firstRatio": 1.2031388427959302,
+  "n": 20,
+  "freshRatio": 1.149166654330847,
+  "t": 0.6392866171291985
+ },
+ {
+  "set": "explore",
+  "roster": "A",
+  "seed": 8,
+  "season": 18,
+  "follower": "aware",
+  "branch": "safe",
+  "hand": [
+   "Elder",
+   "Strangler Fig",
+   "Elder"
+  ],
+  "trees": 7,
+  "firstRatio": 1.3961615958716889,
+  "n": 20,
+  "freshRatio": 1.0700887780677588,
+  "t": 0.310050576478131
+ },
+ {
+  "set": "explore",
+  "roster": "A",
+  "seed": 15,
+  "season": 14,
+  "follower": "farmer",
+  "branch": "sacrifice",
+  "hand": [
+   "Alder",
+   "Strangler Fig",
+   "Birch"
+  ],
+  "trees": 6,
+  "firstRatio": 2.952757394562468,
+  "n": 20,
+  "freshRatio": 1.510112957715155,
+  "t": 1.4749532882352077
+ },
+ {
+  "set": "explore",
+  "roster": "A",
+  "seed": 15,
+  "season": 55,
+  "follower": "farmer",
+  "branch": "sacrifice",
+  "hand": [
+   "Elder",
+   "Strangler Fig",
+   "Alder"
+  ],
+  "trees": 9,
+  "firstRatio": 1.457275127188327,
+  "n": 20,
+  "freshRatio": 1.245850547728799,
+  "t": 1.8509760837878888
+ },
+ {
+  "set": "explore",
+  "roster": "A",
+  "seed": 15,
+  "season": 55,
+  "follower": "aware",
+  "branch": "sacrifice",
+  "hand": [
+   "Elder",
+   "Strangler Fig",
+   "Alder"
+  ],
+  "trees": 9,
+  "firstRatio": 1.5395429208820408,
+  "n": 20,
+  "freshRatio": 1.2714929852517447,
+  "t": 1.9327557904559478
+ },
+ {
+  "set": "explore",
+  "roster": "A",
+  "seed": 16,
+  "season": 46,
+  "follower": "aware",
+  "branch": "sacrifice",
+  "hand": [
+   "Strangler Fig",
+   "Willow",
+   "Oak"
+  ],
+  "trees": 5,
+  "firstRatio": 1.3894641470531583,
+  "n": 20,
+  "freshRatio": 1.2876848986743081,
+  "t": 1.7897971855970207
+ },
+ {
+  "set": "explore",
+  "roster": "A",
+  "seed": 21,
+  "season": 43,
+  "follower": "aware",
+  "branch": "sacrifice",
+  "hand": [
+   "Strangler Fig",
+   "Rowan",
+   "Linden"
+  ],
+  "trees": 6,
+  "firstRatio": 2.0273980307695063,
+  "n": 20,
+  "freshRatio": 0.9197020215595377,
+  "t": -0.6324531447329141
+ },
+ {
+  "set": "explore",
+  "roster": "A",
+  "seed": 23,
+  "season": 8,
+  "follower": "farmer",
+  "branch": "safe",
+  "hand": [
+   "Birch",
+   "Hawthorn",
+   "Strangler Fig"
+  ],
+  "trees": 10,
+  "firstRatio": 1.360884576566355,
+  "n": 20,
+  "freshRatio": 1.1823648139081873,
+  "t": 1.5458225823760499
+ },
+ {
+  "set": "explore",
+  "roster": "A",
+  "seed": 23,
+  "season": 8,
+  "follower": "aware",
+  "branch": "safe",
+  "hand": [
+   "Birch",
+   "Hawthorn",
+   "Strangler Fig"
+  ],
+  "trees": 10,
+  "firstRatio": 1.5287562422740393,
+  "n": 20,
+  "freshRatio": 1.2788040676088626,
+  "t": 2.0884840539234752
+ },
+ {
+  "set": "explore",
+  "roster": "A",
+  "seed": 24,
+  "season": 56,
+  "follower": "aware",
+  "branch": "sacrifice",
+  "hand": [
+   "Strangler Fig",
+   "Rowan",
+   "Hawthorn"
+  ],
+  "trees": 6,
+  "firstRatio": 1.4114661230581094,
+  "n": 20,
+  "freshRatio": 0.9624329122977249,
+  "t": -0.31189098380026165
+ },
+ {
+  "set": "explore",
+  "roster": "A",
+  "seed": 26,
+  "season": 14,
+  "follower": "aware",
+  "branch": "sacrifice",
+  "hand": [
+   "Linden",
+   "Linden",
+   "Strangler Fig"
+  ],
+  "trees": 6,
+  "firstRatio": 1.4000630140949473,
+  "n": 20,
+  "freshRatio": 1.0435729615676381,
+  "t": 0.43001770230401704
+ },
+ {
+  "set": "explore",
+  "roster": "A",
+  "seed": 26,
+  "season": 14,
+  "follower": "aware",
+  "branch": "safe",
+  "hand": [
+   "Linden",
+   "Linden",
+   "Strangler Fig"
+  ],
+  "trees": 6,
+  "firstRatio": 1.4000630140949473,
+  "n": 20,
+  "freshRatio": 1.0435729615676381,
+  "t": 0.43001770230401704
+ },
+ {
+  "set": "explore",
+  "roster": "A",
+  "seed": 28,
+  "season": 6,
+  "follower": "aware",
+  "branch": "safe",
+  "hand": [
+   "Linden",
+   "Alder",
+   "Strangler Fig"
+  ],
+  "trees": 6,
+  "firstRatio": 2.621029293406491,
+  "n": 20,
+  "freshRatio": 0.6227739143597496,
+  "t": -1.408112426446509
+ },
+ {
+  "set": "explore",
+  "roster": "B",
+  "seed": 8,
+  "season": 54,
+  "follower": "aware",
+  "branch": "sacrifice",
+  "hand": [
+   "Strangler Fig",
+   "G5 Culler",
+   "Yew"
+  ],
+  "trees": 2,
+  "firstRatio": 7.147889788461389,
+  "n": 20,
+  "freshRatio": 1.6827632206688514,
+  "t": 1.689971351647496
+ },
+ {
+  "set": "explore",
+  "roster": "B",
+  "seed": 9,
+  "season": 49,
+  "follower": "farmer",
+  "branch": "safe",
+  "hand": [
+   "Strangler Fig",
+   "G5 Culler",
+   "G4 Welcome"
+  ],
+  "trees": 5,
+  "firstRatio": 2.14695607574151,
+  "n": 20,
+  "freshRatio": 0.7794864764898347,
+  "t": -1.1370483578949564
+ },
+ {
+  "set": "explore",
+  "roster": "B",
+  "seed": 9,
+  "season": 49,
+  "follower": "aware",
+  "branch": "safe",
+  "hand": [
+   "Strangler Fig",
+   "G5 Culler",
+   "G4 Welcome"
+  ],
+  "trees": 5,
+  "firstRatio": 2.2151766481332382,
+  "n": 20,
+  "freshRatio": 0.7266945030991079,
+  "t": -1.2942491792150668
+ },
+ {
+  "set": "explore",
+  "roster": "B",
+  "seed": 10,
+  "season": 22,
+  "follower": "farmer",
+  "branch": "safe",
+  "hand": [
+   "Oak",
+   "Hawthorn",
+   "Strangler Fig"
+  ],
+  "trees": 17,
+  "firstRatio": 1.116585407790217,
+  "n": 20,
+  "freshRatio": 0.8616159864987849,
+  "t": -2.4186707022184715
+ },
+ {
+  "set": "explore",
+  "roster": "B",
+  "seed": 12,
+  "season": 28,
+  "follower": "aware",
+  "branch": "sacrifice",
+  "hand": [
+   "Oak",
+   "Strangler Fig",
+   "Hawthorn"
+  ],
+  "trees": 16,
+  "firstRatio": 1.785741295303782,
+  "n": 20,
+  "freshRatio": 0.7847361038630014,
+  "t": -1.9442305470076582
+ },
+ {
+  "set": "explore",
+  "roster": "B",
+  "seed": 16,
+  "season": 17,
+  "follower": "farmer",
+  "branch": "sacrifice",
+  "hand": [
+   "Strangler Fig",
+   "Alder",
+   "G2 Cradle"
+  ],
+  "trees": 7,
+  "firstRatio": 1.659323838449477,
+  "n": 20,
+  "freshRatio": 1.414141589120526,
+  "t": 5.022479564294995
+ },
+ {
+  "set": "explore",
+  "roster": "B",
+  "seed": 16,
+  "season": 17,
+  "follower": "aware",
+  "branch": "sacrifice",
+  "hand": [
+   "Strangler Fig",
+   "Alder",
+   "G2 Cradle"
+  ],
+  "trees": 7,
+  "firstRatio": 1.6371541075058031,
+  "n": 20,
+  "freshRatio": 1.3178600062827988,
+  "t": 3.9327300578316193
+ },
+ {
+  "set": "explore",
+  "roster": "B",
+  "seed": 17,
+  "season": 15,
+  "follower": "aware",
+  "branch": "safe",
+  "hand": [
+   "Rowan",
+   "Strangler Fig",
+   "Willow"
+  ],
+  "trees": 14,
+  "firstRatio": 4.505926545008835,
+  "n": 20,
+  "freshRatio": 0.944263924124062,
+  "t": -0.22777996384870242
+ },
+ {
+  "set": "explore",
+  "roster": "B",
+  "seed": 18,
+  "season": 37,
+  "follower": "farmer",
+  "branch": "sacrifice",
+  "hand": [
+   "Birch",
+   "Strangler Fig",
+   "Willow"
+  ],
+  "trees": 8,
+  "firstRatio": 1.7872809767219422,
+  "n": 20,
+  "freshRatio": 0.9021474296089516,
+  "t": -0.614854970274559
+ },
+ {
+  "set": "explore",
+  "roster": "B",
+  "seed": 24,
+  "season": 12,
+  "follower": "farmer",
+  "branch": "sacrifice",
+  "hand": [
+   "Strangler Fig",
+   "Birch",
+   "G4 Welcome"
+  ],
+  "trees": 3,
+  "firstRatio": 1.0565754465205988,
+  "n": 20,
+  "freshRatio": 1.0666650123205794,
+  "t": 3.8280463463983376
+ },
+ {
+  "set": "explore",
+  "roster": "B",
+  "seed": 24,
+  "season": 12,
+  "follower": "farmer",
+  "branch": "safe",
+  "hand": [
+   "Strangler Fig",
+   "Birch",
+   "G4 Welcome"
+  ],
+  "trees": 3,
+  "firstRatio": 1.0565754465205988,
+  "n": 20,
+  "freshRatio": 1.0666650123205794,
+  "t": 3.8280463463983376
+ },
+ {
+  "set": "explore",
+  "roster": "B",
+  "seed": 25,
+  "season": 19,
+  "follower": "farmer",
+  "branch": "sacrifice",
+  "hand": [
+   "Strangler Fig",
+   "G3 Harvester",
+   "Oak"
+  ],
+  "trees": 5,
+  "firstRatio": 2.528100542413443,
+  "n": 20,
+  "freshRatio": 2.163381781236342,
+  "t": 5.112913576090194
+ },
+ {
+  "set": "explore",
+  "roster": "B",
+  "seed": 25,
+  "season": 19,
+  "follower": "farmer",
+  "branch": "safe",
+  "hand": [
+   "Strangler Fig",
+   "G3 Harvester",
+   "Oak"
+  ],
+  "trees": 5,
+  "firstRatio": 0.9935577503688469,
+  "n": 20,
+  "freshRatio": 1.0292307242895586,
+  "t": 0.5539729570256055
+ },
+ {
+  "set": "explore",
+  "roster": "B",
+  "seed": 25,
+  "season": 19,
+  "follower": "aware",
+  "branch": "sacrifice",
+  "hand": [
+   "Strangler Fig",
+   "G3 Harvester",
+   "Oak"
+  ],
+  "trees": 5,
+  "firstRatio": 0.9995446624680944,
+  "n": 20,
+  "freshRatio": 1.0213469479100208,
+  "t": 0.40424060516102284
+ },
+ {
+  "set": "explore",
+  "roster": "B",
+  "seed": 25,
+  "season": 19,
+  "follower": "aware",
+  "branch": "safe",
+  "hand": [
+   "Strangler Fig",
+   "G3 Harvester",
+   "Oak"
+  ],
+  "trees": 5,
+  "firstRatio": 0.9995446624680944,
+  "n": 20,
+  "freshRatio": 1.0213469479100208,
+  "t": 0.40424060516102284
+ },
+ {
+  "set": "explore",
+  "roster": "B",
+  "seed": 26,
+  "season": 34,
+  "follower": "farmer",
+  "branch": "sacrifice",
+  "hand": [
+   "Birch",
+   "Alder",
+   "Strangler Fig"
+  ],
+  "trees": 6,
+  "firstRatio": 2.6972970545328376,
+  "n": 20,
+  "freshRatio": 2.1919884251921076,
+  "t": 1.9884989277346494
+ },
+ {
+  "set": "explore",
+  "roster": "B",
+  "seed": 27,
+  "season": 25,
+  "follower": "aware",
+  "branch": "safe",
+  "hand": [
+   "Alder",
+   "Birch",
+   "Strangler Fig"
+  ],
+  "trees": 10,
+  "firstRatio": 1.6791526868279034,
+  "n": 20,
+  "freshRatio": 0.812913944447005,
+  "t": -0.9451622633359704
+ },
+ {
+  "set": "explore",
+  "roster": "B",
+  "seed": 30,
+  "season": 27,
+  "follower": "aware",
+  "branch": "sacrifice",
+  "hand": [
+   "Strangler Fig",
+   "Alder",
+   "Yew"
+  ],
+  "trees": 7,
+  "firstRatio": 1.6982390502891376,
+  "n": 20,
+  "freshRatio": 0.8287273992131343,
+  "t": -1.4157726138921947
+ },
+ {
+  "set": "explore",
+  "roster": "D",
+  "seed": 1,
+  "season": 34,
+  "follower": "farmer",
+  "branch": "sacrifice",
+  "hand": [
+   "Strangler Fig",
+   "C10280",
+   "C93"
+  ],
+  "trees": 12,
+  "firstRatio": 1.7815894637535044,
+  "n": 20,
+  "freshRatio": 0.9649151571291977,
+  "t": -0.2615461942437395
+ },
+ {
+  "set": "explore",
+  "roster": "D",
+  "seed": 6,
+  "season": 10,
+  "follower": "farmer",
+  "branch": "sacrifice",
+  "hand": [
+   "Oak",
+   "C10467",
+   "Strangler Fig"
+  ],
+  "trees": 7,
+  "firstRatio": 1.5760817838023635,
+  "n": 20,
+  "freshRatio": 1.2075310420252596,
+  "t": 2.4685694100583513
+ },
+ {
+  "set": "explore",
+  "roster": "D",
+  "seed": 6,
+  "season": 26,
+  "follower": "farmer",
+  "branch": "sacrifice",
+  "hand": [
+   "Strangler Fig",
+   "C10280",
+   "Aspen"
+  ],
+  "trees": 4,
+  "firstRatio": 2.082207016254704,
+  "n": 20,
+  "freshRatio": 0.8627945636722874,
+  "t": -0.6298475652396315
+ },
+ {
+  "set": "explore",
+  "roster": "D",
+  "seed": 6,
+  "season": 33,
+  "follower": "aware",
+  "branch": "safe",
+  "hand": [
+   "Strangler Fig",
+   "C10280",
+   "Linden"
+  ],
+  "trees": 6,
+  "firstRatio": 2.6812458136744106,
+  "n": 20,
+  "freshRatio": 2.859293393479683,
+  "t": 6.496055096980548
+ },
+ {
+  "set": "explore",
+  "roster": "D",
+  "seed": 15,
+  "season": 40,
+  "follower": "farmer",
+  "branch": "safe",
+  "hand": [
+   "Willow",
+   "Yew",
+   "Strangler Fig"
+  ],
+  "trees": 14,
+  "firstRatio": 2.779726540163635,
+  "n": 20,
+  "freshRatio": 0.5291868059874426,
+  "t": -2.1162622108373497
+ },
+ {
+  "set": "explore",
+  "roster": "D",
+  "seed": 16,
+  "season": 20,
+  "follower": "farmer",
+  "branch": "sacrifice",
+  "hand": [
+   "Strangler Fig",
+   "Willow",
+   "C10280"
+  ],
+  "trees": 10,
+  "firstRatio": 6.507829360926255,
+  "n": 20,
+  "freshRatio": 10.865205184504012,
+  "t": 6.619703643612351
+ },
+ {
+  "set": "explore",
+  "roster": "D",
+  "seed": 19,
+  "season": 31,
+  "follower": "farmer",
+  "branch": "safe",
+  "hand": [
+   "Alder",
+   "Strangler Fig",
+   "C93"
+  ],
+  "trees": 12,
+  "firstRatio": 1.5657473073505155,
+  "n": 20,
+  "freshRatio": 1.2693984718054818,
+  "t": 2.334919049161304
+ },
+ {
+  "set": "explore",
+  "roster": "D",
+  "seed": 19,
+  "season": 40,
+  "follower": "aware",
+  "branch": "safe",
+  "hand": [
+   "Strangler Fig",
+   "C10467",
+   "C10467"
+  ],
+  "trees": 7,
+  "firstRatio": 1.178908504973444,
+  "n": 20,
+  "freshRatio": 1.2555525333389594,
+  "t": 4.972829002503139
+ },
+ {
+  "set": "explore",
+  "roster": "D",
+  "seed": 20,
+  "season": 27,
+  "follower": "farmer",
+  "branch": "sacrifice",
+  "hand": [
+   "Strangler Fig",
+   "Willow",
+   "Yew"
+  ],
+  "trees": 12,
+  "firstRatio": 1.0394850539279332,
+  "n": 20,
+  "freshRatio": 1.0317551778300378,
+  "t": 0.9057842298253594
+ },
+ {
+  "set": "explore",
+  "roster": "D",
+  "seed": 20,
+  "season": 27,
+  "follower": "aware",
+  "branch": "sacrifice",
+  "hand": [
+   "Strangler Fig",
+   "Willow",
+   "Yew"
+  ],
+  "trees": 12,
+  "firstRatio": 1.0654883239818371,
+  "n": 20,
+  "freshRatio": 0.9937329114835534,
+  "t": -0.17980983075087908
+ },
+ {
+  "set": "explore",
+  "roster": "D",
+  "seed": 24,
+  "season": 11,
+  "follower": "aware",
+  "branch": "safe",
+  "hand": [
+   "C10467",
+   "C4310",
+   "Strangler Fig"
+  ],
+  "trees": 7,
+  "firstRatio": 4.410518401638455,
+  "n": 20,
+  "freshRatio": 6.3074774537299705,
+  "t": 4.536380960819689
+ },
+ {
+  "set": "explore",
+  "roster": "D",
+  "seed": 26,
+  "season": 53,
+  "follower": "aware",
+  "branch": "sacrifice",
+  "hand": [
+   "C93",
+   "Aspen",
+   "Strangler Fig"
+  ],
+  "trees": 9,
+  "firstRatio": 1.4047865513932696,
+  "n": 20,
+  "freshRatio": 0.4740944386663677,
+  "t": -4.420828863417885
+ },
+ {
+  "set": "explore",
+  "roster": "D",
+  "seed": 27,
+  "season": 31,
+  "follower": "aware",
+  "branch": "safe",
+  "hand": [
+   "Strangler Fig",
+   "Hawthorn",
+   "Oak"
+  ],
+  "trees": 15,
+  "firstRatio": 2.1867302622729534,
+  "n": 20,
+  "freshRatio": 1.1331637031172246,
+  "t": 0.5615658074714196
+ },
+ {
+  "set": "explore",
+  "roster": "D",
+  "seed": 27,
+  "season": 32,
+  "follower": "farmer",
+  "branch": "sacrifice",
+  "hand": [
+   "Birch",
+   "Oak",
+   "Strangler Fig"
+  ],
+  "trees": 14,
+  "firstRatio": 3.4119772904234984,
+  "n": 20,
+  "freshRatio": 1.9176269487797577,
+  "t": 2.739613810822465
+ },
+ {
+  "set": "explore",
+  "roster": "D",
+  "seed": 27,
+  "season": 53,
+  "follower": "farmer",
+  "branch": "safe",
+  "hand": [
+   "Willow",
+   "C4310",
+   "Strangler Fig"
+  ],
+  "trees": 16,
+  "firstRatio": 1.3778274069924095,
+  "n": 20,
+  "freshRatio": 1.0337728724707889,
+  "t": 0.31361332980590007
+ },
+ {
+  "set": "explore",
+  "roster": "D",
+  "seed": 29,
+  "season": 49,
+  "follower": "farmer",
+  "branch": "sacrifice",
+  "hand": [
+   "C9663",
+   "Hawthorn",
+   "Strangler Fig"
+  ],
+  "trees": 6,
+  "firstRatio": 1.0391968756559646,
+  "n": 20,
+  "freshRatio": 1.0346276577033564,
+  "t": 4.071468484166675
+ },
+ {
+  "set": "confirm",
+  "roster": "A",
+  "seed": 451,
+  "season": 13,
+  "follower": "farmer",
+  "branch": "sacrifice",
+  "hand": [
+   "Strangler Fig",
+   "Birch",
+   "Oak"
+  ],
+  "trees": 4,
+  "firstRatio": 1.0223859947347842,
+  "n": 20,
+  "freshRatio": 1.3471553730125396,
+  "t": 1.5441532481416653
+ },
+ {
+  "set": "confirm",
+  "roster": "A",
+  "seed": 453,
+  "season": 50,
+  "follower": "farmer",
+  "branch": "safe",
+  "hand": [
+   "Strangler Fig",
+   "Willow",
+   "Oak"
+  ],
+  "trees": 4,
+  "firstRatio": 1.424895665524104,
+  "n": 20,
+  "freshRatio": 1.1180589235880651,
+  "t": 1.3271999759247919
+ },
+ {
+  "set": "confirm",
+  "roster": "A",
+  "seed": 453,
+  "season": 50,
+  "follower": "aware",
+  "branch": "safe",
+  "hand": [
+   "Strangler Fig",
+   "Willow",
+   "Oak"
+  ],
+  "trees": 4,
+  "firstRatio": 1.424895665524104,
+  "n": 20,
+  "freshRatio": 1.1220166212134826,
+  "t": 1.353448236682624
+ },
+ {
+  "set": "confirm",
+  "roster": "A",
+  "seed": 454,
+  "season": 13,
+  "follower": "farmer",
+  "branch": "safe",
+  "hand": [
+   "Strangler Fig",
+   "Willow",
+   "Aspen"
+  ],
+  "trees": 8,
+  "firstRatio": 1.7259824223428173,
+  "n": 20,
+  "freshRatio": 1.2262289923020295,
+  "t": 1.90136074740328
+ },
+ {
+  "set": "confirm",
+  "roster": "A",
+  "seed": 461,
+  "season": 44,
+  "follower": "farmer",
+  "branch": "sacrifice",
+  "hand": [
+   "Strangler Fig",
+   "Birch",
+   "Yew"
+  ],
+  "trees": 10,
+  "firstRatio": 1.0816482821659377,
+  "n": 20,
+  "freshRatio": 1.0698394198700127,
+  "t": 9.905960239167204
+ },
+ {
+  "set": "confirm",
+  "roster": "A",
+  "seed": 461,
+  "season": 44,
+  "follower": "farmer",
+  "branch": "safe",
+  "hand": [
+   "Strangler Fig",
+   "Birch",
+   "Yew"
+  ],
+  "trees": 10,
+  "firstRatio": 2.171691892107333,
+  "n": 20,
+  "freshRatio": 1.6628786687702908,
+  "t": 4.588413994328951
+ },
+ {
+  "set": "confirm",
+  "roster": "A",
+  "seed": 462,
+  "season": 7,
+  "follower": "aware",
+  "branch": "sacrifice",
+  "hand": [
+   "Aspen",
+   "Strangler Fig",
+   "Birch"
+  ],
+  "trees": 6,
+  "firstRatio": 1.7569550959757536,
+  "n": 20,
+  "freshRatio": 1.6596536984671584,
+  "t": 3.075262971788887
+ },
+ {
+  "set": "confirm",
+  "roster": "A",
+  "seed": 463,
+  "season": 13,
+  "follower": "aware",
+  "branch": "safe",
+  "hand": [
+   "Willow",
+   "Willow",
+   "Strangler Fig"
+  ],
+  "trees": 13,
+  "firstRatio": 2.269920620721489,
+  "n": 20,
+  "freshRatio": 1.0685640902604518,
+  "t": 0.32246034917143124
+ },
+ {
+  "set": "confirm",
+  "roster": "A",
+  "seed": 465,
+  "season": 9,
+  "follower": "aware",
+  "branch": "sacrifice",
+  "hand": [
+   "Hawthorn",
+   "Oak",
+   "Strangler Fig"
+  ],
+  "trees": 10,
+  "firstRatio": 1.3841687377272227,
+  "n": 20,
+  "freshRatio": 0.8612362074165448,
+  "t": -2.5686060224736025
+ },
+ {
+  "set": "confirm",
+  "roster": "A",
+  "seed": 465,
+  "season": 9,
+  "follower": "aware",
+  "branch": "safe",
+  "hand": [
+   "Hawthorn",
+   "Oak",
+   "Strangler Fig"
+  ],
+  "trees": 10,
+  "firstRatio": 1.3841687377272227,
+  "n": 20,
+  "freshRatio": 0.8612362074165448,
+  "t": -2.5686060224736025
+ },
+ {
+  "set": "confirm",
+  "roster": "A",
+  "seed": 465,
+  "season": 37,
+  "follower": "aware",
+  "branch": "sacrifice",
+  "hand": [
+   "Aspen",
+   "Strangler Fig",
+   "Rowan"
+  ],
+  "trees": 8,
+  "firstRatio": 2.209239543477795,
+  "n": 20,
+  "freshRatio": 0.9748148066308845,
+  "t": -0.12240200165794288
+ },
+ {
+  "set": "confirm",
+  "roster": "A",
+  "seed": 474,
+  "season": 46,
+  "follower": "aware",
+  "branch": "sacrifice",
+  "hand": [
+   "Strangler Fig",
+   "Oak",
+   "Oak"
+  ],
+  "trees": 6,
+  "firstRatio": 2.8720210765238985,
+  "n": 20,
+  "freshRatio": 1.9036669964251178,
+  "t": 3.501990658448957
+ },
+ {
+  "set": "confirm",
+  "roster": "B",
+  "seed": 454,
+  "season": 59,
+  "follower": "farmer",
+  "branch": "sacrifice",
+  "hand": [
+   "Strangler Fig",
+   "Oak",
+   "G4 Welcome"
+  ],
+  "trees": 7,
+  "firstRatio": 1.8790413838696653,
+  "n": 20,
+  "freshRatio": 1.7694119704556242,
+  "t": 10.58660128437746
+ },
+ {
+  "set": "confirm",
+  "roster": "B",
+  "seed": 454,
+  "season": 59,
+  "follower": "farmer",
+  "branch": "safe",
+  "hand": [
+   "Strangler Fig",
+   "Oak",
+   "G4 Welcome"
+  ],
+  "trees": 7,
+  "firstRatio": 2.992893324997058,
+  "n": 20,
+  "freshRatio": 2.049692149043657,
+  "t": 7.257927590859433
+ },
+ {
+  "set": "confirm",
+  "roster": "B",
+  "seed": 455,
+  "season": 48,
+  "follower": "farmer",
+  "branch": "sacrifice",
+  "hand": [
+   "Elder",
+   "Strangler Fig",
+   "G4 Welcome"
+  ],
+  "trees": 8,
+  "firstRatio": 1.8188820281298974,
+  "n": 20,
+  "freshRatio": 1.1054612078935417,
+  "t": 0.47006066761850196
+ },
+ {
+  "set": "confirm",
+  "roster": "B",
+  "seed": 455,
+  "season": 51,
+  "follower": "farmer",
+  "branch": "sacrifice",
+  "hand": [
+   "G1 Mourner",
+   "Strangler Fig",
+   "Aspen"
+  ],
+  "trees": 6,
+  "firstRatio": 1.0481657104704387,
+  "n": 20,
+  "freshRatio": 1.0796345909003178,
+  "t": 12.37196757837621
+ },
+ {
+  "set": "confirm",
+  "roster": "B",
+  "seed": 455,
+  "season": 51,
+  "follower": "farmer",
+  "branch": "safe",
+  "hand": [
+   "G1 Mourner",
+   "Strangler Fig",
+   "Aspen"
+  ],
+  "trees": 6,
+  "firstRatio": 5.900781285949726,
+  "n": 20,
+  "freshRatio": 6.613875944301816,
+  "t": 9.30197413946253
+ },
+ {
+  "set": "confirm",
+  "roster": "B",
+  "seed": 458,
+  "season": 29,
+  "follower": "aware",
+  "branch": "sacrifice",
+  "hand": [
+   "G2 Cradle",
+   "Strangler Fig",
+   "G4 Welcome"
+  ],
+  "trees": 15,
+  "firstRatio": 1.9394161983318834,
+  "n": 20,
+  "freshRatio": 1.9338181846729887,
+  "t": 7.177752001820079
+ },
+ {
+  "set": "confirm",
+  "roster": "B",
+  "seed": 461,
+  "season": 18,
+  "follower": "aware",
+  "branch": "safe",
+  "hand": [
+   "Strangler Fig",
+   "G3 Harvester",
+   "Oak"
+  ],
+  "trees": 12,
+  "firstRatio": 1.630249930001314,
+  "n": 20,
+  "freshRatio": 1.158061595940179,
+  "t": 0.8309080902539069
+ },
+ {
+  "set": "confirm",
+  "roster": "B",
+  "seed": 462,
+  "season": 21,
+  "follower": "farmer",
+  "branch": "sacrifice",
+  "hand": [
+   "Willow",
+   "Alder",
+   "Strangler Fig"
+  ],
+  "trees": 11,
+  "firstRatio": 2.3126017710399394,
+  "n": 20,
+  "freshRatio": 1.1107813387651473,
+  "t": 0.5668166542419456
+ },
+ {
+  "set": "confirm",
+  "roster": "B",
+  "seed": 462,
+  "season": 21,
+  "follower": "farmer",
+  "branch": "safe",
+  "hand": [
+   "Willow",
+   "Alder",
+   "Strangler Fig"
+  ],
+  "trees": 11,
+  "firstRatio": 1.5163777427463392,
+  "n": 20,
+  "freshRatio": 0.8752467480777738,
+  "t": -1.0100029097281669
+ },
+ {
+  "set": "confirm",
+  "roster": "B",
+  "seed": 466,
+  "season": 21,
+  "follower": "aware",
+  "branch": "safe",
+  "hand": [
+   "Yew",
+   "Linden",
+   "Strangler Fig"
+  ],
+  "trees": 6,
+  "firstRatio": 1.6139699706657251,
+  "n": 20,
+  "freshRatio": 0.7768071831594379,
+  "t": -1.7049748054914544
+ },
+ {
+  "set": "confirm",
+  "roster": "B",
+  "seed": 470,
+  "season": 51,
+  "follower": "farmer",
+  "branch": "sacrifice",
+  "hand": [
+   "Oak",
+   "Strangler Fig",
+   "Yew"
+  ],
+  "trees": 10,
+  "firstRatio": 1.3566499685992877,
+  "n": 20,
+  "freshRatio": 1.8462207683511147,
+  "t": 3.028999563456006
+ },
+ {
+  "set": "confirm",
+  "roster": "B",
+  "seed": 475,
+  "season": 39,
+  "follower": "aware",
+  "branch": "sacrifice",
+  "hand": [
+   "Yew",
+   "Strangler Fig",
+   "Rowan"
+  ],
+  "trees": 12,
+  "firstRatio": 1.926683999683609,
+  "n": 20,
+  "freshRatio": 1.3503222760877436,
+  "t": 2.0360357323101743
+ },
+ {
+  "set": "confirm",
+  "roster": "B",
+  "seed": 476,
+  "season": 4,
+  "follower": "aware",
+  "branch": "safe",
+  "hand": [
+   "Strangler Fig",
+   "Willow",
+   "Linden"
+  ],
+  "trees": 5,
+  "firstRatio": 1.9752653756605592,
+  "n": 20,
+  "freshRatio": 0.8843096625191662,
+  "t": -0.9181671669892258
+ },
+ {
+  "set": "confirm",
+  "roster": "B",
+  "seed": 477,
+  "season": 11,
+  "follower": "aware",
+  "branch": "safe",
+  "hand": [
+   "Strangler Fig",
+   "G4 Welcome",
+   "G5 Culler"
+  ],
+  "trees": 10,
+  "firstRatio": 1.1012071742372873,
+  "n": 20,
+  "freshRatio": 0.8795660158459788,
+  "t": -1.059271675688951
+ },
+ {
+  "set": "confirm",
+  "roster": "B",
+  "seed": 478,
+  "season": 43,
+  "follower": "aware",
+  "branch": "safe",
+  "hand": [
+   "Alder",
+   "Strangler Fig",
+   "Alder"
+  ],
+  "trees": 5,
+  "firstRatio": 2.6664752747888665,
+  "n": 20,
+  "freshRatio": 1.576280496266388,
+  "t": 3.16472188965839
+ },
+ {
+  "set": "confirm",
+  "roster": "D",
+  "seed": 451,
+  "season": 48,
+  "follower": "aware",
+  "branch": "safe",
+  "hand": [
+   "Hawthorn",
+   "Strangler Fig",
+   "Aspen"
+  ],
+  "trees": 12,
+  "firstRatio": 1.5612717824188995,
+  "n": 20,
+  "freshRatio": 1.007820373840498,
+  "t": 0.07473928444467336
+ },
+ {
+  "set": "confirm",
+  "roster": "D",
+  "seed": 461,
+  "season": 26,
+  "follower": "aware",
+  "branch": "sacrifice",
+  "hand": [
+   "Strangler Fig",
+   "C4310",
+   "Alder"
+  ],
+  "trees": 7,
+  "firstRatio": 1.077897322476672,
+  "n": 20,
+  "freshRatio": 1.1188678138183061,
+  "t": 6.95147424026122
+ },
+ {
+  "set": "confirm",
+  "roster": "D",
+  "seed": 461,
+  "season": 33,
+  "follower": "farmer",
+  "branch": "sacrifice",
+  "hand": [
+   "Strangler Fig",
+   "C93",
+   "C10467"
+  ],
+  "trees": 6,
+  "firstRatio": 1.5833845537562201,
+  "n": 20,
+  "freshRatio": 1.3888426246118093,
+  "t": 6.874739605987098
+ },
+ {
+  "set": "confirm",
+  "roster": "D",
+  "seed": 463,
+  "season": 49,
+  "follower": "aware",
+  "branch": "sacrifice",
+  "hand": [
+   "Strangler Fig",
+   "C93",
+   "C9663"
+  ],
+  "trees": 7,
+  "firstRatio": 1.3713038746620128,
+  "n": 20,
+  "freshRatio": 1.3475730734305817,
+  "t": 4.78927956838974
+ },
+ {
+  "set": "confirm",
+  "roster": "D",
+  "seed": 466,
+  "season": 48,
+  "follower": "farmer",
+  "branch": "sacrifice",
+  "hand": [
+   "Strangler Fig",
+   "Yew",
+   "Birch"
+  ],
+  "trees": 15,
+  "firstRatio": 2.3064606340258846,
+  "n": 20,
+  "freshRatio": 1.7313698694962534,
+  "t": 2.8436245494255683
+ },
+ {
+  "set": "confirm",
+  "roster": "D",
+  "seed": 466,
+  "season": 48,
+  "follower": "aware",
+  "branch": "sacrifice",
+  "hand": [
+   "Strangler Fig",
+   "Yew",
+   "Birch"
+  ],
+  "trees": 15,
+  "firstRatio": 2.178636950124533,
+  "n": 20,
+  "freshRatio": 1.689886973971134,
+  "t": 2.8386142432374806
+ },
+ {
+  "set": "confirm",
+  "roster": "D",
+  "seed": 466,
+  "season": 55,
+  "follower": "farmer",
+  "branch": "sacrifice",
+  "hand": [
+   "Strangler Fig",
+   "Linden",
+   "Hawthorn"
+  ],
+  "trees": 8,
+  "firstRatio": 1.573975441038889,
+  "n": 20,
+  "freshRatio": 0.7629859554566514,
+  "t": -3.225913159632519
+ },
+ {
+  "set": "confirm",
+  "roster": "D",
+  "seed": 466,
+  "season": 55,
+  "follower": "farmer",
+  "branch": "safe",
+  "hand": [
+   "Strangler Fig",
+   "Linden",
+   "Hawthorn"
+  ],
+  "trees": 8,
+  "firstRatio": 1.0381506827627334,
+  "n": 20,
+  "freshRatio": 0.8213973018243608,
+  "t": -2.800773897443383
+ },
+ {
+  "set": "confirm",
+  "roster": "D",
+  "seed": 468,
+  "season": 47,
+  "follower": "farmer",
+  "branch": "sacrifice",
+  "hand": [
+   "Strangler Fig",
+   "C4310",
+   "Aspen"
+  ],
+  "trees": 9,
+  "firstRatio": 1.0610671002186511,
+  "n": 20,
+  "freshRatio": 1.0838106528841407,
+  "t": 1.4286199667566877
+ },
+ {
+  "set": "confirm",
+  "roster": "D",
+  "seed": 470,
+  "season": 55,
+  "follower": "farmer",
+  "branch": "safe",
+  "hand": [
+   "Aspen",
+   "Strangler Fig",
+   "Yew"
+  ],
+  "trees": 4,
+  "firstRatio": 1.5383765682022839,
+  "n": 20,
+  "freshRatio": 1.3455484594809888,
+  "t": 4.369554399074192
+ },
+ {
+  "set": "confirm",
+  "roster": "D",
+  "seed": 470,
+  "season": 55,
+  "follower": "aware",
+  "branch": "safe",
+  "hand": [
+   "Aspen",
+   "Strangler Fig",
+   "Yew"
+  ],
+  "trees": 4,
+  "firstRatio": 1.486006676328799,
+  "n": 20,
+  "freshRatio": 1.3447053216886715,
+  "t": 4.340011670257892
+ },
+ {
+  "set": "confirm",
+  "roster": "D",
+  "seed": 471,
+  "season": 46,
+  "follower": "farmer",
+  "branch": "safe",
+  "hand": [
+   "C9663",
+   "Oak",
+   "Strangler Fig"
+  ],
+  "trees": 9,
+  "firstRatio": 1.0566933346125584,
+  "n": 20,
+  "freshRatio": 1.0452613238922503,
+  "t": 7.316894572710939
+ },
+ {
+  "set": "confirm",
+  "roster": "D",
+  "seed": 472,
+  "season": 49,
+  "follower": "aware",
+  "branch": "safe",
+  "hand": [
+   "C93",
+   "Strangler Fig",
+   "Hawthorn"
+  ],
+  "trees": 12,
+  "firstRatio": 1.3391467861380821,
+  "n": 20,
+  "freshRatio": 0.8679636809451388,
+  "t": -0.9668440369197465
+ },
+ {
+  "set": "confirm",
+  "roster": "D",
+  "seed": 473,
+  "season": 42,
+  "follower": "aware",
+  "branch": "safe",
+  "hand": [
+   "Willow",
+   "Alder",
+   "Strangler Fig"
+  ],
+  "trees": 19,
+  "firstRatio": 1.3945046831658179,
+  "n": 20,
+  "freshRatio": 1.1857910252433872,
+  "t": 2.704320912151994
+ },
+ {
+  "set": "confirm",
+  "roster": "D",
+  "seed": 473,
+  "season": 43,
+  "follower": "farmer",
+  "branch": "sacrifice",
+  "hand": [
+   "Birch",
+   "C4310",
+   "Strangler Fig"
+  ],
+  "trees": 15,
+  "firstRatio": 1.3772855955936874,
+  "n": 20,
+  "freshRatio": 1.369518533703915,
+  "t": 23.41862568959946
+ },
+ {
+  "set": "confirm",
+  "roster": "D",
+  "seed": 473,
+  "season": 43,
+  "follower": "aware",
+  "branch": "sacrifice",
+  "hand": [
+   "Birch",
+   "C4310",
+   "Strangler Fig"
+  ],
+  "trees": 15,
+  "firstRatio": 1.3661413025198632,
+  "n": 20,
+  "freshRatio": 1.3793242266129186,
+  "t": 23.450130959750663
+ },
+ {
+  "set": "confirm",
+  "roster": "D",
+  "seed": 474,
+  "season": 2,
+  "follower": "aware",
+  "branch": "sacrifice",
+  "hand": [
+   "C9663",
+   "Strangler Fig",
+   "Elder"
+  ],
+  "trees": 2,
+  "firstRatio": 2.0082089819200757,
+  "n": 20,
+  "freshRatio": 0.4046208198606899,
+  "t": -2.305830065967915
+ },
+ {
+  "set": "confirm",
+  "roster": "D",
+  "seed": 476,
+  "season": 24,
+  "follower": "farmer",
+  "branch": "safe",
+  "hand": [
+   "Alder",
+   "Alder",
+   "Strangler Fig"
+  ],
+  "trees": 22,
+  "firstRatio": 1.3412777262813005,
+  "n": 20,
+  "freshRatio": 1.1915357027774978,
+  "t": 2.8566512792154963
+ },
+ {
+  "set": "confirm",
+  "roster": "D",
+  "seed": 479,
+  "season": 53,
+  "follower": "farmer",
+  "branch": "sacrifice",
+  "hand": [
+   "C10280",
+   "C93",
+   "Strangler Fig"
+  ],
+  "trees": 5,
+  "firstRatio": 2.588107397683781,
+  "n": 20,
+  "freshRatio": 2.209928036315407,
+  "t": 4.439935529605964
+ },
+ {
+  "set": "confirm",
+  "roster": "D",
+  "seed": 479,
+  "season": 53,
+  "follower": "farmer",
+  "branch": "safe",
+  "hand": [
+   "C10280",
+   "C93",
+   "Strangler Fig"
+  ],
+  "trees": 5,
+  "firstRatio": 2.588107397683781,
+  "n": 20,
+  "freshRatio": 2.209928036315407,
+  "t": 4.439935529605964
+ },
+ {
+  "set": "confirm",
+  "roster": "D",
+  "seed": 479,
+  "season": 53,
+  "follower": "aware",
+  "branch": "sacrifice",
+  "hand": [
+   "C10280",
+   "C93",
+   "Strangler Fig"
+  ],
+  "trees": 5,
+  "firstRatio": 1.6904910476191641,
+  "n": 20,
+  "freshRatio": 1.4509972509445443,
+  "t": 2.6800475846031855
+ },
+ {
+  "set": "confirm",
+  "roster": "D",
+  "seed": 479,
+  "season": 53,
+  "follower": "aware",
+  "branch": "safe",
+  "hand": [
+   "C10280",
+   "C93",
+   "Strangler Fig"
+  ],
+  "trees": 5,
+  "firstRatio": 1.6904910476191641,
+  "n": 20,
+  "freshRatio": 1.4509972509445443,
+  "t": 2.6800475846031855
+ }
+]

@@ -1,0 +1,42 @@
+B network seed 13: fig 14279 (complete) inert 2500 (complete) first divergence {"season":11,"kind":"board or vitality","figGain":20}
+s  | hand            played       | FIG arm: vit trees blight figKill spread births | INERT arm: vit trees blight spread births
+ 0 | Elde Will Birc  Elde         |       0   1   0   0    0    0 |       0   1   0    0    0
+ 1 | Oak Oak Oak     Oak          |       0   2   0   0    0    0 |       0   2   0    0    0
+ 2 | Birc Will Alde  Birc         |      15   3   0   0    0    0 |      15   3   0    0    0
+ 3 | G3 H Hawt G2 C  G3 H         |      15   4   0   0    0    0 |      15   4   0    0    0
+ 4 | Rowa Aspe Alde  Rowa         |      30   5   0   0    0    0 |      30   5   0    0    0
+ 5 | Will Elde Elde  Will         |      30   5   0   0    0    0 |      30   5   0    0    0
+ 6 | Birc Hawt FIG   Birc         |      50   6   0   0    0    0 |      50   6   0    0    0
+ 7 | Hawt Will Birc  Hawt         |      50   7   0   0    0    1 |      50   7   0    0    1
+ 8 | G1 M Lind Will  ?            |      50   8   0   0    0    2 |      50   8   0    0    2
+ 9 | Rowa G4 W Birc  Rowa G4 W    |      50   8   0   0    0    3 |      50   8   0    0    3
+10 | FIG Oak G2 C    FIG Oak      |     120   9   0   0    0    3 |     120   9   0    0    3
+11 | Aspe Lind Aspe  Aspe         |     170   9   0   1    0    3 |     130  10   0    0    3
+12 | G3 H G5 C Will  G3 H         |     230   6   2   2    1    3 |     180   9   0    0    3
+13 | G1 M G4 W Hawt  G1 M         |     280   6   0   2    1    3 |     225   9   0    0    3
+14 | G1 M G1 M G4 W  G1 M         |     300   7   0   2    1    4 |     245  10   0    0    4
+15 | FIG Birc Birc   ?            |     305   8   0   2    1    4 |     305  11   0    0    5
+16 | G2 C Birc G4 W  G2 C         |     310   8   0   2    1    4 |     325  11   0    0    5
+17 | G2 C Will G4 W  G2 C         |     330   8   0   2    1    5 |     405  11   0    0    7
+18 | G2 C Will G3 H  ?            |     350   7   0   2    1    5 |     425   8   0    0    7
+19 | G5 C Elde Oak   G5 C         |     370   8   0   2    1    6 |     445   8   0    0    7
+20 | Oak G4 W G1 M   Oak G4 W     |     370  10   0   2    1    7 |     445   9   0    0    9
+21 | G5 C G4 W Elde  ?            |     410  10   0   2    1    7 |     575   8   0    0    9
+22 | G3 H Oak Lind   G3 H         |     450  10   0   2    1    8 |     640   9   0    0    9
+23 | FIG G5 C Alde   ?            |     490  10   0   2    1    8 |     870   8   1    0   10
+24 | Aspe Hawt G2 C  Aspe         |     490  10   0   2    1    9 |     915   7   2    1   10
+25 | G1 M G3 H Elde  ?            |     580  10   0   2    1   10 |    1005   2   6    3   11
+26 | Elde Rowa Aspe  ?            |     620  10   0   2    1   10 |    1035   3   6    3   11
+27 | G2 C G4 W G5 C  G2 C         |     700  10   0   2    1   11 |    1080   4   6    3   11
+28 | Alde G4 W Aspe  Alde G4 W    |     820  11   0   2    1   13 |    1170   3   6    3   11
+29 | Rowa G1 M Oak   ?            |     950  11   0   2    1   13 |    1170   3   7    4   11
+30 | Elde Oak Lind   ?            |     970  11   0   2    1   14 |    1170   3   8    5   11
+31 | G3 H G3 H G5 C               |    1290   3   3   2    2   14 |    1170   2   9    6   11
+32 | G5 C G4 W G3 H  G5 C         |    1300   4   3   2    2   14 |    1170   1  11    8   11
+33 | Birc Will Birc  Birc         |    1300   4   4   2    3   15 |    1170   1  12    9   11
+34 | Oak G4 W G5 C   ?            |    1320   3   5   2    4   15 |    1170   1  13   10   11
+35 | Alde G3 H Hawt  Alde         |    1350   4   5   2    4   15 |    1170   0  14   11   11
+36 | Oak G1 M Will   Oak          |    1350   5   5   2    4   15 |    1170   0  15   12   11
+37 | Hawt Lind G4 W  Hawt         |    1375   4   6   2    4   15 |    1170   1  15   12   11
+38 | Alde Alde G2 C  Alde         |    1375   5   6   2    4   15 |    1170   2  15   12   11
+39 | Lind FIG Elde   Lind         |    1405   6   6   2    4   16 |    1180   3  15   12   11

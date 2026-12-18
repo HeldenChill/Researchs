@@ -1,0 +1,4 @@
+2026-12-18 frozen before holdout: decisions with CRN_K=5 (continuation seeds seed*100000+season*100+k), decision called only
+when all 5 paired continuations agree (else noise); policies thresholds viable >= 0.8 x best, distinct >= 1.0 pooled SD on
+season-40 layout + action features. Selection-seed findings that motivated CRN: single-rollout comparisons at 20 seasons
+showed 99% "placement matters" in every roster, a drift signature.

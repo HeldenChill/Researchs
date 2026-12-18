@@ -1,0 +1,34 @@
+A farmer seed 18: fig 28099 (complete) inert 695408 (complete) first divergence {"season":3,"kind":"board or vitality","figGain":20}
+s  | hand            played       | FIG arm: vit trees blight figKill spread births | INERT arm: vit trees blight spread births
+ 0 | Rowa FIG Will   Rowa         |       0   1   0   0    0    0 |       0   1   0    0    0
+ 1 | Aspe Alde Will  Aspe         |       0   2   0   0    0    0 |       0   2   0    0    0
+ 2 | Yew Aspe Birc   Yew          |       0   3   0   0    0    0 |       0   3   0    0    0
+ 3 | FIG Rowa Will   FIG          |      40   3   0   1    0    0 |       0   4   0    0    0
+ 4 | Aspe Will FIG   Aspe         |      60   3   0   2    0    0 |       0   5   0    0    0
+ 5 | Oak Hawt Yew    Oak          |      60   4   0   2    0    0 |      40   6   0    0    1
+ 6 | Elde Will Birc  Elde         |     205   4   0   3    0    0 |     760   8   0    0    1
+ 7 | Alde Aspe Elde  Alde         |     265   5   0   3    0    0 |    1330   9   0    0    4
+ 8 | Aspe FIG Aspe   Aspe         |     450   5   0   4    0    1 |    3705   9   0    0   16
+ 9 | FIG Elde Lind   Elde         |     710   4   1   6    0    1 |    7060  11   0    0   16
+10 | Will Birc Will  Will         |     785   3   3   7    1    1 |   18435  14   0    0   17
+11 | Alde Will Rowa  Alde         |     841   3   4   7    2    2 |   36000  17   0    0   18
+12 | Birc Yew Lind   Birc Yew     |     916   4   5   7    3    2 |   61688  19   0    0   19
+13 | Oak Yew Rowa    Oak          |     991   3   6   7    4    2 |   93141  17   0    0   20
+14 | Aspe Hawt Aspe  Aspe         |     991   3   7   7    5    3 |  102429  18   0    0   24
+15 | Hawt Lind Oak   Hawt Lind    |     991   3   8   7    6    3 |  115539  16   0    0   32
+16 | Oak Yew Yew     Oak          |    1036   3   9   7    7    3 |  123150  15   0    0   33
+17 | Elde Elde Hawt  Elde         |    1081   3  10   7    8    3 |  124281  17   0    0   34
+18 | Aspe Alde FIG   Aspe         |    1126   2  11   7    9    3 |  127908  19   0    0   34
+19 | Lind Birc Oak   Lind         |    1141   3  11   7    9    3 |  130871  20   0    0   36
+20 | Rowa Elde Aspe  Rowa         |    1156   4  11   7    9    5 |  135119  21   0    0   36
+21 | Birc Rowa Aspe  Birc Rowa    |    1171   6  11   7    9    5 |  136799  20   0    0   38
+22 | Alde FIG Alde   Alde FIG     |    1186   8  11   7    9    6 |  140130  21   0    0   39
+23 | Aspe Aspe Aspe  Aspe Aspe    |    1386   6  11   9    9    7 |  146850  22   0    0   43
+24 | Oak Rowa Yew    Rowa         |    1536   5  11  10    9    7 |  162416  17   0    0   52
+25 | Oak Will Birc   Oak          |    1546   6  11  10    9    7 |  167394  17   0    0   55
+26 | Hawt Alde Hawt  Hawt         |    1606   6  11  10    9    7 |  172789  18   0    0   62
+27 | Yew FIG Hawt    Yew          |    1631   7  11  10    9    8 |  178920  16   0    0   70
+28 | FIG Rowa FIG    Rowa         |    1871   7  11  12    9    8 |  187320  16   0    0   72
+29 | Alde Lind Yew   Alde         |    1896   8  11  12    9    9 |  189975  14   0    0   79
+30 | Aspe Birc Birc  Aspe Birc    |    2261   7  11  12   10    9 |  191280  17   0    0   81
+31 | Elde Aspe Alde  Elde         |    2828   8  11  12   10   10 |  192465  18   0    0   82

@@ -1,0 +1,194 @@
+{
+ "A skip": {
+  "offers": 1611,
+  "anyBlight": 0,
+  "broadBlight": 0,
+  "blightAtCell": 0,
+  "youngFree": 172,
+  "both": 0
+ },
+ "A farmer": {
+  "offers": 1591,
+  "anyBlight": 1311,
+  "broadBlight": 1311,
+  "blightAtCell": 196,
+  "youngFree": 180,
+  "both": 49
+ },
+ "B skip": {
+  "offers": 1104,
+  "anyBlight": 357,
+  "broadBlight": 0,
+  "blightAtCell": 0,
+  "youngFree": 43,
+  "both": 0
+ },
+ "B farmer": {
+  "offers": 1102,
+  "anyBlight": 884,
+  "broadBlight": 860,
+  "blightAtCell": 130,
+  "youngFree": 70,
+  "both": 27
+ },
+ "D skip": {
+  "offers": 1090,
+  "anyBlight": 0,
+  "broadBlight": 0,
+  "blightAtCell": 0,
+  "youngFree": 31,
+  "both": 0
+ },
+ "D farmer": {
+  "offers": 1079,
+  "anyBlight": 709,
+  "broadBlight": 709,
+  "blightAtCell": 65,
+  "youngFree": 45,
+  "both": 10
+ },
+ "farmer no blight on board sacrifice": {
+  "n": 597,
+  "ratio": 0.39003789757549123,
+  "CI": [
+   0.3609804917058096,
+   0.4170865222344308
+  ]
+ },
+ "farmer no blight on board safe": {
+  "n": 369,
+  "ratio": 0.5499767349732848,
+  "CI": [
+   0.502838509679058,
+   0.5926870848481683
+  ]
+ },
+ "farmer no blight on board avoid": {
+  "n": 679,
+  "ratio": 0.5158119143516482,
+  "CI": [
+   0.48431168024807647,
+   0.5486001244391816
+  ]
+ },
+ "farmer blight on board sacrifice": {
+  "n": 1167,
+  "ratio": 0.5206798318928572,
+  "CI": [
+   0.4951464760695775,
+   0.545527153377092
+  ]
+ },
+ "farmer blight on board safe": {
+  "n": 558,
+  "ratio": 0.664792197436848,
+  "CI": [
+   0.637581593805455,
+   0.6925128766182953
+  ]
+ },
+ "farmer blight on board avoid": {
+  "n": 1560,
+  "ratio": 0.6808431519993497,
+  "CI": [
+   0.6541700915260491,
+   0.7072394313268793
+  ]
+ },
+ "farmer first Fig hand of game sacrifice": {
+  "n": 167,
+  "ratio": 0.2666646174650067,
+  "CI": [
+   0.23444138088288638,
+   0.29918476674285943
+  ]
+ },
+ "farmer first Fig hand of game safe": {
+  "n": 76,
+  "ratio": 0.37790786739804133,
+  "CI": [
+   0.3051494915444456,
+   0.4519191208186022
+  ]
+ },
+ "farmer first Fig hand of game avoid": {
+  "n": 240,
+  "ratio": 0.39847354430301984,
+  "CI": [
+   0.36214991778235667,
+   0.4401520164353406
+  ]
+ },
+ "aware no blight on board sacrifice": {
+  "n": 597,
+  "ratio": 0.4383162839880966,
+  "CI": [
+   0.4081916775793375,
+   0.4658289460400633
+  ]
+ },
+ "aware no blight on board safe": {
+  "n": 369,
+  "ratio": 0.7185262529717744,
+  "CI": [
+   0.6659520091563451,
+   0.7650901010954656
+  ]
+ },
+ "aware no blight on board avoid": {
+  "n": 679,
+  "ratio": 0.7917399968702279,
+  "CI": [
+   0.7668333156087639,
+   0.8144562471705231
+  ]
+ },
+ "aware blight on board sacrifice": {
+  "n": 1167,
+  "ratio": 0.5470680138142244,
+  "CI": [
+   0.5220142311793968,
+   0.5717005284487272
+  ]
+ },
+ "aware blight on board safe": {
+  "n": 558,
+  "ratio": 0.7503737276724872,
+  "CI": [
+   0.7256500236855961,
+   0.7766512145463831
+  ]
+ },
+ "aware blight on board avoid": {
+  "n": 1560,
+  "ratio": 0.8145703074657872,
+  "CI": [
+   0.7962923737280099,
+   0.8327496264824017
+  ]
+ },
+ "aware first Fig hand of game sacrifice": {
+  "n": 167,
+  "ratio": 0.3231761948045546,
+  "CI": [
+   0.285796250474071,
+   0.36636476393900597
+  ]
+ },
+ "aware first Fig hand of game safe": {
+  "n": 76,
+  "ratio": 0.5930153151297497,
+  "CI": [
+   0.4571688528914116,
+   0.7278112801670854
+  ]
+ },
+ "aware first Fig hand of game avoid": {
+  "n": 240,
+  "ratio": 0.7141061103190871,
+  "CI": [
+   0.6682795632857806,
+   0.7590782465100665
+  ]
+ }
+}

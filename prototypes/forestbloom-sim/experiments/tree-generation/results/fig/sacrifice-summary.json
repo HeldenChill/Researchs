@@ -1,0 +1,911 @@
+{
+ "A": {
+  "seeds": 30,
+  "eligibleMean": 15.533333333333333,
+  "contexts": 299,
+  "seedsUnder10": [
+   [
+    1,
+    9
+   ]
+  ],
+  "noAvoidCell": 0,
+  "noSacrificeCell": 101,
+  "cmp": {
+   "sacrifice-vs-avoid@6": {
+    "n": 198,
+    "excluded": 101,
+    "guardPairs": 0,
+    "aBetter": 55,
+    "ties": 31,
+    "bBetter": 112,
+    "ratio": 0.7879108807122399,
+    "ci95": [
+     0.7110751903804432,
+     0.8822151719871428
+    ]
+   },
+   "sacrifice-vs-avoid@12": {
+    "n": 198,
+    "excluded": 101,
+    "guardPairs": 0,
+    "aBetter": 65,
+    "ties": 16,
+    "bBetter": 117,
+    "ratio": 0.7445167328797633,
+    "ci95": [
+     0.644947441856878,
+     0.8633499923471961
+    ]
+   },
+   "sacrifice-vs-avoid@20": {
+    "n": 198,
+    "excluded": 101,
+    "guardPairs": 0,
+    "aBetter": 77,
+    "ties": 9,
+    "bBetter": 112,
+    "ratio": 0.8314895953143504,
+    "ci95": [
+     0.6919112169284388,
+     0.9965624490861211
+    ]
+   },
+   "sacrifice-vs-skip@6": {
+    "n": 198,
+    "excluded": 101,
+    "guardPairs": 0,
+    "aBetter": 34,
+    "ties": 23,
+    "bBetter": 141,
+    "ratio": 0.534190897109658,
+    "ci95": [
+     0.4653442171679558,
+     0.6218712121757436
+    ]
+   },
+   "sacrifice-vs-skip@12": {
+    "n": 198,
+    "excluded": 101,
+    "guardPairs": 0,
+    "aBetter": 42,
+    "ties": 18,
+    "bBetter": 138,
+    "ratio": 0.4955073909558796,
+    "ci95": [
+     0.4200501844680638,
+     0.5835638272256007
+    ]
+   },
+   "sacrifice-vs-skip@20": {
+    "n": 198,
+    "excluded": 101,
+    "guardPairs": 0,
+    "aBetter": 53,
+    "ties": 19,
+    "bBetter": 126,
+    "ratio": 0.5534780165591338,
+    "ci95": [
+     0.46782443129327944,
+     0.6568731903123977
+    ]
+   },
+   "avoid-vs-skip@6": {
+    "n": 299,
+    "excluded": 0,
+    "guardPairs": 0,
+    "aBetter": 62,
+    "ties": 74,
+    "bBetter": 163,
+    "ratio": 0.6795914638291148,
+    "ci95": [
+     0.6019636421998733,
+     0.7575001205987683
+    ]
+   },
+   "avoid-vs-skip@12": {
+    "n": 299,
+    "excluded": 0,
+    "guardPairs": 0,
+    "aBetter": 67,
+    "ties": 69,
+    "bBetter": 163,
+    "ratio": 0.6925995348970246,
+    "ci95": [
+     0.6152510814000364,
+     0.767166621976585
+    ]
+   },
+   "avoid-vs-skip@20": {
+    "n": 299,
+    "excluded": 0,
+    "guardPairs": 0,
+    "aBetter": 79,
+    "ties": 71,
+    "bBetter": 149,
+    "ratio": 0.6861489548851307,
+    "ci95": [
+     0.6095476333648429,
+     0.7648243201284501
+    ]
+   },
+   "actual-vs-skip@6": {
+    "n": 299,
+    "excluded": 0,
+    "guardPairs": 0,
+    "aBetter": 26,
+    "ties": 176,
+    "bBetter": 97,
+    "ratio": 0.7842635617149523,
+    "ci95": [
+     0.7310621960770869,
+     0.8382196520228099
+    ]
+   },
+   "actual-vs-skip@12": {
+    "n": 299,
+    "excluded": 0,
+    "guardPairs": 0,
+    "aBetter": 24,
+    "ties": 171,
+    "bBetter": 104,
+    "ratio": 0.7391726203814508,
+    "ci95": [
+     0.6884589526570333,
+     0.7922032626760298
+    ]
+   },
+   "actual-vs-skip@20": {
+    "n": 299,
+    "excluded": 0,
+    "guardPairs": 0,
+    "aBetter": 35,
+    "ties": 170,
+    "bBetter": 94,
+    "ratio": 0.7494281929094787,
+    "ci95": [
+     0.6758266139160285,
+     0.823614883697072
+    ]
+   },
+   "diagForcedKill-vs-skip@6": {
+    "n": 145,
+    "excluded": 154,
+    "guardPairs": 0,
+    "aBetter": 32,
+    "ties": 7,
+    "bBetter": 106,
+    "ratio": 0.5235095908291745,
+    "ci95": [
+     0.4437021058034848,
+     0.6193103331698773
+    ]
+   },
+   "diagForcedKill-vs-skip@12": {
+    "n": 145,
+    "excluded": 154,
+    "guardPairs": 0,
+    "aBetter": 36,
+    "ties": 9,
+    "bBetter": 100,
+    "ratio": 0.5539161779837483,
+    "ci95": [
+     0.4683659455496104,
+     0.6534992292792678
+    ]
+   },
+   "diagForcedKill-vs-skip@20": {
+    "n": 145,
+    "excluded": 154,
+    "guardPairs": 0,
+    "aBetter": 42,
+    "ties": 9,
+    "bBetter": 94,
+    "ratio": 0.577583034765002,
+    "ci95": [
+     0.4873772961638087,
+     0.6855840409107118
+    ]
+   },
+   "diagClearBlight-vs-skip@6": {
+    "n": 238,
+    "excluded": 61,
+    "guardPairs": 0,
+    "aBetter": 143,
+    "ties": 62,
+    "bBetter": 33,
+    "ratio": 1.7799027568793468,
+    "ci95": [
+     1.4554084383606072,
+     2.256215740535864
+    ]
+   },
+   "diagClearBlight-vs-skip@12": {
+    "n": 238,
+    "excluded": 61,
+    "guardPairs": 0,
+    "aBetter": 167,
+    "ties": 39,
+    "bBetter": 32,
+    "ratio": 2.273712950266495,
+    "ci95": [
+     1.8020038962884333,
+     2.9677903883528733
+    ]
+   },
+   "diagClearBlight-vs-skip@20": {
+    "n": 238,
+    "excluded": 61,
+    "guardPairs": 0,
+    "aBetter": 155,
+    "ties": 30,
+    "bBetter": 53,
+    "ratio": 2.2762895743564258,
+    "ci95": [
+     1.7606118724271125,
+     2.9162245069334656
+    ]
+   }
+  },
+  "blight20": {
+   "actual": {
+    "blightCellsMean": 13.89,
+    "spread": 13.1
+   },
+   "sacrifice": {
+    "blightCellsMean": 12.42,
+    "spread": 12.87
+   },
+   "avoid": {
+    "blightCellsMean": 14.03,
+    "spread": 12.89
+   },
+   "skip": {
+    "blightCellsMean": 13.22,
+    "spread": 12.17
+   },
+   "diagForcedKill": {
+    "blightCellsMean": 11.89,
+    "spread": 13.43
+   },
+   "diagClearBlight": {
+    "blightCellsMean": 2.46,
+    "spread": 7.33
+   }
+  }
+ },
+ "B": {
+  "seeds": 30,
+  "eligibleMean": 11.133333333333333,
+  "contexts": 277,
+  "seedsUnder10": [
+   [
+    2,
+    9
+   ],
+   [
+    3,
+    8
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    9,
+    6
+   ],
+   [
+    10,
+    9
+   ],
+   [
+    12,
+    8
+   ],
+   [
+    13,
+    8
+   ],
+   [
+    17,
+    7
+   ],
+   [
+    19,
+    8
+   ],
+   [
+    23,
+    9
+   ]
+  ],
+  "noAvoidCell": 0,
+  "noSacrificeCell": 67,
+  "cmp": {
+   "sacrifice-vs-avoid@6": {
+    "n": 210,
+    "excluded": 67,
+    "guardPairs": 0,
+    "aBetter": 78,
+    "ties": 32,
+    "bBetter": 100,
+    "ratio": 1.038621460372147,
+    "ci95": [
+     0.9093929275392479,
+     1.2006896411982562
+    ]
+   },
+   "sacrifice-vs-avoid@12": {
+    "n": 210,
+    "excluded": 67,
+    "guardPairs": 0,
+    "aBetter": 72,
+    "ties": 26,
+    "bBetter": 112,
+    "ratio": 0.8904627829009812,
+    "ci95": [
+     0.7662568519893762,
+     1.0478031213674504
+    ]
+   },
+   "sacrifice-vs-avoid@20": {
+    "n": 210,
+    "excluded": 67,
+    "guardPairs": 0,
+    "aBetter": 75,
+    "ties": 22,
+    "bBetter": 113,
+    "ratio": 0.8173413620234231,
+    "ci95": [
+     0.7021736352670473,
+     0.9605049402111459
+    ]
+   },
+   "sacrifice-vs-skip@6": {
+    "n": 210,
+    "excluded": 67,
+    "guardPairs": 0,
+    "aBetter": 46,
+    "ties": 30,
+    "bBetter": 134,
+    "ratio": 0.6766685046908943,
+    "ci95": [
+     0.5923811029842072,
+     0.7876547283373354
+    ]
+   },
+   "sacrifice-vs-skip@12": {
+    "n": 210,
+    "excluded": 67,
+    "guardPairs": 0,
+    "aBetter": 46,
+    "ties": 23,
+    "bBetter": 141,
+    "ratio": 0.550882956645631,
+    "ci95": [
+     0.47532392892337544,
+     0.6323283004466005
+    ]
+   },
+   "sacrifice-vs-skip@20": {
+    "n": 210,
+    "excluded": 67,
+    "guardPairs": 0,
+    "aBetter": 57,
+    "ties": 21,
+    "bBetter": 132,
+    "ratio": 0.5624721369007187,
+    "ci95": [
+     0.48485473446853533,
+     0.6472041907821957
+    ]
+   },
+   "avoid-vs-skip@6": {
+    "n": 277,
+    "excluded": 0,
+    "guardPairs": 0,
+    "aBetter": 48,
+    "ties": 72,
+    "bBetter": 157,
+    "ratio": 0.5791980089105941,
+    "ci95": [
+     0.4876023285826732,
+     0.6850634817497808
+    ]
+   },
+   "avoid-vs-skip@12": {
+    "n": 277,
+    "excluded": 0,
+    "guardPairs": 0,
+    "aBetter": 65,
+    "ties": 60,
+    "bBetter": 152,
+    "ratio": 0.5978733110648482,
+    "ci95": [
+     0.5037502449203021,
+     0.6982436064055468
+    ]
+   },
+   "avoid-vs-skip@20": {
+    "n": 277,
+    "excluded": 0,
+    "guardPairs": 0,
+    "aBetter": 79,
+    "ties": 55,
+    "bBetter": 143,
+    "ratio": 0.6881143608716058,
+    "ci95": [
+     0.6050371018881632,
+     0.7816199896981404
+    ]
+   },
+   "actual-vs-skip@6": {
+    "n": 277,
+    "excluded": 0,
+    "guardPairs": 0,
+    "aBetter": 26,
+    "ties": 152,
+    "bBetter": 99,
+    "ratio": 0.7205934706430621,
+    "ci95": [
+     0.636496640383102,
+     0.8020686850252452
+    ]
+   },
+   "actual-vs-skip@12": {
+    "n": 277,
+    "excluded": 0,
+    "guardPairs": 0,
+    "aBetter": 29,
+    "ties": 145,
+    "bBetter": 103,
+    "ratio": 0.7006294350132415,
+    "ci95": [
+     0.6348155532858691,
+     0.7635133376486066
+    ]
+   },
+   "actual-vs-skip@20": {
+    "n": 277,
+    "excluded": 0,
+    "guardPairs": 0,
+    "aBetter": 36,
+    "ties": 139,
+    "bBetter": 102,
+    "ratio": 0.7151472793595858,
+    "ci95": [
+     0.6437291587238606,
+     0.7931872154915611
+    ]
+   },
+   "diagForcedKill-vs-skip@6": {
+    "n": 192,
+    "excluded": 85,
+    "guardPairs": 0,
+    "aBetter": 44,
+    "ties": 17,
+    "bBetter": 131,
+    "ratio": 0.5506249436489992,
+    "ci95": [
+     0.4674164184655086,
+     0.6505693854510325
+    ]
+   },
+   "diagForcedKill-vs-skip@12": {
+    "n": 192,
+    "excluded": 85,
+    "guardPairs": 0,
+    "aBetter": 71,
+    "ties": 10,
+    "bBetter": 111,
+    "ratio": 0.6112428271787197,
+    "ci95": [
+     0.510462386020525,
+     0.7324754642720865
+    ]
+   },
+   "diagForcedKill-vs-skip@20": {
+    "n": 192,
+    "excluded": 85,
+    "guardPairs": 0,
+    "aBetter": 81,
+    "ties": 7,
+    "bBetter": 104,
+    "ratio": 0.7894281413254682,
+    "ci95": [
+     0.6527670718039431,
+     0.9637400554010329
+    ]
+   },
+   "diagClearBlight-vs-skip@6": {
+    "n": 199,
+    "excluded": 78,
+    "guardPairs": 0,
+    "aBetter": 101,
+    "ties": 60,
+    "bBetter": 38,
+    "ratio": 1.8222100202114557,
+    "ci95": [
+     1.4823074026612342,
+     2.256510629336285
+    ]
+   },
+   "diagClearBlight-vs-skip@12": {
+    "n": 199,
+    "excluded": 78,
+    "guardPairs": 0,
+    "aBetter": 109,
+    "ties": 59,
+    "bBetter": 31,
+    "ratio": 1.9701725752549042,
+    "ci95": [
+     1.4987058732944443,
+     2.6016476418626895
+    ]
+   },
+   "diagClearBlight-vs-skip@20": {
+    "n": 199,
+    "excluded": 78,
+    "guardPairs": 0,
+    "aBetter": 112,
+    "ties": 51,
+    "bBetter": 36,
+    "ratio": 1.9787927918020527,
+    "ci95": [
+     1.5390183267614839,
+     2.5131202496142033
+    ]
+   }
+  },
+  "blight20": {
+   "actual": {
+    "blightCellsMean": 11.44,
+    "spread": 13.59
+   },
+   "sacrifice": {
+    "blightCellsMean": 9.62,
+    "spread": 13.5
+   },
+   "avoid": {
+    "blightCellsMean": 11.3,
+    "spread": 12.75
+   },
+   "skip": {
+    "blightCellsMean": 10.41,
+    "spread": 11.7
+   },
+   "diagForcedKill": {
+    "blightCellsMean": 9.12,
+    "spread": 11.99
+   },
+   "diagClearBlight": {
+    "blightCellsMean": 3.18,
+    "spread": 8.71
+   }
+  }
+ },
+ "D": {
+  "seeds": 30,
+  "eligibleMean": 10.366666666666667,
+  "contexts": 253,
+  "seedsUnder10": [
+   [
+    2,
+    6
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    7,
+    7
+   ],
+   [
+    8,
+    4
+   ],
+   [
+    9,
+    7
+   ],
+   [
+    12,
+    5
+   ],
+   [
+    13,
+    6
+   ],
+   [
+    15,
+    8
+   ],
+   [
+    17,
+    3
+   ],
+   [
+    18,
+    9
+   ],
+   [
+    19,
+    8
+   ],
+   [
+    23,
+    5
+   ]
+  ],
+  "noAvoidCell": 0,
+  "noSacrificeCell": 36,
+  "cmp": {
+   "sacrifice-vs-avoid@6": {
+    "n": 217,
+    "excluded": 36,
+    "guardPairs": 0,
+    "aBetter": 64,
+    "ties": 14,
+    "bBetter": 139,
+    "ratio": 0.7507443130362697,
+    "ci95": [
+     0.6596798387327476,
+     0.8400299547916934
+    ]
+   },
+   "sacrifice-vs-avoid@12": {
+    "n": 217,
+    "excluded": 36,
+    "guardPairs": 0,
+    "aBetter": 60,
+    "ties": 11,
+    "bBetter": 146,
+    "ratio": 0.6163156785957742,
+    "ci95": [
+     0.5221275991804847,
+     0.7455038219614161
+    ]
+   },
+   "sacrifice-vs-avoid@20": {
+    "n": 217,
+    "excluded": 36,
+    "guardPairs": 0,
+    "aBetter": 77,
+    "ties": 9,
+    "bBetter": 131,
+    "ratio": 0.6416271539538092,
+    "ci95": [
+     0.5093315644142073,
+     0.7942546631942147
+    ]
+   },
+   "sacrifice-vs-skip@6": {
+    "n": 217,
+    "excluded": 36,
+    "guardPairs": 0,
+    "aBetter": 22,
+    "ties": 27,
+    "bBetter": 168,
+    "ratio": 0.5312739784809557,
+    "ci95": [
+     0.4633521164916425,
+     0.6105653255165954
+    ]
+   },
+   "sacrifice-vs-skip@12": {
+    "n": 217,
+    "excluded": 36,
+    "guardPairs": 0,
+    "aBetter": 27,
+    "ties": 19,
+    "bBetter": 171,
+    "ratio": 0.3207444423340528,
+    "ci95": [
+     0.27175088395397207,
+     0.3797880768356988
+    ]
+   },
+   "sacrifice-vs-skip@20": {
+    "n": 217,
+    "excluded": 36,
+    "guardPairs": 0,
+    "aBetter": 42,
+    "ties": 16,
+    "bBetter": 159,
+    "ratio": 0.30879272422292514,
+    "ci95": [
+     0.2517722311974372,
+     0.376687355852778
+    ]
+   },
+   "avoid-vs-skip@6": {
+    "n": 253,
+    "excluded": 0,
+    "guardPairs": 0,
+    "aBetter": 33,
+    "ties": 56,
+    "bBetter": 164,
+    "ratio": 0.6581861929114128,
+    "ci95": [
+     0.5824422373727448,
+     0.7473983435075922
+    ]
+   },
+   "avoid-vs-skip@12": {
+    "n": 253,
+    "excluded": 0,
+    "guardPairs": 0,
+    "aBetter": 49,
+    "ties": 34,
+    "bBetter": 170,
+    "ratio": 0.5172551690005238,
+    "ci95": [
+     0.44476181166861095,
+     0.6008759492820588
+    ]
+   },
+   "avoid-vs-skip@20": {
+    "n": 253,
+    "excluded": 0,
+    "guardPairs": 0,
+    "aBetter": 57,
+    "ties": 34,
+    "bBetter": 162,
+    "ratio": 0.48580939924204136,
+    "ci95": [
+     0.4073728258002394,
+     0.5772978245223853
+    ]
+   },
+   "actual-vs-skip@6": {
+    "n": 253,
+    "excluded": 0,
+    "guardPairs": 0,
+    "aBetter": 13,
+    "ties": 131,
+    "bBetter": 109,
+    "ratio": 0.6871370480118293,
+    "ci95": [
+     0.6201252873910585,
+     0.7509358899764639
+    ]
+   },
+   "actual-vs-skip@12": {
+    "n": 253,
+    "excluded": 0,
+    "guardPairs": 0,
+    "aBetter": 21,
+    "ties": 124,
+    "bBetter": 108,
+    "ratio": 0.6153458520769846,
+    "ci95": [
+     0.5596508741996848,
+     0.6776806038210894
+    ]
+   },
+   "actual-vs-skip@20": {
+    "n": 253,
+    "excluded": 0,
+    "guardPairs": 0,
+    "aBetter": 35,
+    "ties": 125,
+    "bBetter": 93,
+    "ratio": 0.6584834169568546,
+    "ci95": [
+     0.5871637626272523,
+     0.7381313894082381
+    ]
+   },
+   "diagForcedKill-vs-skip@6": {
+    "n": 196,
+    "excluded": 57,
+    "guardPairs": 0,
+    "aBetter": 32,
+    "ties": 9,
+    "bBetter": 155,
+    "ratio": 0.3980296087097053,
+    "ci95": [
+     0.32842421630882795,
+     0.48065397232234813
+    ]
+   },
+   "diagForcedKill-vs-skip@12": {
+    "n": 196,
+    "excluded": 57,
+    "guardPairs": 0,
+    "aBetter": 45,
+    "ties": 4,
+    "bBetter": 147,
+    "ratio": 0.39538728325271044,
+    "ci95": [
+     0.311747857084507,
+     0.49942332948957135
+    ]
+   },
+   "diagForcedKill-vs-skip@20": {
+    "n": 196,
+    "excluded": 57,
+    "guardPairs": 0,
+    "aBetter": 50,
+    "ties": 5,
+    "bBetter": 141,
+    "ratio": 0.3928540357945658,
+    "ci95": [
+     0.30419931053787364,
+     0.4989839748216326
+    ]
+   },
+   "diagClearBlight-vs-skip@6": {
+    "n": 132,
+    "excluded": 121,
+    "guardPairs": 0,
+    "aBetter": 55,
+    "ties": 52,
+    "bBetter": 25,
+    "ratio": 1.4674277866635619,
+    "ci95": [
+     1.1432909943282066,
+     1.9388295246479694
+    ]
+   },
+   "diagClearBlight-vs-skip@12": {
+    "n": 132,
+    "excluded": 121,
+    "guardPairs": 0,
+    "aBetter": 69,
+    "ties": 45,
+    "bBetter": 18,
+    "ratio": 1.9638711677599316,
+    "ci95": [
+     1.5030032910296067,
+     2.5801494557887468
+    ]
+   },
+   "diagClearBlight-vs-skip@20": {
+    "n": 132,
+    "excluded": 121,
+    "guardPairs": 0,
+    "aBetter": 72,
+    "ties": 43,
+    "bBetter": 17,
+    "ratio": 2.2265275142829095,
+    "ci95": [
+     1.616015967561491,
+     2.994767327565515
+    ]
+   }
+  },
+  "blight20": {
+   "actual": {
+    "blightCellsMean": 6.48,
+    "spread": 8.37
+   },
+   "sacrifice": {
+    "blightCellsMean": 6.26,
+    "spread": 9.5
+   },
+   "avoid": {
+    "blightCellsMean": 6.92,
+    "spread": 9.35
+   },
+   "skip": {
+    "blightCellsMean": 5.98,
+    "spread": 8.58
+   },
+   "diagForcedKill": {
+    "blightCellsMean": 6.03,
+    "spread": 11
+   },
+   "diagClearBlight": {
+    "blightCellsMean": 1.74,
+    "spread": 5.89
+   }
+  }
+ }
+}

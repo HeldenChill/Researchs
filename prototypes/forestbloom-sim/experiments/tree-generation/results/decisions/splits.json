@@ -1,0 +1,12 @@
+{
+ "written": "2026-12-18, before any decision-study result",
+ "rule": "Seeds 1-50 were used by earlier phases. Selection seeds may be looked at while choosing definitions and thresholds. Holdout seeds are run once, after definitions are frozen, and never used for tuning.",
+ "selection": "101-120",
+ "holdout": "201-240",
+ "f5f6Holdout": "301-310",
+ "contextsPerSeed": 10,
+ "contextSeasons": "0-59 (so a 20-season horizon fits inside 80 seasons)",
+ "horizons": [6, 12, 20],
+ "tie": "|a-b| <= 5% of max(|a|,|b|,1)",
+ "engine": "guardtrace (guard engine plus counters; birth guard unchanged)"
+}

@@ -7,6 +7,22 @@ export const VARIANTS = {
   guard: [['waves.js',
     "    if (waves >= cfg.waveCap) { state.stats.waveCapHits++; break; }",
     "    if (waves >= cfg.waveCap) { state.stats.waveCapHits++; break; }\n    if (state.born.length > 5000) { state.stats.runaway = true; break; }"]],
+  // Fig study 2026-12-18: guard plus counters only (who removed what, which deaths made blight). Same game as guard.
+  guardtrace: [['waves.js',
+    "    if (waves >= cfg.waveCap) { state.stats.waveCapHits++; break; }",
+    "    if (waves >= cfg.waveCap) { state.stats.waveCapHits++; break; }\n    if (state.born.length > 5000) { state.stats.runaway = true; break; }"],
+  ['waves.js',
+    "if (cell.tree) { const dead = cell.tree; killTree(state, dead, 'removed');",
+    "if (cell.tree) { const dead = cell.tree; const tr = (state.stats.trace ??= {}); const who = tree.genome.name.includes(' x ') ? 'hybrid' : tree.genome.name; (tr.removedBy ??= {})[who] = (tr.removedBy[who] ?? 0) + 1; killTree(state, dead, 'removed');"],
+  ['waves.js',
+    "else { const from = cell.snag.fromId ?? null; cell.snag = null;",
+    "else { const tr = (state.stats.trace ??= {}); const who = tree.genome.name.includes(' x ') ? 'hybrid' : tree.genome.name; (tr.clearedBy ??= {})[who] = (tr.clearedBy[who] ?? 0) + 1; tr.cleared = (tr.cleared ?? 0) + 1; if (cell.snag.blight) tr.clearedBlight = (tr.clearedBlight ?? 0) + 1; const from = cell.snag.fromId ?? null; cell.snag = null;"],
+  ['season.js',
+    "  if (blight) state.stats.blightSnags++;",
+    "  if (blight) state.stats.blightSnags++;\n  { const tr = (state.stats.trace ??= {}); const k = cause + (blight ? '-blight' : ''); tr[k] = (tr[k] ?? 0) + 1; }"],
+  ['season.js',
+    "    state.stats.blightSnags++;\n  }\n  state.trees = state.trees.filter((t) => t.alive);",
+    "    state.stats.blightSnags++;\n    { const tr = (state.stats.trace ??= {}); tr.spread = (tr.spread ?? 0) + 1; }\n  }\n  state.trees = state.trees.filter((t) => t.alive);"]],
   // TG-3 (owner 2026-12-18): follow doc 12, `on activate` hears activations inside its reach, not only its own.
   tg3: [['waves.js',
     "if (ev.affectedId === t.id && (r.when.every || r.when.on === 'activate')) rules.push(i);",
@@ -33,4 +49,4 @@ export function makeVariant(name) {
   return dir;
 }
 
-if (import.meta.url === `file:///${process.argv[1].replace(/\\/g, '/')}`) for (const n of Object.keys(VARIANTS)) console.log(n, makeVariant(n).pathname);
+if (import.meta.url === `file:///${process.argv[1].replace(/\\/g, "/")}`) for (const n of (process.argv[2] ? [process.argv[2]] : Object.keys(VARIANTS))) console.log(n, makeVariant(n).pathname);

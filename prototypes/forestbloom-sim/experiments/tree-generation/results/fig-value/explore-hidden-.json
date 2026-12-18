@@ -1,0 +1,3874 @@
+{
+ "contexts": 1669,
+ "pairs": {
+  "farmer A sacrifice-skip": {
+   "n": 428,
+   "ratio": 0.5340023954135841,
+   "CI": [
+    0.5093854779210586,
+    0.5586163570492886
+   ]
+  },
+  "farmer A safe-skip": {
+   "n": 212,
+   "ratio": 0.6670733081115945,
+   "CI": [
+    0.6194953730484645,
+    0.7183327589071014
+   ]
+  },
+  "farmer A avoid-skip": {
+   "n": 590,
+   "ratio": 0.6809178994236087,
+   "CI": [
+    0.6507547626468834,
+    0.7120072753163915
+   ]
+  },
+  "farmer A actual-skip": {
+   "n": 590,
+   "ratio": 0.7708991109584241,
+   "CI": [
+    0.7455738118815811,
+    0.7949997441933485
+   ]
+  },
+  "farmer A sacrifice-avoid": {
+   "n": 428,
+   "ratio": 0.7959168023929782,
+   "CI": [
+    0.7558207012407372,
+    0.840207831881677
+   ]
+  },
+  "farmer A safe-avoid": {
+   "n": 212,
+   "ratio": 0.9525671000187552,
+   "CI": [
+    0.8919050522337437,
+    1.0131766330316396
+   ]
+  },
+  "farmer A sacrifice-bodySacrifice": {
+   "n": 428,
+   "ratio": 0.6388490074096104,
+   "CI": [
+    0.6111695309803029,
+    0.6699657599115878
+   ]
+  },
+  "farmer A safe-bodySafe": {
+   "n": 212,
+   "ratio": 0.7493301434675533,
+   "CI": [
+    0.7085121900337327,
+    0.790666924477607
+   ]
+  },
+  "farmer A bodySacrifice-skip": {
+   "n": 428,
+   "ratio": 0.8358820147171304,
+   "CI": [
+    0.8102715002176917,
+    0.8603424847969136
+   ]
+  },
+  "farmer A bodySafe-skip": {
+   "n": 212,
+   "ratio": 0.8902261759078417,
+   "CI": [
+    0.8507012236194272,
+    0.9280563625786096
+   ]
+  },
+  "farmer B sacrifice-skip": {
+   "n": 426,
+   "ratio": 0.5081737142951108,
+   "CI": [
+    0.47543434038240684,
+    0.5399131103788092
+   ]
+  },
+  "farmer B safe-skip": {
+   "n": 227,
+   "ratio": 0.6749848025628455,
+   "CI": [
+    0.6399368042297682,
+    0.7128011152341999
+   ]
+  },
+  "farmer B avoid-skip": {
+   "n": 547,
+   "ratio": 0.6101614732585581,
+   "CI": [
+    0.5758881460287077,
+    0.6436972451777413
+   ]
+  },
+  "farmer B actual-skip": {
+   "n": 547,
+   "ratio": 0.7136281606421451,
+   "CI": [
+    0.6846319743479522,
+    0.7418421316209154
+   ]
+  },
+  "farmer B sacrifice-avoid": {
+   "n": 426,
+   "ratio": 0.821986062433837,
+   "CI": [
+    0.7746813837751131,
+    0.8734330362420247
+   ]
+  },
+  "farmer B safe-avoid": {
+   "n": 227,
+   "ratio": 0.9567124012574434,
+   "CI": [
+    0.9098749797376978,
+    1.0086595831717347
+   ]
+  },
+  "farmer B sacrifice-bodySacrifice": {
+   "n": 426,
+   "ratio": 0.5803223393160382,
+   "CI": [
+    0.5461179507009525,
+    0.6130006428478347
+   ]
+  },
+  "farmer B safe-bodySafe": {
+   "n": 227,
+   "ratio": 0.7265637809442345,
+   "CI": [
+    0.692258505472779,
+    0.7650221006696811
+   ]
+  },
+  "farmer B bodySacrifice-skip": {
+   "n": 426,
+   "ratio": 0.875674913521404,
+   "CI": [
+    0.8525785699942688,
+    0.8982344103461325
+   ]
+  },
+  "farmer B bodySafe-skip": {
+   "n": 227,
+   "ratio": 0.9290097032990585,
+   "CI": [
+    0.899232471412952,
+    0.9571014756424167
+   ]
+  },
+  "farmer D sacrifice-skip": {
+   "n": 442,
+   "ratio": 0.37957548552535497,
+   "CI": [
+    0.35049137983537304,
+    0.40955844482468606
+   ]
+  },
+  "farmer D safe-skip": {
+   "n": 253,
+   "ratio": 0.5713673981658081,
+   "CI": [
+    0.5354108104355116,
+    0.6065906173775879
+   ]
+  },
+  "farmer D avoid-skip": {
+   "n": 532,
+   "ratio": 0.575248444312233,
+   "CI": [
+    0.5384301020956775,
+    0.6163310191137604
+   ]
+  },
+  "farmer D actual-skip": {
+   "n": 532,
+   "ratio": 0.6391870256214707,
+   "CI": [
+    0.6044354381902103,
+    0.6717913818012675
+   ]
+  },
+  "farmer D sacrifice-avoid": {
+   "n": 442,
+   "ratio": 0.6512063634862651,
+   "CI": [
+    0.610489175426166,
+    0.6925148207493936
+   ]
+  },
+  "farmer D safe-avoid": {
+   "n": 253,
+   "ratio": 0.8645674980286392,
+   "CI": [
+    0.8274555077061947,
+    0.907509563455705
+   ]
+  },
+  "farmer D sacrifice-bodySacrifice": {
+   "n": 442,
+   "ratio": 0.4516092178033109,
+   "CI": [
+    0.4195989715143934,
+    0.4846280834460587
+   ]
+  },
+  "farmer D safe-bodySafe": {
+   "n": 253,
+   "ratio": 0.6533066181426215,
+   "CI": [
+    0.6208436928925803,
+    0.6841983836462335
+   ]
+  },
+  "farmer D bodySacrifice-skip": {
+   "n": 442,
+   "ratio": 0.8404954340207261,
+   "CI": [
+    0.8165001171760321,
+    0.8656643765403402
+   ]
+  },
+  "farmer D bodySafe-skip": {
+   "n": 253,
+   "ratio": 0.874577697973166,
+   "CI": [
+    0.8396581064809316,
+    0.9106576937213612
+   ]
+  },
+  "farmer all sacrifice-skip": {
+   "n": 1296,
+   "ratio": 0.467634991687702,
+   "CI": [
+    0.44916292302737987,
+    0.48502927209468666
+   ]
+  },
+  "farmer all safe-skip": {
+   "n": 692,
+   "ratio": 0.6327952520507332,
+   "CI": [
+    0.6144873923769811,
+    0.6529978126155767
+   ]
+  },
+  "farmer all avoid-skip": {
+   "n": 1669,
+   "ratio": 0.6224903082093347,
+   "CI": [
+    0.6013941662733652,
+    0.6468005907420846
+   ]
+  },
+  "farmer all actual-skip": {
+   "n": 1669,
+   "ratio": 0.708064750221817,
+   "CI": [
+    0.6860097781202104,
+    0.7273778470209235
+   ]
+  },
+  "farmer all sacrifice-avoid": {
+   "n": 1296,
+   "ratio": 0.7511840213132333,
+   "CI": [
+    0.719985977754828,
+    0.7800920612763296
+   ]
+  },
+  "farmer all safe-avoid": {
+   "n": 692,
+   "ratio": 0.920711056315299,
+   "CI": [
+    0.8993866595486156,
+    0.9425335729382386
+   ]
+  },
+  "farmer all sacrifice-bodySacrifice": {
+   "n": 1296,
+   "ratio": 0.5499303005171021,
+   "CI": [
+    0.5312234143302452,
+    0.5682846664121117
+   ]
+  },
+  "farmer all safe-bodySafe": {
+   "n": 692,
+   "ratio": 0.7055106535860218,
+   "CI": [
+    0.6860197777805566,
+    0.7249177519251826
+   ]
+  },
+  "farmer all bodySacrifice-skip": {
+   "n": 1296,
+   "ratio": 0.8503532015747856,
+   "CI": [
+    0.8355545655896482,
+    0.8652774709875735
+   ]
+  },
+  "farmer all bodySafe-skip": {
+   "n": 692,
+   "ratio": 0.8969322416809933,
+   "CI": [
+    0.8773510128899248,
+    0.9174632387965251
+   ]
+  },
+  "aware A sacrifice-skip": {
+   "n": 428,
+   "ratio": 0.5499139931346844,
+   "CI": [
+    0.5219584116105684,
+    0.5804384645910827
+   ]
+  },
+  "aware A safe-skip": {
+   "n": 212,
+   "ratio": 0.744218017034364,
+   "CI": [
+    0.6993938449744754,
+    0.7882897198145441
+   ]
+  },
+  "aware A avoid-skip": {
+   "n": 590,
+   "ratio": 0.8157093230779814,
+   "CI": [
+    0.7879933842275203,
+    0.842450240766079
+   ]
+  },
+  "aware A actual-skip": {
+   "n": 590,
+   "ratio": 0.7914362091063778,
+   "CI": [
+    0.7695412795316796,
+    0.8145333130459074
+   ]
+  },
+  "aware A sacrifice-avoid": {
+   "n": 428,
+   "ratio": 0.6783668557459788,
+   "CI": [
+    0.64594135970935,
+    0.713998004202995
+   ]
+  },
+  "aware A safe-avoid": {
+   "n": 212,
+   "ratio": 0.9042631442806617,
+   "CI": [
+    0.8485635992341263,
+    0.9580985011268702
+   ]
+  },
+  "aware A sacrifice-bodySacrifice": {
+   "n": 428,
+   "ratio": 0.7070916037783976,
+   "CI": [
+    0.676000615481142,
+    0.7417398119563018
+   ]
+  },
+  "aware A safe-bodySafe": {
+   "n": 212,
+   "ratio": 0.9212757150768297,
+   "CI": [
+    0.8785483704898537,
+    0.9578684715292725
+   ]
+  },
+  "aware A bodySacrifice-skip": {
+   "n": 428,
+   "ratio": 0.7777125201263568,
+   "CI": [
+    0.7478659861298276,
+    0.809272488950999
+   ]
+  },
+  "aware A bodySafe-skip": {
+   "n": 212,
+   "ratio": 0.8078124766072879,
+   "CI": [
+    0.7683663126565055,
+    0.8459014349414856
+   ]
+  },
+  "aware B sacrifice-skip": {
+   "n": 426,
+   "ratio": 0.532215900716088,
+   "CI": [
+    0.4986239756440292,
+    0.567246626131997
+   ]
+  },
+  "aware B safe-skip": {
+   "n": 227,
+   "ratio": 0.8149435261322896,
+   "CI": [
+    0.7845672187342004,
+    0.8485132632680922
+   ]
+  },
+  "aware B avoid-skip": {
+   "n": 547,
+   "ratio": 0.8133089330659438,
+   "CI": [
+    0.7844986127498527,
+    0.843568369457133
+   ]
+  },
+  "aware B actual-skip": {
+   "n": 547,
+   "ratio": 0.7489716580730525,
+   "CI": [
+    0.7182922772218221,
+    0.7777948624657207
+   ]
+  },
+  "aware B sacrifice-avoid": {
+   "n": 426,
+   "ratio": 0.6366493502844465,
+   "CI": [
+    0.5994179214326869,
+    0.6719962467754473
+   ]
+  },
+  "aware B safe-avoid": {
+   "n": 227,
+   "ratio": 0.9395533593098124,
+   "CI": [
+    0.9164871246762423,
+    0.9663935934678385
+   ]
+  },
+  "aware B sacrifice-bodySacrifice": {
+   "n": 426,
+   "ratio": 0.6659745839843891,
+   "CI": [
+    0.6310137108629036,
+    0.7000987249591504
+   ]
+  },
+  "aware B safe-bodySafe": {
+   "n": 227,
+   "ratio": 0.9517898689402301,
+   "CI": [
+    0.9263758820906874,
+    0.9789118300610604
+   ]
+  },
+  "aware B bodySacrifice-skip": {
+   "n": 426,
+   "ratio": 0.7991534714912842,
+   "CI": [
+    0.7706480220975322,
+    0.8293683940896459
+   ]
+  },
+  "aware B bodySafe-skip": {
+   "n": 227,
+   "ratio": 0.8562221060828142,
+   "CI": [
+    0.8270598423622935,
+    0.8893462044640501
+   ]
+  },
+  "aware D sacrifice-skip": {
+   "n": 442,
+   "ratio": 0.4041154134961298,
+   "CI": [
+    0.3713904901149726,
+    0.4382619090981039
+   ]
+  },
+  "aware D safe-skip": {
+   "n": 253,
+   "ratio": 0.7205882458339705,
+   "CI": [
+    0.6798169947820517,
+    0.763060365590094
+   ]
+  },
+  "aware D avoid-skip": {
+   "n": 532,
+   "ratio": 0.7671445938455861,
+   "CI": [
+    0.7383537433540842,
+    0.7985679864243457
+   ]
+  },
+  "aware D actual-skip": {
+   "n": 532,
+   "ratio": 0.6778053798573278,
+   "CI": [
+    0.6443842272474714,
+    0.7134902570272208
+   ]
+  },
+  "aware D sacrifice-avoid": {
+   "n": 442,
+   "ratio": 0.5200047957473016,
+   "CI": [
+    0.4817290428303897,
+    0.5604710622801939
+   ]
+  },
+  "aware D safe-avoid": {
+   "n": 253,
+   "ratio": 0.9072106535890554,
+   "CI": [
+    0.8637904990401021,
+    0.9514186317373085
+   ]
+  },
+  "aware D sacrifice-bodySacrifice": {
+   "n": 442,
+   "ratio": 0.5536702246499231,
+   "CI": [
+    0.5137855721011169,
+    0.5964918577183594
+   ]
+  },
+  "aware D safe-bodySafe": {
+   "n": 253,
+   "ratio": 0.939767884750764,
+   "CI": [
+    0.9068268530905207,
+    0.9764547839654415
+   ]
+  },
+  "aware D bodySacrifice-skip": {
+   "n": 442,
+   "ratio": 0.7298846777459367,
+   "CI": [
+    0.6942349855584136,
+    0.7647819859257408
+   ]
+  },
+  "aware D bodySafe-skip": {
+   "n": 253,
+   "ratio": 0.7667725802580261,
+   "CI": [
+    0.7289025053214057,
+    0.8020289990636018
+   ]
+  },
+  "aware all sacrifice-skip": {
+   "n": 1296,
+   "ratio": 0.48977444909796536,
+   "CI": [
+    0.4684817132346677,
+    0.5090889545021173
+   ]
+  },
+  "aware all safe-skip": {
+   "n": 692,
+   "ratio": 0.7577229835335043,
+   "CI": [
+    0.7369299717028924,
+    0.7782444260624857
+   ]
+  },
+  "aware all avoid-skip": {
+   "n": 1669,
+   "ratio": 0.7991320619584612,
+   "CI": [
+    0.7817026089450196,
+    0.8159466089533551
+   ]
+  },
+  "aware all actual-skip": {
+   "n": 1669,
+   "ratio": 0.7397938861070987,
+   "CI": [
+    0.7167176159899766,
+    0.7596856096912672
+   ]
+  },
+  "aware all sacrifice-avoid": {
+   "n": 1296,
+   "ratio": 0.6067747432652107,
+   "CI": [
+    0.5810885517641191,
+    0.6313532856897633
+   ]
+  },
+  "aware all safe-avoid": {
+   "n": 692,
+   "ratio": 0.9167811064583733,
+   "CI": [
+    0.8924010640869869,
+    0.9405435848728575
+   ]
+  },
+  "aware all sacrifice-bodySacrifice": {
+   "n": 1296,
+   "ratio": 0.6378163603647674,
+   "CI": [
+    0.6141526538494799,
+    0.6606984932587849
+   ]
+  },
+  "aware all safe-bodySafe": {
+   "n": 692,
+   "ratio": 0.9379665180337943,
+   "CI": [
+    0.915618052792001,
+    0.9579102457092107
+   ]
+  },
+  "aware all bodySacrifice-skip": {
+   "n": 1296,
+   "ratio": 0.7678925777599428,
+   "CI": [
+    0.749743557773237,
+    0.7870510185429797
+   ]
+  },
+  "aware all bodySafe-skip": {
+   "n": 692,
+   "ratio": 0.8078358544416661,
+   "CI": [
+    0.7871225440620186,
+    0.8292094717718735
+   ]
+  }
+ },
+ "oracle": {
+  "farmer sacrifice+safe": {
+   "n": 1669,
+   "ratio": 1.0030589544240573,
+   "CI": [
+    0.998758481844032,
+    1.007358258696282
+   ],
+   "picks": {
+    "skip": 1464.5,
+    "sacrifice": 131.5,
+    "safe": 73
+   }
+  },
+  "farmer sacrifice+safe+avoid+actual": {
+   "n": 1669,
+   "ratio": 1.0052946102194742,
+   "CI": [
+    0.9987884682453988,
+    1.0122943939118807
+   ],
+   "picks": {
+    "skip": 1287,
+    "sacrifice": 105.5,
+    "safe": 54.5,
+    "actual": 41,
+    "avoid": 181
+   }
+  },
+  "aware sacrifice+safe": {
+   "n": 1669,
+   "ratio": 0.9993835026647516,
+   "CI": [
+    0.9946652846843851,
+    1.0045736027314538
+   ],
+   "picks": {
+    "skip": 1403.5,
+    "sacrifice": 133,
+    "safe": 132.5
+   }
+  },
+  "aware sacrifice+safe+avoid+actual": {
+   "n": 1669,
+   "ratio": 1.0053979042660506,
+   "CI": [
+    0.997038597107388,
+    1.014348584694734
+   ],
+   "picks": {
+    "actual": 41.5,
+    "skip": 1105,
+    "sacrifice": 96.5,
+    "safe": 98,
+    "avoid": 328
+   }
+  }
+ },
+ "winners": [
+  {
+   "id": "A2/51",
+   "follower": "farmer",
+   "branch": "sacrifice",
+   "skip": {
+    "m": 1.0728339803927003,
+    "se": 0.1554936613290972,
+    "n": 20
+   },
+   "avoid": {
+    "m": 1.206457592689355,
+    "se": 0.13740669457428284,
+    "n": 20
+   },
+   "body": {
+    "m": 0.2067950409170683,
+    "se": 0.16209736405428454,
+    "n": 20
+   },
+   "immediate": 0,
+   "firstPlays": 3,
+   "skipFirstPlays": 2,
+   "sameCell": false,
+   "obs": {
+    "trees": 13,
+    "broad": 4,
+    "snags": 27,
+    "blight": 7,
+    "legal": 104,
+    "season": 51,
+    "seeds": 3,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 3,
+    "displaced": 0,
+    "recent3": 3985,
+    "vitality": 62612.5,
+    "hand": [
+     "Aspen",
+     "Hawthorn",
+     "Strangler Fig"
+    ]
+   },
+   "cell": {
+    "x": 9,
+    "y": 5,
+    "adjTrees": 8,
+    "adjBroad": 2,
+    "young": 1,
+    "old": 1,
+    "minLeft": 3,
+    "maxLeft": 6,
+    "meanLeft": 4.5,
+    "sumAge": 9,
+    "maxAge": 7,
+    "gainAtRisk": 0,
+    "blightHere": 0,
+    "doomed": 0,
+    "free": 0,
+    "snagsAdj": 0,
+    "soil": 9,
+    "cluster": 13,
+    "clusterBroad": 4,
+    "aspenRoots": 0,
+    "onPlant": 0,
+    "onDeath": 3,
+    "onBirth": 0,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Elder:6/10",
+     "Rowan:3/10",
+     "Yew:5/12",
+     "Rowan:8/10",
+     "Rowan:6/9",
+     "Alder:2/8",
+     "Elder:4/10",
+     "Strangler Fig:7/10"
+    ]
+   }
+  },
+  {
+   "id": "B16/17",
+   "follower": "farmer",
+   "branch": "sacrifice",
+   "skip": {
+    "m": -0.12609750046954454,
+    "se": 0.11678192916921003,
+    "n": 20
+   },
+   "avoid": {
+    "m": -0.16578477021293167,
+    "se": 0.13008256292417333,
+    "n": 20
+   },
+   "body": {
+    "m": -0.04461402269978838,
+    "se": 0.07817562193986373,
+    "n": 20
+   },
+   "immediate": 0,
+   "firstPlays": 1,
+   "skipFirstPlays": 1,
+   "sameCell": false,
+   "obs": {
+    "trees": 7,
+    "broad": 5,
+    "snags": 5,
+    "blight": 4,
+    "legal": 132,
+    "season": 17,
+    "seeds": 0,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 1,
+    "displaced": 1,
+    "recent3": 1060,
+    "vitality": 1813.75,
+    "hand": [
+     "Strangler Fig",
+     "Alder",
+     "G2 Cradle"
+    ]
+   },
+   "cell": {
+    "x": 4,
+    "y": 5,
+    "adjTrees": 3,
+    "adjBroad": 3,
+    "young": 2,
+    "old": 1,
+    "minLeft": 2,
+    "maxLeft": 9,
+    "meanLeft": 5.666666666666667,
+    "sumAge": 11,
+    "maxAge": 8,
+    "gainAtRisk": 0,
+    "blightHere": 1,
+    "doomed": 1,
+    "free": 4,
+    "snagsAdj": 1,
+    "soil": 5,
+    "cluster": 7,
+    "clusterBroad": 5,
+    "aspenRoots": 0,
+    "onPlant": 0,
+    "onDeath": 0,
+    "onBirth": 1,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Strangler Fig:1/10",
+     "G2 Cradle:8/10",
+     "Alder:2/8"
+    ]
+   }
+  },
+  {
+   "id": "B16/17",
+   "follower": "aware",
+   "branch": "sacrifice",
+   "skip": {
+    "m": -0.2874573942362742,
+    "se": 0.12485348809233118,
+    "n": 20
+   },
+   "avoid": {
+    "m": -0.21337755996645477,
+    "se": 0.09949031130633396,
+    "n": 20
+   },
+   "body": {
+    "m": -0.06952583704314322,
+    "se": 0.06165261123174409,
+    "n": 20
+   },
+   "immediate": 0,
+   "firstPlays": 1,
+   "skipFirstPlays": 1,
+   "sameCell": false,
+   "obs": {
+    "trees": 7,
+    "broad": 5,
+    "snags": 5,
+    "blight": 4,
+    "legal": 132,
+    "season": 17,
+    "seeds": 0,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 1,
+    "displaced": 1,
+    "recent3": 1060,
+    "vitality": 1813.75,
+    "hand": [
+     "Strangler Fig",
+     "Alder",
+     "G2 Cradle"
+    ]
+   },
+   "cell": {
+    "x": 4,
+    "y": 5,
+    "adjTrees": 3,
+    "adjBroad": 3,
+    "young": 2,
+    "old": 1,
+    "minLeft": 2,
+    "maxLeft": 9,
+    "meanLeft": 5.666666666666667,
+    "sumAge": 11,
+    "maxAge": 8,
+    "gainAtRisk": 0,
+    "blightHere": 1,
+    "doomed": 1,
+    "free": 4,
+    "snagsAdj": 1,
+    "soil": 5,
+    "cluster": 7,
+    "clusterBroad": 5,
+    "aspenRoots": 0,
+    "onPlant": 0,
+    "onDeath": 0,
+    "onBirth": 1,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Strangler Fig:1/10",
+     "G2 Cradle:8/10",
+     "Alder:2/8"
+    ]
+   }
+  },
+  {
+   "id": "B24/12",
+   "follower": "farmer",
+   "branch": "sacrifice",
+   "skip": {
+    "m": 0.22577476698579582,
+    "se": 0.061321284447749515,
+    "n": 20
+   },
+   "avoid": {
+    "m": 0.7903671758359081,
+    "se": 0.24233621446453565,
+    "n": 20
+   },
+   "body": {
+    "m": 0.23582580138654521,
+    "se": 0.06190478311401539,
+    "n": 20
+   },
+   "immediate": 0,
+   "firstPlays": 1,
+   "skipFirstPlays": 1,
+   "sameCell": true,
+   "obs": {
+    "trees": 3,
+    "broad": 3,
+    "snags": 2,
+    "blight": 1,
+    "legal": 139,
+    "season": 12,
+    "seeds": 0,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 1,
+    "displaced": 1,
+    "recent3": 170,
+    "vitality": 425,
+    "hand": [
+     "Strangler Fig",
+     "Birch",
+     "G4 Welcome"
+    ]
+   },
+   "cell": {
+    "x": 5,
+    "y": 5,
+    "adjTrees": 3,
+    "adjBroad": 3,
+    "young": 0,
+    "old": 3,
+    "minLeft": 1,
+    "maxLeft": 3,
+    "meanLeft": 2,
+    "sumAge": 20,
+    "maxAge": 9,
+    "gainAtRisk": 10,
+    "blightHere": 0,
+    "doomed": 0,
+    "free": 3,
+    "snagsAdj": 2,
+    "soil": 0,
+    "cluster": 3,
+    "clusterBroad": 3,
+    "aspenRoots": 0,
+    "onPlant": 0,
+    "onDeath": 0,
+    "onBirth": 1,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Strangler Fig:8/10",
+     "Willow:3/6",
+     "G2 Cradle:9/10"
+    ]
+   }
+  },
+  {
+   "id": "B24/12",
+   "follower": "farmer",
+   "branch": "safe",
+   "skip": {
+    "m": 0.22577476698579582,
+    "se": 0.061321284447749515,
+    "n": 20
+   },
+   "avoid": {
+    "m": 0.7903671758359081,
+    "se": 0.24233621446453565,
+    "n": 20
+   },
+   "body": {
+    "m": 0.23582580138654521,
+    "se": 0.06190478311401539,
+    "n": 20
+   },
+   "immediate": 0,
+   "firstPlays": 1,
+   "skipFirstPlays": 1,
+   "sameCell": true,
+   "obs": {
+    "trees": 3,
+    "broad": 3,
+    "snags": 2,
+    "blight": 1,
+    "legal": 139,
+    "season": 12,
+    "seeds": 0,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 1,
+    "displaced": 1,
+    "recent3": 170,
+    "vitality": 425,
+    "hand": [
+     "Strangler Fig",
+     "Birch",
+     "G4 Welcome"
+    ]
+   },
+   "cell": {
+    "x": 5,
+    "y": 5,
+    "adjTrees": 3,
+    "adjBroad": 3,
+    "young": 0,
+    "old": 3,
+    "minLeft": 1,
+    "maxLeft": 3,
+    "meanLeft": 2,
+    "sumAge": 20,
+    "maxAge": 9,
+    "gainAtRisk": 10,
+    "blightHere": 0,
+    "doomed": 0,
+    "free": 3,
+    "snagsAdj": 2,
+    "soil": 0,
+    "cluster": 3,
+    "clusterBroad": 3,
+    "aspenRoots": 0,
+    "onPlant": 0,
+    "onDeath": 0,
+    "onBirth": 1,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Strangler Fig:8/10",
+     "Willow:3/6",
+     "G2 Cradle:9/10"
+    ]
+   }
+  },
+  {
+   "id": "B25/19",
+   "follower": "farmer",
+   "branch": "sacrifice",
+   "skip": {
+    "m": 0.8311573391077992,
+    "se": 0.13134062960737278,
+    "n": 20
+   },
+   "avoid": {
+    "m": 0.8396557307775657,
+    "se": 0.13206705423083415,
+    "n": 20
+   },
+   "body": {
+    "m": 0,
+    "se": 0,
+    "n": 20
+   },
+   "immediate": 0,
+   "firstPlays": 2,
+   "skipFirstPlays": 2,
+   "sameCell": false,
+   "obs": {
+    "trees": 5,
+    "broad": 1,
+    "snags": 12,
+    "blight": 11,
+    "legal": 127,
+    "season": 19,
+    "seeds": 1,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 2,
+    "displaced": 1,
+    "recent3": 637.5,
+    "vitality": 3550,
+    "hand": [
+     "Strangler Fig",
+     "G3 Harvester",
+     "Oak"
+    ]
+   },
+   "cell": {
+    "x": 6,
+    "y": 0,
+    "adjTrees": 2,
+    "adjBroad": 1,
+    "young": 0,
+    "old": 1,
+    "minLeft": 3,
+    "maxLeft": 3,
+    "meanLeft": 3,
+    "sumAge": 1,
+    "maxAge": 1,
+    "gainAtRisk": 0,
+    "blightHere": 1,
+    "doomed": 1,
+    "free": 2,
+    "snagsAdj": 1,
+    "soil": 0,
+    "cluster": 5,
+    "clusterBroad": 1,
+    "aspenRoots": 0,
+    "onPlant": 0,
+    "onDeath": 0,
+    "onBirth": 0,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Birch:1/4",
+     "Yew:2/12"
+    ]
+   }
+  },
+  {
+   "id": "D6/10",
+   "follower": "farmer",
+   "branch": "sacrifice",
+   "skip": {
+    "m": -0.045487091725814555,
+    "se": 0.163639588516225,
+    "n": 20
+   },
+   "avoid": {
+    "m": -0.03898567415554961,
+    "se": 0.17355004600076446,
+    "n": 20
+   },
+   "body": {
+    "m": 0,
+    "se": 0,
+    "n": 20
+   },
+   "immediate": 0,
+   "firstPlays": 2,
+   "skipFirstPlays": 2,
+   "sameCell": false,
+   "obs": {
+    "trees": 7,
+    "broad": 5,
+    "snags": 0,
+    "blight": 0,
+    "legal": 137,
+    "season": 10,
+    "seeds": 2,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 2,
+    "displaced": 1,
+    "recent3": 405,
+    "vitality": 627.5,
+    "hand": [
+     "Oak",
+     "C10467",
+     "Strangler Fig"
+    ]
+   },
+   "cell": {
+    "x": 4,
+    "y": 5,
+    "adjTrees": 4,
+    "adjBroad": 3,
+    "young": 1,
+    "old": 2,
+    "minLeft": 1,
+    "maxLeft": 8,
+    "meanLeft": 4,
+    "sumAge": 13,
+    "maxAge": 7,
+    "gainAtRisk": 160,
+    "blightHere": 0,
+    "doomed": 0,
+    "free": 4,
+    "snagsAdj": 0,
+    "soil": 1,
+    "cluster": 7,
+    "clusterBroad": 5,
+    "aspenRoots": 0,
+    "onPlant": 0,
+    "onDeath": 1,
+    "onBirth": 0,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Linden:4/5",
+     "C4310:2/10",
+     "Rowan:5/8",
+     "Strangler Fig:7/10"
+    ]
+   }
+  },
+  {
+   "id": "D6/33",
+   "follower": "aware",
+   "branch": "safe",
+   "skip": {
+    "m": 1.1535611000570278,
+    "se": 0.32248502585922273,
+    "n": 20
+   },
+   "avoid": {
+    "m": 1.2779645606898402,
+    "se": 0.33406184700255465,
+    "n": 20
+   },
+   "body": {
+    "m": 0,
+    "se": 0,
+    "n": 20
+   },
+   "immediate": 0,
+   "firstPlays": 2,
+   "skipFirstPlays": 2,
+   "sameCell": false,
+   "obs": {
+    "trees": 6,
+    "broad": 5,
+    "snags": 1,
+    "blight": 1,
+    "legal": 137,
+    "season": 33,
+    "seeds": 1,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 2,
+    "displaced": 1,
+    "recent3": 311.25,
+    "vitality": 2776.25,
+    "hand": [
+     "Strangler Fig",
+     "C10280",
+     "Linden"
+    ]
+   },
+   "cell": {
+    "x": 6,
+    "y": 3,
+    "adjTrees": 2,
+    "adjBroad": 1,
+    "young": 0,
+    "old": 1,
+    "minLeft": 1,
+    "maxLeft": 1,
+    "meanLeft": 1,
+    "sumAge": 3,
+    "maxAge": 3,
+    "gainAtRisk": 0,
+    "blightHere": 0,
+    "doomed": 0,
+    "free": 6,
+    "snagsAdj": 0,
+    "soil": 0,
+    "cluster": 6,
+    "clusterBroad": 5,
+    "aspenRoots": 0,
+    "onPlant": 0,
+    "onDeath": 0,
+    "onBirth": 0,
+    "onActivate": 1,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Hawthorn:9/10",
+     "Birch:3/4"
+    ]
+   }
+  },
+  {
+   "id": "D16/20",
+   "follower": "farmer",
+   "branch": "sacrifice",
+   "skip": {
+    "m": -0.03308474598730524,
+    "se": 0.3006747280723049,
+    "n": 20
+   },
+   "avoid": {
+    "m": 0.28109215913427693,
+    "se": 0.2872866269697348,
+    "n": 20
+   },
+   "body": {
+    "m": 0.17075547818514591,
+    "se": 0.28649897155726006,
+    "n": 20
+   },
+   "immediate": 0,
+   "firstPlays": 2,
+   "skipFirstPlays": 2,
+   "sameCell": false,
+   "obs": {
+    "trees": 10,
+    "broad": 10,
+    "snags": 1,
+    "blight": 1,
+    "legal": 133,
+    "season": 20,
+    "seeds": 1,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 2,
+    "displaced": 1,
+    "recent3": 335,
+    "vitality": 2705,
+    "hand": [
+     "Strangler Fig",
+     "Willow",
+     "C10280"
+    ]
+   },
+   "cell": {
+    "x": 4,
+    "y": 4,
+    "adjTrees": 8,
+    "adjBroad": 8,
+    "young": 7,
+    "old": 1,
+    "minLeft": 1,
+    "maxLeft": 9,
+    "meanLeft": 6.25,
+    "sumAge": 17,
+    "maxAge": 4,
+    "gainAtRisk": 190,
+    "blightHere": 0,
+    "doomed": 0,
+    "free": 0,
+    "snagsAdj": 0,
+    "soil": 1,
+    "cluster": 10,
+    "clusterBroad": 10,
+    "aspenRoots": 0,
+    "onPlant": 0,
+    "onDeath": 2,
+    "onBirth": 0,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Strangler Fig:1/10",
+     "Willow:2/6",
+     "Willow:1/6",
+     "C9663:3/10",
+     "Linden:4/5",
+     "C4310:3/10",
+     "C10467:1/10",
+     "C93:2/10"
+    ]
+   }
+  },
+  {
+   "id": "D19/31",
+   "follower": "farmer",
+   "branch": "safe",
+   "skip": {
+    "m": 0.08903939490705932,
+    "se": 0.1786709943601241,
+    "n": 20
+   },
+   "avoid": {
+    "m": -0.17030993909115333,
+    "se": 0.1385929933983446,
+    "n": 20
+   },
+   "body": {
+    "m": -0.6110630434165665,
+    "se": 0.17243728064756467,
+    "n": 20
+   },
+   "immediate": 0,
+   "firstPlays": 2,
+   "skipFirstPlays": 2,
+   "sameCell": false,
+   "obs": {
+    "trees": 12,
+    "broad": 8,
+    "snags": 3,
+    "blight": 2,
+    "legal": 129,
+    "season": 31,
+    "seeds": 1,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 2,
+    "displaced": 1,
+    "recent3": 10420,
+    "vitality": 43586.25,
+    "hand": [
+     "Alder",
+     "Strangler Fig",
+     "C93"
+    ]
+   },
+   "cell": {
+    "x": 5,
+    "y": 3,
+    "adjTrees": 3,
+    "adjBroad": 1,
+    "young": 0,
+    "old": 1,
+    "minLeft": 1,
+    "maxLeft": 1,
+    "meanLeft": 1,
+    "sumAge": 9,
+    "maxAge": 9,
+    "gainAtRisk": 0,
+    "blightHere": 0,
+    "doomed": 0,
+    "free": 5,
+    "snagsAdj": 0,
+    "soil": 9,
+    "cluster": 12,
+    "clusterBroad": 8,
+    "aspenRoots": 0,
+    "onPlant": 0,
+    "onDeath": 2,
+    "onBirth": 0,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "C9663:9/10",
+     "Rowan:4/10",
+     "Yew:9/12"
+    ]
+   }
+  },
+  {
+   "id": "D19/40",
+   "follower": "aware",
+   "branch": "safe",
+   "skip": {
+    "m": 0.38776033895711626,
+    "se": 0.12518917587360479,
+    "n": 20
+   },
+   "avoid": {
+    "m": 0.8292427180773047,
+    "se": 0.19892135549736029,
+    "n": 20
+   },
+   "body": {
+    "m": 0.32155862105027033,
+    "se": 0.12397618344350639,
+    "n": 20
+   },
+   "immediate": 0,
+   "firstPlays": 2,
+   "skipFirstPlays": 2,
+   "sameCell": false,
+   "obs": {
+    "trees": 7,
+    "broad": 2,
+    "snags": 10,
+    "blight": 6,
+    "legal": 127,
+    "season": 40,
+    "seeds": 1,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 2,
+    "displaced": 1,
+    "recent3": 1578.75,
+    "vitality": 58338.75,
+    "hand": [
+     "Strangler Fig",
+     "C10467",
+     "C10467"
+    ]
+   },
+   "cell": {
+    "x": 4,
+    "y": 3,
+    "adjTrees": 1,
+    "adjBroad": 1,
+    "young": 0,
+    "old": 1,
+    "minLeft": 2,
+    "maxLeft": 2,
+    "meanLeft": 2,
+    "sumAge": 8,
+    "maxAge": 8,
+    "gainAtRisk": 0,
+    "blightHere": 0,
+    "doomed": 0,
+    "free": 5,
+    "snagsAdj": 2,
+    "soil": 8,
+    "cluster": 4,
+    "clusterBroad": 1,
+    "aspenRoots": 0,
+    "onPlant": 0,
+    "onDeath": 0,
+    "onBirth": 0,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "C4310:8/10"
+    ]
+   }
+  },
+  {
+   "id": "D24/11",
+   "follower": "aware",
+   "branch": "safe",
+   "skip": {
+    "m": -0.2750401802175639,
+    "se": 0.42899449825391284,
+    "n": 20
+   },
+   "avoid": {
+    "m": -0.7025538477443344,
+    "se": 0.49164111150504103,
+    "n": 20
+   },
+   "body": {
+    "m": 0.04741940909935609,
+    "se": 0.12207670751590002,
+    "n": 20
+   },
+   "immediate": 0,
+   "firstPlays": 1,
+   "skipFirstPlays": 1,
+   "sameCell": false,
+   "obs": {
+    "trees": 7,
+    "broad": 4,
+    "snags": 0,
+    "blight": 0,
+    "legal": 137,
+    "season": 11,
+    "seeds": 0,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 1,
+    "displaced": 1,
+    "recent3": 130,
+    "vitality": 310,
+    "hand": [
+     "C10467",
+     "C4310",
+     "Strangler Fig"
+    ]
+   },
+   "cell": {
+    "x": 4,
+    "y": 5,
+    "adjTrees": 3,
+    "adjBroad": 2,
+    "young": 0,
+    "old": 2,
+    "minLeft": 1,
+    "maxLeft": 3,
+    "meanLeft": 2,
+    "sumAge": 15,
+    "maxAge": 8,
+    "gainAtRisk": 110,
+    "blightHere": 0,
+    "doomed": 0,
+    "free": 5,
+    "snagsAdj": 0,
+    "soil": 0,
+    "cluster": 7,
+    "clusterBroad": 4,
+    "aspenRoots": 0,
+    "onPlant": 0,
+    "onDeath": 1,
+    "onBirth": 0,
+    "onActivate": 1,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Strangler Fig:7/10",
+     "Hawthorn:6/10",
+     "C10280:8/9"
+    ]
+   }
+  },
+  {
+   "id": "D27/32",
+   "follower": "farmer",
+   "branch": "sacrifice",
+   "skip": {
+    "m": 0.048306499844409115,
+    "se": 0.2023177816441836,
+    "n": 20
+   },
+   "avoid": {
+    "m": 0.7192263026785928,
+    "se": 0.24616352970959068,
+    "n": 20
+   },
+   "body": {
+    "m": 0.45592791532247423,
+    "se": 0.19975074511347687,
+    "n": 20
+   },
+   "immediate": 0,
+   "firstPlays": 2,
+   "skipFirstPlays": 2,
+   "sameCell": false,
+   "obs": {
+    "trees": 14,
+    "broad": 11,
+    "snags": 2,
+    "blight": 2,
+    "legal": 128,
+    "season": 32,
+    "seeds": 1,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 2,
+    "displaced": 1,
+    "recent3": 977.5,
+    "vitality": 5212.5,
+    "hand": [
+     "Birch",
+     "Oak",
+     "Strangler Fig"
+    ]
+   },
+   "cell": {
+    "x": 4,
+    "y": 1,
+    "adjTrees": 7,
+    "adjBroad": 6,
+    "young": 4,
+    "old": 2,
+    "minLeft": 1,
+    "maxLeft": 9,
+    "meanLeft": 5.166666666666667,
+    "sumAge": 27,
+    "maxAge": 8,
+    "gainAtRisk": 20,
+    "blightHere": 0,
+    "doomed": 0,
+    "free": 1,
+    "snagsAdj": 0,
+    "soil": 11,
+    "cluster": 14,
+    "clusterBroad": 11,
+    "aspenRoots": 0,
+    "onPlant": 0,
+    "onDeath": 1,
+    "onBirth": 0,
+    "onActivate": 1,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "C4310:8/10",
+     "C4310:5/10",
+     "Hawthorn:1/10",
+     "C4310:4/10",
+     "Strangler Fig:1/10",
+     "Alder:7/8",
+     "C9663:2/10"
+    ]
+   }
+  },
+  {
+   "id": "D29/49",
+   "follower": "farmer",
+   "branch": "sacrifice",
+   "skip": {
+    "m": 0.03101777810056845,
+    "se": 0.009437486427777649,
+    "n": 20
+   },
+   "avoid": {
+    "m": 1.6515040339098703,
+    "se": 0.42262747057222705,
+    "n": 20
+   },
+   "body": {
+    "m": 0.03101777810056845,
+    "se": 0.009437486427777649,
+    "n": 20
+   },
+   "immediate": 40,
+   "firstPlays": 1,
+   "skipFirstPlays": 1,
+   "sameCell": false,
+   "obs": {
+    "trees": 6,
+    "broad": 2,
+    "snags": 22,
+    "blight": 7,
+    "legal": 116,
+    "season": 49,
+    "seeds": 0,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 1,
+    "displaced": 1,
+    "recent3": 717.5,
+    "vitality": 322571.25,
+    "hand": [
+     "C9663",
+     "Hawthorn",
+     "Strangler Fig"
+    ]
+   },
+   "cell": {
+    "x": 10,
+    "y": 3,
+    "adjTrees": 1,
+    "adjBroad": 1,
+    "young": 1,
+    "old": 0,
+    "minLeft": 6,
+    "maxLeft": 6,
+    "meanLeft": 6,
+    "sumAge": 4,
+    "maxAge": 4,
+    "gainAtRisk": 0,
+    "blightHere": 0,
+    "doomed": 0,
+    "free": 5,
+    "snagsAdj": 2,
+    "soil": 0,
+    "cluster": 5,
+    "clusterBroad": 2,
+    "aspenRoots": 1,
+    "onPlant": 0,
+    "onDeath": 0,
+    "onBirth": 0,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Strangler Fig:4/10"
+    ]
+   }
+  },
+  {
+   "id": "A461/44",
+   "follower": "farmer",
+   "branch": "sacrifice",
+   "skip": {
+    "m": 0.07211347963149599,
+    "se": 0.008288645273029985,
+    "n": 20
+   },
+   "avoid": {
+    "m": -0.1689391016499588,
+    "se": 0.19303606389589725,
+    "n": 20
+   },
+   "body": {
+    "m": 0.07211347963149599,
+    "se": 0.008288645273029985,
+    "n": 20
+   },
+   "immediate": 985,
+   "firstPlays": 1,
+   "skipFirstPlays": 1,
+   "sameCell": false,
+   "obs": {
+    "trees": 10,
+    "broad": 6,
+    "snags": 20,
+    "blight": 2,
+    "legal": 114,
+    "season": 44,
+    "seeds": 0,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 1,
+    "displaced": 1,
+    "recent3": 1592.5,
+    "vitality": 16180,
+    "hand": [
+     "Strangler Fig",
+     "Birch",
+     "Yew"
+    ]
+   },
+   "cell": {
+    "x": 1,
+    "y": 3,
+    "adjTrees": 5,
+    "adjBroad": 4,
+    "young": 1,
+    "old": 3,
+    "minLeft": 2,
+    "maxLeft": 6,
+    "meanLeft": 3.25,
+    "sumAge": 17,
+    "maxAge": 6,
+    "gainAtRisk": 82.5,
+    "blightHere": 0,
+    "doomed": 0,
+    "free": 1,
+    "snagsAdj": 2,
+    "soil": 40,
+    "cluster": 10,
+    "clusterBroad": 6,
+    "aspenRoots": 1,
+    "onPlant": 0,
+    "onDeath": 0,
+    "onBirth": 0,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Elder:5/10",
+     "Alder:6/8",
+     "Strangler Fig:4/10",
+     "Willow:3/6",
+     "Willow:4/6"
+    ]
+   }
+  },
+  {
+   "id": "A461/44",
+   "follower": "farmer",
+   "branch": "safe",
+   "skip": {
+    "m": 0.18470805630252518,
+    "se": 0.10160441540656938,
+    "n": 20
+   },
+   "avoid": {
+    "m": -0.05634452497892961,
+    "se": 0.19148773261749558,
+    "n": 20
+   },
+   "body": {
+    "m": -0.07547848602429381,
+    "se": 0.167220053951304,
+    "n": 20
+   },
+   "immediate": 685,
+   "firstPlays": 1,
+   "skipFirstPlays": 1,
+   "sameCell": false,
+   "obs": {
+    "trees": 10,
+    "broad": 6,
+    "snags": 20,
+    "blight": 2,
+    "legal": 114,
+    "season": 44,
+    "seeds": 0,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 1,
+    "displaced": 1,
+    "recent3": 1592.5,
+    "vitality": 16180,
+    "hand": [
+     "Strangler Fig",
+     "Birch",
+     "Yew"
+    ]
+   },
+   "cell": {
+    "x": 3,
+    "y": 4,
+    "adjTrees": 3,
+    "adjBroad": 2,
+    "young": 0,
+    "old": 2,
+    "minLeft": 2,
+    "maxLeft": 3,
+    "meanLeft": 2.5,
+    "sumAge": 7,
+    "maxAge": 4,
+    "gainAtRisk": 0,
+    "blightHere": 0,
+    "doomed": 0,
+    "free": 4,
+    "snagsAdj": 1,
+    "soil": 0,
+    "cluster": 10,
+    "clusterBroad": 6,
+    "aspenRoots": 1,
+    "onPlant": 0,
+    "onDeath": 1,
+    "onBirth": 0,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Willow:3/6",
+     "Rowan:1/10",
+     "Willow:4/6"
+    ]
+   }
+  },
+  {
+   "id": "A462/7",
+   "follower": "aware",
+   "branch": "sacrifice",
+   "skip": {
+    "m": -0.1976731175112921,
+    "se": 0.27568894604130584,
+    "n": 20
+   },
+   "avoid": {
+    "m": -0.2804109897110863,
+    "se": 0.19240899024174193,
+    "n": 20
+   },
+   "body": {
+    "m": -0.20038713473215597,
+    "se": 0.09231966610044268,
+    "n": 20
+   },
+   "immediate": 0,
+   "firstPlays": 2,
+   "skipFirstPlays": 2,
+   "sameCell": false,
+   "obs": {
+    "trees": 6,
+    "broad": 4,
+    "snags": 0,
+    "blight": 0,
+    "legal": 138,
+    "season": 7,
+    "seeds": 1,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 2,
+    "displaced": 1,
+    "recent3": 92.5,
+    "vitality": 92.5,
+    "hand": [
+     "Aspen",
+     "Strangler Fig",
+     "Birch"
+    ]
+   },
+   "cell": {
+    "x": 6,
+    "y": 5,
+    "adjTrees": 5,
+    "adjBroad": 3,
+    "young": 2,
+    "old": 1,
+    "minLeft": 1,
+    "maxLeft": 9,
+    "meanLeft": 4.666666666666667,
+    "sumAge": 10,
+    "maxAge": 7,
+    "gainAtRisk": 22.5,
+    "blightHere": 0,
+    "doomed": 0,
+    "free": 3,
+    "snagsAdj": 0,
+    "soil": 5,
+    "cluster": 6,
+    "clusterBroad": 4,
+    "aspenRoots": 0,
+    "onPlant": 0,
+    "onDeath": 1,
+    "onBirth": 0,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Rowan:3/10",
+     "Linden:2/6",
+     "Strangler Fig:1/10",
+     "Yew:4/12",
+     "Alder:7/8"
+    ]
+   }
+  },
+  {
+   "id": "A474/46",
+   "follower": "aware",
+   "branch": "sacrifice",
+   "skip": {
+    "m": 1.088090162891972,
+    "se": 0.22258647266870601,
+    "n": 20
+   },
+   "avoid": {
+    "m": 1.088090162891972,
+    "se": 0.22258647266870601,
+    "n": 20
+   },
+   "body": {
+    "m": 0.5085717613246323,
+    "se": 0.23209985752170767,
+    "n": 20
+   },
+   "immediate": 0,
+   "firstPlays": 1,
+   "skipFirstPlays": 1,
+   "sameCell": false,
+   "obs": {
+    "trees": 6,
+    "broad": 1,
+    "snags": 78,
+    "blight": 23,
+    "legal": 60,
+    "season": 46,
+    "seeds": 0,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 1,
+    "displaced": 1,
+    "recent3": 165,
+    "vitality": 142795,
+    "hand": [
+     "Strangler Fig",
+     "Oak",
+     "Oak"
+    ]
+   },
+   "cell": {
+    "x": 6,
+    "y": 8,
+    "adjTrees": 3,
+    "adjBroad": 1,
+    "young": 1,
+    "old": 0,
+    "minLeft": 8,
+    "maxLeft": 8,
+    "meanLeft": 8,
+    "sumAge": 2,
+    "maxAge": 2,
+    "gainAtRisk": 0,
+    "blightHere": 0,
+    "doomed": 0,
+    "free": 5,
+    "snagsAdj": 0,
+    "soil": 0,
+    "cluster": 6,
+    "clusterBroad": 1,
+    "aspenRoots": 0,
+    "onPlant": 0,
+    "onDeath": 1,
+    "onBirth": 0,
+    "onActivate": 1,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Hawthorn:3/10",
+     "Rowan:1/10",
+     "Strangler Fig:2/10"
+    ]
+   }
+  },
+  {
+   "id": "B454/59",
+   "follower": "farmer",
+   "branch": "sacrifice",
+   "skip": {
+    "m": -0.21428854697456248,
+    "se": 0.1893552228993433,
+    "n": 20
+   },
+   "avoid": {
+    "m": 0.07138845048168645,
+    "se": 0.17782291579091875,
+    "n": 20
+   },
+   "body": {
+    "m": -0.16746779691249736,
+    "se": 0.19588806986515137,
+    "n": 20
+   },
+   "immediate": 382.5,
+   "firstPlays": 2,
+   "skipFirstPlays": 2,
+   "sameCell": false,
+   "obs": {
+    "trees": 7,
+    "broad": 6,
+    "snags": 16,
+    "blight": 7,
+    "legal": 121,
+    "season": 59,
+    "seeds": 1,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 2,
+    "displaced": 1,
+    "recent3": 3025,
+    "vitality": 13040,
+    "hand": [
+     "Strangler Fig",
+     "Oak",
+     "G4 Welcome"
+    ]
+   },
+   "cell": {
+    "x": 7,
+    "y": 3,
+    "adjTrees": 5,
+    "adjBroad": 5,
+    "young": 2,
+    "old": 3,
+    "minLeft": 1,
+    "maxLeft": 7,
+    "meanLeft": 4,
+    "sumAge": 24,
+    "maxAge": 7,
+    "gainAtRisk": 1915,
+    "blightHere": 1,
+    "doomed": 2,
+    "free": 2,
+    "snagsAdj": 1,
+    "soil": 1,
+    "cluster": 7,
+    "clusterBroad": 6,
+    "aspenRoots": 1,
+    "onPlant": 1,
+    "onDeath": 0,
+    "onBirth": 1,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "G2 Cradle:7/10",
+     "G3 Harvester:4/10",
+     "Aspen:5/8",
+     "Willow:5/6",
+     "Strangler Fig:3/10"
+    ]
+   }
+  },
+  {
+   "id": "B454/59",
+   "follower": "farmer",
+   "branch": "safe",
+   "skip": {
+    "m": -0.14122123474638806,
+    "se": 0.093213043843616,
+    "n": 20
+   },
+   "avoid": {
+    "m": 0.14445576270986088,
+    "se": 0.14027639590275331,
+    "n": 20
+   },
+   "body": {
+    "m": 0.07098990000097345,
+    "se": 0.0950374935477718,
+    "n": 20
+   },
+   "immediate": 402.5,
+   "firstPlays": 2,
+   "skipFirstPlays": 2,
+   "sameCell": false,
+   "obs": {
+    "trees": 7,
+    "broad": 6,
+    "snags": 16,
+    "blight": 7,
+    "legal": 121,
+    "season": 59,
+    "seeds": 1,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 2,
+    "displaced": 1,
+    "recent3": 3025,
+    "vitality": 13040,
+    "hand": [
+     "Strangler Fig",
+     "Oak",
+     "G4 Welcome"
+    ]
+   },
+   "cell": {
+    "x": 6,
+    "y": 1,
+    "adjTrees": 2,
+    "adjBroad": 1,
+    "young": 0,
+    "old": 1,
+    "minLeft": 3,
+    "maxLeft": 3,
+    "meanLeft": 3,
+    "sumAge": 7,
+    "maxAge": 7,
+    "gainAtRisk": 200,
+    "blightHere": 1,
+    "doomed": 1,
+    "free": 3,
+    "snagsAdj": 3,
+    "soil": 0,
+    "cluster": 7,
+    "clusterBroad": 6,
+    "aspenRoots": 1,
+    "onPlant": 0,
+    "onDeath": 0,
+    "onBirth": 1,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Elder:9/10",
+     "G2 Cradle:7/10"
+    ]
+   }
+  },
+  {
+   "id": "B455/51",
+   "follower": "farmer",
+   "branch": "sacrifice",
+   "skip": {
+    "m": 0.6477555821219578,
+    "se": 0.14778607266942265,
+    "n": 20
+   },
+   "avoid": {
+    "m": 0.6383524922092277,
+    "se": 0.14761847249079565,
+    "n": 20
+   },
+   "body": {
+    "m": 0.6477555821219578,
+    "se": 0.14778607266942265,
+    "n": 20
+   },
+   "immediate": 245,
+   "firstPlays": 2,
+   "skipFirstPlays": 2,
+   "sameCell": false,
+   "obs": {
+    "trees": 6,
+    "broad": 2,
+    "snags": 23,
+    "blight": 9,
+    "legal": 115,
+    "season": 51,
+    "seeds": 1,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 2,
+    "displaced": 1,
+    "recent3": 570,
+    "vitality": 9197.5,
+    "hand": [
+     "G1 Mourner",
+     "Strangler Fig",
+     "Aspen"
+    ]
+   },
+   "cell": {
+    "x": 8,
+    "y": 1,
+    "adjTrees": 4,
+    "adjBroad": 2,
+    "young": 1,
+    "old": 1,
+    "minLeft": 2,
+    "maxLeft": 6,
+    "meanLeft": 4,
+    "sumAge": 10,
+    "maxAge": 8,
+    "gainAtRisk": 80,
+    "blightHere": 0,
+    "doomed": 0,
+    "free": 3,
+    "snagsAdj": 1,
+    "soil": 8,
+    "cluster": 6,
+    "clusterBroad": 2,
+    "aspenRoots": 1,
+    "onPlant": 1,
+    "onDeath": 0,
+    "onBirth": 0,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Elder:3/10",
+     "Aspen:2/8",
+     "Yew:2/12",
+     "Strangler Fig:8/10"
+    ]
+   }
+  },
+  {
+   "id": "B455/51",
+   "follower": "farmer",
+   "branch": "safe",
+   "skip": {
+    "m": 1.7115387016458228,
+    "se": 0.24892490219036353,
+    "n": 20
+   },
+   "avoid": {
+    "m": 1.7021356117330924,
+    "se": 0.24869733459952598,
+    "n": 20
+   },
+   "body": {
+    "m": 1.8456729160325984,
+    "se": 0.22227584350332413,
+    "n": 20
+   },
+   "immediate": 85,
+   "firstPlays": 2,
+   "skipFirstPlays": 2,
+   "sameCell": false,
+   "obs": {
+    "trees": 6,
+    "broad": 2,
+    "snags": 23,
+    "blight": 9,
+    "legal": 115,
+    "season": 51,
+    "seeds": 1,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 2,
+    "displaced": 1,
+    "recent3": 570,
+    "vitality": 9197.5,
+    "hand": [
+     "G1 Mourner",
+     "Strangler Fig",
+     "Aspen"
+    ]
+   },
+   "cell": {
+    "x": 10,
+    "y": 2,
+    "adjTrees": 2,
+    "adjBroad": 1,
+    "young": 0,
+    "old": 1,
+    "minLeft": 2,
+    "maxLeft": 2,
+    "meanLeft": 2,
+    "sumAge": 8,
+    "maxAge": 8,
+    "gainAtRisk": 80,
+    "blightHere": 0,
+    "doomed": 0,
+    "free": 5,
+    "snagsAdj": 1,
+    "soil": 0,
+    "cluster": 6,
+    "clusterBroad": 2,
+    "aspenRoots": 1,
+    "onPlant": 0,
+    "onDeath": 0,
+    "onBirth": 0,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Elder:7/10",
+     "Strangler Fig:8/10"
+    ]
+   }
+  },
+  {
+   "id": "B458/29",
+   "follower": "aware",
+   "branch": "sacrifice",
+   "skip": {
+    "m": 0.1589811881975865,
+    "se": 0.11233111226741324,
+    "n": 20
+   },
+   "avoid": {
+    "m": 0.14661675642989574,
+    "se": 0.13172029796332616,
+    "n": 20
+   },
+   "body": {
+    "m": 0.23367184408923897,
+    "se": 0.11925201443392178,
+    "n": 20
+   },
+   "immediate": 3372.5,
+   "firstPlays": 2,
+   "skipFirstPlays": 2,
+   "sameCell": false,
+   "obs": {
+    "trees": 15,
+    "broad": 10,
+    "snags": 5,
+    "blight": 3,
+    "legal": 124,
+    "season": 29,
+    "seeds": 2,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 2,
+    "displaced": 1,
+    "recent3": 14055,
+    "vitality": 167761.25,
+    "hand": [
+     "G2 Cradle",
+     "Strangler Fig",
+     "G4 Welcome"
+    ]
+   },
+   "cell": {
+    "x": 4,
+    "y": 1,
+    "adjTrees": 5,
+    "adjBroad": 4,
+    "young": 2,
+    "old": 2,
+    "minLeft": 2,
+    "maxLeft": 9,
+    "meanLeft": 5,
+    "sumAge": 14,
+    "maxAge": 7,
+    "gainAtRisk": 2265,
+    "blightHere": 0,
+    "doomed": 1,
+    "free": 3,
+    "snagsAdj": 0,
+    "soil": 35,
+    "cluster": 15,
+    "clusterBroad": 10,
+    "aspenRoots": 1,
+    "onPlant": 0,
+    "onDeath": 0,
+    "onBirth": 0,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Alder:2/8",
+     "Yew:5/12",
+     "Strangler Fig:1/10",
+     "G3 Harvester:7/10",
+     "Willow:4/6"
+    ]
+   }
+  },
+  {
+   "id": "B470/51",
+   "follower": "farmer",
+   "branch": "sacrifice",
+   "skip": {
+    "m": 0.18219171396161782,
+    "se": 0.15884348144747612,
+    "n": 20
+   },
+   "avoid": {
+    "m": 0.28607208423382885,
+    "se": 0.1588543963256907,
+    "n": 20
+   },
+   "body": {
+    "m": -0.17639655927469935,
+    "se": 0.13360312129948318,
+    "n": 20
+   },
+   "immediate": 0,
+   "firstPlays": 3,
+   "skipFirstPlays": 2,
+   "sameCell": false,
+   "obs": {
+    "trees": 10,
+    "broad": 6,
+    "snags": 8,
+    "blight": 4,
+    "legal": 126,
+    "season": 51,
+    "seeds": 14,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 3,
+    "displaced": 0,
+    "recent3": 23260,
+    "vitality": 79953.75,
+    "hand": [
+     "Oak",
+     "Strangler Fig",
+     "Yew"
+    ]
+   },
+   "cell": {
+    "x": 1,
+    "y": 2,
+    "adjTrees": 5,
+    "adjBroad": 3,
+    "young": 2,
+    "old": 1,
+    "minLeft": 3,
+    "maxLeft": 5,
+    "meanLeft": 4,
+    "sumAge": 18,
+    "maxAge": 7,
+    "gainAtRisk": 0,
+    "blightHere": 0,
+    "doomed": 0,
+    "free": 3,
+    "snagsAdj": 0,
+    "soil": 0,
+    "cluster": 7,
+    "clusterBroad": 5,
+    "aspenRoots": 0,
+    "onPlant": 0,
+    "onDeath": 2,
+    "onBirth": 0,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "G3 Harvester:6/10",
+     "Rowan:7/10",
+     "G5 Culler:5/10",
+     "Rowan:4/10",
+     "G3 Harvester:7/10"
+    ]
+   }
+  },
+  {
+   "id": "B478/43",
+   "follower": "aware",
+   "branch": "safe",
+   "skip": {
+    "m": 0.227938264839297,
+    "se": 0.1618863116690295,
+    "n": 20
+   },
+   "avoid": {
+    "m": -0.008025612061180621,
+    "se": 0.22305280939157027,
+    "n": 20
+   },
+   "body": {
+    "m": 0.12872922747391558,
+    "se": 0.014952385644944477,
+    "n": 20
+   },
+   "immediate": 0,
+   "firstPlays": 2,
+   "skipFirstPlays": 2,
+   "sameCell": false,
+   "obs": {
+    "trees": 5,
+    "broad": 2,
+    "snags": 1,
+    "blight": 1,
+    "legal": 138,
+    "season": 43,
+    "seeds": 1,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 2,
+    "displaced": 1,
+    "recent3": 410,
+    "vitality": 4985,
+    "hand": [
+     "Alder",
+     "Strangler Fig",
+     "Alder"
+    ]
+   },
+   "cell": {
+    "x": 5,
+    "y": 8,
+    "adjTrees": 1,
+    "adjBroad": 1,
+    "young": 0,
+    "old": 1,
+    "minLeft": 2,
+    "maxLeft": 2,
+    "meanLeft": 2,
+    "sumAge": 10,
+    "maxAge": 10,
+    "gainAtRisk": 60,
+    "blightHere": 0,
+    "doomed": 0,
+    "free": 7,
+    "snagsAdj": 0,
+    "soil": 0,
+    "cluster": 5,
+    "clusterBroad": 2,
+    "aspenRoots": 0,
+    "onPlant": 0,
+    "onDeath": 0,
+    "onBirth": 0,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Oak:10/12"
+    ]
+   }
+  },
+  {
+   "id": "D461/26",
+   "follower": "aware",
+   "branch": "sacrifice",
+   "skip": {
+    "m": 0.12280539255655594,
+    "se": 0.02377285493846894,
+    "n": 20
+   },
+   "avoid": {
+    "m": 0.12280539255655594,
+    "se": 0.02377285493846894,
+    "n": 20
+   },
+   "body": {
+    "m": 0,
+    "se": 0,
+    "n": 20
+   },
+   "immediate": 0,
+   "firstPlays": 1,
+   "skipFirstPlays": 1,
+   "sameCell": false,
+   "obs": {
+    "trees": 7,
+    "broad": 1,
+    "snags": 16,
+    "blight": 11,
+    "legal": 121,
+    "season": 26,
+    "seeds": 0,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 1,
+    "displaced": 1,
+    "recent3": 848.75,
+    "vitality": 53202.5,
+    "hand": [
+     "Strangler Fig",
+     "C4310",
+     "Alder"
+    ]
+   },
+   "cell": {
+    "x": 7,
+    "y": 2,
+    "adjTrees": 3,
+    "adjBroad": 1,
+    "young": 1,
+    "old": 0,
+    "minLeft": 9,
+    "maxLeft": 9,
+    "meanLeft": 9,
+    "sumAge": 1,
+    "maxAge": 1,
+    "gainAtRisk": 0,
+    "blightHere": 1,
+    "doomed": 0,
+    "free": 3,
+    "snagsAdj": 2,
+    "soil": 0,
+    "cluster": 6,
+    "clusterBroad": 1,
+    "aspenRoots": 0,
+    "onPlant": 0,
+    "onDeath": 1,
+    "onBirth": 0,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Rowan:2/10",
+     "Yew:3/12",
+     "Strangler Fig:1/10"
+    ]
+   }
+  },
+  {
+   "id": "D461/33",
+   "follower": "farmer",
+   "branch": "sacrifice",
+   "skip": {
+    "m": 0.37955536958026936,
+    "se": 0.055812585243451035,
+    "n": 20
+   },
+   "avoid": {
+    "m": 0.37955536958026936,
+    "se": 0.055812585243451035,
+    "n": 20
+   },
+   "body": {
+    "m": 0,
+    "se": 0,
+    "n": 20
+   },
+   "immediate": 0,
+   "firstPlays": 2,
+   "skipFirstPlays": 2,
+   "sameCell": false,
+   "obs": {
+    "trees": 6,
+    "broad": 2,
+    "snags": 13,
+    "blight": 8,
+    "legal": 125,
+    "season": 33,
+    "seeds": 1,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 2,
+    "displaced": 1,
+    "recent3": 2527.5,
+    "vitality": 58135,
+    "hand": [
+     "Strangler Fig",
+     "C93",
+     "C10467"
+    ]
+   },
+   "cell": {
+    "x": 7,
+    "y": 2,
+    "adjTrees": 3,
+    "adjBroad": 1,
+    "young": 0,
+    "old": 1,
+    "minLeft": 2,
+    "maxLeft": 2,
+    "meanLeft": 2,
+    "sumAge": 8,
+    "maxAge": 8,
+    "gainAtRisk": 10,
+    "blightHere": 1,
+    "doomed": 0,
+    "free": 4,
+    "snagsAdj": 1,
+    "soil": 0,
+    "cluster": 6,
+    "clusterBroad": 2,
+    "aspenRoots": 0,
+    "onPlant": 0,
+    "onDeath": 1,
+    "onBirth": 0,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Rowan:9/10",
+     "Yew:10/12",
+     "Strangler Fig:8/10"
+    ]
+   }
+  },
+  {
+   "id": "D463/49",
+   "follower": "aware",
+   "branch": "sacrifice",
+   "skip": {
+    "m": 0.327491751434299,
+    "se": 0.01600188955375172,
+    "n": 20
+   },
+   "avoid": {
+    "m": -0.024290651309845403,
+    "se": 0.010461643713939636,
+    "n": 20
+   },
+   "body": {
+    "m": 0,
+    "se": 0,
+    "n": 20
+   },
+   "immediate": 0,
+   "firstPlays": 2,
+   "skipFirstPlays": 2,
+   "sameCell": false,
+   "obs": {
+    "trees": 7,
+    "broad": 3,
+    "snags": 23,
+    "blight": 14,
+    "legal": 114,
+    "season": 49,
+    "seeds": 1,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 2,
+    "displaced": 1,
+    "recent3": 15725,
+    "vitality": 203520,
+    "hand": [
+     "Strangler Fig",
+     "C93",
+     "C9663"
+    ]
+   },
+   "cell": {
+    "x": 7,
+    "y": 0,
+    "adjTrees": 1,
+    "adjBroad": 1,
+    "young": 1,
+    "old": 0,
+    "minLeft": 9,
+    "maxLeft": 9,
+    "meanLeft": 9,
+    "sumAge": 1,
+    "maxAge": 1,
+    "gainAtRisk": 0,
+    "blightHere": 0,
+    "doomed": 1,
+    "free": 4,
+    "snagsAdj": 0,
+    "soil": 0,
+    "cluster": 1,
+    "clusterBroad": 1,
+    "aspenRoots": 0,
+    "onPlant": 0,
+    "onDeath": 1,
+    "onBirth": 0,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "C10467:1/10"
+    ]
+   }
+  },
+  {
+   "id": "D466/48",
+   "follower": "farmer",
+   "branch": "sacrifice",
+   "skip": {
+    "m": 0.22237184749602407,
+    "se": 0.19794149419577717,
+    "n": 20
+   },
+   "avoid": {
+    "m": 0.3268750518524727,
+    "se": 0.15820140831275128,
+    "n": 20
+   },
+   "body": {
+    "m": 0.2887544198483873,
+    "se": 0.1675280934549493,
+    "n": 20
+   },
+   "immediate": 0,
+   "firstPlays": 2,
+   "skipFirstPlays": 2,
+   "sameCell": false,
+   "obs": {
+    "trees": 15,
+    "broad": 10,
+    "snags": 12,
+    "blight": 4,
+    "legal": 117,
+    "season": 48,
+    "seeds": 2,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 2,
+    "displaced": 1,
+    "recent3": 41015,
+    "vitality": 97557.5,
+    "hand": [
+     "Strangler Fig",
+     "Yew",
+     "Birch"
+    ]
+   },
+   "cell": {
+    "x": 1,
+    "y": 0,
+    "adjTrees": 3,
+    "adjBroad": 3,
+    "young": 2,
+    "old": 1,
+    "minLeft": 3,
+    "maxLeft": 9,
+    "meanLeft": 5.666666666666667,
+    "sumAge": 9,
+    "maxAge": 7,
+    "gainAtRisk": 3285,
+    "blightHere": 0,
+    "doomed": 0,
+    "free": 2,
+    "snagsAdj": 0,
+    "soil": 24,
+    "cluster": 15,
+    "clusterBroad": 10,
+    "aspenRoots": 0,
+    "onPlant": 0,
+    "onDeath": 1,
+    "onBirth": 0,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Willow:1/6",
+     "C10280:7/10",
+     "Strangler Fig:1/10"
+    ]
+   }
+  },
+  {
+   "id": "D466/48",
+   "follower": "aware",
+   "branch": "sacrifice",
+   "skip": {
+    "m": 0.5181293381731021,
+    "se": 0.12383681694530854,
+    "n": 20
+   },
+   "avoid": {
+    "m": 0.04222704575570102,
+    "se": 0.11071808007726279,
+    "n": 20
+   },
+   "body": {
+    "m": 0.15800177641454322,
+    "se": 0.14334296286933998,
+    "n": 20
+   },
+   "immediate": 0,
+   "firstPlays": 2,
+   "skipFirstPlays": 2,
+   "sameCell": false,
+   "obs": {
+    "trees": 15,
+    "broad": 10,
+    "snags": 12,
+    "blight": 4,
+    "legal": 117,
+    "season": 48,
+    "seeds": 2,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 2,
+    "displaced": 1,
+    "recent3": 41015,
+    "vitality": 97557.5,
+    "hand": [
+     "Strangler Fig",
+     "Yew",
+     "Birch"
+    ]
+   },
+   "cell": {
+    "x": 1,
+    "y": 0,
+    "adjTrees": 3,
+    "adjBroad": 3,
+    "young": 2,
+    "old": 1,
+    "minLeft": 3,
+    "maxLeft": 9,
+    "meanLeft": 5.666666666666667,
+    "sumAge": 9,
+    "maxAge": 7,
+    "gainAtRisk": 3285,
+    "blightHere": 0,
+    "doomed": 0,
+    "free": 2,
+    "snagsAdj": 0,
+    "soil": 24,
+    "cluster": 15,
+    "clusterBroad": 10,
+    "aspenRoots": 0,
+    "onPlant": 0,
+    "onDeath": 1,
+    "onBirth": 0,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Willow:1/6",
+     "C10280:7/10",
+     "Strangler Fig:1/10"
+    ]
+   }
+  },
+  {
+   "id": "D470/55",
+   "follower": "farmer",
+   "branch": "safe",
+   "skip": {
+    "m": 0.3491219469927247,
+    "se": 0.0940731676751361,
+    "n": 20
+   },
+   "avoid": {
+    "m": -0.29187189186559015,
+    "se": 0.16985738924908933,
+    "n": 20
+   },
+   "body": {
+    "m": 0,
+    "se": 0,
+    "n": 20
+   },
+   "immediate": 0,
+   "firstPlays": 1,
+   "skipFirstPlays": 1,
+   "sameCell": false,
+   "obs": {
+    "trees": 4,
+    "broad": 1,
+    "snags": 28,
+    "blight": 17,
+    "legal": 112,
+    "season": 55,
+    "seeds": 0,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 1,
+    "displaced": 1,
+    "recent3": 25,
+    "vitality": 2575,
+    "hand": [
+     "Aspen",
+     "Strangler Fig",
+     "Yew"
+    ]
+   },
+   "cell": {
+    "x": 9,
+    "y": 1,
+    "adjTrees": 1,
+    "adjBroad": 1,
+    "young": 0,
+    "old": 1,
+    "minLeft": 3,
+    "maxLeft": 3,
+    "meanLeft": 3,
+    "sumAge": 1,
+    "maxAge": 1,
+    "gainAtRisk": 0,
+    "blightHere": 1,
+    "doomed": 0,
+    "free": 3,
+    "snagsAdj": 4,
+    "soil": 1,
+    "cluster": 4,
+    "clusterBroad": 1,
+    "aspenRoots": 0,
+    "onPlant": 0,
+    "onDeath": 0,
+    "onBirth": 0,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Birch:1/4"
+    ]
+   }
+  },
+  {
+   "id": "D470/55",
+   "follower": "aware",
+   "branch": "safe",
+   "skip": {
+    "m": 0.35024826113181917,
+    "se": 0.09388143296132195,
+    "n": 20
+   },
+   "avoid": {
+    "m": -0.2924569321309954,
+    "se": 0.16986660225976152,
+    "n": 20
+   },
+   "body": {
+    "m": 0,
+    "se": 0,
+    "n": 20
+   },
+   "immediate": 0,
+   "firstPlays": 1,
+   "skipFirstPlays": 1,
+   "sameCell": false,
+   "obs": {
+    "trees": 4,
+    "broad": 1,
+    "snags": 28,
+    "blight": 17,
+    "legal": 112,
+    "season": 55,
+    "seeds": 0,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 1,
+    "displaced": 1,
+    "recent3": 25,
+    "vitality": 2575,
+    "hand": [
+     "Aspen",
+     "Strangler Fig",
+     "Yew"
+    ]
+   },
+   "cell": {
+    "x": 9,
+    "y": 1,
+    "adjTrees": 1,
+    "adjBroad": 1,
+    "young": 0,
+    "old": 1,
+    "minLeft": 3,
+    "maxLeft": 3,
+    "meanLeft": 3,
+    "sumAge": 1,
+    "maxAge": 1,
+    "gainAtRisk": 0,
+    "blightHere": 1,
+    "doomed": 0,
+    "free": 3,
+    "snagsAdj": 4,
+    "soil": 1,
+    "cluster": 4,
+    "clusterBroad": 1,
+    "aspenRoots": 0,
+    "onPlant": 0,
+    "onDeath": 0,
+    "onBirth": 0,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Birch:1/4"
+    ]
+   }
+  },
+  {
+   "id": "D471/46",
+   "follower": "farmer",
+   "branch": "safe",
+   "skip": {
+    "m": -0.01970508247996281,
+    "se": 0.07111503336581526,
+    "n": 20
+   },
+   "avoid": {
+    "m": -0.00886570612487061,
+    "se": 0.08230465325630176,
+    "n": 20
+   },
+   "body": {
+    "m": -0.018397492870100462,
+    "se": 0.07122457958948145,
+    "n": 20
+   },
+   "immediate": 0,
+   "firstPlays": 2,
+   "skipFirstPlays": 2,
+   "sameCell": false,
+   "obs": {
+    "trees": 9,
+    "broad": 4,
+    "snags": 11,
+    "blight": 3,
+    "legal": 124,
+    "season": 46,
+    "seeds": 1,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 2,
+    "displaced": 1,
+    "recent3": 1130,
+    "vitality": 270450,
+    "hand": [
+     "C9663",
+     "Oak",
+     "Strangler Fig"
+    ]
+   },
+   "cell": {
+    "x": 0,
+    "y": 0,
+    "adjTrees": 2,
+    "adjBroad": 1,
+    "young": 0,
+    "old": 1,
+    "minLeft": 3,
+    "maxLeft": 3,
+    "meanLeft": 3,
+    "sumAge": 7,
+    "maxAge": 7,
+    "gainAtRisk": 0,
+    "blightHere": 0,
+    "doomed": 0,
+    "free": 1,
+    "snagsAdj": 0,
+    "soil": 0,
+    "cluster": 9,
+    "clusterBroad": 4,
+    "aspenRoots": 0,
+    "onPlant": 0,
+    "onDeath": 0,
+    "onBirth": 0,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Elder:6/10",
+     "Strangler Fig:7/10"
+    ]
+   }
+  },
+  {
+   "id": "D473/42",
+   "follower": "aware",
+   "branch": "safe",
+   "skip": {
+    "m": 0.09121435863131362,
+    "se": 0.04878015714425177,
+    "n": 20
+   },
+   "avoid": {
+    "m": 0.15955018569162469,
+    "se": 0.04287397235412345,
+    "n": 20
+   },
+   "body": {
+    "m": 0.17620653511526035,
+    "se": 0.00823243258325895,
+    "n": 20
+   },
+   "immediate": 32165,
+   "firstPlays": 3,
+   "skipFirstPlays": 2,
+   "sameCell": false,
+   "obs": {
+    "trees": 19,
+    "broad": 13,
+    "snags": 9,
+    "blight": 3,
+    "legal": 116,
+    "season": 42,
+    "seeds": 6,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 3,
+    "displaced": 0,
+    "recent3": 83381.25,
+    "vitality": 152583.75,
+    "hand": [
+     "Willow",
+     "Alder",
+     "Strangler Fig"
+    ]
+   },
+   "cell": {
+    "x": 6,
+    "y": 2,
+    "adjTrees": 1,
+    "adjBroad": 1,
+    "young": 0,
+    "old": 1,
+    "minLeft": 2,
+    "maxLeft": 2,
+    "meanLeft": 2,
+    "sumAge": 2,
+    "maxAge": 2,
+    "gainAtRisk": 0,
+    "blightHere": 0,
+    "doomed": 0,
+    "free": 5,
+    "snagsAdj": 2,
+    "soil": 0,
+    "cluster": 19,
+    "clusterBroad": 13,
+    "aspenRoots": 1,
+    "onPlant": 0,
+    "onDeath": 0,
+    "onBirth": 0,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Birch:2/4"
+    ]
+   }
+  },
+  {
+   "id": "D473/43",
+   "follower": "farmer",
+   "branch": "sacrifice",
+   "skip": {
+    "m": 0.3257997965259266,
+    "se": 0.013037487755615834,
+    "n": 20
+   },
+   "avoid": {
+    "m": -0.108428906181918,
+    "se": 0.038699080328544064,
+    "n": 20
+   },
+   "body": {
+    "m": 0.21913538643692201,
+    "se": 0.04776289828540612,
+    "n": 20
+   },
+   "immediate": 25051.25,
+   "firstPlays": 3,
+   "skipFirstPlays": 2,
+   "sameCell": false,
+   "obs": {
+    "trees": 15,
+    "broad": 11,
+    "snags": 14,
+    "blight": 6,
+    "legal": 115,
+    "season": 43,
+    "seeds": 4,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 3,
+    "displaced": 0,
+    "recent3": 129107.5,
+    "vitality": 219055,
+    "hand": [
+     "Birch",
+     "C4310",
+     "Strangler Fig"
+    ]
+   },
+   "cell": {
+    "x": 6,
+    "y": 2,
+    "adjTrees": 2,
+    "adjBroad": 2,
+    "young": 1,
+    "old": 1,
+    "minLeft": 1,
+    "maxLeft": 5,
+    "meanLeft": 3,
+    "sumAge": 4,
+    "maxAge": 3,
+    "gainAtRisk": 0,
+    "blightHere": 0,
+    "doomed": 1,
+    "free": 4,
+    "snagsAdj": 2,
+    "soil": 0,
+    "cluster": 15,
+    "clusterBroad": 11,
+    "aspenRoots": 1,
+    "onPlant": 0,
+    "onDeath": 0,
+    "onBirth": 0,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Birch:3/4",
+     "Willow:1/6"
+    ]
+   }
+  },
+  {
+   "id": "D473/43",
+   "follower": "aware",
+   "branch": "sacrifice",
+   "skip": {
+    "m": 0.32717200998133633,
+    "se": 0.013863078718696542,
+    "n": 20
+   },
+   "avoid": {
+    "m": 0.0891313133011388,
+    "se": 0.027464428033048997,
+    "n": 20
+   },
+   "body": {
+    "m": 0.20930353581912317,
+    "se": 0.006824622645984224,
+    "n": 20
+   },
+   "immediate": 25051.25,
+   "firstPlays": 3,
+   "skipFirstPlays": 2,
+   "sameCell": false,
+   "obs": {
+    "trees": 15,
+    "broad": 11,
+    "snags": 14,
+    "blight": 6,
+    "legal": 115,
+    "season": 43,
+    "seeds": 4,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 3,
+    "displaced": 0,
+    "recent3": 129107.5,
+    "vitality": 219055,
+    "hand": [
+     "Birch",
+     "C4310",
+     "Strangler Fig"
+    ]
+   },
+   "cell": {
+    "x": 6,
+    "y": 2,
+    "adjTrees": 2,
+    "adjBroad": 2,
+    "young": 1,
+    "old": 1,
+    "minLeft": 1,
+    "maxLeft": 5,
+    "meanLeft": 3,
+    "sumAge": 4,
+    "maxAge": 3,
+    "gainAtRisk": 0,
+    "blightHere": 0,
+    "doomed": 1,
+    "free": 4,
+    "snagsAdj": 2,
+    "soil": 0,
+    "cluster": 15,
+    "clusterBroad": 11,
+    "aspenRoots": 1,
+    "onPlant": 0,
+    "onDeath": 0,
+    "onBirth": 0,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Birch:3/4",
+     "Willow:1/6"
+    ]
+   }
+  },
+  {
+   "id": "D476/24",
+   "follower": "farmer",
+   "branch": "safe",
+   "skip": {
+    "m": 0.11299472063470048,
+    "se": 0.0804942854618623,
+    "n": 20
+   },
+   "avoid": {
+    "m": 0.14764392384001573,
+    "se": 0.06418019524922763,
+    "n": 20
+   },
+   "body": {
+    "m": 0.0009397325039945059,
+    "se": 0.07213071121237258,
+    "n": 20
+   },
+   "immediate": 126113.75,
+   "firstPlays": 2,
+   "skipFirstPlays": 2,
+   "sameCell": false,
+   "obs": {
+    "trees": 22,
+    "broad": 15,
+    "snags": 4,
+    "blight": 3,
+    "legal": 118,
+    "season": 24,
+    "seeds": 2,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 2,
+    "displaced": 1,
+    "recent3": 318337.5,
+    "vitality": 576537.5,
+    "hand": [
+     "Alder",
+     "Alder",
+     "Strangler Fig"
+    ]
+   },
+   "cell": {
+    "x": 2,
+    "y": 5,
+    "adjTrees": 2,
+    "adjBroad": 1,
+    "young": 0,
+    "old": 1,
+    "minLeft": 1,
+    "maxLeft": 1,
+    "meanLeft": 1,
+    "sumAge": 9,
+    "maxAge": 9,
+    "gainAtRisk": 49690,
+    "blightHere": 0,
+    "doomed": 0,
+    "free": 6,
+    "snagsAdj": 0,
+    "soil": 0,
+    "cluster": 22,
+    "clusterBroad": 15,
+    "aspenRoots": 4,
+    "onPlant": 0,
+    "onDeath": 0,
+    "onBirth": 0,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Elder:8/10",
+     "C93:9/10"
+    ]
+   }
+  },
+  {
+   "id": "D479/53",
+   "follower": "farmer",
+   "branch": "sacrifice",
+   "skip": {
+    "m": 1.043579501021431,
+    "se": 0.18283113234868384,
+    "n": 20
+   },
+   "avoid": {
+    "m": 1.1413383069298646,
+    "se": 0.19172055051284104,
+    "n": 20
+   },
+   "body": {
+    "m": 1.043579501021431,
+    "se": 0.18283113234868384,
+    "n": 20
+   },
+   "immediate": 70,
+   "firstPlays": 2,
+   "skipFirstPlays": 2,
+   "sameCell": true,
+   "obs": {
+    "trees": 5,
+    "broad": 1,
+    "snags": 32,
+    "blight": 15,
+    "legal": 107,
+    "season": 53,
+    "seeds": 1,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 2,
+    "displaced": 1,
+    "recent3": 605,
+    "vitality": 65216.25,
+    "hand": [
+     "C10280",
+     "C93",
+     "Strangler Fig"
+    ]
+   },
+   "cell": {
+    "x": 10,
+    "y": 2,
+    "adjTrees": 5,
+    "adjBroad": 1,
+    "young": 0,
+    "old": 1,
+    "minLeft": 3,
+    "maxLeft": 3,
+    "meanLeft": 3,
+    "sumAge": 5,
+    "maxAge": 5,
+    "gainAtRisk": 0,
+    "blightHere": 1,
+    "doomed": 0,
+    "free": 2,
+    "snagsAdj": 1,
+    "soil": 0,
+    "cluster": 5,
+    "clusterBroad": 1,
+    "aspenRoots": 1,
+    "onPlant": 1,
+    "onDeath": 3,
+    "onBirth": 0,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Elder:9/10",
+     "Aspen:5/8",
+     "Rowan:6/10",
+     "Rowan:4/10",
+     "Rowan:3/10"
+    ]
+   }
+  },
+  {
+   "id": "D479/53",
+   "follower": "farmer",
+   "branch": "safe",
+   "skip": {
+    "m": 1.043579501021431,
+    "se": 0.18283113234868384,
+    "n": 20
+   },
+   "avoid": {
+    "m": 1.1413383069298646,
+    "se": 0.19172055051284104,
+    "n": 20
+   },
+   "body": {
+    "m": 1.043579501021431,
+    "se": 0.18283113234868384,
+    "n": 20
+   },
+   "immediate": 70,
+   "firstPlays": 2,
+   "skipFirstPlays": 2,
+   "sameCell": true,
+   "obs": {
+    "trees": 5,
+    "broad": 1,
+    "snags": 32,
+    "blight": 15,
+    "legal": 107,
+    "season": 53,
+    "seeds": 1,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 2,
+    "displaced": 1,
+    "recent3": 605,
+    "vitality": 65216.25,
+    "hand": [
+     "C10280",
+     "C93",
+     "Strangler Fig"
+    ]
+   },
+   "cell": {
+    "x": 10,
+    "y": 2,
+    "adjTrees": 5,
+    "adjBroad": 1,
+    "young": 0,
+    "old": 1,
+    "minLeft": 3,
+    "maxLeft": 3,
+    "meanLeft": 3,
+    "sumAge": 5,
+    "maxAge": 5,
+    "gainAtRisk": 0,
+    "blightHere": 1,
+    "doomed": 0,
+    "free": 2,
+    "snagsAdj": 1,
+    "soil": 0,
+    "cluster": 5,
+    "clusterBroad": 1,
+    "aspenRoots": 1,
+    "onPlant": 1,
+    "onDeath": 3,
+    "onBirth": 0,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Elder:9/10",
+     "Aspen:5/8",
+     "Rowan:6/10",
+     "Rowan:4/10",
+     "Rowan:3/10"
+    ]
+   }
+  },
+  {
+   "id": "D479/53",
+   "follower": "aware",
+   "branch": "sacrifice",
+   "skip": {
+    "m": 0.44196262699358674,
+    "se": 0.1388556218732235,
+    "n": 20
+   },
+   "avoid": {
+    "m": -0.12323298956718691,
+    "se": 0.13918089247492246,
+    "n": 20
+   },
+   "body": {
+    "m": -0.17406596469260333,
+    "se": 0.1357651990510407,
+    "n": 20
+   },
+   "immediate": 70,
+   "firstPlays": 2,
+   "skipFirstPlays": 2,
+   "sameCell": true,
+   "obs": {
+    "trees": 5,
+    "broad": 1,
+    "snags": 32,
+    "blight": 15,
+    "legal": 107,
+    "season": 53,
+    "seeds": 1,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 2,
+    "displaced": 1,
+    "recent3": 605,
+    "vitality": 65216.25,
+    "hand": [
+     "C10280",
+     "C93",
+     "Strangler Fig"
+    ]
+   },
+   "cell": {
+    "x": 10,
+    "y": 2,
+    "adjTrees": 5,
+    "adjBroad": 1,
+    "young": 0,
+    "old": 1,
+    "minLeft": 3,
+    "maxLeft": 3,
+    "meanLeft": 3,
+    "sumAge": 5,
+    "maxAge": 5,
+    "gainAtRisk": 0,
+    "blightHere": 1,
+    "doomed": 0,
+    "free": 2,
+    "snagsAdj": 1,
+    "soil": 0,
+    "cluster": 5,
+    "clusterBroad": 1,
+    "aspenRoots": 1,
+    "onPlant": 1,
+    "onDeath": 3,
+    "onBirth": 0,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Elder:9/10",
+     "Aspen:5/8",
+     "Rowan:6/10",
+     "Rowan:4/10",
+     "Rowan:3/10"
+    ]
+   }
+  },
+  {
+   "id": "D479/53",
+   "follower": "aware",
+   "branch": "safe",
+   "skip": {
+    "m": 0.44196262699358674,
+    "se": 0.1388556218732235,
+    "n": 20
+   },
+   "avoid": {
+    "m": -0.12323298956718691,
+    "se": 0.13918089247492246,
+    "n": 20
+   },
+   "body": {
+    "m": -0.17406596469260333,
+    "se": 0.1357651990510407,
+    "n": 20
+   },
+   "immediate": 70,
+   "firstPlays": 2,
+   "skipFirstPlays": 2,
+   "sameCell": true,
+   "obs": {
+    "trees": 5,
+    "broad": 1,
+    "snags": 32,
+    "blight": 15,
+    "legal": 107,
+    "season": 53,
+    "seeds": 1,
+    "figs": 1,
+    "others": 2,
+    "canPlay": 2,
+    "displaced": 1,
+    "recent3": 605,
+    "vitality": 65216.25,
+    "hand": [
+     "C10280",
+     "C93",
+     "Strangler Fig"
+    ]
+   },
+   "cell": {
+    "x": 10,
+    "y": 2,
+    "adjTrees": 5,
+    "adjBroad": 1,
+    "young": 0,
+    "old": 1,
+    "minLeft": 3,
+    "maxLeft": 3,
+    "meanLeft": 3,
+    "sumAge": 5,
+    "maxAge": 5,
+    "gainAtRisk": 0,
+    "blightHere": 1,
+    "doomed": 0,
+    "free": 2,
+    "snagsAdj": 1,
+    "soil": 0,
+    "cluster": 5,
+    "clusterBroad": 1,
+    "aspenRoots": 1,
+    "onPlant": 1,
+    "onDeath": 3,
+    "onBirth": 0,
+    "onActivate": 0,
+    "welcome": 0,
+    "mourner": 0,
+    "adjNames": [
+     "Elder:9/10",
+     "Aspen:5/8",
+     "Rowan:6/10",
+     "Rowan:4/10",
+     "Rowan:3/10"
+    ]
+   }
+  }
+ ]
+}
