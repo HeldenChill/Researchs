@@ -1,0 +1,6775 @@
+{
+ "config": "doc 11 economy, bots network/farmer/saver/spreader, hand 3 drawn with replacement; selection seeds 1-10, report 1-30, retest 31-50",
+ "seed": 20261218,
+ "bands": {
+  "11": [
+   0.9810997741749793,
+   1.1620825776671013
+  ],
+  "12": [
+   1.0667648556176896,
+   1.29435475400809
+  ],
+  "16": [
+   0.7935728805936837,
+   1.165270996867934
+  ]
+ },
+ "rows": [
+  {
+   "group": "A",
+   "label": "original 11",
+   "size": 11,
+   "drawOdds": 0.24868519909842235,
+   "score": 1,
+   "scoreVsOriginal": 1,
+   "perBot": {
+    "network": {
+     "median": 6097.5,
+     "logMean": 8.636805408358798,
+     "min": 535,
+     "max": 59208.75
+    },
+    "farmer": {
+     "median": 31116.875,
+     "logMean": 10.404135883556041,
+     "min": 3686.25,
+     "max": 153458.75
+    },
+    "saver": {
+     "median": 5175.625,
+     "logMean": 8.570411985299113,
+     "min": 1312.5,
+     "max": 15943.75
+    },
+    "spreader": {
+     "median": 6005,
+     "logMean": 8.585587150347191,
+     "min": 692.5,
+     "max": 25090
+    }
+   },
+   "peak": 153458.75,
+   "capHits": 0,
+   "runaways": 2,
+   "effective": 3.0698330843284367,
+   "top": "Yew",
+   "topShare": 0.6623277645790109,
+   "gain": {
+    "Rowan": 248485,
+    "Strangler Fig": 20907.5,
+    "Hawthorn": 181822.5,
+    "Oak": 197600,
+    "hybrid": 97196.25,
+    "Yew": 1463265
+   },
+   "planted": {
+    "Strangler Fig": 996,
+    "Hawthorn": 943,
+    "Birch": 954,
+    "Rowan": 1000,
+    "Alder": 991,
+    "Aspen": 918,
+    "Oak": 1004,
+    "Elder": 968,
+    "hybrid": 1866,
+    "Willow": 968,
+    "Linden": 980,
+    "Yew": 946
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn"
+   ]
+  },
+  {
+   "group": "B",
+   "label": "+G1",
+   "size": 12,
+   "drawOdds": 0.22974537037037046,
+   "score": 1.0054182370439482,
+   "scoreVsOriginal": 0.7905081026763603,
+   "perBot": {
+    "network": {
+     "median": 4836.25,
+     "logMean": 8.40505841864687,
+     "min": 992.5,
+     "max": 24146.25
+    },
+    "farmer": {
+     "median": 16937.5,
+     "logMean": 9.785380669918258,
+     "min": 3295,
+     "max": 141260
+    },
+    "saver": {
+     "median": 4146.875,
+     "logMean": 8.467976450064382,
+     "min": 1250,
+     "max": 48853.75
+    },
+    "spreader": {
+     "median": 5415,
+     "logMean": 8.598207399650953,
+     "min": 575,
+     "max": 79612.5
+    }
+   },
+   "peak": 141260,
+   "capHits": 0,
+   "runaways": 2,
+   "effective": 3.0757730328580766,
+   "top": "Yew",
+   "topShare": 0.6665251691962677,
+   "gain": {
+    "Yew": 936213.75,
+    "Rowan": 169820,
+    "Hawthorn": 75080,
+    "Oak": 99552.5,
+    "hybrid": 103657.5,
+    "Strangler Fig": 20295
+   },
+   "planted": {
+    "Yew": 900,
+    "G1 Mourner": 887,
+    "Birch": 903,
+    "Rowan": 861,
+    "Elder": 885,
+    "Aspen": 818,
+    "Willow": 903,
+    "Linden": 922,
+    "hybrid": 1674,
+    "Hawthorn": 874,
+    "Oak": 896,
+    "Alder": 919,
+    "Strangler Fig": 929
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "G1 Mourner"
+   ]
+  },
+  {
+   "group": "B",
+   "label": "+G2",
+   "size": 12,
+   "drawOdds": 0.22974537037037046,
+   "score": 1.0830086156765737,
+   "scoreVsOriginal": 0.8515133845967996,
+   "perBot": {
+    "network": {
+     "median": 5159.375,
+     "logMean": 8.643598793802003,
+     "min": 962.5,
+     "max": 49158.75
+    },
+    "farmer": {
+     "median": 14977.5,
+     "logMean": 9.862464213984072,
+     "min": 2862.5,
+     "max": 168846.25
+    },
+    "saver": {
+     "median": 4806.875,
+     "logMean": 8.437386668192074,
+     "min": 1250,
+     "max": 12061.25
+    },
+    "spreader": {
+     "median": 5086.875,
+     "logMean": 8.610530510952584,
+     "min": 575,
+     "max": 89755
+    }
+   },
+   "peak": 168846.25,
+   "capHits": 0,
+   "runaways": 5,
+   "effective": 3.580186170443877,
+   "top": "Yew",
+   "topShare": 0.626175391915879,
+   "gain": {
+    "Yew": 1100186.25,
+    "G2 Cradle": 65812.5,
+    "Rowan": 190445,
+    "Hawthorn": 110068.75,
+    "hybrid": 156381.25,
+    "Oak": 113030,
+    "Strangler Fig": 21070
+   },
+   "planted": {
+    "Yew": 865,
+    "G2 Cradle": 889,
+    "Birch": 877,
+    "Rowan": 863,
+    "Elder": 918,
+    "Aspen": 811,
+    "Willow": 876,
+    "Linden": 926,
+    "hybrid": 1662,
+    "Hawthorn": 878,
+    "Oak": 882,
+    "Alder": 884,
+    "Strangler Fig": 891
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "G2 Cradle"
+   ]
+  },
+  {
+   "group": "B",
+   "label": "+G3",
+   "size": 12,
+   "drawOdds": 0.22974537037037046,
+   "score": 1.4118703084245563,
+   "scoreVsOriginal": 1.1100802408550279,
+   "perBot": {
+    "network": {
+     "median": 6959.375,
+     "logMean": 8.790037826914325,
+     "min": 1450,
+     "max": 44870
+    },
+    "farmer": {
+     "median": 35382.5,
+     "logMean": 10.645169065893993,
+     "min": 4231.25,
+     "max": 845447.5
+    },
+    "saver": {
+     "median": 6247.5,
+     "logMean": 8.599037338574327,
+     "min": 1110,
+     "max": 10915
+    },
+    "spreader": {
+     "median": 5262.5,
+     "logMean": 8.580425403258891,
+     "min": 1250,
+     "max": 39338.75
+    }
+   },
+   "peak": 845447.5,
+   "capHits": 0,
+   "runaways": 1,
+   "effective": 3.31027631423968,
+   "top": "Yew",
+   "topShare": 0.655216896386014,
+   "gain": {
+    "Yew": 2375805,
+    "G3 Harvester": 151925,
+    "Rowan": 263125,
+    "Hawthorn": 320495,
+    "Oak": 382512.5,
+    "hybrid": 80755,
+    "Strangler Fig": 51365
+   },
+   "planted": {
+    "Yew": 883,
+    "G3 Harvester": 956,
+    "Birch": 921,
+    "Rowan": 872,
+    "Elder": 905,
+    "Aspen": 791,
+    "Willow": 922,
+    "Linden": 928,
+    "Hawthorn": 904,
+    "Strangler Fig": 945,
+    "Oak": 959,
+    "hybrid": 1729,
+    "Alder": 900
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "G3 Harvester"
+   ]
+  },
+  {
+   "group": "B",
+   "label": "+G4",
+   "size": 12,
+   "drawOdds": 0.22974537037037046,
+   "score": 0.9824241724815227,
+   "scoreVsOriginal": 0.7724290648388297,
+   "perBot": {
+    "network": {
+     "median": 4669.375,
+     "logMean": 8.38649630856842,
+     "min": 1002.5,
+     "max": 15173.75
+    },
+    "farmer": {
+     "median": 15270.625,
+     "logMean": 9.813779527159646,
+     "min": 3317.5,
+     "max": 169221.25
+    },
+    "saver": {
+     "median": 4373.75,
+     "logMean": 8.383864633778222,
+     "min": 1250,
+     "max": 14845
+    },
+    "spreader": {
+     "median": 5221.25,
+     "logMean": 8.579939558543638,
+     "min": 605,
+     "max": 89795
+    }
+   },
+   "peak": 169221.25,
+   "capHits": 0,
+   "runaways": 2,
+   "effective": 3.4398773398235956,
+   "top": "Yew",
+   "topShare": 0.6439671975259573,
+   "gain": {
+    "G4 Welcome": 58910,
+    "Yew": 970098.75,
+    "Rowan": 174840,
+    "hybrid": 81383.75,
+    "Hawthorn": 104121.25,
+    "Oak": 98132.5,
+    "Strangler Fig": 18955
+   },
+   "planted": {
+    "Yew": 869,
+    "G4 Welcome": 870,
+    "Birch": 871,
+    "Rowan": 854,
+    "Elder": 925,
+    "Aspen": 812,
+    "Willow": 891,
+    "Linden": 927,
+    "hybrid": 1696,
+    "Hawthorn": 863,
+    "Oak": 901,
+    "Alder": 874,
+    "Strangler Fig": 868
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "G4 Welcome"
+   ]
+  },
+  {
+   "group": "B",
+   "label": "+G5",
+   "size": 12,
+   "drawOdds": 0.22974537037037046,
+   "score": 0.7001107944162384,
+   "scoreVsOriginal": 0.5504607290438757,
+   "perBot": {
+    "network": {
+     "median": 4381.875,
+     "logMean": 8.330184321309181,
+     "min": 962.5,
+     "max": 14460
+    },
+    "farmer": {
+     "median": 9545.625,
+     "logMean": 9.293626893859205,
+     "min": 1652.5,
+     "max": 45616.25
+    },
+    "saver": {
+     "median": 3051.25,
+     "logMean": 8.061956388377045,
+     "min": 985,
+     "max": 10202.5
+    },
+    "spreader": {
+     "median": 2975,
+     "logMean": 8.123174175012945,
+     "min": 575,
+     "max": 19371.25
+    }
+   },
+   "peak": 45616.25,
+   "capHits": 0,
+   "runaways": 4,
+   "effective": 4.219144267473959,
+   "top": "Yew",
+   "topShare": 0.4834989944166527,
+   "gain": {
+    "G5 Culler": 10145,
+    "Rowan": 176675,
+    "hybrid": 57415,
+    "Strangler Fig": 24967.5,
+    "Oak": 139370,
+    "Yew": 416205,
+    "Hawthorn": 36041.25
+   },
+   "planted": {
+    "Yew": 837,
+    "G5 Culler": 895,
+    "Willow": 879,
+    "Rowan": 840,
+    "Elder": 857,
+    "Aspen": 830,
+    "Alder": 869,
+    "hybrid": 1448,
+    "Linden": 931,
+    "Hawthorn": 822,
+    "Strangler Fig": 886,
+    "Oak": 915,
+    "Birch": 875
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "G5 Culler"
+   ]
+  },
+  {
+   "group": "B",
+   "label": "+G1-G5",
+   "size": 16,
+   "drawOdds": 0.176025390625,
+   "score": 1.2351149394747323,
+   "scoreVsOriginal": 0.6271471939856639,
+   "perBot": {
+    "network": {
+     "median": 4888.75,
+     "logMean": 8.422195104878485,
+     "min": 1751.25,
+     "max": 14278.75
+    },
+    "farmer": {
+     "median": 16232.5,
+     "logMean": 9.610215468808596,
+     "min": 1502.5,
+     "max": 111901.25
+    },
+    "saver": {
+     "median": 3684.375,
+     "logMean": 8.22402088112392,
+     "min": 1240,
+     "max": 12517.5
+    },
+    "spreader": {
+     "median": 3533.75,
+     "logMean": 8.074212945737967,
+     "min": 530,
+     "max": 17473.75
+    }
+   },
+   "peak": 111901.25,
+   "capHits": 0,
+   "runaways": 1,
+   "effective": 6.434984974526705,
+   "top": "Yew",
+   "topShare": 0.40494407035698343,
+   "gain": {
+    "G5 Culler": 12412.5,
+    "Strangler Fig": 26845,
+    "Yew": 496590,
+    "Rowan": 154520,
+    "Oak": 180917.5,
+    "hybrid": 66473.75,
+    "G3 Harvester": 90705,
+    "G2 Cradle": 66980,
+    "Hawthorn": 65156.25,
+    "G4 Welcome": 65717.5
+   },
+   "planted": {
+    "Hawthorn": 642,
+    "G5 Culler": 679,
+    "Elder": 641,
+    "Aspen": 659,
+    "Strangler Fig": 692,
+    "Linden": 608,
+    "Yew": 654,
+    "G2 Cradle": 683,
+    "Willow": 577,
+    "Rowan": 723,
+    "G4 Welcome": 662,
+    "G3 Harvester": 628,
+    "Oak": 627,
+    "G1 Mourner": 696,
+    "hybrid": 1293,
+    "Alder": 678,
+    "Birch": 723
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "G1 Mourner",
+    "G2 Cradle",
+    "G3 Harvester",
+    "G4 Welcome",
+    "G5 Culler"
+   ]
+  },
+  {
+   "group": "C",
+   "label": "+1 random #1",
+   "size": 12,
+   "drawOdds": 0.22974537037037046,
+   "score": 0.9727068359608242,
+   "scoreVsOriginal": 0.7647888281959874,
+   "perBot": {
+    "network": {
+     "median": 4770,
+     "logMean": 8.484870219437992,
+     "min": 962.5,
+     "max": 15488.75
+    },
+    "farmer": {
+     "median": 19378.75,
+     "logMean": 9.903404585803424,
+     "min": 3260,
+     "max": 148400
+    },
+    "saver": {
+     "median": 3981.25,
+     "logMean": 8.36410534910416,
+     "min": 1250,
+     "max": 18160
+    },
+    "spreader": {
+     "median": 4080,
+     "logMean": 8.37193817387172,
+     "min": 575,
+     "max": 78678.75
+    }
+   },
+   "peak": 148400,
+   "capHits": 0,
+   "runaways": 2,
+   "effective": 3.124363756510735,
+   "top": "Yew",
+   "topShare": 0.647071699347663,
+   "gain": {
+    "Yew": 1008791.25,
+    "Rowan": 240420,
+    "Hawthorn": 115365,
+    "Oak": 103162.5,
+    "hybrid": 71293.75,
+    "Strangler Fig": 19977.5
+   },
+   "planted": {
+    "Yew": 876,
+    "C3194": 907,
+    "Birch": 945,
+    "Rowan": 877,
+    "Elder": 918,
+    "Aspen": 809,
+    "Willow": 888,
+    "Linden": 949,
+    "Hawthorn": 887,
+    "Strangler Fig": 929,
+    "Oak": 898,
+    "hybrid": 1515,
+    "Alder": 927
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "C3194"
+   ],
+   "texts": [
+    "every 2 | self reaches age 4 | range 1 cross | trees | tags broadleaf | all | activate"
+   ]
+  },
+  {
+   "group": "C",
+   "label": "+1 random #2",
+   "size": 12,
+   "drawOdds": 0.22974537037037046,
+   "score": 0.7603583754920222,
+   "scoreVsOriginal": 0.5978302706458709,
+   "perBot": {
+    "network": {
+     "median": 4226.25,
+     "logMean": 8.286838116774982,
+     "min": 962.5,
+     "max": 11051.25
+    },
+    "farmer": {
+     "median": 11835,
+     "logMean": 9.398917567834427,
+     "min": 3295,
+     "max": 139856.25
+    },
+    "saver": {
+     "median": 4487.5,
+     "logMean": 8.430356426047284,
+     "min": 1250,
+     "max": 12852.5
+    },
+    "spreader": {
+     "median": 2950.625,
+     "logMean": 8.023034742225324,
+     "min": 575,
+     "max": 19611.25
+    }
+   },
+   "peak": 139856.25,
+   "capHits": 0,
+   "runaways": 1,
+   "effective": 2.885861173705579,
+   "top": "Yew",
+   "topShare": 0.6847749994814462,
+   "gain": {
+    "Yew": 660273.75,
+    "Rowan": 134115,
+    "Hawthorn": 48368.75,
+    "Oak": 39517.5,
+    "hybrid": 69835,
+    "Strangler Fig": 12110
+   },
+   "planted": {
+    "Yew": 878,
+    "C4427": 848,
+    "Birch": 860,
+    "Rowan": 874,
+    "Elder": 855,
+    "Aspen": 772,
+    "Willow": 835,
+    "Linden": 965,
+    "Hawthorn": 855,
+    "Strangler Fig": 876,
+    "hybrid": 1403,
+    "Oak": 882,
+    "Alder": 863
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "C4427"
+   ],
+   "texts": [
+    "every 3 | self reaches age 2 | range 1 cross | trees | tags broadleaf | all | change remove"
+   ]
+  },
+  {
+   "group": "C",
+   "label": "+1 random #3",
+   "size": 12,
+   "drawOdds": 0.22974537037037046,
+   "score": 1.4518153076392561,
+   "scoreVsOriginal": 1.1414869175764097,
+   "perBot": {
+    "network": {
+     "median": 8211.25,
+     "logMean": 8.92648090306981,
+     "min": 1182.5,
+     "max": 49737.5
+    },
+    "farmer": {
+     "median": 20098.75,
+     "logMean": 10.074373717525264,
+     "min": 3605,
+     "max": 260973.75
+    },
+    "saver": {
+     "median": 7955.625,
+     "logMean": 8.844120965864112,
+     "min": 1250,
+     "max": 21810
+    },
+    "spreader": {
+     "median": 6774.375,
+     "logMean": 8.881291745869076,
+     "min": 815,
+     "max": 93825
+    }
+   },
+   "peak": 260973.75,
+   "capHits": 0,
+   "runaways": 4,
+   "effective": 4.063660944361445,
+   "top": "Yew",
+   "topShare": 0.4662005827485733,
+   "gain": {
+    "C557": 646880,
+    "Yew": 1014003.75,
+    "Rowan": 180205,
+    "Hawthorn": 118797.5,
+    "Oak": 99995,
+    "hybrid": 96653.75,
+    "Strangler Fig": 18502.5
+   },
+   "planted": {
+    "Yew": 870,
+    "C557": 900,
+    "Birch": 908,
+    "Rowan": 858,
+    "Elder": 916,
+    "Aspen": 828,
+    "Willow": 900,
+    "Linden": 920,
+    "Hawthorn": 869,
+    "Strangler Fig": 883,
+    "Oak": 885,
+    "hybrid": 1677,
+    "Alder": 895
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "C557"
+   ],
+   "texts": [
+    "every 1 | — | roots | trees | tags broadleaf | all | add 20"
+   ]
+  },
+  {
+   "group": "C",
+   "label": "+1 random #4",
+   "size": 12,
+   "drawOdds": 0.22974537037037046,
+   "score": 0.9260495359132987,
+   "scoreVsOriginal": 0.728104618204918,
+   "perBot": {
+    "network": {
+     "median": 3669.375,
+     "logMean": 8.253770355807204,
+     "min": 962.5,
+     "max": 14686.25
+    },
+    "farmer": {
+     "median": 17461.875,
+     "logMean": 9.842983331108469,
+     "min": 2717.5,
+     "max": 136290
+    },
+    "saver": {
+     "median": 3405,
+     "logMean": 8.268144978079784,
+     "min": 1250,
+     "max": 14360
+    },
+    "spreader": {
+     "median": 4657.5,
+     "logMean": 8.56279962342657,
+     "min": 575,
+     "max": 78016.25
+    }
+   },
+   "peak": 136290,
+   "capHits": 0,
+   "runaways": 1,
+   "effective": 3.0238839738136587,
+   "top": "Yew",
+   "topShare": 0.6646193728325805,
+   "gain": {
+    "Yew": 946035,
+    "Rowan": 213370,
+    "Hawthorn": 84355,
+    "hybrid": 57896.25,
+    "Oak": 97725,
+    "Strangler Fig": 24042.5
+   },
+   "planted": {
+    "Yew": 854,
+    "C13162": 921,
+    "Birch": 907,
+    "Rowan": 883,
+    "Elder": 935,
+    "Aspen": 794,
+    "Willow": 919,
+    "Linden": 927,
+    "hybrid": 1381,
+    "Hawthorn": 897,
+    "Alder": 924,
+    "Oak": 923,
+    "Strangler Fig": 908
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "C13162"
+   ],
+   "texts": [
+    "on activate | — | range 1 cross | trees | tags flowering | all | activate"
+   ]
+  },
+  {
+   "group": "C",
+   "label": "+1 random #5",
+   "size": 12,
+   "drawOdds": 0.22974537037037046,
+   "score": 1.2252839846895818,
+   "scoreVsOriginal": 0.9633771124188918,
+   "perBot": {
+    "network": {
+     "median": 4561.875,
+     "logMean": 8.477731163361174,
+     "min": 962.5,
+     "max": 23796.25
+    },
+    "farmer": {
+     "median": 26727.5,
+     "logMean": 10.408395566334454,
+     "min": 3325,
+     "max": 658260
+    },
+    "saver": {
+     "median": 5512.5,
+     "logMean": 8.568338300136766,
+     "min": 1250,
+     "max": 32972.5
+    },
+    "spreader": {
+     "median": 3841.875,
+     "logMean": 8.593234029093367,
+     "min": 1175,
+     "max": 89910
+    }
+   },
+   "peak": 658260,
+   "capHits": 0,
+   "runaways": 0,
+   "effective": 3.070328881973329,
+   "top": "Yew",
+   "topShare": 0.6876159862733305,
+   "gain": {
+    "Yew": 2168043.75,
+    "C5576": 98703.75,
+    "Rowan": 261940,
+    "Hawthorn": 284325,
+    "Oak": 220402.5,
+    "hybrid": 87411.25,
+    "Strangler Fig": 32160
+   },
+   "planted": {
+    "Yew": 912,
+    "C5576": 903,
+    "Birch": 931,
+    "Rowan": 922,
+    "Elder": 936,
+    "Aspen": 879,
+    "Willow": 904,
+    "Linden": 947,
+    "Hawthorn": 946,
+    "Strangler Fig": 869,
+    "Oak": 914,
+    "hybrid": 1667,
+    "Alder": 908
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "C5576"
+   ],
+   "texts": [
+    "every 4 | — | range 1 | trees | tags broadleaf | pick 1 by random | add 15"
+   ]
+  },
+  {
+   "group": "C",
+   "label": "+1 random #6",
+   "size": 12,
+   "drawOdds": 0.22974537037037046,
+   "score": 0.5147144280450974,
+   "scoreVsOriginal": 0.4046932022342979,
+   "perBot": {
+    "network": {
+     "median": 3171.875,
+     "logMean": 8.062847784049833,
+     "min": 475,
+     "max": 12990
+    },
+    "farmer": {
+     "median": 5264.375,
+     "logMean": 8.703581333536698,
+     "min": 1485,
+     "max": 42661.25
+    },
+    "saver": {
+     "median": 3070,
+     "logMean": 8.140815447960147,
+     "min": 1065,
+     "max": 11851.25
+    },
+    "spreader": {
+     "median": 2080,
+     "logMean": 7.671191764853187,
+     "min": 260,
+     "max": 17928.75
+    }
+   },
+   "peak": 42661.25,
+   "capHits": 0,
+   "runaways": 0,
+   "effective": 3.213161709513589,
+   "top": "Yew",
+   "topShare": 0.6164455583732229,
+   "gain": {
+    "Yew": 364935,
+    "Rowan": 117505,
+    "Hawthorn": 32488.75,
+    "Oak": 29575,
+    "hybrid": 39387.5,
+    "Strangler Fig": 8107.5
+   },
+   "planted": {
+    "Yew": 844,
+    "C2210": 801,
+    "Birch": 881,
+    "Rowan": 828,
+    "Elder": 847,
+    "Aspen": 741,
+    "Willow": 860,
+    "Linden": 858,
+    "Hawthorn": 850,
+    "Strangler Fig": 861,
+    "hybrid": 1047,
+    "Oak": 893,
+    "Alder": 815
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "C2210"
+   ],
+   "texts": [
+    "every 2 | — | range 2 cross | trees | — | all | change remove"
+   ]
+  },
+  {
+   "group": "C",
+   "label": "+1 random #7",
+   "size": 12,
+   "drawOdds": 0.22974537037037046,
+   "score": 1.0599413049784732,
+   "scoreVsOriginal": 0.833376757129792,
+   "perBot": {
+    "network": {
+     "median": 5248.125,
+     "logMean": 8.513011180232857,
+     "min": 962.5,
+     "max": 18206.25
+    },
+    "farmer": {
+     "median": 14800.625,
+     "logMean": 9.854114599746417,
+     "min": 2916.25,
+     "max": 171386.25
+    },
+    "saver": {
+     "median": 4798.125,
+     "logMean": 8.479257935011233,
+     "min": 1250,
+     "max": 16050
+    },
+    "spreader": {
+     "median": 4748.75,
+     "logMean": 8.621478914187405,
+     "min": 575,
+     "max": 89865
+    }
+   },
+   "peak": 171386.25,
+   "capHits": 0,
+   "runaways": 2,
+   "effective": 3.305165629281308,
+   "top": "Yew",
+   "topShare": 0.6586337877702112,
+   "gain": {
+    "C4141": 52601.25,
+    "Yew": 1123601.25,
+    "Rowan": 195135,
+    "Hawthorn": 118377.5,
+    "Oak": 113772.5,
+    "hybrid": 81387.5,
+    "Strangler Fig": 21082.5
+   },
+   "planted": {
+    "Yew": 885,
+    "C4141": 895,
+    "Birch": 920,
+    "Rowan": 886,
+    "Elder": 925,
+    "Aspen": 830,
+    "Willow": 899,
+    "Linden": 929,
+    "Hawthorn": 888,
+    "Strangler Fig": 889,
+    "Oak": 896,
+    "hybrid": 1523,
+    "Alder": 904
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "C4141"
+   ],
+   "texts": [
+    "every 3 | — | range 2 diagonal | trees | — | all | add 5"
+   ]
+  },
+  {
+   "group": "C",
+   "label": "+1 random #8",
+   "size": 12,
+   "drawOdds": 0.22974537037037046,
+   "score": 0.9997550743377306,
+   "scoreVsOriginal": 0.7860554521861505,
+   "perBot": {
+    "network": {
+     "median": 4217.5,
+     "logMean": 8.407150756357568,
+     "min": 962.5,
+     "max": 23925
+    },
+    "farmer": {
+     "median": 14908.125,
+     "logMean": 9.86825139014085,
+     "min": 2717.5,
+     "max": 182825
+    },
+    "saver": {
+     "median": 4387.5,
+     "logMean": 8.40601721349723,
+     "min": 915,
+     "max": 22953.75
+    },
+    "spreader": {
+     "median": 4616.875,
+     "logMean": 8.552609310820289,
+     "min": 575,
+     "max": 66070
+    }
+   },
+   "peak": 182825,
+   "capHits": 0,
+   "runaways": 2,
+   "effective": 3.062441295267659,
+   "top": "Yew",
+   "topShare": 0.6685502868898494,
+   "gain": {
+    "Yew": 1086228.75,
+    "Rowan": 191885,
+    "Hawthorn": 115925,
+    "Oak": 114537.5,
+    "hybrid": 95201.25,
+    "Strangler Fig": 20975
+   },
+   "planted": {
+    "Yew": 878,
+    "C12088": 902,
+    "Birch": 897,
+    "Rowan": 886,
+    "Elder": 900,
+    "Aspen": 818,
+    "Willow": 903,
+    "Linden": 917,
+    "hybrid": 1466,
+    "Hawthorn": 870,
+    "Oak": 889,
+    "Alder": 908,
+    "Strangler Fig": 913
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "C12088"
+   ],
+   "texts": [
+    "on remove | self reaches age 2 | range 2 | trees | tags conifer | all | activate"
+   ]
+  },
+  {
+   "group": "C",
+   "label": "+1 random #9",
+   "size": 12,
+   "drawOdds": 0.22974537037037046,
+   "score": 1.1119195418017915,
+   "scoreVsOriginal": 0.8742445431493406,
+   "perBot": {
+    "network": {
+     "median": 5930,
+     "logMean": 8.608612625301005,
+     "min": 962.5,
+     "max": 17377.5
+    },
+    "farmer": {
+     "median": 16251.25,
+     "logMean": 9.853177659146493,
+     "min": 2997.5,
+     "max": 186793.75
+    },
+    "saver": {
+     "median": 5533.125,
+     "logMean": 8.526880384063412,
+     "min": 1250,
+     "max": 11771.25
+    },
+    "spreader": {
+     "median": 5688.75,
+     "logMean": 8.670689179814405,
+     "min": 575,
+     "max": 91345
+    }
+   },
+   "peak": 186793.75,
+   "capHits": 0,
+   "runaways": 1,
+   "effective": 3.7117354244602407,
+   "top": "Yew",
+   "topShare": 0.611111951291071,
+   "gain": {
+    "Yew": 1010220,
+    "Rowan": 178970,
+    "Hawthorn": 112200,
+    "Oak": 98925,
+    "C1562": 154600,
+    "hybrid": 78850,
+    "Strangler Fig": 19320
+   },
+   "planted": {
+    "Yew": 890,
+    "C1562": 901,
+    "Birch": 906,
+    "Rowan": 865,
+    "Elder": 908,
+    "Aspen": 828,
+    "Willow": 913,
+    "Linden": 936,
+    "Hawthorn": 862,
+    "Strangler Fig": 904,
+    "Oak": 906,
+    "hybrid": 1551,
+    "Alder": 903
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "C1562"
+   ],
+   "texts": [
+    "every 1 | self reaches age 4 | range 2 | trees | tags flowering | all | add 20"
+   ]
+  },
+  {
+   "group": "C",
+   "label": "+1 random #10",
+   "size": 12,
+   "drawOdds": 0.22974537037037046,
+   "score": 1.0847749356266527,
+   "scoreVsOriginal": 0.8529021501681916,
+   "perBot": {
+    "network": {
+     "median": 5596.25,
+     "logMean": 8.530513392539147,
+     "min": 962.5,
+     "max": 16058.75
+    },
+    "farmer": {
+     "median": 14887.5,
+     "logMean": 9.857641874251462,
+     "min": 2838.75,
+     "max": 183131.25
+    },
+    "saver": {
+     "median": 4943.125,
+     "logMean": 8.493965287538014,
+     "min": 1250,
+     "max": 13617.5
+    },
+    "spreader": {
+     "median": 5093.125,
+     "logMean": 8.678378070625714,
+     "min": 665,
+     "max": 90330
+    }
+   },
+   "peak": 183131.25,
+   "capHits": 0,
+   "runaways": 1,
+   "effective": 3.4490717258659425,
+   "top": "Yew",
+   "topShare": 0.6447815000818352,
+   "gain": {
+    "Yew": 1122761.25,
+    "C3427": 95677.5,
+    "Rowan": 193875,
+    "Hawthorn": 117233.75,
+    "Oak": 112520,
+    "hybrid": 78275,
+    "Strangler Fig": 20962.5
+   },
+   "planted": {
+    "Yew": 888,
+    "C3427": 896,
+    "Birch": 921,
+    "Rowan": 883,
+    "Elder": 925,
+    "Aspen": 819,
+    "Willow": 907,
+    "Linden": 931,
+    "Hawthorn": 877,
+    "Strangler Fig": 911,
+    "Oak": 914,
+    "hybrid": 1525,
+    "Alder": 906
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "C3427"
+   ],
+   "texts": [
+    "every 2 | self reaches age 4 | range 2 | snags | — | all | add 5"
+   ]
+  },
+  {
+   "group": "C",
+   "label": "+5 random #1",
+   "size": 16,
+   "drawOdds": 0.176025390625,
+   "score": 1.0613763499589832,
+   "scoreVsOriginal": 0.5389289517642822,
+   "perBot": {
+    "network": {
+     "median": 2508.125,
+     "logMean": 8.135427926837131,
+     "min": 1170,
+     "max": 13616.25
+    },
+    "farmer": {
+     "median": 14463.75,
+     "logMean": 9.557190091750092,
+     "min": 1510,
+     "max": 245958.75
+    },
+    "saver": {
+     "median": 3463.125,
+     "logMean": 8.256090979718964,
+     "min": 575,
+     "max": 32352.5
+    },
+    "spreader": {
+     "median": 2225,
+     "logMean": 7.7755453025747325,
+     "min": 530,
+     "max": 15992.5
+    }
+   },
+   "peak": 245958.75,
+   "capHits": 0,
+   "runaways": 0,
+   "effective": 4.164830254673544,
+   "top": "Yew",
+   "topShare": 0.5188852549685786,
+   "gain": {
+    "Yew": 689553.75,
+    "Rowan": 214270,
+    "Strangler Fig": 9432.5,
+    "C10168": 738.75,
+    "Oak": 78212.5,
+    "Hawthorn": 67058.75,
+    "hybrid": 64537.5,
+    "C3020": 205110
+   },
+   "planted": {
+    "Hawthorn": 642,
+    "C1176": 621,
+    "Elder": 614,
+    "Aspen": 577,
+    "Strangler Fig": 663,
+    "hybrid": 931,
+    "Yew": 601,
+    "Linden": 570,
+    "Willow": 611,
+    "Rowan": 675,
+    "C2462": 593,
+    "C3020": 615,
+    "Oak": 619,
+    "Alder": 678,
+    "C10168": 685,
+    "Birch": 686,
+    "C10111": 674
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "C10111",
+    "C10168",
+    "C3020",
+    "C2462",
+    "C1176"
+   ],
+   "texts": [
+    "on death | self reaches age 2 | range 1 diagonal | trees | — | all | activate",
+    "on death | self reaches age 2 | range 1 diagonal | trees | tags flowering | all | add 15",
+    "every 2 | self reaches age 2 | roots | trees | tags broadleaf | all | add 15",
+    "every 2 | — | roots | cells | — | all | add 1 to soil",
+    "every 1 | self reaches age 2 | roots | trees | tags broadleaf | all | change remove"
+   ]
+  },
+  {
+   "group": "C",
+   "label": "+5 random #2",
+   "size": 16,
+   "drawOdds": 0.176025390625,
+   "score": 0.6337484192952749,
+   "scoreVsOriginal": 0.3217947821300826,
+   "perBot": {
+    "network": {
+     "median": 2207.5,
+     "logMean": 7.684254969106211,
+     "min": 240,
+     "max": 8457.5
+    },
+    "farmer": {
+     "median": 5754.375,
+     "logMean": 8.709337688112658,
+     "min": 1720,
+     "max": 42346.25
+    },
+    "saver": {
+     "median": 2141.875,
+     "logMean": 7.661267839415637,
+     "min": 555,
+     "max": 6352.5
+    },
+    "spreader": {
+     "median": 2353.75,
+     "logMean": 7.606714894160731,
+     "min": 530,
+     "max": 5695
+    }
+   },
+   "peak": 42346.25,
+   "capHits": 0,
+   "runaways": 0,
+   "effective": 4.418067242618107,
+   "top": "Yew",
+   "topShare": 0.4764245065002494,
+   "gain": {
+    "C4360": 2777.5,
+    "Hawthorn": 12646.25,
+    "Strangler Fig": 7297.5,
+    "Yew": 233988.75,
+    "Rowan": 122770,
+    "Oak": 54950,
+    "hybrid": 33100,
+    "C9257": 17650,
+    "C3661": 5955
+   },
+   "planted": {
+    "Hawthorn": 600,
+    "C4360": 591,
+    "Elder": 631,
+    "Aspen": 610,
+    "Strangler Fig": 609,
+    "Linden": 574,
+    "Yew": 620,
+    "C9257": 610,
+    "Willow": 596,
+    "Rowan": 659,
+    "C14315": 623,
+    "C5254": 637,
+    "Oak": 643,
+    "C3661": 654,
+    "hybrid": 858,
+    "Alder": 639,
+    "Birch": 635
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "C3661",
+    "C9257",
+    "C5254",
+    "C14315",
+    "C4360"
+   ],
+   "texts": [
+    "every 2 | self reaches age 4 | roots | trees | tags conifer | all | change remove; add 20",
+    "on planted | self reaches age 4 | roots | trees | tags broadleaf | all | change remove; add 20",
+    "every 3 | self reaches age 4 | range 2 | trees | tags conifer | pick 1 by oldest | change create child to store",
+    "on activate | self reaches age 4 | range 1 | trees | tags flowering | pick 1 by random | activate",
+    "every 3 | self reaches age 2 | range 1 | trees | tags conifer | all | change remove; add read target.age × 10"
+   ]
+  },
+  {
+   "group": "C",
+   "label": "+5 random #3",
+   "size": 16,
+   "drawOdds": 0.176025390625,
+   "score": 0.8134341019746996,
+   "scoreVsOriginal": 0.41303274556992564,
+   "perBot": {
+    "network": {
+     "median": 2676.875,
+     "logMean": 7.898131209737673,
+     "min": 852.5,
+     "max": 5967.5
+    },
+    "farmer": {
+     "median": 7085,
+     "logMean": 9.12746001498377,
+     "min": 2117.5,
+     "max": 168891.25
+    },
+    "saver": {
+     "median": 2803.75,
+     "logMean": 8.025970005905354,
+     "min": 1066.25,
+     "max": 35698.75
+    },
+    "spreader": {
+     "median": 1946.25,
+     "logMean": 7.608465588654711,
+     "min": 530,
+     "max": 14220
+    }
+   },
+   "peak": 168891.25,
+   "capHits": 0,
+   "runaways": 0,
+   "effective": 3.274833932021208,
+   "top": "Yew",
+   "topShare": 0.6579919243285127,
+   "gain": {
+    "C6788": 8763.75,
+    "Hawthorn": 46605,
+    "hybrid": 40535,
+    "Oak": 32200,
+    "Rowan": 127985,
+    "Strangler Fig": 6927.5,
+    "Yew": 558330,
+    "C3642": 27190
+   },
+   "planted": {
+    "Hawthorn": 611,
+    "C6788": 655,
+    "Elder": 647,
+    "Aspen": 600,
+    "C7914": 639,
+    "hybrid": 909,
+    "Oak": 616,
+    "C4792": 614,
+    "Rowan": 695,
+    "Alder": 631,
+    "Birch": 691,
+    "Willow": 619,
+    "Strangler Fig": 621,
+    "C12547": 625,
+    "Yew": 660,
+    "Linden": 610,
+    "C3642": 676
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "C3642",
+    "C7914",
+    "C4792",
+    "C12547",
+    "C6788"
+   ],
+   "texts": [
+    "every 2 | self reaches age 4 | roots | trees | tags broadleaf | all | change remove; add read target.age × 10",
+    "on planted | — | range 2 diagonal | trees | — | all | activate",
+    "every 3 | self reaches age 2 | range 2 diagonal | trees | tags broadleaf | pick 1 by random | activate",
+    "on remove | self reaches age 4 | range 1 cross | trees | tags flowering | all | change remove",
+    "every 4 | self reaches age 4 | range 1 | trees | — | pick 1 by random | add 15"
+   ]
+  },
+  {
+   "group": "C",
+   "label": "+5 random #4",
+   "size": 16,
+   "drawOdds": 0.176025390625,
+   "score": 1.2569892948401982,
+   "scoreVsOriginal": 0.6382542093323743,
+   "perBot": {
+    "network": {
+     "median": 3791.875,
+     "logMean": 8.24330782995461,
+     "min": 1070,
+     "max": 10467.5
+    },
+    "farmer": {
+     "median": 14545.625,
+     "logMean": 9.465328559148618,
+     "min": 2370,
+     "max": 95366.25
+    },
+    "saver": {
+     "median": 5129.375,
+     "logMean": 8.486708630665833,
+     "min": 1115,
+     "max": 74251.25
+    },
+    "spreader": {
+     "median": 3785.625,
+     "logMean": 8.20552089672433,
+     "min": 580,
+     "max": 34802.5
+    }
+   },
+   "peak": 95366.25,
+   "capHits": 0,
+   "runaways": 0,
+   "effective": 4.404066998818076,
+   "top": "Yew",
+   "topShare": 0.45367182798052197,
+   "gain": {
+    "Hawthorn": 34295,
+    "Strangler Fig": 8612.5,
+    "Yew": 518235,
+    "Rowan": 145145,
+    "hybrid": 60212.5,
+    "C2208": 305837.5,
+    "C12320": 4117.5,
+    "C9339": 11720,
+    "Oak": 54137.5
+   },
+   "planted": {
+    "Hawthorn": 655,
+    "C2499": 651,
+    "Elder": 631,
+    "Aspen": 612,
+    "Strangler Fig": 683,
+    "hybrid": 1317,
+    "Yew": 684,
+    "Linden": 605,
+    "C12320": 696,
+    "Birch": 691,
+    "Rowan": 696,
+    "Alder": 665,
+    "C2208": 671,
+    "Willow": 606,
+    "C9339": 625,
+    "Oak": 633,
+    "C12052": 718
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "C12052",
+    "C2208",
+    "C9339",
+    "C12320",
+    "C2499"
+   ],
+   "texts": [
+    "on remove | self reaches age 2 | range 2 | trees | — | all | change create child to store",
+    "every 2 | — | range 2 cross | trees | — | all | add read target.age × 10",
+    "on death | — | range 1 | trees | tags broadleaf | all | change remove; add 20",
+    "on remove | self reaches age 2 | roots | trees | — | pick 1 by random | add 5",
+    "every 2 | self reaches age 2 | range 1 | trees | tags broadleaf | pick 1 by random | activate"
+   ]
+  },
+  {
+   "group": "C",
+   "label": "+5 random #5",
+   "size": 16,
+   "drawOdds": 0.176025390625,
+   "score": 0.9697319775848681,
+   "scoreVsOriginal": 0.49239521701450556,
+   "perBot": {
+    "network": {
+     "median": 3640.625,
+     "logMean": 8.192794156246814,
+     "min": 895,
+     "max": 12065
+    },
+    "farmer": {
+     "median": 9253.75,
+     "logMean": 9.216328433538314,
+     "min": 380,
+     "max": 150423.75
+    },
+    "saver": {
+     "median": 3008.75,
+     "logMean": 8.105013908907262,
+     "min": 697.5,
+     "max": 29436.25
+    },
+    "spreader": {
+     "median": 2043.125,
+     "logMean": 7.848909535520761,
+     "min": 530,
+     "max": 60213.75
+    }
+   },
+   "peak": 150423.75,
+   "capHits": 0,
+   "runaways": 0,
+   "effective": 3.6747471643056104,
+   "top": "Yew",
+   "topShare": 0.6283955134432683,
+   "gain": {
+    "C8592": 3230,
+    "Hawthorn": 60615,
+    "Strangler Fig": 12702.5,
+    "Yew": 684832.5,
+    "Oak": 101920,
+    "Rowan": 121550,
+    "C12959": 10815,
+    "hybrid": 60853.75,
+    "C14230": 33292.5
+   },
+   "planted": {
+    "Hawthorn": 644,
+    "C8592": 615,
+    "Elder": 605,
+    "Aspen": 628,
+    "Strangler Fig": 646,
+    "hybrid": 1198,
+    "Yew": 646,
+    "Linden": 583,
+    "Willow": 642,
+    "Rowan": 670,
+    "C2996": 624,
+    "C12959": 629,
+    "Oak": 620,
+    "C14230": 712,
+    "C16271": 620,
+    "Birch": 706,
+    "Alder": 640
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "C14230",
+    "C16271",
+    "C12959",
+    "C2996",
+    "C8592"
+   ],
+   "texts": [
+    "on activate | self reaches age 2 | roots | trees | tags flowering | pick 1 by random | add 15",
+    "on birth | self reaches age 4 | range 1 diagonal | trees | — | all | activate",
+    "on remove | self reaches age 4 | roots | trees | tags broadleaf | pick 1 by random | add 20",
+    "every 2 | self reaches age 2 | range 2 diagonal | cells | — | all | add 1 to soil",
+    "on planted | self reaches age 2 | range 2 diagonal | trees | tags flowering | all | change remove; add 20"
+   ]
+  },
+  {
+   "group": "C",
+   "label": "+5 random #6",
+   "size": 16,
+   "drawOdds": 0.176025390625,
+   "score": 0.9081185338330691,
+   "scoreVsOriginal": 0.4611101138020326,
+   "perBot": {
+    "network": {
+     "median": 2906.25,
+     "logMean": 8.014221574562107,
+     "min": 435,
+     "max": 10536.25
+    },
+    "farmer": {
+     "median": 6373.75,
+     "logMean": 8.907921696061448,
+     "min": 1080,
+     "max": 59130
+    },
+    "saver": {
+     "median": 3325,
+     "logMean": 8.11980004356041,
+     "min": 910,
+     "max": 21967.5
+    },
+    "spreader": {
+     "median": 2711.875,
+     "logMean": 8.05852348963751,
+     "min": 530,
+     "max": 16228.75
+    }
+   },
+   "peak": 59130,
+   "capHits": 0,
+   "runaways": 0,
+   "effective": 3.9592380233748634,
+   "top": "Yew",
+   "topShare": 0.5660323273316054,
+   "gain": {
+    "Hawthorn": 45352.5,
+    "hybrid": 53383.75,
+    "Oak": 54762.5,
+    "Yew": 407268.75,
+    "C2771": 9663.75,
+    "Rowan": 130260,
+    "C8706": 2296.25,
+    "Strangler Fig": 11252.5,
+    "C10410": 4045,
+    "C9198": 1230
+   },
+   "planted": {
+    "Hawthorn": 607,
+    "C5422": 655,
+    "Elder": 645,
+    "Aspen": 656,
+    "Linden": 602,
+    "hybrid": 1163,
+    "Oak": 621,
+    "C10410": 643,
+    "C9198": 641,
+    "Strangler Fig": 660,
+    "Alder": 658,
+    "Yew": 631,
+    "Birch": 702,
+    "C2771": 638,
+    "C8706": 662,
+    "Rowan": 689,
+    "Willow": 637
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "C10410",
+    "C8706",
+    "C2771",
+    "C9198",
+    "C5422"
+   ],
+   "texts": [
+    "on death | self reaches age 2 | range 2 diagonal | trees | tags broadleaf | pick 1 by random | change remove; add 20",
+    "on planted | self reaches age 4 | range 1 | trees | — | pick 1 by random | add 5",
+    "every 2 | self reaches age 2 | range 2 | trees | tags conifer | all | add 5",
+    "on planted | self reaches age 4 | range 2 diagonal | trees | tags conifer | pick 1 by random | change remove; add 20",
+    "every 3 | self reaches age 4 | range 2 diagonal | trees | tags conifer | all | change create child to store"
+   ]
+  },
+  {
+   "group": "C",
+   "label": "+5 random #7",
+   "size": 16,
+   "drawOdds": 0.176025390625,
+   "score": 1.1588054290982313,
+   "scoreVsOriginal": 0.5883999537268785,
+   "perBot": {
+    "network": {
+     "median": 4060.625,
+     "logMean": 8.351232959549147,
+     "min": 965,
+     "max": 20777.5
+    },
+    "farmer": {
+     "median": 8170,
+     "logMean": 9.196515127796703,
+     "min": 1462.5,
+     "max": 188017.5
+    },
+    "saver": {
+     "median": 4330,
+     "logMean": 8.392993268682485,
+     "min": 1175,
+     "max": 26471.25
+    },
+    "spreader": {
+     "median": 3056.875,
+     "logMean": 8.134805595944231,
+     "min": 550,
+     "max": 75957.5
+    }
+   },
+   "peak": 188017.5,
+   "capHits": 0,
+   "runaways": 0,
+   "effective": 4.810072419510061,
+   "top": "C5466",
+   "topShare": 0.36090428886159454,
+   "gain": {
+    "Hawthorn": 18962.5,
+    "Yew": 383700,
+    "Rowan": 125925,
+    "C5466": 397047.5,
+    "hybrid": 53818.75,
+    "Strangler Fig": 10692.5,
+    "C3809": 62652.5,
+    "Oak": 37395,
+    "C4204": 8295,
+    "C12453": 1657.5
+   },
+   "planted": {
+    "Hawthorn": 645,
+    "C14800": 634,
+    "Elder": 590,
+    "Aspen": 598,
+    "Strangler Fig": 650,
+    "hybrid": 1021,
+    "Yew": 640,
+    "Linden": 600,
+    "C5466": 637,
+    "Birch": 718,
+    "Rowan": 675,
+    "Alder": 651,
+    "C4204": 595,
+    "Oak": 619,
+    "C12453": 666,
+    "C3809": 694,
+    "Willow": 574
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "C3809",
+    "C12453",
+    "C4204",
+    "C5466",
+    "C14800"
+   ],
+   "texts": [
+    "every 3 | — | range 1 cross | trees | tags broadleaf | all | add read target.age × 10",
+    "on remove | self reaches age 4 | range 1 | trees | tags flowering | all | add 10",
+    "every 3 | — | range 2 diagonal | trees | tags flowering | all | add 20",
+    "every 3 | self reaches age 4 | roots | trees | — | all | add read target.age × 10",
+    "on activate | self reaches age 4 | roots | trees | tags broadleaf | all | change remove"
+   ]
+  },
+  {
+   "group": "C",
+   "label": "+5 random #8",
+   "size": 16,
+   "drawOdds": 0.176025390625,
+   "score": 2.051614026818819,
+   "scoreVsOriginal": 1.0417362295109482,
+   "perBot": {
+    "network": {
+     "median": 6436.875,
+     "logMean": 8.695323072161099,
+     "min": 95,
+     "max": 63131.25
+    },
+    "farmer": {
+     "median": 21401.25,
+     "logMean": 10.406284825151939,
+     "min": 1660,
+     "max": 956306.25
+    },
+    "saver": {
+     "median": 5962.5,
+     "logMean": 8.705344430568001,
+     "min": 1210,
+     "max": 31388.75
+    },
+    "spreader": {
+     "median": 4917.5,
+     "logMean": 8.553543190164339,
+     "min": 690,
+     "max": 69641.25
+    }
+   },
+   "peak": 956306.25,
+   "capHits": 0,
+   "runaways": 3,
+   "effective": 5.433896883980346,
+   "top": "C4583",
+   "topShare": 0.3568727807585937,
+   "gain": {
+    "C4583": 1390867.5,
+    "Hawthorn": 80973.75,
+    "Strangler Fig": 16760,
+    "Yew": 1138410,
+    "Rowan": 136415,
+    "hybrid": 147890,
+    "C13542": 199440,
+    "C14300": 5600,
+    "Oak": 175387.5,
+    "C4212": 28755,
+    "C9232": 576877.5
+   },
+   "planted": {
+    "Hawthorn": 671,
+    "C4583": 653,
+    "Elder": 594,
+    "Aspen": 645,
+    "Strangler Fig": 667,
+    "hybrid": 1736,
+    "Yew": 627,
+    "Linden": 620,
+    "C14300": 635,
+    "Birch": 754,
+    "Rowan": 660,
+    "Alder": 648,
+    "C13542": 667,
+    "Willow": 596,
+    "Oak": 664,
+    "C9232": 637,
+    "C4212": 696
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "C4212",
+    "C13542",
+    "C9232",
+    "C14300",
+    "C4583"
+   ],
+   "texts": [
+    "every 3 | — | range 2 diagonal | trees | tags flowering | pick 1 by random | add 10",
+    "on activate | — | roots | trees | — | all | add 5",
+    "on planted | self reaches age 4 | roots | trees | — | all | add 15",
+    "on activate | self reaches age 4 | range 1 | trees | tags flowering | all | add 5",
+    "every 3 | self reaches age 2 | range 2 | trees | — | all | add read target.age × 10"
+   ]
+  },
+  {
+   "group": "C",
+   "label": "+5 random #9",
+   "size": 16,
+   "drawOdds": 0.176025390625,
+   "score": 1.0646880096035207,
+   "scoreVsOriginal": 0.5406104940945777,
+   "perBot": {
+    "network": {
+     "median": 2884.375,
+     "logMean": 8.029137784250118,
+     "min": 925,
+     "max": 8290
+    },
+    "farmer": {
+     "median": 10763.125,
+     "logMean": 9.41126555433397,
+     "min": 1052.5,
+     "max": 106641.25
+    },
+    "saver": {
+     "median": 3817.5,
+     "logMean": 8.225919617808378,
+     "min": 910,
+     "max": 16608.75
+    },
+    "spreader": {
+     "median": 2788.125,
+     "logMean": 8.070392537614504,
+     "min": 660,
+     "max": 32618.75
+    }
+   },
+   "peak": 106641.25,
+   "capHits": 0,
+   "runaways": 0,
+   "effective": 4.05023796955231,
+   "top": "Yew",
+   "topShare": 0.560987724482837,
+   "gain": {
+    "Hawthorn": 56930,
+    "hybrid": 50823.75,
+    "Oak": 91487.5,
+    "C1520": 140182.5,
+    "Strangler Fig": 15200,
+    "Yew": 616946.25,
+    "Rowan": 128180
+   },
+   "planted": {
+    "Hawthorn": 659,
+    "C14704": 673,
+    "Elder": 608,
+    "Aspen": 630,
+    "hybrid": 1583,
+    "C1520": 672,
+    "Oak": 613,
+    "C11226": 682,
+    "Linden": 639,
+    "Alder": 660,
+    "Willow": 637,
+    "C3297": 708,
+    "Strangler Fig": 660,
+    "Yew": 654,
+    "Birch": 708,
+    "Rowan": 660,
+    "C12296": 642
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "C3297",
+    "C11226",
+    "C12296",
+    "C1520",
+    "C14704"
+   ],
+   "texts": [
+    "every 2 | self reaches age 4 | range 1 diagonal | trees | tags broadleaf | pick 1 by oldest | change create child to store",
+    "on remove | — | range 1 | trees | tags flowering | all | change remove",
+    "on remove | self reaches age 2 | range 2 diagonal | trees | tags flowering | pick 1 by random | activate",
+    "every 1 | self reaches age 4 | range 2 | trees | tags broadleaf | all | add 10",
+    "on activate | self reaches age 4 | range 2 diagonal | trees | — | pick 1 by oldest | change create child to store"
+   ]
+  },
+  {
+   "group": "C",
+   "label": "+5 random #10",
+   "size": 16,
+   "drawOdds": 0.176025390625,
+   "score": 0.8533999483399121,
+   "scoreVsOriginal": 0.43332597302765885,
+   "perBot": {
+    "network": {
+     "median": 3190.625,
+     "logMean": 8.130151688983437,
+     "min": 520,
+     "max": 34557.5
+    },
+    "farmer": {
+     "median": 7310.625,
+     "logMean": 8.843755783802724,
+     "min": 1382.5,
+     "max": 37755
+    },
+    "saver": {
+     "median": 3670,
+     "logMean": 8.120543086280907,
+     "min": 545,
+     "max": 16236.25
+    },
+    "spreader": {
+     "median": 2357.5,
+     "logMean": 7.757429829831443,
+     "min": 680,
+     "max": 8227.5
+    }
+   },
+   "peak": 37755,
+   "capHits": 0,
+   "runaways": 1,
+   "effective": 5.601845521292282,
+   "top": "Yew",
+   "topShare": 0.43137458099333975,
+   "gain": {
+    "Hawthorn": 15440,
+    "Strangler Fig": 14230,
+    "Yew": 270570,
+    "Rowan": 124790,
+    "C13194": 10692.5,
+    "hybrid": 89367.5,
+    "C14877": 12325,
+    "Oak": 47680,
+    "C3539": 26817.5,
+    "C11485": 9060,
+    "C9226": 6255
+   },
+   "planted": {
+    "Hawthorn": 628,
+    "C14877": 613,
+    "Elder": 640,
+    "Aspen": 585,
+    "Strangler Fig": 632,
+    "hybrid": 1254,
+    "Yew": 616,
+    "Linden": 592,
+    "C3539": 601,
+    "Birch": 672,
+    "Rowan": 683,
+    "C13194": 597,
+    "Alder": 650,
+    "Willow": 609,
+    "C11485": 640,
+    "Oak": 600,
+    "C9226": 645
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "C9226",
+    "C11485",
+    "C13194",
+    "C3539",
+    "C14877"
+   ],
+   "texts": [
+    "on planted | self reaches age 4 | range 2 diagonal | snags | — | all | change remove; add 20",
+    "on remove | — | range 2 | trees | tags conifer | pick 1 by random | change remove; add read target.age × 10",
+    "on activate | — | range 1 diagonal | trees | — | all | change remove; add read target.age × 10",
+    "every 2 | self reaches age 4 | range 2 diagonal | trees | — | pick 1 by random | add read target.age × 10",
+    "on birth | — | range 1 | trees | tags broadleaf | all | add 10"
+   ]
+  },
+  {
+   "group": "D",
+   "label": "original + greedy 1",
+   "size": 12,
+   "drawOdds": 0.22974537037037046,
+   "score": 1.5871247643767117,
+   "scoreVsOriginal": 1.247873710632979,
+   "perBot": {
+    "network": {
+     "median": 6902.5,
+     "logMean": 8.91600943563399,
+     "min": 965,
+     "max": 57427.5
+    },
+    "farmer": {
+     "median": 22926.25,
+     "logMean": 10.39271164986989,
+     "min": 3237.5,
+     "max": 461121.25
+    },
+    "saver": {
+     "median": 7033.75,
+     "logMean": 8.791816661315325,
+     "min": 1250,
+     "max": 32635
+    },
+    "spreader": {
+     "median": 6179.375,
+     "logMean": 8.982166966437044,
+     "min": 577.5,
+     "max": 163280
+    }
+   },
+   "peak": 461121.25,
+   "capHits": 0,
+   "runaways": 4,
+   "effective": 2.933589286401978,
+   "top": "Yew",
+   "topShare": 0.6800811650422928,
+   "gain": {
+    "Yew": 2535063.75,
+    "Rowan": 407875,
+    "Hawthorn": 345325,
+    "Oak": 283377.5,
+    "hybrid": 119156.25,
+    "Strangler Fig": 36792.5
+   },
+   "planted": {
+    "Yew": 869,
+    "C4310": 915,
+    "Birch": 912,
+    "Rowan": 867,
+    "Elder": 925,
+    "Aspen": 822,
+    "Willow": 881,
+    "Linden": 922,
+    "Hawthorn": 888,
+    "Strangler Fig": 894,
+    "Oak": 886,
+    "hybrid": 1678,
+    "Alder": 896
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "C4310"
+   ],
+   "path": [
+    {
+     "add": "C4310",
+     "text": "every 3 | — | roots | cells | — | all | add 1 to soil",
+     "single": 1.7389917676329767,
+     "score": 1.7389917676329767
+    }
+   ]
+  },
+  {
+   "group": "D",
+   "label": "original + greedy 2",
+   "size": 13,
+   "drawOdds": 0.21347291761492937,
+   "score": 3.330442398919944,
+   "scoreVsOriginal": 2.0124483708225878,
+   "perBot": {
+    "network": {
+     "median": 9673.125,
+     "logMean": 9.09067704275912,
+     "min": 2137.5,
+     "max": 115068.75
+    },
+    "farmer": {
+     "median": 90391.875,
+     "logMean": 11.243033127186656,
+     "min": 790,
+     "max": 2860193.75
+    },
+    "saver": {
+     "median": 7274.375,
+     "logMean": 8.995917861267607,
+     "min": 2575,
+     "max": 26940
+    },
+    "spreader": {
+     "median": 12761.25,
+     "logMean": 9.664720699275199,
+     "min": 3942.5,
+     "max": 108156.25
+    }
+   },
+   "peak": 2860193.75,
+   "capHits": 0,
+   "runaways": 3,
+   "effective": 3.308805758238374,
+   "top": "Yew",
+   "topShare": 0.6540229791958589,
+   "gain": {
+    "Yew": 6560737.5,
+    "C10280": 688870,
+    "Hawthorn": 848208.75,
+    "Oak": 1006290,
+    "Strangler Fig": 100905,
+    "hybrid": 182450,
+    "Rowan": 643895
+   },
+   "planted": {
+    "Alder": 818,
+    "C10280": 821,
+    "Yew": 896,
+    "Birch": 901,
+    "Aspen": 792,
+    "Willow": 843,
+    "Elder": 866,
+    "Linden": 892,
+    "Hawthorn": 817,
+    "Oak": 834,
+    "hybrid": 1728,
+    "Strangler Fig": 824,
+    "Rowan": 878,
+    "C4310": 854
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "C4310",
+    "C10280"
+   ],
+   "path": [
+    {
+     "add": "C4310",
+     "text": "every 3 | — | roots | cells | — | all | add 1 to soil",
+     "single": 1.7389917676329767,
+     "score": 1.7389917676329767
+    },
+    {
+     "add": "C10280",
+     "text": "on death | self reaches age 2 | range 2 | snags | — | all | change remove; add 20",
+     "single": 1.632296877795131,
+     "score": 3.2207365807771406
+    }
+   ]
+  },
+  {
+   "group": "D",
+   "label": "original + greedy 3",
+   "size": 14,
+   "drawOdds": 0.19934402332361512,
+   "score": 3.7567575249605354,
+   "scoreVsOriginal": 2.6001899808653963,
+   "perBot": {
+    "network": {
+     "median": 11718.75,
+     "logMean": 9.379178198402284,
+     "min": 2035,
+     "max": 54957.5
+    },
+    "farmer": {
+     "median": 116015.625,
+     "logMean": 11.73715886142355,
+     "min": 4900,
+     "max": 2459207.5
+    },
+    "saver": {
+     "median": 9097.5,
+     "logMean": 9.25909663406922,
+     "min": 3272.5,
+     "max": 75261.25
+    },
+    "spreader": {
+     "median": 13872.5,
+     "logMean": 9.643844781352488,
+     "min": 1490,
+     "max": 241193.75
+    }
+   },
+   "peak": 2459207.5,
+   "capHits": 0,
+   "runaways": 0,
+   "effective": 4.181874252436634,
+   "top": "Yew",
+   "topShare": 0.4824076788754737,
+   "gain": {
+    "Hawthorn": 817390,
+    "Strangler Fig": 146152.5,
+    "C93": 4137990,
+    "Oak": 908235,
+    "Rowan": 605320,
+    "C10280": 829905,
+    "hybrid": 163920,
+    "Yew": 7091677.5
+   },
+   "planted": {
+    "Alder": 758,
+    "C93": 824,
+    "Birch": 858,
+    "Aspen": 778,
+    "Willow": 764,
+    "Hawthorn": 855,
+    "Strangler Fig": 763,
+    "Linden": 817,
+    "Rowan": 820,
+    "C10280": 821,
+    "C4310": 764,
+    "Oak": 776,
+    "Elder": 828,
+    "hybrid": 1327,
+    "Yew": 807
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "C4310",
+    "C10280",
+    "C93"
+   ],
+   "path": [
+    {
+     "add": "C4310",
+     "text": "every 3 | — | roots | cells | — | all | add 1 to soil",
+     "single": 1.7389917676329767,
+     "score": 1.7389917676329767
+    },
+    {
+     "add": "C10280",
+     "text": "on death | self reaches age 2 | range 2 | snags | — | all | change remove; add 20",
+     "single": 1.632296877795131,
+     "score": 3.2207365807771406
+    },
+    {
+     "add": "C93",
+     "text": "every 1 | — | range 1 cross | trees | — | all | add read target.age × 10",
+     "single": 1.4367326103747566,
+     "score": 4.624499264099043
+    }
+   ]
+  },
+  {
+   "group": "D",
+   "label": "original + greedy 4",
+   "size": 15,
+   "drawOdds": 0.1869629629629629,
+   "score": 4.466481787667806,
+   "scoreVsOriginal": 2.37422627150139,
+   "perBot": {
+    "network": {
+     "median": 7540.625,
+     "logMean": 9.138704668864234,
+     "min": 710,
+     "max": 289080
+    },
+    "farmer": {
+     "median": 144136.25,
+     "logMean": 11.705826529902026,
+     "min": 3498.75,
+     "max": 4461363.75
+    },
+    "saver": {
+     "median": 7290.625,
+     "logMean": 8.760090355467048,
+     "min": 610,
+     "max": 40187.5
+    },
+    "spreader": {
+     "median": 24273.75,
+     "logMean": 10.051005289280507,
+     "min": 1660,
+     "max": 773442.5
+    }
+   },
+   "peak": 4461363.75,
+   "capHits": 0,
+   "runaways": 2,
+   "effective": 3.896833678269906,
+   "top": "Yew",
+   "topShare": 0.4980788235118226,
+   "gain": {
+    "Strangler Fig": 164512.5,
+    "Rowan": 543565,
+    "Hawthorn": 751998.75,
+    "C93": 5196005,
+    "C10280": 677090,
+    "Oak": 1447447.5,
+    "Yew": 8869998.75,
+    "hybrid": 157806.25
+   },
+   "planted": {
+    "Elder": 729,
+    "C10467": 693,
+    "Aspen": 696,
+    "Willow": 680,
+    "hybrid": 1518,
+    "Strangler Fig": 678,
+    "Linden": 674,
+    "C93": 736,
+    "Birch": 795,
+    "Rowan": 816,
+    "Hawthorn": 751,
+    "C10280": 714,
+    "Alder": 740,
+    "Oak": 753,
+    "C4310": 743,
+    "Yew": 679
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "C4310",
+    "C10280",
+    "C93",
+    "C10467"
+   ],
+   "path": [
+    {
+     "add": "C4310",
+     "text": "every 3 | — | roots | cells | — | all | add 1 to soil",
+     "single": 1.7389917676329767,
+     "score": 1.7389917676329767
+    },
+    {
+     "add": "C10280",
+     "text": "on death | self reaches age 2 | range 2 | snags | — | all | change remove; add 20",
+     "single": 1.632296877795131,
+     "score": 3.2207365807771406
+    },
+    {
+     "add": "C93",
+     "text": "every 1 | — | range 1 cross | trees | — | all | add read target.age × 10",
+     "single": 1.4367326103747566,
+     "score": 4.624499264099043
+    },
+    {
+     "add": "C10467",
+     "text": "on death | self reaches age 2 | roots | trees | — | all | activate",
+     "single": 1.2498970285799598,
+     "score": 5.067869490146127
+    }
+   ]
+  },
+  {
+   "group": "D",
+   "label": "original + greedy 5",
+   "size": 16,
+   "drawOdds": 0.176025390625,
+   "score": 5.504147741198306,
+   "scoreVsOriginal": 2.7948093742944042,
+   "perBot": {
+    "network": {
+     "median": 10057.5,
+     "logMean": 9.181011880324352,
+     "min": 1635,
+     "max": 108458.75
+    },
+    "farmer": {
+     "median": 343524.375,
+     "logMean": 12.700181235394494,
+     "min": 4323.75,
+     "max": 8687997.5
+    },
+    "saver": {
+     "median": 11991.875,
+     "logMean": 9.340687806901299,
+     "min": 2885,
+     "max": 61105
+    },
+    "spreader": {
+     "median": 6778.125,
+     "logMean": 9.086115112469132,
+     "min": 632.5,
+     "max": 187361.25
+    }
+   },
+   "peak": 8687997.5,
+   "capHits": 0,
+   "runaways": 4,
+   "effective": 3.98525193481965,
+   "top": "Yew",
+   "topShare": 0.47342316756835234,
+   "gain": {
+    "Hawthorn": 1578127.5,
+    "Strangler Fig": 341745,
+    "hybrid": 251540,
+    "Yew": 16018713.75,
+    "Rowan": 957900,
+    "C93": 10343665,
+    "Oak": 3131995,
+    "C10280": 1212245
+   },
+   "planted": {
+    "Hawthorn": 655,
+    "C9663": 688,
+    "Elder": 662,
+    "Aspen": 656,
+    "Strangler Fig": 696,
+    "Yew": 706,
+    "hybrid": 1853,
+    "Rowan": 721,
+    "C10467": 671,
+    "C93": 650,
+    "Birch": 706,
+    "Alder": 697,
+    "Oak": 682,
+    "Linden": 667,
+    "Willow": 602,
+    "C10280": 707,
+    "C4310": 708
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "C4310",
+    "C10280",
+    "C93",
+    "C10467",
+    "C9663"
+   ],
+   "path": [
+    {
+     "add": "C4310",
+     "text": "every 3 | — | roots | cells | — | all | add 1 to soil",
+     "single": 1.7389917676329767,
+     "score": 1.7389917676329767
+    },
+    {
+     "add": "C10280",
+     "text": "on death | self reaches age 2 | range 2 | snags | — | all | change remove; add 20",
+     "single": 1.632296877795131,
+     "score": 3.2207365807771406
+    },
+    {
+     "add": "C93",
+     "text": "every 1 | — | range 1 cross | trees | — | all | add read target.age × 10",
+     "single": 1.4367326103747566,
+     "score": 4.624499264099043
+    },
+    {
+     "add": "C10467",
+     "text": "on death | self reaches age 2 | roots | trees | — | all | activate",
+     "single": 1.2498970285799598,
+     "score": 5.067869490146127
+    },
+    {
+     "add": "C9663",
+     "text": "on death | — | range 2 | snags | — | all | change remove",
+     "single": 1.6493881940996862,
+     "score": 6.528978883890833
+    }
+   ]
+  },
+  {
+   "group": "D",
+   "label": "original + greedy 5, fresh seeds",
+   "size": 16,
+   "drawOdds": 0.176025390625,
+   "score": 4.848268525574342,
+   "scoreVsOriginal": 2.18600515162439,
+   "perBot": {
+    "network": {
+     "median": 10638.125,
+     "logMean": 9.189180216063864,
+     "min": 1475,
+     "max": 54713.75
+    },
+    "farmer": {
+     "median": 220184.375,
+     "logMean": 12.03874278683241,
+     "min": 14461.25,
+     "max": 1786216.25
+    },
+    "saver": {
+     "median": 10568.125,
+     "logMean": 9.376291997615615,
+     "min": 3232.5,
+     "max": 79737.5
+    },
+    "spreader": {
+     "median": 6781.25,
+     "logMean": 9.25917932747953,
+     "min": 1640,
+     "max": 143355
+    }
+   },
+   "peak": 1786216.25,
+   "capHits": 0,
+   "runaways": 0,
+   "effective": 4.586060153944233,
+   "top": "Yew",
+   "topShare": 0.4529225864440094,
+   "gain": {
+    "Oak": 706355,
+    "C93": 2535855,
+    "Hawthorn": 668656.25,
+    "hybrid": 130113.75,
+    "C10280": 556280,
+    "Yew": 4315965,
+    "Rowan": 500415,
+    "Strangler Fig": 115505
+   },
+   "planted": {
+    "Hawthorn": 464,
+    "Oak": 495,
+    "Birch": 462,
+    "Elder": 479,
+    "C93": 472,
+    "hybrid": 964,
+    "C10280": 490,
+    "C10467": 464,
+    "Willow": 458,
+    "Yew": 457,
+    "Linden": 475,
+    "Aspen": 406,
+    "C9663": 450,
+    "Alder": 425,
+    "Rowan": 442,
+    "C4310": 478,
+    "Strangler Fig": 421
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Yew",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "C4310",
+    "C10280",
+    "C93",
+    "C10467",
+    "C9663"
+   ]
+  },
+  {
+   "group": "E",
+   "label": "random 11 #1",
+   "size": 11,
+   "drawOdds": 0.24868519909842235,
+   "score": 0.010903767401237377,
+   "scoreVsOriginal": 0.010903767401237377,
+   "perBot": {
+    "network": {
+     "median": 126.25,
+     "logMean": 4.22885302815523,
+     "min": 0,
+     "max": 1370
+    },
+    "farmer": {
+     "median": 55,
+     "logMean": 3.840998190933539,
+     "min": 0,
+     "max": 980
+    },
+    "saver": {
+     "median": 150,
+     "logMean": 4.52201001044526,
+     "min": 0,
+     "max": 1000
+    },
+    "spreader": {
+     "median": 280,
+     "logMean": 5.5304915327336355,
+     "min": 40,
+     "max": 825
+    }
+   },
+   "peak": 1370,
+   "capHits": 0,
+   "runaways": 0,
+   "effective": 3.290851652838677,
+   "top": "C5896",
+   "topShare": 0.4772708590217838,
+   "gain": {
+    "C8556": 2605,
+    "hybrid": 3787.5,
+    "C5896": 14515,
+    "C6599": 9485,
+    "C7784": 20
+   },
+   "planted": {
+    "C8556": 828,
+    "C6599": 825,
+    "C5477": 857,
+    "C4450": 910,
+    "C13872": 950,
+    "C5255": 917,
+    "hybrid": 472,
+    "C9140": 917,
+    "C15637": 884,
+    "C5896": 857,
+    "C7784": 932,
+    "C4167": 861
+   },
+   "trees": [
+    "C5255",
+    "C7784",
+    "C4167",
+    "C9140",
+    "C4450",
+    "C5477",
+    "C8556",
+    "C5896",
+    "C13872",
+    "C15637",
+    "C6599"
+   ],
+   "texts": [
+    "every 3 | self reaches age 4 | range 2 | trees | tags flowering | all | add 5",
+    "on planted | — | range 2 | trees | tags conifer | pick 1 by random | add 20",
+    "every 3 | — | range 2 diagonal | trees | tags broadleaf | all | change remove",
+    "on planted | self reaches age 4 | range 2 cross | cells | — | pick 1 by random | add 1 to soil",
+    "every 3 | self reaches age 2 | range 1 cross | trees | tags conifer | all | change create child to store",
+    "every 3 | self reaches age 4 | roots | trees | — | pick 1 by random | activate",
+    "on planted | self reaches age 2 | range 2 diagonal | trees | tags broadleaf | pick 1 by random | add 10",
+    "every 4 | — | range 2 | snags | — | all | change remove; add 20",
+    "on activate | self reaches age 2 | range 1 diagonal | trees | tags flowering | pick 1 by random | add 5",
+    "on birth | self reaches age 2 | range 1 cross | trees | tags flowering | pick 1 by random | change remove",
+    "every 4 | self reaches age 2 | range 2 cross | snags | — | all | add 20"
+   ]
+  },
+  {
+   "group": "E",
+   "label": "random 11 #2",
+   "size": 11,
+   "drawOdds": 0.24868519909842235,
+   "score": 0.09420683469196056,
+   "scoreVsOriginal": 0.09420683469196056,
+   "perBot": {
+    "network": {
+     "median": 2720,
+     "logMean": 7.3688064279304974,
+     "min": 0,
+     "max": 17130
+    },
+    "farmer": {
+     "median": 5455,
+     "logMean": 8.46880958242496,
+     "min": 60,
+     "max": 116930
+    },
+    "saver": {
+     "median": 2855,
+     "logMean": 7.340406586522537,
+     "min": 0,
+     "max": 14620
+    },
+    "spreader": {
+     "median": 65,
+     "logMean": 3.569867651021306,
+     "min": 0,
+     "max": 6640
+    }
+   },
+   "peak": 116930,
+   "capHits": 0,
+   "runaways": 0,
+   "effective": 1.2470756951474993,
+   "top": "C16626",
+   "topShare": 0.9477358047864852,
+   "gain": {
+    "C16626": 807850,
+    "hybrid": 40795,
+    "C7085": 105,
+    "C8902": 3650
+   },
+   "planted": {
+    "C8902": 898,
+    "C8329": 896,
+    "C12971": 850,
+    "C16626": 877,
+    "hybrid": 904,
+    "C8070": 936,
+    "C9654": 856,
+    "C9211": 940,
+    "C326": 847,
+    "C928": 869,
+    "C5614": 882,
+    "C7085": 884
+   },
+   "trees": [
+    "C8070",
+    "C12971",
+    "C5614",
+    "C9654",
+    "C16626",
+    "C7085",
+    "C8902",
+    "C326",
+    "C9211",
+    "C928",
+    "C8329"
+   ],
+   "texts": [
+    "on planted | — | roots | trees | tags flowering | pick 1 by random | add 15",
+    "on remove | self reaches age 4 | roots | trees | tags conifer | all | activate",
+    "every 4 | — | range 1 | trees | tags flowering | pick 1 by random | add 5",
+    "on death | — | range 2 | trees | tags flowering | pick 1 by random | activate",
+    "on birth | self reaches age 4 | roots | trees | — | all | add read target.age × 10",
+    "every 4 | self reaches age 4 | range 2 | trees | tags conifer | all | add 15",
+    "on planted | self reaches age 4 | range 1 diagonal | trees | tags broadleaf | all | change remove; add read target.age × 10",
+    "every 1 | — | range 2 | trees | tags conifer | pick 1 by oldest | change create child to store",
+    "on planted | self reaches age 4 | range 2 diagonal | trees | tags flowering | pick 1 by random | add 5",
+    "every 1 | self reaches age 2 | range 2 | trees | tags conifer | all | activate",
+    "on planted | self reaches age 2 | range 1 diagonal | trees | tags flowering | pick 1 by random | add 10"
+   ]
+  },
+  {
+   "group": "E",
+   "label": "random 11 #3",
+   "size": 11,
+   "drawOdds": 0.24868519909842235,
+   "score": 0.0037578477284007346,
+   "scoreVsOriginal": 0.0037578477284007346,
+   "perBot": {
+    "network": {
+     "median": 40,
+     "logMean": 2.8195333413244996,
+     "min": 0,
+     "max": 1130
+    },
+    "farmer": {
+     "median": 90,
+     "logMean": 3.578845073991486,
+     "min": 0,
+     "max": 760
+    },
+    "saver": {
+     "median": 40,
+     "logMean": 3.0127500722051304,
+     "min": 0,
+     "max": 1740
+    },
+    "spreader": {
+     "median": 105,
+     "logMean": 4.45017634751849,
+     "min": 0,
+     "max": 1820
+    }
+   },
+   "peak": 1820,
+   "capHits": 0,
+   "runaways": 0,
+   "effective": 3.569497339924152,
+   "top": "C16636",
+   "topShare": 0.5427163198247535,
+   "gain": {
+    "C15678": 2900,
+    "C16636": 9910,
+    "C5208": 3200,
+    "hybrid": 1170,
+    "C6356": 1080
+   },
+   "planted": {
+    "C15678": 941,
+    "C16636": 878,
+    "C11697": 860,
+    "C2408": 858,
+    "hybrid": 336,
+    "C5208": 896,
+    "C6356": 885,
+    "C11094": 879,
+    "C12598": 842,
+    "C14789": 911,
+    "C10889": 924,
+    "C1775": 934
+   },
+   "trees": [
+    "C10889",
+    "C11697",
+    "C6356",
+    "C14789",
+    "C2408",
+    "C12598",
+    "C15678",
+    "C5208",
+    "C1775",
+    "C11094",
+    "C16636"
+   ],
+   "texts": [
+    "on death | self reaches age 4 | range 2 | trees | tags flowering | pick 1 by random | change remove; add read target.age × 10",
+    "on remove | — | roots | trees | — | all | add 20",
+    "every 4 | self reaches age 2 | range 1 diagonal | trees | — | pick 1 by random | change remove; add read target.age × 10",
+    "on activate | self reaches age 4 | roots | trees | — | pick 1 by random | activate",
+    "every 2 | — | roots | trees | tags broadleaf | all | change remove",
+    "on remove | self reaches age 4 | range 1 diagonal | trees | tags broadleaf | all | change remove; add read target.age × 10",
+    "on birth | self reaches age 2 | range 1 diagonal | trees | tags broadleaf | all | change remove; add read target.age × 10",
+    "every 3 | self reaches age 4 | range 2 | trees | — | pick 1 by random | add 20",
+    "every 1 | self reaches age 4 | roots | trees | — | all | change create child to store",
+    "on death | self reaches age 4 | roots | trees | — | pick 1 by random | change remove",
+    "on birth | self reaches age 4 | roots | trees | — | pick 1 by random | add read target.age × 10"
+   ]
+  },
+  {
+   "group": "E",
+   "label": "random 11 #4",
+   "size": 11,
+   "drawOdds": 0.24868519909842235,
+   "score": 0.005592460992719133,
+   "scoreVsOriginal": 0.005592460992719133,
+   "perBot": {
+    "network": {
+     "median": 35,
+     "logMean": 3.668452645980018,
+     "min": 0,
+     "max": 1705
+    },
+    "farmer": {
+     "median": 120,
+     "logMean": 4.219652031444252,
+     "min": 0,
+     "max": 1225
+    },
+    "saver": {
+     "median": 30,
+     "logMean": 3.516754367933622,
+     "min": 0,
+     "max": 1050
+    },
+    "spreader": {
+     "median": 95,
+     "logMean": 4.046738023996839,
+     "min": 0,
+     "max": 795
+    }
+   },
+   "peak": 1705,
+   "capHits": 0,
+   "runaways": 0,
+   "effective": 3.879860613748604,
+   "top": "C10833",
+   "topShare": 0.5024844720496895,
+   "gain": {
+    "C3912": 2750,
+    "C13625": 1070,
+    "C10833": 12135,
+    "hybrid": 4610,
+    "C3191": 3465,
+    "C14989": 60,
+    "C11690": 60
+   },
+   "planted": {
+    "C14881": 818,
+    "C4058": 870,
+    "C3912": 888,
+    "C3191": 933,
+    "C14989": 881,
+    "C16489": 840,
+    "C3846": 967,
+    "C6805": 929,
+    "C10833": 856,
+    "C13625": 834,
+    "C11690": 892,
+    "hybrid": 276
+   },
+   "trees": [
+    "C3846",
+    "C3912",
+    "C14989",
+    "C6805",
+    "C3191",
+    "C13625",
+    "C14881",
+    "C16489",
+    "C11690",
+    "C10833",
+    "C4058"
+   ],
+   "texts": [
+    "every 3 | — | range 1 cross | trees | tags flowering | all | add 10",
+    "every 3 | — | range 1 diagonal | trees | tags broadleaf | pick 1 by random | change remove; add read target.age × 10",
+    "on birth | — | range 1 cross | trees | tags conifer | all | add read target.age × 10",
+    "every 4 | self reaches age 4 | range 1 | trees | tags broadleaf | all | change create child to store",
+    "every 2 | self reaches age 4 | range 1 cross | trees | tags broadleaf | all | add 15",
+    "on activate | self reaches age 2 | range 1 | trees | — | all | add 10",
+    "on birth | — | range 1 | trees | tags broadleaf | all | activate",
+    "on birth | self reaches age 4 | range 2 cross | trees | tags conifer | all | activate",
+    "on remove | — | range 2 diagonal | snags | — | all | change remove; add 20",
+    "on death | self reaches age 4 | range 2 | trees | tags broadleaf | all | add 15",
+    "every 3 | — | range 2 cross | trees | — | all | change remove"
+   ]
+  },
+  {
+   "group": "E",
+   "label": "random 11 #5",
+   "size": 11,
+   "drawOdds": 0.24868519909842235,
+   "score": 0.012905140562414048,
+   "scoreVsOriginal": 0.012905140562414048,
+   "perBot": {
+    "network": {
+     "median": 115,
+     "logMean": 4.71233980413128,
+     "min": 20,
+     "max": 1045
+    },
+    "farmer": {
+     "median": 160,
+     "logMean": 5.065283947195967,
+     "min": 95,
+     "max": 310
+    },
+    "saver": {
+     "median": 95,
+     "logMean": 4.489936410229046,
+     "min": 20,
+     "max": 2015
+    },
+    "spreader": {
+     "median": 100,
+     "logMean": 4.528862050879043,
+     "min": 40,
+     "max": 225
+    }
+   },
+   "peak": 2015,
+   "capHits": 0,
+   "runaways": 0,
+   "effective": 2.3899202853766655,
+   "top": "C8463",
+   "topShare": 0.5992799778454722,
+   "gain": {
+    "hybrid": 5970,
+    "C8463": 10820,
+    "C10373": 1225,
+    "C11685": 15,
+    "C14985": 10,
+    "C2345": 15
+   },
+   "planted": {
+    "C9293": 824,
+    "C8463": 844,
+    "C14002": 919,
+    "C2243": 937,
+    "hybrid": 595,
+    "C9025": 865,
+    "C8762": 868,
+    "C10373": 843,
+    "C2345": 859,
+    "C11685": 954,
+    "C5888": 945,
+    "C14985": 884
+   },
+   "trees": [
+    "C5888",
+    "C14002",
+    "C2345",
+    "C9025",
+    "C2243",
+    "C10373",
+    "C9293",
+    "C8762",
+    "C11685",
+    "C14985",
+    "C8463"
+   ],
+   "texts": [
+    "every 4 | — | range 2 | trees | tags flowering | pick 1 by random | change remove; add 20",
+    "on activate | self reaches age 2 | range 2 cross | trees | tags broadleaf | all | add 15",
+    "every 2 | — | range 2 diagonal | trees | tags conifer | pick 1 by random | add 15",
+    "on planted | self reaches age 4 | range 2 | trees | tags flowering | all | add 15",
+    "every 2 | — | range 2 cross | trees | tags broadleaf | pick 1 by oldest | change create child to store",
+    "on death | self reaches age 2 | range 2 diagonal | trees | — | all | add 5",
+    "on planted | self reaches age 4 | roots | trees | tags flowering | all | add 20",
+    "on planted | self reaches age 4 | range 1 | trees | tags flowering | all | change remove",
+    "on remove | — | range 2 diagonal | snags | — | all | add 5",
+    "on birth | — | range 1 cross | trees | tags conifer | all | add 5",
+    "on planted | self reaches age 2 | range 2 cross | trees | tags broadleaf | all | change remove; add 20"
+   ]
+  },
+  {
+   "group": "E",
+   "label": "random 11 #6",
+   "size": 11,
+   "drawOdds": 0.24868519909842235,
+   "score": 0.005719392737868117,
+   "scoreVsOriginal": 0.005719392737868117,
+   "perBot": {
+    "network": {
+     "median": 55,
+     "logMean": 3.5941388691531535,
+     "min": 0,
+     "max": 5430
+    },
+    "farmer": {
+     "median": 195,
+     "logMean": 4.848211459654656,
+     "min": 0,
+     "max": 790
+    },
+    "saver": {
+     "median": 65,
+     "logMean": 3.5429082214915213,
+     "min": 0,
+     "max": 4160
+    },
+    "spreader": {
+     "median": 90,
+     "logMean": 3.5561113015231194,
+     "min": 0,
+     "max": 320
+    }
+   },
+   "peak": 5430,
+   "capHits": 0,
+   "runaways": 0,
+   "effective": 2.096403460674647,
+   "top": "C7485",
+   "topShare": 0.5458956732713304,
+   "gain": {
+    "C7485": 13500,
+    "hybrid": 10990,
+    "C10515": 200,
+    "C5591": 40
+   },
+   "planted": {
+    "C5591": 914,
+    "C8157": 851,
+    "C10515": 906,
+    "C7485": 902,
+    "C6385": 926,
+    "C5389": 856,
+    "hybrid": 207,
+    "C11518": 892,
+    "C12131": 874,
+    "C11737": 853,
+    "C6641": 856,
+    "C608": 871
+   },
+   "trees": [
+    "C11518",
+    "C10515",
+    "C5389",
+    "C6641",
+    "C7485",
+    "C11737",
+    "C5591",
+    "C12131",
+    "C6385",
+    "C608",
+    "C8157"
+   ],
+   "texts": [
+    "on remove | — | range 2 cross | trees | — | all | add 15",
+    "on death | self reaches age 2 | roots | trees | tags conifer | pick 1 by random | add 20",
+    "every 3 | self reaches age 4 | range 2 diagonal | trees | — | pick 1 by random | change remove",
+    "every 4 | self reaches age 2 | range 2 diagonal | trees | tags broadleaf | pick 1 by random | change remove",
+    "on planted | — | range 1 | trees | tags broadleaf | all | add 10",
+    "on remove | — | roots | trees | tags conifer | all | add 20",
+    "every 4 | — | range 1 | trees | tags conifer | all | change remove; add 20",
+    "on remove | self reaches age 2 | range 2 | cells | — | pick 1 by random | add 1 to soil",
+    "every 4 | self reaches age 2 | range 1 diagonal | trees | tags conifer | all | change remove; add 20",
+    "every 1 | — | roots | trees | tags flowering | pick 1 by random | add read target.age × 10",
+    "on planted | self reaches age 2 | range 1 | trees | tags flowering | pick 1 by random | change remove; add 20"
+   ]
+  },
+  {
+   "group": "E",
+   "label": "random 11 #7",
+   "size": 11,
+   "drawOdds": 0.24868519909842235,
+   "score": 0.5845652769064708,
+   "scoreVsOriginal": 0.5845652769064708,
+   "perBot": {
+    "network": {
+     "median": 1945,
+     "logMean": 7.712121361993381,
+     "min": 1150,
+     "max": 5310
+    },
+    "farmer": {
+     "median": 19237.5,
+     "logMean": 9.879462696064488,
+     "min": 14905,
+     "max": 26875
+    },
+    "saver": {
+     "median": 2872.5,
+     "logMean": 7.929321218765932,
+     "min": 220,
+     "max": 6705
+    },
+    "spreader": {
+     "median": 5345,
+     "logMean": 8.528487853148015,
+     "min": 3340,
+     "max": 7275
+    }
+   },
+   "peak": 26875,
+   "capHits": 0,
+   "runaways": 0,
+   "effective": 4.12121384571789,
+   "top": "C1434",
+   "topShare": 0.39413043596715397,
+   "gain": {
+    "C1062": 166460,
+    "C16201": 287780,
+    "C1434": 361660,
+    "C2111": 32320,
+    "C12759": 2720,
+    "hybrid": 35355,
+    "C4572": 31320
+   },
+   "planted": {
+    "C1062": 1171,
+    "C4572": 1121,
+    "C13177": 1142,
+    "C16201": 1169,
+    "C11862": 1168,
+    "C14760": 1063,
+    "hybrid": 1883,
+    "C12759": 1198,
+    "C1434": 1111,
+    "C2111": 1069,
+    "C7691": 1129,
+    "C9474": 1086
+   },
+   "trees": [
+    "C12759",
+    "C13177",
+    "C14760",
+    "C7691",
+    "C16201",
+    "C9474",
+    "C1062",
+    "C2111",
+    "C11862",
+    "C1434",
+    "C4572"
+   ],
+   "texts": [
+    "on remove | self reaches age 4 | range 2 cross | trees | — | pick 1 by random | add 10",
+    "on activate | — | range 1 cross | snags | — | all | add 5",
+    "on activate | self reaches age 4 | range 2 diagonal | trees | tags flowering | pick 1 by random | activate",
+    "on planted | — | range 1 diagonal | trees | tags conifer | all | change create child to store",
+    "on birth | self reaches age 4 | range 1 cross | trees | tags broadleaf | all | add read target.age × 10",
+    "on death | — | range 1 cross | trees | tags flowering | pick 1 by random | add 20",
+    "every 1 | self reaches age 2 | range 2 diagonal | trees | — | all | add 10",
+    "every 2 | — | range 1 diagonal | snags | — | all | change remove; add 20",
+    "on remove | self reaches age 2 | range 1 | snags | — | all | change remove; add read target.age × 10",
+    "every 1 | self reaches age 4 | range 1 diagonal | trees | tags broadleaf | all | add read target.age × 10",
+    "every 3 | self reaches age 2 | range 1 diagonal | snags | — | all | add 15"
+   ]
+  },
+  {
+   "group": "E",
+   "label": "random 11 #8",
+   "size": 11,
+   "drawOdds": 0.24868519909842235,
+   "score": 0.015034198836636443,
+   "scoreVsOriginal": 0.015034198836636443,
+   "perBot": {
+    "network": {
+     "median": 87.5,
+     "logMean": 4.4107428300224285,
+     "min": 20,
+     "max": 855
+    },
+    "farmer": {
+     "median": 152.5,
+     "logMean": 5.019093547922282,
+     "min": 40,
+     "max": 555
+    },
+    "saver": {
+     "median": 72.5,
+     "logMean": 4.222959958210926,
+     "min": 0,
+     "max": 815
+    },
+    "spreader": {
+     "median": 277.5,
+     "logMean": 5.754433089337381,
+     "min": 145,
+     "max": 770
+    }
+   },
+   "peak": 855,
+   "capHits": 0,
+   "runaways": 0,
+   "effective": 5.247760469558377,
+   "top": "C2812",
+   "topShare": 0.3450168918918919,
+   "gain": {
+    "C633": 2680,
+    "C2812": 8170,
+    "C119": 3350,
+    "C3463": 5020,
+    "C7546": 3465,
+    "hybrid": 735,
+    "C321": 260
+   },
+   "planted": {
+    "C633": 900,
+    "C3144": 855,
+    "C7423": 850,
+    "C2812": 887,
+    "C2530": 869,
+    "C7546": 920,
+    "C119": 886,
+    "C321": 864,
+    "C3463": 876,
+    "C9008": 870,
+    "C12571": 902,
+    "hybrid": 128
+   },
+   "trees": [
+    "C9008",
+    "C7423",
+    "C2530",
+    "C7546",
+    "C2812",
+    "C3463",
+    "C633",
+    "C119",
+    "C12571",
+    "C321",
+    "C3144"
+   ],
+   "texts": [
+    "on planted | self reaches age 4 | range 2 | trees | tags conifer | all | activate",
+    "always | — | range 1 diagonal | trees | tags conifer | all | boost 1",
+    "every 2 | self reaches age 2 | range 1 | trees | tags flowering | all | change remove",
+    "on planted | — | range 1 | snags | — | all | add 15",
+    "every 2 | self reaches age 2 | range 2 | snags | — | all | add 10",
+    "every 2 | self reaches age 4 | range 2 cross | trees | tags broadleaf | all | change remove; add 20",
+    "every 1 | self reaches age 2 | range 1 | trees | — | pick 1 by random | change remove; add 20",
+    "every 1 | — | range 1 cross | trees | tags broadleaf | pick 1 by random | add 5",
+    "on remove | self reaches age 4 | range 1 diagonal | trees | — | all | add 10",
+    "every 1 | — | range 2 | trees | tags conifer | pick 1 by random | add read target.age × 10",
+    "every 2 | self reaches age 4 | range 1 | trees | tags flowering | all | add read target.age × 10"
+   ]
+  },
+  {
+   "group": "E",
+   "label": "random 11 #9",
+   "size": 11,
+   "drawOdds": 0.24868519909842235,
+   "score": 0.04743760584066409,
+   "scoreVsOriginal": 0.04743760584066409,
+   "perBot": {
+    "network": {
+     "median": 470,
+     "logMean": 5.959304307786932,
+     "min": 30,
+     "max": 1540
+    },
+    "farmer": {
+     "median": 592.5,
+     "logMean": 6.304445307733099,
+     "min": 110,
+     "max": 2635
+    },
+    "saver": {
+     "median": 482.5,
+     "logMean": 6.09567962786323,
+     "min": 30,
+     "max": 1800
+    },
+    "spreader": {
+     "median": 290,
+     "logMean": 5.644151213503749,
+     "min": 60,
+     "max": 1620
+    }
+   },
+   "peak": 2635,
+   "capHits": 0,
+   "runaways": 0,
+   "effective": 2.590934528556853,
+   "top": "C808",
+   "topShare": 0.5042352506010727,
+   "gain": {
+    "C7160": 27937.5,
+    "C808": 34080,
+    "C10047": 835,
+    "hybrid": 4725,
+    "C5164": 10
+   },
+   "planted": {
+    "C7160": 879,
+    "C10047": 882,
+    "C12279": 856,
+    "C11929": 864,
+    "C5164": 914,
+    "C13712": 873,
+    "hybrid": 613,
+    "C11271": 849,
+    "C808": 898,
+    "C11772": 863,
+    "C12061": 853,
+    "C16161": 824
+   },
+   "trees": [
+    "C11271",
+    "C12279",
+    "C13712",
+    "C12061",
+    "C11929",
+    "C11772",
+    "C7160",
+    "C16161",
+    "C5164",
+    "C808",
+    "C10047"
+   ],
+   "texts": [
+    "on remove | — | range 1 cross | trees | tags broadleaf | all | add 15",
+    "on remove | self reaches age 2 | range 2 diagonal | trees | tags conifer | pick 1 by random | change remove; add read target.age × 10",
+    "on activate | self reaches age 2 | range 1 | cells | — | pick 1 by random | add 1 to soil",
+    "on remove | self reaches age 2 | range 2 | trees | — | pick 1 by random | change remove; add read target.age × 10",
+    "on remove | self reaches age 2 | range 1 cross | trees | tags flowering | all | add read target.age × 10",
+    "on remove | — | roots | trees | tags flowering | pick 1 by random | change remove; add read target.age × 10",
+    "every 4 | self reaches age 4 | range 2 cross | trees | tags broadleaf | all | change remove; add read target.age × 10",
+    "on birth | self reaches age 4 | range 1 | trees | tags flowering | pick 1 by random | add 20",
+    "every 3 | self reaches age 4 | range 1 diagonal | trees | tags conifer | pick 1 by random | change remove; add read target.age × 10",
+    "every 1 | self reaches age 2 | range 1 diagonal | trees | — | pick 1 by random | add read target.age × 10",
+    "on death | self reaches age 2 | range 1 cross | trees | tags broadleaf | pick 1 by random | add 5"
+   ]
+  },
+  {
+   "group": "E",
+   "label": "random 11 #10",
+   "size": 11,
+   "drawOdds": 0.24868519909842235,
+   "score": 0.006370552058606266,
+   "scoreVsOriginal": 0.006370552058606266,
+   "perBot": {
+    "network": {
+     "median": 65,
+     "logMean": 3.761163418244329,
+     "min": 0,
+     "max": 565
+    },
+    "farmer": {
+     "median": 85,
+     "logMean": 4.534411582085198,
+     "min": 30,
+     "max": 345
+    },
+    "saver": {
+     "median": 50,
+     "logMean": 3.382638536754594,
+     "min": 0,
+     "max": 530
+    },
+    "spreader": {
+     "median": 97.5,
+     "logMean": 4.294450299469037,
+     "min": 0,
+     "max": 255
+    }
+   },
+   "peak": 565,
+   "capHits": 0,
+   "runaways": 0,
+   "effective": 3.8840828044403235,
+   "top": "C8454",
+   "topShare": 0.3547008547008547,
+   "gain": {
+    "C16632": 2710,
+    "hybrid": 2220,
+    "C8454": 4150,
+    "C10406": 2620
+   },
+   "planted": {
+    "C1215": 865,
+    "C8454": 874,
+    "C16632": 896,
+    "C6165": 929,
+    "C5534": 879,
+    "C8800": 813,
+    "C2259": 905,
+    "hybrid": 454,
+    "C8184": 917,
+    "C11615": 876,
+    "C10406": 865,
+    "C14046": 860
+   },
+   "trees": [
+    "C8184",
+    "C16632",
+    "C8800",
+    "C11615",
+    "C6165",
+    "C14046",
+    "C1215",
+    "C10406",
+    "C5534",
+    "C2259",
+    "C8454"
+   ],
+   "texts": [
+    "on planted | self reaches age 2 | range 1 cross | trees | — | pick 1 by random | activate",
+    "on birth | self reaches age 4 | roots | trees | — | pick 1 by random | add 5",
+    "on planted | self reaches age 4 | range 1 cross | trees | — | pick 1 by random | activate",
+    "on remove | — | range 2 diagonal | trees | — | pick 1 by random | add 5",
+    "every 4 | self reaches age 2 | range 1 | trees | — | all | activate",
+    "on activate | self reaches age 2 | range 2 cross | trees | tags flowering | all | change remove",
+    "every 1 | self reaches age 2 | roots | trees | tags flowering | all | activate",
+    "on death | self reaches age 2 | range 2 diagonal | trees | tags broadleaf | pick 1 by random | add 20",
+    "every 3 | self reaches age 4 | roots | trees | tags flowering | pick 1 by random | add 15",
+    "every 2 | — | range 2 cross | trees | tags conifer | pick 1 by random | activate",
+    "on planted | self reaches age 2 | range 2 cross | trees | — | pick 1 by random | change remove; add read target.age × 10"
+   ]
+  },
+  {
+   "group": "E",
+   "label": "greedy new 11",
+   "size": 11,
+   "drawOdds": 0.24868519909842235,
+   "score": 175.17072286047767,
+   "scoreVsOriginal": 175.17072286047767,
+   "perBot": {
+    "network": {
+     "median": 844717.5,
+     "logMean": 13.665113242379826,
+     "min": 172957.5,
+     "max": 2424052.5
+    },
+    "farmer": {
+     "median": 8899817.5,
+     "logMean": 16.024103236835884,
+     "min": 5437135,
+     "max": 12127402.5
+    },
+    "saver": {
+     "median": 183248.75,
+     "logMean": 12.151111281842214,
+     "min": 60075,
+     "max": 492682.5
+    },
+    "spreader": {
+     "median": 3291641.25,
+     "logMean": 15.019656896813713,
+     "min": 1648282.5,
+     "max": 6174142.5
+    }
+   },
+   "peak": 12127402.5,
+   "capHits": 0,
+   "runaways": 0,
+   "effective": 4.924376780813221,
+   "top": "C14161",
+   "topShare": 0.3232608137032519,
+   "gain": {
+    "C14161": 135118130,
+    "hybrid": 8569517.5,
+    "C1941": 61604585,
+    "C2207": 38945250,
+    "C93": 71077945,
+    "C4336": 102669445
+   },
+   "planted": {
+    "C14161": 1138,
+    "C2207": 1190,
+    "C4310": 1147,
+    "C15395": 1184,
+    "hybrid": 1919,
+    "C1941": 1145,
+    "C93": 1183,
+    "C4336": 1169,
+    "C3372": 1106,
+    "C10467": 1111,
+    "C5898": 1217,
+    "C7390": 1119
+   },
+   "trees": [
+    "C93",
+    "C4310",
+    "C10467",
+    "C4336",
+    "C15395",
+    "C7390",
+    "C14161",
+    "C3372",
+    "C5898",
+    "C1941",
+    "C2207"
+   ],
+   "path": [
+    {
+     "add": "C93",
+     "text": "every 1 | — | range 1 cross | trees | — | all | add read target.age × 10",
+     "score": 12.992214887123222
+    },
+    {
+     "add": "C4310",
+     "text": "every 3 | — | roots | cells | — | all | add 1 to soil",
+     "score": 30.63380321668044
+    },
+    {
+     "add": "C10467",
+     "text": "on death | self reaches age 2 | roots | trees | — | all | activate",
+     "score": 382.39858111321746
+    },
+    {
+     "add": "C4336",
+     "text": "every 3 | self reaches age 2 | range 1 | trees | tags broadleaf | all | add read target.age × 10",
+     "score": 319.1265659191441
+    },
+    {
+     "add": "C15395",
+     "text": "on birth | — | roots | trees | — | all | activate",
+     "score": 326.26228697133865
+    },
+    {
+     "add": "C7390",
+     "text": "every 4 | self reaches age 4 | roots | cells | — | all | add 1 to soil",
+     "score": 302.51618585220695
+    },
+    {
+     "add": "C14161",
+     "text": "on activate | self reaches age 2 | roots | trees | — | all | add 20",
+     "score": 330.7686499633791
+    },
+    {
+     "add": "C3372",
+     "text": "every 2 | self reaches age 4 | range 2 | trees | tags broadleaf | all | activate",
+     "score": 289.1188019024805
+    },
+    {
+     "add": "C5898",
+     "text": "every 4 | — | range 2 | cells | — | all | add 1 to soil",
+     "score": 235.39830021312505
+    },
+    {
+     "add": "C1941",
+     "text": "every 2 | — | range 1 cross | trees | — | all | add read target.age × 10",
+     "score": 211.2483949807672
+    },
+    {
+     "add": "C2207",
+     "text": "every 2 | — | range 2 cross | trees | — | all | add 20",
+     "score": 168.81054006819443
+    }
+   ]
+  },
+  {
+   "group": "E",
+   "label": "greedy new 11, fresh seeds",
+   "size": 11,
+   "drawOdds": 0.24868519909842235,
+   "score": 156.67260779039486,
+   "scoreVsOriginal": 156.67260779039486,
+   "perBot": {
+    "network": {
+     "median": 802063.75,
+     "logMean": 13.712647324090469,
+     "min": 356510,
+     "max": 3908717.5
+    },
+    "farmer": {
+     "median": 9550385,
+     "logMean": 16.020871504838546,
+     "min": 4981635,
+     "max": 12556377.5
+    },
+    "saver": {
+     "median": 173656.25,
+     "logMean": 12.080596431009962,
+     "min": 111367.5,
+     "max": 383580
+    },
+    "spreader": {
+     "median": 4067378.75,
+     "logMean": 15.137609392002336,
+     "min": 2012325,
+     "max": 6552345
+    }
+   },
+   "peak": 12556377.5,
+   "capHits": 0,
+   "runaways": 0,
+   "effective": 4.910090282453183,
+   "top": "C14161",
+   "topShare": 0.31049795084686643,
+   "gain": {
+    "C93": 47671907.5,
+    "C14161": 90137115,
+    "C1941": 42588637.5,
+    "C4336": 78514785,
+    "C2207": 24761020,
+    "hybrid": 6625117.5
+   },
+   "planted": {
+    "C3372": 734,
+    "C93": 807,
+    "C14161": 746,
+    "C1941": 742,
+    "C4336": 827,
+    "C15395": 771,
+    "C2207": 742,
+    "hybrid": 1314,
+    "C7390": 776,
+    "C10467": 792,
+    "C5898": 774,
+    "C4310": 712
+   },
+   "trees": [
+    "C93",
+    "C4310",
+    "C10467",
+    "C4336",
+    "C15395",
+    "C7390",
+    "C14161",
+    "C3372",
+    "C5898",
+    "C1941",
+    "C2207"
+   ]
+  },
+  {
+   "group": "LOO",
+   "label": "A original minus Yew",
+   "size": 11,
+   "drawOdds": 0.24868519909842235,
+   "score": 0.2780854311605101,
+   "scoreVsOriginal": 0.2780854311605101,
+   "perBot": {
+    "network": {
+     "median": 1731.25,
+     "logMean": 7.60759241320979,
+     "min": 480,
+     "max": 29895
+    },
+    "farmer": {
+     "median": 7045,
+     "logMean": 8.893251399573264,
+     "min": 841.25,
+     "max": 59995
+    },
+    "saver": {
+     "median": 1382.5,
+     "logMean": 7.245358504491285,
+     "min": 30,
+     "max": 8362.5
+    },
+    "spreader": {
+     "median": 1246.25,
+     "logMean": 7.331430485616206,
+     "min": 130,
+     "max": 11791.25
+    }
+   },
+   "peak": 59995,
+   "capHits": 0,
+   "runaways": 5,
+   "effective": 4.161896593000325,
+   "top": "Rowan",
+   "topShare": 0.36169479848432656,
+   "gain": {
+    "Strangler Fig": 23317.5,
+    "Rowan": 223125,
+    "hybrid": 80591.25,
+    "Oak": 177727.5,
+    "Hawthorn": 112126.25
+   },
+   "planted": {
+    "Strangler Fig": 903,
+    "InertLOO": 879,
+    "Birch": 878,
+    "Rowan": 944,
+    "Aspen": 909,
+    "Elder": 979,
+    "Linden": 970,
+    "hybrid": 1804,
+    "Hawthorn": 911,
+    "Oak": 961,
+    "Alder": 872,
+    "Willow": 887
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "InertLOO"
+   ]
+  },
+  {
+   "group": "LOO",
+   "label": "B +G1-G5 minus Yew",
+   "size": 16,
+   "drawOdds": 0.176025390625,
+   "score": 0.7323414521166386,
+   "scoreVsOriginal": 0.3718567981451675,
+   "perBot": {
+    "network": {
+     "median": 2036.25,
+     "logMean": 7.705075401838237,
+     "min": 690,
+     "max": 15510
+    },
+    "farmer": {
+     "median": 8713.75,
+     "logMean": 9.21242000138238,
+     "min": 750,
+     "max": 235777.5
+    },
+    "saver": {
+     "median": 2108.75,
+     "logMean": 7.68868575020413,
+     "min": 440,
+     "max": 10055
+    },
+    "spreader": {
+     "median": 2178.75,
+     "logMean": 7.633773473958791,
+     "min": 205,
+     "max": 19961.25
+    }
+   },
+   "peak": 235777.5,
+   "capHits": 0,
+   "runaways": 3,
+   "effective": 6.8965643768749425,
+   "top": "Oak",
+   "topShare": 0.2705306439545257,
+   "gain": {
+    "Hawthorn": 148438.75,
+    "Strangler Fig": 36427.5,
+    "Rowan": 235490,
+    "Oak": 306437.5,
+    "G3 Harvester": 134540,
+    "G4 Welcome": 119812.5,
+    "G2 Cradle": 79787.5,
+    "hybrid": 64111.25,
+    "G5 Culler": 7682.5
+   },
+   "planted": {
+    "G1 Mourner": 622,
+    "InertLOO": 653,
+    "Hawthorn": 630,
+    "Aspen": 640,
+    "Strangler Fig": 633,
+    "hybrid": 1587,
+    "Alder": 642,
+    "Linden": 622,
+    "G5 Culler": 659,
+    "Birch": 710,
+    "Rowan": 715,
+    "Oak": 659,
+    "G4 Welcome": 673,
+    "Elder": 672,
+    "Willow": 617,
+    "G3 Harvester": 648,
+    "G2 Cradle": 684
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "G1 Mourner",
+    "G2 Cradle",
+    "G3 Harvester",
+    "G4 Welcome",
+    "G5 Culler",
+    "InertLOO"
+   ]
+  },
+  {
+   "group": "LOO",
+   "label": "D greedy 5 minus Yew",
+   "size": 16,
+   "drawOdds": 0.176025390625,
+   "score": 1.534993424740891,
+   "scoreVsOriginal": 0.7794147640397706,
+   "perBot": {
+    "network": {
+     "median": 5037.5,
+     "logMean": 8.167907186151556,
+     "min": 365,
+     "max": 16191.25
+    },
+    "farmer": {
+     "median": 43766.875,
+     "logMean": 10.801314530549446,
+     "min": 2070,
+     "max": 2234278.75
+    },
+    "saver": {
+     "median": 3791.25,
+     "logMean": 8.192233875038841,
+     "min": 600,
+     "max": 18773.75
+    },
+    "spreader": {
+     "median": 4886.875,
+     "logMean": 8.038637062103623,
+     "min": 165,
+     "max": 63740
+    }
+   },
+   "peak": 2234278.75,
+   "capHits": 0,
+   "runaways": 0,
+   "effective": 4.1437931055193475,
+   "top": "C93",
+   "topShare": 0.5006032570987851,
+   "gain": {
+    "Hawthorn": 372142.5,
+    "Strangler Fig": 134012.5,
+    "C93": 2812100,
+    "Rowan": 365220,
+    "Oak": 1272670,
+    "C10280": 589720,
+    "hybrid": 71557.5
+   },
+   "planted": {
+    "C4310": 631,
+    "InertLOO": 617,
+    "Hawthorn": 584,
+    "Aspen": 655,
+    "Strangler Fig": 675,
+    "C93": 658,
+    "Linden": 626,
+    "Alder": 660,
+    "hybrid": 1219,
+    "C9663": 616,
+    "Birch": 701,
+    "Rowan": 648,
+    "Oak": 649,
+    "C10467": 678,
+    "Elder": 671,
+    "Willow": 573,
+    "C10280": 680
+   },
+   "trees": [
+    "Oak",
+    "Birch",
+    "Aspen",
+    "Linden",
+    "Rowan",
+    "Willow",
+    "Strangler Fig",
+    "Alder",
+    "Elder",
+    "Hawthorn",
+    "C4310",
+    "C10280",
+    "C93",
+    "C10467",
+    "C9663",
+    "InertLOO"
+   ]
+  },
+  {
+   "group": "LOO",
+   "label": "E greedy new minus C14161",
+   "size": 11,
+   "drawOdds": 0.24868519909842235,
+   "score": 126.66054150666436,
+   "scoreVsOriginal": 126.66054150666436,
+   "perBot": {
+    "network": {
+     "median": 588711.25,
+     "logMean": 13.272996948881707,
+     "min": 190802.5,
+     "max": 2236805
+    },
+    "farmer": {
+     "median": 5957773.75,
+     "logMean": 15.629583798408792,
+     "min": 4050300,
+     "max": 8871975
+    },
+    "saver": {
+     "median": 166626.25,
+     "logMean": 12.064982986434133,
+     "min": 64655,
+     "max": 405465
+    },
+    "spreader": {
+     "median": 2186265,
+     "logMean": 14.595419119263608,
+     "min": 1347582.5,
+     "max": 4167760
+    }
+   },
+   "peak": 8871975,
+   "capHits": 0,
+   "runaways": 0,
+   "effective": 4.046452013391515,
+   "top": "C4336",
+   "topShare": 0.35503897126675416,
+   "gain": {
+    "C1941": 66061690,
+    "C2207": 36614195,
+    "C93": 74217800,
+    "hybrid": 5274990,
+    "C4336": 100280445
+   },
+   "planted": {
+    "C3372": 1114,
+    "InertLOO": 1213,
+    "C4310": 1141,
+    "C15395": 1189,
+    "C1941": 1205,
+    "C10467": 1131,
+    "C2207": 1126,
+    "C93": 1203,
+    "hybrid": 1922,
+    "C5898": 1069,
+    "C7390": 1120,
+    "C4336": 1136
+   },
+   "trees": [
+    "C93",
+    "C4310",
+    "C10467",
+    "C4336",
+    "C15395",
+    "C7390",
+    "C3372",
+    "C5898",
+    "C1941",
+    "C2207",
+    "InertLOO"
+   ]
+  }
+ ],
+ "liveInPools": 16704,
+ "screen": [
+  {
+   "name": "C4310",
+   "cls": "timer/activate||soil",
+   "text": "every 3 | — | roots | cells | — | all | add 1 to soil",
+   "score": 1.7389917676329767,
+   "effective": 3.1518055681197037,
+   "topShare": 0.6398672193176806
+  },
+  {
+   "name": "C9663",
+   "cls": "death|remove|free cell",
+   "text": "on death | — | range 2 | snags | — | all | change remove",
+   "score": 1.6493881940996862,
+   "effective": 3.615722567907014,
+   "topShare": 0.5393769752426111
+  },
+  {
+   "name": "C10280",
+   "cls": "death|remove|free cell/vitality",
+   "text": "on death | self reaches age 2 | range 2 | snags | — | all | change remove; add 20",
+   "score": 1.632296877795131,
+   "effective": 3.0736952560194792,
+   "topShare": 0.6937516900652251
+  },
+  {
+   "name": "G3 Harvester",
+   "cls": "G3",
+   "text": "G3",
+   "score": 1.5360897016625352,
+   "effective": 3.001490339600789,
+   "topShare": 0.7037396499954506
+  },
+  {
+   "name": "C10279",
+   "cls": "death|remove|free cell",
+   "text": "on death | self reaches age 2 | range 2 | snags | — | all | change remove",
+   "score": 1.4471857707929243,
+   "effective": 2.537237839161358,
+   "topShare": 0.7449872462007853
+  },
+  {
+   "name": "C93",
+   "cls": "timer/activate||vitality",
+   "text": "every 1 | — | range 1 cross | trees | — | all | add read target.age × 10",
+   "score": 1.4367326103747566,
+   "effective": 4.232881729108262,
+   "topShare": 0.42253233523763556
+  },
+  {
+   "name": "C2114",
+   "cls": "timer/activate||soil",
+   "text": "every 2 | — | range 1 diagonal | cells | — | pick 1 by random | add 1 to soil",
+   "score": 1.425298750585357,
+   "effective": 2.565606342407441,
+   "topShare": 0.7310342917348919
+  },
+  {
+   "name": "C5898",
+   "cls": "timer/activate||soil",
+   "text": "every 4 | — | range 2 | cells | — | all | add 1 to soil",
+   "score": 1.3891884793371727,
+   "effective": 3.2363650607228527,
+   "topShare": 0.6261566780331429
+  },
+  {
+   "name": "C1941",
+   "cls": "timer/activate||vitality",
+   "text": "every 2 | — | range 1 cross | trees | — | all | add read target.age × 10",
+   "score": 1.3663792764439693,
+   "effective": 4.150135168256401,
+   "topShare": 0.4848207203163144
+  },
+  {
+   "name": "C3372",
+   "cls": "timer/activate|activate|",
+   "text": "every 2 | self reaches age 4 | range 2 | trees | tags broadleaf | all | activate",
+   "score": 1.321358796846896,
+   "effective": 2.8847526707383406,
+   "topShare": 0.6810822223297427
+  },
+  {
+   "name": "C2207",
+   "cls": "timer/activate||vitality",
+   "text": "every 2 | — | range 2 cross | trees | — | all | add 20",
+   "score": 1.3170896976607542,
+   "effective": 4.10607030588232,
+   "topShare": 0.5242809151807899
+  },
+  {
+   "name": "C7390",
+   "cls": "timer/activate||soil",
+   "text": "every 4 | self reaches age 4 | roots | cells | — | all | add 1 to soil",
+   "score": 1.3156030817938258,
+   "effective": 3.294288168204419,
+   "topShare": 0.6166753502052641
+  },
+  {
+   "name": "C9875",
+   "cls": "death|birth|store card/lifespan cost",
+   "text": "on death | — | roots | trees | tags broadleaf | all | change create child to store",
+   "score": 1.3089066311271587,
+   "effective": 3.0755602880138486,
+   "topShare": 0.6602461011319603
+  },
+  {
+   "name": "C14161",
+   "cls": "activate||vitality",
+   "text": "on activate | self reaches age 2 | roots | trees | — | all | add 20",
+   "score": 1.292600163285415,
+   "effective": 4.15082839094233,
+   "topShare": 0.4501896609356606
+  },
+  {
+   "name": "C8434",
+   "cls": "planted||soil",
+   "text": "on planted | self reaches age 2 | range 2 | cells | — | all | add 1 to soil",
+   "score": 1.2916343714230931,
+   "effective": 3.1329045022106525,
+   "topShare": 0.6424537708625194
+  },
+  {
+   "name": "C15395",
+   "cls": "birth|activate|",
+   "text": "on birth | — | roots | trees | — | all | activate",
+   "score": 1.2735676964989202,
+   "effective": 3.8714085731086763,
+   "topShare": 0.5296380324573591
+  },
+  {
+   "name": "C15162",
+   "cls": "birth|birth|store card/lifespan cost",
+   "text": "on birth | — | range 2 | trees | tags broadleaf | pick 1 by oldest | change create child to store",
+   "score": 1.2525709716825941,
+   "effective": 2.5150241683747327,
+   "topShare": 0.7522317910482976
+  },
+  {
+   "name": "C10467",
+   "cls": "death|activate|",
+   "text": "on death | self reaches age 2 | roots | trees | — | all | activate",
+   "score": 1.2498970285799598,
+   "effective": 3.3378320583290373,
+   "topShare": 0.6217070674869534
+  },
+  {
+   "name": "C1145",
+   "cls": "timer/activate|remove|free cell",
+   "text": "every 1 | self reaches age 2 | range 2 diagonal | snags | — | all | change remove",
+   "score": 1.2385951443247771,
+   "effective": 3.2677094970349683,
+   "topShare": 0.6396871637403879
+  },
+  {
+   "name": "C4336",
+   "cls": "timer/activate||vitality",
+   "text": "every 3 | self reaches age 2 | range 1 | trees | tags broadleaf | all | add read target.age × 10",
+   "score": 1.2382366225227779,
+   "effective": 4.057508313579462,
+   "topShare": 0.5395397868311824
+  },
+  {
+   "name": "C13274",
+   "cls": "activate||soil",
+   "text": "on activate | — | range 1 diagonal | cells | — | pick 1 by random | add 1 to soil",
+   "score": 1.2202225954662052,
+   "effective": 2.522799468493569,
+   "topShare": 0.7498071340114095
+  },
+  {
+   "name": "C967",
+   "cls": "timer/activate|remove|free cell",
+   "text": "every 1 | self reaches age 2 | range 2 | snags | — | all | change remove",
+   "score": 1.2168617844600225,
+   "effective": 3.3430630464355833,
+   "topShare": 0.6171522558876261
+  },
+  {
+   "name": "C11000",
+   "cls": "death||vitality",
+   "text": "on death | self reaches age 4 | range 2 diagonal | trees | — | pick 1 by random | add 10",
+   "score": 1.2132363637164962,
+   "effective": 3.099267684151184,
+   "topShare": 0.6620587147067454
+  },
+  {
+   "name": "C10370",
+   "cls": "death|remove|free cell/vitality",
+   "text": "on death | self reaches age 2 | range 2 cross | snags | — | all | change remove; add read target.age × 10",
+   "score": 1.2096955469348538,
+   "effective": 3.146851678635935,
+   "topShare": 0.6580702257344784
+  },
+  {
+   "name": "C10368",
+   "cls": "death|remove|free cell",
+   "text": "on death | self reaches age 2 | range 2 cross | snags | — | all | change remove",
+   "score": 1.2044875205020147,
+   "effective": 3.1391015077101665,
+   "topShare": 0.6591218367270503
+  },
+  {
+   "name": "C10270",
+   "cls": "death|activate|",
+   "text": "on death | self reaches age 2 | range 2 | trees | tags flowering | pick 1 by random | activate",
+   "score": 1.2010143588271274,
+   "effective": 3.3049289174064684,
+   "topShare": 0.6230367787564807
+  },
+  {
+   "name": "C1932",
+   "cls": "timer/activate|remove|free cell",
+   "text": "every 2 | — | range 1 | snags | — | all | change remove",
+   "score": 1.195936703604629,
+   "effective": 2.7003520184186764,
+   "topShare": 0.7242879327724987
+  },
+  {
+   "name": "C15125",
+   "cls": "birth||vitality",
+   "text": "on birth | — | range 2 | trees | — | all | add 15",
+   "score": 1.1868170305421906,
+   "effective": 4.056845236674326,
+   "topShare": 0.54590550356195
+  },
+  {
+   "name": "C4391",
+   "cls": "timer/activate|birth|store card/lifespan cost",
+   "text": "every 3 | self reaches age 2 | range 1 | trees | tags flowering | pick 1 by oldest | change create child to store",
+   "score": 1.181418016383442,
+   "effective": 3.1128992125382005,
+   "topShare": 0.6619888409568968
+  },
+  {
+   "name": "C264",
+   "cls": "timer/activate|remove|free cell/vitality",
+   "text": "every 1 | — | range 1 diagonal | snags | — | all | change remove; add read target.age × 10",
+   "score": 1.1790044889147304,
+   "effective": 3.049258996133624,
+   "topShare": 0.6612438859254478
+  },
+  {
+   "name": "C9398",
+   "cls": "death|remove|free cell/vitality",
+   "text": "on death | — | range 1 | snags | — | all | change remove; add read target.age × 10",
+   "score": 1.1706951348063896,
+   "effective": 3.125988479507658,
+   "topShare": 0.6608896393425322
+  },
+  {
+   "name": "C12345",
+   "cls": "remove|activate|",
+   "text": "on remove | self reaches age 2 | roots | trees | tags broadleaf | pick 1 by random | activate",
+   "score": 1.167593536431145,
+   "effective": 3.1289074162062382,
+   "topShare": 0.652098962490024
+  },
+  {
+   "name": "C3929",
+   "cls": "timer/activate|activate|",
+   "text": "every 3 | — | range 1 diagonal | trees | tags conifer | pick 1 by random | activate",
+   "score": 1.1608062134329673,
+   "effective": 2.8517953148951807,
+   "topShare": 0.697465791017658
+  },
+  {
+   "name": "C14595",
+   "cls": "activate||soil",
+   "text": "on activate | self reaches age 4 | range 2 | cells | — | pick 1 by random | add 1 to soil",
+   "score": 1.1569124663503643,
+   "effective": 2.856730737221108,
+   "topShare": 0.6869041318949726
+  },
+  {
+   "name": "C15221",
+   "cls": "birth|birth|store card/lifespan cost",
+   "text": "on birth | — | range 2 cross | trees | — | all | change create child to store",
+   "score": 1.1562210033268525,
+   "effective": 2.932564233707246,
+   "topShare": 0.6856589411795585
+  },
+  {
+   "name": "C9050",
+   "cls": "planted||soil",
+   "text": "on planted | self reaches age 4 | range 2 | cells | — | all | add 1 to soil",
+   "score": 1.1542283255132046,
+   "effective": 3.1503083102483016,
+   "topShare": 0.642290561283339
+  },
+  {
+   "name": "C10984",
+   "cls": "death|remove|free cell",
+   "text": "on death | self reaches age 4 | range 2 cross | snags | — | all | change remove",
+   "score": 1.1537715826387676,
+   "effective": 2.166782411623707,
+   "topShare": 0.8050407526458369
+  },
+  {
+   "name": "C2730",
+   "cls": "timer/activate||soil",
+   "text": "every 2 | self reaches age 2 | range 1 diagonal | cells | — | pick 1 by random | add 1 to soil",
+   "score": 1.1460126612258938,
+   "effective": 3.6039264197310876,
+   "topShare": 0.5510683641135452
+  },
+  {
+   "name": "C10543",
+   "cls": "death||soil",
+   "text": "on death | self reaches age 2 | roots | cells | — | pick 1 by random | add 1 to soil",
+   "score": 1.1320296356186976,
+   "effective": 2.2988406663704444,
+   "topShare": 0.7822668852849254
+  },
+  {
+   "name": "C7453",
+   "cls": "aura||multiplier",
+   "text": "always | — | range 2 diagonal | trees | — | all | boost 1",
+   "score": 1.130651506196642,
+   "effective": 3.187033944643286,
+   "topShare": 0.6437724697953613
+  },
+  {
+   "name": "C10101",
+   "cls": "death|remove|free cell",
+   "text": "on death | self reaches age 2 | range 1 cross | snags | — | all | change remove",
+   "score": 1.1248577007170846,
+   "effective": 2.856841168204162,
+   "topShare": 0.6963586394103841
+  },
+  {
+   "name": "C12955",
+   "cls": "remove|birth|store card/lifespan cost",
+   "text": "on remove | self reaches age 4 | roots | trees | tags broadleaf | all | change create child to store",
+   "score": 1.1234041335425262,
+   "effective": 2.7320735957600752,
+   "topShare": 0.7132668915608684
+  },
+  {
+   "name": "C13095",
+   "cls": "activate||soil",
+   "text": "on activate | — | range 1 | cells | — | all | add 1 to soil",
+   "score": 1.11926403573704,
+   "effective": 3.0818248164549935,
+   "topShare": 0.6568400260159468
+  },
+  {
+   "name": "C12334",
+   "cls": "remove||vitality",
+   "text": "on remove | self reaches age 2 | roots | trees | tags broadleaf | all | add read target.age × 10",
+   "score": 1.1159703119780742,
+   "effective": 4.338671065181354,
+   "topShare": 0.489101643647249
+  },
+  {
+   "name": "C3871",
+   "cls": "timer/activate|remove|free cell/vitality",
+   "text": "every 3 | — | range 1 cross | snags | — | all | change remove; add read target.age × 10",
+   "score": 1.1084355454470958,
+   "effective": 3.0275825130649974,
+   "topShare": 0.660853501427161
+  },
+  {
+   "name": "C6298",
+   "cls": "timer/activate|birth|store card/lifespan cost",
+   "text": "every 4 | self reaches age 2 | range 1 cross | trees | tags conifer | all | change create child to store",
+   "score": 1.104773542630789,
+   "effective": 3.28024115321954,
+   "topShare": 0.6195232029921295
+  },
+  {
+   "name": "G2 Cradle",
+   "cls": "G2",
+   "text": "G2",
+   "score": 1.1038253052243494,
+   "effective": 3.657045199970059,
+   "topShare": 0.6124257774107439
+  },
+  {
+   "name": "C791",
+   "cls": "timer/activate|remove|free cell/vitality",
+   "text": "every 1 | self reaches age 2 | range 1 cross | snags | — | all | change remove; add read target.age × 10",
+   "score": 1.1010071484390165,
+   "effective": 3.452818464303156,
+   "topShare": 0.6054303185000866
+  },
+  {
+   "name": "C8263",
+   "cls": "planted|activate|",
+   "text": "on planted | self reaches age 2 | range 1 diagonal | trees | — | all | activate",
+   "score": 1.1004847425905728,
+   "effective": 3.497737694093536,
+   "topShare": 0.5692242744063325
+  },
+  {
+   "name": "C14594",
+   "cls": "activate||soil",
+   "text": "on activate | self reaches age 4 | range 2 | cells | — | all | add 1 to soil",
+   "score": 1.0946222956072476,
+   "effective": 3.0601038243046133,
+   "topShare": 0.6556762197895797
+  },
+  {
+   "name": "C14542",
+   "cls": "activate|activate|",
+   "text": "on activate | self reaches age 4 | range 2 | trees | tags broadleaf | pick 1 by random | activate",
+   "score": 1.0938120422622581,
+   "effective": 2.5966371252704326,
+   "topShare": 0.7346278080222094
+  },
+  {
+   "name": "C4121",
+   "cls": "timer/activate|birth|store card/lifespan cost",
+   "text": "every 3 | — | range 2 cross | trees | tags flowering | all | change create child to store",
+   "score": 1.0936985146789153,
+   "effective": 2.471681632683455,
+   "topShare": 0.7525182242488392
+  },
+  {
+   "name": "C10937",
+   "cls": "death|death|snag/vitality",
+   "text": "on death | self reaches age 4 | range 2 cross | trees | tags broadleaf | pick 1 by random | change remove; add 20",
+   "score": 1.0928627033453435,
+   "effective": 3.1786011996617742,
+   "topShare": 0.6527750770854746
+  },
+  {
+   "name": "C2728",
+   "cls": "timer/activate|remove|free cell/vitality",
+   "text": "every 2 | self reaches age 2 | range 1 diagonal | snags | — | all | change remove; add read target.age × 10",
+   "score": 1.08385882486439,
+   "effective": 3.0711230731872385,
+   "topShare": 0.663980109464691
+  },
+  {
+   "name": "C11157",
+   "cls": "death|birth|store card/lifespan cost",
+   "text": "on death | self reaches age 4 | roots | trees | tags flowering | pick 1 by oldest | change create child to store",
+   "score": 1.0814537802669026,
+   "effective": 3.2838773377054693,
+   "topShare": 0.6229184913434579
+  },
+  {
+   "name": "C16440",
+   "cls": "birth|remove|free cell/vitality",
+   "text": "on birth | self reaches age 4 | range 2 | snags | — | all | change remove; add 20",
+   "score": 1.076470912023114,
+   "effective": 3.975926430246894,
+   "topShare": 0.5734823391877975
+  },
+  {
+   "name": "C9084",
+   "cls": "planted||vitality",
+   "text": "on planted | self reaches age 4 | range 2 cross | trees | tags broadleaf | pick 1 by random | add 15",
+   "score": 1.0755260011388368,
+   "effective": 3.1772800473829124,
+   "topShare": 0.660932697875373
+  },
+  {
+   "name": "C7431",
+   "cls": "aura||multiplier",
+   "text": "always | — | range 2 | trees | tags broadleaf | all | boost 0.5",
+   "score": 1.074452023169792,
+   "effective": 3.384615843610656,
+   "topShare": 0.615950662431516
+  },
+  {
+   "name": "C14734",
+   "cls": "activate|birth|store card/lifespan cost",
+   "text": "on activate | self reaches age 4 | range 2 diagonal | trees | tags conifer | all | change create child to store",
+   "score": 1.0737460755364125,
+   "effective": 3.304509753736774,
+   "topShare": 0.6242462445723097
+  },
+  {
+   "name": "C16005",
+   "cls": "birth||soil",
+   "text": "on birth | self reaches age 2 | range 2 diagonal | cells | — | pick 1 by random | add 1 to soil",
+   "score": 1.070612588298973,
+   "effective": 2.4434698767925784,
+   "topShare": 0.7601562948916853
+  },
+  {
+   "name": "C12323",
+   "cls": "remove||vitality",
+   "text": "on remove | self reaches age 2 | roots | trees | — | pick 1 by random | add 20",
+   "score": 1.0702217392065858,
+   "effective": 3.3430782863403734,
+   "topShare": 0.6589366035814309
+  },
+  {
+   "name": "C12389",
+   "cls": "remove|birth|store card/lifespan cost",
+   "text": "on remove | self reaches age 2 | roots | trees | tags flowering | pick 1 by oldest | change create child to store",
+   "score": 1.0694727675735858,
+   "effective": 2.967013161194889,
+   "topShare": 0.6777505021200625
+  },
+  {
+   "name": "G1 Mourner",
+   "cls": "G1",
+   "text": "G1",
+   "score": 1.0688666671656406,
+   "effective": 2.895312698606381,
+   "topShare": 0.6820210080612328
+  },
+  {
+   "name": "C5072",
+   "cls": "timer/activate|activate|",
+   "text": "every 3 | self reaches age 4 | range 1 cross | trees | tags conifer | pick 1 by random | activate",
+   "score": 1.0688240128372246,
+   "effective": 2.96439836977114,
+   "topShare": 0.6783291138054677
+  },
+  {
+   "name": "C7434",
+   "cls": "aura||multiplier",
+   "text": "always | — | range 2 | trees | tags conifer | all | boost 0.5",
+   "score": 1.0672848703161255,
+   "effective": 3.227867001838314,
+   "topShare": 0.6383630150788612
+  },
+  {
+   "name": "C14423",
+   "cls": "activate|activate|",
+   "text": "on activate | self reaches age 4 | range 1 diagonal | trees | — | all | activate",
+   "score": 1.0671241423885447,
+   "effective": 2.8574947292944266,
+   "topShare": 0.6917707409539273
+  },
+  {
+   "name": "C9737",
+   "cls": "death|birth|store card/lifespan cost",
+   "text": "on death | — | range 2 cross | trees | tags flowering | all | change create child to store",
+   "score": 1.0636181932326962,
+   "effective": 3.143267533712776,
+   "topShare": 0.6513035181667368
+  },
+  {
+   "name": "C7402",
+   "cls": "aura||multiplier",
+   "text": "always | — | range 1 | trees | tags flowering | all | boost 1",
+   "score": 1.0622337464208365,
+   "effective": 3.259792596714488,
+   "topShare": 0.6310299307167324
+  },
+  {
+   "name": "C7420",
+   "cls": "aura||multiplier",
+   "text": "always | — | range 1 diagonal | trees | tags broadleaf | all | boost 1",
+   "score": 1.0609184949905859,
+   "effective": 3.2675736788261265,
+   "topShare": 0.6313302899540477
+  },
+  {
+   "name": "C4032",
+   "cls": "timer/activate|birth|store card/lifespan cost",
+   "text": "every 3 | — | range 2 | trees | tags flowering | all | change create child to store",
+   "score": 1.0579721831701425,
+   "effective": 2.836172510704549,
+   "topShare": 0.6981351981351981
+  },
+  {
+   "name": "C7407",
+   "cls": "aura||multiplier",
+   "text": "always | — | range 1 cross | trees | tags broadleaf | all | boost 0.5",
+   "score": 1.0571079058436021,
+   "effective": 3.267258384718523,
+   "topShare": 0.6321311546322631
+  },
+  {
+   "name": "C8069",
+   "cls": "planted||vitality",
+   "text": "on planted | — | roots | trees | tags flowering | pick 1 by random | add 10",
+   "score": 1.0566212730029432,
+   "effective": 3.8030477522101767,
+   "topShare": 0.5946417896359689
+  },
+  {
+   "name": "C15313",
+   "cls": "birth||vitality",
+   "text": "on birth | — | range 2 diagonal | trees | — | pick 1 by random | add 15",
+   "score": 1.0548199998406869,
+   "effective": 2.976332527312363,
+   "topShare": 0.6755492162314538
+  },
+  {
+   "name": "C16175",
+   "cls": "birth||soil",
+   "text": "on birth | self reaches age 4 | range 1 | cells | — | all | add 1 to soil",
+   "score": 1.053498273272976,
+   "effective": 2.9929982066315652,
+   "topShare": 0.6706755623377633
+  },
+  {
+   "name": "C9958",
+   "cls": "death||vitality",
+   "text": "on death | self reaches age 2 | range 1 | trees | tags broadleaf | pick 1 by random | add 5",
+   "score": 1.053419155029991,
+   "effective": 3.3394069159103843,
+   "topShare": 0.6290453490905521
+  },
+  {
+   "name": "C7523",
+   "cls": "planted|birth|store card/lifespan cost",
+   "text": "on planted | — | range 1 | trees | tags conifer | pick 1 by oldest | change create child to store",
+   "score": 1.052808974784561,
+   "effective": 3.0760186571049757,
+   "topShare": 0.6476265471359056
+  },
+  {
+   "name": "C13271",
+   "cls": "activate|remove|free cell/vitality",
+   "text": "on activate | — | range 1 diagonal | snags | — | all | change remove; add 20",
+   "score": 1.0499796657518212,
+   "effective": 3.473762353304884,
+   "topShare": 0.6146499388738716
+  },
+  {
+   "name": "C15188",
+   "cls": "birth|activate|",
+   "text": "on birth | — | range 2 | trees | tags flowering | all | activate",
+   "score": 1.0494162786620331,
+   "effective": 3.686860148351401,
+   "topShare": 0.5731016559490887
+  },
+  {
+   "name": "C9091",
+   "cls": "planted|birth|store card/lifespan cost",
+   "text": "on planted | self reaches age 4 | range 2 cross | trees | tags broadleaf | pick 1 by oldest | change create child to store",
+   "score": 1.04765865689486,
+   "effective": 2.8313070327419876,
+   "topShare": 0.6897359808925047
+  },
+  {
+   "name": "C7717",
+   "cls": "planted|activate|",
+   "text": "on planted | — | range 1 diagonal | trees | tags flowering | pick 1 by random | activate",
+   "score": 1.0450230957086775,
+   "effective": 2.9419016937203715,
+   "topShare": 0.6787181686075802
+  },
+  {
+   "name": "C7457",
+   "cls": "aura||timer",
+   "text": "always | — | range 2 diagonal | trees | tags broadleaf | all | modify timer -1",
+   "score": 1.0429009967495935,
+   "effective": 2.870119318088279,
+   "topShare": 0.6958879599912228
+  },
+  {
+   "name": "C13890",
+   "cls": "activate||soil",
+   "text": "on activate | self reaches age 2 | range 1 diagonal | cells | — | pick 1 by random | add 1 to soil",
+   "score": 1.0428827621916135,
+   "effective": 2.5889937475646776,
+   "topShare": 0.7337472539271611
+  },
+  {
+   "name": "C7306",
+   "cls": "timer/activate|remove|free cell/vitality",
+   "text": "every 4 | self reaches age 4 | range 2 diagonal | snags | — | all | change remove; add 20",
+   "score": 1.0396922998637406,
+   "effective": 3.65152429529189,
+   "topShare": 0.5978294083332086
+  },
+  {
+   "name": "C16004",
+   "cls": "birth||soil",
+   "text": "on birth | self reaches age 2 | range 2 diagonal | cells | — | all | add 1 to soil",
+   "score": 1.0383721019432186,
+   "effective": 2.9434775387906713,
+   "topShare": 0.6771171547457681
+  },
+  {
+   "name": "C13272",
+   "cls": "activate|remove|free cell/vitality",
+   "text": "on activate | — | range 1 diagonal | snags | — | all | change remove; add read target.age × 10",
+   "score": 1.0344888366194713,
+   "effective": 3.2938770751247204,
+   "topShare": 0.6243104567745478
+  },
+  {
+   "name": "C869",
+   "cls": "timer/activate|activate|",
+   "text": "every 1 | self reaches age 2 | range 1 diagonal | trees | tags flowering | pick 1 by random | activate",
+   "score": 1.032713471310293,
+   "effective": 3.4502465132156175,
+   "topShare": 0.6070680117149365
+  },
+  {
+   "name": "C10810",
+   "cls": "death||soil",
+   "text": "on death | self reaches age 4 | range 1 diagonal | cells | — | pick 1 by random | add 1 to soil",
+   "score": 1.0325616639903779,
+   "effective": 2.8328233223554182,
+   "topShare": 0.6884874356378999
+  },
+  {
+   "name": "C9017",
+   "cls": "planted||vitality",
+   "text": "on planted | self reaches age 4 | range 2 | trees | tags conifer | pick 1 by random | add read target.age × 10",
+   "score": 1.030467810334687,
+   "effective": 3.3769692206486472,
+   "topShare": 0.6458361638943344
+  },
+  {
+   "name": "C13181",
+   "cls": "activate|remove|free cell",
+   "text": "on activate | — | range 1 cross | snags | — | all | change remove",
+   "score": 1.0301045533695492,
+   "effective": 3.0825224382114,
+   "topShare": 0.651612100706538
+  },
+  {
+   "name": "C13122",
+   "cls": "activate|activate|",
+   "text": "on activate | — | range 1 cross | trees | tags broadleaf | all | activate",
+   "score": 1.028702043899925,
+   "effective": 3.155517194298662,
+   "topShare": 0.6399084213573718
+  },
+  {
+   "name": "C5457",
+   "cls": "timer/activate|remove|free cell",
+   "text": "every 3 | self reaches age 4 | range 2 diagonal | snags | — | all | change remove",
+   "score": 1.0286147110223827,
+   "effective": 3.477557925887495,
+   "topShare": 0.6020782223726137
+  },
+  {
+   "name": "C16483",
+   "cls": "birth|birth|store card/lifespan cost",
+   "text": "on birth | self reaches age 4 | range 2 cross | trees | tags broadleaf | pick 1 by oldest | change create child to store",
+   "score": 1.028031934977388,
+   "effective": 2.958749964848301,
+   "topShare": 0.6715684296876051
+  },
+  {
+   "name": "C12710",
+   "cls": "remove||vitality",
+   "text": "on remove | self reaches age 4 | range 2 | trees | tags conifer | pick 1 by random | add 10",
+   "score": 1.027594586262884,
+   "effective": 3.244656025757118,
+   "topShare": 0.6418347864688161
+  },
+  {
+   "name": "C11337",
+   "cls": "remove||soil",
+   "text": "on remove | — | range 1 cross | cells | — | pick 1 by random | add 1 to soil",
+   "score": 1.0274547169786419,
+   "effective": 2.4302541422873745,
+   "topShare": 0.7588395328781548
+  },
+  {
+   "name": "C10631",
+   "cls": "death||soil",
+   "text": "on death | self reaches age 4 | range 1 | cells | — | all | add 1 to soil",
+   "score": 1.026987050776928,
+   "effective": 3.0371119053811695,
+   "topShare": 0.6648330905435073
+  },
+  {
+   "name": "C10318",
+   "cls": "death||vitality",
+   "text": "on death | self reaches age 2 | range 2 cross | trees | tags broadleaf | pick 1 by random | add read target.age × 10",
+   "score": 1.0259496251853042,
+   "effective": 3.6171604735394354,
+   "topShare": 0.6174833530037447
+  },
+  {
+   "name": "C10609",
+   "cls": "death|activate|",
+   "text": "on death | self reaches age 4 | range 1 | trees | tags flowering | all | activate",
+   "score": 1.0251870311342344,
+   "effective": 3.0023341075081698,
+   "topShare": 0.6603105133973629
+  },
+  {
+   "name": "C16618",
+   "cls": "birth|remove|free cell/vitality",
+   "text": "on birth | self reaches age 4 | range 2 diagonal | snags | — | all | change remove; add 20",
+   "score": 1.0236431133192987,
+   "effective": 3.4281713600546486,
+   "topShare": 0.627838888529678
+  },
+  {
+   "name": "C8085",
+   "cls": "planted|activate|",
+   "text": "on planted | self reaches age 2 | range 1 | trees | — | all | activate",
+   "score": 1.0224884612339904,
+   "effective": 3.5241396967754604,
+   "topShare": 0.5946703469897172
+  },
+  {
+   "name": "C16025",
+   "cls": "birth|birth|store card/lifespan cost",
+   "text": "on birth | self reaches age 2 | roots | trees | — | pick 1 by oldest | change create child to store",
+   "score": 1.0220893480248907,
+   "effective": 3.620421001279249,
+   "topShare": 0.5789859818599667
+  },
+  {
+   "name": "C13071",
+   "cls": "activate||vitality",
+   "text": "on activate | — | range 1 | trees | tags flowering | all | add 20",
+   "score": 1.0214840468481883,
+   "effective": 3.451735718865148,
+   "topShare": 0.6375052817339001
+  },
+  {
+   "name": "C8960",
+   "cls": "planted|remove|free cell/vitality",
+   "text": "on planted | self reaches age 4 | range 1 diagonal | snags | — | all | change remove; add read target.age × 10",
+   "score": 1.0208035320482227,
+   "effective": 3.2375338138957814,
+   "topShare": 0.6372122411170705
+  },
+  {
+   "name": "C6334",
+   "cls": "timer/activate|remove|free cell/vitality",
+   "text": "every 4 | self reaches age 2 | range 1 cross | snags | — | all | change remove; add 20",
+   "score": 1.019296156669432,
+   "effective": 3.746793092790412,
+   "topShare": 0.5666359279733555
+  },
+  {
+   "name": "C4242",
+   "cls": "timer/activate||vitality",
+   "text": "every 3 | — | roots | trees | — | pick 1 by random | add 15",
+   "score": 1.0175487331615178,
+   "effective": 2.5344901427451427,
+   "topShare": 0.7622688285786335
+  },
+  {
+   "name": "C8958",
+   "cls": "planted|remove|free cell",
+   "text": "on planted | self reaches age 4 | range 1 diagonal | snags | — | all | change remove",
+   "score": 1.0165003406761777,
+   "effective": 3.2309657490041017,
+   "topShare": 0.6379856189243963
+  },
+  {
+   "name": "C7400",
+   "cls": "aura||timer",
+   "text": "always | — | range 1 | trees | tags conifer | all | modify timer -1",
+   "score": 1.0151003168242956,
+   "effective": 3.3373051578750763,
+   "topShare": 0.6207350922257202
+  },
+  {
+   "name": "C15737",
+   "cls": "birth||soil",
+   "text": "on birth | self reaches age 2 | range 1 diagonal | cells | — | all | add 1 to soil",
+   "score": 1.015091152508582,
+   "effective": 2.954721898343153,
+   "topShare": 0.674840429092104
+  },
+  {
+   "name": "C1747",
+   "cls": "timer/activate||vitality",
+   "text": "every 1 | self reaches age 4 | range 2 diagonal | trees | tags flowering | pick 1 by random | add 5",
+   "score": 1.0147977127971564,
+   "effective": 4.071120985765641,
+   "topShare": 0.5089445438282647
+  },
+  {
+   "name": "C16003",
+   "cls": "birth|remove|free cell/vitality",
+   "text": "on birth | self reaches age 2 | range 2 diagonal | snags | — | all | change remove; add read target.age × 10",
+   "score": 1.0138716724094141,
+   "effective": 3.1728644583571324,
+   "topShare": 0.6448627252631127
+  },
+  {
+   "name": "C14303",
+   "cls": "activate||vitality",
+   "text": "on activate | self reaches age 4 | range 1 | trees | tags flowering | all | add 20",
+   "score": 1.0126001511993554,
+   "effective": 3.281878328609974,
+   "topShare": 0.6529441060092501
+  },
+  {
+   "name": "C7641",
+   "cls": "planted||soil",
+   "text": "on planted | — | range 1 cross | cells | — | pick 1 by random | add 1 to soil",
+   "score": 1.0116535481650362,
+   "effective": 2.8311552102653987,
+   "topShare": 0.7062056099302488
+  },
+  {
+   "name": "C9576",
+   "cls": "death|remove|free cell/vitality",
+   "text": "on death | — | range 1 diagonal | snags | — | all | change remove; add read target.age × 10",
+   "score": 1.0115220341961992,
+   "effective": 2.9682879025762032,
+   "topShare": 0.6727697641780319
+  },
+  {
+   "name": "C14367",
+   "cls": "activate|death|snag/vitality",
+   "text": "on activate | self reaches age 4 | range 1 cross | trees | tags broadleaf | pick 1 by random | change remove; add read target.age × 10",
+   "score": 1.0097887581300562,
+   "effective": 3.0462654294207985,
+   "topShare": 0.6656915683006461
+  },
+  {
+   "name": "C7451",
+   "cls": "aura||timer",
+   "text": "always | — | range 2 cross | trees | tags flowering | all | modify timer -1",
+   "score": 1.0093779320563276,
+   "effective": 2.9053515013371216,
+   "topShare": 0.686912637659145
+  },
+  {
+   "name": "C9357",
+   "cls": "death|activate|",
+   "text": "on death | — | range 1 | trees | tags conifer | all | activate",
+   "score": 1.0086378423553222,
+   "effective": 3.0264204692095764,
+   "topShare": 0.6626387602850822
+  },
+  {
+   "name": "C7448",
+   "cls": "aura||timer",
+   "text": "always | — | range 2 cross | trees | tags conifer | all | modify timer -1",
+   "score": 1.0059135937188404,
+   "effective": 3.2932893028648302,
+   "topShare": 0.6271961497730886
+  },
+  {
+   "name": "C14505",
+   "cls": "activate||soil",
+   "text": "on activate | self reaches age 4 | range 1 diagonal | cells | — | all | add 1 to soil",
+   "score": 1.005784171490782,
+   "effective": 3.0057399893341072,
+   "topShare": 0.6679474863912904
+  },
+  {
+   "name": "C16001",
+   "cls": "birth|remove|free cell",
+   "text": "on birth | self reaches age 2 | range 2 diagonal | snags | — | all | change remove",
+   "score": 1.0054426272913812,
+   "effective": 3.1618489076872285,
+   "topShare": 0.6460560159075948
+  },
+  {
+   "name": "C16239",
+   "cls": "birth||vitality",
+   "text": "on birth | self reaches age 4 | range 1 cross | trees | tags flowering | all | add 15",
+   "score": 1.0034409906955917,
+   "effective": 3.053892041389055,
+   "topShare": 0.6685598663021137
+  },
+  {
+   "name": "C10770",
+   "cls": "death|death|snag/vitality",
+   "text": "on death | self reaches age 4 | range 1 diagonal | trees | tags conifer | all | change remove; add read target.age × 10",
+   "score": 1.0028224338441387,
+   "effective": 2.864606578028771,
+   "topShare": 0.6895667046750285
+  },
+  {
+   "name": "C1405",
+   "cls": "timer/activate|remove|free cell",
+   "text": "every 1 | self reaches age 4 | range 1 cross | snags | — | all | change remove",
+   "score": 1.0019312779663117,
+   "effective": 3.2876226297352966,
+   "topShare": 0.6288047062090029
+  },
+  {
+   "name": "C15861",
+   "cls": "birth||vitality",
+   "text": "on birth | self reaches age 2 | range 2 cross | trees | tags broadleaf | pick 1 by random | add 20",
+   "score": 1.0012984060914076,
+   "effective": 4.650382677242103,
+   "topShare": 0.46574585165466037
+  },
+  {
+   "name": "C9967",
+   "cls": "death|birth|store card/lifespan cost",
+   "text": "on death | self reaches age 2 | range 1 | trees | tags broadleaf | pick 1 by oldest | change create child to store",
+   "score": 1.0009803361384655,
+   "effective": 2.9795711211896023,
+   "topShare": 0.6582448592886565
+  },
+  {
+   "name": "C16296",
+   "cls": "birth||vitality",
+   "text": "on birth | self reaches age 4 | range 1 diagonal | trees | tags broadleaf | pick 1 by random | add 5",
+   "score": 1.000049566652772,
+   "effective": 3.1287421513163123,
+   "topShare": 0.6565136527304138
+  },
+  {
+   "name": "C10192",
+   "cls": "death|remove|free cell/vitality",
+   "text": "on death | self reaches age 2 | range 1 diagonal | snags | — | all | change remove; add read target.age × 10",
+   "score": 0.9997426881747641,
+   "effective": 2.784875407327846,
+   "topShare": 0.7017026961154834
+  },
+  {
+   "name": "C7721",
+   "cls": "planted|birth|store card/lifespan cost",
+   "text": "on planted | — | range 1 diagonal | trees | tags flowering | pick 1 by oldest | change create child to store",
+   "score": 0.9994578888399297,
+   "effective": 3.025010774835999,
+   "topShare": 0.6675660323771656
+  },
+  {
+   "name": "C5949",
+   "cls": "timer/activate|birth|store card/lifespan cost",
+   "text": "every 4 | — | range 2 cross | trees | tags conifer | all | change create child to store",
+   "score": 0.9991242986719396,
+   "effective": 2.6099073142799694,
+   "topShare": 0.7313374055301536
+  },
+  {
+   "name": "C9957",
+   "cls": "death|birth|store card/lifespan cost",
+   "text": "on death | self reaches age 2 | range 1 | trees | tags broadleaf | all | change create child to store",
+   "score": 0.9977251482263524,
+   "effective": 2.9220956710366024,
+   "topShare": 0.6789296627327264
+  },
+  {
+   "name": "C8165",
+   "cls": "planted|remove|free cell/vitality",
+   "text": "on planted | self reaches age 2 | range 1 | snags | — | all | change remove; add 20",
+   "score": 0.9972707128040191,
+   "effective": 3.902661234110725,
+   "topShare": 0.5725844754572524
+  },
+  {
+   "name": "C14655",
+   "cls": "activate|birth|store card/lifespan cost",
+   "text": "on activate | self reaches age 4 | range 2 cross | trees | tags conifer | pick 1 by oldest | change create child to store",
+   "score": 0.9969511105321879,
+   "effective": 2.9688129778490966,
+   "topShare": 0.6612273794723028
+  },
+  {
+   "name": "C15754",
+   "cls": "birth|activate|",
+   "text": "on birth | self reaches age 2 | range 2 | trees | — | pick 1 by random | activate",
+   "score": 0.9955432547153011,
+   "effective": 3.7052668001941926,
+   "topShare": 0.5718222400141508
+  },
+  {
+   "name": "C10190",
+   "cls": "death|remove|free cell",
+   "text": "on death | self reaches age 2 | range 1 diagonal | snags | — | all | change remove",
+   "score": 0.9944861889859672,
+   "effective": 2.770231254232049,
+   "topShare": 0.7034736806292277
+  },
+  {
+   "name": "C1455",
+   "cls": "timer/activate|activate|",
+   "text": "every 1 | self reaches age 4 | range 1 diagonal | trees | tags conifer | all | activate",
+   "score": 0.9944150087006004,
+   "effective": 3.222141778534554,
+   "topShare": 0.633882057354868
+  },
+  {
+   "name": "C14814",
+   "cls": "activate||vitality",
+   "text": "on activate | self reaches age 4 | roots | trees | tags conifer | all | add 5",
+   "score": 0.9933705567230544,
+   "effective": 3.246229536429976,
+   "topShare": 0.6548530286296831
+  },
+  {
+   "name": "C10666",
+   "cls": "death||vitality",
+   "text": "on death | self reaches age 4 | range 1 cross | trees | tags broadleaf | pick 1 by random | add 20",
+   "score": 0.9925171411294148,
+   "effective": 2.878104103455142,
+   "topShare": 0.6940686221452538
+  },
+  {
+   "name": "C15118",
+   "cls": "birth|remove|free cell",
+   "text": "on birth | — | range 1 diagonal | snags | — | all | change remove",
+   "score": 0.9896276588724098,
+   "effective": 3.1782900547216846,
+   "topShare": 0.6512810838852245
+  },
+  {
+   "name": "C7698",
+   "cls": "planted|death|snag",
+   "text": "on planted | — | range 1 diagonal | trees | tags conifer | pick 1 by random | change remove",
+   "score": 0.9894716824262526,
+   "effective": 3.5772131120998694,
+   "topShare": 0.5705963689575634
+  },
+  {
+   "name": "C10900",
+   "cls": "death||vitality",
+   "text": "on death | self reaches age 4 | range 2 cross | trees | — | all | add 5",
+   "score": 0.9890235173552084,
+   "effective": 3.1013602012275436,
+   "topShare": 0.6672626053761731
+  },
+  {
+   "name": "C5105",
+   "cls": "timer/activate||soil",
+   "text": "every 3 | self reaches age 4 | range 1 cross | cells | — | pick 1 by random | add 1 to soil",
+   "score": 0.9886228232762813,
+   "effective": 3.180446765979954,
+   "topShare": 0.6465031582541398
+  },
+  {
+   "name": "C16439",
+   "cls": "birth|remove|free cell",
+   "text": "on birth | self reaches age 4 | range 2 | snags | — | all | change remove",
+   "score": 0.9885872621145493,
+   "effective": 3.3694107579911807,
+   "topShare": 0.613662086493785
+  },
+  {
+   "name": "C15119",
+   "cls": "birth|remove|free cell/vitality",
+   "text": "on birth | — | range 1 diagonal | snags | — | all | change remove; add 20",
+   "score": 0.9883653876932135,
+   "effective": 3.270734424836202,
+   "topShare": 0.6484201931507124
+  },
+  {
+   "name": "C10678",
+   "cls": "death|activate|",
+   "text": "on death | self reaches age 4 | range 1 cross | trees | tags conifer | all | activate",
+   "score": 0.9862385344344972,
+   "effective": 2.9919920605818193,
+   "topShare": 0.6701779946336711
+  },
+  {
+   "name": "C16040",
+   "cls": "birth||vitality",
+   "text": "on birth | self reaches age 2 | roots | trees | tags broadleaf | pick 1 by random | add read target.age × 10",
+   "score": 0.9859982834574278,
+   "effective": 3.707630742201552,
+   "topShare": 0.5968195083211171
+  },
+  {
+   "name": "C14409",
+   "cls": "activate||vitality",
+   "text": "on activate | self reaches age 4 | range 1 cross | snags | — | all | add 5",
+   "score": 0.9858564555547403,
+   "effective": 3.1587045788465464,
+   "topShare": 0.6615079348109629
+  },
+  {
+   "name": "C7728",
+   "cls": "planted|remove|free cell/vitality",
+   "text": "on planted | — | range 1 diagonal | snags | — | all | change remove; add read target.age × 10",
+   "score": 0.9855874799545276,
+   "effective": 3.4075365708847682,
+   "topShare": 0.6098632827028072
+  },
+  {
+   "name": "G4 Welcome",
+   "cls": "G4",
+   "text": "G4",
+   "score": 0.9855767848820348,
+   "effective": 3.719844139775199,
+   "topShare": 0.603769368092558
+  },
+  {
+   "name": "C14657",
+   "cls": "activate||vitality",
+   "text": "on activate | self reaches age 4 | range 2 cross | trees | tags flowering | all | add 10",
+   "score": 0.984821851188218,
+   "effective": 3.137478163107075,
+   "topShare": 0.6641962595657952
+  },
+  {
+   "name": "C10720",
+   "cls": "death||soil",
+   "text": "on death | self reaches age 4 | range 1 cross | cells | — | all | add 1 to soil",
+   "score": 0.9835396866191543,
+   "effective": 3.015600561585363,
+   "topShare": 0.6672776135562011
+  },
+  {
+   "name": "C9756",
+   "cls": "death||soil",
+   "text": "on death | — | range 2 cross | cells | — | pick 1 by random | add 1 to soil",
+   "score": 0.9830400749162036,
+   "effective": 2.9528212411083326,
+   "topShare": 0.6836613687553225
+  },
+  {
+   "name": "C8342",
+   "cls": "planted|remove|free cell",
+   "text": "on planted | self reaches age 2 | range 1 diagonal | snags | — | all | change remove",
+   "score": 0.9810600075310343,
+   "effective": 3.3696107163048503,
+   "topShare": 0.612481464452855
+  },
+  {
+   "name": "C12128",
+   "cls": "remove|remove|free cell/vitality",
+   "text": "on remove | self reaches age 2 | range 2 | snags | — | all | change remove; add 20",
+   "score": 0.9775929748383377,
+   "effective": 3.1275663016287485,
+   "topShare": 0.686294464298393
+  },
+  {
+   "name": "C6264",
+   "cls": "timer/activate|activate|",
+   "text": "every 4 | self reaches age 2 | range 1 cross | trees | — | pick 1 by random | activate",
+   "score": 0.9770923713698333,
+   "effective": 2.8831078144297564,
+   "topShare": 0.6796071930833506
+  },
+  {
+   "name": "C8345",
+   "cls": "planted||soil",
+   "text": "on planted | self reaches age 2 | range 1 diagonal | cells | — | all | add 1 to soil",
+   "score": 0.9770624014704845,
+   "effective": 3.1412196313504386,
+   "topShare": 0.6449786858704939
+  },
+  {
+   "name": "C8873",
+   "cls": "planted||soil",
+   "text": "on planted | self reaches age 4 | range 1 cross | cells | — | pick 1 by random | add 1 to soil",
+   "score": 0.9762641471252015,
+   "effective": 3.487332693439831,
+   "topShare": 0.6010861909057009
+  },
+  {
+   "name": "C10719",
+   "cls": "death|remove|free cell/vitality",
+   "text": "on death | self reaches age 4 | range 1 cross | snags | — | all | change remove; add read target.age × 10",
+   "score": 0.9744226215882776,
+   "effective": 2.745372448306336,
+   "topShare": 0.7080056814162181
+  },
+  {
+   "name": "C8903",
+   "cls": "planted|birth|store card/lifespan cost",
+   "text": "on planted | self reaches age 4 | range 1 diagonal | trees | tags broadleaf | all | change create child to store",
+   "score": 0.9672980289923037,
+   "effective": 3.40042427457069,
+   "topShare": 0.6151202345696768
+  },
+  {
+   "name": "C14148",
+   "cls": "activate|birth|store card/lifespan cost",
+   "text": "on activate | self reaches age 2 | range 2 diagonal | trees | tags flowering | pick 1 by oldest | change create child to store",
+   "score": 0.9658149246760598,
+   "effective": 2.9637672278306866,
+   "topShare": 0.6471923444848493
+  },
+  {
+   "name": "C7954",
+   "cls": "planted|activate|",
+   "text": "on planted | — | range 2 diagonal | trees | tags conifer | all | activate",
+   "score": 0.9646919606793835,
+   "effective": 3.1529517065912156,
+   "topShare": 0.6444809897122995
+  },
+  {
+   "name": "C12753",
+   "cls": "remove|activate|",
+   "text": "on remove | self reaches age 4 | range 2 cross | trees | — | all | activate",
+   "score": 0.9644393699730796,
+   "effective": 3.4318021229736693,
+   "topShare": 0.5996870001891758
+  },
+  {
+   "name": "C14153",
+   "cls": "activate|remove|free cell",
+   "text": "on activate | self reaches age 2 | range 2 diagonal | snags | — | all | change remove",
+   "score": 0.9643986454500484,
+   "effective": 3.0960416969347566,
+   "topShare": 0.654390641579751
+  },
+  {
+   "name": "C7421",
+   "cls": "aura||timer",
+   "text": "always | — | range 1 diagonal | trees | tags broadleaf | all | modify timer -1",
+   "score": 0.9610412677619863,
+   "effective": 3.110723680299338,
+   "topShare": 0.6582044668701499
+  },
+  {
+   "name": "C13033",
+   "cls": "activate|activate|",
+   "text": "on activate | — | range 1 | trees | tags broadleaf | all | activate",
+   "score": 0.9603813252478164,
+   "effective": 3.308445565570497,
+   "topShare": 0.6266992794174977
+  },
+  {
+   "name": "C13251",
+   "cls": "activate|activate|",
+   "text": "on activate | — | range 1 diagonal | trees | tags flowering | all | activate",
+   "score": 0.9599636435385444,
+   "effective": 3.0843618284841394,
+   "topShare": 0.6546986407819935
+  },
+  {
+   "name": "C13093",
+   "cls": "activate|remove|free cell/vitality",
+   "text": "on activate | — | range 1 | snags | — | all | change remove; add 20",
+   "score": 0.9592383598145879,
+   "effective": 3.8355536781461526,
+   "topShare": 0.5680774954302488
+  },
+  {
+   "name": "C10372",
+   "cls": "death||soil",
+   "text": "on death | self reaches age 2 | range 2 cross | cells | — | pick 1 by random | add 1 to soil",
+   "score": 0.9588477193873166,
+   "effective": 3.2842984706187037,
+   "topShare": 0.6236829046072411
+  },
+  {
+   "name": "C9861",
+   "cls": "death|activate|",
+   "text": "on death | — | roots | trees | — | pick 1 by random | activate",
+   "score": 0.9569616100803611,
+   "effective": 3.0570412452621056,
+   "topShare": 0.6671607029430446
+  },
+  {
+   "name": "C4752",
+   "cls": "timer/activate|remove|free cell",
+   "text": "every 3 | self reaches age 2 | range 2 cross | snags | — | all | change remove",
+   "score": 0.9558165444040625,
+   "effective": 2.942360185240546,
+   "topShare": 0.6792486665815307
+  },
+  {
+   "name": "C8343",
+   "cls": "planted|remove|free cell/vitality",
+   "text": "on planted | self reaches age 2 | range 1 diagonal | snags | — | all | change remove; add 20",
+   "score": 0.9555885466797942,
+   "effective": 3.599244821711582,
+   "topShare": 0.5912008789935382
+  },
+  {
+   "name": "C8608",
+   "cls": "planted||vitality",
+   "text": "on planted | self reaches age 2 | range 2 diagonal | snags | — | all | add 20",
+   "score": 0.9535114181173431,
+   "effective": 3.482680624359742,
+   "topShare": 0.6255793934578202
+  },
+  {
+   "name": "C11630",
+   "cls": "remove|activate|",
+   "text": "on remove | — | range 2 diagonal | trees | tags broadleaf | all | activate",
+   "score": 0.9519424319113002,
+   "effective": 3.1311229271567114,
+   "topShare": 0.6439006027730456
+  },
+  {
+   "name": "C8610",
+   "cls": "planted|remove|free cell/vitality",
+   "text": "on planted | self reaches age 2 | range 2 diagonal | snags | — | all | change remove; add 20",
+   "score": 0.9510126861681937,
+   "effective": 3.248058953065078,
+   "topShare": 0.6465113714142984
+  },
+  {
+   "name": "C12658",
+   "cls": "remove||soil",
+   "text": "on remove | self reaches age 4 | range 1 diagonal | cells | — | pick 1 by random | add 1 to soil",
+   "score": 0.9506398245834048,
+   "effective": 2.9422469600942858,
+   "topShare": 0.6785211979982986
+  },
+  {
+   "name": "C11513",
+   "cls": "remove|remove|free cell/vitality",
+   "text": "on remove | — | range 2 | snags | — | all | change remove; add read target.age × 10",
+   "score": 0.9485292754430851,
+   "effective": 3.0395591076716273,
+   "topShare": 0.6632330961251032
+  },
+  {
+   "name": "C6902",
+   "cls": "timer/activate|death|snag/vitality",
+   "text": "every 4 | self reaches age 4 | range 1 cross | trees | tags broadleaf | pick 1 by random | change remove; add 20",
+   "score": 0.9482093967162443,
+   "effective": 3.1552507898888136,
+   "topShare": 0.6505892255892256
+  },
+  {
+   "name": "C11600",
+   "cls": "remove|remove|free cell",
+   "text": "on remove | — | range 2 cross | snags | — | all | change remove",
+   "score": 0.9477870231267049,
+   "effective": 3.448599244847046,
+   "topShare": 0.5849449212259117
+  },
+  {
+   "name": "C11426",
+   "cls": "remove||soil",
+   "text": "on remove | — | range 1 diagonal | cells | — | pick 1 by random | add 1 to soil",
+   "score": 0.9476486141328249,
+   "effective": 2.9153033400604027,
+   "topShare": 0.6828069781243665
+  },
+  {
+   "name": "C9214",
+   "cls": "planted||vitality",
+   "text": "on planted | self reaches age 4 | range 2 diagonal | trees | tags flowering | pick 1 by random | add 20",
+   "score": 0.9458909086803446,
+   "effective": 3.3371435835548136,
+   "topShare": 0.6323648808361509
+  },
+  {
+   "name": "C11248",
+   "cls": "remove||soil",
+   "text": "on remove | — | range 1 | cells | — | pick 1 by random | add 1 to soil",
+   "score": 0.9436802089878302,
+   "effective": 3.976847060674032,
+   "topShare": 0.36702710406071026
+  },
+  {
+   "name": "C12656",
+   "cls": "remove|remove|free cell/vitality",
+   "text": "on remove | self reaches age 4 | range 1 diagonal | snags | — | all | change remove; add read target.age × 10",
+   "score": 0.9431994433822141,
+   "effective": 3.3547320855762117,
+   "topShare": 0.6133930732330911
+  },
+  {
+   "name": "C13877",
+   "cls": "activate|activate|",
+   "text": "on activate | self reaches age 2 | range 1 diagonal | trees | tags flowering | pick 1 by random | activate",
+   "score": 0.942827783493396,
+   "effective": 2.9153498699454987,
+   "topShare": 0.6760399942774484
+  },
+  {
+   "name": "C11650",
+   "cls": "remove|activate|",
+   "text": "on remove | — | range 2 diagonal | trees | tags conifer | all | activate",
+   "score": 0.9405516705952564,
+   "effective": 3.153276863984038,
+   "topShare": 0.6432672488190136
+  },
+  {
+   "name": "C11511",
+   "cls": "remove|remove|free cell",
+   "text": "on remove | — | range 2 | snags | — | all | change remove",
+   "score": 0.9399998004661829,
+   "effective": 3.022216305096574,
+   "topShare": 0.6651248895401515
+  },
+  {
+   "name": "C12744",
+   "cls": "remove|remove|free cell/vitality",
+   "text": "on remove | self reaches age 4 | range 2 | snags | — | all | change remove; add 20",
+   "score": 0.9392007972581918,
+   "effective": 3.4879478825489594,
+   "topShare": 0.63082082085282
+  },
+  {
+   "name": "C8893",
+   "cls": "planted|birth|store card/lifespan cost",
+   "text": "on planted | self reaches age 4 | range 1 diagonal | trees | — | pick 1 by oldest | change create child to store",
+   "score": 0.9388881955991242,
+   "effective": 3.1564069320829358,
+   "topShare": 0.6361694265815042
+  },
+  {
+   "name": "C8962",
+   "cls": "planted||soil",
+   "text": "on planted | self reaches age 4 | range 1 diagonal | cells | — | pick 1 by random | add 1 to soil",
+   "score": 0.9363679501640781,
+   "effective": 3.0877545054069797,
+   "topShare": 0.6617497391649437
+  },
+  {
+   "name": "C5442",
+   "cls": "timer/activate|birth|store card/lifespan cost",
+   "text": "every 3 | self reaches age 4 | range 2 diagonal | trees | tags flowering | all | change create child to store",
+   "score": 0.9332089268802889,
+   "effective": 3.568437020758434,
+   "topShare": 0.5834197636089176
+  },
+  {
+   "name": "C11450",
+   "cls": "remove||vitality",
+   "text": "on remove | — | range 2 | trees | tags broadleaf | all | add 20",
+   "score": 0.9318701797762207,
+   "effective": 3.739814044217788,
+   "topShare": 0.6046223134621244
+  },
+  {
+   "name": "C16215",
+   "cls": "birth|death|snag/vitality",
+   "text": "on birth | self reaches age 4 | range 1 cross | trees | tags broadleaf | pick 1 by random | change remove; add read target.age × 10",
+   "score": 0.9314616594973392,
+   "effective": 2.721830285936762,
+   "topShare": 0.7181286310030022
+  },
+  {
+   "name": "C12480",
+   "cls": "remove||soil",
+   "text": "on remove | self reaches age 4 | range 1 | cells | — | pick 1 by random | add 1 to soil",
+   "score": 0.9309981408624501,
+   "effective": 3.0619040272697844,
+   "topShare": 0.6627708276196704
+  },
+  {
+   "name": "C14592",
+   "cls": "activate|remove|free cell/vitality",
+   "text": "on activate | self reaches age 4 | range 2 | snags | — | all | change remove; add 20",
+   "score": 0.9307091545243737,
+   "effective": 4.138923523005917,
+   "topShare": 0.5421930560854635
+  },
+  {
+   "name": "C11803",
+   "cls": "remove|death|snag/vitality",
+   "text": "on remove | self reaches age 2 | range 1 | trees | tags broadleaf | all | change remove; add 20",
+   "score": 0.9293472733627479,
+   "effective": 2.924496742292576,
+   "topShare": 0.6798930448765591
+  },
+  {
+   "name": "C12216",
+   "cls": "remove|remove|free cell",
+   "text": "on remove | self reaches age 2 | range 2 cross | snags | — | all | change remove",
+   "score": 0.9284229245542988,
+   "effective": 3.392298661062836,
+   "topShare": 0.6016064140365147
+  },
+  {
+   "name": "C14680",
+   "cls": "activate|remove|free cell",
+   "text": "on activate | self reaches age 4 | range 2 cross | snags | — | all | change remove",
+   "score": 0.9281838162758131,
+   "effective": 2.986141365919831,
+   "topShare": 0.6739367395637956
+  },
+  {
+   "name": "C15033",
+   "cls": "birth||soil",
+   "text": "on birth | — | range 1 cross | cells | — | pick 1 by random | add 1 to soil",
+   "score": 0.9272167288879929,
+   "effective": 2.985140563817064,
+   "topShare": 0.6642509033335701
+  },
+  {
+   "name": "C11308",
+   "cls": "remove|birth|store card/lifespan cost",
+   "text": "on remove | — | range 1 cross | trees | tags conifer | pick 1 by oldest | change create child to store",
+   "score": 0.9271680458275733,
+   "effective": 3.2980248972492543,
+   "topShare": 0.6250895698539485
+  },
+  {
+   "name": "C11719",
+   "cls": "remove|activate|",
+   "text": "on remove | — | roots | trees | tags broadleaf | all | activate",
+   "score": 0.9271245082507666,
+   "effective": 3.612214494472639,
+   "topShare": 0.565838930309939
+  },
+  {
+   "name": "C16331",
+   "cls": "birth|activate|",
+   "text": "on birth | self reaches age 4 | range 1 diagonal | trees | tags flowering | all | activate",
+   "score": 0.9264047306403095,
+   "effective": 3.075420247755174,
+   "topShare": 0.6565774073917396
+  },
+  {
+   "name": "C13224",
+   "cls": "activate|death|snag/vitality",
+   "text": "on activate | — | range 1 diagonal | trees | tags broadleaf | pick 1 by random | change remove; add read target.age × 10",
+   "score": 0.926150498303064,
+   "effective": 3.0553029120371322,
+   "topShare": 0.6553997870703523
+  },
+  {
+   "name": "C8303",
+   "cls": "planted|activate|",
+   "text": "on planted | self reaches age 2 | range 1 diagonal | trees | tags conifer | all | activate",
+   "score": 0.9257576300896534,
+   "effective": 3.140497468665145,
+   "topShare": 0.6428669233855179
+  },
+  {
+   "name": "C14325",
+   "cls": "activate|remove|free cell/vitality",
+   "text": "on activate | self reaches age 4 | range 1 | snags | — | all | change remove; add 20",
+   "score": 0.924179286249771,
+   "effective": 3.880074426696236,
+   "topShare": 0.5620704583581363
+  },
+  {
+   "name": "C7427",
+   "cls": "aura||timer",
+   "text": "always | — | range 1 diagonal | trees | tags flowering | all | modify timer -1",
+   "score": 0.9236340000123141,
+   "effective": 3.3946632282654066,
+   "topShare": 0.61156138693029
+  },
+  {
+   "name": "C12309",
+   "cls": "remove||soil",
+   "text": "on remove | self reaches age 2 | range 2 diagonal | cells | — | pick 1 by random | add 1 to soil",
+   "score": 0.9194914243942318,
+   "effective": 3.2150812048382096,
+   "topShare": 0.6396615702248758
+  },
+  {
+   "name": "C14286",
+   "cls": "activate|death|snag",
+   "text": "on activate | self reaches age 4 | range 1 | trees | tags conifer | all | change remove",
+   "score": 0.9188363410860372,
+   "effective": 3.5607620019163844,
+   "topShare": 0.5884680610514414
+  },
+  {
+   "name": "C13940",
+   "cls": "activate|birth|store card/lifespan cost",
+   "text": "on activate | self reaches age 2 | range 2 | trees | tags conifer | all | change create child to store",
+   "score": 0.9183125545499861,
+   "effective": 3.363247409331164,
+   "topShare": 0.5930029369477863
+  },
+  {
+   "name": "C10680",
+   "cls": "death|death|snag/vitality",
+   "text": "on death | self reaches age 4 | range 1 cross | trees | tags conifer | all | change remove; add 20",
+   "score": 0.9157572212769223,
+   "effective": 3.055499876330188,
+   "topShare": 0.6698181317237561
+  },
+  {
+   "name": "C15580",
+   "cls": "birth|birth|store card/lifespan cost",
+   "text": "on birth | self reaches age 2 | range 1 cross | trees | — | pick 1 by oldest | change create child to store",
+   "score": 0.9157348595558731,
+   "effective": 2.282458490442476,
+   "topShare": 0.773513118195519
+  },
+  {
+   "name": "C9202",
+   "cls": "planted||vitality",
+   "text": "on planted | self reaches age 4 | range 2 diagonal | trees | tags flowering | all | add 10",
+   "score": 0.9137039390656335,
+   "effective": 3.217086354701401,
+   "topShare": 0.6445490511710159
+  },
+  {
+   "name": "C16350",
+   "cls": "birth|remove|free cell",
+   "text": "on birth | self reaches age 4 | range 1 diagonal | snags | — | all | change remove",
+   "score": 0.9099444542197871,
+   "effective": 3.3332354117796834,
+   "topShare": 0.625808275243417
+  },
+  {
+   "name": "C12294",
+   "cls": "remove||vitality",
+   "text": "on remove | self reaches age 2 | range 2 diagonal | trees | tags flowering | pick 1 by random | add 20",
+   "score": 0.9093158018626618,
+   "effective": 3.2501642062098783,
+   "topShare": 0.6369601719169462
+  },
+  {
+   "name": "C11424",
+   "cls": "remove|remove|free cell/vitality",
+   "text": "on remove | — | range 1 diagonal | snags | — | all | change remove; add read target.age × 10",
+   "score": 0.9081167342706854,
+   "effective": 3.408650368626318,
+   "topShare": 0.6065433204397782
+  },
+  {
+   "name": "C12142",
+   "cls": "remove||vitality",
+   "text": "on remove | self reaches age 2 | range 2 cross | trees | — | pick 1 by random | add 5",
+   "score": 0.9054079906800403,
+   "effective": 3.331836692389639,
+   "topShare": 0.6284268012263668
+  },
+  {
+   "name": "C8705",
+   "cls": "planted|birth|store card/lifespan cost",
+   "text": "on planted | self reaches age 4 | range 1 | trees | — | all | change create child to store",
+   "score": 0.9051940353329392,
+   "effective": 3.001620752205957,
+   "topShare": 0.669195074670215
+  },
+  {
+   "name": "C10683",
+   "cls": "death||vitality",
+   "text": "on death | self reaches age 4 | range 1 cross | trees | tags conifer | pick 1 by random | add 5",
+   "score": 0.9046621308722359,
+   "effective": 2.923488414576795,
+   "topShare": 0.6818383072197148
+  },
+  {
+   "name": "C11422",
+   "cls": "remove|remove|free cell",
+   "text": "on remove | — | range 1 diagonal | snags | — | all | change remove",
+   "score": 0.9043776505825483,
+   "effective": 3.403130007138871,
+   "topShare": 0.6071140214247115
+  },
+  {
+   "name": "C11475",
+   "cls": "remove|death|snag/vitality",
+   "text": "on remove | — | range 2 | trees | tags conifer | all | change remove; add read target.age × 10",
+   "score": 0.9032405357226768,
+   "effective": 3.6199723656983247,
+   "topShare": 0.594184792140676
+  },
+  {
+   "name": "C7957",
+   "cls": "planted|death|snag/vitality",
+   "text": "on planted | — | range 2 diagonal | trees | tags conifer | all | change remove; add read target.age × 10",
+   "score": 0.9016567331290156,
+   "effective": 3.8463643009376574,
+   "topShare": 0.5370312434822508
+  },
+  {
+   "name": "C16071",
+   "cls": "birth|activate|",
+   "text": "on birth | self reaches age 2 | roots | trees | tags flowering | all | activate",
+   "score": 0.8994064445582971,
+   "effective": 2.35594223211022,
+   "topShare": 0.769772717322744
+  },
+  {
+   "name": "C13092",
+   "cls": "activate|remove|free cell",
+   "text": "on activate | — | range 1 | snags | — | all | change remove",
+   "score": 0.8985153669974688,
+   "effective": 3.573814477109103,
+   "topShare": 0.5814369700847865
+  },
+  {
+   "name": "C15942",
+   "cls": "birth|activate|",
+   "text": "on birth | self reaches age 2 | range 2 diagonal | trees | tags broadleaf | all | activate",
+   "score": 0.8899705849797921,
+   "effective": 2.9470004885352123,
+   "topShare": 0.6773585866300087
+  },
+  {
+   "name": "C11963",
+   "cls": "remove|birth|store card/lifespan cost",
+   "text": "on remove | self reaches age 2 | range 1 diagonal | trees | — | all | change create child to store",
+   "score": 0.8891988756932581,
+   "effective": 2.587133436035029,
+   "topShare": 0.7337122160988644
+  },
+  {
+   "name": "C11335",
+   "cls": "remove|remove|free cell/vitality",
+   "text": "on remove | — | range 1 cross | snags | — | all | change remove; add read target.age × 10",
+   "score": 0.8890690619113217,
+   "effective": 3.082553404922331,
+   "topShare": 0.6613876079590328
+  },
+  {
+   "name": "C14591",
+   "cls": "activate|remove|free cell",
+   "text": "on activate | self reaches age 4 | range 2 | snags | — | all | change remove",
+   "score": 0.8876331025011525,
+   "effective": 3.6856075837589954,
+   "topShare": 0.5648975853614325
+  },
+  {
+   "name": "C9117",
+   "cls": "planted|activate|",
+   "text": "on planted | self reaches age 4 | range 2 cross | trees | tags flowering | all | activate",
+   "score": 0.8861003546532618,
+   "effective": 2.2298525023211777,
+   "topShare": 0.7911625891737973
+  },
+  {
+   "name": "C7638",
+   "cls": "planted|remove|free cell/vitality",
+   "text": "on planted | — | range 1 cross | snags | — | all | change remove; add 20",
+   "score": 0.8857344517460147,
+   "effective": 3.7028367864213956,
+   "topShare": 0.5795513914527533
+  },
+  {
+   "name": "C11333",
+   "cls": "remove|remove|free cell",
+   "text": "on remove | — | range 1 cross | snags | — | all | change remove",
+   "score": 0.8834293580600117,
+   "effective": 3.0709625640583806,
+   "topShare": 0.6627341481316016
+  },
+  {
+   "name": "C15808",
+   "cls": "birth|birth|store card/lifespan cost",
+   "text": "on birth | self reaches age 2 | range 2 | trees | tags flowering | all | change create child to store",
+   "score": 0.8812970019873263,
+   "effective": 3.1594450852554665,
+   "topShare": 0.6516404878445781
+  },
+  {
+   "name": "C13116",
+   "cls": "activate|birth|store card/lifespan cost",
+   "text": "on activate | — | range 1 cross | trees | — | pick 1 by oldest | change create child to store",
+   "score": 0.8800775377922301,
+   "effective": 3.226859274366683,
+   "topShare": 0.6265294771968855
+  },
+  {
+   "name": "C15300",
+   "cls": "birth||soil",
+   "text": "on birth | — | range 2 cross | cells | — | pick 1 by random | add 1 to soil",
+   "score": 0.878759529232952,
+   "effective": 3.550317777780686,
+   "topShare": 0.5914007852027979
+  },
+  {
+   "name": "C12032",
+   "cls": "remove|death|snag/vitality",
+   "text": "on remove | self reaches age 2 | range 1 diagonal | trees | tags flowering | pick 1 by random | change remove; add read target.age × 10",
+   "score": 0.8769817275739163,
+   "effective": 3.525030811662432,
+   "topShare": 0.5745285028041364
+  },
+  {
+   "name": "C13448",
+   "cls": "activate|remove|free cell",
+   "text": "on activate | — | range 2 cross | snags | — | all | change remove",
+   "score": 0.875522468793158,
+   "effective": 2.9732142159141355,
+   "topShare": 0.6683511173746728
+  },
+  {
+   "name": "C12823",
+   "cls": "remove|activate|",
+   "text": "on remove | self reaches age 4 | range 2 cross | trees | tags flowering | pick 1 by random | activate",
+   "score": 0.8739820038939252,
+   "effective": 3.454885348234624,
+   "topShare": 0.6054540486383095
+  },
+  {
+   "name": "C10651",
+   "cls": "death|death|snag/vitality",
+   "text": "on death | self reaches age 4 | range 1 cross | trees | — | pick 1 by random | change remove; add read target.age × 10",
+   "score": 0.8733344925652432,
+   "effective": 3.6005972000805215,
+   "topShare": 0.5940863614386135
+  },
+  {
+   "name": "C14415",
+   "cls": "activate|remove|free cell/vitality",
+   "text": "on activate | self reaches age 4 | range 1 cross | snags | — | all | change remove; add read target.age × 10",
+   "score": 0.8724139666681574,
+   "effective": 3.4236765141745487,
+   "topShare": 0.6064278074098535
+  },
+  {
+   "name": "C12267",
+   "cls": "remove|death|snag",
+   "text": "on remove | self reaches age 2 | range 2 diagonal | trees | tags conifer | all | change remove",
+   "score": 0.8716084772949358,
+   "effective": 3.14078422415895,
+   "topShare": 0.6443235249945124
+  },
+  {
+   "name": "C10728",
+   "cls": "death|death|snag",
+   "text": "on death | self reaches age 4 | range 1 diagonal | trees | — | all | change remove",
+   "score": 0.8710619443539829,
+   "effective": 2.891020740982591,
+   "topShare": 0.683112360805929
+  },
+  {
+   "name": "G5 Culler",
+   "cls": "G5",
+   "text": "G5",
+   "score": 0.8709316707121548,
+   "effective": 3.9861262471697114,
+   "topShare": 0.5125248554384843
+  },
+  {
+   "name": "C7993",
+   "cls": "planted|remove|free cell",
+   "text": "on planted | — | range 2 diagonal | snags | — | all | change remove",
+   "score": 0.8703749292102636,
+   "effective": 3.2697327801735128,
+   "topShare": 0.625527039954648
+  },
+  {
+   "name": "C10738",
+   "cls": "death|death|snag",
+   "text": "on death | self reaches age 4 | range 1 diagonal | trees | — | pick 1 by random | change remove",
+   "score": 0.8672195737005904,
+   "effective": 2.8806025274041467,
+   "topShare": 0.6843958487768718
+  },
+  {
+   "name": "C8552",
+   "cls": "planted|death|snag/vitality",
+   "text": "on planted | self reaches age 2 | range 2 diagonal | trees | tags broadleaf | all | change remove; add 20",
+   "score": 0.8664890213100679,
+   "effective": 2.7492639281197793,
+   "topShare": 0.7121608298684041
+  },
+  {
+   "name": "C7637",
+   "cls": "planted|remove|free cell",
+   "text": "on planted | — | range 1 cross | snags | — | all | change remove",
+   "score": 0.865728872066147,
+   "effective": 3.5454885569792114,
+   "topShare": 0.5866137226071721
+  },
+  {
+   "name": "C11993",
+   "cls": "remove|birth|store card/lifespan cost",
+   "text": "on remove | self reaches age 2 | range 1 diagonal | trees | tags broadleaf | pick 1 by oldest | change create child to store",
+   "score": 0.8656725022184197,
+   "effective": 3.4881924040582657,
+   "topShare": 0.5898694795246249
+  },
+  {
+   "name": "C13153",
+   "cls": "activate|death|snag",
+   "text": "on activate | — | range 1 cross | trees | tags conifer | pick 1 by random | change remove",
+   "score": 0.8655035705485367,
+   "effective": 3.4884112194824457,
+   "topShare": 0.5973544432734975
+  },
+  {
+   "name": "C8780",
+   "cls": "planted|remove|free cell",
+   "text": "on planted | self reaches age 4 | range 1 | snags | — | all | change remove",
+   "score": 0.8652139565014172,
+   "effective": 3.5348787504595567,
+   "topShare": 0.5966717739887093
+  },
+  {
+   "name": "C16528",
+   "cls": "birth|remove|free cell",
+   "text": "on birth | self reaches age 4 | range 2 cross | snags | — | all | change remove",
+   "score": 0.8625958503599219,
+   "effective": 2.802205573758732,
+   "topShare": 0.6990381971527493
+  },
+  {
+   "name": "C12020",
+   "cls": "remove|death|snag",
+   "text": "on remove | self reaches age 2 | range 1 diagonal | trees | tags flowering | all | change remove",
+   "score": 0.8620682991286763,
+   "effective": 3.3150051107705325,
+   "topShare": 0.5929055750038488
+  },
+  {
+   "name": "C10858",
+   "cls": "death|death|snag/vitality",
+   "text": "on death | self reaches age 4 | range 2 | trees | tags conifer | all | change remove; add 20",
+   "score": 0.853796089577485,
+   "effective": 4.038428609863554,
+   "topShare": 0.5116187626473324
+  },
+  {
+   "name": "C10332",
+   "cls": "death|death|snag/vitality",
+   "text": "on death | self reaches age 2 | range 2 cross | trees | tags conifer | all | change remove; add read target.age × 10",
+   "score": 0.8527097168067364,
+   "effective": 3.7215534817063434,
+   "topShare": 0.571009775884556
+  },
+  {
+   "name": "C12565",
+   "cls": "remove|remove|free cell",
+   "text": "on remove | self reaches age 4 | range 1 cross | snags | — | all | change remove",
+   "score": 0.8500031246234914,
+   "effective": 3.1631136635296935,
+   "topShare": 0.6506871395233123
+  },
+  {
+   "name": "C663",
+   "cls": "timer/activate|death|snag/vitality",
+   "text": "every 1 | self reaches age 2 | range 1 | trees | tags conifer | all | change remove; add 20",
+   "score": 0.8469031844070385,
+   "effective": 4.053606415172589,
+   "topShare": 0.492612309310889
+  },
+  {
+   "name": "C13499",
+   "cls": "activate|death|snag",
+   "text": "on activate | — | range 2 diagonal | trees | tags conifer | all | change remove",
+   "score": 0.8459122288406252,
+   "effective": 3.318335035998804,
+   "topShare": 0.6056837545853655
+  },
+  {
+   "name": "C13174",
+   "cls": "activate|death|snag/vitality",
+   "text": "on activate | — | range 1 cross | trees | tags flowering | pick 1 by random | change remove; add 20",
+   "score": 0.8425423372915959,
+   "effective": 3.634414049674632,
+   "topShare": 0.5825119013764603
+  },
+  {
+   "name": "C7935",
+   "cls": "planted|death|snag",
+   "text": "on planted | — | range 2 diagonal | trees | tags broadleaf | all | change remove",
+   "score": 0.8412493590521504,
+   "effective": 3.255459122795055,
+   "topShare": 0.622384964524207
+  },
+  {
+   "name": "C10274",
+   "cls": "death|birth|store card/lifespan cost",
+   "text": "on death | self reaches age 2 | range 2 | trees | tags flowering | pick 1 by oldest | change create child to store",
+   "score": 0.8399033470057802,
+   "effective": 3.670217860952123,
+   "topShare": 0.5293785956490266
+  },
+  {
+   "name": "C12896",
+   "cls": "remove|birth|store card/lifespan cost",
+   "text": "on remove | self reaches age 4 | range 2 diagonal | trees | tags conifer | pick 1 by oldest | change create child to store",
+   "score": 0.8395457373361822,
+   "effective": 3.224756584189902,
+   "topShare": 0.6336526707792023
+  },
+  {
+   "name": "C15728",
+   "cls": "birth|death|snag/vitality",
+   "text": "on birth | self reaches age 2 | range 1 diagonal | trees | tags flowering | pick 1 by random | change remove; add read target.age × 10",
+   "score": 0.8394463012096448,
+   "effective": 3.4936942116288474,
+   "topShare": 0.6107027618070916
+  },
+  {
+   "name": "C16571",
+   "cls": "birth|death|snag/vitality",
+   "text": "on birth | self reaches age 4 | range 2 diagonal | trees | tags broadleaf | pick 1 by random | change remove; add read target.age × 10",
+   "score": 0.8369776121413762,
+   "effective": 2.9475197692498587,
+   "topShare": 0.6798996841167849
+  },
+  {
+   "name": "C10112",
+   "cls": "death|death|snag",
+   "text": "on death | self reaches age 2 | range 1 diagonal | trees | — | all | change remove",
+   "score": 0.8355654487971816,
+   "effective": 2.961508216939932,
+   "topShare": 0.6726863414119385
+  },
+  {
+   "name": "C15029",
+   "cls": "birth|remove|free cell",
+   "text": "on birth | — | range 1 cross | snags | — | all | change remove",
+   "score": 0.8337951417019455,
+   "effective": 3.184912362990203,
+   "topShare": 0.6285507508594174
+  },
+  {
+   "name": "C15727",
+   "cls": "birth|death|snag/vitality",
+   "text": "on birth | self reaches age 2 | range 1 diagonal | trees | tags flowering | pick 1 by random | change remove; add 20",
+   "score": 0.8287522998983881,
+   "effective": 3.4394523104535124,
+   "topShare": 0.6133600832754031
+  },
+  {
+   "name": "C15914",
+   "cls": "birth|remove|free cell/vitality",
+   "text": "on birth | self reaches age 2 | range 2 cross | snags | — | all | change remove; add read target.age × 10",
+   "score": 0.8259831642058322,
+   "effective": 3.038389664511481,
+   "topShare": 0.6666895638094303
+  },
+  {
+   "name": "C13054",
+   "cls": "activate|death|snag",
+   "text": "on activate | — | range 1 | trees | tags conifer | all | change remove",
+   "score": 0.8245474402540356,
+   "effective": 3.7264444960201133,
+   "topShare": 0.5447819330864311
+  },
+  {
+   "name": "C1894",
+   "cls": "timer/activate|death|snag",
+   "text": "every 2 | — | range 1 | trees | tags conifer | all | change remove",
+   "score": 0.8231899671169478,
+   "effective": 4.067708129097182,
+   "topShare": 0.48419008790458706
+  },
+  {
+   "name": "C8869",
+   "cls": "planted|remove|free cell",
+   "text": "on planted | self reaches age 4 | range 1 cross | snags | — | all | change remove",
+   "score": 0.8184136965304029,
+   "effective": 3.733326239372035,
+   "topShare": 0.5551947356776317
+  },
+  {
+   "name": "C9338",
+   "cls": "death|death|snag",
+   "text": "on death | — | range 1 | trees | tags broadleaf | all | change remove",
+   "score": 0.8098570855201354,
+   "effective": 3.0042847218200603,
+   "topShare": 0.6676512261580382
+  },
+  {
+   "name": "C16263",
+   "cls": "birth|remove|free cell/vitality",
+   "text": "on birth | self reaches age 4 | range 1 cross | snags | — | all | change remove; add read target.age × 10",
+   "score": 0.807029834693366,
+   "effective": 3.295315230603933,
+   "topShare": 0.6115189942653265
+  },
+  {
+   "name": "C14675",
+   "cls": "activate|birth|store card/lifespan cost",
+   "text": "on activate | self reaches age 4 | range 2 cross | trees | tags flowering | pick 1 by oldest | change create child to store",
+   "score": 0.7990726218306374,
+   "effective": 3.487084864841762,
+   "topShare": 0.5845073360684236
+  },
+  {
+   "name": "C4995",
+   "cls": "timer/activate|death|snag/vitality",
+   "text": "every 3 | self reaches age 4 | range 1 | trees | tags flowering | all | change remove; add 20",
+   "score": 0.7958622670994484,
+   "effective": 3.1322982167357605,
+   "topShare": 0.6652356020942408
+  },
+  {
+   "name": "C11621",
+   "cls": "remove|death|snag",
+   "text": "on remove | — | range 2 diagonal | trees | — | pick 1 by random | change remove",
+   "score": 0.789908067444395,
+   "effective": 3.38496228321798,
+   "topShare": 0.6005811618512131
+  },
+  {
+   "name": "C13036",
+   "cls": "activate|death|snag/vitality",
+   "text": "on activate | — | range 1 | trees | tags broadleaf | all | change remove; add read target.age × 10",
+   "score": 0.7861272153550465,
+   "effective": 3.337734663055666,
+   "topShare": 0.6177625952464934
+  },
+  {
+   "name": "C8373",
+   "cls": "planted|death|snag",
+   "text": "on planted | self reaches age 2 | range 2 | trees | tags broadleaf | all | change remove",
+   "score": 0.7779202702746787,
+   "effective": 2.4984701802077085,
+   "topShare": 0.7440705148284115
+  },
+  {
+   "name": "C16244",
+   "cls": "birth|death|snag/vitality",
+   "text": "on birth | self reaches age 4 | range 1 cross | trees | tags flowering | all | change remove; add 20",
+   "score": 0.7733059061160432,
+   "effective": 3.6305956889181217,
+   "topShare": 0.5742741919303385
+  },
+  {
+   "name": "C4527",
+   "cls": "timer/activate|death|snag/vitality",
+   "text": "every 3 | self reaches age 2 | range 1 diagonal | trees | tags broadleaf | pick 1 by random | change remove; add 20",
+   "score": 0.7698879226096906,
+   "effective": 3.0310117641193774,
+   "topShare": 0.6671281013736556
+  },
+  {
+   "name": "C14932",
+   "cls": "birth|death|snag",
+   "text": "on birth | — | range 1 | trees | tags flowering | pick 1 by random | change remove",
+   "score": 0.7654569957383496,
+   "effective": 3.4152666623423196,
+   "topShare": 0.6012266606090834
+  },
+  {
+   "name": "C12140",
+   "cls": "remove|death|snag/vitality",
+   "text": "on remove | self reaches age 2 | range 2 cross | trees | — | all | change remove; add read target.age × 10",
+   "score": 0.7592886613815402,
+   "effective": 3.6981549846673696,
+   "topShare": 0.593647369515693
+  },
+  {
+   "name": "C13917",
+   "cls": "activate|death|snag",
+   "text": "on activate | self reaches age 2 | range 2 | trees | tags broadleaf | all | change remove",
+   "score": 0.7578007623096688,
+   "effective": 3.1195161973890837,
+   "topShare": 0.6364931764429362
+  },
+  {
+   "name": "C16054",
+   "cls": "birth|death|snag/vitality",
+   "text": "on birth | self reaches age 2 | roots | trees | tags conifer | all | change remove; add read target.age × 10",
+   "score": 0.7565438855798365,
+   "effective": 4.308590897994174,
+   "topShare": 0.42641308018256485
+  },
+  {
+   "name": "C13430",
+   "cls": "activate|death|snag",
+   "text": "on activate | — | range 2 cross | trees | tags flowering | all | change remove",
+   "score": 0.7537932427928286,
+   "effective": 3.5178635554487427,
+   "topShare": 0.5861102421322655
+  },
+  {
+   "name": "C15228",
+   "cls": "birth|death|snag",
+   "text": "on birth | — | range 2 cross | trees | — | pick 1 by random | change remove",
+   "score": 0.7443473936840515,
+   "effective": 2.752283718762757,
+   "topShare": 0.6924881544383977
+  },
+  {
+   "name": "C7336",
+   "cls": "timer/activate|death|snag",
+   "text": "every 4 | self reaches age 4 | roots | trees | tags broadleaf | all | change remove",
+   "score": 0.7354025619474647,
+   "effective": 2.7887111883669173,
+   "topShare": 0.6771977891753017
+  },
+  {
+   "name": "C13203",
+   "cls": "activate|death|snag/vitality",
+   "text": "on activate | — | range 1 diagonal | trees | — | pick 1 by random | change remove; add 20",
+   "score": 0.7328894314850707,
+   "effective": 3.6312084108647853,
+   "topShare": 0.5605055882444506
+  },
+  {
+   "name": "C14077",
+   "cls": "activate|death|snag/vitality",
+   "text": "on activate | self reaches age 2 | range 2 diagonal | trees | — | all | change remove; add read target.age × 10",
+   "score": 0.7328075195366656,
+   "effective": 3.4455534283584885,
+   "topShare": 0.6214738510301109
+  },
+  {
+   "name": "C12138",
+   "cls": "remove|death|snag",
+   "text": "on remove | self reaches age 2 | range 2 cross | trees | — | all | change remove",
+   "score": 0.7282074396025986,
+   "effective": 3.374535844554872,
+   "topShare": 0.6106542083973909
+  },
+  {
+   "name": "C8247",
+   "cls": "planted|death|snag/vitality",
+   "text": "on planted | self reaches age 2 | range 1 cross | trees | tags flowering | pick 1 by random | change remove; add read target.age × 10",
+   "score": 0.7279918116178106,
+   "effective": 3.27492122212118,
+   "topShare": 0.6296792854254215
+  },
+  {
+   "name": "C8990",
+   "cls": "planted|death|snag/vitality",
+   "text": "on planted | self reaches age 4 | range 2 | trees | tags broadleaf | all | change remove; add 20",
+   "score": 0.727387947368233,
+   "effective": 3.466870089655231,
+   "topShare": 0.6102955640236232
+  },
+  {
+   "name": "C11710",
+   "cls": "remove|death|snag",
+   "text": "on remove | — | roots | trees | — | pick 1 by random | change remove",
+   "score": 0.6963789115507375,
+   "effective": 3.4500290975970036,
+   "topShare": 0.5981810910491313
+  },
+  {
+   "name": "C15795",
+   "cls": "birth|death|snag",
+   "text": "on birth | self reaches age 2 | range 2 | trees | tags conifer | pick 1 by random | change remove",
+   "score": 0.6895994585454945,
+   "effective": 3.434836618071044,
+   "topShare": 0.5824699075613486
+  },
+  {
+   "name": "C741",
+   "cls": "timer/activate|death|snag",
+   "text": "every 1 | self reaches age 2 | range 1 cross | trees | tags broadleaf | pick 1 by random | change remove",
+   "score": 0.6882357173020129,
+   "effective": 2.4466005745951325,
+   "topShare": 0.7502445846174638
+  },
+  {
+   "name": "C12061",
+   "cls": "remove|death|snag/vitality",
+   "text": "on remove | self reaches age 2 | range 2 | trees | — | pick 1 by random | change remove; add read target.age × 10",
+   "score": 0.68271365411998,
+   "effective": 3.5091557242573894,
+   "topShare": 0.6145004980000949
+  },
+  {
+   "name": "C6198",
+   "cls": "timer/activate|death|snag/vitality",
+   "text": "every 4 | self reaches age 2 | range 1 | trees | tags broadleaf | pick 1 by random | change remove; add read target.age × 10",
+   "score": 0.6749374016455372,
+   "effective": 3.3419736849165087,
+   "topShare": 0.6208043115131268
+  },
+  {
+   "name": "C7648",
+   "cls": "planted|death|snag",
+   "text": "on planted | — | range 1 diagonal | trees | — | all | change remove",
+   "score": 0.6743945441570844,
+   "effective": 3.3529439259198135,
+   "topShare": 0.5961996629670521
+  },
+  {
+   "name": "C10518",
+   "cls": "death|death|snag",
+   "text": "on death | self reaches age 2 | roots | trees | tags conifer | pick 1 by random | change remove",
+   "score": 0.6702460518161533,
+   "effective": 3.658200538014475,
+   "topShare": 0.540863736765938
+  },
+  {
+   "name": "C12377",
+   "cls": "remove|death|snag/vitality",
+   "text": "on remove | self reaches age 2 | roots | trees | tags flowering | all | change remove; add 20",
+   "score": 0.6640214911294532,
+   "effective": 3.9398443600395465,
+   "topShare": 0.5540030681205689
+  },
+  {
+   "name": "C8542",
+   "cls": "planted|death|snag/vitality",
+   "text": "on planted | self reaches age 2 | range 2 diagonal | trees | — | pick 1 by random | change remove; add 20",
+   "score": 0.6598613449301702,
+   "effective": 4.057574681707338,
+   "topShare": 0.5220155566179986
+  },
+  {
+   "name": "C15478",
+   "cls": "birth|death|snag",
+   "text": "on birth | self reaches age 2 | range 1 | trees | — | all | change remove",
+   "score": 0.6561408519010314,
+   "effective": 3.36644196145196,
+   "topShare": 0.6047055777002969
+  },
+  {
+   "name": "C12992",
+   "cls": "remove|death|snag",
+   "text": "on remove | self reaches age 4 | roots | trees | tags flowering | all | change remove",
+   "score": 0.6548128127321735,
+   "effective": 3.2891688963547328,
+   "topShare": 0.6337379372005559
+  },
+  {
+   "name": "C16539",
+   "cls": "birth|death|snag",
+   "text": "on birth | self reaches age 4 | range 2 diagonal | trees | — | all | change remove",
+   "score": 0.6431399516959948,
+   "effective": 3.1356106906271286,
+   "topShare": 0.6425426556296985
+  },
+  {
+   "name": "C14951",
+   "cls": "birth|death|snag",
+   "text": "on birth | — | range 1 cross | trees | — | all | change remove",
+   "score": 0.6415421518261852,
+   "effective": 3.3820673184229317,
+   "topShare": 0.5990175022594533
+  },
+  {
+   "name": "C8075",
+   "cls": "planted|death|snag/vitality",
+   "text": "on planted | — | roots | trees | tags flowering | pick 1 by random | change remove; add 20",
+   "score": 0.6360940278823539,
+   "effective": 2.99373392478763,
+   "topShare": 0.6991728643914645
+  },
+  {
+   "name": "C4506",
+   "cls": "timer/activate|death|snag",
+   "text": "every 3 | self reaches age 2 | range 1 diagonal | trees | — | pick 1 by random | change remove",
+   "score": 0.6354401909131404,
+   "effective": 3.324570854648227,
+   "topShare": 0.6059022858891395
+  },
+  {
+   "name": "C8690",
+   "cls": "planted|death|snag",
+   "text": "on planted | self reaches age 2 | roots | trees | tags flowering | pick 1 by random | change remove",
+   "score": 0.6086861415477314,
+   "effective": 2.9389415840893385,
+   "topShare": 0.6781934246212873
+  },
+  {
+   "name": "C10261",
+   "cls": "death|death|snag",
+   "text": "on death | self reaches age 2 | range 2 | trees | tags flowering | all | change remove",
+   "score": 0.570350069411674,
+   "effective": 3.5930821655966723,
+   "topShare": 0.5828658159536793
+  },
+  {
+   "name": "C7050",
+   "cls": "timer/activate|death|snag/vitality",
+   "text": "every 4 | self reaches age 4 | range 2 | trees | — | all | change remove; add 20",
+   "score": 0.5649176226949469,
+   "effective": 3.923422965278565,
+   "topShare": 0.5520409406604119
+  },
+  {
+   "name": "C3680",
+   "cls": "timer/activate|death|snag",
+   "text": "every 2 | self reaches age 4 | roots | trees | tags flowering | all | change remove",
+   "score": 0.5589137682407933,
+   "effective": 3.0346317499131423,
+   "topShare": 0.6566157379017001
+  },
+  {
+   "name": "C3630",
+   "cls": "timer/activate|death|snag",
+   "text": "every 2 | self reaches age 4 | roots | trees | — | pick 1 by random | change remove",
+   "score": 0.5258120313218569,
+   "effective": 2.9425719953156633,
+   "topShare": 0.6620983903290452
+  },
+  {
+   "name": "C8620",
+   "cls": "planted|death|snag",
+   "text": "on planted | self reaches age 2 | roots | trees | — | all | change remove",
+   "score": 0.5002006276575219,
+   "effective": 2.7730254753747414,
+   "topShare": 0.6795482328899594
+  }
+ ]
+}

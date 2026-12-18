@@ -45,7 +45,8 @@ export function selectTargets(state, tree, rule) {
   const forced = rule.do.some((d) => d.verb === 'change' && d.op === 'create child');
   if (forced && typeof rule.pick === 'number') {
     // FBG-14 forced breed: oldest neighbours first, ties by lower order.
-    out = [...out].sort((a, b) => b.tree.age - a.tree.age || a.tree.order - b.tree.order).slice(0, rule.pick);
+    // TG-6: only living trees can be bred; a deadwood filter leaves snag cells, which have no tree.
+    out = out.filter((c) => c.tree).sort((a, b) => b.tree.age - a.tree.age || a.tree.order - b.tree.order).slice(0, rule.pick);
   } else if (typeof rule.pick === 'number' && out.length > rule.pick) {
     const keep = new Set(state.rng.shuffle(out).slice(0, rule.pick));
     out = out.filter((c) => keep.has(c));

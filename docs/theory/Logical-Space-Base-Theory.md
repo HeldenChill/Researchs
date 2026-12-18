@@ -1,7 +1,7 @@
 # Logical Space Base Theory — Core
 
 > **Entry point.** When starting a new game, point to this file. It is the compact, canonical statement of the base theory.
-> **Version:** `2026-11-20-logical-space-v0.3.1-draft` (patches holes H1 to H6 from the 2026-11-03 critical review). Supersedes v0.2.1.
+> **Version:** `2026-12-18-logical-space-v0.3.2-draft` adds L22 on experimental refinement.
 > **Status:** Draft theory. Definitions and principles are agreed with the owner where marked. Items marked **v0.3 patch** were written at the owner's request on 2026-11-03 and are open for discussion in the [critique and study record](../../.cursor/plans/design/2026-11-03-logical-space-critique-and-study.md). **No emergence measure is validated yet.** Treat every measure as a hypothesis until tested. **Freeze lifted 2026-11-20 (AG-12):** the owner unblocked v0.3 (it was frozen 2026-11-12 pending the Forest_Bloom slice, see [plan](../../.cursor/plans/implement/2026-11-12-forest-bloom-slice-reference-case.md)). L18 to L21 and catalog type I7 were added as provisional (2 cases, 0 playtests).
 > **Detail lives elsewhere:** math explainer [Logical-Space-Mathematical-Foundations.md](Logical-Space-Mathematical-Foundations.md); step-by-step procedure [playbook](../../.cursor/playbooks/playbook-decompose-game-to-logical-space.md); full reasoning and decision history [discussion record](../../.cursor/plans/design/2026-10-24-logical-space-base-theory.md).
 
@@ -81,6 +81,7 @@ flowchart LR
 | L19 | **Two-loop rule.** A second loop gets its own graph when it has its own state and clock, and its outputs do not return to the first loop as system state. Draw both loops in one frame; system links are one-way arrows. A link through the player (via $Y$) is not a system edge; measure it with decision dependence (L21). Link tests: cut the link, decision dependence, shared tick. | **Agreed** AG-14 (2026-11-20), provisional |
 | L20 | **Feeling layer.** Each loop produces feelings, recorded per beat, not per loop; one beat may carry several. Feelings reinforce, contrast or conflict. A divided-attention conflict (two loops demand the player's eyes at once) is the main check point, and $Y$ must show both sources at that moment. | **Agreed** AG-15 (2026-11-20), provisional |
 | L21 | **Decoupling detector.** Two loops count as merged only if two pre-registered tests pass: (1) decision dependence: player choices in loop A change with loop B state; (2) feeling co-occurrence: beats carry feelings from both loops together. Additive coupling (a flat cost per action) does not merge; merging needs a product term inside an operator (L6). | **Agreed** AG-16 (2026-11-20), provisional; detector not yet run |
+| L22 | **Preserve meaningful choices through repeated experiments.** Rules define possible interactions. Their consequences for play require repeated simulation, stress tests and player observation. Where strategic variety matters, treat persistent loss of viable alternatives as a viability concern (L16). Allow surprising outcomes and unequal rewards. | **Agreed** AG-18 (2026-12-18), design principle. Measures remain hypotheses. |
 
 ### 3.1 Worked Example of L2 to L5
 
@@ -128,6 +129,12 @@ flowchart TD
 | P5 | How much emerges, and of the targeted kind? | Measures M1 to M6 |
 | P6 | Is the emergence good? | Viability conditions hold across seeds (L16); dominance, softlock, runaway, invariant and fake-choice checks |
 | P7 | Does the player see it and enjoy it? (v0.3 patch) | Perceivability table: each target event, its cause and effect in $Y$. **Playtest kit (AG-11), in priority order:** (1) free-choice continuation: after the session, tell the player they may stop or keep playing, record minutes played voluntarily; (2) retell: "most memorable moment, and why did it happen?" — a correct cause means the emergence is legible; (3) IMI Interest/Enjoyment subscale only when comparing versions. Correlate P5 measures with these results |
+
+**Applying L22 across P5–P7.** Start with a candidate set. Sample ordinary play across strategies and starting conditions. Separately search for extreme outcomes. Record how often an opportunity arises, how difficult it is to exploit when available, and what it returns at comparable investment over both short and long horizons. A search that knows future draws can expose a possibility but cannot estimate how often players find it.
+
+Investigate recurring patterns where an easy, common option outperforms most alternatives, a rare and difficult option consistently offers little payoff, or one element makes substitutes irrelevant across situations. Check whether removing or replacing that element changes which strategies succeed. Frequent use alone can also indicate a shared enabler of diverse strategies.
+
+Replay examples, isolate the cause, change one factor and retest on prior cases and fresh starts. Keep unexpected strategies that leave meaningful choices open. Use P7 to check perceived difficulty and whether players actually face interesting decisions. Finite trials cannot rule out every imbalance.
 
 ### 4.1 Basis Ladder: How a Space Is Grown
 
@@ -291,3 +298,4 @@ Links and discussion: [critique and study record](../../.cursor/plans/design/202
 | v0.2.1 | 2026-10-24 | AG-6: principle L12 and basis ladder, section 4.1; detector versus spec; modes A and B |
 | v0.3-draft | 2026-11-03 | Critical review patches H1 to H6: Fourier limit and positioning; model adds $\mathcal{V}$ and $Y$; meta-action and progression terms; L2 via ablation; L6 narrowed to weak emergence; L13 to L15; P7 player gate; M1 caution; measure validation; prior art section 11. Later same day: AG-7 (L6), AG-8 (viability condition, L16), AG-9 (compress through Y, L17), AG-10 (basis selection rule in L3), AG-11 (P7 playtest kit) |
 | v0.3.1-draft | 2026-11-20 | AG-12: freeze lifted by owner. AG-13 to AG-16: L18 core loop first, L19 two-loop rule, L20 feeling layer, L21 decoupling detector; AG-17: catalog type I7 loop coupling. P0 evidence extended. Provisional: from A Fishing Night and PEAK, no playtest |
+| v0.3.2-draft | 2026-12-18 | [AG-18](../../memory/2026-12-18-logical-space-emergence.md) adds L22 and guidance for testing strategy diversity across P5–P7. |

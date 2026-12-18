@@ -1,0 +1,50 @@
+
+## aspenWake  vitality 30  births 0  snags 0
+  w1 Aspen (neighbor planted) -> 0,1 2,1 2,2
+  w2 Oak (activate) -> 1,1 +10
+  w2 Oak (activate) -> 1,1 +10
+  w2 Hawthorn (activate) -> 1,1 2,1 +10
+
+## figRowanElder  vitality 40  births 0  snags 0
+  w1 Strangler Fig -> 0,1 +10
+  w1 Oak -> 1,1 +10
+  w2 Rowan (death) -> 0,1 +20
+
+## figRowanElderNear  vitality 100  births 0  snags 1
+  w1 Strangler Fig -> 0,1 +10
+  w1 Oak -> 1,1 +10
+  w1 Oak -> 1,1 +10
+  w2 Rowan (death) -> 0,1 +20
+  w3 Elder (remove) -> 1,0 1,1
+  w4 Strangler Fig (activate) -> 2,2 +50
+
+## mournerWithFig  vitality 120  births 0  snags 2
+  w1 Strangler Fig -> 2,2 +50
+  w1 Oak -> 1,1 1,2 +20
+  w1 Oak -> 1,1 1,2 +20
+  w2 Mourner (death) -> 0,1 1,1
+  w3 Oak (activate) -> 1,1 1,2 +20
+  w3 Strangler Fig (activate) -> 0,1 +10
+  w4 Mourner (death) -> 1,1
+
+## mournerAlone  vitality 20  births 0  snags 0
+  w1 Oak -> 1,2 +10
+  w1 Oak -> 1,2 +10
+
+## figAlone  vitality 30  births 0  snags 1
+  w1 Strangler Fig -> 0,1 +10
+  w1 Oak -> 1,1 +10
+  w1 Oak -> 1,1 +10
+
+## firedBoost  vitality 40  births 0  snags 0
+  w1 FiredBoost -> 2,1 2,2
+  w1 Oak -> 1,1 2,2 +20
+  w1 Oak -> 1,1 2,1 +20
+
+## auraAdd  vitality 10  births 0  snags 0
+  w1 Oak -> 1,1 +10
+
+## randomBreed  vitality 20  births 1  snags 0
+  w1 RandomBreed -> 2,1
+  w1 Oak -> 1,1 +10
+  w1 Oak -> 1,1 +10

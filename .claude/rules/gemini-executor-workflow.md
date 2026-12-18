@@ -1,6 +1,6 @@
 # Rule: Gemini Executor Workflow
 
-**Scope:** Universal — no project config needed. Applies only in projects where the owner uses Gemini as the implementing executor. Complements [plan-files.md](plan-files.md), [dispatch-brief.md](dispatch-brief.md) and [no-unrequested-subagents.md](no-unrequested-subagents.md).
+**Scope:** Universal — no project config needed. Applies only in projects where the owner uses Gemini as the implementing executor. Complements [plan-files.md](plan-files.md), [dispatch-brief.md](dispatch-brief.md) and [subagent-policy.md](subagent-policy.md).
 
 ---
 
@@ -53,7 +53,7 @@ Roles: **Claude plans and reviews, Gemini implements.** The owner runs Gemini; C
 6. Diff deviations from Global Constraints, especially anything touching secrets or unplanned conveniences.
 7. Review Gemini's memory and status edits like code; they have contained wrong lessons.
 8. A larger-than-expected diff may be right; ask for the justification before calling it churn.
-9. Independent reviewer subagents follow `no-unrequested-subagents.md`: only on an explicit `superpowers:requesting-code-review` request or user ask; read-only, tailored brief, no recursion.
+9. Independent reviewer subagents follow `subagent-policy.md`: only on an explicit `superpowers:requesting-code-review` request or user ask; read-only, tailored brief, no recursion.
 
 ### Known Gemini habits
 

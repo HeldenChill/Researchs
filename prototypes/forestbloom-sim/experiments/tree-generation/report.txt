@@ -1,0 +1,120 @@
+# Tree candidate generator report (seed 20261218)
+bounds: when 10 x condition 3 x reach 7 x target 6 x select 3 x do 14
+enumerated 52920, duplicate sentences 0
+grammar valid 52920, engine supported 19350, inert 1512, live 17838, live with distinct engine rule 17838
+
+## Engine rejections by reason
+ 10206  boost and modify run only as always auras (waves.js skips them when fired)
+  8766  engine picks at random for every other step
+  5724  cells kind: engine only knows add to soil
+  3528  auras ignore when.mature: always + reaches would be dropped
+  2835  add to soil needs kind cells
+  1188  always rules never fire, so fired steps never run
+   945  engine picks oldest for create child
+   252  roots aura runs as range 1 (rules.js auras), not roots
+    72  auras ignore pick
+    54  auras reach living trees only
+
+## Inert by reason
+   756  snags cannot be activated or bred
+   378  read target age of a snag is 0
+   378  roots holds living trees only, never snags
+
+## Live candidates by hears -> emits
+  4104  timer/activate -> (none)
+  2016  timer/activate -> death
+  1026  planted -> (none)
+  1026  death -> (none)
+  1026  remove -> (none)
+  1026  activate -> (none)
+  1026  birth -> (none)
+   672  timer/activate -> activate
+   672  timer/activate -> birth
+   504  planted -> death
+   504  death -> death
+   504  remove -> death
+   504  activate -> death
+   504  birth -> death
+   432  timer/activate -> remove
+   168  planted -> activate
+   168  planted -> birth
+   168  death -> activate
+   168  death -> birth
+   168  remove -> activate
+   168  remove -> birth
+   168  activate -> activate
+   168  activate -> birth
+   168  birth -> activate
+   168  birth -> birth
+   108  planted -> remove
+   108  death -> remove
+   108  remove -> remove
+   108  activate -> remove
+   108  birth -> remove
+    72  aura -> (none)
+
+## Controls (11 reaction presets)
+Oak            grammar ok  engine ok  round-trip same  in generated set yes  | every 2 | — | range 1 | trees | tags broadleaf | all | add 10
+Birch          grammar ok  engine ok  round-trip same  in generated set yes  | always | — | range 1 | trees | — | all | boost 0.5
+Aspen          grammar ok  engine ok  round-trip same  in generated set yes  | on planted | — | roots | trees | — | all | activate
+Linden         grammar ok  engine ok  round-trip same  in generated set yes  | every 2 | — | range 1 | trees | — | pick 1 by oldest | change create child
+Rowan          grammar ok  engine ok  round-trip same  in generated set yes  | on death | — | range 1 | snags | — | all | change remove; add 20
+Willow         grammar ok  engine ok  round-trip same  in generated set yes  | always | — | range 1 | trees | — | all | modify timer -1
+Strangler Fig  grammar ok  engine ok  round-trip same  in generated set yes  | every 2 | — | range 1 | trees | tags broadleaf | pick 1 by random | change remove; add read target.age × 10
+Yew            grammar ok  engine ok  round-trip same  in generated set yes  | every 1 | self reaches age 4 | range 2 | trees | — | all | add 15
+Alder          grammar ok  engine ok  round-trip same  in generated set yes  | every 2 | — | range 1 | cells | — | all | add 1 to soil
+Elder          grammar ok  engine ok  round-trip same  in generated set yes  | on remove | — | range 1 | trees | — | all | activate
+Hawthorn       grammar ok  engine ok  round-trip same  in generated set yes  | on activate | — | range 1 | trees | — | all | add 5
+
+## Representative live sentences (seeded sample of 15)
+  on planted | self reaches age 4 | range 2 cross | snags | — | all | change remove; add 20   [hears planted; emits remove; out free cell/vitality]
+  on death | self reaches age 2 | range 1 diagonal | trees | tags conifer | all | change remove; add 20   [hears death; emits death; out snag/vitality]
+  every 2 | — | range 2 cross | trees | tags conifer | all | change remove; add 20   [hears timer/activate; emits death; out snag/vitality]
+  on death | self reaches age 4 | range 2 diagonal | trees | — | pick 1 by random | change remove; add read target.age × 10   [hears death; emits death; out snag/vitality]
+  on planted | self reaches age 4 | range 1 | trees | tags broadleaf | pick 1 by random | add 15   [hears planted; emits -; out vitality]
+  on birth | — | roots | trees | tags conifer | all | change remove; add 20   [hears birth; emits death; out snag/vitality]
+  every 2 | self reaches age 4 | range 2 diagonal | trees | — | pick 1 by random | activate   [hears timer/activate; emits activate; out ]
+  on remove | self reaches age 4 | range 2 | trees | tags broadleaf | all | activate   [hears remove; emits activate; out ]
+  on activate | self reaches age 2 | range 1 diagonal | trees | — | all | add 10   [hears activate; emits -; out vitality]
+  on death | self reaches age 2 | range 2 | snags | — | all | add 15   [hears death; emits -; out vitality]
+  every 2 | — | roots | trees | tags flowering | pick 1 by random | change remove   [hears timer/activate; emits death; out snag]
+  on remove | self reaches age 4 | range 2 cross | trees | tags conifer | pick 1 by oldest | change create child to store   [hears remove; emits birth; out store card/lifespan cost]
+  on death | self reaches age 4 | range 2 diagonal | trees | tags conifer | all | change remove   [hears death; emits death; out snag]
+  on planted | self reaches age 2 | roots | trees | tags conifer | all | add 20   [hears planted; emits -; out vitality]
+  every 2 | — | range 2 diagonal | snags | — | all | add 15   [hears timer/activate; emits -; out vitality]
+
+## Representative engine-rejected sentences (seeded sample of 8)
+  on remove | self reaches age 4 | range 1 | cells | — | all | change remove
+      -> cells kind: engine only knows add to soil
+  always | self reaches age 4 | range 2 cross | cells | — | all | add read target.age × 10
+      -> auras ignore when.mature: always + reaches would be dropped
+  every 3 | self reaches age 2 | range 1 cross | trees | tags broadleaf | pick 1 by oldest | boost 0.5
+      -> boost and modify run only as always auras (waves.js skips them when fired)
+  on remove | self reaches age 2 | range 2 diagonal | snags | — | pick 1 by oldest | add 10
+      -> engine picks at random for every other step
+  every 1 | — | range 2 cross | trees | tags conifer | pick 1 by random | change create child to store
+      -> engine picks oldest for create child
+  every 3 | self reaches age 4 | range 2 diagonal | trees | tags flowering | pick 1 by oldest | change remove; add read target.age × 10
+      -> engine picks at random for every other step
+  every 2 | self reaches age 2 | roots | snags | — | pick 1 by random | change create child to store
+      -> engine picks oldest for create child
+  always | — | range 1 diagonal | cells | — | pick 1 by oldest | modify timer -1
+      -> cells kind: engine only knows add to soil
+
+## Inert examples (seeded sample of 4)
+  on birth | — | roots | snags | — | all | change remove; add read target.age × 10
+      -> roots holds living trees only, never snags
+  on planted | self reaches age 2 | range 2 cross | snags | — | all | change create child to store
+      -> snags cannot be activated or bred
+  on planted | — | range 2 | snags | — | all | activate
+      -> snags cannot be activated or bred
+  on activate | self reaches age 2 | roots | snags | — | pick 1 by random | add 10
+      -> roots holds living trees only, never snags
+
+## Grammar-invalid probes (outside bounds on purpose)
+  {"every":0} {"range":1} -> WHEN: every N needs N at least 1 (law L9), got 0
+  {"on":"sunrise"} {"range":1} -> WHEN: unknown event "sunrise"
+  {"every":2} {"range":0,"shape":"cross"} -> REACH: range 0 takes no shape
+  {"every":2} {"range":1} -> THEN: only world sentences may carry a then clause (O1)
+  {"always":true} {"range":1} -> DO: modify needs what timer, tags; got "undefined"
+  {"every":2} {"parts":[{"range":1},{"range":2},{"range":1},{"range":3}]} -> REACH: parts needs 1 to 3 range parts

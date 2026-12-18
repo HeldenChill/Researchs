@@ -1,0 +1,1246 @@
+{
+ "engine": "guard",
+ "control": [
+  {
+   "name": "C93",
+   "text": "every 1 | — | range 1 cross | trees | — | all | add read target.age × 10",
+   "roots": false,
+   "age": true
+  },
+  {
+   "name": "C4310",
+   "text": "every 3 | — | roots | cells | — | all | add 1 to soil",
+   "roots": true,
+   "age": false
+  },
+  {
+   "name": "C10467",
+   "text": "on death | self reaches age 2 | roots | trees | — | all | activate",
+   "roots": true,
+   "age": false
+  },
+  {
+   "name": "C4336",
+   "text": "every 3 | self reaches age 2 | range 1 | trees | tags broadleaf | all | add read target.age × 10",
+   "roots": false,
+   "age": true
+  },
+  {
+   "name": "C15395",
+   "text": "on birth | — | roots | trees | — | all | activate",
+   "roots": true,
+   "age": false
+  },
+  {
+   "name": "C7390",
+   "text": "every 4 | self reaches age 4 | roots | cells | — | all | add 1 to soil",
+   "roots": true,
+   "age": false
+  },
+  {
+   "name": "C14161",
+   "text": "on activate | self reaches age 2 | roots | trees | — | all | add 20",
+   "roots": true,
+   "age": false
+  },
+  {
+   "name": "C3372",
+   "text": "every 2 | self reaches age 4 | range 2 | trees | tags broadleaf | all | activate",
+   "roots": false,
+   "age": false
+  },
+  {
+   "name": "C5898",
+   "text": "every 4 | — | range 2 | cells | — | all | add 1 to soil",
+   "roots": false,
+   "age": false
+  },
+  {
+   "name": "C1941",
+   "text": "every 2 | — | range 1 cross | trees | — | all | add read target.age × 10",
+   "roots": false,
+   "age": true
+  },
+  {
+   "name": "C2207",
+   "text": "every 2 | — | range 2 cross | trees | — | all | add 20",
+   "roots": false,
+   "age": false
+  }
+ ],
+ "rows": [
+  {
+   "id": "control",
+   "label": "E unchanged",
+   "main": {
+    "score": 1,
+    "perBot": {
+     "network": 1,
+     "farmer": 1,
+     "saver": 1,
+     "spreader": 1
+    },
+    "medians": {
+     "network": 844718,
+     "farmer": 8899818,
+     "saver": 183249,
+     "spreader": 3291641
+    },
+    "peak": 12127402.5,
+    "effective": 4.924376780813221,
+    "top": "C14161",
+    "topShare": 0.3232608137032519,
+    "runaways": 0,
+    "byEvent": {
+     "timer": 36910,
+     "birth": 13431,
+     "activate": 218927,
+     "death": 15293,
+     "neighbor planted": 25
+    },
+    "shares": {
+     "C14161": 0.323,
+     "C4336": 0.246,
+     "C93": 0.17,
+     "C1941": 0.147,
+     "C2207": 0.093,
+     "hybrid": 0.021
+    }
+   },
+   "hold": {
+    "score": 1,
+    "perBot": {
+     "network": 1,
+     "farmer": 1,
+     "saver": 1,
+     "spreader": 1
+    },
+    "medians": {
+     "network": 802064,
+     "farmer": 9550385,
+     "saver": 173656,
+     "spreader": 4067379
+    },
+    "peak": 12556377.5,
+    "effective": 4.910090282453183,
+    "top": "C14161",
+    "topShare": 0.31049795084686643,
+    "runaways": 0,
+    "byEvent": {
+     "timer": 24544,
+     "activate": 147242,
+     "birth": 9143,
+     "death": 10587,
+     "neighbor planted": 24
+    },
+    "shares": {
+     "C14161": 0.31,
+     "C4336": 0.27,
+     "C93": 0.164,
+     "C1941": 0.147,
+     "C2207": 0.085,
+     "hybrid": 0.023
+    }
+   }
+  },
+  {
+   "id": "roots",
+   "label": "Roots reach to range 1",
+   "main": {
+    "score": 0.04715371752027182,
+    "perBot": {
+     "network": 0.03964402342087831,
+     "farmer": 0.04146822124745929,
+     "saver": 0.14623519740395718,
+     "spreader": 0.020564525973465645
+    },
+    "medians": {
+     "network": 35890,
+     "farmer": 347401,
+     "saver": 27734,
+     "spreader": 67568
+    },
+    "peak": 750745,
+    "effective": 4.819042370554024,
+    "top": "C4336",
+    "topShare": 0.3141397756992887,
+    "runaways": 0,
+    "byEvent": {
+     "timer": 36910,
+     "birth": 4002,
+     "activate": 38530,
+     "death": 3207,
+     "neighbor planted": 14
+    },
+    "shares": {
+     "C4336": 0.314,
+     "C93": 0.262,
+     "C1941": 0.206,
+     "C2207": 0.127,
+     "C14161": 0.065,
+     "hybrid": 0.025
+    }
+   },
+   "hold": {
+    "score": 0.04547573021810414,
+    "perBot": {
+     "network": 0.0368112629587896,
+     "farmer": 0.042679453532892306,
+     "saver": 0.14828970816870615,
+     "spreader": 0.018357272175616435
+    },
+    "medians": {
+     "network": 33541,
+     "farmer": 359323,
+     "saver": 25758,
+     "spreader": 73111
+    },
+    "peak": 674635,
+    "effective": 4.794549803593789,
+    "top": "C4336",
+    "topShare": 0.31250825576684904,
+    "runaways": 0,
+    "byEvent": {
+     "timer": 24544,
+     "activate": 25920,
+     "birth": 2747,
+     "death": 2205,
+     "neighbor planted": 8
+    },
+    "shares": {
+     "C4336": 0.313,
+     "C93": 0.28,
+     "C1941": 0.197,
+     "C2207": 0.119,
+     "C14161": 0.064,
+     "hybrid": 0.027
+    }
+   }
+  },
+  {
+   "id": "age",
+   "label": "age × 10 to fixed add 20",
+   "main": {
+    "score": 0.6363073470809275,
+    "perBot": {
+     "network": 0.6691335743142904,
+     "farmer": 0.5863101580629061,
+     "saver": 0.6220025876649642,
+     "spreader": 0.6717927610162381
+    },
+    "medians": {
+     "network": 609905,
+     "farmer": 5420653,
+     "saver": 124313,
+     "spreader": 2246220
+    },
+    "peak": 8270390,
+    "effective": 4.148039178948832,
+    "top": "C14161",
+    "topShare": 0.506296470436802,
+    "runaways": 0,
+    "byEvent": {
+     "timer": 36997,
+     "birth": 13603,
+     "activate": 219347,
+     "death": 15010,
+     "neighbor planted": 28
+    },
+    "shares": {
+     "C14161": 0.506,
+     "C2207": 0.151,
+     "C4336": 0.14,
+     "C93": 0.099,
+     "C1941": 0.081,
+     "hybrid": 0.022
+    }
+   },
+   "hold": {
+    "score": 0.6172588483080935,
+    "perBot": {
+     "network": 0.6794698925859596,
+     "farmer": 0.6032580685683561,
+     "saver": 0.56464562397016,
+     "spreader": 0.6272201080338121
+    },
+    "medians": {
+     "network": 502705,
+     "farmer": 5485490,
+     "saver": 97598,
+     "spreader": 2370818
+    },
+    "peak": 7890995,
+    "effective": 4.196775354462874,
+    "top": "C14161",
+    "topShare": 0.5000665315394309,
+    "runaways": 0,
+    "byEvent": {
+     "timer": 24680,
+     "activate": 147576,
+     "birth": 9091,
+     "death": 10484
+    },
+    "shares": {
+     "C14161": 0.5,
+     "C4336": 0.156,
+     "C2207": 0.142,
+     "C93": 0.092,
+     "C1941": 0.085,
+     "hybrid": 0.025
+    }
+   }
+  },
+  {
+   "id": "soil",
+   "label": "soil has no effect (soilBonus 0)",
+   "main": {
+    "score": 0.10438959333823723,
+    "perBot": {
+     "network": 0.14128962639262013,
+     "farmer": 0.04901174956266786,
+     "saver": 0.28179584550151937,
+     "spreader": 0.060853246756825935
+    },
+    "medians": {
+     "network": 130250,
+     "farmer": 439325,
+     "saver": 56595,
+     "spreader": 201010
+    },
+    "peak": 690070,
+    "effective": 5.3316911319013185,
+    "top": "C14161",
+    "topShare": 0.3128434975794518,
+    "runaways": 0,
+    "byEvent": {
+     "timer": 36910,
+     "birth": 13431,
+     "activate": 218927,
+     "death": 15293,
+     "neighbor planted": 25
+    },
+    "shares": {
+     "C14161": 0.313,
+     "C4336": 0.219,
+     "C93": 0.165,
+     "C1941": 0.141,
+     "C2207": 0.1,
+     "hybrid": 0.063
+    }
+   },
+   "hold": {
+    "score": 0.10619648740748722,
+    "perBot": {
+     "network": 0.142586857733939,
+     "farmer": 0.047793394413950085,
+     "saver": 0.30246442480743296,
+     "spreader": 0.061704797653509454
+    },
+    "medians": {
+     "network": 125175,
+     "farmer": 437480,
+     "saver": 52215,
+     "spreader": 243645
+    },
+    "peak": 497770,
+    "effective": 5.362865247563787,
+    "top": "C14161",
+    "topShare": 0.3028850736379593,
+    "runaways": 0,
+    "byEvent": {
+     "timer": 24544,
+     "activate": 147242,
+     "birth": 9143,
+     "death": 10587,
+     "neighbor planted": 24
+    },
+    "shares": {
+     "C14161": 0.303,
+     "C4336": 0.234,
+     "C93": 0.16,
+     "C1941": 0.136,
+     "C2207": 0.094,
+     "hybrid": 0.073
+    }
+   }
+  },
+  {
+   "id": "birth",
+   "label": "birth activation off (Inert)",
+   "main": {
+    "score": 0.4765123442632638,
+    "perBot": {
+     "network": 0.6836047634670716,
+     "farmer": 0.37650468253069513,
+     "saver": 0.6529116857612188,
+     "spreader": 0.3068080278755223
+    },
+    "medians": {
+     "network": 606826,
+     "farmer": 3658935,
+     "saver": 117555,
+     "spreader": 1055704
+    },
+    "peak": 5587752.5,
+    "effective": 5.1532032124476395,
+    "top": "C14161",
+    "topShare": 0.30267514071949636,
+    "runaways": 0,
+    "byEvent": {
+     "timer": 36968,
+     "neighbor planted": 21027,
+     "activate": 125917,
+     "death": 15076,
+     "birth": 22
+    },
+    "shares": {
+     "C14161": 0.303,
+     "C4336": 0.239,
+     "C93": 0.179,
+     "C1941": 0.146,
+     "C2207": 0.097,
+     "hybrid": 0.036
+    }
+   },
+   "hold": {
+    "score": 0.47157459805107577,
+    "perBot": {
+     "network": 0.56240640331676,
+     "farmer": 0.37905256245867974,
+     "saver": 0.6448442332994223,
+     "spreader": 0.35974693208289255
+    },
+    "medians": {
+     "network": 478090,
+     "farmer": 3510473,
+     "saver": 99965,
+     "spreader": 1479146
+    },
+    "peak": 6183837.5,
+    "effective": 5.097376941650592,
+    "top": "C14161",
+    "topShare": 0.2908825180113685,
+    "runaways": 0,
+    "byEvent": {
+     "timer": 24441,
+     "activate": 85703,
+     "neighbor planted": 14197,
+     "death": 10448,
+     "birth": 13
+    },
+    "shares": {
+     "C14161": 0.291,
+     "C4336": 0.262,
+     "C93": 0.179,
+     "C1941": 0.144,
+     "C2207": 0.089,
+     "hybrid": 0.034
+    }
+   }
+  },
+  {
+   "id": "death",
+   "label": "death activation off (Inert)",
+   "main": {
+    "score": 0.5263080177935948,
+    "perBot": {
+     "network": 0.5684578908378595,
+     "farmer": 0.4437654085310866,
+     "saver": 0.6615302222414636,
+     "spreader": 0.4597889282943055
+    },
+    "medians": {
+     "network": 505441,
+     "farmer": 4107548,
+     "saver": 129558,
+     "spreader": 1365661
+    },
+    "peak": 7262887.5,
+    "effective": 5.114903067593319,
+    "top": "C14161",
+    "topShare": 0.30161210160442214,
+    "runaways": 0,
+    "byEvent": {
+     "timer": 36929,
+     "birth": 13406,
+     "activate": 136175,
+     "neighbor planted": 19726,
+     "death": 131
+    },
+    "shares": {
+     "C14161": 0.302,
+     "C4336": 0.233,
+     "C93": 0.181,
+     "C1941": 0.155,
+     "C2207": 0.099,
+     "hybrid": 0.029
+    }
+   },
+   "hold": {
+    "score": 0.4931884298136827,
+    "perBot": {
+     "network": 0.6527143731180362,
+     "farmer": 0.4373711396263674,
+     "saver": 0.5664211475512184,
+     "spreader": 0.36588007547959867
+    },
+    "medians": {
+     "network": 480678,
+     "farmer": 3949054,
+     "saver": 98168,
+     "spreader": 1467839
+    },
+    "peak": 8033337.5,
+    "effective": 5.04500648531593,
+    "top": "C14161",
+    "topShare": 0.3054061014007895,
+    "runaways": 0,
+    "byEvent": {
+     "timer": 24548,
+     "activate": 89033,
+     "birth": 9103,
+     "neighbor planted": 14056,
+     "death": 121
+    },
+    "shares": {
+     "C14161": 0.305,
+     "C4336": 0.258,
+     "C93": 0.169,
+     "C1941": 0.151,
+     "C2207": 0.083,
+     "hybrid": 0.034
+    }
+   }
+  },
+  {
+   "id": "tags",
+   "label": "tags cycle broadleaf/conifer/flowering",
+   "main": {
+    "score": 0.7250737401170088,
+    "perBot": {
+     "network": 0.7988886246879243,
+     "farmer": 0.659396625371447,
+     "saver": 0.7157549422629601,
+     "spreader": 0.7330462789278738
+    },
+    "medians": {
+     "network": 713159,
+     "farmer": 5829555,
+     "saver": 138384,
+     "spreader": 2648484
+    },
+    "peak": 10183845,
+    "effective": 4.631675950085263,
+    "top": "C14161",
+    "topShare": 0.39477974463156307,
+    "runaways": 0,
+    "byEvent": {
+     "timer": 36817,
+     "birth": 13300,
+     "activate": 199079,
+     "death": 15528,
+     "neighbor planted": 24
+    },
+    "shares": {
+     "C14161": 0.395,
+     "C93": 0.216,
+     "C1941": 0.182,
+     "C2207": 0.092,
+     "C4336": 0.092,
+     "hybrid": 0.022
+    }
+   },
+   "hold": {
+    "score": 0.6916256783459812,
+    "perBot": {
+     "network": 0.6370345432016205,
+     "farmer": 0.6680803945182273,
+     "saver": 0.7301131054304942,
+     "spreader": 0.7363810145335825
+    },
+    "medians": {
+     "network": 559345,
+     "farmer": 6265319,
+     "saver": 125416,
+     "spreader": 2972140
+    },
+    "peak": 8608415,
+    "effective": 4.661612321185032,
+    "top": "C14161",
+    "topShare": 0.39499232180472926,
+    "runaways": 0,
+    "byEvent": {
+     "timer": 24260,
+     "activate": 134062,
+     "birth": 9123,
+     "death": 10608,
+     "neighbor planted": 32
+    },
+    "shares": {
+     "C14161": 0.395,
+     "C93": 0.203,
+     "C1941": 0.182,
+     "C4336": 0.112,
+     "C2207": 0.088,
+     "hybrid": 0.021
+    }
+   }
+  },
+  {
+   "id": "life",
+   "label": "lifespan 6-12 and breeding varied",
+   "main": {
+    "score": 0.1397029898196265,
+    "perBot": {
+     "network": 0.21631387476918598,
+     "farmer": 0.1486953337207882,
+     "saver": 0.34764397272331266,
+     "spreader": 0.034064842219453696
+    },
+    "medians": {
+     "network": 157944,
+     "farmer": 1375895,
+     "saver": 71231,
+     "spreader": 114364
+    },
+    "peak": 2246735,
+    "effective": 4.55273610564217,
+    "top": "C4336",
+    "topShare": 0.3708770980102637,
+    "runaways": 0,
+    "byEvent": {
+     "timer": 29410,
+     "birth": 3878,
+     "activate": 88144,
+     "death": 8675
+    },
+    "shares": {
+     "C4336": 0.371,
+     "C14161": 0.298,
+     "C1941": 0.125,
+     "C2207": 0.105,
+     "C93": 0.075,
+     "hybrid": 0.027
+    }
+   },
+   "hold": {
+    "score": 0.13371260583378894,
+    "perBot": {
+     "network": 0.18314091826449955,
+     "farmer": 0.14128653388918622,
+     "saver": 0.4320586039114758,
+     "spreader": 0.028593057255030686
+    },
+    "medians": {
+     "network": 166720,
+     "farmer": 1301823,
+     "saver": 74060,
+     "spreader": 117145
+    },
+    "peak": 2869375,
+    "effective": 4.79827072391298,
+    "top": "C4336",
+    "topShare": 0.34820299421524414,
+    "runaways": 0,
+    "byEvent": {
+     "timer": 19444,
+     "activate": 58910,
+     "birth": 2440,
+     "death": 6322,
+     "neighbor planted": 2
+    },
+    "shares": {
+     "C4336": 0.348,
+     "C14161": 0.289,
+     "C1941": 0.132,
+     "C2207": 0.114,
+     "C93": 0.076,
+     "hybrid": 0.041
+    }
+   }
+  },
+  {
+   "id": "roots:C4310",
+   "label": "only C4310 roots to range 1",
+   "main": {
+    "score": 0.6809309741877692,
+    "perBot": {
+     "network": 0.6687341374592275,
+     "farmer": 0.6963252862355438,
+     "saver": 0.7572471328328491,
+     "spreader": 0.6096899856930782
+    },
+    "medians": {
+     "network": 561983,
+     "farmer": 6487436,
+     "saver": 145146,
+     "spreader": 1998575
+    },
+    "peak": 9864312.5,
+    "effective": 4.910661791849009,
+    "top": "C14161",
+    "topShare": 0.31824744412300265,
+    "runaways": 0,
+    "byEvent": {
+     "timer": 36910,
+     "birth": 13299,
+     "activate": 217894,
+     "death": 15100,
+     "neighbor planted": 25
+    },
+    "shares": {
+     "C14161": 0.318,
+     "C4336": 0.253,
+     "C93": 0.17,
+     "C1941": 0.149,
+     "C2207": 0.091,
+     "hybrid": 0.02
+    }
+   }
+  },
+  {
+   "id": "roots:C10467",
+   "label": "only C10467 roots to range 1",
+   "main": {
+    "score": 0.4754714987598342,
+    "perBot": {
+     "network": 0.425024066087049,
+     "farmer": 0.47745624496577005,
+     "saver": 0.535312632403949,
+     "spreader": 0.4704823811658718
+    },
+    "medians": {
+     "network": 340905,
+     "farmer": 4342219,
+     "saver": 94538,
+     "spreader": 1479426
+    },
+    "peak": 7520652.5,
+    "effective": 4.9973608970032295,
+    "top": "C14161",
+    "topShare": 0.3046746604866406,
+    "runaways": 0,
+    "byEvent": {
+     "timer": 36910,
+     "birth": 13308,
+     "activate": 135746,
+     "death": 4324,
+     "neighbor planted": 19
+    },
+    "shares": {
+     "C14161": 0.305,
+     "C4336": 0.242,
+     "C93": 0.181,
+     "C1941": 0.155,
+     "C2207": 0.098,
+     "hybrid": 0.02
+    }
+   }
+  },
+  {
+   "id": "roots:C15395",
+   "label": "only C15395 roots to range 1",
+   "main": {
+    "score": 0.4699596649579998,
+    "perBot": {
+     "network": 0.4904750901687707,
+     "farmer": 0.44716492387291146,
+     "saver": 0.6479125995783145,
+     "spreader": 0.34327425335738665
+    },
+    "medians": {
+     "network": 450673,
+     "farmer": 4343948,
+     "saver": 129131,
+     "spreader": 1180670
+    },
+    "peak": 6334402.5,
+    "effective": 5.027562975958887,
+    "top": "C14161",
+    "topShare": 0.30194596881637964,
+    "runaways": 0,
+    "byEvent": {
+     "timer": 36910,
+     "birth": 4441,
+     "activate": 130450,
+     "death": 14896,
+     "neighbor planted": 25
+    },
+    "shares": {
+     "C14161": 0.302,
+     "C4336": 0.249,
+     "C93": 0.179,
+     "C1941": 0.149,
+     "C2207": 0.097,
+     "hybrid": 0.024
+    }
+   }
+  },
+  {
+   "id": "roots:C7390",
+   "label": "only C7390 roots to range 1",
+   "main": {
+    "score": 0.7736016518207136,
+    "perBot": {
+     "network": 0.7851994135019937,
+     "farmer": 0.7661674091122919,
+     "saver": 0.7878717619630327,
+     "spreader": 0.7556320629099015
+    },
+    "medians": {
+     "network": 685250,
+     "farmer": 6888655,
+     "saver": 147934,
+     "spreader": 2796551
+    },
+    "peak": 10201155,
+    "effective": 4.936204825219359,
+    "top": "C14161",
+    "topShare": 0.32104067463181934,
+    "runaways": 0,
+    "byEvent": {
+     "timer": 36910,
+     "birth": 13368,
+     "activate": 218062,
+     "death": 15086,
+     "neighbor planted": 25
+    },
+    "shares": {
+     "C14161": 0.321,
+     "C4336": 0.245,
+     "C93": 0.171,
+     "C1941": 0.148,
+     "C2207": 0.093,
+     "hybrid": 0.021
+    }
+   }
+  },
+  {
+   "id": "roots:C14161",
+   "label": "only C14161 roots to range 1",
+   "main": {
+    "score": 0.7305140352199795,
+    "perBot": {
+     "network": 0.6671390682991059,
+     "farmer": 0.772807415757718,
+     "saver": 0.8031710674582788,
+     "spreader": 0.6877309145171875
+    },
+    "medians": {
+     "network": 573303,
+     "farmer": 6984705,
+     "saver": 150935,
+     "spreader": 2209820
+    },
+    "peak": 9810195,
+    "effective": 4.896047188969275,
+    "top": "C4336",
+    "topShare": 0.32970055633385215,
+    "runaways": 0,
+    "byEvent": {
+     "timer": 36910,
+     "birth": 13310,
+     "activate": 216793,
+     "death": 14973,
+     "neighbor planted": 20
+    },
+    "shares": {
+     "C4336": 0.33,
+     "C93": 0.228,
+     "C1941": 0.198,
+     "C2207": 0.125,
+     "C14161": 0.101,
+     "hybrid": 0.018
+    }
+   }
+  },
+  {
+   "id": "age:C93",
+   "label": "only C93 age to fixed",
+   "main": {
+    "score": 0.8928988059123175,
+    "perBot": {
+     "network": 0.9335850562214719,
+     "farmer": 0.8689199755511804,
+     "saver": 0.8887674609672452,
+     "spreader": 0.8816316037877092
+    },
+    "medians": {
+     "network": 787016,
+     "farmer": 7775570,
+     "saver": 171654,
+     "spreader": 2964543
+    },
+    "peak": 11358537.5,
+    "effective": 4.641014566753347,
+    "top": "C14161",
+    "topShare": 0.34990420812928164,
+    "runaways": 0,
+    "byEvent": {
+     "timer": 37289,
+     "birth": 13674,
+     "activate": 220730,
+     "death": 15168,
+     "neighbor planted": 29
+    },
+    "shares": {
+     "C14161": 0.35,
+     "C4336": 0.279,
+     "C1941": 0.171,
+     "C2207": 0.108,
+     "C93": 0.07,
+     "hybrid": 0.021
+    }
+   }
+  },
+  {
+   "id": "age:C4336",
+   "label": "only C4336 age to fixed",
+   "main": {
+    "score": 0.8615595261606669,
+    "perBot": {
+     "network": 0.8686394551994846,
+     "farmer": 0.8192210650159277,
+     "saver": 0.8915981570595938,
+     "spreader": 0.8684230255475298
+    },
+    "medians": {
+     "network": 787856,
+     "farmer": 7371049,
+     "saver": 160305,
+     "spreader": 2923679
+    },
+    "peak": 10325320,
+    "effective": 4.727511464954386,
+    "top": "C14161",
+    "topShare": 0.3931071296178924,
+    "runaways": 0,
+    "byEvent": {
+     "timer": 36695,
+     "birth": 13313,
+     "activate": 218307,
+     "death": 15315,
+     "neighbor planted": 24
+    },
+    "shares": {
+     "C14161": 0.393,
+     "C93": 0.199,
+     "C1941": 0.172,
+     "C2207": 0.11,
+     "C4336": 0.103,
+     "hybrid": 0.022
+    }
+   }
+  },
+  {
+   "id": "age:C1941",
+   "label": "only C1941 age to fixed",
+   "main": {
+    "score": 0.8825082438556859,
+    "perBot": {
+     "network": 0.8685238289743719,
+     "farmer": 0.8896768851278806,
+     "saver": 0.8504829857108059,
+     "spreader": 0.9229866269834233
+    },
+    "medians": {
+     "network": 759438,
+     "farmer": 8073929,
+     "saver": 162395,
+     "spreader": 3032050
+    },
+    "peak": 12114520,
+    "effective": 4.549491986799991,
+    "top": "C14161",
+    "topShare": 0.35282440885543315,
+    "runaways": 0,
+    "byEvent": {
+     "timer": 36871,
+     "birth": 13419,
+     "activate": 218928,
+     "death": 15318,
+     "neighbor planted": 25
+    },
+    "shares": {
+     "C14161": 0.353,
+     "C4336": 0.273,
+     "C93": 0.193,
+     "C2207": 0.106,
+     "C1941": 0.057,
+     "hybrid": 0.019
+    }
+   }
+  },
+  {
+   "id": "roots+age",
+   "label": "Roots reach to range 1 + age × 10 to fixed add 20",
+   "main": {
+    "score": 0.02483130983125046,
+    "perBot": {
+     "network": 0.021916417013283777,
+     "farmer": 0.019971151479854662,
+     "saver": 0.07729932996456448,
+     "spreader": 0.011236993373874477
+    },
+    "medians": {
+     "network": 18953,
+     "farmer": 166865,
+     "saver": 14701,
+     "spreader": 37045
+    },
+    "peak": 362010,
+    "effective": 5.277113878857806,
+    "top": "C2207",
+    "topShare": 0.2615503910458291,
+    "runaways": 0,
+    "byEvent": {
+     "timer": 36997,
+     "birth": 4020,
+     "activate": 39055,
+     "death": 3143,
+     "neighbor planted": 13
+    },
+    "shares": {
+     "C2207": 0.262,
+     "C4336": 0.223,
+     "C93": 0.201,
+     "C1941": 0.149,
+     "C14161": 0.138,
+     "hybrid": 0.027
+    }
+   }
+  },
+  {
+   "id": "roots+soil",
+   "label": "Roots reach to range 1 + soil has no effect (soilBonus 0)",
+   "main": {
+    "score": 0.023693893911237347,
+    "perBot": {
+     "network": 0.025729893210581778,
+     "farmer": 0.011882028555408911,
+     "saver": 0.0993984757688219,
+     "spreader": 0.010371401763367176
+    },
+    "medians": {
+     "network": 23095,
+     "farmer": 112530,
+     "saver": 20125,
+     "spreader": 34640
+    },
+    "peak": 138430,
+    "effective": 5.083416355704285,
+    "top": "C93",
+    "topShare": 0.2895870258615304,
+    "runaways": 0,
+    "byEvent": {
+     "timer": 36910,
+     "birth": 4002,
+     "activate": 38530,
+     "death": 3207,
+     "neighbor planted": 14
+    },
+    "shares": {
+     "C93": 0.29,
+     "C4336": 0.26,
+     "C1941": 0.197,
+     "C2207": 0.142,
+     "C14161": 0.063,
+     "hybrid": 0.047
+    }
+   }
+  },
+  {
+   "id": "roots+birth",
+   "label": "Roots reach to range 1 + birth activation off (Inert)",
+   "main": {
+    "score": 0.043821081097276865,
+    "perBot": {
+     "network": 0.06123192209525532,
+     "farmer": 0.025556595056616407,
+     "saver": 0.15324411454537967,
+     "spreader": 0.015376860087030157
+    },
+    "medians": {
+     "network": 47266,
+     "farmer": 219390,
+     "saver": 26195,
+     "spreader": 50446
+    },
+    "peak": 551987.5,
+    "effective": 5.194770353512093,
+    "top": "C4336",
+    "topShare": 0.2706320151082403,
+    "runaways": 0,
+    "byEvent": {
+     "timer": 36968,
+     "neighbor planted": 20139,
+     "activate": 31290,
+     "death": 3539,
+     "birth": 14
+    },
+    "shares": {
+     "C4336": 0.271,
+     "C93": 0.268,
+     "C1941": 0.2,
+     "C2207": 0.135,
+     "hybrid": 0.068,
+     "C14161": 0.059
+    }
+   }
+  },
+  {
+   "id": "roots+death",
+   "label": "Roots reach to range 1 + death activation off (Inert)",
+   "main": {
+    "score": 0.050211317058991546,
+    "perBot": {
+     "network": 0.0574154191343842,
+     "farmer": 0.034709458847233164,
+     "saver": 0.17023357755409918,
+     "spreader": 0.01873634369697554
+    },
+    "medians": {
+     "network": 50133,
+     "farmer": 304046,
+     "saver": 29111,
+     "spreader": 60474
+    },
+    "peak": 600472.5,
+    "effective": 5.047397165145549,
+    "top": "C4336",
+    "topShare": 0.29004406814104206,
+    "runaways": 0,
+    "byEvent": {
+     "timer": 36929,
+     "birth": 4107,
+     "activate": 37418,
+     "neighbor planted": 18404,
+     "death": 41
+    },
+    "shares": {
+     "C4336": 0.29,
+     "C93": 0.264,
+     "C1941": 0.206,
+     "C2207": 0.13,
+     "C14161": 0.065,
+     "hybrid": 0.046
+    }
+   }
+  },
+  {
+   "id": "age+soil",
+   "label": "age × 10 to fixed add 20 + soil has no effect (soilBonus 0)",
+   "main": {
+    "score": 0.0692620471987116,
+    "perBot": {
+     "network": 0.09852875576995351,
+     "farmer": 0.03125761156243206,
+     "saver": 0.18094411374855496,
+     "spreader": 0.041296956642479135
+    },
+    "medians": {
+     "network": 85960,
+     "farmer": 281780,
+     "saver": 37180,
+     "spreader": 138080
+    },
+    "peak": 460200,
+    "effective": 4.618462287056407,
+    "top": "C14161",
+    "topShare": 0.46394983197527595,
+    "runaways": 0,
+    "byEvent": {
+     "timer": 36997,
+     "birth": 13603,
+     "activate": 219347,
+     "death": 15010,
+     "neighbor planted": 28
+    },
+    "shares": {
+     "C14161": 0.464,
+     "C2207": 0.153,
+     "C4336": 0.128,
+     "C93": 0.104,
+     "C1941": 0.087,
+     "hybrid": 0.064
+    }
+   }
+  },
+  {
+   "id": "birth+death",
+   "label": "birth activation off (Inert) + death activation off (Inert)",
+   "main": {
+    "score": 0.09850830186813356,
+    "perBot": {
+     "network": 0.210402375872518,
+     "farmer": 0.042299793328726194,
+     "saver": 0.35648524396862763,
+     "spreader": 0.029679794352086165
+    },
+    "medians": {
+     "network": 173951,
+     "farmer": 402810,
+     "saver": 53235,
+     "spreader": 101346
+    },
+    "peak": 839097.5,
+    "effective": 5.821334208298681,
+    "top": "C93",
+    "topShare": 0.2130999020008291,
+    "runaways": 0,
+    "byEvent": {
+     "timer": 36970,
+     "neighbor planted": 40547,
+     "activate": 31781,
+     "death": 45
+    },
+    "shares": {
+     "C93": 0.213,
+     "C14161": 0.211,
+     "C4336": 0.188,
+     "C1941": 0.156,
+     "hybrid": 0.117,
+     "C2207": 0.115
+    }
+   }
+  },
+  {
+   "id": "tags+life",
+   "label": "tags cycle broadleaf/conifer/flowering + lifespan 6-12 and breeding varied",
+   "main": {
+    "score": 0.08001551153519512,
+    "perBot": {
+     "network": 0.1197822699297528,
+     "farmer": 0.07403710213274367,
+     "saver": 0.215804033882999,
+     "spreader": 0.02141880489812857
+    },
+    "medians": {
+     "network": 97891,
+     "farmer": 682660,
+     "saver": 40616,
+     "spreader": 67755
+    },
+    "peak": 1457205,
+    "effective": 4.6480974910602235,
+    "top": "C14161",
+    "topShare": 0.42834263544358747,
+    "runaways": 0,
+    "byEvent": {
+     "timer": 29260,
+     "birth": 3861,
+     "activate": 71465,
+     "death": 8674
+    },
+    "shares": {
+     "C14161": 0.428,
+     "C1941": 0.175,
+     "C4336": 0.156,
+     "C2207": 0.112,
+     "C93": 0.1,
+     "hybrid": 0.029
+    }
+   }
+  }
+ ]
+}

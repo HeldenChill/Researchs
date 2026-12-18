@@ -1,0 +1,83 @@
+{
+ "engine": "src",
+ "res": {
+  "original 11": {
+   "perBot": {
+    "network": {
+     "median": 6875,
+     "min": 1772.5,
+     "max": 59208.75
+    },
+    "farmer": {
+     "median": 37915.625,
+     "min": 12301.25,
+     "max": 82692.5
+    },
+    "saver": {
+     "median": 8551.25,
+     "min": 2611.25,
+     "max": 15943.75
+    },
+    "spreader": {
+     "median": 6383.75,
+     "min": 1700,
+     "max": 25090
+    }
+   },
+   "peak": 82692.5,
+   "effective": 3.0333144892568944,
+   "top": "Yew",
+   "topShare": 0.668004065008122,
+   "capHits": 0,
+   "share": {
+    "Yew": 0.668,
+    "Rowan": 0.114,
+    "Oak": 0.085,
+    "hybrid": 0.074,
+    "Hawthorn": 0.052,
+    "Strangler Fig": 0.008
+   }
+  },
+  "+G1-G5": {
+   "perBot": {
+    "network": {
+     "median": 5278.75,
+     "min": 2150,
+     "max": 9695
+    },
+    "farmer": {
+     "median": 11373.75,
+     "min": 3190,
+     "max": 111901.25
+    },
+    "saver": {
+     "median": 3956.875,
+     "min": 1500,
+     "max": 94345
+    },
+    "spreader": {
+     "median": 2288.75,
+     "min": 545,
+     "max": 8260
+    }
+   },
+   "peak": 111901.25,
+   "effective": 6.89934471008346,
+   "top": "Yew",
+   "topShare": 0.29921537829717637,
+   "capHits": 0,
+   "share": {
+    "Yew": 0.299,
+    "hybrid": 0.207,
+    "Oak": 0.158,
+    "Rowan": 0.106,
+    "G2 Cradle": 0.063,
+    "G3 Harvester": 0.054,
+    "Hawthorn": 0.05,
+    "G4 Welcome": 0.038,
+    "Strangler Fig": 0.017,
+    "G5 Culler": 0.008
+   }
+  }
+ }
+}
