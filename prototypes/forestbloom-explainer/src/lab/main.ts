@@ -86,7 +86,7 @@ async function show(s: Script) {
   busy = true; view.hint = null;
   clearLedger(); $('ledger').hidden = !s.fires.length; view.tags.clear();
   totals(0, 1, 0); $('title').textContent = s.title;
-  const gap = Math.min(1.5, Math.max(0.12, 10 / Math.max(1, s.fires.length))), many = gap < 0.9; // long reactions overlap their fires
+  const gap = Math.min(1.5, Math.max(0.12, 10 / Math.max(1, s.fires.length))); // waves play at once
   // Phase 1, going out: each woken tree shows its multiplier; nothing scores yet.
   for (const st of s.stages) {
     if (st.note) {
@@ -122,23 +122,24 @@ async function show(s: Script) {
   // Phase 2, coming back: the last wave scores first; each tree gives its value back to the trees that woke it.
   let got = 0;
   for (const st of [...s.stages].reverse()) {
-    if (st.note) continue;
-    const landing: Promise<void>[] = [];
-    for (const i of [...st.fires].reverse()) {
-      const f = s.fires[i];
-      if (stepping) { view.paused = true; stepping = false; syncPlay(); await view.wait(0.001); if (stale()) return; }
-      say(`Step ${f.step}: ${f.name} gives ${n(f.value)}${f.wakers.length > 1 ? `, split ${f.wakers.length} ways` : ''}.`);
-      totals(f.points + f.absorbed, f.mult * f.m, got, 'points');
+    if (st.note || !st.fires.length) continue;
+    // A wave gives back at once: every tree in it sends its value to its wakers together.
+    if (stepping) { view.paused = true; stepping = false; syncPlay(); await view.wait(0.001); if (stale()) return; }
+    const fs = st.fires.map((i) => s.fires[i]);
+    say(`Wave ${fs[0].step} comes back: ${fs.map((f) => `${f.name} ${n(f.value)}${f.wakers.length > 1 ? ` split ${f.wakers.length} ways` : ''}`).join(', ')}.`);
+    const moves: Promise<void>[] = [];
+    let wave = 0;
+    for (const f of fs) {
       view.glow(f.x, f.y);
       view.tags.set(`${f.x},${f.y}`, { text: n(f.value), verb: 'add' });
-      if (f.wakers.length) {
-        const back = f.wakers.map((w) => s.fires[w]).filter((p) => p.x !== f.x || p.y !== f.y).map((p) => view.link(f, p, 'add'));
-        if (!many) await Promise.all(back);
-      } else landing.push(view.fly(f.x, f.y, `+${n(f.value)}`, 'add', $('vitality'), 1).then(() => { if (!stale()) { got += f.value; totals(f.points + f.absorbed, f.mult * f.m, got, 'vitality'); } }));
-      await view.wait(gap);
-      if (stale()) return;
+      if (f.wakers.length) for (const p of f.wakers.map((w) => s.fires[w])) { if (p.x !== f.x || p.y !== f.y) moves.push(view.link(f, p, 'add')); }
+      else { wave += f.value; moves.push(view.fly(f.x, f.y, `+${n(f.value)}`, 'add', $('vitality'), 1)); }
     }
-    await Promise.all(landing);
+    totals(fs.reduce((a, f) => a + f.points + f.absorbed, 0), fs.reduce((a, f) => Math.max(a, f.mult * f.m), 1), got, 'points');
+    await Promise.all(moves);
+    if (stale()) return;
+    if (wave) { got += wave; totals(fs.reduce((a, f) => a + f.points + f.absorbed, 0), fs.reduce((a, f) => Math.max(a, f.mult * f.m), 1), got, 'vitality'); }
+    await view.wait(Math.max(0.6, gap));
     if (stale()) return;
   }
   view.tags.clear();
