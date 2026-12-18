@@ -18,9 +18,9 @@ export function emit(state, type, source, affected, cell, origin = 'auto') {
 const awake = (t) => t.alive && !t.asleep;
 const mature = (t, r) => !(r.when.mature > t.age);
 
-// Does listener's rule reach cover the event cell? Roots: the cell touches the listener or one of its roots.
+// Does listener's rule reach cover the event cell? Roots (owner 2026-12-19): hears only beside itself, acts on the whole network.
 function hears(state, t, rule, cell) {
-  if (rule.reach.roots) return [t, ...rootsOf(state, t)].some((u) => dist(u, cell) <= 1);
+  if (rule.reach.roots) return dist(t, cell) <= 1;
   return (cell.x === t.x && cell.y === t.y) || covers(rule.reach, cell.x - t.x, cell.y - t.y);
 }
 

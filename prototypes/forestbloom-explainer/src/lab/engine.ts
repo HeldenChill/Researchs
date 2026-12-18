@@ -77,7 +77,7 @@ function record(state: any, script: Script, run: () => void, plantCause: string 
     if (entry.event !== 'timer') {
       const i = heard.findIndex((ev, n) => ev.type === entry.event && !used.has(`${wave}|${n}|${tree.id}|${entry.rule}`)
         && (ev.type === 'activate' ? ev.affectedId === tree.id
-          : rule.reach.roots || (ev.cell.x === tree.x && ev.cell.y === tree.y) || covers(rule.reach, ev.cell.x - tree.x, ev.cell.y - tree.y)));
+          : rule.reach.roots ? Math.max(Math.abs(ev.cell.x - tree.x), Math.abs(ev.cell.y - tree.y)) <= 1 : (ev.cell.x === tree.x && ev.cell.y === tree.y) || covers(rule.reach, ev.cell.x - tree.x, ev.cell.y - tree.y)));
       const ev = heard[i];
       used.add(`${wave}|${i}|${tree.id}|${entry.rule}`);
       const by = ev && (ev.type === 'activate' || ev.type === 'birth' ? ev.sourceId : ev.affectedId);
@@ -86,7 +86,7 @@ function record(state: any, script: Script, run: () => void, plantCause: string 
       // SF-6: every tree of the last wave that sent this tree a matching event is a waker (m = their count).
       if (wave > 1) heard.forEach((e) => {
         if (e.type !== entry.event || !(e.type === 'activate' ? e.affectedId === tree.id
-          : rule.reach.roots || (e.cell.x === tree.x && e.cell.y === tree.y) || covers(rule.reach, e.cell.x - tree.x, e.cell.y - tree.y))) return;
+          : rule.reach.roots ? Math.max(Math.abs(e.cell.x - tree.x), Math.abs(e.cell.y - tree.y)) <= 1 : (e.cell.x === tree.x && e.cell.y === tree.y) || covers(rule.reach, e.cell.x - tree.x, e.cell.y - tree.y))) return;
         const who = e.type === 'activate' || e.type === 'birth' ? e.sourceId : e.affectedId;
         for (let n = raw.length - 1; n >= 0; n--)
           if (raw[n].entry.wave === wave - 1 && raw[n].entry.listenerId === who && raw[n].entry.targets.includes(`${e.cell.x},${e.cell.y}`)) {

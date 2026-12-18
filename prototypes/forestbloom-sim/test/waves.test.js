@@ -85,6 +85,21 @@ test('wave cap counted', () => {
 
 // Task 3: event sources outside the chain.
 const on = (type) => g(`On ${type}`, ['conifer'], { when: { on: type }, reach: { range: 1 }, do: [{ verb: 'add', amount: 10 }] });
+test('roots hears only beside itself, wakes whole network', () => {
+  const aspen = () => g('A', ['broadleaf'], { when: { on: 'neighbor planted' }, reach: { roots: true }, do: [{ verb: 'activate' }] });
+  const fired = (x) => {
+    const s = waves(), ids = [];
+    const a = placeTree(s, aspen(), 1, 1);
+    placeTree(s, relay(), 2, 1); placeTree(s, relay(), 3, 1);
+    s.chainLog = []; const push = s.chainLog.push.bind(s.chainLog);
+    s.chainLog.push = (e) => { ids.push(e.listenerId); return push(e); };
+    runSeason(s, { genome: g('P', ['conifer'], { when: { on: 'death' }, reach: { range: 1 }, do: [] }), x, y: 1 });
+    return ids.includes(a.id);
+  };
+  assert.equal(fired(4), false, 'planting beside the far end of the network');
+  assert.equal(fired(0), true, 'planting beside Aspen');
+});
+
 test('neighbor planted fires', () => {
   const s = waves();
   placeTree(s, on('neighbor planted'), 2, 2);

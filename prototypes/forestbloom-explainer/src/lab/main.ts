@@ -6,7 +6,7 @@ import { Juice, JUICE_NAMES } from './juice';
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const n = (v: number) => v.toLocaleString('en-US', { maximumFractionDigits: 2 });
 const CARDS: Record<string, string> = {
-  Aspen: 'When a tree is planted beside its network: wakes the whole network.',
+  Aspen: 'When a tree is planted beside it: wakes its whole network.',
   Oak: 'Every 2 seasons, or when woken: 10 points per broadleaf beside it.',
   Birch: 'Never fires. Gives +0.5 boost each time a tree beside it fires.',
   Willow: 'Never fires. Makes timers beside it 1 season faster.',
