@@ -153,3 +153,35 @@ test('create child on a snag fizzles, no crash', () => {
   assert.equal(s.chainLog.find((e) => e.listenerId === t.id).fizzled.length, 1);
   assert.equal(s.stats.births, 0);
 });
+
+// Scoring modes (owner 2026-12-19). Expected values:
+// chain: A wakes B; Birch at (3,1) boosts both (+0.5). B adds 10 per tree beside it: A, P, Birch = 30 points.
+//   today = 30 x 1.5 = 45. CS-1 = 30 x (1 + 0.5 + 0.5) = 60. D: B = 30 x 1.5 = 45, A = (0 + 45) x 1.5 = 67.5.
+const waker = () => g('A', ['broadleaf'], { when: { on: 'neighbor planted' }, reach: { range: 1 }, do: [{ verb: 'activate' }] });
+const adder = () => g('B', ['broadleaf'], { when: { on: 'activate' }, reach: { range: 1 }, do: [{ verb: 'add', amount: 10 }] });
+const quiet = () => g('P', ['conifer'], { when: { on: 'death' }, reach: { range: 1 }, do: [] });
+const chain = (scoring) => {
+  const s = waves({ scoring });
+  placeTree(s, waker(), 2, 2); placeTree(s, adder(), 3, 2); placeTree(s, presetByName('Birch'), 3, 1);
+  runSeason(s, { genome: quiet(), x: 2, y: 3 });
+  return s.vitality;
+};
+test('scoring today, cs1, d on one chain', () => {
+  assert.equal(chain('today'), 45);
+  assert.equal(chain('cs1'), 60);
+  assert.equal(chain('d'), 67.5);
+});
+// converge: A1 (2,2) and A2 (2,4) both hear P at (1,3) and both wake C at (3,3).
+//   C adds 10 per tree beside it (A1, A2) = 20, fires once, m = 2: D = 20 x 1 x 2 = 40, split 20 back to each. Today = 20.
+test('scoring d counts convergence once with x m', () => {
+  const run = (scoring, extra = {}) => {
+    const s = waves({ scoring, ...extra });
+    placeTree(s, waker(), 2, 2); placeTree(s, waker(), 2, 4); placeTree(s, adder(), 3, 3);
+    runSeason(s, { genome: quiet(), x: 1, y: 3 });
+    return s.vitality;
+  };
+  assert.equal(run('d'), 40);
+  assert.equal(run('today'), 40, 'T6: C fires once per waker, 20 + 20');
+  assert.equal(run('today', { fireOnce: true }), 20, 'fire once, no x m');
+  assert.equal(run('cs1', { fireOnce: true }), 20, 'CS-1 has no x m');
+});

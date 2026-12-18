@@ -11,8 +11,8 @@ const RANK = { add: 0, boost: 1, modify: 2, activate: 3, 'create child': 4, remo
 const rankOf = (step) => (step.verb === 'change' ? RANK[step.op] : RANK[step.verb]);
 const dist = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 
-export function emit(state, type, source, affected, cell, origin = 'auto') {
-  state.events.push({ origin, type, sourceId: source?.id ?? source ?? null, affectedId: affected?.id ?? affected ?? null, cell: { x: cell.x, y: cell.y } });
+export function emit(state, type, source, affected, cell, origin = 'auto', by = null) {
+  state.events.push({ by, origin, type, sourceId: source?.id ?? source ?? null, affectedId: affected?.id ?? affected ?? null, cell: { x: cell.x, y: cell.y } });
 }
 
 const awake = (t) => t.alive && !t.asleep;
@@ -29,8 +29,7 @@ function listenersOf(state, ev) {
   const out = [];
   for (const t of state.trees) {
     if (!awake(t)) continue;
-    const key = state.cfg.fireOnce ? `${t.id}` : `${t.id}|${ev.type}|${ev.sourceId}|${ev.affectedId}`; // fireOnce: SF-6, lab only
-    if (state.answered.has(key)) continue;
+    const key = once(state) ? `${t.id}` : `${t.id}|${ev.type}|${ev.sourceId}|${ev.affectedId}`; // fireOnce: SF-6, lab only
     const rules = [];
     t.genome.rules.forEach((r, i) => {
       if (!mature(t, r)) return;
@@ -39,8 +38,14 @@ function listenersOf(state, ev) {
       } else if (r.when.on === ev.type && !(ev.type === 'neighbor planted' && ev.sourceId === t.id) && hears(state, t, r, ev.cell)) rules.push(i);
     });
     if (!rules.length) continue;
+    if (state.answered.has(key)) {
+      // SF-6: a tree already due this wave counts each extra caller as one more waker.
+      const due = once(state) && state.waveDue?.get(t.id);
+      if (due && ev.by && !due.wakers.includes(ev.by)) due.wakers.push(ev.by);
+      continue;
+    }
     state.answered.add(key);
-    for (const i of rules) out.push({ tree: t, i, event: ev.type, origin: ev.origin });
+    for (const i of rules) { const f = { tree: t, i, event: ev.type, origin: ev.origin, wakers: ev.by ? [ev.by] : [] }; out.push(f); state.waveDue?.set(t.id, f); }
   }
   return out;
 }
@@ -52,12 +57,48 @@ function addAmount(state, tree, step, cell) {
   return step.to === 'soil' ? amount : amount * multiplier(state, tree);
 }
 
+// D (SF-6 to SF-8) also needs each tree to fire once per run.
+const once = (state) => state.cfg.fireOnce || state.cfg.scoring === 'd';
+
+// Scores one run when cfg.scoring is not 'today' (owner 2026-12-19). A fire's base = its points without its multiplier.
+// cs1: one planting = one reaction, every other root fire = its own; reaction = all base x (1 + all boosts).
+// d:   from the last wave back, value = (base + absorbed) x own x m, split equally between its m wakers; roots score.
+function scoreRun(state, run, scoring) {
+  const credit = (e, v) => {
+    state.vitality += v;
+    if (e.origin === 'player') state.stats.gainPlayer += v; else state.stats.gainAuto += v;
+    const by = (state.stats.rootBy ??= {}); by[e.name] = (by[e.name] ?? 0) + v;
+  };
+  const inRun = new Set(run);
+  if (scoring === 'cs1') {
+    const groups = new Map();
+    for (const e of run) {
+      const up = e.wakers.find((w) => inRun.has(w));
+      e.root = up ? up.root : e.origin === 'player' ? 'plant' : e;
+      const r = groups.get(e.root) ?? groups.set(e.root, { first: e, P: 0, B: 1 }).get(e.root);
+      r.P += e.base; r.B += e.own - 1;
+    }
+    for (const r of groups.values()) credit(r.first, r.P * r.B);
+    return;
+  }
+  const absorbed = new Map(run.map((e) => [e, 0]));
+  for (const e of [...run].reverse()) { // run is in wave order, so reversed = last wave first
+    const w = e.wakers.filter((x) => inRun.has(x)), m = Math.max(1, w.length);
+    const value = (e.base + absorbed.get(e)) * e.own * m;
+    if (!w.length) credit(e, value);
+    for (const x of w) absorbed.set(x, absorbed.get(x) + value / m);
+  }
+}
+
 export function runWaves(state, seeds) {
   const cfg = state.cfg;
   const pending = state.events;
   state.events = [];
+  const scoring = cfg.scoring ?? 'today', run = [];
+  const startV = state.vitality;
+  state.waveDue = new Map();
   let fires = [...seeds.map((f) => ({ ...f, event: f.event ?? 'timer', origin: 'auto' })), ...pending.flatMap((ev) => listenersOf(state, ev))];
-  if (cfg.fireOnce) for (const f of seeds) state.answered.add(`${f.tree.id}`); // a timer fire counts as its one fire
+  if (once(state)) for (const f of seeds) state.answered.add(`${f.tree.id}`); // a timer fire counts as its one fire
   let waves = 0, fizzles = 0;
   while (fires.length) {
     if (waves >= cfg.waveCap) { state.stats.waveCapHits++; break; }
@@ -70,8 +111,8 @@ export function runWaves(state, seeds) {
       const rule = tree.genome.rules[i];
       const targets = selectTargets(state, tree, rule);
       const entry = { season: state.season, wave: waves, listenerId: tree.id, name: tree.genome.name, rule: i, event: f.event, origin: f.origin,
-        targets: targets.map((c) => `${c.x},${c.y}`), fizzled: [], gained: 0 };
-      state.chainLog.push(entry);
+        targets: targets.map((c) => `${c.x},${c.y}`), fizzled: [], gained: 0, base: 0, own: multiplier(state, tree), wakers: f.wakers ?? [] };
+      state.chainLog.push(entry); run.push(entry);
       tree.fires++;
       for (const cell of targets) for (const step of rule.do) {
         if (step.verb === 'boost' || step.verb === 'modify') continue; // auras: read by multiplier and effectiveN
@@ -90,27 +131,30 @@ export function runWaves(state, seeds) {
       if (step.verb === 'add') {
         if (step.to === 'soil') cell.soil += p.amount;
         else {
-          state.vitality += p.amount; entry.gained += p.amount;
-          if (entry.origin === 'player') state.stats.gainPlayer += p.amount; else state.stats.gainAuto += p.amount;
+          entry.gained += p.amount; entry.base += p.amount / entry.own;
+          if (scoring === 'today') { state.vitality += p.amount; if (entry.origin === 'player') state.stats.gainPlayer += p.amount; else state.stats.gainAuto += p.amount; }
         }
       } else if (step.verb === 'activate') {
-        if (cell.tree !== tree) emit(state, 'activate', tree, cell.tree, cell, entry.origin);
+        if (cell.tree !== tree) emit(state, 'activate', tree, cell.tree, cell, entry.origin, entry);
       } else if (step.op === 'remove') {
-        if (cell.tree) { const dead = cell.tree; killTree(state, dead, 'removed'); emit(state, 'death', dead, tree, cell, entry.origin); }
-        else { const from = cell.snag.fromId ?? null; cell.snag = null; emit(state, 'remove', from, tree, cell, entry.origin); }
+        if (cell.tree) { const dead = cell.tree; killTree(state, dead, 'removed'); emit(state, 'death', dead, tree, cell, entry.origin, entry); }
+        else { const from = cell.snag.fromId ?? null; cell.snag = null; emit(state, 'remove', from, tree, cell, entry.origin, entry); }
       } else if (step.op === 'create child') {
         if (tree.alive) {
           const target = cell.tree;
           state.born.push({ child: breed(tree.genome, target.genome, state.rng, cfg), parent: tree, partner: target });
           for (const t of [tree, target]) { t.genome.lifespan -= 1; startCooldown(t); }
-          emit(state, 'birth', tree, target, cell, entry.origin);
+          emit(state, 'birth', tree, target, cell, entry.origin, entry);
         }
       }
     }
     const events = state.events;
     state.events = [];
+    state.waveDue = new Map();
     fires = events.flatMap((ev) => listenersOf(state, ev));
   }
+  if (scoring !== 'today') scoreRun(state, run, scoring);
+  state.stats.maxRun = Math.max(state.stats.maxRun ?? 0, state.vitality - startV);
   state.stats.maxWaves = Math.max(state.stats.maxWaves ?? 0, waves);
   return { waves, fizzles };
 }

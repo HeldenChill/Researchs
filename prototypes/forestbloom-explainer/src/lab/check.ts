@@ -21,6 +21,8 @@ const exD = plant(exampleBoard(), 'Willow', 0, 5);
 if (exD.fires.some((f) => f.step > 1 && !f.wakers.length)) throw new Error('fire without waker');
 if (new Set(exD.fires.map((f) => f.id)).size !== exD.fires.length) throw new Error('tree fired twice');
 console.log('example D', exD.d, 'CS-1', exD.vitality, 'today', exD.today);
+// The simulator's own scoring modes must agree with the lab's numbers on the same move.
+for (const [mode, want] of [['d', exD.d], ['cs1', exD.vitality]] as const) { const b = exampleBoard(); b.cfg = { ...b.cfg, scoring: mode }; eq(plant(b, 'Willow', 0, 5).today, want, 'engine ' + mode); }
 for (const seed of [1, 2, 3, 4, 5, 6, 7, 8]) for (const n of [20, 32, 44]) {
   const g = grownBoard(seed, n), b = bestCell(g, 'Birch');
   if (!b) { console.log('grown', seed, n, 'full'); continue; }
