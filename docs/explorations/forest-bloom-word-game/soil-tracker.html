@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forest_Bloom — Soil Language Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EDF1EC; --sheet:#F8FAF7; --ink:#1F2B27; --soft:#5E6B66; --rule:#C9D3CB;
+  --nut:#5B8A2E; --wat:#2F6E9E; --org:#7B5534; --ask:#5B4B9A;
+  --sans:"Atkinson Hyperlegible",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans)}
+a{color:var(--wat)} :focus-visible{outline:3px solid var(--ask);outline-offset:2px}
+.wrap{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1180px;margin:auto;gap:40px;padding:32px 24px 100px}
+@media (max-width:860px){.wrap{grid-template-columns:1fr;gap:16px}.rail{position:static!important}}
+
+/* rail */
+.rail{position:sticky;top:24px;align-self:start;font-size:15px}
+.rail h1{font-size:22px;line-height:1.2;margin:0 0 4px}
+.rail .date{color:var(--soft);font-size:14px;margin:0 0 20px}
+.steps{list-style:none;padding:0;margin:0 0 24px;border-left:2px solid var(--rule)}
+.steps li{padding:3px 0 3px 14px;color:var(--soft);position:relative}
+.steps li.now{color:var(--ink);font-weight:700}
+.steps li.now::before{content:"";position:absolute;left:-6px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--nut)}
+.rail nav a{display:block;padding:4px 0;color:var(--ink);text-decoration:none}
+.rail nav a:hover{text-decoration:underline}
+.rail nav .sub{padding-left:14px;color:var(--soft)}
+
+/* main */
+main{max-width:760px}
+section{margin-top:56px}
+h2{font-size:28px;line-height:1.2;margin:0 0 6px}
+h3{font-size:20px;margin:36px 0 8px}
+.lead{font-size:19px;color:var(--soft);margin:0 0 20px;max-width:64ch}
+p,li{max-width:68ch}
+code,.f{font-family:var(--mono);font-size:.86em}
+code{background:#E2E8E1;padding:1px 5px;border-radius:3px}
+
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:1px 9px;border-radius:20px;vertical-align:2px}
+.c-done{background:#DCEAD0;color:#33561A}.c-prop{background:#E4E0F3;color:var(--ask)}.c-open{background:#E6E9E5;color:var(--soft);border:1px solid var(--rule)}.c-no{background:#F1DCD8;color:#8A2E22}
+.why{font-size:13px;color:var(--soft);white-space:nowrap}
+.why.rec::before{content:"■ ";color:var(--ink)}.why.mine::before{content:"□ ";color:var(--ink)}
+
+.note{border-left:4px solid var(--rule);padding:4px 0 4px 16px;margin:16px 0;color:var(--ink)}
+.note.ask{border-color:var(--ask);background:#EFEDF7;padding:14px 18px;border-radius:0 6px 6px 0}
+.note.ask strong{color:var(--ask)}
+.note.link{border-color:var(--wat)}
+
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45;margin:12px 0;background:var(--sheet)}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+th{font-weight:700;background:#E2E8E1}
+td.num{font-family:var(--mono);text-align:right;white-space:nowrap}
+
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:0}
+.d-nut{background:var(--nut)}.d-wat{background:var(--wat)}.d-org{background:var(--org)}.d-min{background:#8B8F8A}.d-myc{background:#9A8FB8}.d-tox{background:#A2453A}
+
+/* bench (the one bold element) */
+.bench{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:24px;display:grid;grid-template-columns:120px 1fr;gap:28px;margin-top:8px}
+@media (max-width:560px){.bench{grid-template-columns:1fr}}
+.core{height:300px;width:120px;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;border:2px solid var(--ink);background:#DCD6CB}
+.core div{transition:flex-grow .45s ease;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;min-height:0;overflow:hidden}
+.core .air{background:repeating-linear-gradient(45deg,#E9EDE7 0 6px,#DFE4DC 6px 12px);color:var(--soft);font-weight:400}
+.core-cap{font-size:13px;color:var(--soft);text-align:center;margin-top:6px;width:120px}
+.ctrl label{display:grid;grid-template-columns:130px 1fr 34px;align-items:center;gap:10px;margin:6px 0;font-size:15px}
+.ctrl input[type=range]{width:100%}
+.ctrl output{font-family:var(--mono);text-align:right}
+.role{display:flex;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
+.role button,.act{font:inherit;font-size:15px;border:2px solid var(--ink);background:transparent;color:var(--ink);padding:5px 12px;border-radius:6px;cursor:pointer}
+.role button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}
+.act{border-color:var(--org);color:var(--org);font-weight:700}
+.act:disabled{opacity:.4;cursor:not-allowed}
+.out{margin-top:16px}
+.out table{margin:6px 0;background:transparent}
+.out td.big{font-family:var(--mono);font-size:18px;font-weight:600;text-align:right}
+.msg{font-size:15px;color:var(--soft);min-height:1.6em;margin:6px 0 0}
+.src{font-size:13px;color:var(--soft);margin-top:60px;border-top:1px solid var(--rule);padding-top:10px}
+
+/* formula lab */
+:root{--sL:#1F2B27;--sLC:#5B4B9A;--sW:#0F7B7B;--sD:#A23B72;--sP:#B26A00}
+.lab{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:20px;margin:16px 0;max-width:none}
+.lab-top{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px}
+@media (max-width:700px){.lab-top{grid-template-columns:1fr}}
+.lab fieldset{border:0;padding:0;margin:0 0 10px}
+.lab legend{font-weight:700;font-size:15px;margin-bottom:4px}
+.lab .opts{display:flex;flex-wrap:wrap;gap:6px}
+.lab .opts label{font-size:14px;border:1.5px solid var(--rule);border-radius:6px;padding:3px 9px;cursor:pointer}
+.lab .opts input{position:absolute;opacity:0}
+.lab .opts label:has(input:checked){border-color:var(--ink);background:var(--ink);color:var(--sheet)}
+.lab .opts label:has(input:focus-visible){outline:3px solid var(--ask);outline-offset:2px}
+.gridwrap{position:relative;width:100%;max-width:340px;aspect-ratio:1}
+#lgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;width:100%;height:100%}
+#lgrid button{border:0;border-radius:5px;padding:0;font:700 13px var(--sans);cursor:pointer;position:relative;color:var(--ink)}
+#lgrid button .s{position:absolute;right:4px;bottom:2px;font:400 11px var(--mono);opacity:.75}
+#lgrid button .t{font-size:18px}
+#lgrid button.hint{box-shadow:inset 0 0 0 3px var(--sP)}
+#lgrid button.fired{box-shadow:inset 0 0 0 3px var(--ink)}
+#lgrid button.now{box-shadow:inset 0 0 0 4px var(--sP)}
+#lines{position:absolute;inset:0;pointer-events:none}
+.sl{display:grid;grid-template-columns:150px 1fr 44px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.sl output{font-family:var(--mono);text-align:right}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.btns button{font:700 14px var(--sans);padding:6px 12px;border-radius:6px;border:2px solid var(--ink);background:var(--ink);color:var(--sheet);cursor:pointer}
+.btns button.q{background:transparent;color:var(--ink)}
+.btns button:disabled{opacity:.4;cursor:default}
+.scores{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:4px}
+@media (max-width:900px){.scores{grid-template-columns:1fr 1fr 1fr}}@media (max-width:560px){.scores{grid-template-columns:1fr 1fr}}
+#lgrid button .v{position:absolute;left:3px;top:1px;font:600 10px var(--mono)}
+#lgrid button.back{box-shadow:inset 0 0 0 3px var(--sD)}
+.sc .big{font-size:24px}
+.sc{border-top:5px solid var(--c);padding:6px 4px 0}
+.sc h4{margin:0;font-size:15px;color:var(--c)}
+.sc .big{font:600 30px var(--mono);font-variant-numeric:tabular-nums;color:var(--c);line-height:1.2}
+.sc .how{font:12px/1.45 var(--mono);color:var(--soft);min-height:3.2em;word-break:break-word}
+.lnote{font-size:15px;margin:10px 0 0;min-height:1.5em}
+#lrows td{font-size:13px;padding:5px 8px}
+#lrows td.n{font-family:var(--mono);text-align:right;white-space:nowrap}
+.lscroll{max-height:260px;overflow:auto;margin-top:10px;border:1px solid var(--rule)}
+.lscroll table{margin:0}
+.lscroll th{position:sticky;top:0;font-size:13px}
+#chart text{font:12px var(--sans);fill:var(--soft)}
+</style></head><body>
+<div class="wrap">
+
+<aside class="rail">
+  <h1>Soil language tracker</h1>
+  <p class="date">Forest_Bloom word game, from 2026-12-19</p>
+  <ol class="steps"><li>Problem</li><li class="now">Brainstorm</li><li>Design doc</li><li>Plan</li><li>Build and test</li></ol>
+  <nav aria-label="Sections">
+    <a href="#bench">Cell bench</a>
+    <a href="#scope">Scope</a>
+    <a href="#problem">Problem</a>
+    <a href="#t1">Topic 1: cell properties</a>
+    <a href="#t2">Topic 2: multiplier formula</a>
+    <a href="#ask">Question for you</a>
+    <a href="#approved">Approved before</a>
+    <a href="#log">Decision log</a>
+  </nav>
+</aside>
+
+<main>
+
+<section id="bench" style="margin-top:0">
+  <h2>One cell, both topics</h2>
+  <p class="lead">What a cell holds (topic 1) and how it turns into score (topic 2) are one question. Move the values and watch the score change under each formula.</p>
+
+  <div class="bench">
+    <div>
+      <div class="core" aria-hidden="true">
+        <div class="air" id="lAir">empty</div>
+        <div id="lOrg" style="background:var(--org)">organic</div>
+        <div id="lWat" style="background:var(--wat)">moisture</div>
+        <div id="lNut" style="background:var(--nut)">nutrients</div>
+      </div>
+      <div class="core-cap">soil core, max 10 each</div>
+    </div>
+    <div class="ctrl">
+      <label><span><span class="dot d-org"></span>Organic</span><input type="range" id="O" min="0" max="10" value="6"><output id="oO">6</output></label>
+      <label><span><span class="dot d-wat"></span>Moisture</span><input type="range" id="W" min="0" max="10" value="3"><output id="oW">3</output></label>
+      <label><span><span class="dot d-nut"></span>Nutrients</span><input type="range" id="N" min="0" max="10" value="2"><output id="oN">2</output></label>
+
+      <div class="role" role="group" aria-label="Moisture role">
+        <button id="rA" aria-pressed="true">Moisture enables convert (A)</button>
+        <button id="rB" aria-pressed="false">Moisture also scores (B)</button>
+      </div>
+      <button class="act" id="conv">Run convert once</button>
+      <p class="msg" id="msg" aria-live="polite"></p>
+
+      <div class="out">
+        <table>
+          <tr><th>Formula</th><th>Soil boost</th><th>Tree scores</th></tr>
+          <tr><td>Additive</td><td class="big" id="sA"></td><td class="big" id="vA"></td></tr>
+          <tr><td>Multiplicative</td><td class="big" id="sM"></td><td class="big" id="vM"></td></tr>
+          <tr><td>Complementarity</td><td class="big" id="sC"></td><td class="big" id="vC"></td></tr>
+        </table>
+        <p class="msg" id="fmsg"></p>
+        <p class="msg">Example tree: 10 points, 0.5 boost from neighbours. Score = <span class="f">10 × (1 + 0.5 + soil boost)</span>. One unit of soil is worth 0.25 boost, today's value.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="scope">
+  <h2>Scope</h2>
+  <ul>
+    <li><span class="chip c-done">decided</span> Complete the approved soil language first, not a broader cell system.</li>
+    <li><span class="chip c-done">decided</span> Words first. Tree rosters are set aside. A basis tree appears only as an example sentence when a report needs numbers.</li>
+    <li><span class="chip c-done">decided</span> Topics 1 and 2 are discussed together, because a property's role decides which formula question exists.</li>
+  </ul>
+</section>
+
+<section id="problem">
+  <h2>The problem</h2>
+  <p class="lead">Removing a tree pays almost nothing back, and soil is too thin to change that.</p>
+  <ul>
+    <li><code>remove</code> was added to handle death. The Vitality it returns is far below the lost tree, and events are its only real connection.</li>
+    <li>Soil today is one number per cell. One sentence writes it (<code>add 1 to soil</code>). No deposit on death, no transfer, no convert.</li>
+    <li>The Fig study found no reliable profitable sacrifice. But the engine lacks death-deposit soil, so the study can't judge whether sacrifice could pay.</li>
+  </ul>
+</section>
+
+<!-- ================= TOPIC 1 ================= -->
+<section id="t1">
+  <h2>Topic 1: what a cell holds</h2>
+  <p class="lead">Short list: nutrients, moisture, organic matter. Minerals waits, mycelium is dropped as soil, toxicity is parked.</p>
+  <p><span class="why rec">from the record</span> &nbsp; <span class="why mine">my reasoning, open to your correction</span></p>
+
+  <h3>A property is a value, not a word</h3>
+  <p>In our grammar, counters are values that words point at. A new property adds no word:</p>
+  <ul>
+    <li><code>add 2 to organic</code> is a <b>deposit</b>. It has the same shape as today's <code>add 1 to soil</code>. <span class="why mine"></span></li>
+    <li><code>read moisture × k</code> lets soil set an amount. <code>reaches organic 3</code> lets soil gate a rule.</li>
+    <li><b>Transfer</b> and <b>convert</b> are the only new action words soil needs.</li>
+  </ul>
+  <p>The test for any property: <b>some word writes it and some word reads it.</b> Otherwise it is dead state or fixed map data.</p>
+
+  <h3>The six candidates</h3>
+  <table>
+    <tr><th>Property</th><th>Job</th><th>Written by</th><th>Read by</th><th>Call</th></tr>
+    <tr><td><span class="dot d-nut"></span>Nutrients</td><td>The one value that becomes score</td><td>convert output, deposit</td><td>multiplier</td><td><span class="chip c-prop">keep</span></td></tr>
+    <tr><td><span class="dot d-wat"></span>Moisture</td><td>Decides where convert works</td><td>transfer, deposit</td><td>convert</td><td><span class="chip c-done">keep, role A</span></td></tr>
+    <tr><td><span class="dot d-org"></span>Organic matter</td><td>What a death leaves behind</td><td>death deposit</td><td>convert input</td><td><span class="chip c-prop">keep</span></td></tr>
+    <tr><td><span class="dot d-min"></span>Minerals</td><td>Rocky land identity</td><td>almost nothing</td><td>conditions</td><td><span class="chip c-open">later</span></td></tr>
+    <tr><td><span class="dot d-myc"></span>Mycelium</td><td>Network between cells</td><td>unclear</td><td>a reach</td><td><span class="chip c-no">drop as soil</span></td></tr>
+    <tr><td><span class="dot d-tox"></span>Toxicity</td><td>Lasting harm</td><td>young death</td><td>multiplier, negative</td><td><span class="chip c-open">park</span></td></tr>
+  </table>
+
+  <h3>Why each one</h3>
+  <dl>
+    <dt><span class="dot d-nut"></span><b>Nutrients</b></dt>
+    <dd><p><span class="why rec">record</span> <code>N</code> in the December 17 formula table, and "Fertility" in the older Unity design. <span class="why mine">mine</span> Decision 13 says soil multiplies output, so one value has to be the multiplying thing. "Rich land grows more" needs no explanation. On its own it is just today's soil number renamed, so it only becomes interesting when convert feeds it.</p></dd>
+
+    <dt><span class="dot d-wat"></span><b>Moisture</b></dt>
+    <dd><p><span class="why rec">record</span> <code>W</code> in the formula table. Decision 20: "moisture alone cannot convert organic matter". <span class="why mine">mine</span> Role A is now chosen: moisture never scores. It only decides where organic matter can become nutrients. That gives transfer a clear job (bring water to where a tree died) and makes wetland versus dry land matter. Water must never seem to flow by itself (decision 19).</p></dd>
+
+    <dt><span class="dot d-org"></span><b>Organic matter</b></dt>
+    <dd><p><span class="why rec">record</span> Named in decision 20 as what a tree converts. <span class="why mine">mine</span> This is the answer to the problem. Death deposits organic matter. It scores nothing until a tree converts it, and convert needs moisture. So a death becomes an investment a later tree cashes in, and <code>remove</code> gets a productive link that isn't an event. If organic matter also scored directly, convert would have no reason to exist.</p></dd>
+
+    <dt><span class="dot d-min"></span><b>Minerals</b></dt>
+    <dd><p><span class="why rec">record</span> On the candidate list, no reason given. <span class="why mine">mine</span> It would give rocky ground a good identity, but almost nothing would write it. A fixed <code>rocky</code> cell tag can do the same job without a new counter.</p></dd>
+
+    <dt><span class="dot d-myc"></span><b>Mycelium</b></dt>
+    <dd><p><span class="why rec">record</span> "Also discussed", no reason given. <span class="why mine">mine</span> A network is a connection, not a quantity in one cell. The word <code>roots</code> already means "trees joined through touching trees", and a fungus that grows by itself breaks decision 19. Treating it as soil would be a category mistake. If it comes back later, it comes back as a change to a reach word.</p></dd>
+
+    <dt><span class="dot d-tox"></span><b>Toxicity</b></dt>
+    <dd><p><span class="why rec">record</span> "Also discussed", and a core value in the older Unity design. <span class="why mine">mine</span> The engine already has <b>blight</b>: removing a young tree leaves a blight snag (<code>season.js</code>), and blight cascades were the main harm in the Fig study. Blight sits on the snag and vanishes when the snag is cleared. Moving it into the soil would give early removal a lasting cost, but that changes blight itself. Wait for the death trace.</p></dd>
+  </dl>
+
+  <h3>How the short list chains</h3>
+  <table>
+    <tr><th>Step</th><th>Word</th><th>Cell change</th></tr>
+    <tr><td>A tree dies</td><td>death deposit (decision 23)</td><td><span class="dot d-org"></span>organic up</td></tr>
+    <tr><td>A neighbour pumps water in</td><td>transfer</td><td><span class="dot d-wat"></span>moisture moves here, total kept</td></tr>
+    <tr><td>A tree converts</td><td>convert</td><td><span class="dot d-org"></span>organic down, <span class="dot d-nut"></span>nutrients up, limited by moisture</td></tr>
+    <tr><td>Any tree here fires</td><td>multiplier (topic 2)</td><td>score scaled by nutrients</td></tr>
+  </table>
+  <p>Each of the three approved operations gets one clear first job: deposit fills organic, transfer moves water, convert makes nutrients.</p>
+</section>
+
+<!-- ================= TOPIC 2 ================= -->
+<section id="t2">
+  <h2>Topic 2: how soil becomes score</h2>
+  <p class="lead">Choosing role A changes the formula question. With only one scoring value, "how do properties combine" disappears from the multiplier and moves into convert.</p>
+
+  <h3>How soil scores today, as found</h3>
+  <p>There are two versions. Only the first is built into the game simulator. The second is the agreed rule, tested only in the lab.</p>
+  <table>
+    <tr><th></th><th>1. Simulator now (<code>src/rules.js</code>)</th><th>2. Agreed rule CS-1 (lab only, <code>reach-lib.mjs</code>)</th></tr>
+    <tr><td>Unit</td><td>Each fire is scored alone</td><td>One activation (reaction) is scored as a whole. One planting is one reaction, and each season-end timer is its own reaction.</td></tr>
+    <tr><td>Formula</td><td><span class="f">fire = points × (1 + boosts + 0.25 × soil)</span><br>Vitality = sum of all fires</td><td><span class="f">P = sum of points of every fire<br>B = 1 + sum of (boosts + 0.25 × soil) of every fire<br>Vitality = P × B</span></td></tr>
+    <tr><td>Soil read from</td><td>The firing tree's own cell</td><td>The firing tree's own cell, at the moment it fires</td></tr>
+    <tr><td>Worked example</td><td>360</td><td>190 × 6.5 = <b>1,235</b> on the same board. A single Oak gives 30 × 2 = 60 in both.</td></tr>
+  </table>
+  <p>So yes: in CS-1, <b>every soil bonus in one activation goes into one shared sum</b>, which multiplies all the points of that activation. That is Balatro's shape: points are Chips, the boost sum is Mult.</p>
+
+  <h3>Details of CS-1 that matter for soil</h3>
+  <table>
+    <tr><th>Detail</th><th>What it does</th><th>Effect</th></tr>
+    <tr><td>Soil counts <b>per fire</b>, not per cell</td><td>A tree that fires 3 times adds its cell's soil 3 times.</td><td>Re-activation loops multiply soil. In traced games, 84% and 88% of soil on rich cells came from Alder being re-activated. One cell reached 251.</td></tr>
+    <tr><td>Relays add soil without points</td><td>Aspen and Elder score 0 points, but their cell's soil still joins the boost sum.</td><td>Rich land under a relay pays off.</td></tr>
+    <tr><td>Both P and B grow with fires</td><td>Each extra fire raises both sides.</td><td>Value grows roughly with the square of group size. This is why soil and Aspen dominate.</td></tr>
+    <tr><td>Soil can change mid-reaction</td><td>Alder adds soil during the reaction, and later fires read the new value.</td><td>The order of fires leaks into the score, even though the rule says order doesn't matter.</td></tr>
+    <tr><td>One unit of soil = 0.25 boost</td><td>A starting value from doc 06. "1 soil = +1" was tried but not confirmed.</td><td>Only the size of k.</td></tr>
+    <tr><td>Not in the simulator</td><td>"Simulator unchanged" (combo scoring session).</td><td>The Fig and generator studies all used formula 1.</td></tr>
+  </table>
+
+  <h3>What the formula must satisfy (your intent, from the record)</h3>
+  <ul>
+    <li>Only addition and multiplication (decision 11).</li>
+    <li>A player can see why one chain outscores another (decision 11, CS-3: "players cannot read" a square root).</li>
+    <li>No limits. Explosive growth is allowed, and a very rich cell may exist but must be hard to make (combo scoring goals).</li>
+    <li>Soil belongs to the cell (CS-4) and supplies the multiplier (decision 11, T9).</li>
+    <li>Rejected: path multiplier, cap per cell, square root, soil levels, "one soil per step, the richest" (CS-3).</li>
+  </ul>
+  <p>Order of work, your call: settle the formula shape first. Whether soil is +Mult or ×Mult is decided after.</p>
+
+  <h3>The real problem: scoring a branching chain</h3>
+  <p>Balatro scores a <i>line</i> of cards, so order is visible and meaningful. Our activation is a <i>tree of causes</i>: one planting wakes a region, and each woken tree can wake others, both wide (BFS waves) and deep (DFS branches). CS-1 pours every fire's points into one pot and every cell's soil into one shared multiplier. So rich soil in one corner multiplies a tree's points in another corner. That breaks the simplest reading: <b>a tree's score is that tree times the land it stands on.</b></p>
+
+  <h3>How Combolands scores its chains</h3>
+  <p>From our own Combolands case (raw mechanics doc and <code>combolands-sim</code>):</p>
+  <table>
+    <tr><th>Rule</th><th>What it does</th><th>Id</th></tr>
+    <tr><td>Each run is scored <b>locally</b></td><td><span class="f">run score = round(sum of its effect values × Mult of that building)</span></td><td>CM-34</td></tr>
+    <tr><td>Mult belongs to the building</td><td><span class="f">Mult = 1 + every Mult source reaching that building</span> (walls around it, votes, neighbours). It is never shared across the chain.</td><td>CM-35</td></tr>
+    <tr><td>Chain order is a stack (depth-first)</td><td>A mid-chain trigger, its scoring and any building it creates run before the rest of the queue (last in, first out).</td><td>CM-17</td></tr>
+    <tr><td>Chain total is a plain sum</td><td>Week score = sum of all runs. The chain pays by making <i>more runs happen</i>, not through a shared multiplier.</td><td>CM-34</td></tr>
+    <tr><td>Run cap</td><td>Each building runs at most 10 times a week (some only once). That is how loops are stopped.</td><td>CM-19</td></tr>
+    <tr><td>One global multiplier, outside the chain</td><td>The week total × Enchantment, which starts high and falls 0.1 per week to 1.</td><td>CM-39</td></tr>
+    <tr><td>Some pieces ignore Mult</td><td>Nature, Wall, Plaza and others are never multiplied.</td><td>CM-38</td></tr>
+    <tr><td>Shown as a count-up</td><td>The score ticks up, and icons drop onto the counter on big combos.</td><td>CM-69</td></tr>
+  </table>
+  <p>One question stayed open in Combolands (CQ-7): is Mult read at the moment of the run, or at week end? The simulator keeps both as a switch.</p>
+  <div class="note link"><b>What this means for us.</b> Combolands gets the exact rule you want: <b>each piece scores × its own local multiplier, then everything adds up.</b> Our simulator today (formula 1) is already this shape. With local scoring, BFS versus DFS order stops mattering for the score, as long as soil is read from a fixed snapshot. Order then only affects how the replay is drawn. What local scoring gives up is CS-1's reward for chain size (360 versus 1,235 on the same board).</div>
+
+  <h3>Three shapes to compare</h3>
+  <table>
+    <tr><th>Shape</th><th>Formula</th><th>Chain reward</th><th>Read</th></tr>
+    <tr><td><b>L. Local only</b> (Combolands, simulator today)</td><td><span class="f">V = sum over fires of points × (1 + k × soil under that tree)</span></td><td>Only through more fires</td><td>Easiest: tree × its land</td></tr>
+    <tr><td><b>L+C. Local, then chain bonus</b></td><td><span class="f">V = [sum of points × own soil] × (1 + c × trees lit)</span></td><td>The whole chain grows with its size, the same for every tree in it</td><td>Two steps: each tree × its land, then the chain × its size</td></tr>
+    <tr><td><b>P. Pooled</b> (CS-1)</td><td><span class="f">V = (all points) × (1 + all soil)</span></td><td>Strong, grows with size squared</td><td>Hard: one cell's soil multiplies another tree's points</td></tr>
+  </table>
+  <h3 id="lab">Formula lab: plant one tree, watch five scores</h3>
+  <p>A small stand-in board, not the game simulator. Two example sentences only: a <b>producer</b> (on woken: add 10 points, wake touching trees) and a <b>relay</b> (on woken: wake touching trees, 0 points). The chain moves in <b>waves</b>: the planted tree wakes its neighbours, then all of those wake their own neighbours <b>at the same time</b>, and so on (approved rule T5). Soil is read once, at the start.</p>
+  <div class="lab">
+    <div class="lab-top">
+      <div>
+        <div class="gridwrap"><div id="lgrid" role="group" aria-label="Board, 7 by 7"></div><svg id="lines" viewBox="0 0 7 7" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+        <p class="lnote" id="linspect" style="font-size:13px;color:var(--soft)">Number in the corner = soil. Darker green = richer land. Orange ring = suggested planting cell.</p>
+      </div>
+      <div>
+        <fieldset><legend>Board</legend><div class="opts" id="lscene">
+          <label><input type="radio" name="ls" value="square" checked>Two wake one</label>
+          <label><input type="radio" name="ls" value="ring">Ring, arms meet</label>
+          <label><input type="radio" name="ls" value="block">Dense block</label>
+          <label><input type="radio" name="ls" value="leak">Rich land under relays</label>
+          <label><input type="radio" name="ls" value="long">Long chain, poor land</label>
+          <label><input type="radio" name="ls" value="rich">Long chain, rich land</label>
+          <label><input type="radio" name="ls" value="one">One tree</label>
+          <label><input type="radio" name="ls" value="empty">Empty</label>
+        </div></fieldset>
+        <fieldset><legend>Clicking a cell will</legend><div class="opts">
+          <label><input type="radio" name="lt" value="plant" checked>Plant a producer and react</label>
+          <label><input type="radio" name="lt" value="P">Set a producer</label>
+          <label><input type="radio" name="lt" value="R">Set a relay</label>
+          <label><input type="radio" name="lt" value="soil+">Soil +2</label>
+          <label><input type="radio" name="lt" value="soil-">Soil −2</label>
+          <label><input type="radio" name="lt" value="clear">Clear</label>
+        </div></fieldset>
+        <fieldset><legend>A tree woken by two neighbours</legend><div class="opts">
+          <label><input type="radio" name="lw" value="once" checked>Fires once</label>
+          <label><input type="radio" name="lw" value="conv">Fires once, points × number of wakers (your idea)</label>
+          <label><input type="radio" name="lw" value="pair">Fires once per neighbour (simulator today, T6)</label>
+        </div></fieldset>
+        <div class="sl"><span>k, boost per soil</span><input type="range" id="lk" min="0" max="1" step="0.05" value="0.25"><output id="lkO">0.25</output></div>
+        <div class="sl"><span>c, chain bonus per tree</span><input type="range" id="lc" min="0" max="0.5" step="0.05" value="0.1"><output id="lcO">0.1</output></div>
+        <div class="btns">
+          <button id="lrun">Run</button><button id="lstep" class="q">Step</button><button id="lend" class="q">Show end</button><button id="lundo" class="q">Undo planting</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="scores">
+      <div class="sc" style="--c:var(--sL)"><h4>L, local only</h4><div class="big" id="vL">0</div><div class="how" id="hL"></div></div>
+      <div class="sc" style="--c:var(--sLC)"><h4>L+C, local then chain bonus</h4><div class="big" id="vLC">0</div><div class="how" id="hLC"></div></div>
+      <div class="sc" style="--c:var(--sW)"><h4>W, pooled per wave</h4><div class="big" id="vW">0</div><div class="how" id="hW"></div></div>
+      <div class="sc" style="--c:var(--sD)"><h4>D, flows back (V1)</h4><div class="big" id="vD">0</div><div class="how" id="hD"></div></div>
+      <div class="sc" style="--c:var(--sP)"><h4>P, pooled (CS-1)</h4><div class="big" id="vP">0</div><div class="how" id="hP"></div></div>
+    </div>
+    <p class="lnote" id="lmsg" role="status"></p>
+    <div class="lscroll"><table>
+      <thead><tr><th class="n">Step</th><th>What fired (same step = same time)</th><th class="n">Soil</th><th class="n">L adds</th><th class="n">P adds</th><th class="n">L</th><th class="n">L+C</th><th class="n">P</th><th class="n">W</th><th class="n">D</th></tr></thead>
+      <tbody id="lrows"></tbody></table></div>
+  </div>
+
+  <h3>How each shape grows with chain size</h3>
+  <p>A straight line of producers, all on the same soil. The x axis is how many trees the chain lights.</p>
+  <div class="lab">
+    <div class="sl"><span>Soil on every cell</span><input type="range" id="cs" min="0" max="9" step="1" value="4"><output id="csO">4</output></div>
+    <label style="font-size:14px"><input type="checkbox" id="clog" checked> Log scale (D grows too fast to see the others otherwise)</label>
+    <svg id="chart" viewBox="0 0 640 260" width="100%" role="img" aria-label="Score against chain size for shapes L, L+C and P"></svg>
+    <p class="lnote" id="cmsg"></p>
+  </div>
+
+  <p>The chain bonus in L+C is not the rejected path multiplier: it doesn't favour later trees, every tree in the chain gets the same bonus. It plays the role of Combolands' Enchantment or a Balatro hand level.</p>
+  <p><span class="why mine">mine</span> Soil read time: read every cell's soil at the <b>start</b> of an activation. Soil changes made during the chain (deposit, convert) count from the next activation. This keeps the score independent of fire order.</p>
+
+  <h3>Already decided about scoring</h3>
+  <table>
+    <tr><th>Id</th><th>Decision</th><th>Source</th></tr>
+    <tr><td>CS-1</td><td>A reaction collects all points and all boosts. <span class="f">Vitality = all points × (1 + all boosts)</span>. Boosts are added, not multiplied.</td><td>Combo scoring, 12-17 evening</td></tr>
+    <tr><td>CS-3</td><td>Rejected: square-root curve ("players cannot read it"), cap per cell, soil levels, path multiplier.</td><td>same</td></tr>
+    <tr><td>CS-4</td><td>Soil belongs to the cell, not the tree.</td><td>same</td></tr>
+    <tr><td>Goal</td><td>Easy to understand. No limits: growth may explode, and one very rich cell may exist, but it must be very hard to make.</td><td>same</td></tr>
+    <tr><td>T9</td><td>Boosts stay on the tree, additive. Written as <span class="f">(base + boosts) × soil multiplier</span>.</td><td>Tree triggers, 12-17</td></tr>
+  </table>
+  <div class="note link"><b>A conflict to settle.</b> T9 says soil is a <i>separate factor</i>: <span class="f">(base + boosts) × soil</span>. CS-1 and today's code (<code>rules.js</code>: <span class="f">1 + boosts + 0.25 × soil</span>) put soil <i>inside the same sum</i> as boosts. They give different numbers. With 10 points, 0.5 boost and soil worth 1.0: inside the sum gives 10 × 2.5 = <b>25</b>, a separate factor gives 10 × 1.5 × 2 = <b>30</b>. CS-1 came later the same day, so I read it as the current one. Please confirm.</div>
+
+  <h3>How the question changes with moisture's role</h3>
+  <table>
+    <tr><th></th><th>Role A: moisture enables (chosen)</th><th>Role B: moisture also scores</th></tr>
+    <tr><td>Values that score</td><td><span class="dot d-nut"></span>nutrients only</td><td><span class="dot d-nut"></span>nutrients and <span class="dot d-wat"></span>moisture</td></tr>
+    <tr><td>Multiplier question</td><td>How does one value scale? CS-3 already rejected curves and caps, so it is linear: <span class="f">soil boost = k × N</span>. Only <i>k</i> is open.</td><td>Additive, multiplicative or complementarity. Still fully open.</td></tr>
+    <tr><td>Where "combine" lives</td><td>In <b>convert</b>: how much organic matter becomes nutrients, given the water.</td><td>In the multiplier.</td></tr>
+    <tr><td>Player reads</td><td>"This cell has 4 nutrients, so +1 boost."</td><td>"4 nutrients and 4 water make +3, but 8 and 0 make +2."</td></tr>
+  </table>
+  <p>Try it on the cell bench: under A the three formula rows always agree. <span class="why mine">mine</span></p>
+
+  <h3>The new open part: the convert rule</h3>
+  <p>Under A, the old complementarity idea (both things needed) moves to a place a player can watch happen:</p>
+  <p class="f" style="font-size:16px;background:var(--sheet);padding:12px 16px;border-radius:6px">each convert: moves up to (c × moisture) organic into nutrients, 1 to 1<br>moisture is not used up</p>
+  <ul>
+    <li>Dry cell: organic matter piles up but stays locked. A wet cell converts it quickly.</li>
+    <li>Nutrients can only grow as fast as deaths deposit organic matter and trees convert it. That makes a very rich cell hard to build <i>without a cap</i>, which is the stated goal. Today Alder alone pushed one cell to 251. <span class="why mine">mine</span></li>
+    <li>Open: the value of <i>c</i>, the ratio (1 to 1 or another), and whether nutrients also gets a direct deposit at all.</li>
+  </ul>
+
+  <h3>Topic 2 open items</h3>
+  <table>
+    <tr><th>Item</th><th>Status</th></tr>
+    <tr><td>Soil inside the boost sum (CS-1) or a separate factor (T9)</td><td><span class="chip c-prop">CS-1 proposed</span></td></tr>
+    <tr><td><i>k</i>: boost per nutrient. Today 0.25, combo study also tried 1.0</td><td><span class="chip c-open">open, simulate</span></td></tr>
+    <tr><td>Convert limit <i>c</i> and ratio</td><td><span class="chip c-open">open</span></td></tr>
+    <tr><td>Can nutrients be deposited directly, or only made by convert?</td><td><span class="chip c-open">open</span></td></tr>
+  </table>
+</section>
+
+<section id="ask">
+  <h2>Question for you</h2>
+  <div class="note ask"><strong>Q4. Beyond the sum of its trees, should the chain itself pay extra?</strong><br>
+  <b>No → shape L</b> (Combolands). A long chain wins only because more trees fire. Simplest to read, and growth comes from rich land and wide reach.<br>
+  <b>Yes → shape L+C.</b> Each tree × its own land, then the whole chain × a size bonus. Keeps the explosive feel of CS-1 without mixing one cell's soil into another tree's score.<br>
+  The combo scoring session left a related question open: "Should long combos win outright, or be one worthwhile style?"</div>
+  <div class="note"><b>Owner idea, under test: converging waves.</b> A tree woken by m neighbours in the same wave fires once, with its points × m. It wakes its own neighbours only once. This is a resolution law, not a new word. Try it in the lab with the boards "Two wake one", "Ring, arms meet" and "Dense block".</div>
+  <p>Q3 (per fire or per cell) is withdrawn: with local scoring, a tree that fires twice simply scores its own land twice.</p>
+  <p>Parked until the formula is settled: soil as +Mult or ×Mult (Q2), and whether convert uses up moisture.</p>
+</section>
+
+<section id="approved">
+  <h2>Approved before this round</h2>
+  <table>
+    <tr><th>#</th><th>Decision</th></tr>
+    <tr><td>12</td><td>Soil is a second word language. Land persists across generations.</td></tr>
+    <tr><td>13</td><td>Trees change soil only through allowed operations. Soil multiplies output and never activates a tree.</td></tr>
+    <tr><td>14, 19</td><td>Several independent quantities per cell. No spreading on its own.</td></tr>
+    <tr><td>15</td><td>The player shapes soil only through tree choices.</td></tr>
+    <tr><td>16</td><td>Soil shading in play, a lens on demand, cell inspection for detail.</td></tr>
+    <tr><td>20</td><td>A tree rule causes every conversion. Every change shows its cause, cell, delta and multiplier before and after.</td></tr>
+    <tr><td>21</td><td>Formula deferred. Now reshaped by role A, see topic 2.</td></tr>
+    <tr><td>22</td><td>Starting land in coherent regions.</td></tr>
+    <tr><td>23</td><td>A death deposits once. The genome decides what, life history decides how much. Clearing the snag adds nothing.</td></tr>
+    <tr><td>24</td><td>Operations: deposit, transfer, convert.</td></tr>
+  </table>
+</section>
+
+<section id="log">
+  <h2>Decision log</h2>
+  <table>
+    <tr><th>Date</th><th>Decision</th></tr>
+    <tr><td>2026-12-19</td><td>Scope: complete the approved soil language first.</td></tr>
+    <tr><td>2026-12-19</td><td>Words first. Tree rosters set aside.</td></tr>
+    <tr><td>2026-12-19</td><td>Moisture role A: it enables convert and never scores.</td></tr>
+    <tr><td>2026-12-19</td><td>Topics 1 and 2 are discussed together.</td></tr>
+    <tr><td>2026-12-19</td><td>Formula shape first. +Mult versus ×Mult is decided after it.</td></tr>
+    <tr><td>2026-12-19</td><td>Converging waves, option A: a tree woken by m neighbours in one wave fires once, points × m. Every convergence counts (players can't see branches).</td></tr>
+    <tr><td>2026-12-19</td><td>Owner idea, shape D: waves go out showing multipliers, then score flows back from the leaves to the planted tree. V1 chosen for testing: a tree's multiplier applies to its own points plus everything it absorbed. A tree woken by m trees splits its value equally between them (the ×m is already in its multiplier). In the lab, not adopted yet.</td></tr>
+  </table>
+  <p class="src">Sources: memory/2026-12-17-forest-bloom-tree-soil-session.md, memory/2026-12-17-forest-bloom-soil-depletion.md, memory/2026-12-17-forest-bloom-combo-scoring-session.md, prototypes/forestbloom-sim/src/rules.js, vocab.js, season.js, docs/superpowers/specs/2026-10-01-forest-bloom-symbiotic-defense-design.md</p>
+</section>
+</main>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const K = 0.25, P = 10, B0 = 0.5, C = 1;
+let roleB = false;
+const fmt = (x) => (Math.round(x * 100) / 100).toString();
+
+function render() {
+  const O = +$('O').value, W = +$('W').value, N = +$('N').value;
+  $('oO').value = O; $('oW').value = W; $('oN').value = N;
+  $('lOrg').style.flexGrow = O; $('lWat').style.flexGrow = W; $('lNut').style.flexGrow = N;
+  $('lAir').style.flexGrow = Math.max(0, 30 - O - W - N);
+  const S = roleB
+    ? { A: K * (N + W), M: (1 + K * N) * (1 + K * W) - 1, C: K * N + 2 * K * Math.min(N, W) }
+    : { A: K * N, M: K * N, C: K * N };
+  for (const f of ['A', 'M', 'C']) { $('s' + f).textContent = '+' + fmt(S[f]); $('v' + f).textContent = fmt(P * (1 + B0 + S[f])); }
+  $('fmsg').textContent = roleB
+    ? 'Role B: the rows differ, so the formula must be chosen.'
+    : 'Role A: only nutrients score, so all three formulas give the same number.';
+  $('conv').disabled = O === 0 || W === 0 || N === 10;
+}
+['O', 'W', 'N'].forEach((id) => $(id).addEventListener('input', () => { $('msg').textContent = ''; render(); }));
+function setRole(b) { roleB = b; $('rA').setAttribute('aria-pressed', !b); $('rB').setAttribute('aria-pressed', b); render(); }
+$('rA').onclick = () => setRole(false); $('rB').onclick = () => setRole(true);
+$('conv').onclick = () => {
+  const O = +$('O').value, W = +$('W').value, N = +$('N').value;
+  const moved = Math.min(O, C * W, 10 - N);
+  $('O').value = O - moved; $('N').value = N + moved;
+  $('msg').textContent = `Convert moved ${moved} organic into nutrients (limit: moisture ${W}). Moisture stays ${W}.`;
+  render();
+};
+render();
+</script>
+<script>
+(() => {
+const G = 7, PTS = { P: 10, R: 0 }, NAME = { P: 'producer', R: 'relay' };
+const $ = (id) => document.getElementById(id);
+const r2 = (x) => String(Math.round(x * 100) / 100);
+let cells, hint, fires = [], shown = 0, back = 0, timer = null, before = null;
+const idx = (x, y) => y * G + x;
+const blank = () => Array.from({ length: G * G }, () => ({ soil: 0, tree: null }));
+
+const SCENES = {
+  leak() { // producers on bare land, relays on very rich land
+    const c = blank(); [[1,3],[2,3],[3,3]].forEach(([x,y]) => c[idx(x,y)].tree = 'P');
+    [[4,3],[4,2],[4,4]].forEach(([x,y]) => { c[idx(x,y)].tree = 'R'; c[idx(x,y)].soil = 9; });
+    return [c, idx(0,3)]; },
+  long() { const c = blank(); for (let x = 1; x < 7; x++) { c[idx(x,3)].tree = 'P'; c[idx(x,3)].soil = 1; } [[3,2],[3,1],[5,4],[5,5]].forEach(([x,y]) => { c[idx(x,y)].tree = 'P'; c[idx(x,y)].soil = 1; }); c[idx(0,3)].soil = 1; return [c, idx(0,3)]; },
+  rich() { const c = SCENES.long()[0]; c.forEach((k) => { if (k.tree || k === c[idx(0,3)]) k.soil = 6; }); return [c, idx(0,3)]; },
+  square() { const c = blank(); [[3,2],[2,3],[3,3],[4,3],[5,3]].forEach(([x,y]) => { c[idx(x,y)].tree = 'P'; c[idx(x,y)].soil = 2; }); c[idx(5,3)].soil = 8; c[idx(2,2)].soil = 2; return [c, idx(2,2)]; },
+  ring() { const c = blank(); for (let x = 1; x <= 5; x++) for (let y = 1; y <= 5; y++) if ((x === 1 || x === 5 || y === 1 || y === 5) && !(x === 3 && y === 5)) { c[idx(x,y)].tree = 'P'; c[idx(x,y)].soil = 1; } c[idx(3,0)].tree = 'P'; c[idx(3,0)].soil = 6; return [c, idx(3,5)]; },
+  block() { const c = blank(); for (let x = 1; x <= 4; x++) for (let y = 1; y <= 4; y++) { c[idx(x,y)].tree = 'P'; c[idx(x,y)].soil = 1; } return [c, idx(0,1)]; },
+  one() { const c = blank(); c[idx(3,3)].soil = 4; return [c, idx(3,3)]; },
+  empty() { return [blank(), -1]; },
+};
+
+function shade(s) { const t = s / 9; return `rgb(${Math.round(226 - 120 * t)},${Math.round(232 - 75 * t)},${Math.round(222 - 150 * t)})`; }
+
+function drawGrid() {
+  const g = $('lgrid'); g.innerHTML = '';
+  const firedNow = new Map(fires.slice(0, shown).map((f) => [f.i, f.step])), curStep = shown ? fires[shown - 1].step : 0;
+  const D = deep();
+  cells.forEach((c, i) => {
+    const b = document.createElement('button');
+    b.style.background = shade(c.soil);
+    if (c.soil >= 6) b.style.color = '#fff';
+    let tag = '';
+    if (firedNow.has(i)) { const j = D.first.get(i), f = fires[j]; tag = revealed(f) ? r2(D.val[j]) : '×' + r2(multOf(f)); }
+    b.innerHTML = `<span class="v">${tag}</span><span class="t">${c.tree === 'P' ? '●' : c.tree === 'R' ? '◇' : ''}</span><span class="s">${c.soil}</span>`;
+    if (back && firedNow.has(i) && revealed(fires[D.first.get(i)])) b.classList.add('back');
+    b.setAttribute('aria-label', `x ${i % G}, y ${Math.floor(i / G)}, soil ${c.soil}${c.tree ? ', ' + NAME[c.tree] : ''}`);
+    if (i === hint && !fires.length) b.classList.add('hint');
+    if (firedNow.has(i) && !back) b.classList.add(firedNow.get(i) === curStep ? 'now' : 'fired');
+    b.onclick = () => click(i);
+    b.onmouseenter = () => { $('linspect').textContent = `Soil ${c.soil}${c.tree ? ', ' + NAME[c.tree] + ' (' + PTS[c.tree] + ' points)' : ''}. Its boost under L: 1 + k × ${c.soil} = ${r2(1 + k() * c.soil)}.`; };
+    g.appendChild(b);
+  });
+  const svg = $('lines'); svg.innerHTML = '';
+  for (const f of fires.slice(0, shown)) for (const q of f.parents) {
+    const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    const [x1, y1, x2, y2] = [q % G + .5, Math.floor(q / G) + .5, f.i % G + .5, Math.floor(f.i / G) + .5];
+    Object.entries({ x1, y1, x2, y2, stroke: '#B26A00', 'stroke-width': .08, 'stroke-linecap': 'round' }).forEach(([a, v]) => l.setAttribute(a, v));
+    svg.appendChild(l);
+  }
+}
+
+const k = () => +$('lk').value, cc = () => +$('lc').value;
+const nb = (i) => { const x = i % G, y = Math.floor(i / G); return [[x+1,y],[x-1,y],[x,y+1],[x,y-1]].filter(([a,b]) => a >= 0 && b >= 0 && a < G && b < G).map(([a,b]) => idx(a,b)); };
+
+function chain(root) { // waves (T5): everything woken in one wave fires together in the next
+  const rule = document.querySelector('input[name=lw]:checked').value; // once | pair
+  const out = [], seen = new Set([root]), used = new Set(), spoke = new Set(), fired = new Set();
+  let wave = [{ i: root, parents: [] }], step = 1;
+  while (wave.length) {
+    for (const f of wave) { out.push({ ...f, step, m: rule === 'conv' ? Math.max(1, f.parents.length) : 1, again: fired.has(f.i), kind: cells[f.i].tree, soil: cells[f.i].soil }); fired.add(f.i); } // soil snapshot at start
+    const next = new Map(), list = [];
+    for (const f of wave) {
+      if (spoke.has(f.i)) continue; // a tree wakes its neighbours only on its first fire
+      spoke.add(f.i);
+      for (const j of nb(f.i)) {
+        if (!cells[j].tree) continue;
+        if (rule !== 'pair') {
+          if (seen.has(j)) { if (next.has(j)) next.get(j).parents.push(f.i); continue; }
+          seen.add(j); const e = { i: j, parents: [f.i] }; next.set(j, e); list.push(e);
+        } else {
+          const key = f.i + '|' + j; // T6: once per (waker, woken) pair
+          if (used.has(key)) continue; used.add(key); list.push({ i: j, parents: [f.i] });
+        }
+      }
+    }
+    wave = list; step++;
+  }
+  return out;
+}
+function deep() { // V1: leaves score first, each tree absorbs what it woke, its multiplier applies to all of it
+  const first = new Map(); fires.forEach((f, j) => { if (!first.has(f.i)) first.set(f.i, j); });
+  const absorbed = new Array(fires.length).fill(0), val = new Array(fires.length).fill(0);
+  for (let j = fires.length - 1; j >= 0; j--) {
+    const f = fires[j];
+    val[j] = (PTS[f.kind] + absorbed[j]) * (1 + k() * f.soil) * f.m;
+    for (const q of f.parents) absorbed[first.get(q)] += val[j] / f.parents.length; // split between wakers
+  }
+  return { val, absorbed, first };
+}
+const multOf = (f) => (1 + k() * f.soil) * f.m;
+const revealed = (f) => back > 0 && f.step > lastStep() - back;
+const lastStep = () => fires.length ? fires[fires.length - 1].step : 0;
+const nextEnd = (n) => { if (n >= fires.length) return n; const st = fires[n].step; while (n < fires.length && fires[n].step === st) n++; return n; };
+
+function totals(n) {
+  let L = 0, Psum = 0, B = 1; const lit = new Set(), steps = new Map();
+  for (const f of fires.slice(0, n)) {
+    const p = PTS[f.kind] * f.m, b = k() * f.soil;
+    L += p * (1 + b); Psum += p; B += b; lit.add(f.i);
+    const st = steps.get(f.step) || { p: 0, b: 0 }; st.p += p; st.b += b; steps.set(f.step, st);
+  }
+  const W = [...steps.values()].reduce((a, st) => a + st.p * (1 + st.b), 0);
+  return { L, LC: L * (1 + cc() * lit.size), P: Psum * B, W, Psum, B, n: lit.size, steps: [...steps.values()] };
+}
+
+function drawScores() {
+  const t = totals(shown);
+  for (const key of ['L', 'LC', 'P', 'W']) $('v' + key).textContent = r2(t[key]);
+  const D = deep(), dDone = fires.length && shown === fires.length && back >= lastStep();
+  $('vD').textContent = dDone ? r2(D.val[0]) : shown ? '…' : '0';
+  $('hD').textContent = !shown ? 'waves out, then score flows back' : shown < fires.length ? 'waves spreading: multipliers shown on trees, nothing scored yet'
+    : !dDone ? `flowing back: ${back} of ${lastStep()} waves` : `planted tree: (10 + ${r2(D.absorbed[0])} absorbed) × ${r2(multOf(fires[0]))}`;
+  const parts = fires.slice(0, shown).filter((f) => PTS[f.kind]).map((f) => `${f.m > 1 ? `10×${f.m}` : '10'}×${r2(1 + k() * f.soil)}`);
+  $('hL').textContent = shown ? (parts.length ? parts.join(' + ') : '0') : 'each tree × its own land, then add';
+  $('hLC').textContent = shown ? `${r2(t.L)} × (1 + ${cc()} × ${t.n} trees)` : 'L, then × chain size bonus';
+  $('hP').textContent = shown ? `${t.Psum} points × (1 + ${r2(t.B - 1)} soil boost from all cells)` : 'all points × all soil';
+  $('hW').textContent = shown ? t.steps.map((st) => `${st.p}×${r2(1 + st.b)}`).join(' + ') : 'each wave: its points × its soil, then add';
+  const rows = $('lrows'); rows.innerHTML = '';
+  for (let j = 0; j < shown; j++) {
+    const f = fires[j], p = PTS[f.kind] * f.m, s = totals(j + 1);
+    const tr = document.createElement('tr');
+    if (j && fires[j - 1].step !== f.step) tr.style.borderTop = '2px solid #1F2B27';
+    const by = f.parents.length ? ` woken by ${f.parents.map((q) => `${q % G},${Math.floor(q / G)}`).join(' and ')}` : ' (planted)';
+    tr.innerHTML = `<td class="n">${f.step}</td><td>${NAME[f.kind]} at ${f.i % G},${Math.floor(f.i / G)}${by}${f.again ? ', <b>fires again</b>' : ''}${f.m > 1 ? `, <b>×${f.m} points</b>` : ''}</td><td class="n">${f.soil}</td>`
+      + `<td class="n">${p ? `${p}×${r2(1 + k() * f.soil)}=${r2(p * (1 + k() * f.soil))}` : '0'}</td><td class="n">+${p} pts, +${r2(k() * f.soil)} mult</td>`
+      + `<td class="n">${r2(s.L)}</td><td class="n">${r2(s.LC)}</td><td class="n">${r2(s.P)}</td><td class="n">${r2(s.W)}</td><td class="n">${revealed(f) ? r2(D.val[j]) : ''}</td>`;
+    rows.appendChild(tr);
+  }
+  let msg = '';
+  if (shown === fires.length && fires.length && !dDone) msg = `Waves ended. Score flows back: wave ${lastStep() - back + 1} gives its value to the trees that woke it.`;
+  else if (dDone) {
+    const leak = fires.filter((f) => !PTS[f.kind]).reduce((a, f) => a + k() * f.soil, 0), all = t.B - 1;
+    const twice = fires.filter((f) => f.again).length, multi = fires.filter((f) => f.parents.length > 1).length;
+    msg = `Done: ${t.n} trees, ${fires.length} fires, ${lastStep()} waves.`;
+    if (twice) msg += ` ${twice} fires are trees firing again because a second neighbour woke them.`;
+    if (multi) msg += document.querySelector('input[name=lw]:checked').value === 'conv' ? ` ${multi} tree(s) were woken by 2 or more neighbours at once, so their points were multiplied.` : ` ${multi} tree(s) were woken by two neighbours at once and fired once.`;
+    if (leak > 0 && all > 0) msg += ` In P, ${Math.round(100 * leak / all)}% of the multiplier comes from soil under relays that scored 0 points.`;
+    if (t.L > 0) msg += ` Compared with L: L+C ${r2(t.LC / t.L)}×, W ${r2(t.W / t.L)}×, P ${r2(t.P / t.L)}×, D ${r2(D.val[0] / t.L)}×.`;
+  } else if (shown) msg = `Wave ${fires[shown - 1].step} of ${lastStep()}: ${fires.filter((f) => f.step === fires[shown - 1].step).length} fire(s) at the same time.`;
+  $('lmsg').textContent = msg;
+}
+
+function refresh() { drawGrid(); drawScores(); }
+function stop() { clearInterval(timer); timer = null; }
+
+function click(i) {
+  stop();
+  const tool = document.querySelector('input[name=lt]:checked').value, c = cells[i];
+  if (tool === 'plant') {
+    if (c.tree) { $('lmsg').textContent = 'That cell already has a tree. Plant on an empty cell.'; return; }
+    before = cells.map((x) => ({ ...x }));
+    c.tree = 'P'; fires = chain(i); shown = 0; back = 0; hint = -1;
+    run(); return;
+  }
+  fires = []; shown = 0; back = 0; before = null;
+  if (tool === 'P' || tool === 'R') c.tree = tool;
+  if (tool === 'soil+') c.soil = Math.min(9, c.soil + 2);
+  if (tool === 'soil-') c.soil = Math.max(0, c.soil - 2);
+  if (tool === 'clear') { c.tree = null; c.soil = 0; }
+  refresh();
+}
+
+const done = () => shown >= fires.length && back >= lastStep();
+function advance() { if (shown < fires.length) shown = nextEnd(shown); else if (back < lastStep()) back++; }
+function run() {
+  stop(); if (!fires.length) { $('lmsg').textContent = 'Plant a producer first.'; return; }
+  if (done()) { shown = 0; back = 0; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { shown = fires.length; back = lastStep(); refresh(); return; }
+  refresh();
+  timer = setInterval(() => { advance(); refresh(); if (done()) stop(); }, 900);
+}
+
+function load(name) { stop(); [cells, hint] = SCENES[name](); fires = []; shown = 0; back = 0; before = null; refresh(); }
+
+document.querySelectorAll('input[name=ls]').forEach((r) => r.onchange = () => load(r.value));
+document.querySelectorAll('input[name=lw]').forEach((r) => r.onchange = () => {
+  if (!fires.length) return; const root = fires[0].i; stop(); fires = chain(root); shown = 0; back = 0; run(); });
+$('lrun').onclick = run;
+$('lstep').onclick = () => { stop(); if (!fires.length) return; if (done()) { shown = 0; back = 0; } advance(); refresh(); };
+$('lend').onclick = () => { stop(); shown = fires.length; back = lastStep(); refresh(); };
+$('lundo').onclick = () => { stop(); if (before) { cells = before; before = null; } fires = []; shown = 0; back = 0; [, hint] = SCENES[document.querySelector('input[name=ls]:checked').value](); refresh(); };
+['lk', 'lc'].forEach((id) => $(id).oninput = () => { $(id + 'O').value = $(id).value; refresh(); chart(); });
+
+// growth chart
+function chart() {
+  const s = +$('cs').value; $('csO').value = s;
+  const N = 20, W = 640, H = 260, m = { l: 56, r: 70, t: 14, b: 32 };
+  const M = 1 + k() * s, lg = $('clog').checked;
+  const f = { L: (n) => 10 * n * M, LC: (n) => 10 * n * M * (1 + cc() * n), P: (n) => 10 * n * (1 + n * k() * s), D: (n) => { let t = 0; for (let i = 1; i <= n; i++) t += 10 * M ** i; return t; } };
+  const tr = (v) => lg ? Math.log10(Math.max(v, 1)) : v;
+  const ymax = Math.max(...Object.values(f).map((g) => tr(g(N))), 1);
+  const X = (n) => m.l + (n - 1) / (N - 1) * (W - m.l - m.r), Y = (v) => H - m.b - tr(v) / ymax * (H - m.t - m.b);
+  const col = { L: '#1F2B27', LC: '#5B4B9A', P: '#B26A00', D: '#A23B72' }, lab = { L: 'L', LC: 'L+C', P: 'P', D: 'D' };
+  let out = `<line x1="${m.l}" y1="${H - m.b}" x2="${W - m.r}" y2="${H - m.b}" stroke="#C9D3CB"/>`;
+  for (const n of [1, 5, 10, 15, 20]) out += `<text x="${X(n)}" y="${H - 10}" text-anchor="middle">${n}</text>`;
+  for (const v of (lg ? Array.from({ length: Math.floor(ymax) + 1 }, (_, e) => 10 ** e) : [0, ymax / 2, ymax])) out += `<text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${Math.round(v)}</text><line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E2E8E1"/>`;
+  const ends = [];
+  for (const key of ['L', 'LC', 'P', 'D']) {
+    const pts = Array.from({ length: N }, (_, i) => `${X(i + 1)},${Y(f[key](i + 1))}`).join(' ');
+    out += `<polyline points="${pts}" fill="none" stroke="${col[key]}" stroke-width="2.5"/>`;
+    ends.push({ key, y: Y(f[key](N)) });
+  }
+  ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 15);
+  for (const e of ends) out += `<text x="${W - m.r + 8}" y="${e.y + 4}" style="fill:${col[e.key]};font-weight:700">${lab[e.key]} ${Math.round(f[e.key](N))}</text>`;
+  out += `<text x="${(W + m.l - m.r) / 2}" y="${H}" text-anchor="middle">trees in the chain</text>`;
+  $('chart').innerHTML = out;
+  $('cmsg').textContent = s === 0
+    ? 'Soil 0: L and P are the same straight line. Only L+C rewards chain size.'
+    : `Soil ${s}: L grows in a straight line. P and L+C bend upward, because both multiply by something that grows with the chain. D compounds: the last tree is multiplied by every tree before it (×${r2(M)} each), so it grows exponentially.${lg ? ' Log scale: each grid line is 10 times the one below.' : ''}`;
+}
+$('cs').oninput = chart; $('clog').onchange = chart;
+
+load('square'); chart();
+})();
+</script>
+</body></html>
