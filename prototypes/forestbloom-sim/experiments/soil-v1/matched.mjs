@@ -12,7 +12,7 @@ const ARMS = { scalar: {}, 'v1 flat': { soilModel: 'v1', soilMap: FLAT }, v1: { 
 // Scalar has no Potential. Nearest match: convert a writes a soil (same 0.25 slope, free and permanent); deposit and transfer add 0.
 const toScalar = (x) => { for (const r of x.rules) r.do = r.do.map((d) => ({ verb: 'add', amount: d.verb === 'convert' ? d.amount : 0, to: 'soil' })); return x; };
 export function game(seed, roster, bot, arm) {
-  const s = makeState(seed, { ...ECONOMY_CFG, scoring: 'd', ...ARMS[arm] });
+  const s = makeState(seed, { ...ECONOMY_CFG, scoring: 'd', soilChargeCaptured: false, ...ARMS[arm] });
   if (roster === 'extended') s.pool.push(...structuredClone(EXAMPLES).map((x) => (arm === 'scalar' ? toScalar(x) : x)));
   const cells = [...s.cells.values()], p0 = cells.reduce((a, c) => a + (c.p ?? 0), 0), byYear = [], plants = [], score = {}; let seen = 0, peakSoil = 0;
   for (let y = 0; y < s.cfg.years; y++) {

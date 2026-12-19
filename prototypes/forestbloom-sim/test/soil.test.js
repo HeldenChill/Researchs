@@ -136,13 +136,14 @@ test('one wave runs deposit, transfer, convert; Mult counts from the next wave',
   assert.equal(at(s, 5, 5).mc, 0.5, 'transferred Potential converted in the same wave');
   assert.ok(s.chainLog.every((e) => e.own === 1), 'captured before conversion');
 });
-test('Mult made in wave 1 is used in wave 2 of the same run', () => {
-  const s = v1({ soilDelta: 0 });
+test('Mult made in wave 1 scores and pays depletion when used in wave 2 of the same run', () => {
+  const s = v1({ soilDelta: 0.75 });
   at(s, 6, 5).p = 4;
   placeTree(s, g('C', { when: { every: 1 }, reach: E, filter: { tags: ['S'] }, do: [convert(4), { verb: 'activate' }] }), 5, 5);
   placeTree(s, g('S', { when: { on: 'activate' }, reach: E, filter: { tags: ['C'] }, do: [{ verb: 'add', amount: 10 }] }), 6, 5);
   runSeason(s, null);
   assert.equal(s.vitality, 20);
+  assert.equal(at(s, 6, 5).mc, 0.25);
 });
 test('no passive conversion or spread', () => {
   const s = v1({ soilMap: CONFIG.soilMap }), before = structuredClone(land(s));

@@ -1,0 +1,8 @@
+// Run last: node manifest.mjs   (writes MANIFEST.json)
+import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { execSync } from 'node:child_process';
+const sh = (c) => execSync(c, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(), sha = (f) => createHash('sha256').update(readFileSync(f)).digest('hex'), all = (d, p) => Object.fromEntries(readdirSync(d).filter((f) => p.test(f)).sort().map((f) => [`${d}/${f}`, sha(`${d}/${f}`)]));
+writeFileSync('MANIFEST.json', JSON.stringify({ node: process.version, branch: sh('git branch --show-current'), commit: sh('git rev-parse HEAD'), note: 'Commit plus uncommitted local edits. Hashes identify the exact files.', uncommitted: sh('git status --porcelain -- ../../..').split('\n').map((l) => l.trim()),
+  parameters: { k: 0.25, soilChargeCaptured: true, scoring: 'd', legacy: 4, roster: 'pass 3 baseline or convertOnly', farmer: { seeds: '1501-1540', seasons: 80, delta: 0.75 }, planner: { seeds: '1401-1424', seasons: 40, delta: 0.75 }, decide: { seeds: '1601-1630', seasonsPlayed: [12, 30], horizons: [8, 16], futures: 4 }, planGame: { maps: '2001-2016', decks: ['cluster', 'solo'], delta: [0.5, 0.75], horizons: [12, 24] }, limited: { maps: '2001-2012', delta: 0.75, horizon: 24, potentialMax: [8, 24, 48], strongScorer: [60, 150] } },
+  inputs: { ...all('../../../src', /\.js$/), '../lib.mjs': sha('../lib.mjs'), '../pass-2/games.mjs': sha('../pass-2/games.mjs'), '../pass-3/supply.mjs': sha('../pass-3/supply.mjs') }, artifacts: all('.', /^(?!MANIFEST).*\.(mjs|jsonl|md|txt|py)$/) }, null, 1) + '\n');

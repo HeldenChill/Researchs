@@ -1,4 +1,4 @@
-// Experimental deliberate removal bonus (pass 2). genome.sacrifice = { factor, minAge }; absent = old behaviour.
+// Experimental removal bonus. Each eligible genome specifies a factor, minAge and optional maxAge.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { makeState, placeTree } from '../src/board.js';
@@ -20,6 +20,17 @@ test('direct removal of an eligible tree pays factor x legacy, in place of the e
   assert.equal(p(cut(tree(GIFT), 4)), 12);
   assert.equal(p(cut(tree(GIFT), 6)), 12);
   assert.equal(cut(tree(GIFT), 4).stats.soil.sacrifices, 1);
+});
+test('each species pays its sacrifice bonus only inside its inclusive age window', () => {
+  const early = tree({ name: 'Early', sacrifice: { factor: 1.5, minAge: 3, maxAge: 4 } });
+  const late = tree({ name: 'Late', sacrifice: { factor: 1.25, minAge: 5, maxAge: 6 } });
+  for (const [species, age, amount, count] of [
+    [early, 2, 1, 0], [early, 3, 12, 1], [early, 4, 12, 1], [early, 5, 2.5, 0],
+    [late, 4, 2, 0], [late, 5, 10, 1], [late, 6, 10, 1], [late, 7, 7, 0],
+  ]) {
+    const s = cut(species, age);
+    assert.deepEqual([p(s), s.stats.soil.sacrifices], [amount, count], `${species.name} at age ${age}`);
+  }
 });
 test('ordinary trees and trees under minAge keep the old schedule', () => {
   assert.equal(p(cut(tree(), 4)), 2);           // 8 x 4/8 x 0.5
@@ -70,17 +81,21 @@ test('bred children carry the flag with the legacy parent and cost no extra rand
   assert.equal(r1.state(), r2.state());
 });
 
-// Diagnostic switch for pass 2: cfg.soilChargeCaptured limits the charge to the Mult the fire actually used. Off by default.
-test('charge timing: Mult converted during the run is charged by default, spared by the diagnostic switch', () => {
-  const run = (extra) => {
+// Pass 2 timing comparison. The default charges only Mc available at firing.
+test('same-wave conversion survives to score next season unless replaying legacy timing', () => {
+  const run = (extra, initialMc = 0) => {
     const s = v1({ soilDelta: 0.5, ...extra });
     s.cells.get('2,2').p = 2;
+    s.cells.get('2,2').mc = initialMc;
     placeTree(s, { ...tree(), name: 'A', tags: ['A'], lifespan: 99, rules: [{ when: { every: 1 }, reach: { range: 1 }, filter: { tags: ['Z'] }, do: [{ verb: 'add', amount: 10 }] }] }, 2, 2);
     placeTree(s, { ...tree(), tags: ['Z'], lifespan: 99 }, 3, 2);
     placeTree(s, { ...tree(), tags: ['K'], lifespan: 99, rules: [{ when: { every: 1 }, reach: { range: 1 }, filter: { tags: ['A'] }, do: [{ verb: 'convert', amount: 2 }] }] }, 2, 1);
-    runSeason(s, null); runSeason(s, null);
-    return [s.vitality, s.cells.get('2,2').mc];
+    runSeason(s, null);
+    const firstCharge = s.stats.soil.depleted;
+    runSeason(s, null);
+    return [firstCharge, s.vitality, s.cells.get('2,2').mc];
   };
-  assert.deepEqual(run({}), [20, 0]);
-  assert.deepEqual(run({ soilChargeCaptured: true }), [25, 0]);
+  assert.deepEqual(run({}), [0, 25, 0]);
+  assert.deepEqual(run({}, 0.25), [0.25, 27.5, 0]);
+  assert.deepEqual(run({ soilChargeCaptured: false }), [0.5, 20, 0]);
 });

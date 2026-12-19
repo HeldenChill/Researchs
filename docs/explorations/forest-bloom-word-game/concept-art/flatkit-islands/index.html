@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forest Bloom • Island studies</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1650px;padding:3vw 4vw 5vw;background:#f6f6ec;color:#163935;font:16px/1.45 system-ui,sans-serif}h1{font:normal clamp(44px,6vw,90px)/1 Georgia,serif;letter-spacing:-.05em;margin:14px 0}header{display:flex;gap:22px;justify-content:space-between;align-items:end;flex-wrap:wrap;padding-bottom:26px;border-bottom:1px solid #bfcfc5}small{font-weight:750;text-transform:uppercase;letter-spacing:.12em;font-size:12px}p{margin:.5em 0;color:#405c58;max-width:68ch}a{color:#0b6861;text-underline-offset:4px}nav{display:flex;gap:20px;flex-wrap:wrap}main{display:grid;gap:34px 2vw;grid-template-columns:repeat(3,1fr);margin:26px 0}article{min-width:0}img{display:block;width:100%;height:auto;border-radius:12px}h2{margin:14px 0 4px;font-size:22px;letter-spacing:-.03em}h2 span{display:inline-grid;place-items:center;font:700 14px system-ui;border-radius:100%;width:28px;height:28px;background:#174941;color:white;margin-right:10px;vertical-align:3px}label{cursor:pointer;font-weight:600;font-size:14px}input{accent-color:#176055;vertical-align:middle}button{font:inherit;background:#174941;color:white;border:0;border-radius:22px;padding:9px 18px;cursor:pointer}button:disabled{opacity:.45;cursor:default}aside{margin-top:20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}main.compare{grid-template-columns:repeat(2,1fr)}footer{border-top:1px solid #bfcfc5;padding-top:18px;font-size:14px} @media(max-width:1000px){main{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){main,main.compare{grid-template-columns:1fr}body{padding:24px 5vw}}
+</style>
+<header><div><small>Forest Bloom &nbsp; / &nbsp; 3D art direction</small><h1>Island studies</h1><p>Follow the parents’ crown shape, flowers and fruit into the next generation.</p></div><nav><a href="F-crosspollination.blend" download>Blender scene</a><a href="build_island.py" download>Scene script</a><a href="prompts.md">Prompts</a></nav></header>
+<aside><button id="pair" disabled>Compare two</button><button id="clear" hidden>Show all</button><span id="hint">Select two studies to compare. Open any image at full size.</span></aside>
+<main>
+<article><a href="A-orchard.png" target="_blank"><img alt="Orchard island" src="A-orchard.png"></a><h2><span>A</span>Orchard</h2><p>A lime fir inherits yellow blossoms from the coral broadleaf. The family reads clearly along the front edge.</p><label><input type="checkbox" value="A"> Compare A</label></article>
+<article><a href="B-blockwood.png" target="_blank"><img alt="Blockwood island" src="B-blockwood.png"></a><h2><span>B</span>Blockwood</h2><p>Cyan blocks on the small lime pine mark the hybrid. Simple parts keep the silhouette compact.</p><label><input type="checkbox" value="B"> Compare B</label></article>
+<article><a href="C-bellflower.png" target="_blank"><img alt="Bellflower island" src="C-bellflower.png"></a><h2><span>C</span>Bellflower</h2><p>Bell crowns and hanging drops give the grove a shared identity. Parents need more distinct silhouettes.</p><label><input type="checkbox" value="C"> Compare C</label></article>
+<article><a href="D-ribbon-grove.png" target="_blank"><img alt="Ribbon Grove island" src="D-ribbon-grove.png"></a><h2><span>D</span>Ribbon Grove</h2><p>Spirals make growth stages easy to compare. Berries need stronger contrast to signal inheritance.</p><label><input type="checkbox" value="D"> Compare D</label></article>
+<article><a href="E-fanleaf.png" target="_blank"><img alt="Fanleaf island" src="E-fanleaf.png"></a><h2><span>E</span>Fanleaf</h2><p>Look near the turquoise plot for a young cyan palm with coral fruit. The high camera keeps open cells visible.</p><label><input type="checkbox" value="E"> Compare E</label></article>
+<article><a href="F-crosspollination.png" target="_blank"><img alt="Cross-pollination island" src="F-crosspollination.png"></a><h2><span>F</span>Cross-pollination</h2><p>A flowering fir stands between its parents. All 26 trees and seedlings occupy separate plots on a measured 12 × 12 board.</p><label><input type="checkbox" value="F"> Compare F</label></article>
+</main>
+<footer>Studies A–E use image generation to approximate the project’s FlatKit palette. Tile counts and alignment vary. Study F uses Blender geometry and a custom cel shader. The sea colors are exploratory. <p>Tree materials &nbsp; <span style="display:inline-block;background:#85FF45;width:32px;height:14px;border-radius:4px;vertical-align:middle" title="#85FF45"></span> <span style="display:inline-block;background:#2FB3FF;width:32px;height:14px;border-radius:4px;vertical-align:middle" title="#2FB3FF"></span> <span style="display:inline-block;background:#FFEF45;width:32px;height:14px;border-radius:4px;vertical-align:middle" title="#FFEF45"></span> <span style="display:inline-block;background:#FF5C53;width:32px;height:14px;border-radius:4px;vertical-align:middle" title="#FF5C53"></span> <span style="display:inline-block;background:#FF55EB;width:32px;height:14px;border-radius:4px;vertical-align:middle" title="#FF55EB"></span></p></footer>
+<script>
+const cards=[...document.querySelectorAll('article')], boxes=cards.map(a=>a.querySelector('input')), pair=document.querySelector('#pair'), clear=document.querySelector('#clear'), main=document.querySelector('main'), hint=document.querySelector('#hint'), initial=hint.textContent;
+function update(){
+ const picks=boxes.filter(b=>b.checked);
+ boxes.forEach(b=>b.disabled=picks.length===2&&!b.checked);
+ pair.disabled=picks.length!==2;
+ pair.textContent=pair.disabled?'Compare two':'Compare '+picks.map(b=>b.value).join(' and ');
+}
+function show(comparing){
+ cards.forEach((a,i)=>{a.hidden=comparing&&!boxes[i].checked;a.querySelector('label').hidden=comparing});
+ main.classList.toggle('compare',comparing);
+ pair.hidden=comparing;clear.hidden=!comparing;
+ hint.textContent=comparing?'Open either image at full size.':initial;
+ if(!comparing)boxes.forEach(b=>b.checked=false);
+ update();
+}
+boxes.forEach(b=>b.onchange=update);
+pair.onclick=()=>show(true);clear.onclick=()=>show(false);update();
+</script></html>

@@ -1,0 +1,138 @@
+✖ defect: a shortage is visible in the trace (4.3584ms)
+✖ defect: an activation that moves nothing says why (1.2843ms)
+✖ defect: tie breaks differ between games when no distribution seed is configured (21.7832ms)
+✖ gap: any method can be limited to covered cells, so eligibility and method can be tested apart (5.1443ms)
+✔ property: Potential and Mult balance, budgets hold and nothing goes negative, every mode, 40 random boards each (621.3868ms)
+✔ property: turning the board turns the result, for every method without a random draw (424.0348ms)
+✔ two movers on one source share its stock by age, and a chain of movers relays in planting order (2.4667ms)
+✔ each rule of a tree has its own budget (0.6828ms)
+✔ moved Potential converts in the same wave; the new Mult is used from the next wave only (0.8885ms)
+✔ movement alone never creates score, Mult or Potential: a closed ring circulates for free and for nothing (4.7322ms)
+✔ a clone makes the same picks and does not advance the original; the game stream is never used (4.8251ms)
+✔ bred and mutated children keep a valid step and cost no extra draw (18.4408ms)
+✖ replay prints shared transfers, shortages and reasons (4.9317ms)
+✔ scalar soil ignores the step (1.3726ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 9
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1368.9349
+
+✖ failing tests:
+
+test at audit.test.mjs:23:1
+✖ defect: a shortage is visible in the trace (4.3584ms)
+  AssertionError [ERR_ASSERTION]: 1 vs 3
+      at close (file:///G:/Projects/Researchs/prototypes/forestbloom-sim/experiments/soil-v1/pass-5/audit.test.mjs:19:32)
+      at TestContext.<anonymous> (file:///G:/Projects/Researchs/prototypes/forestbloom-sim/experiments/soil-v1/pass-5/audit.test.mjs:25:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at audit.test.mjs:27:1
+✖ defect: an activation that moves nothing says why (1.2843ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at why (file:///G:/Projects/Researchs/prototypes/forestbloom-sim/experiments/soil-v1/pass-5/audit.test.mjs:28:177)
+      at TestContext.<anonymous> (file:///G:/Projects/Researchs/prototypes/forestbloom-sim/experiments/soil-v1/pass-5/audit.test.mjs:29:16)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audit.test.mjs:31:1
+✖ defect: tie breaks differ between games when no distribution seed is configured (21.7832ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(new Set(Array.from({ length: 20 }, (_, i) => pick(i + 1))).size > 1)
+  
+      at TestContext.<anonymous> (file:///G:/Projects/Researchs/prototypes/forestbloom-sim/experiments/soil-v1/pass-5/audit.test.mjs:33:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at audit.test.mjs:35:1
+✖ gap: any method can be limited to covered cells, so eligibility and method can be tested apart (5.1443ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   '2,3': 0.75,
+  +   '3,2': 0.75,
+  +   '3,4': 0.75,
+  +   '4,3': 0.75
+  -   '3,2': 1.5,
+  -   '3,4': 1.5
+    }
+  
+      at TestContext.<anonymous> (file:///G:/Projects/Researchs/prototypes/forestbloom-sim/experiments/soil-v1/pass-5/audit.test.mjs:38:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { '3,2': 0.75, '2,3': 0.75, '4,3': 0.75, '3,4': 0.75 },
+    expected: { '3,2': 1.5, '3,4': 1.5 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at audit.test.mjs:104:1
+✖ replay prints shared transfers, shortages and reasons (4.9317ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /transfer 3,3 to 3,2 0\.5\/1/. Input:
+  
+  'w1 M#1 on timer -> 3,2 2,3 4,3 3,4 +0\n' +
+    '  transfer 3,3 to 3,2 0.5/0.5\n' +
+    '  transfer 3,3 to 2,3 0.5/0.5\n' +
+    '  transfer 3,3 to 4,3 0.5/0.5\n' +
+    '  transfer 3,3 to 3,4 0.5/0.5'
+  
+      at TestContext.<anonymous> (file:///G:/Projects/Researchs/prototypes/forestbloom-sim/experiments/soil-v1/pass-5/audit.test.mjs:106:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'w1 M#1 on timer -> 3,2 2,3 4,3 3,4 +0\n  transfer 3,3 to 3,2 0.5/0.5\n  transfer 3,3 to 2,3 0.5/0.5\n  transfer 3,3 to 4,3 0.5/0.5\n  transfer 3,3 to 3,4 0.5/0.5',
+    expected: /transfer 3,3 to 3,2 0\.5\/1/,
+    operator: 'match',
+    diff: 'simple'
+  }

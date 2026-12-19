@@ -1,0 +1,25 @@
+OK   second model matches neighbour boards 252 rows, worst 9.1e-13
+OK   second model matches planting-later boards 504 rows, worst 2.3e-13
+OK   2028 saved games, no duplicates 
+OK   ledgers 
+OK   farmer histories identical in all settings 40 seeds
+OK   win, tie and loss counts in results.md recomputed 45 rows
+OK   farmer rows 
+OK   farmer ledgers 
+OK   farmer idle moves nothing 
+OK   farmer histories identical in every arm 
+OK   new seeds are fresh 
+OK   planner rows 
+OK   planner ledgers 
+OK   planner idle moves nothing 
+OK   plan-game rows unique 912
+OK   every plan has six plantings on six cells 
+OK   wider decks never lose to narrower decks 0 of 752, worst 0.00%
+OK   limited rows unique 
+OK   limited plans: six cells, at most two strong scorers 
+OK   limited: wider decks never lose to narrower decks 0 of 936, worst 0.00%
+     occupied over all cells, Potential up to 8 wins 4 losses 0 of 24
+     occupied over all cells, Potential up to 24 wins 22 losses 0 of 24
+     occupied over all cells, Potential up to 48 wins 24 losses 0 of 24
+OK   decide rows 960
+failures 0

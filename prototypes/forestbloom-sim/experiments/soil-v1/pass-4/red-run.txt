@@ -1,0 +1,155 @@
+✖ P on the converter: pull takes it to the mover, idle leaves it (5.8817ms)
+✖ P on the mover: push fills the northern cell first, idle leaves it (0.8364ms)
+✖ converter to the south: push still goes north, out of its reach (0.7286ms)
+✖ only the transfer step changes and the source card is untouched (0.4835ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 76.619
+
+✖ failing tests:
+
+test at transport.test.mjs:24:1
+✖ P on the converter: pull takes it to the mover, idle leaves it (5.8817ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+  +     0,
+  +     0
+  +   ],
+  +   [
+        1,
+        0.25
+      ],
+  +   2
+  -   [
+  -     0,
+  -     0
+  -   ],
+  -   0
+    ]
+  
+      at TestContext.<anonymous> (file:///G:/Projects/Researchs/prototypes/forestbloom-sim/experiments/soil-v1/pass-4/transport.test.mjs:26:41)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 0, 0 ], [ 1, 0.25 ], 2 ],
+    expected: [ [ 1, 0.25 ], [ 0, 0 ], 0 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at transport.test.mjs:28:1
+✖ P on the mover: push fills the northern cell first, idle leaves it (0.8364ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+  +     0,
+  +     0
+  +   ],
+  +   [
+        1,
+        0.25
+      ],
+  +   0
+  -   [
+  -     0,
+  -     0
+  -   ],
+  -   2
+    ]
+  
+      at TestContext.<anonymous> (file:///G:/Projects/Researchs/prototypes/forestbloom-sim/experiments/soil-v1/pass-4/transport.test.mjs:29:41)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 0, 0 ], [ 1, 0.25 ], 0 ],
+    expected: [ [ 1, 0.25 ], [ 0, 0 ], 2 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at transport.test.mjs:33:1
+✖ converter to the south: push still goes north, out of its reach (0.7286ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+  -     2,
+        0,
+  +     0
+      ],
+      [
+  +     1,
+  +     0.25
+  -     0,
+  -     0
+      ],
+      [
+        0,
+        0
+      ],
+  +   1
+  -   0
+    ]
+  
+      at TestContext.<anonymous> (file:///G:/Projects/Researchs/prototypes/forestbloom-sim/experiments/soil-v1/pass-4/transport.test.mjs:34:44)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 0, 0 ], [ 1, 0.25 ], [ 0, 0 ], 1 ],
+    expected: [ [ 2, 0 ], [ 0, 0 ], [ 0, 0 ], 0 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at transport.test.mjs:38:1
+✖ only the transfer step changes and the source card is untouched (0.4835ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      {
+  +     amount: 2,
+  -     amount: 0,
+        dir: 'in',
+        verb: 'transfer'
+      }
+    ]
+  
+      at TestContext.<anonymous> (file:///G:/Projects/Researchs/prototypes/forestbloom-sim/experiments/soil-v1/pass-4/transport.test.mjs:41:47)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { verb: 'transfer', amount: 2, dir: 'in' } ],
+    expected: [ { verb: 'transfer', amount: 0, dir: 'in' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,167 @@
+{"game":"helpful","seed":1316,"mode":"push","V":8350.2897,"idleV":7898.2701,"gain":0.0572,"converted":164.7755,"idleConverted":160.6988,"cell":"9,2","scoreEffectAtCell":416.9004,"cellTotals":{"converted":16.8622,"inP":4,"outP":0,"deposited":4,"endP":4.25,"endMc":0,"m0":0.7873},"idleCellTotals":{"converted":12.8622,"inP":0,"outP":0,"deposited":4,"endP":4.25,"endMc":0,"m0":0.7873},"sentTo":{},"topCells":[["9,2",416.9004],["8,3",9.3712],["4,2",0]],"bottomCells":[["0,5",0],["1,4",0],["0,4",0]]}
+{"game":"helpful","mode":"push","season":24,"wave":1,"tree":"Ex Deposit","at":"8,2","soil":[{"op":"deposit","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"push","season":25,"wave":1,"tree":"Ex Convert","at":"9,3","soil":[{"op":"convert","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"push","season":25,"wave":1,"tree":"Rowan","at":"9,2","soil":[],"fire":{"own":1.0373,"passing":20,"value":20.7453,"mcUsed":0.25,"charge":0.25}}
+{"game":"helpful","mode":"push","season":26,"wave":1,"tree":"Ex Deposit","at":"8,2","soil":[{"op":"deposit","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"push","season":26,"wave":1,"tree":"Ex Convert","at":"9,3","soil":[{"op":"convert","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"push","season":26,"wave":2,"tree":"Rowan","at":"9,2","soil":[],"fire":{"own":1.0373,"passing":20,"value":20.7453,"mcUsed":0.25,"charge":0.25}}
+{"game":"helpful","mode":"push","season":27,"wave":1,"tree":"Ex Convert","at":"9,3","soil":[{"op":"convert","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"push","season":27,"wave":1,"tree":"Rowan","at":"9,2","soil":[],"fire":{"own":1.0373,"passing":20,"value":20.7453,"mcUsed":0.25,"charge":0.25}}
+{"game":"helpful","mode":"push","season":28,"wave":1,"tree":"Ex Deposit","at":"8,2","soil":[{"op":"deposit","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"push","season":28,"wave":1,"tree":"Ex Convert","at":"9,3","soil":[{"op":"convert","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"push","season":28,"wave":2,"tree":"Rowan","at":"9,2","soil":[],"fire":{"own":1.0373,"passing":20,"value":20.7453,"mcUsed":0.25,"charge":0.25}}
+{"game":"helpful","mode":"push","season":29,"wave":1,"tree":"Ex Convert","at":"9,3","soil":[{"op":"convert","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"push","season":30,"wave":1,"tree":"Ex Deposit","at":"8,2","soil":[{"op":"deposit","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"push","season":30,"wave":1,"tree":"Ex Convert","at":"9,3","soil":[{"op":"convert","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"push","season":30,"wave":1,"tree":"Rowan","at":"9,2","soil":[],"fire":{"own":1.2873,"passing":75.3424,"value":96.9854,"mcUsed":0.5,"charge":0.5}}
+{"game":"helpful","mode":"push","season":31,"wave":2,"tree":"Ex Convert","at":"9,3","soil":[{"op":"convert","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"push","season":31,"wave":1,"tree":"Ex Convert","at":"9,3","soil":[{"op":"convert","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"push","season":31,"wave":1,"tree":"Ex Transfer","at":"9,1","soil":[{"op":"transfer","from":"9,1","to":"9,2","requested":2,"actual":2}]}
+{"game":"helpful","mode":"push","season":32,"wave":1,"tree":"Ex Convert","at":"9,3","soil":[{"op":"convert","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"push","season":32,"wave":1,"tree":"Ex Transfer","at":"9,1","soil":[{"op":"transfer","from":"9,1","to":"9,2","requested":2,"actual":2}]}
+{"game":"helpful","mode":"push","season":33,"wave":1,"tree":"Ex Convert","at":"9,3","soil":[{"op":"convert","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"push","season":34,"wave":1,"tree":"Ex Convert","at":"9,3","soil":[{"op":"convert","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"push","season":35,"wave":1,"tree":"Ex Convert","at":"9,3","soil":[{"op":"convert","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"push","season":36,"wave":1,"tree":"Ex Convert","at":"9,3","soil":[{"op":"convert","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"push","season":37,"wave":1,"tree":"Ex Convert","at":"9,3","soil":[{"op":"convert","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"push","season":38,"wave":1,"tree":"Ex Convert","at":"9,3","soil":[{"op":"convert","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"push","season":39,"wave":1,"tree":"Ex Convert","at":"9,3","soil":[{"op":"convert","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"push","season":40,"wave":1,"tree":"Ex Convert","at":"9,3","soil":[{"op":"convert","to":"9,2","requested":1,"actual":0.8622}]}
+{"game":"helpful","mode":"push","season":49,"wave":1,"tree":"Yew","at":"9,2","soil":[],"fire":{"own":3.5028,"passing":135,"value":472.8811,"mcUsed":2.7156,"charge":0.75}}
+{"game":"helpful","mode":"push","season":50,"wave":1,"tree":"Yew","at":"9,2","soil":[],"fire":{"own":2.7528,"passing":120,"value":330.3387,"mcUsed":1.9656,"charge":0.75}}
+{"game":"helpful","mode":"push","season":51,"wave":1,"tree":"Yew","at":"9,2","soil":[],"fire":{"own":2.0028,"passing":120,"value":240.3387,"mcUsed":1.2156,"charge":0.75}}
+{"game":"helpful","mode":"push","season":52,"wave":1,"tree":"Yew","at":"9,2","soil":[],"fire":{"own":1.2528,"passing":90,"value":112.754,"mcUsed":0.4656,"charge":0.4656}}
+{"game":"helpful","mode":"push","season":53,"wave":1,"tree":"Yew","at":"9,2","soil":[],"fire":{"own":0.7873,"passing":105,"value":82.6626,"mcUsed":0,"charge":0}}
+{"game":"helpful","mode":"push","season":54,"wave":1,"tree":"Yew","at":"9,2","soil":[],"fire":{"own":0.7873,"passing":75,"value":59.0447,"mcUsed":0,"charge":0}}
+{"game":"helpful","mode":"push","season":55,"wave":1,"tree":"Yew","at":"9,2","soil":[],"fire":{"own":0.7873,"passing":75,"value":59.0447,"mcUsed":0,"charge":0}}
+{"game":"helpful","mode":"push","season":56,"wave":1,"tree":"Yew","at":"9,2","soil":[],"fire":{"own":0.7873,"passing":60,"value":47.2358,"mcUsed":0,"charge":0}}
+{"game":"helpful","mode":"idle","season":24,"wave":1,"tree":"Ex Deposit","at":"8,2","soil":[{"op":"deposit","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"idle","season":25,"wave":1,"tree":"Ex Convert","at":"9,3","soil":[{"op":"convert","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"idle","season":25,"wave":1,"tree":"Rowan","at":"9,2","soil":[],"fire":{"own":1.0373,"passing":20,"value":20.7453,"mcUsed":0.25,"charge":0.25}}
+{"game":"helpful","mode":"idle","season":26,"wave":1,"tree":"Ex Deposit","at":"8,2","soil":[{"op":"deposit","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"idle","season":26,"wave":1,"tree":"Ex Convert","at":"9,3","soil":[{"op":"convert","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"idle","season":26,"wave":2,"tree":"Rowan","at":"9,2","soil":[],"fire":{"own":1.0373,"passing":20,"value":20.7453,"mcUsed":0.25,"charge":0.25}}
+{"game":"helpful","mode":"idle","season":27,"wave":1,"tree":"Ex Convert","at":"9,3","soil":[{"op":"convert","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"idle","season":27,"wave":1,"tree":"Rowan","at":"9,2","soil":[],"fire":{"own":1.0373,"passing":20,"value":20.7453,"mcUsed":0.25,"charge":0.25}}
+{"game":"helpful","mode":"idle","season":28,"wave":1,"tree":"Ex Deposit","at":"8,2","soil":[{"op":"deposit","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"idle","season":28,"wave":1,"tree":"Ex Convert","at":"9,3","soil":[{"op":"convert","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"idle","season":28,"wave":2,"tree":"Rowan","at":"9,2","soil":[],"fire":{"own":1.0373,"passing":20,"value":20.7453,"mcUsed":0.25,"charge":0.25}}
+{"game":"helpful","mode":"idle","season":29,"wave":1,"tree":"Ex Convert","at":"9,3","soil":[{"op":"convert","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"idle","season":30,"wave":1,"tree":"Ex Deposit","at":"8,2","soil":[{"op":"deposit","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"idle","season":30,"wave":1,"tree":"Ex Convert","at":"9,3","soil":[{"op":"convert","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"idle","season":30,"wave":1,"tree":"Rowan","at":"9,2","soil":[],"fire":{"own":1.2873,"passing":75.3424,"value":96.9854,"mcUsed":0.5,"charge":0.5}}
+{"game":"helpful","mode":"idle","season":31,"wave":2,"tree":"Ex Convert","at":"9,3","soil":[{"op":"convert","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"idle","season":31,"wave":1,"tree":"Ex Convert","at":"9,3","soil":[{"op":"convert","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"idle","season":32,"wave":1,"tree":"Ex Convert","at":"9,3","soil":[{"op":"convert","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"idle","season":33,"wave":1,"tree":"Ex Convert","at":"9,3","soil":[{"op":"convert","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"idle","season":34,"wave":1,"tree":"Ex Convert","at":"9,3","soil":[{"op":"convert","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"idle","season":35,"wave":1,"tree":"Ex Convert","at":"9,3","soil":[{"op":"convert","to":"9,2","requested":1,"actual":1}]}
+{"game":"helpful","mode":"idle","season":36,"wave":1,"tree":"Ex Convert","at":"9,3","soil":[{"op":"convert","to":"9,2","requested":1,"actual":0.8622}]}
+{"game":"helpful","mode":"idle","season":49,"wave":1,"tree":"Yew","at":"9,2","soil":[],"fire":{"own":2.5028,"passing":135,"value":337.8811,"mcUsed":1.7156,"charge":0.75}}
+{"game":"helpful","mode":"idle","season":50,"wave":1,"tree":"Yew","at":"9,2","soil":[],"fire":{"own":1.7528,"passing":120,"value":210.3387,"mcUsed":0.9656,"charge":0.75}}
+{"game":"helpful","mode":"idle","season":51,"wave":1,"tree":"Yew","at":"9,2","soil":[],"fire":{"own":1.0028,"passing":120,"value":120.3387,"mcUsed":0.2156,"charge":0.2156}}
+{"game":"helpful","mode":"idle","season":52,"wave":1,"tree":"Yew","at":"9,2","soil":[],"fire":{"own":0.7873,"passing":90,"value":70.8536,"mcUsed":0,"charge":0}}
+{"game":"helpful","mode":"idle","season":53,"wave":1,"tree":"Yew","at":"9,2","soil":[],"fire":{"own":0.7873,"passing":105,"value":82.6626,"mcUsed":0,"charge":0}}
+{"game":"helpful","mode":"idle","season":54,"wave":1,"tree":"Yew","at":"9,2","soil":[],"fire":{"own":0.7873,"passing":75,"value":59.0447,"mcUsed":0,"charge":0}}
+{"game":"helpful","mode":"idle","season":55,"wave":1,"tree":"Yew","at":"9,2","soil":[],"fire":{"own":0.7873,"passing":75,"value":59.0447,"mcUsed":0,"charge":0}}
+{"game":"helpful","mode":"idle","season":56,"wave":1,"tree":"Yew","at":"9,2","soil":[],"fire":{"own":0.7873,"passing":60,"value":47.2358,"mcUsed":0,"charge":0}}
+{"game":"harmful","seed":1327,"mode":"pull","V":11170.6727,"idleV":13556.6496,"gain":-0.176,"converted":243.2614,"idleConverted":289.2312,"cell":"9,6","scoreEffectAtCell":-1688.6731,"cellTotals":{"converted":9,"inP":0,"outP":13.3778,"deposited":10,"endP":8,"endMc":0,"m0":0.5884},"idleCellTotals":{"converted":22.3778,"inP":0,"outP":0,"deposited":10,"endP":8,"endMc":0,"m0":0.5884},"sentTo":{"10,6":{"moved":4.3778,"convertedThere":12,"idleConvertedThere":12,"leftThere":30.5376},"9,5":{"moved":9,"convertedThere":0,"idleConvertedThere":0,"leftThere":51.1231}},"topCells":[["9,7",187.1884],["6,4",0],["4,5",0]],"bottomCells":[["8,5",-221.25],["8,7",-238.0689],["9,6",-1688.6731]]}
+{"game":"harmful","mode":"pull","season":28,"wave":1,"tree":"Ex Transfer","at":"10,6","soil":[{"op":"transfer","from":"9,6","to":"10,6","requested":2,"actual":2}]}
+{"game":"harmful","mode":"pull","season":29,"wave":1,"tree":"Ex Transfer","at":"10,6","soil":[{"op":"transfer","from":"9,6","to":"10,6","requested":2,"actual":2}]}
+{"game":"harmful","mode":"pull","season":30,"wave":1,"tree":"Ex Transfer","at":"10,6","soil":[{"op":"transfer","from":"9,6","to":"10,6","requested":2,"actual":0.3778}]}
+{"game":"harmful","mode":"pull","season":35,"wave":2,"tree":"Hawthorn","at":"9,6","soil":[],"fire":{"own":0.5884,"passing":25,"value":14.7094,"mcUsed":0,"charge":0}}
+{"game":"harmful","mode":"pull","season":36,"wave":2,"tree":"Hawthorn","at":"9,6","soil":[],"fire":{"own":0.5884,"passing":25,"value":14.7094,"mcUsed":0,"charge":0}}
+{"game":"harmful","mode":"pull","season":37,"wave":3,"tree":"Hawthorn","at":"9,6","soil":[],"fire":{"own":0.5884,"passing":20,"value":11.7676,"mcUsed":0,"charge":0}}
+{"game":"harmful","mode":"pull","season":39,"wave":2,"tree":"Hawthorn","at":"9,6","soil":[],"fire":{"own":0.5884,"passing":20,"value":11.7676,"mcUsed":0,"charge":0}}
+{"game":"harmful","mode":"pull","season":39,"wave":2,"tree":"Hawthorn","at":"9,6","soil":[],"fire":{"own":0.5884,"passing":20,"value":11.7676,"mcUsed":0,"charge":0}}
+{"game":"harmful","mode":"pull","season":40,"wave":1,"tree":"Rowan","at":"9,6","soil":[],"fire":{"own":0.5884,"passing":143.9588,"value":84.7021,"mcUsed":0,"charge":0}}
+{"game":"harmful","mode":"pull","season":41,"wave":3,"tree":"Rowan","at":"9,6","soil":[],"fire":{"own":0.5884,"passing":20,"value":11.7676,"mcUsed":0,"charge":0}}
+{"game":"harmful","mode":"pull","season":41,"wave":1,"tree":"Rowan","at":"9,6","soil":[],"fire":{"own":0.5884,"passing":20,"value":11.7676,"mcUsed":0,"charge":0}}
+{"game":"harmful","mode":"pull","season":42,"wave":2,"tree":"Alder","at":"8,6","soil":[{"op":"deposit","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"pull","season":43,"wave":1,"tree":"Alder","at":"8,6","soil":[{"op":"deposit","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"pull","season":43,"wave":1,"tree":"Rowan","at":"9,6","soil":[],"fire":{"own":0.5884,"passing":20,"value":11.7676,"mcUsed":0,"charge":0}}
+{"game":"harmful","mode":"pull","season":44,"wave":1,"tree":"Ex Convert","at":"9,7","soil":[{"op":"convert","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"pull","season":45,"wave":1,"tree":"Alder","at":"8,6","soil":[{"op":"deposit","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"pull","season":45,"wave":1,"tree":"Ex Convert","at":"9,7","soil":[{"op":"convert","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"pull","season":45,"wave":1,"tree":"Ex Transfer","at":"9,5","soil":[{"op":"transfer","from":"9,6","to":"9,5","requested":2,"actual":2}]}
+{"game":"harmful","mode":"pull","season":46,"wave":1,"tree":"Ex Convert","at":"9,7","soil":[{"op":"convert","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"pull","season":46,"wave":1,"tree":"Ex Transfer","at":"9,5","soil":[{"op":"transfer","from":"9,6","to":"9,5","requested":2,"actual":2}]}
+{"game":"harmful","mode":"pull","season":46,"wave":1,"tree":"Rowan","at":"9,6","soil":[],"fire":{"own":1.3384,"passing":40,"value":53.5351,"mcUsed":0.75,"charge":0.75}}
+{"game":"harmful","mode":"pull","season":47,"wave":1,"tree":"Alder","at":"8,6","soil":[{"op":"deposit","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"pull","season":47,"wave":1,"tree":"Ex Transfer","at":"9,5","soil":[{"op":"transfer","from":"9,6","to":"9,5","requested":2,"actual":1}]}
+{"game":"harmful","mode":"pull","season":48,"wave":1,"tree":"Alder","at":"8,6","soil":[{"op":"deposit","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"pull","season":48,"wave":1,"tree":"Ex Transfer","at":"9,5","soil":[{"op":"transfer","from":"9,6","to":"9,5","requested":2,"actual":1}]}
+{"game":"harmful","mode":"pull","season":48,"wave":1,"tree":"Rowan","at":"9,6","soil":[],"fire":{"own":0.5884,"passing":20,"value":11.7676,"mcUsed":0,"charge":0}}
+{"game":"harmful","mode":"pull","season":49,"wave":1,"tree":"Alder","at":"8,6","soil":[{"op":"deposit","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"pull","season":49,"wave":1,"tree":"Ex Transfer","at":"9,5","soil":[{"op":"transfer","from":"9,6","to":"9,5","requested":2,"actual":1}]}
+{"game":"harmful","mode":"pull","season":50,"wave":1,"tree":"Ex Convert","at":"9,7","soil":[{"op":"convert","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"pull","season":50,"wave":1,"tree":"Ex Transfer","at":"9,5","soil":[{"op":"transfer","from":"9,6","to":"9,5","requested":2,"actual":2}]}
+{"game":"harmful","mode":"pull","season":50,"wave":1,"tree":"Ex Convert","at":"8,6","soil":[{"op":"convert","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"pull","season":55,"wave":2,"tree":"Ex Convert","at":"8,6","soil":[{"op":"convert","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"pull","season":55,"wave":2,"tree":"Ex Convert","at":"8,6","soil":[{"op":"convert","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"pull","season":55,"wave":1,"tree":"Ex Convert","at":"8,6","soil":[{"op":"convert","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"pull","season":56,"wave":1,"tree":"Ex Convert","at":"8,6","soil":[{"op":"convert","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"pull","season":58,"wave":1,"tree":"Alder","at":"10,6","soil":[{"op":"deposit","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"pull","season":59,"wave":1,"tree":"Yew","at":"9,6","soil":[],"fire":{"own":2.0884,"passing":135,"value":281.931,"mcUsed":1.5,"charge":0.75}}
+{"game":"harmful","mode":"pull","season":60,"wave":1,"tree":"Yew","at":"9,6","soil":[],"fire":{"own":1.3384,"passing":135,"value":180.681,"mcUsed":0.75,"charge":0.75}}
+{"game":"harmful","mode":"pull","season":60,"wave":1,"tree":"Alder","at":"10,6","soil":[{"op":"deposit","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"pull","season":61,"wave":1,"tree":"Yew","at":"9,6","soil":[],"fire":{"own":0.5884,"passing":135,"value":79.431,"mcUsed":0,"charge":0}}
+{"game":"harmful","mode":"pull","season":62,"wave":1,"tree":"Yew","at":"9,6","soil":[],"fire":{"own":0.5884,"passing":135,"value":79.431,"mcUsed":0,"charge":0}}
+{"game":"harmful","mode":"pull","season":62,"wave":1,"tree":"Alder","at":"10,6","soil":[{"op":"deposit","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"pull","season":63,"wave":1,"tree":"Yew","at":"9,6","soil":[],"fire":{"own":0.5884,"passing":135,"value":79.431,"mcUsed":0,"charge":0}}
+{"game":"harmful","mode":"pull","season":64,"wave":1,"tree":"Yew","at":"9,6","soil":[],"fire":{"own":0.5884,"passing":105,"value":61.7796,"mcUsed":0,"charge":0}}
+{"game":"harmful","mode":"pull","season":64,"wave":1,"tree":"Alder","at":"10,6","soil":[{"op":"deposit","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"pull","season":65,"wave":1,"tree":"Yew","at":"9,6","soil":[],"fire":{"own":0.5884,"passing":90,"value":52.954,"mcUsed":0,"charge":0}}
+{"game":"harmful","mode":"pull","season":66,"wave":1,"tree":"Yew","at":"9,6","soil":[],"fire":{"own":0.5884,"passing":75,"value":44.1283,"mcUsed":0,"charge":0}}
+{"game":"harmful","mode":"idle","season":35,"wave":2,"tree":"Hawthorn","at":"9,6","soil":[],"fire":{"own":0.5884,"passing":25,"value":14.7094,"mcUsed":0,"charge":0}}
+{"game":"harmful","mode":"idle","season":36,"wave":2,"tree":"Hawthorn","at":"9,6","soil":[],"fire":{"own":0.5884,"passing":25,"value":14.7094,"mcUsed":0,"charge":0}}
+{"game":"harmful","mode":"idle","season":37,"wave":3,"tree":"Hawthorn","at":"9,6","soil":[],"fire":{"own":0.5884,"passing":20,"value":11.7676,"mcUsed":0,"charge":0}}
+{"game":"harmful","mode":"idle","season":39,"wave":2,"tree":"Hawthorn","at":"9,6","soil":[],"fire":{"own":0.5884,"passing":20,"value":11.7676,"mcUsed":0,"charge":0}}
+{"game":"harmful","mode":"idle","season":39,"wave":2,"tree":"Hawthorn","at":"9,6","soil":[],"fire":{"own":0.5884,"passing":20,"value":11.7676,"mcUsed":0,"charge":0}}
+{"game":"harmful","mode":"idle","season":40,"wave":1,"tree":"Rowan","at":"9,6","soil":[],"fire":{"own":0.5884,"passing":135.914,"value":79.9687,"mcUsed":0,"charge":0}}
+{"game":"harmful","mode":"idle","season":41,"wave":3,"tree":"Rowan","at":"9,6","soil":[],"fire":{"own":0.5884,"passing":20,"value":11.7676,"mcUsed":0,"charge":0}}
+{"game":"harmful","mode":"idle","season":41,"wave":1,"tree":"Rowan","at":"9,6","soil":[],"fire":{"own":0.5884,"passing":20,"value":11.7676,"mcUsed":0,"charge":0}}
+{"game":"harmful","mode":"idle","season":42,"wave":2,"tree":"Alder","at":"8,6","soil":[{"op":"deposit","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"idle","season":43,"wave":1,"tree":"Alder","at":"8,6","soil":[{"op":"deposit","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"idle","season":43,"wave":1,"tree":"Rowan","at":"9,6","soil":[],"fire":{"own":0.5884,"passing":20,"value":11.7676,"mcUsed":0,"charge":0}}
+{"game":"harmful","mode":"idle","season":44,"wave":1,"tree":"Ex Convert","at":"9,7","soil":[{"op":"convert","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"idle","season":45,"wave":1,"tree":"Alder","at":"8,6","soil":[{"op":"deposit","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"idle","season":45,"wave":1,"tree":"Ex Convert","at":"9,7","soil":[{"op":"convert","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"idle","season":46,"wave":1,"tree":"Ex Convert","at":"9,7","soil":[{"op":"convert","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"idle","season":46,"wave":1,"tree":"Rowan","at":"9,6","soil":[],"fire":{"own":1.3384,"passing":40,"value":53.5351,"mcUsed":0.75,"charge":0.75}}
+{"game":"harmful","mode":"idle","season":47,"wave":1,"tree":"Alder","at":"8,6","soil":[{"op":"deposit","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"idle","season":47,"wave":1,"tree":"Ex Convert","at":"9,7","soil":[{"op":"convert","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"idle","season":48,"wave":1,"tree":"Alder","at":"8,6","soil":[{"op":"deposit","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"idle","season":48,"wave":1,"tree":"Ex Convert","at":"9,7","soil":[{"op":"convert","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"idle","season":48,"wave":1,"tree":"Rowan","at":"9,6","soil":[],"fire":{"own":1.0884,"passing":20,"value":21.7676,"mcUsed":0.5,"charge":0.5}}
+{"game":"harmful","mode":"idle","season":49,"wave":1,"tree":"Alder","at":"8,6","soil":[{"op":"deposit","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"idle","season":49,"wave":1,"tree":"Ex Convert","at":"9,7","soil":[{"op":"convert","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"idle","season":50,"wave":1,"tree":"Ex Convert","at":"9,7","soil":[{"op":"convert","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"idle","season":50,"wave":1,"tree":"Ex Convert","at":"8,6","soil":[{"op":"convert","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"idle","season":51,"wave":2,"tree":"Ex Convert","at":"8,6","soil":[{"op":"convert","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"idle","season":51,"wave":2,"tree":"Ex Convert","at":"9,7","soil":[{"op":"convert","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"idle","season":51,"wave":1,"tree":"Ex Convert","at":"9,7","soil":[{"op":"convert","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"idle","season":51,"wave":1,"tree":"Ex Convert","at":"8,6","soil":[{"op":"convert","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"idle","season":52,"wave":1,"tree":"Ex Convert","at":"8,6","soil":[{"op":"convert","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"idle","season":53,"wave":2,"tree":"Ex Convert","at":"8,6","soil":[{"op":"convert","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"idle","season":53,"wave":1,"tree":"Ex Convert","at":"8,6","soil":[{"op":"convert","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"idle","season":54,"wave":2,"tree":"Ex Convert","at":"8,6","soil":[{"op":"convert","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"idle","season":54,"wave":2,"tree":"Ex Convert","at":"8,6","soil":[{"op":"convert","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"idle","season":54,"wave":1,"tree":"Ex Convert","at":"8,6","soil":[{"op":"convert","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"idle","season":55,"wave":2,"tree":"Ex Convert","at":"8,6","soil":[{"op":"convert","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"idle","season":55,"wave":2,"tree":"Ex Convert","at":"8,6","soil":[{"op":"convert","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"idle","season":55,"wave":1,"tree":"Ex Convert","at":"8,6","soil":[{"op":"convert","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"idle","season":56,"wave":1,"tree":"Ex Convert","at":"8,6","soil":[{"op":"convert","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"idle","season":57,"wave":1,"tree":"Ex Convert","at":"8,6","soil":[{"op":"convert","to":"9,6","requested":1,"actual":0.3778}]}
+{"game":"harmful","mode":"idle","season":58,"wave":1,"tree":"Alder","at":"10,6","soil":[{"op":"deposit","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"idle","season":59,"wave":1,"tree":"Yew","at":"9,6","soil":[],"fire":{"own":4.9328,"passing":135,"value":665.9321,"mcUsed":4.3445,"charge":0.75}}
+{"game":"harmful","mode":"idle","season":60,"wave":1,"tree":"Yew","at":"9,6","soil":[],"fire":{"own":4.1828,"passing":135,"value":564.6821,"mcUsed":3.5945,"charge":0.75}}
+{"game":"harmful","mode":"idle","season":60,"wave":1,"tree":"Alder","at":"10,6","soil":[{"op":"deposit","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"idle","season":61,"wave":1,"tree":"Yew","at":"9,6","soil":[],"fire":{"own":3.4328,"passing":135,"value":463.4321,"mcUsed":2.8445,"charge":0.75}}
+{"game":"harmful","mode":"idle","season":62,"wave":1,"tree":"Yew","at":"9,6","soil":[],"fire":{"own":2.6828,"passing":135,"value":362.1821,"mcUsed":2.0945,"charge":0.75}}
+{"game":"harmful","mode":"idle","season":62,"wave":1,"tree":"Alder","at":"10,6","soil":[{"op":"deposit","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"idle","season":63,"wave":1,"tree":"Yew","at":"9,6","soil":[],"fire":{"own":1.9328,"passing":135,"value":260.9321,"mcUsed":1.3445,"charge":0.75}}
+{"game":"harmful","mode":"idle","season":64,"wave":1,"tree":"Yew","at":"9,6","soil":[],"fire":{"own":1.1828,"passing":105,"value":124.1972,"mcUsed":0.5945,"charge":0.5945}}
+{"game":"harmful","mode":"idle","season":64,"wave":1,"tree":"Alder","at":"10,6","soil":[{"op":"deposit","to":"9,6","requested":1,"actual":1}]}
+{"game":"harmful","mode":"idle","season":65,"wave":1,"tree":"Yew","at":"9,6","soil":[],"fire":{"own":0.5884,"passing":90,"value":52.954,"mcUsed":0,"charge":0}}
+{"game":"harmful","mode":"idle","season":66,"wave":1,"tree":"Yew","at":"9,6","soil":[],"fire":{"own":0.5884,"passing":75,"value":44.1283,"mcUsed":0,"charge":0}}

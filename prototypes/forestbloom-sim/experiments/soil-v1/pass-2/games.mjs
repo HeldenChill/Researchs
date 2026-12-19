@@ -40,7 +40,8 @@ function planner(h, blind = false) {
 }
 export const PLAN = { plan1: planner(1), plan8: planner(8), blind8: planner(8, true) };
 export function game(seed, name, bot, delta) {
-  const years = PLAN[bot] ? 10 : 20, s = makeState(seed, { ...ECONOMY_CFG, scoring: 'd', soilModel: 'v1', soilDelta: delta, years });
+  const years = PLAN[bot] ? 10 : 20, s = makeState(seed, { ...ECONOMY_CFG, scoring: 'd', soilModel: 'v1', soilDelta: delta, years,
+    soilChargeCaptured: process.env.CAPTURED === '1' });
   s.pool.push(...roster(name)); s.picks = []; s.seedOf = seed;
   const cells = [...s.cells.values()], p0 = cells.reduce((a, c) => a + c.p, 0), byYear = [], draws = createHash('md5'), boards = createHash('md5');
   for (let y = 0; y < years; y++) { for (let q = 0; q < 4; q++) { startSeason(s); draws.update(s.hand.map((h) => h.name).join()); (PLAN[bot] ?? BOTS[bot])(s); endSeason(s); boards.update(s.trees.map((t) => `${t.genome.name}@${t.x},${t.y}`).join()); } byYear.push(s.vitality); }

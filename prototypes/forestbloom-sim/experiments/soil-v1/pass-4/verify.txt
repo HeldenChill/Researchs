@@ -1,0 +1,36 @@
+rows 504 planned 504 missing 0 extra 0 duplicates 0
+non-finite 0
+residP max abs 9.094947017729282e-13 above 1e-6: 0
+residMc max abs 5.684341886080802e-14 above 1e-6: 0
+recomputed P ledger max 9.094947017729282e-13
+wrong length 0
+seeds 30 seeds with more than one starting map 0
+idle games that moved P 0
+farmer hands seeds with one history in all 12 settings 30 / 30 ; seed-settings where all three modes match 120 / 120
+farmer boards seeds with one history in all 12 settings 30 / 30 ; seed-settings where all three modes match 120 / 120
+plan8 hands seeds with one history in all 12 settings 0 / 12 ; seed-settings where all three modes match 3 / 48
+plan8 boards seeds with one history in all 12 settings 0 / 12 ; seed-settings where all three modes match 1 / 48
+farmer 0.5 cross pull idle V% -0.6 P -20.8 wins 3 losses 20
+farmer 0.5 cross push idle V% 0.0 P -3.8 wins 15 losses 8
+farmer 0.5 cross push pull V% 0.6 P 19.0 wins 18 losses 6
+farmer 0.5 square pull idle V% -2.3 P -32.8 wins 1 losses 25
+farmer 0.5 square push idle V% 0.0 P -6.0 wins 14 losses 8
+farmer 0.5 square push pull V% 2.2 P 28.6 wins 24 losses 2
+farmer 0.75 cross pull idle V% -0.5 P -20.8 wins 3 losses 20
+farmer 0.75 cross push idle V% 0.0 P -3.8 wins 15 losses 8
+farmer 0.75 cross push pull V% 0.5 P 19.0 wins 18 losses 6
+farmer 0.75 square pull idle V% -2.1 P -32.8 wins 1 losses 25
+farmer 0.75 square push idle V% 0.0 P -6.0 wins 14 losses 8
+farmer 0.75 square push pull V% 1.8 P 28.6 wins 24 losses 2
+plan8 0.5 cross pull idle V% -0.3 P -5.8 wins 5 losses 6
+plan8 0.5 cross push idle V% -1.4 P 7.9 wins 4 losses 7
+plan8 0.5 cross push pull V% -2.2 P 41.4 wins 5 losses 7
+plan8 0.5 square pull idle V% -10.2 P -1.7 wins 2 losses 9
+plan8 0.5 square push idle V% -3.4 P -0.2 wins 3 losses 8
+plan8 0.5 square push pull V% 2.7 P 1.5 wins 7 losses 4
+plan8 0.75 cross pull idle V% 2.2 P -8.8 wins 6 losses 4
+plan8 0.75 cross push idle V% 0.8 P 13.6 wins 7 losses 3
+plan8 0.75 cross push pull V% -6.0 P 19.1 wins 5 losses 7
+plan8 0.75 square pull idle V% 4.7 P -29.9 wins 6 losses 6
+plan8 0.75 square push idle V% 2.7 P -0.9 wins 7 losses 4
+plan8 0.75 square push pull V% 10.0 P 34.1 wins 8 losses 4

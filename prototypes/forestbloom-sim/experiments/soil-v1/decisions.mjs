@@ -17,7 +17,7 @@ if (process.argv[2] === 'sum') {
     HS.map((h) => { const S = R.filter((r) => r.h === h && r.best > 0); return [h, pc(mean(S.map((r) => +r.soilBest))), pc(mean(S.map((r) => r.cellChange))), pc(mean(S.map((r) => +r.cardChange))), `${r2(100 * med(S.map((r) => r.loss)))}%`, pc(mean(S.map((r) => +(r.loss > 0.05)))), r2(med(S.map((r) => r.soilRatio)))]; })));
   for (const h of HS) { const n = {}; R.filter((r) => r.h === h).forEach((r) => (n[r.card] = (n[r.card] ?? 0) + 1)); console.log(`\nBest card at ${h}: ${Object.entries(n).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(', ')}`); }
 } else {
-  const seed = Number(process.argv[2]), s = makeState(seed, { ...ECONOMY_CFG, scoring: 'd', soilModel: 'v1', snagRot: 4 });
+  const seed = Number(process.argv[2]), s = makeState(seed, { ...ECONOMY_CFG, scoring: 'd', soilModel: 'v1', soilChargeCaptured: false, snagRot: 4 });
   s.pool.push(...structuredClone(EXAMPLES));
   for (let t = 0; t <= 40; t++) {
     if ([10, 20, 40].includes(t)) {

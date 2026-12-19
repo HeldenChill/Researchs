@@ -2,6 +2,8 @@
 
 2026-12-19, branch `feat/forestbloom-soil-v1`. Answers the [pass 2 handoff](../../../../../memory/2026-12-19-forest-bloom-soil-pass-2-opus-handoff.md). k = 0.25 throughout. Default δ stays 0.25.
 
+> **After this experiment** the owner chose captured Mc for Soil v1. This report and manifest describe the original run at `40dce3d`. Baseline scripts retain the earlier timing for reproduction. Set `CAPTURED=1` for the approved timing in land, legal spreading, sacrifice and games. The saved 600 games used the earlier timing.
+
 ## Answer
 
 Land, transport and sacrifice can each become a real choice with the existing rules. Spreading can win too, but legal plans managed it only at δ = 0.25.

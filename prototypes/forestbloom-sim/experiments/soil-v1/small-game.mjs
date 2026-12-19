@@ -44,13 +44,15 @@ export function solve(cfg) {
 const pct = (x) => `${r2(x * 100)}%`, show = (cfgs, cols) => console.log(table([...cols, 'Best order', 'V', 'All scorers', 'Gain over all scorers', 'Greedy order', 'Greedy loss', 'Mixes within 5%', 'Worst order of the best mix'],
   cfgs.map((c) => { const r = solve(c); return [...cols.map((k) => c[k]), r.best, r2(r.V), r2(r.noSoil), pct(r.V / r.noSoil - 1), r.greedy, pct(1 - r.greedyV / r.V), r.mixes, `-${pct(r.orderLoss)}`]; })));
 const D = { k: 0.25, delta: 0.25, pHead: 8, pPatch: 24, H: 16 };
-console.log(`# Small game, ${T} placements, all orders played. Defaults ${JSON.stringify(D)}\n\n## S1 Horizon\n`);
-show([6, 8, 12, 16, 24, 40].map((H) => ({ ...D, H })), ['H']);
-console.log('\n## S2 Charge per fire\n'); show([0, 0.1, 0.25, 0.5, 1].map((delta) => ({ ...D, delta })), ['delta']);
-console.log('\n## S3 Exchange ratio\n'); show([0.05, 0.125, 0.25, 0.5].map((k) => ({ ...D, k })), ['k']);
-console.log('\n## S4 Where the Potential is\n'); show([[0, 0], [8, 0], [24, 0], [0, 24], [0, 48], [8, 24]].flatMap(([pHead, pPatch]) => [12, 24].map((H) => ({ ...D, pHead, pPatch, H }))), ['pHead', 'pPatch', 'H']);
-console.log('\n## S6 Transport against local deposit (poor head, patch 48, H 16, converter 4 per season)\n');
-show([[2, 2], [2, 4], [2, 8], [1, 2], [1, 4], [0.5, 2], [0.5, 4], [0, 2], [0, 4]].map(([Dep, Mov]) => ({ ...D, pHead: 0, pPatch: 48, K: 4, D: Dep, M: Mov })), ['D', 'M']);
-console.log('\n## S7 Which land should the head stand on? Best play on each, patch empty\n');
-for (const delta of [0.25, 1]) console.log(table(['δ ' + delta + ', H', 'Good land, no Potential (M0 1.5, P 0)', 'Poor land, rich Potential (M0 0.5, P 24)', 'Ratio poor to good'], [6, 8, 12, 16, 24].map((H) => { const [p, q] = [[1.5, 0], [0.5, 24]].map(([m0, pHead]) => solve({ ...D, delta, H, m0, pHead, pPatch: 0 })); return [H, `${r2(p.V)} ${p.best}`, `${r2(q.V)} ${q.best}`, r2(q.V / p.V)]; })) + '\n');
-console.log('\n## S5 Natural Mult under the head\n'); show([0.5, 1, 1.5, 3].map((m0) => ({ ...D, m0 })), ['m0']);
+if (import.meta.main) {
+  console.log(`# Small game, ${T} placements, all orders played. Defaults ${JSON.stringify(D)}\n\n## S1 Horizon\n`);
+  show([6, 8, 12, 16, 24, 40].map((H) => ({ ...D, H })), ['H']);
+  console.log('\n## S2 Charge per fire\n'); show([0, 0.1, 0.25, 0.5, 1].map((delta) => ({ ...D, delta })), ['delta']);
+  console.log('\n## S3 Exchange ratio\n'); show([0.05, 0.125, 0.25, 0.5].map((k) => ({ ...D, k })), ['k']);
+  console.log('\n## S4 Where the Potential is\n'); show([[0, 0], [8, 0], [24, 0], [0, 24], [0, 48], [8, 24]].flatMap(([pHead, pPatch]) => [12, 24].map((H) => ({ ...D, pHead, pPatch, H }))), ['pHead', 'pPatch', 'H']);
+  console.log('\n## S6 Transport against local deposit (poor head, patch 48, H 16, converter 4 per season)\n');
+  show([[2, 2], [2, 4], [2, 8], [1, 2], [1, 4], [0.5, 2], [0.5, 4], [0, 2], [0, 4]].map(([Dep, Mov]) => ({ ...D, pHead: 0, pPatch: 48, K: 4, D: Dep, M: Mov })), ['D', 'M']);
+  console.log('\n## S7 Which land should the head stand on? Best play on each, patch empty\n');
+  for (const delta of [0.25, 1]) console.log(table(['δ ' + delta + ', H', 'Good land, no Potential (M0 1.5, P 0)', 'Poor land, rich Potential (M0 0.5, P 24)', 'Ratio poor to good'], [6, 8, 12, 16, 24].map((H) => { const [p, q] = [[1.5, 0], [0.5, 24]].map(([m0, pHead]) => solve({ ...D, delta, H, m0, pHead, pPatch: 0 })); return [H, `${r2(p.V)} ${p.best}`, `${r2(q.V)} ${q.best}`, r2(q.V / p.V)]; })) + '\n');
+  console.log('\n## S5 Natural Mult under the head\n'); show([0.5, 1, 1.5, 3].map((m0) => ({ ...D, m0 })), ['m0']);
+}

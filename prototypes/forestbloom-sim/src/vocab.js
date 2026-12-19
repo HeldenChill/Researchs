@@ -2,6 +2,8 @@
 // Sentence shape: ACTOR | WHEN | CONDITION | REACH | KIND | FILTER | SELECT | DO (AMOUNT, TO).
 // Values (numbers, tags, events, counters, places, kinds) are not words.
 
+import { distributions, eligibility } from './distribution.js';
+
 export const WORDS = [
   { id: 'FBW-6', word: 'every N', slot: 'WHEN', status: 'kept', meaning: 'fires once each N seasons, at season end' },
   { id: 'FBW-7', word: 'always', slot: 'WHEN', status: 'kept', meaning: 'an aura: holds while the source lives, never fires as an event' },
@@ -128,7 +130,12 @@ function checkSelect(s, errors) {
 }
 
 function checkStep(d, errors) {
-  keysOnly(d, ['verb', 'op', 'what', 'amount', 'to', 'dir', 'condition'], 'DO', errors);
+  keysOnly(d, ['verb', 'op', 'what', 'amount', 'to', 'dir', 'condition', 'distribution', 'among'], 'DO', errors);
+  if (d.distribution !== undefined && (d.verb !== 'transfer' || d.dir !== 'out' ||
+    !distributions.includes(d.distribution) || !Number.isFinite(d.amount))) {
+    errors.push('DO: distribution requires a known mode and a fixed outward transfer amount');
+  }
+  if (d.among !== undefined && (d.distribution === undefined || !eligibility.includes(d.among))) errors.push('DO: among limits a shared transfer to covered cells');
   if (d.condition !== undefined) checkCondition(d.condition, errors);
   if (!VERBS.includes(d.verb)) { errors.push(`DO: unknown verb "${d.verb}"`); return; }
   if (d.verb === 'change' ? !CHANGE_OPS.includes(d.op) : d.op !== undefined) errors.push(`DO: change needs op ${CHANGE_OPS.join(', ')}; got "${d.op}"`);
@@ -211,6 +218,8 @@ export function ruleToSentence(rule) {
     else if (d.amount !== undefined) o.amount = amountOf(d.amount);
     if (d.to !== undefined) o.to = d.to;
     if (d.dir !== undefined) o.dir = d.dir;
+    if (d.distribution !== undefined) o.distribution = d.distribution;
+    if (d.among !== undefined) o.among = d.among;
     return o;
   });
   return s;

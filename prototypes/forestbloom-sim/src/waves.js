@@ -6,6 +6,7 @@ import { killTree } from './season.js';
 import { breed } from './breed.js';
 import { startCooldown } from './boardbreed.js';
 import { isV1, isSoilStep, applySoil, chargeRun } from './soil.js';
+import { distribute } from './distribution.js';
 
 // T5 apply order: helpful first, kill and remove last.
 const RANK = { add: 0, transfer: 0.3, convert: 0.6, boost: 1, modify: 2, activate: 3, 'create child': 4, remove: 5 };
@@ -120,7 +121,12 @@ export function runWaves(state, seeds) {
       if (isV1(state)) { entry.cell = `${tree.x},${tree.y}`; entry.soil = []; entry.mcUsed = state.cells.get(entry.cell).mc; }
       state.chainLog.push(entry); run.push(entry);
       tree.fires++;
+      // A shared transfer competes for stock once, after deposits and before conversion.
+      for (const step of rule.do) if (step.verb === 'transfer' && step.distribution && isV1(state)) {
+        planned.push({ tree, step, cell: state.cells.get(entry.cell), destinations: targets, entry });
+      }
       for (const cell of targets) for (const step of rule.do) {
+        if (step.verb === 'transfer' && step.distribution && isV1(state)) continue;
         if (step.verb === 'boost' || step.verb === 'modify') continue; // auras: read by multiplier and effectiveN
         planned.push({ tree, step, cell, entry, lockedId: cell.tree?.id ?? null, snag: cell.snag,
           amount: step.verb === 'add' || isSoilStep(step) ? addAmount(state, tree, step, cell) : 0,
@@ -130,6 +136,7 @@ export function runWaves(state, seeds) {
     planned.sort((a, b) => rankOf(a.step) - rankOf(b.step) || a.tree.order - b.tree.order || a.cell.y - b.cell.y || a.cell.x - b.cell.x);
     // Apply with T4 locked targets.
     for (const p of planned) {
+      if (p.destinations) { distribute(state, p, planned); continue; }
       const { tree, step, cell, entry } = p;
       const valid = p.lockedId !== null ? cell.tree?.id === p.lockedId && cell.tree.alive : cell.snag && cell.snag === p.snag;
       const needsTarget = !isSoilStep(step);

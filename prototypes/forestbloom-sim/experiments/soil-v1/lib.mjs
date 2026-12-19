@@ -2,7 +2,8 @@
 import { makeState, placeTree } from '../../src/board.js';
 import { CONFIG } from '../../src/config.js';
 export const FLAT = { type: 'uniform', m0: 1, p: 0 };
-export const V1 = { ...CONFIG, chainMode: 'waves', scoring: 'd', soilModel: 'v1', soilMap: FLAT };
+// Reproduce the historical pass 1 fixtures. Pass 2 overrides this for its captured-timing comparisons.
+export const V1 = { ...CONFIG, chainMode: 'waves', scoring: 'd', soilModel: 'v1', soilMap: FLAT, soilChargeCaptured: false };
 export const state = (extra = {}, seed = 1) => makeState(seed, { ...V1, ...extra });
 export const at = (s, x, y) => s.cells.get(`${x},${y}`);
 export const CROSS = { range: 1, shape: 'cross' };

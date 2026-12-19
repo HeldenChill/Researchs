@@ -1,0 +1,105 @@
+{
+ "node": "v24.12.0",
+ "branch": "feat/forestbloom-soil-v1",
+ "commit": "40dce3d64a6a5cb421ad558d367718e2f491b931",
+ "note": "Commit plus uncommitted local edits. Input hashes below identify the exact files used.",
+ "uncommitted": [
+  "M prototypes/forestbloom-sim/experiments/soil-v1/decisions.mjs",
+  "M prototypes/forestbloom-sim/experiments/soil-v1/lib.mjs",
+  "M prototypes/forestbloom-sim/experiments/soil-v1/matched.mjs",
+  "M prototypes/forestbloom-sim/experiments/soil-v1/pass-2/REPORT.md",
+  "M prototypes/forestbloom-sim/experiments/soil-v1/pass-2/games.mjs",
+  "M prototypes/forestbloom-sim/experiments/soil-v1/small-game.mjs",
+  "M prototypes/forestbloom-sim/src/config.js",
+  "M prototypes/forestbloom-sim/src/soil.js",
+  "M prototypes/forestbloom-sim/test/soil-sacrifice.test.js",
+  "M prototypes/forestbloom-sim/test/soil.test.js",
+  "?? prototypes/forestbloom-sim/experiments/soil-v1/delta-sweep.mjs",
+  "?? prototypes/forestbloom-sim/experiments/soil-v1/pass-3/",
+  "?? prototypes/forestbloom-sim/experiments/soil-v1/pass-4/",
+  "?? prototypes/forestbloom-sim/experiments/soil-v1/results/delta-sweep.md"
+ ],
+ "parameters": {
+  "k": 0.25,
+  "delta": [
+   0.5,
+   0.75
+  ],
+  "soilLegacy": 4,
+  "soilChargeCaptured": true,
+  "scoring": "d",
+  "roster": "pass 3 baseline or convertOnly",
+  "modes": {
+   "idle": "in 0",
+   "pull": "in 2",
+   "push": "out 2"
+  },
+  "farmer": {
+   "seeds": "1301-1330",
+   "seasons": 80
+  },
+  "plan8": {
+   "seeds": "1301-1312",
+   "seasons": 40
+  }
+ },
+ "commands": [
+  "node --test transport.test.mjs",
+  "node run.mjs",
+  "node summarize.mjs",
+  "python verify.py > verify.txt",
+  "node trace.mjs",
+  "node mechanism.mjs > mechanism.md",
+  "node manifest.mjs"
+ ],
+ "inputs": {
+  "../../../src/agent.js": "0f7d242d1977fd7d0cc00803330d6ea4a28a7a8f7cfc093db3dcc5344fc1756a",
+  "../../../src/board.js": "e52ec86aaba4e26b39006e3d62d6471faa06ec31b8ef11c31d9ff9f5fda89c8c",
+  "../../../src/boardbreed.js": "9c80be1f5a7c773240e92630a263f372a6d07baf3a9879002c7e7c5a8708a98d",
+  "../../../src/bots.js": "92a36dc344fac55c68cbea61663a6452842de295cc7bf1ea3b9aa6e0eec86a57",
+  "../../../src/breed.js": "3367ec83dbd9c274cef9ea47e95c96bafd003d59df43cce25911d596149eadb7",
+  "../../../src/config.js": "dafffc48b6734a8e0cd961ba5a329ef5486e2642a9005ededa84000e9ecbc72d",
+  "../../../src/economy-run.js": "995747f8f3991fb019cd1690fd3f45a35208eaea2d56f4f14183fa676ff88bae",
+  "../../../src/economy.js": "bb5e15ebf5c0ac38aa42f2ac5a4a26e63bd5950d985f37b951607872540292fe",
+  "../../../src/presets.js": "1102dd3086c7fc2e82f5973fc774b802b77bbcd83a8db804f6ac2eafa2c351ea",
+  "../../../src/reach.js": "614b5d78b971d895a72fcc9e6a6786f593c0adac2ac2c2ebdd24c37c1d7445c5",
+  "../../../src/replay.js": "50752dd2d91c165170c6f8726934b44ea393faf1813f8ad0d1131006fb5d230d",
+  "../../../src/rng.js": "bb1e0fdf3e3ca919663f342f31054e1355766f5a5d91d80c6799142d2aebb09f",
+  "../../../src/rules.js": "e2ba18e5e7d58e90ebd5ed340623be642d213a86081aff6d79cd4b985659c1c1",
+  "../../../src/run.js": "9b9d641e3052d385dff32c0f1098ba2ceb72635f16d01d32438556da19556063",
+  "../../../src/season.js": "ab39164a1fa2e9ebc13556840fe594d3a347787e244112dac7e661f6042ee258",
+  "../../../src/soil-examples.js": "d4ffdc982f24fc8148a1254b74e5c066281fa8530283ebec70c5c016aceef6ef",
+  "../../../src/soil.js": "1e059e72522b38395ebb505a212196289da1318e1143606aea6a53e4d2bcf9d8",
+  "../../../src/vocab.js": "942da02fe765df740538b5abdf87a5561cc01f9ba6e3b2690a4f88ab41beed7c",
+  "../../../src/waves.js": "53d4125eb3ad7ec9da0c0d76f22d65947249a59a8a7200acd01d18271e24b018",
+  "../lib.mjs": "8826a1f442585beb27ae6d8d488e85e12e5099243fcb60c7938881cccd3162b1",
+  "../pass-3/REPORT.md": "da8c41d60ac53c37b3f50d1c5774ac91772c8388211bcf276784b8f23211a9dc",
+  "../pass-3/check.mjs": "2d51723eb7f9a33a9aeeeb2a6f5cc80d6eccf7986e9db0d495cbe24d23cd4ef9",
+  "../pass-3/followup.jsonl": "2c72204b32b8f2c3cdd82dd8bc6b5e2d33a16616ef3f7cb974f4afa77db872fa",
+  "../pass-3/games.jsonl": "3672797593a8ee6f2b510400d33f4d82217bb27cf5e51b09e72776c65306dbe2",
+  "../pass-3/results.md": "ab720c9b6ba48d9dcf9f181c6eb3d3b517ea8b316d627da7dc58006569d5d279",
+  "../pass-3/run.mjs": "444602e00f5dab8c4a6a8e3a6b358306e715b05350dcf6bb7f47cb232359c7c4",
+  "../pass-3/summarize.mjs": "2db6766ffca0378a143cf679c8eb157fed36abc522a1e3624498dea2e61f68ae",
+  "../pass-3/supply.mjs": "d8d178a893d4ef0fb795585f33dd4dfad7b5ca44ed2504c0edc76a488b49a403",
+  "../pass-2/games.mjs": "ed1b37b545e67c11bc19d74e03cb1a7d17b2390af0c5c949c0213317189a2849",
+  "../pass-2/util.mjs": "abf04b1296a4b51fff9da961b9b98756a2ccb71ff3b1457124d38a5b281a8f43"
+ },
+ "artifacts": {
+  "./REPORT.md": "84b210a9cb8d2650b269c3d14ebffeb428a8bbfc4af07703e4bfcc3225458b88",
+  "./games.jsonl": "5bf3d80054638408542985c4d4dce397fa6f83a7d1dfb3b966d77f7905a35c80",
+  "./manifest.mjs": "c0d9258bf65fb14e4927ad7f27a1f84d4a745c369ae231296f4509f7cae30397",
+  "./mechanism.md": "c9e7dfe96f5001959352d74c5b56965586ef6fc2a0a3eb8a61987a0e7c12d322",
+  "./mechanism.mjs": "993c88030426b23bb42cb6f113042be49bc7b93a548f542769c95ad4ffd8e788",
+  "./pairs.csv": "8b487ced97c7002fea37dbe879c7ebae12212a0ebfa5fbb7b2499baa8017e2b5",
+  "./red-run.txt": "8f8f4a6787c2047262dbe62c8d309e9f7853061237d5dc4eb05dff219b553ec4",
+  "./results.md": "31b30041120eacd1c06758a91e543083eac8747edde2cc7b0cef34920741c9b4",
+  "./run.mjs": "51eab78eb7be1058124cab2a312e90ebb3b27a91cb57a46d6626a57a582ab1f1",
+  "./summarize.mjs": "0308b049675eabeedc21752d1ed24c070e675bd6dabe79235b3a3fc38e7eaaa5",
+  "./trace.mjs": "1430e723d318ab0dbec9c2deb280fc8156c7cb2fcb37f51aac44feecb92dd1bd",
+  "./traces.jsonl": "2c4cc35e166abe25780b5f307cf5fe7bd4e6901beb9aa9273252c5edab0de48a",
+  "./transport.mjs": "811232bfaea16e2636b00d741f393c731292a59ee98c97fe60d3284fca11fa98",
+  "./transport.test.mjs": "16cacce5ceb63804c14e30587dc1232449f2629d0695707c655a34e3bdfe6b41",
+  "./verify.py": "af91128466adfc6c3df39a8f24733e0749aa5e128f4c7ed27077f9326f2036a1",
+  "./verify.txt": "e88d0f4c7fce1d3b7955a0c09c29c22fb1d0097cb43edcd288bc3b86b240f14a"
+ }
+}

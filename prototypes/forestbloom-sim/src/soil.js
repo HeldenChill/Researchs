@@ -40,6 +40,7 @@ export function initSoil(state, seed) {
   const cfg = state.cfg;
   checkConfig(cfg);
   if (!isV1(state)) return;
+  state.soilSeed = (seed ^ 0x7d157e1b) >>> 0; // start of the tie-break stream for shared transfers
   const { type, m0, p, scale = 4 } = cfg.soilMap;
   const cells = [...state.cells.values()]; // y then x
   const rng = makeRng((seed ^ 0x5011a11d) >>> 0);
@@ -83,8 +84,9 @@ export function chargeRun(state, run) {
     if (!(e.base + e.absorbed > 0) || paid.has(e.listenerId)) continue;
     paid.add(e.listenerId);
     const cell = state.cells.get(e.cell);
-    // Approved rule: Mc at the end of the run pays, also Mc converted during it. soilChargeCaptured (diagnostic) limits it to what the fire used.
-    const spent = Math.min(cell.mc, state.cfg.soilDelta, state.cfg.soilChargeCaptured ? e.mcUsed : Infinity);
+    // Conversions after this fire's wave snapshot survive. False replays the original end-of-run charge.
+    const eligible = state.cfg.soilChargeCaptured === false ? cell.mc : e.mcUsed;
+    const spent = Math.min(cell.mc, state.cfg.soilDelta, eligible);
     cell.mc -= spent; e.charge = spent; e.mcLeft = cell.mc;
     L.depleted += spent; L.charges++;
     if (spent === 0) L.emptyCharges++;
@@ -92,13 +94,13 @@ export function chargeRun(state, run) {
 }
 
 // Called once from each death path, before the tree is marked dead. Genome sets the amount, age scales it.
-// Experiment (pass 2): genome.sacrifice = { factor, minAge } pays factor x legacy when a remove step takes the tree directly.
+// A direct removal pays factor x legacy inside the species' inclusive age window. Omit maxAge for no upper limit.
 // cause is 'age', 'removed' or 'blight'. Without the field nothing changes.
 export function depositDeath(state, tree, life, old, cause) {
   if (!isV1(state) || !tree.alive) return;
   const cfg = state.cfg, share = life > 0 ? Math.min(1, tree.age / life) : 1;
   const legacy = tree.genome.legacy ?? cfg.soilLegacy, gift = tree.genome.sacrifice;
-  const bonus = cause === 'removed' && gift && tree.age >= gift.minAge;
+  const bonus = cause === 'removed' && gift && tree.age >= gift.minAge && tree.age <= (gift.maxAge ?? Infinity);
   const amount = bonus ? legacy * gift.factor : legacy * share * (old ? 1 : cfg.soilEarlyYield);
   if (bonus) state.stats.soil.sacrifices++;
   state.cells.get(`${tree.x},${tree.y}`).p += amount;
