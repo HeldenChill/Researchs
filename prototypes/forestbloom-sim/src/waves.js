@@ -117,7 +117,7 @@ export function runWaves(state, seeds) {
       const targets = selectTargets(state, tree, rule);
       const entry = { season: state.season, wave: waves, listenerId: tree.id, name: tree.genome.name, rule: i, event: f.event, origin: f.origin,
         targets: targets.map((c) => `${c.x},${c.y}`), fizzled: [], gained: 0, base: 0, own: multiplier(state, tree), wakers: f.wakers ?? [] };
-      if (isV1(state)) { entry.cell = `${tree.x},${tree.y}`; entry.soil = []; }
+      if (isV1(state)) { entry.cell = `${tree.x},${tree.y}`; entry.soil = []; entry.mcUsed = state.cells.get(entry.cell).mc; }
       state.chainLog.push(entry); run.push(entry);
       tree.fires++;
       for (const cell of targets) for (const step of rule.do) {

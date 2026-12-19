@@ -1,0 +1,406 @@
+# Legal: spreading wins. Stock 12 and 12, delta 0.25, 8 seasons
+Season 0 plant KA
+w1 A#1 on timer -> 3,2 +0
+  charge 2,2 -0.25 left 0.25
+w1 KA#5 on timer -> 2,2 +0
+  convert 2,2 2/2
+w2 B#2 on activate -> 4,2 +0
+  charge 3,2 -0 left 0
+w3 C#3 on activate -> 5,2 +20
+  charge 4,2 -0 left 0
+Season 1 plant KB
+w1 A#1 on timer -> 3,2 +0
+  charge 2,2 -0.25 left 0.5
+w1 KA#5 on timer -> 2,2 +0
+  convert 2,2 2/2
+w1 KB#6 on timer -> 3,2 +0
+  convert 3,2 2/2
+w2 B#2 on activate -> 4,2 +0
+  charge 3,2 -0.25 left 0.25
+w3 C#3 on activate -> 5,2 +20
+  charge 4,2 -0 left 0
+Season 2 plant SB
+w1 A#1 on timer -> 3,2 +0
+  charge 2,2 -0.25 left 0.75
+w1 KA#5 on timer -> 2,2 +0
+  convert 2,2 2/2
+w1 KB#6 on timer -> 3,2 +0
+  convert 3,2 2/2
+w2 B#2 on activate -> 4,2 4,3 +0
+  charge 3,2 -0.25 left 0.5
+w3 C#3 on activate -> 5,2 +20
+  charge 4,2 -0 left 0
+w3 SB#7 on activate -> 3,2 +10
+  charge 4,3 -0 left 0
+Season 3 plant SB
+w1 A#1 on timer -> 3,2 +0
+  charge 2,2 -0.25 left 1
+w1 KA#5 on timer -> 2,2 +0
+  convert 2,2 2/2
+w1 KB#6 on timer -> 3,2 +0
+  convert 3,2 2/2
+w2 B#2 on activate -> 2,1 4,2 4,3 +0
+  charge 3,2 -0.25 left 0.75
+w3 SB#8 on activate -> 3,2 +10
+  charge 2,1 -0 left 0
+w3 C#3 on activate -> 5,2 +20
+  charge 4,2 -0 left 0
+w3 SB#7 on activate -> 3,2 +10
+  charge 4,3 -0 left 0
+Season 4 plant SB
+w1 A#1 on timer -> 3,2 +0
+  charge 2,2 -0.25 left 1.25
+w1 KA#5 on timer -> 2,2 +0
+  convert 2,2 2/2
+w1 KB#6 on timer -> 3,2 +0
+  convert 3,2 2/2
+w2 B#2 on activate -> 2,1 3,1 4,2 4,3 +0
+  charge 3,2 -0.25 left 1
+w3 SB#8 on activate -> 3,2 +10
+  charge 2,1 -0 left 0
+w3 SB#9 on activate -> 3,2 +10
+  charge 3,1 -0 left 0
+w3 C#3 on activate -> 5,2 +20
+  charge 4,2 -0 left 0
+w3 SB#7 on activate -> 3,2 +10
+  charge 4,3 -0 left 0
+Season 5 plant SB
+w1 A#1 on timer -> 3,2 +0
+  charge 2,2 -0.25 left 1.5
+w1 KA#5 on timer -> 2,2 +0
+  convert 2,2 2/2
+w1 KB#6 on timer -> 3,2 +0
+  convert 3,2 2/2
+w2 B#2 on activate -> 2,1 3,1 4,2 2,3 4,3 +0
+  charge 3,2 -0.25 left 1.25
+w3 SB#8 on activate -> 3,2 +10
+  charge 2,1 -0 left 0
+w3 SB#9 on activate -> 3,2 +10
+  charge 3,1 -0 left 0
+w3 C#3 on activate -> 5,2 +20
+  charge 4,2 -0 left 0
+w3 SB#10 on activate -> 3,2 +10
+  charge 2,3 -0 left 0
+w3 SB#7 on activate -> 3,2 +10
+  charge 4,3 -0 left 0
+Season 6
+w1 A#1 on timer -> 3,2 +0
+  charge 2,2 -0.25 left 1.25
+w1 KA#5 on timer -> 2,2 +0
+  convert 2,2 0/2
+w1 KB#6 on timer -> 3,2 +0
+  convert 3,2 2/2
+w2 B#2 on activate -> 2,1 3,1 4,2 2,3 4,3 +0
+  charge 3,2 -0.25 left 1.5
+w3 SB#8 on activate -> 3,2 +10
+  charge 2,1 -0 left 0
+w3 SB#9 on activate -> 3,2 +10
+  charge 3,1 -0 left 0
+w3 C#3 on activate -> 5,2 +20
+  charge 4,2 -0 left 0
+w3 SB#10 on activate -> 3,2 +10
+  charge 2,3 -0 left 0
+w3 SB#7 on activate -> 3,2 +10
+  charge 4,3 -0 left 0
+Season 7
+w1 A#1 on timer -> 3,2 +0
+  charge 2,2 -0.25 left 1
+w1 KA#5 on timer -> 2,2 +0
+  convert 2,2 0/2
+w1 KB#6 on timer -> 3,2 +0
+  convert 3,2 0/2
+w2 B#2 on activate -> 2,1 3,1 4,2 2,3 4,3 +0
+  charge 3,2 -0.25 left 1.25
+w3 SB#8 on activate -> 3,2 +10
+  charge 2,1 -0 left 0
+w3 SB#9 on activate -> 3,2 +10
+  charge 3,1 -0 left 0
+w3 C#3 on activate -> 5,2 +20
+  charge 4,2 -0 left 0
+w3 SB#10 on activate -> 3,2 +10
+  charge 2,3 -0 left 0
+w3 SB#7 on activate -> 3,2 +10
+  charge 4,3 -0 left 0
+V 1588.75 A 1 0 B 1.25 0
+
+# Best single cell on the same board
+V 1257.5 A 0 0 B 4 0
+
+# Legal: spreading loses. Stock 24 on the head, delta 0.75, 16 seasons
+Season 0 plant DA
+w1 A#1 on timer -> 3,2 +0
+  charge 2,2 -0 left 0
+w1 DA#5 on timer -> 2,2 +0
+  deposit 2,2 1/1
+w2 B#2 on activate -> 4,2 +0
+  charge 3,2 -0 left 0
+w3 C#3 on activate -> 5,2 +20
+  charge 4,2 -0 left 0
+Season 1 plant SA
+w1 A#1 on timer -> 1,1 3,2 +0
+  charge 2,2 -0 left 0
+w1 DA#5 on timer -> 2,2 +0
+  deposit 2,2 1/1
+w2 SA#6 on activate -> 2,2 +10
+  charge 1,1 -0 left 0
+w2 B#2 on activate -> 4,2 +0
+  charge 3,2 -0 left 0
+w3 C#3 on activate -> 5,2 +20
+  charge 4,2 -0 left 0
+Season 2 plant SA
+w1 A#1 on timer -> 1,1 3,2 1,3 +0
+  charge 2,2 -0 left 0
+w1 DA#5 on timer -> 2,2 +0
+  deposit 2,2 1/1
+w2 SA#6 on activate -> 2,2 +10
+  charge 1,1 -0 left 0
+w2 B#2 on activate -> 4,2 +0
+  charge 3,2 -0 left 0
+w2 SA#7 on activate -> 2,2 +10
+  charge 1,3 -0 left 0
+w3 C#3 on activate -> 5,2 +20
+  charge 4,2 -0 left 0
+Season 3 plant KA
+w1 A#1 on timer -> 1,1 3,2 1,3 +0
+  charge 2,2 -0.5 left 0
+w1 DA#5 on timer -> 2,2 +0
+  deposit 2,2 1/1
+w1 KA#8 on timer -> 2,2 +0
+  convert 2,2 2/2
+w2 SA#6 on activate -> 2,2 +10
+  charge 1,1 -0 left 0
+w2 B#2 on activate -> 4,2 +0
+  charge 3,2 -0 left 0
+w2 SA#7 on activate -> 2,2 +10
+  charge 1,3 -0 left 0
+w3 C#3 on activate -> 5,2 +20
+  charge 4,2 -0 left 0
+Season 4 plant KA
+w1 A#1 on timer -> 1,1 3,2 1,3 +0
+  charge 2,2 -0.75 left 0.25
+w1 DA#5 on timer -> 2,2 +0
+  deposit 2,2 1/1
+w1 KA#8 on timer -> 2,2 +0
+  convert 2,2 2/2
+w1 KA#9 on timer -> 2,2 +0
+  convert 2,2 2/2
+w2 SA#6 on activate -> 2,2 +10
+  charge 1,1 -0 left 0
+w2 B#2 on activate -> 4,2 +0
+  charge 3,2 -0 left 0
+w2 SA#7 on activate -> 2,2 +10
+  charge 1,3 -0 left 0
+w3 C#3 on activate -> 5,2 +20
+  charge 4,2 -0 left 0
+Season 5 plant KB
+w1 A#1 on timer -> 1,1 3,2 1,3 +0
+  charge 2,2 -0.75 left 0.5
+w1 DA#5 on timer -> 2,2 +0
+  deposit 2,2 1/1
+w1 KA#8 on timer -> 2,2 +0
+  convert 2,2 2/2
+w1 KA#9 on timer -> 2,2 +0
+  convert 2,2 2/2
+w1 KB#10 on timer -> 3,2 +0
+  convert 3,2 0/2
+w2 SA#6 on activate -> 2,2 +10
+  charge 1,1 -0 left 0
+w2 B#2 on activate -> 4,2 +0
+  charge 3,2 -0 left 0
+w2 SA#7 on activate -> 2,2 +10
+  charge 1,3 -0 left 0
+w3 C#3 on activate -> 5,2 +20
+  charge 4,2 -0 left 0
+Season 6
+w1 A#1 on timer -> 1,1 3,2 1,3 +0
+  charge 2,2 -0.75 left 0.75
+w1 DA#5 on timer -> 2,2 +0
+  deposit 2,2 1/1
+w1 KA#8 on timer -> 2,2 +0
+  convert 2,2 2/2
+w1 KA#9 on timer -> 2,2 +0
+  convert 2,2 2/2
+w1 KB#10 on timer -> 3,2 +0
+  convert 3,2 0/2
+w2 SA#6 on activate -> 2,2 +10
+  charge 1,1 -0 left 0
+w2 B#2 on activate -> 4,2 +0
+  charge 3,2 -0 left 0
+w2 SA#7 on activate -> 2,2 +10
+  charge 1,3 -0 left 0
+w3 C#3 on activate -> 5,2 +20
+  charge 4,2 -0 left 0
+Season 7
+w1 A#1 on timer -> 1,1 3,2 1,3 +0
+  charge 2,2 -0.75 left 1
+w1 DA#5 on timer -> 2,2 +0
+  deposit 2,2 1/1
+w1 KA#8 on timer -> 2,2 +0
+  convert 2,2 2/2
+w1 KA#9 on timer -> 2,2 +0
+  convert 2,2 2/2
+w1 KB#10 on timer -> 3,2 +0
+  convert 3,2 0/2
+w2 SA#6 on activate -> 2,2 +10
+  charge 1,1 -0 left 0
+w2 B#2 on activate -> 4,2 +0
+  charge 3,2 -0 left 0
+w2 SA#7 on activate -> 2,2 +10
+  charge 1,3 -0 left 0
+w3 C#3 on activate -> 5,2 +20
+  charge 4,2 -0 left 0
+Season 8
+w1 A#1 on timer -> 1,1 3,2 1,3 +0
+  charge 2,2 -0.75 left 1.25
+w1 DA#5 on timer -> 2,2 +0
+  deposit 2,2 1/1
+w1 KA#8 on timer -> 2,2 +0
+  convert 2,2 2/2
+w1 KA#9 on timer -> 2,2 +0
+  convert 2,2 2/2
+w1 KB#10 on timer -> 3,2 +0
+  convert 3,2 0/2
+w2 SA#6 on activate -> 2,2 +10
+  charge 1,1 -0 left 0
+w2 B#2 on activate -> 4,2 +0
+  charge 3,2 -0 left 0
+w2 SA#7 on activate -> 2,2 +10
+  charge 1,3 -0 left 0
+w3 C#3 on activate -> 5,2 +20
+  charge 4,2 -0 left 0
+Season 9
+w1 A#1 on timer -> 1,1 3,2 1,3 +0
+  charge 2,2 -0.75 left 1.5
+w1 DA#5 on timer -> 2,2 +0
+  deposit 2,2 1/1
+w1 KA#8 on timer -> 2,2 +0
+  convert 2,2 2/2
+w1 KA#9 on timer -> 2,2 +0
+  convert 2,2 2/2
+w1 KB#10 on timer -> 3,2 +0
+  convert 3,2 0/2
+w2 SA#6 on activate -> 2,2 +10
+  charge 1,1 -0 left 0
+w2 B#2 on activate -> 4,2 +0
+  charge 3,2 -0 left 0
+w2 SA#7 on activate -> 2,2 +10
+  charge 1,3 -0 left 0
+w3 C#3 on activate -> 5,2 +20
+  charge 4,2 -0 left 0
+Season 10
+w1 A#1 on timer -> 1,1 3,2 1,3 +0
+  charge 2,2 -0.75 left 1.75
+w1 DA#5 on timer -> 2,2 +0
+  deposit 2,2 1/1
+w1 KA#8 on timer -> 2,2 +0
+  convert 2,2 2/2
+w1 KA#9 on timer -> 2,2 +0
+  convert 2,2 2/2
+w1 KB#10 on timer -> 3,2 +0
+  convert 3,2 0/2
+w2 SA#6 on activate -> 2,2 +10
+  charge 1,1 -0 left 0
+w2 B#2 on activate -> 4,2 +0
+  charge 3,2 -0 left 0
+w2 SA#7 on activate -> 2,2 +10
+  charge 1,3 -0 left 0
+w3 C#3 on activate -> 5,2 +20
+  charge 4,2 -0 left 0
+Season 11
+w1 A#1 on timer -> 1,1 3,2 1,3 +0
+  charge 2,2 -0.75 left 2
+w1 DA#5 on timer -> 2,2 +0
+  deposit 2,2 1/1
+w1 KA#8 on timer -> 2,2 +0
+  convert 2,2 2/2
+w1 KA#9 on timer -> 2,2 +0
+  convert 2,2 2/2
+w1 KB#10 on timer -> 3,2 +0
+  convert 3,2 0/2
+w2 SA#6 on activate -> 2,2 +10
+  charge 1,1 -0 left 0
+w2 B#2 on activate -> 4,2 +0
+  charge 3,2 -0 left 0
+w2 SA#7 on activate -> 2,2 +10
+  charge 1,3 -0 left 0
+w3 C#3 on activate -> 5,2 +20
+  charge 4,2 -0 left 0
+Season 12
+w1 A#1 on timer -> 1,1 3,2 1,3 +0
+  charge 2,2 -0.75 left 2
+w1 DA#5 on timer -> 2,2 +0
+  deposit 2,2 1/1
+w1 KA#8 on timer -> 2,2 +0
+  convert 2,2 2/2
+w1 KA#9 on timer -> 2,2 +0
+  convert 2,2 1/2
+w1 KB#10 on timer -> 3,2 +0
+  convert 3,2 0/2
+w2 SA#6 on activate -> 2,2 +10
+  charge 1,1 -0 left 0
+w2 B#2 on activate -> 4,2 +0
+  charge 3,2 -0 left 0
+w2 SA#7 on activate -> 2,2 +10
+  charge 1,3 -0 left 0
+w3 C#3 on activate -> 5,2 +20
+  charge 4,2 -0 left 0
+Season 13
+w1 A#1 on timer -> 1,1 3,2 1,3 +0
+  charge 2,2 -0.75 left 1.5
+w1 DA#5 on timer -> 2,2 +0
+  deposit 2,2 1/1
+w1 KA#8 on timer -> 2,2 +0
+  convert 2,2 1/2
+w1 KA#9 on timer -> 2,2 +0
+  convert 2,2 0/2
+w1 KB#10 on timer -> 3,2 +0
+  convert 3,2 0/2
+w2 SA#6 on activate -> 2,2 +10
+  charge 1,1 -0 left 0
+w2 B#2 on activate -> 4,2 +0
+  charge 3,2 -0 left 0
+w2 SA#7 on activate -> 2,2 +10
+  charge 1,3 -0 left 0
+w3 C#3 on activate -> 5,2 +20
+  charge 4,2 -0 left 0
+Season 14
+w1 A#1 on timer -> 1,1 3,2 1,3 +0
+  charge 2,2 -0.75 left 1
+w1 DA#5 on timer -> 2,2 +0
+  deposit 2,2 1/1
+w1 KA#8 on timer -> 2,2 +0
+  convert 2,2 1/2
+w1 KA#9 on timer -> 2,2 +0
+  convert 2,2 0/2
+w1 KB#10 on timer -> 3,2 +0
+  convert 3,2 0/2
+w2 SA#6 on activate -> 2,2 +10
+  charge 1,1 -0 left 0
+w2 B#2 on activate -> 4,2 +0
+  charge 3,2 -0 left 0
+w2 SA#7 on activate -> 2,2 +10
+  charge 1,3 -0 left 0
+w3 C#3 on activate -> 5,2 +20
+  charge 4,2 -0 left 0
+Season 15
+w1 A#1 on timer -> 1,1 3,2 1,3 +0
+  charge 2,2 -0.75 left 0.5
+w1 DA#5 on timer -> 2,2 +0
+  deposit 2,2 1/1
+w1 KA#8 on timer -> 2,2 +0
+  convert 2,2 1/2
+w1 KA#9 on timer -> 2,2 +0
+  convert 2,2 0/2
+w1 KB#10 on timer -> 3,2 +0
+  convert 3,2 0/2
+w2 SA#6 on activate -> 2,2 +10
+  charge 1,1 -0 left 0
+w2 B#2 on activate -> 4,2 +0
+  charge 3,2 -0 left 0
+w2 SA#7 on activate -> 2,2 +10
+  charge 1,3 -0 left 0
+w3 C#3 on activate -> 5,2 +20
+  charge 4,2 -0 left 0
+V 1150 A 0.5 0 B 0 0
+# Best single cell on the same board
+V 1590 A 3.5 0 B 0 0

@@ -1,0 +1,5 @@
+{"delta":1,"where":"head","H":6,"none":[["SA","SA","SA","SA","SA","SA"],330],"head":[["SA","SA","SA","SA","SA","KA"],320],"second":[["AB","KB","KB","KB","SB","SB"],370],"both":[["AB","KB","KB","KB","SB","KA"],335],"winner":"second"}
+{"delta":1,"where":"head","H":8,"none":[["SA","SA","SA","SA","SA","SA"],490],"head":[["SA","SA","KA","KA","KA","SA"],490],"second":[["SB","SB","AB","KB","KB","KB"],610],"both":[["AB","SB","KB","KB","KB","KA"],500],"winner":"second"}
+{"delta":1,"where":"head","H":12,"none":[["SA","SA","SA","SA","SA","SA"],810],"head":[["DA","SA","SA","KA","KA","KA"],780],"second":[["SB","SB","SB","KB","AB","SB"],875],"both":[["SB","SB","SB","KB","AB","KA"],770],"winner":"second"}
+{"delta":1,"where":"head","H":16,"none":[["SA","SA","SA","SA","SA","SA"],1130],"head":[["DA","DA","SA","KA","KA","KA"],1075],"second":[["SB","SB","SB","KB","AB","SB"],1235],"both":[["AB","SB","SB","SB","KB","KA"],1040],"winner":"second"}
+{"delta":1,"where":"head","H":24,"none":[["SA","SA","SA","SA","SA","SA"],1770],"head":[["DA","DA","DA","KA","KA","KA"],1650],"second":[["SB","SB","SB","SB","KB","AB"],1740],"both":[["AB","SB","SB","SB","KB","KA"],1440],"winner":"none"}

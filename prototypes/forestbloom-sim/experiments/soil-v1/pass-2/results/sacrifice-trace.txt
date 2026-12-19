@@ -1,0 +1,125 @@
+Season 0
+w1 K#2 on timer -> 3,3 +0
+  convert 3,3 0/99
+w1 T#15 on timer -> 4,3 +30
+  charge 3,3 -0 left 0
+Season 1
+w1 K#2 on timer -> 3,3 +0
+  convert 3,3 0/99
+w1 T#15 on timer -> 4,3 +30
+  charge 3,3 -0 left 0
+w1 F#16 on timer -> 1,7 1,8 +20
+  charge 0,7 -0 left 0
+Season 2
+w1 K#2 on timer -> 3,3 +0
+  convert 3,3 0/99
+w1 T#15 on timer -> 4,3 +30
+  charge 3,3 -0 left 0
+w1 F#16 on timer -> 1,7 1,8 +20
+  charge 0,7 -0 left 0
+w1 F#17 on timer -> 4,7 4,8 +20
+  charge 3,7 -0 left 0
+Season 3
+w1 K#2 on timer -> 3,3 +0
+  convert 3,3 0/99
+w1 T#15 on timer -> 4,3 +30
+  charge 3,3 -0 left 0
+w1 F#16 on timer -> 1,7 1,8 +20
+  charge 0,7 -0 left 0
+w1 F#17 on timer -> 4,7 4,8 +20
+  charge 3,7 -0 left 0
+w1 F#18 on timer -> 7,7 7,8 +20
+  charge 6,7 -0 left 0
+Season 4
+w1 K#2 on timer -> 3,3 +0
+  convert 3,3 0/99
+w1 T#15 on timer -> 4,3 +30
+  charge 3,3 -0 left 0
+w1 F#16 on timer -> 1,7 1,8 +20
+  charge 0,7 -0 left 0
+w1 F#17 on timer -> 4,7 4,8 +20
+  charge 3,7 -0 left 0
+w1 F#18 on timer -> 7,7 7,8 +20
+  charge 6,7 -0 left 0
+w1 F#19 on timer -> 1,7 1,8 1,9 +30
+  charge 0,8 -0 left 0
+Season 5
+w1 K#2 on timer -> 3,3 +0
+  convert 3,3 0/99
+w1 T#15 on timer -> 4,3 +30
+  charge 3,3 -0 left 0
+w1 F#16 on timer -> 1,7 1,8 +20
+  charge 0,7 -0 left 0
+w1 F#17 on timer -> 4,7 4,8 +20
+  charge 3,7 -0 left 0
+w1 F#18 on timer -> 7,7 7,8 +20
+  charge 6,7 -0 left 0
+w1 F#19 on timer -> 1,7 1,8 1,9 +30
+  charge 0,8 -0 left 0
+w1 F#20 on timer -> 4,7 4,8 4,9 +30
+  charge 3,8 -0 left 0
+Season 6
+w1 K#2 on timer -> 3,3 +0
+  convert 3,3 0/99
+w1 T#15 on timer -> 4,3 +30
+  charge 3,3 -0 left 0
+w1 F#16 on timer -> 1,7 1,8 +20
+  charge 0,7 -0 left 0
+w1 F#17 on timer -> 4,7 4,8 +20
+  charge 3,7 -0 left 0
+w1 F#18 on timer -> 7,7 7,8 +20
+  charge 6,7 -0 left 0
+w1 F#19 on timer -> 1,7 1,8 1,9 +30
+  charge 0,8 -0 left 0
+w1 F#20 on timer -> 4,7 4,8 4,9 +30
+  charge 3,8 -0 left 0
+w1 Cutter#21 on timer -> 3,3 +0
+Season 7
+w1 K#2 on timer -> 3,3 +0
+  convert 3,3 12/99
+w1 F#16 on timer -> 1,7 1,8 +20
+  charge 0,7 -0 left 0
+w1 F#17 on timer -> 4,7 4,8 +20
+  charge 3,7 -0 left 0
+w1 F#18 on timer -> 7,7 7,8 +20
+  charge 6,7 -0 left 0
+w1 F#19 on timer -> 1,7 1,8 1,9 +30
+  charge 0,8 -0 left 0
+w1 F#20 on timer -> 4,7 4,8 4,9 +30
+  charge 3,8 -0 left 0
+w1 T#22 on timer -> 4,3 +30
+  charge 3,3 -0.75 left 2.25
+Season 8
+w1 K#2 on timer -> 3,3 +0
+  convert 3,3 0/99
+w1 F#16 on timer -> 1,7 1,8 +20
+  charge 0,7 -0 left 0
+w1 F#17 on timer -> 4,7 4,8 +20
+  charge 3,7 -0 left 0
+w1 F#18 on timer -> 7,7 7,8 +20
+  charge 6,7 -0 left 0
+w1 F#19 on timer -> 1,7 1,8 1,9 +30
+  charge 0,8 -0 left 0
+w1 F#20 on timer -> 4,7 4,8 4,9 +30
+  charge 3,8 -0 left 0
+w1 T#22 on timer -> 4,3 +97.5
+  charge 3,3 -0.75 left 1.5
+w1 F#23 on timer -> 7,7 7,8 7,9 +30
+  charge 6,8 -0 left 0
+Season 9
+w1 K#2 on timer -> 3,3 +0
+  convert 3,3 0/99
+w1 F#17 on timer -> 4,7 4,8 +20
+  charge 3,7 -0 left 0
+w1 F#18 on timer -> 7,7 7,8 +20
+  charge 6,7 -0 left 0
+w1 F#19 on timer -> 1,7 1,8 1,9 +30
+  charge 0,8 -0 left 0
+w1 F#20 on timer -> 4,7 4,8 4,9 +30
+  charge 3,8 -0 left 0
+w1 T#22 on timer -> 4,3 +75
+  charge 3,3 -0.75 left 0.75
+w1 F#23 on timer -> 7,7 7,8 7,9 +30
+  charge 6,8 -0 left 0
+w1 F#24 on timer -> 1,7 1,8 +20
+  charge 0,7 -0 left 0

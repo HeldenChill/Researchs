@@ -10,7 +10,7 @@ export function killTree(state, tree, cause) {
   const old = tree.age >= lifeOf(state, tree) - state.cfg.oldAgeMargin;
   const blight = cause === 'removed' && !old;
   const cell = state.cells.get(key(tree.x, tree.y));
-  depositDeath(state, tree, lifeOf(state, tree), old);
+  depositDeath(state, tree, lifeOf(state, tree), old, cause);
   cell.tree = null;
   cell.snag = blight ? { tags: ['deadwood', 'blight', ...tree.genome.tags], blight: true, fromId: tree.id } : { tags: ['deadwood'], blight: false, fromId: tree.id };
   if (blight) state.stats.blightSnags++;
@@ -49,7 +49,7 @@ export function ageAndBlight(state) {
   }
   for (const t of turn) {
     const cell = state.cells.get(key(t.x, t.y)), life = lifeOf(state, t);
-    depositDeath(state, t, life, t.age >= life - state.cfg.oldAgeMargin);
+    depositDeath(state, t, life, t.age >= life - state.cfg.oldAgeMargin, 'blight');
     cell.tree = null;
     cell.snag = { tags: ['deadwood', 'blight', ...t.genome.tags], blight: true, fromId: t.id };
     t.alive = false;

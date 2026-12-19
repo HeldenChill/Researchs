@@ -98,6 +98,7 @@ export function breed(a, b, rng, cfg) {
   let child = { name: '', tags: [...coin().tags], lifespan: coin().lifespan, rules: [rule], lineage: { parents: [a.name, b.name], gen } };
   child.breedAge = coin().breedAge ?? Math.max(1, Math.round(child.lifespan / 2));
   if (doP.legacy !== undefined) child.legacy = doP.legacy; // soil v1: no extra RNG draw
+  if (doP.sacrifice !== undefined) child.sacrifice = structuredClone(doP.sacrifice);
   child.breedCooldown = coin().breedCooldown ?? 3;
   if (rng.next() < cfg.mutationChance) child = mutate(child, rng, cfg);
   child.name = `${a.name} x ${b.name} g${gen}`;

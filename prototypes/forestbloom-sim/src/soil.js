@@ -48,7 +48,7 @@ export function initSoil(state, seed) {
   const b = type === 'regions' ? field(state.size, scale, rng) : flat;
   const mix = ([lo, hi], t) => lo + (hi - lo) * t;
   cells.forEach((c, i) => Object.assign(c, { m0: mix(bounds(m0), a[i]), mc: 0, p: mix(bounds(p), b[i]) }));
-  state.stats.soil = { deposited: 0, deathDeposited: 0, deaths: 0, transferred: 0, converted: 0, depleted: 0, charges: 0, emptyCharges: 0, peakMc: 0, peakOwn: 0, nonFinite: 0 };
+  state.stats.soil = { deposited: 0, deathDeposited: 0, deaths: 0, sacrifices: 0, transferred: 0, converted: 0, depleted: 0, charges: 0, emptyCharges: 0, peakMc: 0, peakOwn: 0, nonFinite: 0 };
 }
 
 const isDeposit = (s) => s.verb === 'add' && (s.to === 'soil' || s.to === 'potential');
@@ -82,7 +82,9 @@ export function chargeRun(state, run) {
     if (!Number.isFinite(e.value)) L.nonFinite++;
     if (!(e.base + e.absorbed > 0) || paid.has(e.listenerId)) continue;
     paid.add(e.listenerId);
-    const cell = state.cells.get(e.cell), spent = Math.min(cell.mc, state.cfg.soilDelta);
+    const cell = state.cells.get(e.cell);
+    // Approved rule: Mc at the end of the run pays, also Mc converted during it. soilChargeCaptured (diagnostic) limits it to what the fire used.
+    const spent = Math.min(cell.mc, state.cfg.soilDelta, state.cfg.soilChargeCaptured ? e.mcUsed : Infinity);
     cell.mc -= spent; e.charge = spent; e.mcLeft = cell.mc;
     L.depleted += spent; L.charges++;
     if (spent === 0) L.emptyCharges++;
@@ -90,10 +92,15 @@ export function chargeRun(state, run) {
 }
 
 // Called once from each death path, before the tree is marked dead. Genome sets the amount, age scales it.
-export function depositDeath(state, tree, life, old) {
+// Experiment (pass 2): genome.sacrifice = { factor, minAge } pays factor x legacy when a remove step takes the tree directly.
+// cause is 'age', 'removed' or 'blight'. Without the field nothing changes.
+export function depositDeath(state, tree, life, old, cause) {
   if (!isV1(state) || !tree.alive) return;
   const cfg = state.cfg, share = life > 0 ? Math.min(1, tree.age / life) : 1;
-  const amount = (tree.genome.legacy ?? cfg.soilLegacy) * share * (old ? 1 : cfg.soilEarlyYield);
+  const legacy = tree.genome.legacy ?? cfg.soilLegacy, gift = tree.genome.sacrifice;
+  const bonus = cause === 'removed' && gift && tree.age >= gift.minAge;
+  const amount = bonus ? legacy * gift.factor : legacy * share * (old ? 1 : cfg.soilEarlyYield);
+  if (bonus) state.stats.soil.sacrifices++;
   state.cells.get(`${tree.x},${tree.y}`).p += amount;
   state.stats.soil.deathDeposited += amount; state.stats.soil.deaths++;
 }
