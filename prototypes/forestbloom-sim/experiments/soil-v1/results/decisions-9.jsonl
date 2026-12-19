@@ -1,0 +1,12 @@
+{"seed":9,"t":10,"h":1,"card":"Birch","best":956.4743612763393,"soilBest":false,"cardChange":false,"cellChange":0,"loss":0,"soilRatio":0.8300802113654714}
+{"seed":9,"t":10,"h":4,"card":"Birch","best":2404.7305493968543,"soilBest":false,"cardChange":false,"cellChange":0.14285714285714285,"loss":0,"soilRatio":0.9324149138691713}
+{"seed":9,"t":10,"h":8,"card":"Birch","best":2711.2403078944344,"soilBest":false,"cardChange":false,"cellChange":0.07142857142857142,"loss":0,"soilRatio":0.9980297850022299}
+{"seed":9,"t":10,"h":16,"card":"Birch","best":2711.2403078944344,"soilBest":false,"cardChange":false,"cellChange":0.07142857142857142,"loss":0,"soilRatio":0.9980297850022299}
+{"seed":9,"t":20,"h":1,"card":"Birch","best":630.3582084800419,"soilBest":false,"cardChange":false,"cellChange":0,"loss":0,"soilRatio":0.5687468034565697}
+{"seed":9,"t":20,"h":4,"card":"Birch","best":1127.9678812904222,"soilBest":false,"cardChange":false,"cellChange":0,"loss":0,"soilRatio":0.6370960564000202}
+{"seed":9,"t":20,"h":8,"card":"Birch","best":1216.1318093395603,"soilBest":false,"cardChange":false,"cellChange":0,"loss":0,"soilRatio":0.7180999790435121}
+{"seed":9,"t":20,"h":16,"card":"Birch","best":1216.1318093395603,"soilBest":false,"cardChange":false,"cellChange":0,"loss":0,"soilRatio":0.7180999790435121}
+{"seed":9,"t":40,"h":1,"card":"Strangler Fig","best":469.62602768495344,"soilBest":false,"cardChange":false,"cellChange":0.07142857142857142,"loss":0,"soilRatio":0.2915169079990102}
+{"seed":9,"t":40,"h":4,"card":"Oak","best":515.8145741326007,"soilBest":false,"cardChange":true,"cellChange":0.21428571428571427,"loss":0.17951849812231913,"soilRatio":0.5437400679548325}
+{"seed":9,"t":40,"h":8,"card":"Oak","best":553.9697311960772,"soilBest":false,"cardChange":true,"cellChange":0.21428571428571427,"loss":0.17453304395406155,"soilRatio":0.5677863340820752}
+{"seed":9,"t":40,"h":16,"card":"Oak","best":553.9697311960772,"soilBest":false,"cardChange":true,"cellChange":0.21428571428571427,"loss":0.17453304395406155,"soilRatio":0.5677863340820752}

@@ -1,0 +1,12 @@
+{"seed":10,"t":10,"h":1,"card":"Rowan","best":164.32022773886865,"soilBest":false,"cardChange":false,"cellChange":0,"loss":0,"soilRatio":0.4872131527299206}
+{"seed":10,"t":10,"h":4,"card":"Rowan","best":269.1492688205831,"soilBest":false,"cardChange":false,"cellChange":0,"loss":0,"soilRatio":0.5354135191100122}
+{"seed":10,"t":10,"h":8,"card":"Rowan","best":269.1492688205831,"soilBest":false,"cardChange":false,"cellChange":0,"loss":0,"soilRatio":0.5354135191100122}
+{"seed":10,"t":10,"h":16,"card":"Rowan","best":269.1492688205831,"soilBest":false,"cardChange":false,"cellChange":0,"loss":0,"soilRatio":0.5354135191100122}
+{"seed":10,"t":20,"h":1,"card":"Strangler Fig","best":162.77593547942183,"soilBest":false,"cardChange":false,"cellChange":0.21428571428571427,"loss":0.07348034581657414,"soilRatio":0}
+{"seed":10,"t":20,"h":4,"card":"Strangler Fig","best":328.25311914734357,"soilBest":false,"cardChange":true,"cellChange":0.14285714285714285,"loss":0.0637733887915316,"soilRatio":0.756171871714844}
+{"seed":10,"t":20,"h":8,"card":"Yew","best":598.54052223945,"soilBest":false,"cardChange":false,"cellChange":0,"loss":0,"soilRatio":0.725727984970947}
+{"seed":10,"t":20,"h":16,"card":"Yew","best":680.9505469342191,"soilBest":false,"cardChange":false,"cellChange":0,"loss":0,"soilRatio":0.6378989033549538}
+{"seed":10,"t":40,"h":1,"card":"Rowan","best":750.0571671531452,"soilBest":false,"cardChange":false,"cellChange":0,"loss":0,"soilRatio":0.12106591957834158}
+{"seed":10,"t":40,"h":4,"card":"Rowan","best":1373.795425877367,"soilBest":false,"cardChange":false,"cellChange":0.2857142857142857,"loss":0,"soilRatio":0.5610694320878812}
+{"seed":10,"t":40,"h":8,"card":"Yew","best":2589.253126159533,"soilBest":false,"cardChange":false,"cellChange":0.42857142857142855,"loss":0.22761001088176425,"soilRatio":0.7320126972315341}
+{"seed":10,"t":40,"h":16,"card":"Yew","best":3090.72738788512,"soilBest":false,"cardChange":false,"cellChange":0.2857142857142857,"loss":0.2578250685313801,"soilRatio":0.6587244206128462}

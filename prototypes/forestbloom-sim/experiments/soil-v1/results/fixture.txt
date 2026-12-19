@@ -1,0 +1,120 @@
+
+Season 0: +30
+w1 L0#1 on timer -> 2,5 +10
+  charge 1,5 -0.25 left 0.5
+w1 Mover#5 on timer -> 0,4 +0
+  transfer 0,4 to 1,4 2/2
+w1 Mover#5 on timer -> 1,5 +0
+  transfer 1,4 to 1,5 2/2
+w1 Elder#7 on timer -> 1,5 +0
+  deposit 1,5 1/1
+w1 Kiln#8 on timer -> 1,5 +0
+  convert 1,5 3/4
+w2 L1#2 on activate -> 3,5 +10
+  charge 2,5 -0 left 0
+w3 L2#3 on activate -> 4,5 +10
+  charge 3,5 -0 left 0
+  = head 1,5 M0 1 Mc 0.5 P 0
+  = mover 1,4 M0 1 Mc 0 P 0
+  = source 0,4 M0 1 Mc 0 P 1
+  = elder 1,6 M0 1 Mc 0 P 0
+
+Season 1: +45
+w1 L0#1 on timer -> 2,5 +15
+  charge 1,5 -0.25 left 0.75
+w1 Mover#5 on timer -> 0,4 +0
+  transfer 0,4 to 1,4 1/2
+w1 Mover#5 on timer -> 1,5 +0
+  transfer 1,4 to 1,5 1/2
+w1 Elder#7 on timer -> 1,5 +0
+  deposit 1,5 1/1
+w1 Kiln#8 on timer -> 1,5 +0
+  convert 1,5 2/4
+w2 L1#2 on activate -> 3,5 +10
+  charge 2,5 -0 left 0
+w3 L2#3 on activate -> 4,5 +10
+  charge 3,5 -0 left 0
+  = head 1,5 M0 1 Mc 0.75 P 0
+  = mover 1,4 M0 1 Mc 0 P 0
+  = source 0,4 M0 1 Mc 0 P 0
+  = elder 1,6 M0 1 Mc 0 P 0
+
+Season 2: +52.5
+w1 L0#1 on timer -> 2,5 +17.5
+  charge 1,5 -0.25 left 0.75
+w1 Mover#5 on timer -> 0,4 +0
+  transfer 0,4 to 1,4 0/2
+w1 Mover#5 on timer -> 1,5 +0
+  transfer 1,4 to 1,5 0/2
+w1 Elder#7 on timer -> 1,5 +0
+  deposit 1,5 1/1
+w1 Kiln#8 on timer -> 1,5 +0
+  convert 1,5 1/4
+w2 L1#2 on activate -> 3,5 +10
+  charge 2,5 -0 left 0
+w3 L2#3 on activate -> 4,5 +10
+  charge 3,5 -0 left 0
+  = head 1,5 M0 1 Mc 0.75 P 0
+  = mover 1,4 M0 1 Mc 0 P 0
+  = source 0,4 M0 1 Mc 0 P 0
+  = elder 1,6 M0 1 Mc 0 P 4
+
+Season 3: +52.5
+w1 L0#1 on timer -> 2,5 +17.5
+  charge 1,5 -0.25 left 0.5
+w1 Mover#5 on timer -> 0,4 +0
+  transfer 0,4 to 1,4 0/2
+w1 Mover#5 on timer -> 1,5 +0
+  transfer 1,4 to 1,5 0/2
+w1 Kiln#8 on timer -> 1,5 +0
+  convert 1,5 0/4
+w2 L1#2 on activate -> 3,5 +10
+  charge 2,5 -0 left 0
+w3 L2#3 on activate -> 4,5 +10
+  charge 3,5 -0 left 0
+  = head 1,5 M0 1 Mc 0.5 P 0
+  = mover 1,4 M0 1 Mc 0 P 0
+  = source 0,4 M0 1 Mc 0 P 0
+  = elder 1,6 M0 1 Mc 0 P 4
+
+Season 4: +45
+w1 L0#1 on timer -> 2,5 +15
+  charge 1,5 -0.25 left 0.25
+w1 Mover#5 on timer -> 0,4 +0
+  transfer 0,4 to 1,4 0/2
+w1 Mover#5 on timer -> 1,5 +0
+  transfer 1,4 to 1,5 0/2
+w1 Kiln#8 on timer -> 1,5 +0
+  convert 1,5 0/4
+w1 Heir#9 on timer -> 1,6 +0
+  convert 1,6 1/1
+w2 L1#2 on activate -> 3,5 +10
+  charge 2,5 -0 left 0
+w3 L2#3 on activate -> 4,5 +10
+  charge 3,5 -0 left 0
+  = head 1,5 M0 1 Mc 0.25 P 0
+  = mover 1,4 M0 1 Mc 0 P 0
+  = source 0,4 M0 1 Mc 0 P 0
+  = elder 1,6 M0 1 Mc 0.25 P 3
+
+Season 5: +37.5
+w1 L0#1 on timer -> 2,5 +12.5
+  charge 1,5 -0.25 left 0
+w1 Mover#5 on timer -> 0,4 +0
+  transfer 0,4 to 1,4 0/2
+w1 Mover#5 on timer -> 1,5 +0
+  transfer 1,4 to 1,5 0/2
+w1 Kiln#8 on timer -> 1,5 +0
+  convert 1,5 0/4
+w1 Heir#9 on timer -> 1,6 +0
+  convert 1,6 1/1
+w2 L1#2 on activate -> 3,5 +10
+  charge 2,5 -0 left 0
+w3 L2#3 on activate -> 4,5 +10
+  charge 3,5 -0 left 0
+  = head 1,5 M0 1 Mc 0 P 0
+  = mover 1,4 M0 1 Mc 0 P 0
+  = source 0,4 M0 1 Mc 0 P 0
+  = elder 1,6 M0 1 Mc 0.5 P 2
+
+Ledger {"deposited":3,"deathDeposited":4,"deaths":1,"transferred":6,"converted":8,"depleted":1.5,"charges":18,"emptyCharges":12,"peakMc":1,"peakOwn":1.75,"nonFinite":0}

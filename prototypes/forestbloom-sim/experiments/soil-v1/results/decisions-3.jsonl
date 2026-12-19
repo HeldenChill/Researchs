@@ -1,0 +1,12 @@
+{"seed":3,"t":10,"h":1,"card":"Birch","best":182.32535494708964,"soilBest":false,"cardChange":false,"cellChange":0,"loss":0,"soilRatio":0.6376205628904625}
+{"seed":3,"t":10,"h":4,"card":"Birch","best":670.2837682202179,"soilBest":false,"cardChange":false,"cellChange":0.07142857142857142,"loss":0,"soilRatio":0.7186699597437235}
+{"seed":3,"t":10,"h":8,"card":"Birch","best":749.4819254420241,"soilBest":false,"cardChange":false,"cellChange":0.07142857142857142,"loss":0,"soilRatio":0.797368861306245}
+{"seed":3,"t":10,"h":16,"card":"Birch","best":749.4819254420241,"soilBest":false,"cardChange":false,"cellChange":0.07142857142857142,"loss":0,"soilRatio":0.797368861306245}
+{"seed":3,"t":20,"h":1,"card":"Birch","best":1808.6155271435687,"soilBest":false,"cardChange":false,"cellChange":0,"loss":0,"soilRatio":0.8137121333480716}
+{"seed":3,"t":20,"h":4,"card":"Birch","best":2540.8804675692895,"soilBest":false,"cardChange":false,"cellChange":0,"loss":0,"soilRatio":0.8821577276196826}
+{"seed":3,"t":20,"h":8,"card":"Yew","best":2706.587251878426,"soilBest":false,"cardChange":true,"cellChange":0,"loss":0.02431519254461456,"soilRatio":0.9333326560906752}
+{"seed":3,"t":20,"h":16,"card":"Yew","best":2852.378871935352,"soilBest":false,"cardChange":true,"cellChange":0,"loss":0.07418467872803158,"soilRatio":0.885627885408803}
+{"seed":3,"t":40,"h":1,"card":"Birch","best":265.48889582941774,"soilBest":false,"cardChange":false,"cellChange":0.21428571428571427,"loss":0,"soilRatio":0.7175023092182767}
+{"seed":3,"t":40,"h":4,"card":"Birch","best":890.570686914698,"soilBest":false,"cardChange":false,"cellChange":0.14285714285714285,"loss":0,"soilRatio":0.7220883152381296}
+{"seed":3,"t":40,"h":8,"card":"Birch","best":1023.9129139952929,"soilBest":false,"cardChange":false,"cellChange":0.2857142857142857,"loss":0,"soilRatio":0.8326962778506137}
+{"seed":3,"t":40,"h":16,"card":"Birch","best":1023.9129139952929,"soilBest":false,"cardChange":false,"cellChange":0.2857142857142857,"loss":0,"soilRatio":0.8326962778506137}

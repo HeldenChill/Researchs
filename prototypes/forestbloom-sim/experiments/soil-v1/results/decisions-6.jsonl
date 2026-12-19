@@ -1,0 +1,12 @@
+{"seed":6,"t":10,"h":1,"card":"Birch","best":502.89103189686807,"soilBest":false,"cardChange":false,"cellChange":0.14285714285714285,"loss":0.014396268862856387,"soilRatio":0.6651199456435031}
+{"seed":6,"t":10,"h":4,"card":"Birch","best":1172.5942213406095,"soilBest":false,"cardChange":false,"cellChange":0.21428571428571427,"loss":0,"soilRatio":0.8288364710482986}
+{"seed":6,"t":10,"h":8,"card":"Yew","best":1419.6624013579728,"soilBest":false,"cardChange":false,"cellChange":0.14285714285714285,"loss":0.017473643539366313,"soilRatio":0.8891292514355444}
+{"seed":6,"t":10,"h":16,"card":"Yew","best":1474.6031386689785,"soilBest":false,"cardChange":false,"cellChange":0.14285714285714285,"loss":0.019626379315152542,"soilRatio":0.8646058391375953}
+{"seed":6,"t":20,"h":1,"card":"Rowan","best":280.605617799873,"soilBest":false,"cardChange":true,"cellChange":0,"loss":0.3385895203156931,"soilRatio":0.4208593441466685}
+{"seed":6,"t":20,"h":4,"card":"Birch","best":831.2794615870685,"soilBest":false,"cardChange":false,"cellChange":0.6428571428571429,"loss":0,"soilRatio":0.7555169700622566}
+{"seed":6,"t":20,"h":8,"card":"Yew","best":1704.973993377825,"soilBest":false,"cardChange":false,"cellChange":0.42857142857142855,"loss":0.1795053850483811,"soilRatio":0.7256465499233071}
+{"seed":6,"t":20,"h":16,"card":"Yew","best":1852.4302668263795,"soilBest":false,"cardChange":false,"cellChange":0.2857142857142857,"loss":0.18689841396452478,"soilRatio":0.6678839782310362}
+{"seed":6,"t":40,"h":1,"card":"Birch","best":1535.615880598487,"soilBest":false,"cardChange":false,"cellChange":0,"loss":0,"soilRatio":0.576270589876492}
+{"seed":6,"t":40,"h":4,"card":"Birch","best":2430.39749737246,"soilBest":false,"cardChange":false,"cellChange":0,"loss":0,"soilRatio":0.6314653828311511}
+{"seed":6,"t":40,"h":8,"card":"Birch","best":2569.344156562196,"soilBest":false,"cardChange":false,"cellChange":0,"loss":0,"soilRatio":0.668614859933975}
+{"seed":6,"t":40,"h":16,"card":"Birch","best":2569.344156562196,"soilBest":false,"cardChange":false,"cellChange":0,"loss":0,"soilRatio":0.668614859933975}

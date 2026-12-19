@@ -24,7 +24,8 @@ This workspace is dedicated to computational research, psychological dynamical m
 ---
 
 ## Project-Internal Memory (`memory/`)
-- [Forest_Bloom Soil Language v1](memory/2026-12-19-forest-bloom-soil-language-v1.md) — RESUME HERE. Owner approved stored Potential and productive depletion. [Opus handoff](memory/2026-12-19-forest-bloom-soil-opus-handoff.md). Simulator implementation pending.
+- [Forest_Bloom Soil v1 built](memory/2026-12-19-forest-bloom-soil-v1-build.md) — RESUME HERE. Simulator and experiments on branch `feat/forestbloom-soil-v1`, not merged. Seven owner questions open.
+- [Forest_Bloom Soil Language v1](memory/2026-12-19-forest-bloom-soil-language-v1.md) — Owner approved stored Potential and productive depletion. [Opus handoff](memory/2026-12-19-forest-bloom-soil-opus-handoff.md).
 - [Forest_Bloom Shape D scoring](memory/2026-12-19-forest-bloom-score-formula-session.md) — Earlier. Shape D on main, scoring experiments and open balance questions. Playbook v3.34.
 - [Forest_Bloom soil and Fig session close](memory/2026-12-18-forest-bloom-soil-resume.md) — Earlier (2026-12-18). Scope question since answered: the approved soil language. Scalar soil limits the Fig evidence. Playbook v3.32.
 - [Forest_Bloom Fig value study](memory/2026-12-18-forest-bloom-fig-value-session.md) — Earlier study. No visible cue for a good Fig play on fresh seeds; blind exercise ready; corrects the audit on Fig. Uncommitted. P7 and TG-7 open. Playbook v3.31.

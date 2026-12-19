@@ -74,8 +74,8 @@ flowchart LR
 **Files:** Create `src/soil.js`, `test/soil.test.js`. Modify `src/config.js`, `src/board.js`.
 **Produces:** `isV1(state)`, `initSoil(state, seed)`, `soilMult(state, cell)`; cells gain `m0, mc, p` in v1 only; `state.stats.soil` ledger.
 
-- [ ] Tests: same seed gives same map, different seeds differ, coherent neighbours, state RNG identical to scalar, uniform map, invalid config throws, clone isolation.
-- [ ] Fail, implement, pass, commit.
+- [x] Tests: same seed gives same map, different seeds differ, coherent neighbours, state RNG identical to scalar, uniform map, invalid config throws, clone isolation.
+- [x] Fail, implement, pass, commit.
 
 ### Task 2: Operations and vocabulary
 
@@ -83,26 +83,26 @@ flowchart LR
 **Produces:** steps `{ verb: 'add', amount, to: 'potential' }`, `{ verb: 'transfer', amount, dir: 'in' | 'out' }`, `{ verb: 'convert', amount }`; `applySoil(state, tree, step, cell, amount, entry)`; `SOIL_WORDS`.
 Deposit needs no new word (existing add plus FBW-17). Transfer and convert are kept in `SOIL_WORDS`, so the approved list of 23 stays unchanged.
 
-- [ ] Tests: each operation, clamp, self-transfer, contention, deposit then convert in one wave, no effect on own until the next wave, no passive conversion, no caps, M0 = 0, validator accepts and rejects.
-- [ ] Fail, implement, pass, commit.
+- [x] Tests: each operation, clamp, self-transfer, contention, deposit then convert in one wave, no effect on own until the next wave, no passive conversion, no caps, M0 = 0, validator accepts and rejects.
+- [x] Fail, implement, pass, commit.
 
 ### Task 3: Shape D scoring and depletion
 
 **Files:** Modify `src/waves.js`, `src/replay.js`.
 
-- [ ] Tests: 30/40/50/60; sequence 2.5, 2, 1.5, 1; partial reserve; empty relay free; productive relay pays; three wakers one charge; timer pays; dead tree's cell pays; replanted cell inherits; δ = 0 control.
-- [ ] Fail, implement, pass, commit.
+- [x] Tests: 30/40/50/60; sequence 2.5, 2, 1.5, 1; partial reserve; empty relay free; productive relay pays; three wakers one charge; timer pays; dead tree's cell pays; replanted cell inherits; δ = 0 control.
+- [x] Fail, implement, pass, commit.
 
 ### Task 4: Death deposits
 
 **Files:** Modify `src/season.js`, `src/soil.js`.
 
-- [ ] Tests: age, removal, blight, snag clear and rot, yield by age, both season modes, global conservation over full bot games.
-- [ ] Fail, implement, pass, commit.
+- [x] Tests: age, removal, blight, snag clear and rot, yield by age, both season modes, global conservation over full bot games.
+- [x] Fail, implement, pass, commit.
 
 ### Task 5: Examples and experiments
 
 **Files:** Create `src/soil-examples.js`, `experiments/soil-v1/*`.
 
-- [ ] Fixture trace, matched seeds (scalar, v1, v1 without depletion), growth, position, transport, inheritance, exhaustive small game.
-- [ ] Full suite, report, memory, commit.
+- [x] Fixture trace, matched seeds (scalar, v1, v1 without depletion), growth, position, transport, inheritance, exhaustive small game.
+- [x] Full suite, report, memory, commit.

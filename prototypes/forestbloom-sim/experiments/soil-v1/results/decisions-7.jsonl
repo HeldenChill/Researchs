@@ -1,0 +1,12 @@
+{"seed":7,"t":10,"h":1,"card":"Strangler Fig","best":232.4283006709103,"soilBest":false,"cardChange":false,"cellChange":0,"loss":0,"soilRatio":0.5079391727114295}
+{"seed":7,"t":10,"h":4,"card":"Strangler Fig","best":262.4283006709103,"soilBest":false,"cardChange":false,"cellChange":0,"loss":0,"soilRatio":0.5641900602144839}
+{"seed":7,"t":10,"h":8,"card":"Yew","best":348.9048904867367,"soilBest":false,"cardChange":false,"cellChange":0.07142857142857142,"loss":0,"soilRatio":0.5103380422931456}
+{"seed":7,"t":10,"h":16,"card":"Yew","best":397.8365928331526,"soilBest":false,"cardChange":false,"cellChange":0.07142857142857142,"loss":0,"soilRatio":0.44756928338208785}
+{"seed":7,"t":20,"h":1,"card":"Birch","best":398.63019338785534,"soilBest":false,"cardChange":false,"cellChange":0.07142857142857142,"loss":0,"soilRatio":0.7993127431715581}
+{"seed":7,"t":20,"h":4,"card":"Birch","best":1513.6970137662142,"soilBest":false,"cardChange":false,"cellChange":0.07142857142857142,"loss":0,"soilRatio":0.9119398166837983}
+{"seed":7,"t":20,"h":8,"card":"Yew","best":1966.2505219472268,"soilBest":false,"cardChange":false,"cellChange":0.07142857142857142,"loss":0,"soilRatio":0.9671830793897331}
+{"seed":7,"t":20,"h":16,"card":"Yew","best":2059.9013166652976,"soilBest":false,"cardChange":false,"cellChange":0.07142857142857142,"loss":0,"soilRatio":0.9232113302142182}
+{"seed":7,"t":40,"h":1,"card":"Birch","best":247.36457906439318,"soilBest":false,"cardChange":false,"cellChange":0,"loss":0,"soilRatio":0.8020734279156714}
+{"seed":7,"t":40,"h":4,"card":"Strangler Fig","best":1742.4891323740303,"soilBest":false,"cardChange":true,"cellChange":0.21428571428571427,"loss":0.4087274757734336,"soilRatio":0.5397413034932265}
+{"seed":7,"t":40,"h":8,"card":"Strangler Fig","best":1909.40879943447,"soilBest":false,"cardChange":true,"cellChange":0.21428571428571427,"loss":0.32301383974173226,"soilRatio":0.6891231960226495}
+{"seed":7,"t":40,"h":16,"card":"Strangler Fig","best":1909.40879943447,"soilBest":false,"cardChange":true,"cellChange":0.21428571428571427,"loss":0.32301383974173226,"soilRatio":0.6891231960226495}
