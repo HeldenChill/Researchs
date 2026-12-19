@@ -17,9 +17,9 @@ function partCovers({ range, shape }, dx, dy) {
   return true;
 }
 
-// Does the reach cover the cell at offset (dx, dy) from its source? The source cell itself never.
+// Does the reach cover the cell at offset (dx, dy) from its source? The source cell only with a range 0 part.
 export function covers(reach, dx, dy) {
-  if (dx === 0 && dy === 0) return false;
+  if (dx === 0 && dy === 0) return reachParts(reach).some((p) => p.range === 0);
   return reachParts(reach).some((p) => partCovers(p, dx, dy));
 }
 

@@ -4,6 +4,7 @@ import { covers, reachCells } from './reach.js';
 import { killTree } from './season.js';
 import { breed } from './breed.js';
 import { startCooldown } from './boardbreed.js';
+import { isV1, soilMult } from './soil.js';
 
 // `every` plus all `modify timer` from living `always` trees whose range holds this tree; minimum 1.
 export function effectiveN(state, tree, i) {
@@ -28,18 +29,19 @@ function* auras(state, tree) {
 export { auras };
 
 export function multiplier(state, tree) {
-  let m = 1;
+  const cell = state.cells.get(`${tree.x},${tree.y}`);
+  let m = isV1(state) ? soilMult(cell) : 1; // v1: M0 holds the neutral 1, so it replaces both the 1 and the soil term
   for (const { step } of auras(state, tree)) if (step.verb === 'boost') m += step.amount;
-  return m + state.cfg.soilBonus * state.cells.get(`${tree.x},${tree.y}`).soil + state.cfg.graftBonus * (tree.level ?? 0);
+  return m + (isV1(state) ? 0 : state.cfg.soilBonus * cell.soil) + state.cfg.graftBonus * (tree.level ?? 0);
 }
 
-// Target cells. A `deadwood` filter matches snags only; any other filter, or none, matches living trees only.
+// Target cells. kind 'cells' without tags keeps every cell in reach, empty ones too. A `deadwood` filter matches snags only; any other filter, or none, matches living trees only.
 export function selectTargets(state, tree, rule) {
   const cells = rule.reach.roots
     ? rootsOf(state, tree).map((t) => state.cells.get(`${t.x},${t.y}`))
     : reachCells(state, tree.x, tree.y, rule.reach);
   const tags = rule.filter?.tags;
-  let out = tags?.includes('deadwood')
+  let out = rule.kind === 'cells' && !tags ? cells : tags?.includes('deadwood')
     ? cells.filter((c) => c.snag && c.snag.tags.some((t) => tags.includes(t)))
     : cells.filter((c) => c.tree && (!tags || c.tree.genome.tags.some((t) => tags.includes(t))));
   const forced = rule.do.some((d) => d.verb === 'change' && d.op === 'create child');
@@ -67,7 +69,7 @@ export function fire(state, tree, i, queue) {
         const amount = typeof step.amount !== 'object' ? step.amount
           : step.amount.read === 'seeds' ? (state.seeds ?? 0) * step.amount.times : age * step.amount.times;
         if (step.to === 'soil') cell.soil += amount;
-        else state.vitality += amount * multiplier(state, tree);
+        else if (step.to !== 'potential') state.vitality += amount * multiplier(state, tree);
       } else if (step.verb === 'activate') {
         // FBG-13 natural stop: a tree answers each caller once per season.
         if (target && target !== tree && target.alive && target.fires < state.cfg.fireCap && !target.calledBy.has(tree.id)) {

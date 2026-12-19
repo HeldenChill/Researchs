@@ -5,9 +5,10 @@ import { selectTargets, multiplier } from './rules.js';
 import { killTree } from './season.js';
 import { breed } from './breed.js';
 import { startCooldown } from './boardbreed.js';
+import { isV1, isSoilStep, applySoil, chargeRun } from './soil.js';
 
 // T5 apply order: helpful first, kill and remove last.
-const RANK = { add: 0, boost: 1, modify: 2, activate: 3, 'create child': 4, remove: 5 };
+const RANK = { add: 0, transfer: 0.3, convert: 0.6, boost: 1, modify: 2, activate: 3, 'create child': 4, remove: 5 };
 const rankOf = (step) => (step.verb === 'change' ? RANK[step.op] : RANK[step.verb]);
 const dist = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 
@@ -50,11 +51,14 @@ function listenersOf(state, ev) {
   return out;
 }
 
-function addAmount(state, tree, step, cell) {
+function rawAmount(state, step, cell) {
   const age = cell.tree?.age ?? 0;
-  const amount = typeof step.amount !== 'object' ? step.amount
+  return typeof step.amount !== 'object' ? step.amount
     : step.amount.read === 'seeds' ? (state.seeds ?? 0) * step.amount.times : age * step.amount.times;
-  return step.to === 'soil' ? amount : amount * multiplier(state, tree);
+}
+function addAmount(state, tree, step, cell) {
+  const amount = rawAmount(state, step, cell);
+  return isSoilStep(step) ? amount : amount * multiplier(state, tree);
 }
 
 // D (SF-6 to SF-8) also needs each tree to fire once per run.
@@ -85,6 +89,7 @@ function scoreRun(state, run, scoring) {
   for (const e of [...run].reverse()) { // run is in wave order, so reversed = last wave first
     const w = e.wakers.filter((x) => inRun.has(x)), m = Math.max(1, w.length);
     const value = (e.base + absorbed.get(e)) * e.own * m;
+    e.absorbed = absorbed.get(e); e.value = value;
     if (!w.length) credit(e, value);
     for (const x of w) absorbed.set(x, absorbed.get(x) + value / m);
   }
@@ -112,12 +117,14 @@ export function runWaves(state, seeds) {
       const targets = selectTargets(state, tree, rule);
       const entry = { season: state.season, wave: waves, listenerId: tree.id, name: tree.genome.name, rule: i, event: f.event, origin: f.origin,
         targets: targets.map((c) => `${c.x},${c.y}`), fizzled: [], gained: 0, base: 0, own: multiplier(state, tree), wakers: f.wakers ?? [] };
+      if (isV1(state)) { entry.cell = `${tree.x},${tree.y}`; entry.soil = []; }
       state.chainLog.push(entry); run.push(entry);
       tree.fires++;
       for (const cell of targets) for (const step of rule.do) {
         if (step.verb === 'boost' || step.verb === 'modify') continue; // auras: read by multiplier and effectiveN
         planned.push({ tree, step, cell, entry, lockedId: cell.tree?.id ?? null, snag: cell.snag,
-          amount: step.verb === 'add' ? addAmount(state, tree, step, cell) : 0 });
+          amount: step.verb === 'add' || isSoilStep(step) ? addAmount(state, tree, step, cell) : 0,
+          raw: step.verb === 'add' ? rawAmount(state, step, cell) : 0 });
       }
     }
     planned.sort((a, b) => rankOf(a.step) - rankOf(b.step) || a.tree.order - b.tree.order || a.cell.y - b.cell.y || a.cell.x - b.cell.x);
@@ -125,15 +132,16 @@ export function runWaves(state, seeds) {
     for (const p of planned) {
       const { tree, step, cell, entry } = p;
       const valid = p.lockedId !== null ? cell.tree?.id === p.lockedId && cell.tree.alive : cell.snag && cell.snag === p.snag;
-      const needsTarget = !(step.verb === 'add' && step.to === 'soil');
+      const needsTarget = !isSoilStep(step);
       const noTree = step.verb === 'change' && step.op === 'create child' && !cell.tree; // bred deadwood SELECT + create child // T4: soil adds need only the cell
       if ((needsTarget && !valid) || noTree) { entry.fizzled.push(`${cell.x},${cell.y}`); fizzles++; state.stats.fizzles++; continue; }
-      if (step.verb === 'add') {
-        if (step.to === 'soil') cell.soil += p.amount;
-        else {
-          entry.gained += p.amount; entry.base += p.amount / entry.own;
-          if (scoring === 'today') { state.vitality += p.amount; if (entry.origin === 'player') state.stats.gainPlayer += p.amount; else state.stats.gainAuto += p.amount; }
-        }
+      if (isSoilStep(step)) {
+        if (isV1(state)) entry.soil.push(applySoil(state, tree, step, cell, p.amount));
+        else if (step.to === 'soil') cell.soil += p.amount; // scalar control: the v1 words do nothing
+      } else if (step.verb === 'add') {
+        entry.gained += p.amount;
+        entry.base += isV1(state) ? p.raw : p.amount / entry.own; // v1: own can be 0, so base is never rebuilt by division
+        if (scoring === 'today') { state.vitality += p.amount; if (entry.origin === 'player') state.stats.gainPlayer += p.amount; else state.stats.gainAuto += p.amount; }
       } else if (step.verb === 'activate') {
         if (cell.tree !== tree) emit(state, 'activate', tree, cell.tree, cell, entry.origin, entry);
       } else if (step.op === 'remove') {
@@ -154,6 +162,7 @@ export function runWaves(state, seeds) {
     fires = events.flatMap((ev) => listenersOf(state, ev));
   }
   if (scoring !== 'today') scoreRun(state, run, scoring);
+  if (isV1(state)) chargeRun(state, run);
   state.stats.maxRun = Math.max(state.stats.maxRun ?? 0, state.vitality - startV);
   state.stats.maxWaves = Math.max(state.stats.maxWaves ?? 0, waves);
   return { waves, fizzles };

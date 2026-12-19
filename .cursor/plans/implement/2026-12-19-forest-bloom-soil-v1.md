@@ -54,7 +54,7 @@ flowchart LR
 | A1 | k = 0.25 Mult per Potential, same slope as scalar `soilBonus` | `soilK` |
 | A2 | δ = 0.25 Mult per productive activation | `soilDelta` |
 | A3 | M0 from 0.5 to 1.5, starting P from 0 to 8, two independent smooth fields, each stretched to its full range. Own RNG stream | `soilMap` |
-| A4 | Death deposit = legacy × min(1, age / life). Young removal and blight multiply by 0.5 | `soilLegacy` 4, genome `legacy`, `soilEarlyYield` |
+| A4 | Death deposit = legacy × min(1, age / life). Removal or blight before life − `oldAgeMargin` multiplies by 0.5 | `soilLegacy` 4, genome `legacy`, `soilEarlyYield` |
 | A5 | Order in a wave: deposit, transfer, convert, then the old ranks. Ties by tree order, then cell order | code |
 | A6 | One activation = one tree in one run. A tree with two rules in one run pays once | code |
 | A7 | Stock word `add to soil` deposits Potential under v1, because Mult cannot be added directly | code |

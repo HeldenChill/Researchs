@@ -48,7 +48,7 @@ export function mutate(genome, rng, cfg = {}) {
   if (typeof r.pick === 'number' || r.pick === 'all') parts.push('pick');
   if (cfg.shapeMutation && !r.reach.roots) parts.push('shape', 'parts'); // off: no new parts, same RNG draws
   r.do.forEach((s, i) => {
-    if (s.verb === 'add' && typeof s.amount === 'number' && s.to !== 'soil') parts.push(`add:${i}`);
+    if (s.verb === 'add' && typeof s.amount === 'number' && s.to !== 'soil' && s.to !== 'potential') parts.push(`add:${i}`);
     if (s.verb === 'boost') parts.push(`boost:${i}`);
   });
   const part = rng.pick(parts);
@@ -92,10 +92,12 @@ export function breed(a, b, rng, cfg) {
   const rule = { when, reach: structuredClone(ruleOf(coin()).reach) };
   if (sel.filter) rule.filter = structuredClone(sel.filter);
   if (sel.pick !== undefined) rule.pick = sel.pick;
+  if (ruleOf(doP).kind) rule.kind = ruleOf(doP).kind; // soil v1: cell targeting belongs to the steps
   rule.do = doSteps;
   const gen = Math.max(a.lineage?.gen ?? 0, b.lineage?.gen ?? 0) + 1;
   let child = { name: '', tags: [...coin().tags], lifespan: coin().lifespan, rules: [rule], lineage: { parents: [a.name, b.name], gen } };
   child.breedAge = coin().breedAge ?? Math.max(1, Math.round(child.lifespan / 2));
+  if (doP.legacy !== undefined) child.legacy = doP.legacy; // soil v1: no extra RNG draw
   child.breedCooldown = coin().breedCooldown ?? 3;
   if (rng.next() < cfg.mutationChance) child = mutate(child, rng, cfg);
   child.name = `${a.name} x ${b.name} g${gen}`;

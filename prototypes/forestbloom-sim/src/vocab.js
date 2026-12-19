@@ -28,17 +28,23 @@ export const WORDS = [
   { id: 'FBW-17', word: 'to C', slot: 'TO', status: 'widened', meaning: 'the counter or place that receives the step' },
 ];
 
+// Soil Language v1 (design 2026-12-19), experimental. Deposit needs no word: it is add (FBW-1) with to C (FBW-17), C = potential.
+export const SOIL_WORDS = [
+  { id: 'SV1-1', word: 'transfer', slot: 'DO', status: 'experiment', meaning: 'moves up to AMOUNT Potential: in = target to source cell, out = source to target cell' },
+  { id: 'SV1-2', word: 'convert', slot: 'DO', status: 'experiment', meaning: 'spends up to AMOUNT Potential of the target cell and adds k times that to its cultivated Mult' },
+];
+
 export const VALUES = {
   actors: ['tree', 'world', 'player'],
   events: ['planted', 'death', 'remove', 'activate', 'birth', 'choose'],
   places: ['board', 'hand', 'store', 'pool'],
   kinds: ['trees', 'snags', 'cells', 'cards'],
-  counters: ['vitality', 'soil', 'energy', 'age', 'lifespan', 'cooldown', 'placements'],
+  counters: ['vitality', 'soil', 'potential', 'energy', 'age', 'lifespan', 'cooldown', 'placements'],
   choosers: ['random', 'oldest', 'player'],
   shapes: ['square', 'cross', 'diagonal'],
 };
 
-const VERBS = ['add', 'boost', 'change', 'activate', 'modify'];
+const VERBS = ['add', 'boost', 'change', 'activate', 'modify', 'transfer', 'convert'];
 const CHANGE_OPS = ['remove', 'create child', 'create copy'];
 const MODIFY_WHAT = ['timer', 'tags'];
 const SLOT_KEYS = ['actor', 'when', 'condition', 'reach', 'kind', 'filter', 'select', 'then', 'do'];
@@ -122,7 +128,7 @@ function checkSelect(s, errors) {
 }
 
 function checkStep(d, errors) {
-  keysOnly(d, ['verb', 'op', 'what', 'amount', 'to', 'condition'], 'DO', errors);
+  keysOnly(d, ['verb', 'op', 'what', 'amount', 'to', 'dir', 'condition'], 'DO', errors);
   if (d.condition !== undefined) checkCondition(d.condition, errors);
   if (!VERBS.includes(d.verb)) { errors.push(`DO: unknown verb "${d.verb}"`); return; }
   if (d.verb === 'change' ? !CHANGE_OPS.includes(d.op) : d.op !== undefined) errors.push(`DO: change needs op ${CHANGE_OPS.join(', ')}; got "${d.op}"`);
@@ -132,6 +138,11 @@ function checkStep(d, errors) {
       if (!(Array.isArray(d.amount) && d.amount.every((t) => typeof t === 'string'))) errors.push('DO: modify tags needs a list of tags');
     } else checkNumOrRead(d.amount, 'AMOUNT', errors);
   }
+  const moves = d.verb === 'transfer' || d.verb === 'convert';
+  if (d.verb === 'transfer' ? !['in', 'out'].includes(d.dir) : d.dir !== undefined) errors.push(`DO: only transfer takes dir, in or out; got "${d.dir}"`);
+  if (moves && d.to !== undefined) errors.push(`TO: ${d.verb} takes no to`);
+  if (moves && d.amount === undefined) errors.push(`AMOUNT: ${d.verb} needs an amount`);
+  if ((moves || d.to === 'potential') && d.amount < 0) errors.push('AMOUNT: Potential amounts are 0 or more');
   if (d.to !== undefined && ![...VALUES.counters, ...VALUES.places].includes(d.to)) errors.push(`TO: unknown counter or place "${d.to}"`);
 }
 
@@ -185,7 +196,7 @@ export function ruleToSentence(rule) {
   const tags = r.filter?.tags;
   const steps = r.do ?? [];
   if (tags?.includes('deadwood')) s.kind = 'snags';
-  else if (steps.some((d) => d.to === 'soil')) s.kind = 'cells';
+  else if (r.kind === 'cells' || steps.some((d) => d.to === 'soil')) s.kind = 'cells';
   else s.kind = 'trees';
   const kept = tags?.filter((t) => t !== 'deadwood');
   if (kept?.length) s.filter = { tags: kept };
@@ -199,6 +210,7 @@ export function ruleToSentence(rule) {
     if (d.verb === 'modify') { o.what = d.what; if (d.by !== undefined) o.amount = d.by; }
     else if (d.amount !== undefined) o.amount = amountOf(d.amount);
     if (d.to !== undefined) o.to = d.to;
+    if (d.dir !== undefined) o.dir = d.dir;
     return o;
   });
   return s;

@@ -13,4 +13,8 @@ export const CONFIG = {
   snagRot: Infinity,
   // Lifespan scale (owner pick C, 2026-12-17): a tree lives genome lifespan x lifeScale seasons.
   lifeScale: 1,
+  // Soil Language v1 (design 2026-12-19): scalar = one uncapped number per cell, v1 = src/soil.js. v1 needs waves and scoring d.
+  // Every number here is an experimental starting value, not an owner decision.
+  soilModel: 'scalar', soilK: 0.25, soilDelta: 0.25, soilLegacy: 4, soilEarlyYield: 0.5,
+  soilMap: { type: 'regions', m0: [0.5, 1.5], p: [0, 8], scale: 4 },
 };
