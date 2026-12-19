@@ -126,14 +126,15 @@ td.num{font-family:var(--mono);text-align:right;white-space:nowrap}
 <aside class="rail">
   <h1>Soil language tracker</h1>
   <p class="date">Forest_Bloom word game, from 2026-12-19</p>
-  <ol class="steps"><li>Problem</li><li class="now">Brainstorm</li><li>Design doc</li><li>Plan</li><li>Build and test</li></ol>
+  <ol class="steps"><li>Problem</li><li>Brainstorm</li><li class="now">Design doc</li><li>Plan</li><li>Build and test</li></ol>
   <nav aria-label="Sections">
-    <a href="#bench">Cell bench</a>
+    <a href="#v1">Approved v1</a>
+    <a href="#bench">Archived cell bench</a>
     <a href="#scope">Scope</a>
     <a href="#problem">Problem</a>
     <a href="#t1">Topic 1: cell properties</a>
     <a href="#t2">Topic 2: multiplier formula</a>
-    <a href="#ask">Question for you</a>
+    <a href="#ask">Earlier questions</a>
     <a href="#approved">Approved before</a>
     <a href="#log">Decision log</a>
   </nav>
@@ -141,7 +142,14 @@ td.num{font-family:var(--mono);text-align:right;white-space:nowrap}
 
 <main>
 
-<section id="bench" style="margin-top:0">
+<section id="v1" style="margin-top:0">
+  <h2>Soil Language v1 · Approved</h2>
+  <p class="lead">Cultivate a cell for a future chain. Read its available Mult and Potential. Inspect the cell to see how much Mult is permanent.</p>
+  <p>Natural Mult and starting Potential vary by region. Living trees and deaths deposit Potential. Only Potential moves. Trees convert it into cultivated Mult at one universal rate. Both reserves are uncapped.</p>
+  <p>Shape D uses natural plus cultivated Mult alongside existing bonuses. After scoring, each fire with positive base plus absorbed value spends a fixed amount of cultivated Mult, down to zero. Multiple wakers cost one charge.</p>
+  <div class="note"><a href="../../superpowers/specs/2026-12-19-forest-bloom-soil-language-v1-design.md">Approved design</a> · Implementation pending. The bench and discussion below preserve earlier experiments, including the superseded nutrient model.</div>
+</section>
+<section id="bench">
   <h2>One cell, both topics</h2>
   <p class="lead">What a cell holds (topic 1) and how it turns into score (topic 2) are one question. Move the values and watch the score change under each formula.</p>
 
@@ -427,7 +435,7 @@ td.num{font-family:var(--mono);text-align:right;white-space:nowrap}
 </section>
 
 <section id="ask">
-  <h2>Question for you</h2>
+  <h2>Earlier scoring questions · Archived</h2>
   <div class="note ask"><strong>Q4. Beyond the sum of its trees, should the chain itself pay extra?</strong><br>
   <b>No → shape L</b> (Combolands). A long chain wins only because more trees fire. Simplest to read, and growth comes from rich land and wide reach.<br>
   <b>Yes → shape L+C.</b> Each tree × its own land, then the whole chain × a size bonus. Keeps the explosive feel of CS-1 without mixing one cell's soil into another tree's score.<br>
@@ -458,6 +466,8 @@ td.num{font-family:var(--mono);text-align:right;white-space:nowrap}
   <h2>Decision log</h2>
   <table>
     <tr><th>Date</th><th>Decision</th></tr>
+    <tr><td>2026-12-19</td><td>Soil Language v1 approved. Stored Potential, permanent and cultivated Mult, fixed depletion on productive fires only. See the approved design above.</td></tr>
+    <tr><td>2026-12-19</td><td>SF-15 · Strategic cultivation (B). Players deliberately choose trees now to prepare land for future generations.</td></tr>
     <tr><td>2026-12-19</td><td>Scope: complete the approved soil language first.</td></tr>
     <tr><td>2026-12-19</td><td>Words first. Tree rosters set aside.</td></tr>
     <tr><td>2026-12-19</td><td>Moisture role A: it enables convert and never scores.</td></tr>

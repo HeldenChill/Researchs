@@ -24,7 +24,9 @@ This workspace is dedicated to computational research, psychological dynamical m
 ---
 
 ## Project-Internal Memory (`memory/`)
-- [Forest_Bloom soil and Fig session close](memory/2026-12-18-forest-bloom-soil-resume.md) — RESUME HERE. Clarify whether cell means the approved soil language or a broader system. Scalar soil limits the Fig evidence. Playbook v3.32.
+- [Forest_Bloom Soil Language v1](memory/2026-12-19-forest-bloom-soil-language-v1.md) — RESUME HERE. Owner approved stored Potential and productive depletion. [Opus handoff](memory/2026-12-19-forest-bloom-soil-opus-handoff.md). Simulator implementation pending.
+- [Forest_Bloom Shape D scoring](memory/2026-12-19-forest-bloom-score-formula-session.md) — Earlier. Shape D on main, scoring experiments and open balance questions. Playbook v3.34.
+- [Forest_Bloom soil and Fig session close](memory/2026-12-18-forest-bloom-soil-resume.md) — Earlier Fig evidence under scalar soil.
 - [Forest_Bloom session close](memory/2026-12-18-forest-bloom-session-close.md) — Earlier. Owner approved R1–R5 and Q1–Q3. Start with Fig, improve decision tests, prioritize F2 run 3. Playbook v3.29.
 - [Forest_Bloom value inversion](memory/2026-12-18-forest-bloom-value-inversion.md) — Design archive. Candidate trees, conflicting incentives and Claude’s generator findings. TG-1 through TG-5 and group selection remain open.
 - [Forest_Bloom tree generation](memory/2026-12-18-forest-bloom-tree-generation.md) — Owner and Codex lead design. [Claude implementation handoff](memory/2026-12-18-forest-bloom-claude-handoff.md).

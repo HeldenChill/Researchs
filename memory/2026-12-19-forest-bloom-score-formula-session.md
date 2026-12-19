@@ -4,7 +4,9 @@
 
 **State.** Shape D is built, tested and simulated. The owner said "new calculate method is good". Branch `feat/combo-lab-shape-d` has 13 commits. It is **not merged and not pushed**. Ask the owner before merging into main. Gates: sim `npm test` 129/129, lab `npm run lab:check` ok.
 
-**Next session: soil words** (the approved soil language, SF-1 and SF-2). Before that, give the owner the 2 open questions below, or set them aside.
+**SF-15 · Strategic cultivation (B), approved 2026-12-19.** Players deliberately choose trees now to prepare land for future generations. Keep the amount of information players need to compare cells in view. Property counts, display, regional grouping and tuning remain open.
+
+**Later update** — [Soil Language v1 approved](2026-12-19-forest-bloom-soil-language-v1.md). Shape D reached main at cc107db. The branch status below is historical.
 
 ### Built this session
 

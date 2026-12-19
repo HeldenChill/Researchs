@@ -24,7 +24,8 @@ This workspace is dedicated to computational research, psychological dynamical m
 ---
 
 ## Project-Internal Memory (`memory/`)
-- [Forest_Bloom score formula session](memory/2026-12-19-forest-bloom-score-formula-session.md) — RESUME HERE (end 2026-12-19). Shape D built and simulated on branch feat/combo-lab-shape-d (not merged): engine `cfg.scoring` today/cs1/d + fire once, Aspen hears only beside itself, `scorer` bot, lab two-phase waves + 7 juice styles. 450-game report in experiments/combo-scoring/report-scoring.md. Open: spike cap, Yew weight, juice pick, merge. Next: soil words. Playbook v3.34.
+- [Forest_Bloom Soil Language v1](memory/2026-12-19-forest-bloom-soil-language-v1.md) — RESUME HERE. Owner approved stored Potential and productive depletion. [Opus handoff](memory/2026-12-19-forest-bloom-soil-opus-handoff.md). Simulator implementation pending.
+- [Forest_Bloom Shape D scoring](memory/2026-12-19-forest-bloom-score-formula-session.md) — Earlier. Shape D on main, scoring experiments and open balance questions. Playbook v3.34.
 - [Forest_Bloom soil and Fig session close](memory/2026-12-18-forest-bloom-soil-resume.md) — Earlier (2026-12-18). Scope question since answered: the approved soil language. Scalar soil limits the Fig evidence. Playbook v3.32.
 - [Forest_Bloom Fig value study](memory/2026-12-18-forest-bloom-fig-value-session.md) — Earlier study. No visible cue for a good Fig play on fresh seeds; blind exercise ready; corrects the audit on Fig. Uncommitted. P7 and TG-7 open. Playbook v3.31.
 - [Forest_Bloom metric audit](memory/2026-12-18-forest-bloom-metric-audit-session.md) — Earlier (2026-12-18); Fig part corrected by the Fig value study. Codex counts reproduced; 20-season calls near coin-flip in F2r3; saturation and Fig re-tested. Report in results/audit. Uncommitted. TG-7 open.
