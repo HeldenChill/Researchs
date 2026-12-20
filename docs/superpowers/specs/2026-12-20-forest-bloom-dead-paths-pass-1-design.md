@@ -27,6 +27,14 @@ For instance, removing a living tree emits `death` and leaves a snag. A nearby l
 - Look first for an existing interaction, then a complementary tree. Consider grammar restrictions for proven inert combinations. Future expansion may repair gaps or open new play. **35 core words maximum**. The two experimental soil verbs are outside this 23-word baseline. Track added events and state separately because they also cost attention.
 - Pass 1 ends with a coverage map, evidence and questions for later tests. Proposals for new words, balance changes, roster selection and broad game searches require separate review.
 
+## Approved Pass 1 sequence
+
+1. **1A · Semantic audit.** Separate the trigger, conditions, eligibility, reach of the effect, selection, operations, state changes, emitted events and scoring. Reconcile the grammar, generator and engine before grouping sentences.
+2. **1B · Causal map.** Record event, state, spatial, temporal and scoring connections. Trace reactions forward and Shape D point returns backward. Keep timing and legal entry conditions on every link.
+3. **1C · Counterfactual checks.** Compare matched boards that change one factor at a time. Preserve the tree body when disabling an effect. Inspect both immediate and delayed differences. Keep economic comparisons for a later pass.
+
+Allow multiple roles per family, including productive, amplifying, connecting, preparing and regulating. Mark situational uses and possible redundancy separately. Require proof within declared bounds for an inert verdict. Unresolved cases stay open.
+
 ## Review criteria
 
-The report must let a reader trace a claimed connection to its engine rule and example, distinguish unsupported syntax from a genuine dead end, and reproduce the counts within declared bounds. Any temperature interruption or missing evidence must be visible in the report. The next decision is which families deserve targeted comparisons.
+The report must let a reader trace a claimed connection to its engine rule and example, distinguish unsupported syntax from a genuine dead end, and reproduce the counts within declared bounds. Follow the [CPU budget](../../../memory/2026-12-20-forest-bloom-dead-paths-pass-1-opus-handoff.md#cpu-protection-comes-first). The owner handles temperature monitoring. Report CPU usage, pauses, interruptions and missing evidence. The next decision is which families deserve targeted comparisons.

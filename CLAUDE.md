@@ -2,6 +2,10 @@
 
 This workspace is dedicated to computational research, psychological dynamical modeling, complexity science, and simulation design.
 
+## Forest_Bloom simulation passes
+
+Follow the [CPU budget](memory/2026-12-20-forest-bloom-dead-paths-pass-1-opus-handoff.md#cpu-protection-comes-first) for every pass, test and rerun on this PC. Include the link in future handoffs. Use one worker, target 50% of one logical processor and pause at 70% measured over one second. The owner monitors temperature. Skip temperature tracking and HWMonitor checks. Stop on an owner heat warning and wait for permission to resume.
+
 ## Installed Skills & Capabilities
 
 ### 1. Superpowers
