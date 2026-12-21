@@ -28,20 +28,29 @@
   .actions .play,.actions #discard{min-width:150px}
   #discard{background:#c23b5a}
   #home{color:#bdb6d6;font-weight:800}
-  /* scoring panel: hand name, chips x mult, total */
-  .hname{min-height:34px;text-align:center;font-weight:900;font-size:1.2rem;color:#fff}
-  .hname.pop{animation:pop .3s cubic-bezier(.2,1.6,.4,1)}
-  .cm{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px}
-  .cm .x{font-weight:900;font-size:1.4rem;color:#ff4d3d}
-  .cm b{display:block;text-align:center;font-size:1.8rem;font-weight:900;color:#fff;border:3px solid #1c1a26;border-radius:8px;padding:6px 4px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.25)}
-  #chips{background:#1f8bff}#mult{background:#ff4d3d}
-  .tot{text-align:center;font-weight:900;font-size:2rem;color:#ffd23f;min-height:46px;text-shadow:0 3px 0 #1c1a26}
-  .tot.burn{animation:burn .5s ease-out}
-  @keyframes burn{0%{transform:scale(.4);color:#fff}50%{transform:scale(1.35);color:#ff8a3d;text-shadow:0 0 18px #ff4d3d,0 3px 0 #1c1a26}100%{transform:scale(1)}}
-  .bump{animation:jolt .25s}
-  .chipf{position:fixed;font:900 1.5rem Consolas,monospace;pointer-events:none;z-index:40;text-shadow:0 3px 0 #1c1a26;animation:up .9s ease-out forwards}
-  .chipf.c{color:#4db1ff}.chipf.m{color:#ff5a4d}.chipf.g{color:#7be06a}
-  .reveal .card.hit{animation:jolt .28s}
+  /* scoring stage, centre column: hand name, chips x mult, total, then the cards and why they link */
+  .reveal{gap:10px;justify-content:flex-start;padding-top:6px}
+  .hud{display:grid;justify-items:center;gap:8px;min-height:150px}
+  .hn{font-weight:900;font-size:1.9rem;color:#fff;text-shadow:0 4px 0 #1c1a26;min-height:2.3rem;letter-spacing:.02em}
+  .hn small{display:block;text-align:center;font-size:.9rem;color:#ffb020;text-shadow:none}
+  .cm{position:relative;display:grid;grid-template-columns:150px 44px 150px;align-items:center}
+  .cm .x{font-weight:900;font-size:2rem;color:#ff4d3d;text-align:center;text-shadow:0 3px 0 #1c1a26}
+  .cm b{display:block;text-align:right;font-size:2.6rem;font-weight:900;color:#fff;border:4px solid #1c1a26;border-radius:10px;padding:4px 14px;text-align:center!important;box-shadow:inset 0 -6px 0 rgba(0,0,0,.25),0 6px 0 #1c1a26;text-shadow:0 3px 0 rgba(0,0,0,.35);font-variant-numeric:tabular-nums}
+  #chips{background:#1f8bff}#mult{background:#ff4d3d;text-align:left}
+  .total{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:3.6rem;color:#ffd23f;text-shadow:0 5px 0 #1c1a26,0 0 26px rgba(255,140,40,.7);opacity:0;pointer-events:none;font-variant-numeric:tabular-nums}
+  .reveal .row{gap:18px;perspective:none;margin-top:18px}
+  .slot{display:grid;justify-items:center;gap:6px;position:relative}
+  .slot .card{margin:0}
+  .slot .why{font-weight:800;font-size:.8rem;padding:3px 8px;border-radius:999px;border:3px solid #1c1a26;background:#3b3556;color:#bdb6d6;opacity:.35;white-space:nowrap;max-width:170px;overflow:hidden;text-overflow:ellipsis}
+  .slot.on .why{opacity:1;background:var(--c);color:#fff}
+  .slot.off .card{opacity:.4;filter:grayscale(.7)}
+  .plus{position:absolute;top:-20px;left:50%;translate:-50% 0;font-weight:900;font-size:1.7rem;color:#fff;background:#1f8bff;border:4px solid #1c1a26;border-radius:10px;padding:0 10px;box-shadow:0 5px 0 #1c1a26;opacity:0;z-index:3}
+  .pill{position:absolute;font-weight:900;font-size:1.3rem;color:#fff;background:#ff4d3d;border:4px solid #1c1a26;border-radius:10px;padding:0 10px;box-shadow:0 5px 0 #1c1a26;opacity:0;white-space:nowrap}
+  .pill.call{background:#7be06a;color:#1c1a26;position:static;display:inline-block;margin-left:14px;vertical-align:middle;font-size:1rem}
+  .pill.x2{right:-30px;top:-26px}
+  .whytext{max-width:62ch;text-align:center;color:#fff;font-size:1.05rem;line-height:1.5;min-height:3em;opacity:0}
+  .whytext b{color:#ffd23f}
+  .fly{position:fixed;z-index:60;font-weight:900;font-size:3.6rem;color:#ffd23f;text-shadow:0 5px 0 #1c1a26;pointer-events:none}
   #summary{position:fixed;inset:0;display:none;place-items:center;background:rgba(10,6,20,.7);z-index:50}
   #summary.open{display:grid}
   #summary .pn{padding:22px;max-width:560px;color:#fff}
@@ -60,9 +69,6 @@
       <div class="sc">Score<b id="score">0</b></div><div>Left<b><span id="plays">4</span> / <span id="discards">3</span></b></div>
     </div>
     <div class="rule" id="rule"></div>
-    <div class="hname" id="hname">&nbsp;</div>
-    <div class="cm"><b id="chips">0</b><span class="x">×</span><b id="mult">0</b></div>
-    <div class="tot" id="tot"></div>
     <div class="in live" id="hands"></div>
     <div class="btns">
       <a id="home" href="index.html">Back to research</a>
@@ -70,7 +76,7 @@
     </div>
   </aside>
   <section class="main">
-    <div class="reveal" id="reveal"><div class="link">Pick cards, call a hand, play.</div></div>
+    <div class="reveal" id="reveal"><div class="hud"><div class="hn" id="hn"></div><div class="cm"><b id="chips">0</b><span class="x">×</span><b id="mult">0</b><div class="total" id="total"></div></div></div><div class="row" id="row"></div><div class="whytext" id="whytext" style="opacity:1">Pick cards, call a hand, play.</div></div>
     <div class="calls" id="calls" role="group" aria-label="Call a hand"></div>
     <div class="hand" id="hand"></div>
     <div class="actions"><button class="play" id="play" disabled>Play (4)</button><button id="discard" disabled>Discard (3)</button></div>
@@ -102,12 +108,12 @@ function cardEl(k,i){
   el.className="card";el.dataset.k=k;el.style.setProperty("--c",p.c);el.style.setProperty("--c2",p.c2);el.style.setProperty("--dd",(i*.05)+"s");
   el.innerHTML=faceHTML(p)+tip;return el;
 }
-function renderHand(deal){
+function renderHand(deal){const fresh=Array.isArray(deal)?deal:deal?state.hand:[];
   const h=$("hand");h.innerHTML="";
-  state.hand.forEach((k,i)=>{const el=cardEl(k,i);if(deal)el.classList.add("deal");el.tabIndex=0;el.setAttribute("role","button");
+  state.hand.forEach((k,i)=>{const el=cardEl(k,i);if(fresh.includes(k))el.classList.add("deal");el.tabIndex=0;el.setAttribute("role","button");
     el.setAttribute("aria-pressed",sel.includes(k));if(sel.includes(k))el.classList.add("sel");
     el.onclick=()=>toggle(k,el);el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle(k,el)}};h.appendChild(el)});
-  if(deal)state.hand.forEach((_,i)=>sfx.deal(i));
+  fresh.forEach((_,i)=>sfx.deal(i));
 }
 function toggle(k,el){
   if(busy||state.phase!=="play")return;
@@ -129,48 +135,84 @@ function updateSide(){
   $("play").textContent=`Play (${state.plays})`;$("discard").textContent=`Discard (${state.discards})`;
   $("hands").innerHTML=`Found: ${state.found.length?state.found.map(id=>PK.HANDS.find(h=>h.id===id).name).join(", "):"none yet"}<br>Calls right: ${state.calls.right}/${state.calls.total}`;
 }
-// Balatro-like scoring: name pops, each scoring card adds chips, mult lands, total burns, score rolls up
+// Scoring, one beat at a time (pose to pose): cards land, hand name stamps, each card adds chips,
+// mult lands, chips and mult slam into the total, total flies to the round score.
 const fast=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const OUT="cubic-bezier(.33,1,.68,1)",IN="cubic-bezier(.32,0,.67,0)",BACK="cubic-bezier(.34,1.56,.64,1)",INOUT="cubic-bezier(.65,0,.35,1)";
 const beat=ms=>wait(fast?0:ms);
-function floatAt(el,txt,cls){const r=el.getBoundingClientRect(),f=document.createElement("div");f.className="chipf "+cls;f.textContent=txt;
-  f.style.left=(r.left+r.width/2-20)+"px";f.style.top=(r.top-10)+"px";document.body.appendChild(f);setTimeout(()=>f.remove(),900)}
-async function roll(el,from,to,ms){const n=Math.max(1,Math.min(20,to-from));for(let i=1;i<=n;i++){el.textContent=Math.round(from+(to-from)*i/n);await beat(ms/n)}}
+const anim=(el,kf,ms,ease,delay=0)=>{const a=el.animate(kf,{duration:fast?1:ms,easing:ease,delay:fast?0:delay,fill:"both"});// ponytail: timer fallback, headless virtual time never resolves finished
+  return Promise.race([a.finished.catch(()=>{}),wait(fast?0:ms+delay+30)])};
+const bump=el=>anim(el,[{transform:"scale(1.28)"},{transform:"scale(1)"}],220,BACK);
+async function count(el,from,to,ms){const t0=performance.now();for(;;){const k=fast?1:Math.min(1,(performance.now()-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k>=1)break;await wait(16)}}
+const hname=id=>PK.HANDS.find(h=>h.id===id).name;
 async function onPlay(){
   if(busy)return;const played=[...sel],c=call==="none"?null:call;
-  const before=state.score,res=PK.play(state,played,c);if(!res)return;
+  const before=state.score,oldHand=[...state.hand],res=PK.play(state,played,c);if(!res)return;
   busy=true;scoreLog=[];sel=[];updateSide();$("score").textContent=before;
-  const name=id=>PK.HANDS.find(h=>h.id===id).name;
-  const row=document.createElement("div");row.className="row";
-  const els=played.map((k,i)=>{const el=cardEl(k,i);el.classList.add("deal");el.classList.toggle("dim",!res.scored.includes(k));row.appendChild(el);return el});
-  const link=document.createElement("div");link.className="link";
-  $("reveal").replaceChildren(row,link);renderHand(true);
-  const hn=$("hname"),ch=$("chips"),mu=$("mult"),tot=$("tot");tot.textContent="";tot.classList.remove("burn");
-  await beat(450);
-  // hand name and base mult
-  hn.textContent=res.pattern&&res.called!=="wrong"?name(res.pattern.id):res.pattern?"No call match":"High card";
-  jolt(hn,"pop");ch.textContent=0;mu.textContent=res.called==="wrong"?1:(res.pattern?res.pattern.mult:1);jolt(mu,"bump");sfx.soft();
-  if(res.pattern)link.innerHTML=(res.called==="wrong"?"It was ":"")+`<span class="h">${name(res.pattern.id)}</span>: ${res.pattern.link}`;
-  else link.textContent="No link";
-  await beat(500);
-  // each scoring card in order: lift, +chips, chips box ticks
-  let sum=0;
+  const hn=$("hn"),ch=$("chips"),mu=$("mult"),tot=$("total"),why=$("whytext"),row=$("row");
+  hn.innerHTML="";ch.textContent=0;mu.textContent=0;tot.textContent="";tot.style.opacity=0;why.style.opacity=0;
+  [ch,mu].forEach(b=>b.getAnimations().forEach(a=>a.cancel()));
+  // the hand leaves the selected cards, which land in the stage
+  renderHand(state.hand.filter(k=>!oldHand.includes(k)));
+  const ex=PK.explain(res.pattern),scoreSet=new Set(res.scored);
+  row.innerHTML="";
+  const slots=played.map((k,i)=>{const sl=document.createElement("div");sl.className="slot";const el=cardEl(k,i);el.classList.remove("deal");
+    const gk=PK.genres(k);sl.style.setProperty("--c",G[gk[0]].c);
+    sl.append(el);const w=document.createElement("div");w.className="why";w.textContent=ex.tags[k]||"no link";w.title=w.textContent;sl.append(w);row.append(sl);
+    anim(sl,[{transform:"translateY(160px) rotate(10deg)",opacity:0},{transform:"none",opacity:1}],380,OUT,i*110);return sl});
+  await beat(380+played.length*110+150);
+  // 1. hand name stamps in; wrong call names the real hand under it
+  const shown=res.called==="wrong"?null:res.pattern;
+  hn.innerHTML=shown?hname(shown.id):res.called==="wrong"?"No match":"No link";
+  if(res.called==="wrong")hn.innerHTML+=`<small>${res.pattern?"It was "+hname(res.pattern.id):"No link between these cards"}</small>`;
+  anim(hn,[{transform:"scale(1.7)",opacity:0},{transform:"scale(1)",opacity:1}],280,BACK);sfx.soft();
+  mu.textContent=res.called==="wrong"?1:(res.pattern?res.pattern.mult:1);bump(mu);
+  // why sentence stays readable for the whole sequence
+  why.innerHTML=(res.called==="wrong"&&res.pattern?"It was <b>"+hname(res.pattern.id)+"</b>. ":"")+ex.text;
+  anim(why,[{transform:"translateY(10px)",opacity:0},{transform:"none",opacity:1}],300,OUT);
+  await beat(650);
+  // 2. each scoring card: lift with squash, why tag lights, +chips pill pops, chips box counts
+  let sum=0,n=0;
   for(const [i,k] of played.entries()){
-    if(!res.scored.includes(k))continue;
-    const el=els[i],v=PK.chips(k,state.rule);sum+=v;
-    el.classList.add("sel");jolt(el,"hit");floatAt(el,"+"+v,"c");sfx.step(scoreLog.length);
-    ch.textContent=sum;jolt(ch,"bump");scoreLog.push("card");
-    await beat(380);
+    const sl=slots[i];
+    if(!scoreSet.has(k)){sl.classList.add("off");continue}
+    const v=PK.chips(k,state.rule);sum+=v;
+    sl.classList.add("on");
+    anim(sl.firstChild,[{transform:"translateY(0) scale(1,1)"},{transform:"translateY(-26px) scale(.94,1.08)",offset:.45},{transform:"translateY(-18px) scale(1.04,.97)",offset:.75},{transform:"translateY(-20px) scale(1,1)"}],300,OUT);
+    const pl=document.createElement("div");pl.className="plus";pl.textContent="+"+v;sl.append(pl);
+    anim(pl,[{transform:"scale(0)",opacity:0},{transform:"scale(1)",opacity:1}],220,BACK);
+    sfx.step(n++);ch.textContent=sum;bump(ch);scoreLog.push("card");
+    await beat(440);
   }
-  // call bonus
-  if(res.called==="right"){mu.textContent=res.mult*2;jolt(mu,"bump");floatAt(mu,"×2 called","g");floatText("Called it!",row);sfx.pop();scoreLog.push("call");await beat(600)}
-  else if(res.called==="wrong"){floatAt(mu,"no bonus","m");sfx.thud();await beat(450)}
-  // total burns in, score rolls up, shake by size
-  tot.textContent=res.total;tot.classList.remove("burn");void tot.offsetWidth;tot.classList.add("burn");scoreLog.push("total");
-  tone(220,880,.25,"sawtooth",.08);if(res.total>=state.target/2)shakeApp("shake");else if(res.total>0)shakeApp("thud");
-  await beat(500);
-  await roll($("score"),before,state.score,500);jolt($("score"));
+  if(!scoreLog.length){ch.textContent=0}
+  await beat(200);
+  // 3. call bonus
+  if(res.called==="right"){
+    const pl=document.createElement("div");pl.className="pill x2";pl.textContent="×2";mu.parentElement.append(pl);
+    anim(pl,[{transform:"scale(0) rotate(-20deg)",opacity:0},{transform:"scale(1) rotate(6deg)",opacity:1}],260,BACK);
+    const cp=document.createElement("div");cp.className="pill call";cp.textContent="Called it!";hn.parentElement.style.position="relative";hn.append(cp);
+    anim(cp,[{transform:"scale(0)",opacity:0},{transform:"scale(1)",opacity:1}],260,BACK,120);
+    mu.textContent=res.mult*2;bump(mu);sfx.pop();scoreLog.push("call");
+    await beat(700);
+  }
+  // 4. anticipation, then chips and mult slam into the total, which counts up
+  await Promise.all([anim(ch,[{transform:"none"},{transform:"translateX(-10px)"}],140,OUT),anim(mu,[{transform:"none"},{transform:"translateX(10px)"}],140,OUT)]);
+  await Promise.all([anim(ch,[{transform:"translateX(-10px)",opacity:1},{transform:"translateX(97px) scale(.6)",opacity:0}],190,IN),anim(mu,[{transform:"translateX(10px)",opacity:1},{transform:"translateX(-97px) scale(.6)",opacity:0}],190,IN)]);
+  mu.parentElement.querySelectorAll(".pill").forEach(x=>x.remove());
+  tot.style.opacity=1;tone(160,640,.3,"sawtooth",.07);
+  anim(tot,[{transform:"scale(.4)"},{transform:"scale(1.15)",offset:.7},{transform:"scale(1)"}],320,OUT);
+  await count(tot,0,res.total,520);scoreLog.push("total");
+  if(res.total>=state.target/2)shakeApp("shake");else if(res.total>0)shakeApp("thud");else sfx.thud();
+  await beat(450);
+  // 5. total flies along an arc into the round score
+  const a=tot.getBoundingClientRect(),b=$("score").getBoundingClientRect(),f=document.createElement("div");
+  f.className="fly";f.textContent=res.total;f.style.left=a.left+a.width/2-40+"px";f.style.top=a.top+a.height/2-30+"px";document.body.append(f);tot.style.opacity=0;
+  const dx=b.left-(a.left+a.width/2-40),dy=b.top-(a.top+a.height/2-30);
+  await anim(f,[{transform:"translate(0,0) scale(1)"},{transform:`translate(${dx*.5}px,${dy*.5-80}px) scale(.8)`,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.35)`,opacity:.6}],520,INOUT);
+  f.remove();bump($("score"));await count($("score"),before,state.score,400);
   if(res.pattern&&(res.pattern.id==="pair"||res.pattern.id==="bridge"))res.pattern.cards.forEach(k=>{if(!PK.isTypical(k))pairsSeen.add(MIX[k].p.map(g=>G[g].n).join(" + "))});
-  await beat(300);busy=false;afterPlay();
+  [ch,mu].forEach(x=>x.getAnimations().forEach(an=>an.cancel()));
+  await beat(200);busy=false;afterPlay();
 }
 function afterPlay(){
   updateSide();
@@ -178,7 +220,7 @@ function afterPlay(){
     sfx.pop();shakeApp("thud");
     const b=document.createElement("button");b.className="play";b.id="next";b.textContent=state.round>=3?"Finish run":"Next round";
     b.onclick=()=>{PK.nextRound(state);b.remove();if(state.phase==="done")return summary("Run won");
-      sel=[];$("reveal").innerHTML=`<div class="link">Round ${state.round}${state.rule?": "+PK.ruleText(state.rule):""}</div>`;renderHand(true);updateSide()};
+      sel=[];$("row").innerHTML="";$("hn").textContent="Round "+state.round;$("whytext").textContent=state.rule?PK.ruleText(state.rule):"Pick cards, call a hand, play.";renderHand(true);updateSide()};
     $("reveal").appendChild(b);
   } else if(state.phase==="over"){shakeApp("shake");sfx.thud();summary("Run over")}
 }
@@ -193,11 +235,11 @@ function summary(title){
 }
 function onDiscard(){
   if(busy)return;const d=[...sel];if(!PK.discard(state,d))return;
-  sel=[];sfx.thud();renderHand(true);updateSide();
+  const old=state.hand;sel=[];sfx.thud();renderHand(state.hand.filter(k=>!old.includes(k)));updateSide();
 }
 function newRun(){
   state=PK.newRun(seedArg||Math.floor(Math.random()*1e9));sel=[];call="none";pairsSeen.clear();busy=false;
-  $("summary").classList.remove("open");$("reveal").innerHTML=`<div class="link">Pick cards, call a hand, play.</div>`;
+  $("summary").classList.remove("open");$("row").innerHTML="";$("hn").textContent="";$("chips").textContent=0;$("mult").textContent=0;$("whytext").textContent="Pick cards, call a hand, play.";$("whytext").style.opacity=1;$("next")?.remove();
   renderCalls();renderHand(true);updateSide();
 }
 $("play").onclick=onPlay;$("discard").onclick=onDiscard;$("again").onclick=newRun;

@@ -48,3 +48,27 @@ test("noEra", () => { assert.equal(PK.detect(["sim", "strat", "shoot"], { id: "n
 test("guards", () => { const s = PK.newRun(1), h = [...s.hand]; assert.equal(PK.play(s, [], null), false); assert.equal(PK.discard(s, h.slice(0, 6)), false); assert.deepEqual([...s.hand], h); });
 test("run flow", () => { const s = PK.newRun(1); assert.equal(s.hand.length, 8); assert.deepEqual([s.plays, s.discards, s.target], [4, 3, 150]); PK.discard(s, s.hand.slice(0, 2)); assert.equal(s.discards, 2); assert.equal(s.hand.length, 8); });
 test("round 3 has rule", () => { const s = PK.newRun(1); s.round = 2; s.phase = "won"; PK.nextRound(s); assert.equal(s.round, 3); assert.ok(s.rule); assert.equal(s.target, 500); });
+
+// Explain (why a hand fired): one sentence plus a tag per scoring card
+test("explain flush", () => {
+  const p = PK.best(["rogue", "hades", "intothebreach"]), e = PK.explain(p);
+  assert.equal(p.key, "rogue");
+  assert.equal(e.text, "The Binding of Isaac: Rebirth is the typical Roguelike game. Hades and Into the Breach both mix in Roguelike.");
+  assert.equal(e.tags.rogue, "Typical Roguelike");
+  assert.equal(e.tags.hades, "Roguelike + Action");
+});
+test("explain pair", () => {
+  const e = PK.explain(PK.best(["hades", "tlou"]));
+  assert.equal(e.text, "Hades and The Last of Us are both Action games.");
+  assert.equal(e.tags.tlou, "Action");
+});
+test("explain verb", () => {
+  const p = PK.best(["platform", "rhythm", "horror"]), e = PK.explain(p);
+  assert.equal(p.key, "Body");
+  assert.equal(e.text, "All 3 are Body games: Platformer, Rhythm and Horror share that kind of action.");
+  assert.equal(e.tags.horror, "Horror: Body");
+});
+test("explain bridge", () => {
+  const e = PK.explain(PK.best(["hades", "intothebreach", "frostpunk"]));
+  assert.match(e.text, /^Each mix shares one genre with the next: Action, Roguelike, Strategy, Simulation\.$/);
+});

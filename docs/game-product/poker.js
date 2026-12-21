@@ -68,11 +68,11 @@ const PK = (() => {
   }
 
   function detect(keys, rule) {
-    const out = [], add = (id, cards, link) => out.push({ id, mult: H[id].mult, cards, link });
+    const out = [], add = (id, cards, link, key) => out.push({ id, mult: H[id].mult, cards, link, key });
     const byGenre = biggest(keys, genres);
     if (byGenre && byGenre[1].length >= 2) {
       const two = [...byGenre[1]].sort((a, b) => chips(b, rule) - chips(a, rule)).slice(0, 2);
-      add("pair", two, gname(byGenre[0]));
+      add("pair", two, gname(byGenre[0]), byGenre[0]);
     }
     if (!(rule && rule.id === "noEra")) {
       const ys = [...keys].sort((a, b) => year(a) - year(b));
@@ -81,27 +81,27 @@ const PK = (() => {
         if (year(ys[j]) - year(ys[i]) <= 5 && (!bestEra || j - i + 1 > bestEra.length)) bestEra = ys.slice(i, j + 1);
       if (bestEra) {
         const a = year(bestEra[0]), b = year(bestEra[bestEra.length - 1]);
-        add("era", bestEra, a === b ? `${a}` : `${a} to ${b}`);
+        add("era", bestEra, a === b ? `${a}` : `${a} to ${b}`, [a, b]);
       }
     }
     const v = biggest(keys, k => [...verbs(k)]);
-    if (v && v[1].length >= 3) add("verb", v[1], v[0]);
+    if (v && v[1].length >= 3) add("verb", v[1], v[0], v[0]);
     const d = biggest(keys, k => [...dooms(k)]);
-    if (d && d[1].length >= 3) add("doom", d[1], d[0]);
-    if (byGenre && byGenre[1].length >= 3) add("family", byGenre[1], gname(byGenre[0]));
+    if (d && d[1].length >= 3) add("doom", d[1], d[0], d[0]);
+    if (byGenre && byGenre[1].length >= 3) add("family", byGenre[1], gname(byGenre[0]), byGenre[0]);
     const mixes = keys.filter(k => !isTypical(k));
     let br = null;
     for (const s of subsets(mixes, 3)) {
       if (br && s.length <= br.cards.length) continue;
       for (const p of perms(s)) { const c = chain(p); if (c) { br = { cards: p, seq: c }; break; } }
     }
-    if (br) add("bridge", br.cards, br.seq.map(gname).join(", "));
+    if (br) add("bridge", br.cards, br.seq.map(gname).join(", "), br.seq);
     let fl = null;
     for (const t of keys.filter(isTypical)) {
       const ms = mixes.filter(m => MIX[m].p.includes(t));
       if (ms.length >= 2 && (!fl || ms.length > fl.ms.length)) fl = { t, ms: ms.slice(0, 3) };
     }
-    if (fl) add("flush", [fl.t, ...fl.ms], `${name(fl.t)} and ${gname(fl.t)} mixes`);
+    if (fl) add("flush", [fl.t, ...fl.ms], `${name(fl.t)} and ${gname(fl.t)} mixes`, fl.t);
     return out;
   }
   function best(keys, rule) {
@@ -165,7 +165,38 @@ const PK = (() => {
     if (s.round >= 3) { s.phase = "done"; return true; }
     s.round++; startRound(s); return true;
   }
+  // why a pattern fired: one plain sentence and a short tag per scoring card
+  const list = a => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]);
+  const famGenre = (k, kind, fam) => genres(k).find(g => FAMILY[g][kind] === fam);
+  function explain(p) {
+    if (!p) return { text: "These cards share nothing, so each scores its own chips.", tags: {} };
+    const tags = {}, ns = p.cards.map(name);
+    if (p.id === "pair" || p.id === "family") {
+      p.cards.forEach(k => (tags[k] = gname(p.key)));
+      return { text: p.id === "pair" ? `${list(ns)} are both ${gname(p.key)} games.` : `All ${ns.length} are ${gname(p.key)} games: ${list(ns)}.`, tags };
+    }
+    if (p.id === "era") {
+      p.cards.forEach(k => (tags[k] = String(year(k))));
+      const [a, b] = p.key;
+      return { text: a === b ? `All ${ns.length} came out in ${a}.` : `All ${ns.length} came out within 5 years: ${a} to ${b}.`, tags };
+    }
+    if (p.id === "verb" || p.id === "doom") {
+      const kind = p.id, gs = p.cards.map(k => famGenre(k, kind, p.key));
+      p.cards.forEach((k, i) => (tags[k] = `${gname(gs[i])}: ${p.key}`));
+      const what = kind === "verb" ? "share that kind of action" : "make you lose the same way";
+      return { text: `All ${ns.length} are ${p.key} games: ${list([...new Set(gs)].map(gname))} ${what}.`, tags };
+    }
+    if (p.id === "bridge") {
+      p.cards.forEach(k => (tags[k] = genres(k).map(gname).join(" + ")));
+      return { text: `Each mix shares one genre with the next: ${p.key.map(gname).join(", ")}.`, tags };
+    }
+    // flush
+    const [t, ...ms] = p.cards;
+    tags[t] = "Typical " + gname(p.key);
+    ms.forEach(m => (tags[m] = [p.key, ...genres(m).filter(g => g !== p.key)].map(gname).join(" + ")));
+    return { text: `${name(t)} is the typical ${gname(p.key)} game. ${list(ms.map(name))} ${ms.length > 2 ? "all" : ms.length > 1 ? "both" : ""} mix in ${gname(p.key)}.`.replace("  ", " "), tags };
+  }
   const ruleText = rule => (rule ? RULES.find(r => r.id === rule.id).text(rule.genre) : "");
 
-  return { HANDS, RULES, deck, isTypical, genres, year, name, words, chips, verbs, dooms, detect, best, score, rng, newRun, discard, play, nextRound, ruleText };
+  return { HANDS, RULES, deck, isTypical, genres, year, name, words, chips, verbs, dooms, detect, best, score, rng, newRun, discard, play, nextRound, ruleText, explain };
 })();
