@@ -2,7 +2,30 @@
 
 RESUME HERE for the game product track. Separate from Logical Space theory and Forest_Bloom.
 
-## LATEST: Genre Poker built (2026-12-21, fourth session)
+## LATEST: Genre Poker playable, juice pass done (2026-12-21, fourth session end)
+
+**Resume here.** Branch `feat/genre-poker` (from main `055e12c`), 10 commits, last `bdef334`, **not pushed, not merged**. Owner verdict at end: "still needs to improve, but now OK". Next session: owner plays more, names what still feels off; then merge decision.
+
+**Session timeline**
+1. Resolved merge conflicts (CLAUDE.md, playbook) after owner merged `research/game-product` into main; both branches had used playbook v3.38 and v3.39, so merge = v3.43.
+2. Executed the Genre Poker plan inline (Tasks 0 to 5): `data.js` + `FAMILY`, `feel.css`/`feel.js`, engine `poker.js` (PK), `game.html`, Play card on home.
+3. Owner feedback 1: second genre badge had no colour (fixed: set `--c2`); no Balatro score feel.
+4. Owner feedback 2: "reached Typical Flush, don't know why"; score feel wrong. Added `PK.explain` (sentence + per-card tag, pattern `key`), restaged scoring in centre. Still wrong.
+5. Owner: "find how Balatro builds its feel". Research (event queue with short delays scaled by game speed; juice_up = damped sin wobble of scale and rotation, cubic decay, 0.4 s; numbers swap instantly; score panel on the left; round score eases up while chips/mult drain; flames on big hands; rising pitch). Rebuilt scoring that way. Balatro is not installed locally, so its Lua was not read.
+6. Owner: "number in score is bad". Own 5x7 chunky pixel digits as SVG (`pnum`, `num(el,v)`, hidden `.sr` text), panel in Balatro order: blind bar, big round score, hand name, chips x mult, hand total, Hands/Discards.
+7. Owner: reason must be clearer + more text juice. Link band under linked cards (label = shared thing, ticks to cards), genre chips that light the linking genre, sentence with genre chips and gold game names; words pop in, band letters pop, scored card name wobbles, hand-name letters jump on right call, tilted +N labels, select/call juice.
+
+**State**
+- Gates: `node --test docs/game-product/tools/poker.test.mjs` **22/22**; check-index OK; game smoke **19/19** (`--virtual-time-budget=150000`); research smoke **64/64** (250000).
+- Key code in `game.html`: `SPEED` knob, `after()`, `juice(el,amt,rot)`, `dyna()` letters, `status()` +N labels, `bandOf/chipsOf/wordsHTML/popWords/drawBand`, `pnum/num`, `var busy, scoreLog, state` for the smoke.
+- Rulings in ledger `.superpowers/sdd/2026-12-21-genre-poker/progress.md` (whole style block moved to feel.css; Pair = 2 top-chip cards; Play card is `a.playgame`; drained-boxes smoke assertion).
+
+**Open**
+1. Owner still wants better feel; ask for a specific moment (which number, which beat) or a screenshot.
+2. Runtime PENDING: sound heard by owner, round 3 rule pill, summary after run over, `SPEED` choice (Balatro players often use 2x).
+3. Deferred: played card cannot open research info panel; tune chips/targets after play; merge + push need owner OK.
+
+## Earlier: Genre Poker built (2026-12-21, fourth session, mid)
 
 **Resume here.** Branch `feat/genre-poker` from main `055e12c` (owner merged research/game-product into main). Plan executed inline, tasks 0 to 5 committed, not pushed or merged. Ledger `.superpowers/sdd/2026-12-21-genre-poker/progress.md` (rulings there).
 - Files: `docs/game-product/data.js` (all data + `FAMILY`), `feel.css` (whole old style block), `feel.js` (tone, sfx, setMuted, jolt, shakeApp, floatText, faceHTML, tipHTML, wait), `poker.js` (global `PK`), `game.html`, `tools/poker.test.mjs`, `tools/game-smoke.html`. Home has a "Play" card (`a.playgame`) to `game.html`.
