@@ -1,0 +1,394 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Product research</title>
+<style>
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%}
+  body{font-family:Consolas,"Lucida Console",monospace;color:#fff;overflow:hidden;background:#1a1036}
+  .bg{position:fixed;inset:-50%;background:conic-gradient(from 0deg,#3a1d6e,#1d4a6e,#2a6e4a,#6e5a1d,#6e1d3a,#3a1d6e);filter:blur(60px) saturate(1.2);animation:swirl 40s linear infinite;opacity:.85}
+  .grain{position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;z-index:50}
+  @keyframes swirl{to{transform:rotate(360deg)}}
+
+  /* shared panel look */
+  .pn{background:#2a2540;border:4px solid #1c1a26;border-radius:10px;box-shadow:6px 8px 0 rgba(10,6,20,.55)}
+  .in{background:#1c1a26;border-radius:6px;padding:8px 10px}
+
+  #app{position:relative;height:100%;display:grid;grid-template-columns:340px 1fr;gap:20px;padding:20px}
+  /* side panel */
+  .side{display:flex;flex-direction:column;gap:12px;padding:14px;overflow:auto}
+  .side h1{font-size:1.25rem;text-shadow:0 3px 0 #000}
+  .hand-name{text-align:center;font-size:1.05rem;font-weight:700;min-height:1.6em}
+  .eq{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px}
+  .slot{min-height:54px;border-radius:8px;border:3px solid #1c1a26;display:grid;place-items:center;font-weight:800;text-align:center;padding:4px;background:#3b3556;color:#bdb6d6;box-shadow:inset 0 -5px 0 rgba(0,0,0,.25)}
+  .slot.fill{color:#fff;animation:jolt .3s}
+  .x{font-weight:900;font-size:1.4rem}
+  .res{min-height:54px;border-radius:8px;border:3px solid #1c1a26;display:grid;place-items:center;font-weight:900;font-size:1.1rem;background:#3b3556;color:#bdb6d6}
+  .res.win{background:#ffb020;color:#1c1a26;animation:jolt .35s}
+  .live{color:#a8a3b8;font-size:.85rem}
+  .side .btns{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+  @keyframes jolt{30%{transform:scale(1.18) rotate(-3deg)}60%{transform:scale(.95) rotate(2deg)}}
+
+  .main{display:grid;grid-template-rows:1fr auto auto;gap:12px;min-width:0}
+  .table{display:grid;place-items:center}
+  .empty{color:#d9d3ee;text-shadow:0 2px 0 #000;text-align:center;max-width:40ch}
+  .hand{display:flex;justify-content:center;align-items:flex-end;height:250px;perspective:900px}
+  .actions{display:flex;justify-content:center;gap:12px}
+  button{font:800 1rem Consolas,monospace;color:#fff;border:3px solid #1c1a26;border-radius:10px;padding:10px 22px;cursor:pointer;box-shadow:0 5px 0 #1c1a26;transition:transform .08s}
+  button:active{transform:translateY(4px);box-shadow:0 1px 0 #1c1a26}
+  button:focus-visible,.card:focus-visible,.word:focus-visible{outline:3px solid #fff;outline-offset:4px}
+  .play{background:#ff8a00}.clear{background:#5a6378}.menu{background:#2f6fd6}.mute{background:#3b3556}.vbtn{background:#e0344f}.more{margin-top:10px;background:#ffb020;color:#1c1a26}
+  button:disabled{opacity:.45;cursor:default}
+
+  /* cards */
+  .card{--rx:0deg;--ry:0deg;--lift:0px;--rot:0deg;width:140px;height:196px;margin:0 -10px;border-radius:9px;background:#efe9dc;color:#1c1a26;position:relative;cursor:pointer;outline:none;border:4px solid #1c1a26;
+    transform:translateY(var(--lift)) rotate(var(--rot)) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .18s cubic-bezier(.2,1.6,.4,1),box-shadow .18s;
+    box-shadow:6px 8px 0 rgba(10,6,20,.55);animation:bob 3.2s ease-in-out infinite;animation-delay:var(--d)}
+  .card:hover,.card:focus-visible{--lift:-18px;z-index:5}
+  .card.sel{--lift:-42px;box-shadow:6px 14px 0 rgba(10,6,20,.5),0 0 0 3px var(--c),0 0 24px var(--c)}
+  .card.fire{animation:jolt .3s}
+  @keyframes bob{50%{translate:0 -5px}}
+  .corner{position:absolute;top:6px;left:8px;font-weight:900;color:var(--c);text-shadow:1px 1px 0 #1c1a26;line-height:1}
+  .corner.b{top:auto;left:auto;bottom:6px;right:8px;transform:rotate(180deg)}
+  .art{position:absolute;inset:28px 12px 62px;border-radius:4px;background:var(--c);border:3px solid #1c1a26;display:grid;place-items:center;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
+  .art svg{width:72%;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+  .badge{position:absolute;right:-8px;bottom:-8px;width:44px;height:44px;border-radius:9px;background:var(--c2);border:3px solid #1c1a26;display:grid;place-items:center}
+  .badge svg{width:80%}
+  .name{position:absolute;left:0;right:0;bottom:32px;text-align:center;font-weight:800;font-size:.95rem}
+  .tag{position:absolute;left:0;right:0;bottom:10px;text-align:center}
+  .tag span{background:var(--c);color:#fff;border:2px solid #1c1a26;border-radius:6px;padding:1px 8px;font-size:.7rem;font-weight:700}
+  .card::after{content:"";position:absolute;inset:0;border-radius:6px;pointer-events:none;background:radial-gradient(circle at var(--sx,50%) var(--sy,30%),rgba(255,255,255,.55),transparent 45%);opacity:0;transition:opacity .2s}
+  .card:hover::after{opacity:1}
+
+  /* tooltip attached to card */
+  .tip{position:absolute;bottom:calc(100% + 14px);left:50%;translate:-50% 8px;width:230px;padding:6px;opacity:0;pointer-events:none;transition:opacity .12s,translate .15s cubic-bezier(.2,1.6,.4,1);z-index:20;text-align:center}
+  .card:hover .tip,.card:focus-visible .tip{opacity:1;translate:-50% 0}
+  .card.sel .tip{opacity:0}
+  .tip .t{font-weight:900;font-size:1.05rem;color:#fff;margin-bottom:6px;text-shadow:0 2px 0 #000}
+  .tip .in{background:#efe9dc;color:#1c1a26;font-size:.82rem;line-height:1.35;text-align:left}
+  .tip .live{display:block;margin-top:6px;color:#7c768c}
+  .tip .rar{display:inline-block;margin-top:6px;background:var(--c);border:2px solid #1c1a26;border-radius:6px;padding:1px 10px;font-weight:800;font-size:.75rem;color:#fff}
+  .kw{padding:0 4px;border-radius:4px;color:#fff;font-weight:700}
+  .gold{color:#b57a00;font-weight:800}
+  .info .gold,.gl .gold{color:#ffc24d}
+
+  /* played card */
+  .big{width:180px;height:252px;margin:0;animation:pop .55s cubic-bezier(.2,1.8,.4,1) both,squash .35s .5s ease-out,bob 3.2s ease-in-out .9s infinite;cursor:default}
+  .big.mixc{background:linear-gradient(135deg,#fff4fb,#eafcff,#f4ffe9,#fff8e6)}
+  .big.mixc .art{background:linear-gradient(135deg,var(--c),var(--c2))}
+  .big.mixc::before{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.8) 45%,transparent 60%);background-size:250% 100%;animation:shine 2.4s linear infinite;mix-blend-mode:overlay;pointer-events:none}
+  .big .tip{opacity:1;pointer-events:auto;translate:-50% 0;bottom:auto;top:calc(100% + 14px)}
+  @keyframes pop{0%{transform:scale(.2) rotate(-20deg);opacity:0}100%{transform:scale(1) rotate(0)}}
+  @keyframes squash{30%{scale:1.15 .85}60%{scale:.94 1.06}}
+  @keyframes shine{from{background-position:150% 0}to{background-position:-50% 0}}
+  .stage{position:relative;display:flex;flex-direction:column;align-items:center;margin-bottom:150px}
+
+  .shake{animation:shake .55s cubic-bezier(.36,.07,.19,.97)}
+  @keyframes shake{10%{transform:translate(-16px,6px) rotate(-1.6deg)}20%{transform:translate(15px,-8px) rotate(1.4deg)}30%{transform:translate(-13px,5px) rotate(-1.2deg)}45%{transform:translate(10px,-4px) rotate(.9deg)}60%{transform:translate(-7px,3px) rotate(-.5deg)}75%{transform:translate(4px,-2px)}90%{transform:translate(-2px,1px)}}
+  .thud{animation:thud .3s}
+  @keyframes thud{30%{transform:translateY(8px)}60%{transform:translateY(-3px)}}
+  .float{position:fixed;font-weight:900;font-size:1.6rem;color:#ffd84d;text-shadow:0 3px 0 #000;animation:up 1s ease-out forwards;pointer-events:none;z-index:60}
+  @keyframes up{to{transform:translateY(-70px);opacity:0}}
+
+  /* game info inside side panel */
+  .info{--iw:min(46vw,640px);position:fixed;top:20px;right:20px;bottom:20px;width:var(--iw);padding:18px 20px;overflow:auto;z-index:45;translate:calc(100% + 40px) 0;transition:translate .25s cubic-bezier(.55,0,1,.45);display:flex;flex-direction:column;gap:12px}
+  .info.open{translate:0 0;transition:translate .45s cubic-bezier(.22,1.15,.36,1)}
+  /* make room for the info panel */
+  #app{transition:padding-right .45s cubic-bezier(.65,0,.35,1)}
+  #app.infoOpen{padding-right:calc(min(46vw,640px) + 40px)}
+  .card{transition:transform .18s cubic-bezier(.2,1.6,.4,1),box-shadow .18s,width .45s cubic-bezier(.65,0,.35,1),height .45s cubic-bezier(.65,0,.35,1),margin .45s}
+  #app.infoOpen .hand{height:200px}
+  #app.infoOpen .hand .card{width:104px;height:146px;margin:0 -16px}
+  #app.infoOpen .hand .art{inset:22px 8px 46px}
+  #app.infoOpen .hand .name{font-size:.72rem;bottom:24px}
+  #app.infoOpen .hand .tag span{font-size:.6rem;padding:0 5px}
+  #app.infoOpen .big{width:150px;height:210px}
+  #app.infoOpen .big .tip{width:210px}
+  .info h2{font-size:1.7rem}
+  .info .in{font-size:.95rem}
+  .gbtns{display:none;flex-direction:column;gap:8px}
+  .gbtns.on{display:flex;animation:rise .3s both}
+  .gbtns .live{text-align:center}
+  .info h2{font-size:1.3rem;text-shadow:0 3px 0 #000}
+  .info h3{font-size:.95rem;color:#ffb020;margin-bottom:4px}
+  .info .in{line-height:1.45;font-size:.88rem}
+  .info .stagger{display:flex;flex-direction:column;gap:10px}
+  .info .stagger>*{animation:rise .4s cubic-bezier(.22,1,.36,1) both;animation-delay:.2s}
+  .info .stagger>*:nth-child(2){animation-delay:.3s}.info .stagger>*:nth-child(3){animation-delay:.4s}.info .stagger>*:nth-child(4){animation-delay:.5s}.info .stagger>*:nth-child(5){animation-delay:.6s}.info .stagger>*:nth-child(6){animation-delay:.7s}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}}
+  .loop{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .loop span{background:#efe9dc;color:#1c1a26;border:2px solid #000;border-radius:6px;padding:2px 8px;font-weight:700;font-size:.8rem}
+  .loop i{font-style:normal;color:#ffb020;font-weight:900}
+  .why{list-style:none;display:grid;gap:8px}
+  .why b{color:#fff;display:block}
+  .why li{color:#cfc9e2}
+
+  /* core words */
+  .word{border-bottom:2px dotted currentColor;cursor:help}
+  #wtip{position:fixed;z-index:70;max-width:260px;padding:6px;pointer-events:none;opacity:0;transition:opacity .1s}
+  #wtip.on{opacity:1}
+  #wtip .in{background:#efe9dc;color:#1c1a26;font-size:.82rem}
+  #wtip .src{display:block;margin-top:4px;color:#7c768c;font-size:.75rem}
+  .gl h3{color:#ffb020;margin:10px 0 4px}
+  .gl dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.88rem}
+  .gl dt{font-weight:800}
+  .gl dd{margin:0;color:#cfc9e2}
+
+  /* overlays */
+  .ov{position:fixed;inset:0;background:rgba(10,6,20,.7);display:grid;place-items:center;z-index:55;visibility:hidden;opacity:0;transition:opacity .22s ease-in,visibility 0s .3s}
+  .ov.open{visibility:visible;opacity:1;transition:opacity .2s ease-out}
+  .ov>.pn{transform:translateY(60px) scale(.7) rotate(-4deg);transition:transform .28s cubic-bezier(.5,-.4,.8,.6)}
+  .ov.open>.pn{transform:none;transition:transform .5s cubic-bezier(.2,1.7,.4,1)}
+  .ov .pn{width:min(560px,92vw);padding:18px;max-height:88vh;overflow:auto}
+  .ov h2{margin-bottom:12px;text-shadow:0 2px 0 #000}
+  .ov ul.gen{list-style:none;display:grid;gap:8px;margin-bottom:14px}
+  .ov ul.gen li{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:center}
+  .ov ul.gen li .art{position:static;width:40px;height:40px;border-width:2px}
+
+  /* video player */
+  .ov .vp{width:min(1100px,96vw);display:grid;grid-template-columns:1fr 280px;gap:14px}
+  .vp .scr{aspect-ratio:16/9;background:#000;border:3px solid #1c1a26;border-radius:6px;overflow:hidden}
+  .vp iframe{width:100%;height:100%;border:0}
+  .vlist{list-style:none;display:grid;gap:6px;align-content:start}
+  .vlist button{width:100%;text-align:left;padding:8px 10px;font-size:.85rem;background:#3b3556}
+  .vlist button.on{background:#ffb020;color:#1c1a26}
+  .vlist small{display:block;font-weight:400;opacity:.8}
+  .vadd{display:flex;gap:6px;margin-top:6px}
+  .vadd input{flex:1;min-width:0;font:inherit;padding:6px;border:3px solid #1c1a26;border-radius:8px}
+
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  @media (max-width:860px){.ov .vp{grid-template-columns:1fr}}
+  @media (max-width:760px){#app{grid-template-columns:1fr;grid-template-rows:auto 1fr;overflow:auto}.card{width:104px;height:150px;margin:0 -14px}.art{inset:24px 8px 50px}.name{font-size:.75rem;bottom:26px}}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="grain"></div>
+<div id="app">
+  <aside class="side pn">
+    <h1>Genre hand</h1>
+    <div class="in hand-name" id="handName">Pick cards</div>
+    <div class="eq"><div class="slot" id="s1">?</div><span class="x">×</span><div class="slot" id="s2">?</div></div>
+    <div class="res" id="res">=</div>
+    <div class="in live" id="live">Mixes found: 0 of 2</div>
+    <div class="gbtns" id="gbtns"><span class="live" id="gname"></span><button class="more" id="moreBtn">Game info</button><button class="vbtn" id="vidBtn">Watch videos</button></div>
+    <div class="btns">
+      <button class="menu" id="menuBtn">All genres</button>
+      <button class="menu" id="wordsBtn" style="background:#1fa58f">Core words</button>
+      <button class="mute" id="mute" aria-pressed="false">Sound on</button>
+    </div>
+  </aside>
+  <section class="main">
+    <div class="table" id="table"><p class="empty">Play one genre to meet its famous game, or two to find a game that mixes them. Hover a card to read it.</p></div>
+    <div class="hand" id="hand"></div>
+    <div class="actions"><button class="play" id="play" disabled>Play hand</button><button class="clear" id="clear">Clear</button></div>
+  </section>
+</div>
+
+<aside class="info pn" id="info" aria-hidden="true"></aside>
+<div id="wtip" class="pn"><div class="in"></div></div>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovT">
+  <div class="pn"><h2 id="ovT">All genres</h2><ul class="gen" id="ovList"></ul><button class="clear" data-close>Close</button></div>
+</div>
+<div class="ov" id="gl" role="dialog" aria-modal="true" aria-labelledby="glT">
+  <div class="pn gl"><h2 id="glT">Core words</h2><div id="glBody"></div><button class="clear" data-close>Close</button></div>
+</div>
+<div class="ov" id="vid" role="dialog" aria-modal="true" aria-labelledby="vidT">
+  <div class="pn vp">
+    <div><h2 id="vidT">Videos</h2><div class="scr" id="vscr"></div></div>
+    <div><ul class="vlist" id="vlist"></ul>
+      <div class="vadd"><input id="vurl" placeholder="Paste a YouTube link" aria-label="YouTube link to add"><button class="play" id="vaddBtn">Add</button></div>
+      <p class="live" id="vmsg" style="margin-top:6px"></p>
+      <button class="clear" data-close style="margin-top:10px">Close</button></div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+
+/* core words: grows per research step; keep in step with docs/game-product/core-words.md */
+const WORDS={
+  "genre":["A family of games that share a core loop and feeling.","Start"],
+  "core loop":["The short set of actions the player repeats again and again.","Start"],
+  "mechanic":["One rule-backed action the player can take, like dash or attack.","Action"],
+  "combo":["Actions chained together for a bigger effect.","Action"],
+  "game feel":["How good actions feel in the hands.","Action"],
+  "mastery":["Getting better through practice, not upgrades.","Action"],
+  "skill ceiling":["How far skill can keep improving.","Action"],
+  "run":["One attempt from start to win or death; the next starts fresh.","Roguelike"],
+  "permadeath":["Death ends the run; you lose most of what you gathered.","Roguelike"],
+  "procedural generation":["The game builds levels by rules, not by hand.","Roguelike"],
+  "randomness":["Chance that changes each play.","Roguelike"],
+  "build":["The set of powers or items you gather in one run.","Roguelike"],
+  "synergy":["Two pieces stronger together than apart.","Roguelike"],
+  "hybrid":["A game that mixes two or more genres.","Hades"],
+  "roguelite":["A roguelike with meta-progression, so runs build on each other.","Hades"],
+  "meta-progression":["Progress that stays between runs.","Hades"],
+  "fail state":["What makes you lose, and what happens next.","Hades"],
+  "arc":["The long goal stretched across many loops.","Hades"]
+};
+const fmt=s=>s.replace(/\[\[([^\]]+)\]\]/g,(_,w)=>WORDS[w.toLowerCase()]?`<span class="word" tabindex="0" data-w="${w.toLowerCase()}">${w}</span>`:w);
+
+/* data */
+const G={
+  action:{n:"Action",s:"Ac",g:"Devil May Cry 5",y:2019,c:"#e0344f",m:"React fast with your hands: dodge, hit, chain [[combo]]s. Good [[game feel]] matters most.",t:"Fight crowds of demons with fast combos. Style and timing earn the best rank."},
+  rogue:{n:"Roguelike",s:"Rl",g:"Slay the Spire",y:2019,c:"#8a3ce0",m:"Each [[run]] is new; with [[permadeath]] you start over on a fresh map.",t:"Climb a tower with a deck of cards. Die and you start again on a new map."},
+  sim:{n:"Simulation",s:"Sm",g:"Stardew Valley",y:2016,c:"#1fa58f",m:"Run a place or a life and watch it grow over time.",t:"Run a farm day by day: plant, harvest, make friends in a small town."},
+  strat:{n:"Strategy",s:"St",g:"Civilization VI",y:2016,c:"#2f6fd6",m:"Think ahead: plan, build and outsmart others.",t:"Grow a nation over thousands of years, one turn at a time."}
+};
+const MIX={
+  "action+rogue":{n:"Hades",y:2020,t:"Fight fast in rooms. When you die, start a new run but keep some upgrades.",
+    info:{studio:"Supergiant Games",plat:"PC and Switch (2020), PlayStation and Xbox (2021). Early access from 2018.",
+      loop:["Leave home","Fight a room","Pick a god's gift","Die or beat a boss","Home: talk and upgrade"],
+      why:[["Death moves the story","Every [[fail state]] unlocks new talk at home, so failing still feels like progress."],
+           ["Easy to start, deep to master","Simple controls, high [[skill ceiling]]; gift [[synergy]] makes each [[build]] different."],
+           ["Two loops stacked","A short [[core loop]] of room fights inside a long escape [[arc]], held together by [[meta-progression]]."]],
+      awards:"Game of the Year 2021 at GDC, D.I.C.E., BAFTA, New York Game Awards and SXSW. Nebula Award for writing.",
+      videos:[
+        {id:"9J7mebYcrJ4",t:"How Hades's Genius Design Keeps You Engaged",by:"Nitrogen",k:"Analysis"},
+        {id:"91t0ha9x0AE",t:"Hades - Official Animated Trailer",by:"IGN",k:"Trailer"},
+        {id:"Bz8l935Bv0Y",t:"Hades - v1.0 Launch Trailer",by:"Supergiant Games",k:"Trailer"},
+        {id:"p08S-p8lpR8",t:"HADES - Longplay - Part 1 [PC]",by:"Zopelix",k:"Gameplay"},
+        {id:"G0k2xgZjsmY",t:"Hades Playthrough Runs 3 - 4 No Commentary",by:"No Commentary Casual Gaming",k:"Gameplay"}],
+      search:[["Noclip documentary: Developing Hell","Noclip Developing Hell Hades"]]}},
+  "sim+strat":{n:"Frostpunk",y:2018,t:"Run a city in deadly cold. Plan buildings and laws so people survive."}
+};
+const keys=Object.keys(G);
+const PAL={w:"#ffffff",k:"#2a1d33",y:"#ffd23f",b:"#8a5a2b",g:"#7be06a",s:"#cfd6e6"};
+const ICON={
+  action:["..........ss",".........sws","........sws.",".......sws..","......sws...",".....sws....","..y.sws.....","...yws......","...byy......","..b..y......",".b..........","b..........."],
+  rogue:["............","...wwwwww...","..wwwwwwww..",".wwwwwwwwww.",".wkkwwwwkkw.",".wkkwwwwkkw.",".wwwwkkwwww.","..wwwwwwww..","...wkwkwk...","...wwwwww...","............","............"],
+  sim:["............","..gg....gg..",".gggg..gggg.",".ggggg.gggg.","..gggg.ggg..","....gggg....",".....gg.....",".....gg.....","..bbbbbbbb..","..bbbbbbbb..","...bbbbbb...","............"],
+  strat:["......y.....","......yy....",".w.w..w.w.w.",".www..w.www.",".www.www.ww.",".wwwwwwwwww.",".wwwkkkkwww.",".wwwkkkkwww.",".wwwkkkkwww.",".wwwkkkkwww.","............","............"]
+};
+function pix(rows){let r="";rows.forEach((row,y)=>[...row].forEach((ch,x)=>{if(PAL[ch])r+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${PAL[ch]}"/>`}));return `<svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`}
+const kw=k=>`<span class="kw" style="background:${G[k].c}">${G[k].n}</span>`;
+
+/* sound */
+let ac=null,muted=false;
+function tone(f1,f2,dur,type="square",vol=.12,delay=0){if(muted)return;ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur)}
+const sfx={pick:()=>tone(520,780,.07),unpick:()=>tone(600,380,.07),step:i=>tone(330*Math.pow(1.26,i),330*Math.pow(1.26,i)*1.02,.1,"square",.1),
+  pop:()=>{tone(180,900,.18,"sine",.25);[523,659,784].forEach((f,i)=>tone(f,f*1.01,.16,"square",.09,.12+i*.07));tone(90,40,.25,"triangle",.3)},
+  soft:()=>tone(240,700,.14,"sine",.2),thud:()=>tone(140,55,.22,"triangle",.3)};
+$("mute").onclick=e=>{muted=!muted;e.target.textContent=muted?"Sound off":"Sound on";e.target.setAttribute("aria-pressed",muted)};
+
+/* hand */
+const hand=$("hand"),play=$("play"),table=$("table"),app=$("app");
+const found=new Set();let sel=[],busy=false;
+const mixesWith=k=>Object.keys(MIX).filter(m=>m.split("+").includes(k));
+function liveLine(k){const all=mixesWith(k),f=all.filter(m=>found.has(m)).length;return `Mixes with this genre found: ${f} of ${all.length}`}
+function cardHTML(k,withTip){const g=G[k];
+  return `<span class="corner">${g.s}</span><div class="art">${pix(ICON[k])}</div><div class="name">${g.n}</div><div class="tag"><span>${g.g}</span></div><span class="corner b">${g.s}</span>`+
+  (withTip?`<div class="tip pn"><div class="t">${g.n}</div><div class="in">${fmt(g.m)}<br>Typical game: <span class="gold">${g.g}</span><span class="live" data-live="${k}">${liveLine(k)}</span></div><span class="rar">${g.n}</span></div>`:"")}
+function updateSide(){
+  const ks=sel.map(k=>G[k]);
+  $("handName").textContent=sel.length===0?"Pick cards":sel.length===1?"Single genre":"Genre mix";
+  ["s1","s2"].forEach((id,i)=>{const s=$(id);if(ks[i]){s.textContent=ks[i].n;s.style.background=ks[i].c;s.style.color="#fff"}else{s.textContent="?";s.style.background="";s.style.color=""}});
+  const r=$("res");r.className="res";r.textContent="=";
+}
+keys.forEach((k,i)=>{
+  const el=document.createElement("div");el.className="card";el.tabIndex=0;el.setAttribute("role","button");el.setAttribute("aria-pressed","false");el.setAttribute("aria-label",G[k].n+" card");
+  el.style.setProperty("--c",G[k].c);el.style.setProperty("--rot",((i-(keys.length-1)/2)*6)+"deg");el.style.setProperty("--d",(i*.3)+"s");
+  el.innerHTML=cardHTML(k,true);el.dataset.k=k;
+  el.addEventListener("mousemove",e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    el.style.setProperty("--ry",((x-.5)*24)+"deg");el.style.setProperty("--rx",((.5-y)*24)+"deg");el.style.setProperty("--sx",x*100+"%");el.style.setProperty("--sy",y*100+"%")});
+  el.addEventListener("mouseleave",()=>{el.style.setProperty("--rx","0deg");el.style.setProperty("--ry","0deg")});
+  const toggle=()=>{if(busy)return;if(sel.includes(k)){sel=sel.filter(x=>x!==k);sfx.unpick()}else{if(sel.length===2)return;sel.push(k);sfx.pick()}
+    el.classList.toggle("sel",sel.includes(k));el.setAttribute("aria-pressed",sel.includes(k));play.disabled=sel.length===0;updateSide()};
+  el.onclick=e=>{if(e.target.closest(".word"))return;toggle()};
+  el.onkeydown=e=>{if(e.target!==el)return;if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}};
+  hand.appendChild(el);
+});
+
+function floatText(txt,el){const r=el.getBoundingClientRect(),f=document.createElement("div");f.className="float";f.textContent=txt;f.style.left=(r.right-20)+"px";f.style.top=r.top+"px";document.body.appendChild(f);setTimeout(()=>f.remove(),1000)}
+function jolt(el,cls="fill"){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
+function shakeApp(cls){app.classList.remove("shake","thud");void app.offsetWidth;app.classList.add(cls)}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+let revealToken=0;
+play.onclick=async()=>{
+  if(busy)return;busy=true;play.disabled=true;revealToken++;closeInfo();
+  const ks=[...sel].sort((a,b)=>keys.indexOf(a)-keys.indexOf(b)),key=ks.join("+"),m=MIX[key];
+  for(let i=0;i<ks.length;i++){const c=hand.querySelector(`[data-k="${ks[i]}"]`);jolt(c,"fire");jolt($(i?"s2":"s1"));sfx.step(i);await wait(380)}
+  const r=$("res"),a=G[ks[0]],b=G[ks[1]];
+  if(ks.length===1){
+    r.textContent=a.g;r.className="res win";sfx.soft();shakeApp("thud");setGame(null);
+    table.innerHTML=`<div class="stage"><div class="card big" style="--c:${a.c}"><span class="corner">${a.s}</span><div class="art">${pix(ICON[ks[0]])}</div><div class="name">${a.g}</div><div class="tag"><span>${a.n}</span></div><span class="corner b">${a.s}</span>
+      <div class="tip pn"><div class="t">${a.g}</div><div class="in">A typical ${kw(ks[0])} game, from <span class="gold">${a.y}</span>. ${a.t}</div><span class="rar">Typical</span></div></div></div>`;
+  }else if(m){
+    r.textContent=m.n;r.className="res win";
+    table.innerHTML=`<div class="stage"><div class="card big mixc" style="--c:${a.c};--c2:${b.c}"><span class="corner">★</span><div class="art">${pix(ICON[ks[0]])}<span class="badge">${pix(ICON[ks[1]])}</span></div><div class="name">${m.n}</div><div class="tag"><span style="background:linear-gradient(90deg,${a.c} 50%,${b.c} 50%)">Mix</span></div><span class="corner b">★</span>
+      <div class="tip pn"><div class="t">${m.n}</div><div class="in">Mixes ${kw(ks[0])} + ${kw(ks[1])}, from <span class="gold">${m.y}</span>. ${m.t}</div><span class="rar" style="--c:#ffb020;color:#1c1a26">Mix</span></div></div></div>`;
+    setGame(m.info?m:null,ks);
+    if(m.info){const t=++revealToken;wait(1100).then(()=>{if(t===revealToken)openInfo(m,ks)})}
+    sfx.pop();shakeApp("shake");
+    if(!found.has(key)){found.add(key);$("live").textContent=`Mixes found: ${found.size} of ${Object.keys(MIX).length}`;floatText("+1 mix",r);
+      document.querySelectorAll("[data-live]").forEach(l=>l.textContent=liveLine(l.dataset.live))}
+  }else{
+    r.textContent="No mix";r.className="res";sfx.thud();shakeApp("thud");setGame(null);
+    table.innerHTML=`<p class="empty">${kw(ks[0])} + ${kw(ks[1])}: no famous mix in this demo. The full map will have more pairs.</p>`;
+  }
+  sel=[];hand.querySelectorAll(".card").forEach(c=>{c.classList.remove("sel");c.setAttribute("aria-pressed","false")});
+  busy=false;
+};
+$("clear").onclick=()=>{revealToken++;table.innerHTML=`<p class="empty">Your table is empty. Pick one or two cards from your hand.</p>`;sel=[];hand.querySelectorAll(".card").forEach(c=>{c.classList.remove("sel");c.setAttribute("aria-pressed","false")});play.disabled=true;updateSide();setGame(null)};
+
+/* word hover box */
+const wtip=$("wtip");
+function showWord(el){const [d,src]=WORDS[el.dataset.w];wtip.querySelector(".in").innerHTML=`<b>${el.dataset.w}</b><br>${d}<span class="src">Learned from: ${src}</span>`;
+  const r=el.getBoundingClientRect();wtip.style.left=Math.max(8,Math.min(r.left,innerWidth-270))+"px";wtip.style.top=(r.bottom+8)+"px";wtip.classList.add("on")}
+["mouseover","focusin"].forEach(ev=>document.addEventListener(ev,e=>{const w=e.target.closest&&e.target.closest(".word");if(w)showWord(w)}));
+["mouseout","focusout"].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.closest&&e.target.closest(".word"))wtip.classList.remove("on")}));
+$("glBody").innerHTML=`<p class="live">${Object.keys(WORDS).length} words learned so far. New research adds new words.</p>`+
+  [...new Set(Object.values(WORDS).map(v=>v[1]))].map(src=>`<h3>From ${src}</h3><dl>${Object.entries(WORDS).filter(([,v])=>v[1]===src).map(([w,[d]])=>`<dt>${w}</dt><dd>${d}</dd>`).join("")}</dl>`).join("");
+
+/* overlays */
+function openOv(id,focusSel){const o=$(id);o.classList.add("open");tone(300,820,.16,"sine",.18);(o.querySelector(focusSel||"[data-close]")||o.querySelector("[data-close]")).focus()}
+function closeOv(o){if(!o.classList.contains("open"))return;o.classList.remove("open");tone(700,260,.14,"sine",.15);
+  if(o.id==="vid")setTimeout(()=>{if(!o.classList.contains("open"))$("vscr").innerHTML=""},300)}
+document.querySelectorAll(".ov").forEach(o=>o.addEventListener("click",e=>{if(e.target===o||e.target.matches("[data-close]"))closeOv(o)}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".ov.open").forEach(closeOv)});
+$("ovList").innerHTML=keys.map(k=>`<li><div class="art" style="--c:${G[k].c}">${pix(ICON[k])}</div><div>${kw(k)} ${fmt(G[k].m)} Typical: <b>${G[k].g}</b></div></li>`).join("");
+$("menuBtn").onclick=()=>openOv("ov");
+$("wordsBtn").onclick=()=>openOv("gl");
+
+/* game info in side panel */
+const info=$("info");
+function openInfo(m,ks){const f=m.info;
+  info.innerHTML=fmt(`<div class="stagger">
+    <h2>${m.n}</h2>
+    <div class="in">A [[hybrid]]: ${ks.map(kw).join(" + ")}. Made by <span class="gold">${f.studio}</span>, ${m.y}.<br>${f.plat}</div>
+    <div class="in"><h3>Core loop</h3><div class="loop">${f.loop.map(s=>`<span>${s}</span>`).join("<i>▶</i>")}<i>↺</i></div></div>
+    <div class="in"><h3>Why it works</h3><ul class="why">${f.why.map(([h,t])=>`<li><b>${h}</b>${t}</li>`).join("")}</ul></div>
+    <div class="in"><h3>Awards</h3>${f.awards}</div>
+    <button class="clear" id="infoClose">Close</button>
+  </div>`);
+  info.classList.add("open");app.classList.add("infoOpen");info.setAttribute("aria-hidden","false");tone(300,820,.16,"sine",.18);
+  $("infoClose").onclick=closeInfo;$("infoClose").focus({preventScroll:true})}
+function closeInfo(){if(!info.classList.contains("open"))return;info.classList.remove("open");app.classList.remove("infoOpen");info.setAttribute("aria-hidden","true");tone(700,260,.14,"sine",.15)}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeInfo()});
+function setGame(m,ks){const b=$("gbtns");if(!m){b.classList.remove("on");closeInfo();return}
+  $("gname").textContent="Research on "+m.n;$("vidBtn").textContent=`Watch videos (${m.info.videos.length})`;
+  $("moreBtn").onclick=()=>openInfo(m,ks);$("vidBtn").onclick=()=>openVideos(m);b.classList.add("on")}
+
+/* videos: built-in IDs were checked against YouTube; more can be pasted */
+let curVids=[];
+function ytId(u){const x=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return x?x[1]:(/^[\w-]{11}$/.test(u.trim())?u.trim():null)}
+function playVid(i){const v=curVids[i];$("vscr").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0" title="${v.t}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  $("vlist").querySelectorAll("button[data-i]").forEach(b=>b.classList.toggle("on",+b.dataset.i===i))}
+function renderVids(m){
+  $("vlist").innerHTML=curVids.map((v,i)=>`<li><button data-i="${i}">${v.k}: ${v.t}<small>${v.by}</small></button></li>`).join("")+
+    (m.info.search||[]).map(([lab,q])=>`<li><button data-q="${encodeURIComponent(q)}">Search: ${lab}<small>Opens YouTube in a new tab</small></button></li>`).join("");
+  $("vlist").querySelectorAll("button[data-i]").forEach(b=>b.onclick=()=>playVid(+b.dataset.i));
+  $("vlist").querySelectorAll("button[data-q]").forEach(b=>b.onclick=()=>window.open("https://www.youtube.com/results?search_query="+b.dataset.q,"_blank"))}
+function openVideos(m){const saved=JSON.parse(localStorage.getItem("vids:"+m.n)||"[]");curVids=[...m.info.videos,...saved];
+  $("vidT").textContent=m.n+" videos";$("vmsg").textContent="";renderVids(m);openOv("vid","button[data-i]");playVid(0);
+  $("vaddBtn").onclick=()=>{const id=ytId($("vurl").value);if(!id){$("vmsg").textContent="That is not a YouTube link. Paste a link like youtube.com/watch?v=...";return}
+    const v={id,t:"Added video "+id,by:"Added by you",k:"Yours"};saved.push(v);localStorage.setItem("vids:"+m.n,JSON.stringify(saved));curVids.push(v);
+    $("vurl").value="";$("vmsg").textContent="Added. It is saved in this browser.";renderVids(m);playVid(curVids.length-1)}}
+</script>
+</body>
+</html>
