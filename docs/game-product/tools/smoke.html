@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>index smoke test</title></head>
 <body>
 <pre id="out">running</pre>
@@ -11,6 +11,8 @@ document.getElementById("f").onload=async()=>{
   const w=document.getElementById("f").contentWindow,d=w.document,q=s=>d.querySelector(s),qa=s=>[...d.querySelectorAll(s)];
   try{
     w.eval("muted=true");
+    // headless Chrome does not advance CSS transitions reliably; test end states only
+    const st=d.createElement("style");st.textContent="*{transition:none!important}";d.head.appendChild(st);
     ok(qa(".pile").length===3,"home shows 3 deck piles");
     q('.pile[data-deck="genres"]').click();await wait(500);
     ok(!q("#app").classList.contains("athome"),"genres deck opened");
@@ -47,6 +49,26 @@ document.getElementById("f").onload=async()=>{
     ok(+w.getComputedStyle(q("#vid")).zIndex>+w.getComputedStyle(q("#info")).zIndex,"video above info panel");
     w.dispatchEvent(new w.KeyboardEvent("keydown",{key:"Escape"}));d.dispatchEvent(new w.KeyboardEvent("keydown",{key:"Escape"}));await wait(100);
     ok(!q("#vid").classList.contains("open"),"Escape closes video first");
+    // review fixes
+    q("#backBtn").click();await wait(200);
+    ok(d.activeElement&&d.activeElement.dataset&&d.activeElement.dataset.deck==="games","focus returns to the pile just left");
+    q('.pile[data-deck="genres"]').click();await wait(500);
+    q('#hand [data-k="action"]').click();q('#hand [data-k="rogue"]').click();q("#play").click();
+    await wait(100);q("#backBtn").click();await wait(2500);
+    ok(q("#app").classList.contains("athome"),"still home after back during play");
+    ok(!q("#info").classList.contains("open"),"no late info open after back during play");
+    ok(!q("#table .big"),"no card drawn on home after back during play");
+    q('.pile[data-deck="genres"]').click();await wait(500);
+    q('#hand [data-k="action"]').click();q('#hand [data-k="rogue"]').click();q("#play").click();
+    await wait(100);q("#clear").click();await wait(2500);
+    ok(!q("#info").classList.contains("open")&&!q("#table .big"),"clear during play cancels it");
+    q("#backBtn").click();await wait(200);
+    document.getElementById("f").style.width="700px";await wait(300);
+    q('.pile[data-deck="words"]').click();await wait(2500);
+    const hr=q("#hand").getBoundingClientRect(),cs=qa("#hand .card").map(c=>c.getBoundingClientRect());
+    ok(cs.every(r=>r.left>=hr.left-1&&r.right<=hr.right+1),`18 word cards fit the hand at 700px (hand ${Math.round(hr.left)}..${Math.round(hr.right)}, cards ${Math.round(Math.min(...cs.map(r=>r.left)))}..${Math.round(Math.max(...cs.map(r=>r.right)))})`);
+    ok(w.getComputedStyle(q("#hand")).overflowX==="visible","hand does not clip tooltips at 700px");
+    ok(Math.min(...cs.slice(1).map((r,i)=>r.left-cs[i].left))>=14,"each word card shows at least 14px to tap at 700px");
   }catch(e){out.push("FAIL exception: "+e.message)}
   document.getElementById("out").textContent=out.join("\n")+"\nDONE "+out.filter(l=>l.startsWith("PASS")).length+"/"+out.length;
 };

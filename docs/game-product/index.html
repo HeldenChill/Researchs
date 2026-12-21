@@ -180,10 +180,12 @@
   /* deal into hand */
   .hand .card.deal{animation:deal .42s cubic-bezier(.22,1,.36,1) var(--dd) backwards,bob 3.2s ease-in-out calc(var(--dd) + .5s) infinite}
   @keyframes deal{from{translate:0 320px;rotate:24deg;opacity:0}}
-  .hand.many .card{margin:0 -46px}
+  .main{grid-template-columns:minmax(0,1fr)}
+  .hand{min-width:0}
+  .hand .card{flex-shrink:0}
+  .hand.fit .card,#app.infoOpen .hand.fit .card{margin:0 var(--ov)}
   .hand.many .card:hover,.hand.many .card:focus-visible{z-index:6}
   .wsym{font-size:2rem;font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35)}
-  @media (max-width:1100px){.hand.many{overflow-x:auto;justify-content:flex-start;padding:0 50px}}
 
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   @media (max-width:860px){.ov .vp{grid-template-columns:1fr}}
@@ -358,21 +360,22 @@ function mixFace(key){const m=MIX[key],[ka,kb]=key.split("+"),a=G[ka],b=G[kb];
   return {c:a.c,c2:b.c,sym:"★",art:`${pix(ICON[ka])}<span class="badge">${pix(ICON[kb])}</span>`,name:m.n,tag:"Mix",tagBg:`linear-gradient(90deg,${a.c} 50%,${b.c} 50%)`,
     tip:tipHTML(m.n,`Mixes ${kw(ka)} + ${kw(kb)}, from <span class="gold">${m.y}</span>. ${m.t}`,"Mix","--c:#ffb020;color:#1c1a26")}}
 function revealGame(key){const m=MIX[key];setGame(m.info?m:null,key.split("+"));
-  if(m.info){const t=++revealToken;wait(1100).then(()=>{if(t===revealToken)openInfo(m,key.split("+"))})}}
+  if(m.info){const t=++revealToken,deckAt=curDeck;wait(1100).then(()=>{if(t===revealToken&&curDeck===deckAt)openInfo(m,key.split("+"))})}}
 
 /* home */
-function showHome(){resetTable();curDeck=null;app.classList.add("athome");$("deckTitle").textContent="Game Product";hand.innerHTML="";
+function showHome(){const prev=curDeck;resetTable();curDeck=null;app.classList.add("athome");$("deckTitle").textContent="Game Product";hand.innerHTML="";
   $("home").innerHTML=Object.values(DECKS).map((d,i)=>`<button class="pile" data-deck="${d.id}" style="--c:${d.c};--d:${i*.3}s" aria-label="${d.name} deck, ${d.cards().length} cards">
     <span class="bk"></span><span class="bk"></span>
     <span class="card" style="--c:${d.c}">${faceHTML({sym:d.name.slice(0,2),art:pix(d.icon),name:d.name,tag:d.cards().length+" cards"})}</span>
     <span class="meta"><b>${d.name}</b>${d.progress()}</span></button>`).join("");
   $("home").querySelectorAll(".pile").forEach(p=>p.onclick=()=>{if(busy)return;busy=true;p.classList.add("fly");tone(400,900,.12,"sine",.15);
-    setTimeout(()=>{busy=false;openDeck(p.dataset.deck)},matchMedia("(prefers-reduced-motion:reduce)").matches?0:300)})}
+    setTimeout(()=>{busy=false;openDeck(p.dataset.deck)},matchMedia("(prefers-reduced-motion:reduce)").matches?0:300)});
+  ($("home").querySelector(`[data-deck="${prev}"]`)||$("home").querySelector(".pile")).focus({preventScroll:true})}
 function openDeck(id){const d=DECKS[id];curDeck=id;app.classList.remove("athome");resetTable();
   $("deckTitle").textContent=d.name;$("eqRow").style.display=d.maxPick>1?"":"none";$("live").textContent=d.progress();dealHand(id);$("backBtn").focus({preventScroll:true})}
 
 /* engine */
-function dealHand(id){const d=DECKS[id],ks=d.cards(),n=ks.length,step=Math.min(6,48/Math.max(n,1));
+function dealHand(id){const d=DECKS[id],ks=d.cards(),n=ks.length,step=Math.min(6,24/Math.max(n,1));
   hand.innerHTML="";hand.classList.toggle("many",n>8);
   ks.forEach((k,i)=>{const p=d.face(k),el=document.createElement("div");
     el.className="card deal";el.tabIndex=0;el.setAttribute("role","button");el.setAttribute("aria-pressed","false");el.setAttribute("aria-label",p.name+" card");
@@ -386,8 +389,14 @@ function dealHand(id){const d=DECKS[id],ks=d.cards(),n=ks.length,step=Math.min(6
     el.onclick=e=>{if(e.target.closest(".word"))return;toggle()};
     el.onkeydown=e=>{if(e.target!==el)return;if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}};
     hand.appendChild(el);sfx.deal(Math.min(i,12));
-  })}
-function resetTable(){revealToken++;sel=[];busy=false;play.disabled=true;
+  });fitHand()}
+/* overlap cards just enough to fit the hand width, so nothing scrolls or clips */
+function fitHand(){const cs=hand.children,n=cs.length;if(!n)return;hand.style.removeProperty("--ov");hand.classList.remove("fit");
+  const cw=cs[0].offsetWidth,tilt=cs[0].offsetHeight*Math.sin(Math.min(6*n,24)/2*Math.PI/180),per=(hand.clientWidth-40-2*tilt)/n;
+  if(per<cw-20){hand.style.setProperty("--ov",(-(cw-per)/2)+"px");hand.classList.add("fit")}}
+addEventListener("resize",()=>{if(curDeck)fitHand()});
+app.addEventListener("transitionend",e=>{if(e.target===app&&curDeck)fitHand()});
+function resetTable(){revealToken++;playGen++;sel=[];busy=false;play.disabled=true;
   hand.querySelectorAll(".card").forEach(c=>{c.classList.remove("sel");c.setAttribute("aria-pressed","false")});
   table.innerHTML=curDeck?`<p class="empty">${DECKS[curDeck].hint} Hover a card to read it.</p>`:"";
   updateSide();setGame(null);const v=$("vid");if(v.classList.contains("open"))closeOv(v)}
@@ -396,10 +405,11 @@ function updateSide(){const d=DECKS[curDeck];if(!d)return;
   if(d.id==="genres")["s1","s2"].forEach((id,i)=>{const s=$(id),g=G[sel[i]];if(g){s.textContent=g.n;s.style.background=g.c;s.style.color="#fff"}else{s.textContent="?";s.style.background="";s.style.color=""}});
   const r=$("res");r.className="res";r.textContent="="}
 
+let playGen=0;
 play.onclick=async()=>{const d=DECKS[curDeck];if(busy||!d||!sel.length)return;busy=true;play.disabled=true;revealToken++;closeInfo();
-  const order=d.cards(),ks=[...sel].sort((a,b)=>order.indexOf(a)-order.indexOf(b));
-  for(let i=0;i<ks.length;i++){const c=hand.querySelector(`[data-k="${CSS.escape(ks[i])}"]`);if(c)jolt(c,"fire");if(d.maxPick>1)jolt($(i?"s2":"s1"));sfx.step(i);await wait(380)}
-  await d.play(ks);
+  const gen=++playGen,order=d.cards(),ks=[...sel].sort((a,b)=>order.indexOf(a)-order.indexOf(b));
+  for(let i=0;i<ks.length;i++){const c=hand.querySelector(`[data-k="${CSS.escape(ks[i])}"]`);if(c)jolt(c,"fire");if(d.maxPick>1)jolt($(i?"s2":"s1"));sfx.step(i);await wait(380);if(gen!==playGen)return}
+  await d.play(ks);if(gen!==playGen)return;
   sel=[];hand.querySelectorAll(".card").forEach(c=>{c.classList.remove("sel");c.setAttribute("aria-pressed","false")});busy=false};
 $("clear").onclick=()=>resetTable();
 $("backBtn").onclick=()=>showHome();
