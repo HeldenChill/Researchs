@@ -2,7 +2,15 @@
 
 RESUME HERE for the game product track. Separate from Logical Space theory and Forest_Bloom.
 
-## LATEST: Genre Poker learning game designed, plan ready (2026-12-21, third session)
+## LATEST: Genre Poker built (2026-12-21, fourth session)
+
+**Resume here.** Branch `feat/genre-poker` from main `055e12c` (owner merged research/game-product into main). Plan executed inline, tasks 0 to 5 committed, not pushed or merged. Ledger `.superpowers/sdd/2026-12-21-genre-poker/progress.md` (rulings there).
+- Files: `docs/game-product/data.js` (all data + `FAMILY`), `feel.css` (whole old style block), `feel.js` (tone, sfx, setMuted, jolt, shakeApp, floatText, faceHTML, tipHTML, wait), `poker.js` (global `PK`), `game.html`, `tools/poker.test.mjs`, `tools/game-smoke.html`. Home has a "Play" card (`a.playgame`) to `game.html`.
+- Gates: `node --test docs/game-product/tools/poker.test.mjs` 18/18; check-index OK (now checks data.js, feel.js, poker.js, game.html); research smoke **64/64** (budget 250000); game smoke 16/16 (budget 60000).
+- Runtime PENDING: sound/tilt by hand, "Called it!" pop seen, round 3 rule pill seen, owner play test. Observed: game deals 8 from `file://`; home and game screenshots look right.
+- Open: owner plays one run and says if finding links is fun; tune chips/targets after.
+
+## Earlier: Genre Poker learning game designed, plan ready (2026-12-21, third session)
 
 **Resume here.** Next step: execute `.cursor/plans/implement/2026-12-21-genre-poker.md` inline (superpowers:executing-plans), starting Task 0. Owner has not yet said "start"; ask once, then go.
 

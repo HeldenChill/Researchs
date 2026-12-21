@@ -160,7 +160,11 @@ function showHome(){const prev=curDeck;resetTable();curDeck=null;app.classList.a
   $("home").innerHTML=Object.values(DECKS).map((d,i)=>`<button class="pile" data-deck="${d.id}" style="--c:${d.c};--d:${i*.3}s" aria-label="${d.name} deck, ${d.cards().length} cards">
     <span class="bk"></span><span class="bk"></span>
     <span class="card" style="--c:${d.c}">${faceHTML({sym:d.name.slice(0,2),art:pix(d.icon),name:d.name,tag:d.cards().length+" cards"})}</span>
-    <span class="meta"><b>${d.name}</b>${d.progress()}</span></button>`).join("");
+    <span class="meta"><b>${d.name}</b>${d.progress()}</span></button>`).join("")+
+    `<a class="playgame" href="game.html" style="--c:#ffb020;--d:${Object.keys(DECKS).length*.3}s" aria-label="Play Genre Poker">
+    <span class="bk"></span><span class="bk"></span>
+    <span class="card" style="--c:#ffb020">${faceHTML({sym:"♠",art:pix(ICON.rogue),name:"Genre Poker",tag:"Play"})}</span>
+    <span class="meta"><b>Play</b>Find links between games</span></a>`;
   $("home").querySelectorAll(".pile").forEach(p=>p.onclick=()=>{if(busy)return;busy=true;p.classList.add("fly");tone(400,900,.12,"sine",.15);
     setTimeout(()=>{busy=false;openDeck(p.dataset.deck)},matchMedia("(prefers-reduced-motion:reduce)").matches?0:300)});
   ($("home").querySelector(`[data-deck="${prev}"]`)||$("home").querySelector(".pile")).focus({preventScroll:true})}

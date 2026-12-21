@@ -16,6 +16,7 @@ document.getElementById("f").onload=async()=>{
     // headless Chrome does not advance CSS transitions reliably; test end states only
     const st=d.createElement("style");st.textContent="*{transition:none!important}";d.head.appendChild(st);
     ok(qa(".pile").length===5,"home shows 5 deck piles");
+    ok(q("#home a.playgame")?.getAttribute("href")==="game.html","home has a Play card linking to game.html");
     q('.pile[data-deck="genres"]').click();await wait(500);
     ok(!q("#app").classList.contains("athome"),"genres deck opened");
     ok(qa("#hand .card").length===13&&qa("#groups button").length===2,"genres deck: Core tab of 13 plus More tab");

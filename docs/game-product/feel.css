@@ -190,19 +190,19 @@
   #app.athome .home{display:flex}
   #app.athome .table,#app.athome .hand,#app.athome .actions,#app.athome #deckSide,#app.athome #backBtn{display:none}
   #app:not(.athome) #homeSide{display:none}
-  .pile{--c:#888;position:relative;width:160px;height:224px;padding:0;border:0;background:none;box-shadow:none;cursor:pointer;color:#1c1a26;transition:transform .2s cubic-bezier(.2,1.6,.4,1)}
-  .pile:active{transform:none;box-shadow:none}
-  .pile .bk{position:absolute;inset:0;border-radius:9px;border:4px solid #1c1a26;background:var(--c);box-shadow:6px 8px 0 rgba(10,6,20,.55);transition:transform .25s cubic-bezier(.2,1.6,.4,1)}
-  .pile .bk:nth-child(1){transform:rotate(-7deg) translate(-8px,6px)}
-  .pile .bk:nth-child(2){transform:rotate(5deg) translate(8px,4px)}
-  .pile:hover .bk:nth-child(1),.pile:focus-visible .bk:nth-child(1){transform:rotate(-14deg) translate(-26px,10px)}
-  .pile:hover .bk:nth-child(2),.pile:focus-visible .bk:nth-child(2){transform:rotate(11deg) translate(26px,8px)}
-  .pile .card{position:absolute;inset:0;margin:0;width:auto;height:auto;cursor:pointer;animation-delay:var(--d)}
-  .pile:hover .card,.pile:focus-visible .card{--lift:-16px}
-  .pile:focus-visible{outline:3px solid #fff;outline-offset:10px}
-  .pile .meta{position:absolute;top:calc(100% + 16px);left:50%;translate:-50% 0;width:220px;text-align:center;color:#fff;font-weight:400;font-size:.85rem;text-shadow:0 2px 0 #000}
-  .pile .meta b{display:block;font-size:1.1rem}
-  .pile.fly{animation:fly .3s cubic-bezier(.55,0,1,.45) forwards}
+  :is(.pile,.playgame){--c:#888;position:relative;width:160px;height:224px;padding:0;border:0;background:none;box-shadow:none;cursor:pointer;color:#1c1a26;transition:transform .2s cubic-bezier(.2,1.6,.4,1)}
+  :is(.pile,.playgame):active{transform:none;box-shadow:none}
+  :is(.pile,.playgame) .bk{position:absolute;inset:0;border-radius:9px;border:4px solid #1c1a26;background:var(--c);box-shadow:6px 8px 0 rgba(10,6,20,.55);transition:transform .25s cubic-bezier(.2,1.6,.4,1)}
+  :is(.pile,.playgame) .bk:nth-child(1){transform:rotate(-7deg) translate(-8px,6px)}
+  :is(.pile,.playgame) .bk:nth-child(2){transform:rotate(5deg) translate(8px,4px)}
+  :is(.pile,.playgame):hover .bk:nth-child(1),:is(.pile,.playgame):focus-visible .bk:nth-child(1){transform:rotate(-14deg) translate(-26px,10px)}
+  :is(.pile,.playgame):hover .bk:nth-child(2),:is(.pile,.playgame):focus-visible .bk:nth-child(2){transform:rotate(11deg) translate(26px,8px)}
+  :is(.pile,.playgame) .card{position:absolute;inset:0;margin:0;width:auto;height:auto;cursor:pointer;animation-delay:var(--d)}
+  :is(.pile,.playgame):hover .card,:is(.pile,.playgame):focus-visible .card{--lift:-16px}
+  :is(.pile,.playgame):focus-visible{outline:3px solid #fff;outline-offset:10px}
+  :is(.pile,.playgame) .meta{position:absolute;top:calc(100% + 16px);left:50%;translate:-50% 0;width:220px;text-align:center;color:#fff;font-weight:400;font-size:.85rem;text-shadow:0 2px 0 #000}
+  :is(.pile,.playgame) .meta b{display:block;font-size:1.1rem}
+  :is(.pile,.playgame).fly{animation:fly .3s cubic-bezier(.55,0,1,.45) forwards}
   @keyframes fly{to{transform:translateY(240px) scale(.5) rotate(8deg);opacity:0}}
   /* deal into hand */
   .hand .card.deal{animation:deal .42s cubic-bezier(.22,1,.36,1) var(--dd) backwards,bob 3.2s ease-in-out calc(var(--dd) + .5s) infinite}
