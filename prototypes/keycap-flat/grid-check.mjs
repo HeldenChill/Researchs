@@ -17,37 +17,32 @@ try{
  await p.setViewport({width:1440,height:900});
  await p.goto(new URL('../../docs/explorations/forest-bloom-word-game/keycap-grid.html',import.meta.url).href);
  await snapshot('desktop');
- await p.click('#abilityMode');await p.waitForSelector('#rule0');
+ const camera=()=>p.$$eval('#stage [data-key] .key',nodes=>nodes.map(n=>n.parentNode.getAttribute('transform')));
+ const contour=()=>p.$eval('#tree0',g=>g.innerHTML);
  const count=sel=>p.$$eval('#stage '+sel,nodes=>nodes.length);
- const layers=async(front,top)=>{
-   assert.equal(await count('.frontAbility'),front?15:0);
-   assert.equal(await count('.topAbility'),top?15:0);
- };
- await layers(true,false);
+ await p.click('#hybridMode');await p.waitForSelector('#tree0');
+ const original=await camera(),art=await contour();
+ await p.click('#abilityMode');await p.waitForSelector('#effects');
+ assert.deepEqual(await camera(),original);assert.equal(await contour(),art);
+ assert.ok(await count('.abilityToken')>1);
  await snapshot('abilities');
- await p.click('#fill');
- // Check actual projected clearance from each key to the one below it.
- for(const angle of [43,68]){
-   await p.$eval('#tilt',(e,n)=>{e.value=n;e.dispatchEvent(new Event('input'))},angle);
-   const gap=await p.$$eval('#stage .key',ks=>{
-     const boxes=ks.map(k=>k.getBoundingClientRect()).sort((a,b)=>a.top-b.top);
-     return Math.min(...boxes.slice(6).map((b,i)=>b.top-boxes[i].bottom));
-   });
-   console.log('SA row clearance',angle,gap);
-   assert.ok(gap>0);
- }
- await p.click('#home');assert.equal(await text('degrees'),'48°');
- await p.click('#trials button:nth-child(2)');await layers(false,false);
- await p.keyboard.down('Space');await layers(false,true);
+ await p.click('#fill');await p.click('#trials button:nth-child(2)');
+ assert.equal(await count('.abilityToken'),36);
+ await pause(270);await snapshot('badges');
+ await p.keyboard.down('Space');assert.match(await text('explain'),/Compare/);
+ await p.keyboard.up('Space');assert.match(await text('explain'),/Small badges/);
+ await p.click('#trials button:nth-child(3)');await pause(280);
  await snapshot('top');
- await p.keyboard.up('Space');await layers(false,false);
- await p.click('#reveal');await layers(false,true);
- await p.click('#trials button:nth-child(3)');await layers(true,false);
- await p.click('#reveal');await layers(true,true);
  await p.click('#key9');const first=await text('inspect');
  await p.click('#key14');assert.notEqual(await text('inspect'),first);
- await snapshot('both');
+ await p.click('#replay');await pause(1500);
+ assert.equal(await count('#effects circle'),0);
+ await p.mouse.move(300,340);await p.mouse.down();await p.mouse.move(368,360);await p.mouse.up();await pause(150);
+ const rotated=await camera();assert.notDeepEqual(rotated,original);
  await p.click('#fill');
+ await p.click('#hybridMode');await p.waitForSelector('#effects',{hidden:true});
+ assert.deepEqual(await camera(),rotated);
+ await p.click('#home');
  await p.click('#hybridMode');
  await p.waitForSelector('#hybrid');
  const child=()=>p.$eval('#child',b=>b.getAttribute('aria-label'));
@@ -127,9 +122,9 @@ try{
  await p.setViewport({width:390,height:844,isMobile:true,hasTouch:true});
  await pause(250);
  await snapshot('mobile');
- await p.tap('#abilityMode');await p.waitForSelector('#rule0');
- await p.tap('#trials button:nth-child(3)');await p.tap('#reveal');
- await layers(true,true);
+ await p.tap('#abilityMode');await p.waitForSelector('#effects');
+ await p.tap('#trials button:nth-child(3)');
+ assert.equal(await count('.abilityToken'),26);
  await snapshot('abilities-mobile');
  await p.tap('#hybridMode');await p.waitForSelector('#hybrid');
  // Switching to mobile emulation creates a fresh page.

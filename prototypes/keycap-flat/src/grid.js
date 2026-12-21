@@ -25,7 +25,7 @@ const parents=[1,2],settings={finish:'Raised',layout:'Pair',outline:'Soft'};
 let active=0,plainOutline='Original';
 const edge=()=>lab?settings.outline:plainOutline;
 const samples=new Set([9,14,22,31]);
-const demo=abilityDemo({keys,parents,samples,render,isActive:()=>abilities,placed});
+const demo=abilityDemo({keys,parents,samples,isActive:()=>abilities,placed,reduced,decorated});
 // Two copies of each original on the sparse board and four hybrid samples.
 let serial=0;
 for(const k of keys)k.tree=k.color&&!samples.has(k.i)?(serial++*7)%trees.length:(k.i*3)%trees.length;
@@ -97,7 +97,6 @@ function mode(){
   document.body.classList.toggle('abilityMode',abilities);
   $('abilityPanel').hidden=!abilities;
   $('outlineRow').hidden=$('play').hidden=$('feedback').hidden=abilities;
-  $('gesture').textContent=abilities?'Drag vertically to tilt':'Drag to rotate';
   $('original').hidden=$('faces').hidden=lab||abilities;
   $('lab').hidden=!lab;
   $('plainMode').setAttribute('aria-current',lab||abilities?'false':'page');
@@ -142,11 +141,7 @@ palettes.forEach(([name,...colors],i)=>{
 });
 $('prev').onclick=()=>choose(style-1);
 $('next').onclick=()=>choose(style+1);
-$('home').onclick=()=>{
-  if(abilities)demo.tilt(48);
-  else {yaw=defaultYaw;pitch=defaultPitch}
-  render();
-};
+$('home').onclick=()=>{yaw=defaultYaw;pitch=defaultPitch;render()};
 $('fill').onclick=()=>{pressed($('fill'),full=!full);render()};
 $('faces').onclick=()=>{pressed($('faces'),faces=!faces);render()};
 const waves=$('wave').getAttribute('d');
@@ -156,31 +151,18 @@ $('sound').onclick=()=>{
   if(sound)thock(0);
 };
 
-let projection,rowPitch;
-const position=k=>projection.project(k.x,k.z*rowPitch/100);
+let projection;
+const position=k=>projection.project(k.x,k.z);
 function render(){
   stopChain();
-  // At 43° even a full row of SA caps clears the front wall of the row behind.
-  rowPitch=abilities?140:100;
-  projection=abilities?view(0,demo.angle*Math.PI/180,'Soft',rowPitch):view(yaw,pitch,edge());
-  const v=projection,diag=abilities?1:Math.abs(Math.cos(yaw))+Math.abs(Math.sin(yaw));
-  const scale=Math.min(764/(642*diag),674/((42+6*rowPitch)*diag*v.depth+95*v.up));
+  const decoratedBoard=lab||abilities;
+  projection=view(yaw,pitch,decoratedBoard?settings.outline:plainOutline);
+  const v=projection,diag=Math.abs(Math.cos(yaw))+Math.abs(Math.sin(yaw));
+  const scale=Math.min(764/(642*diag),674/(642*diag*v.depth+95*v.up));
   const cells=keys.map(k=>({...k,p:position(k)})).sort((a,b)=>a.p[1]-b.p[1]);
   let defs='<g id="socket">'+v.socket()+'</g><g id="well">'+v.well+'</g><g id="shadow">'+v.shadow+'</g>';
-  if(abilities){
-    demo.sync();
-    defs+='<g id="capFocus">'+v.capFocus(1)+'</g><g id="switchFocus">'+v.focus+'</g>';
-    const seen=new Set();
-    for(const k of cells){
-      if(!placed(k))continue;
-      const data=demo.info(k);
-      k.ref=samples.has(k.i)?'child'+k.i:'rule'+k.tree;
-      k.label=data.title+' · '+data.action;
-      if(seen.has(k.ref))continue;
-      seen.add(k.ref);
-      defs+='<g id="'+k.ref+'">'+demo.cap(v,data)+'</g>';
-    }
-  }else if(lab){
+  if(abilities)defs+='<g id="capFocus">'+v.capFocus(style)+'</g><g id="switchFocus">'+v.focus+'</g>';
+  if(decoratedBoard){
     trees.forEach((_,i)=>{defs+='<g id="tree'+i+'">'+decorated(v,i)+'</g>'});
     defs+='<g id="hybrid">'+decorated(v,...parents)+'</g>';
   }else palettes[palette].slice(1).forEach((color,i)=>{
@@ -191,13 +173,15 @@ function render(){
     const color=placed(k),at='transform="translate('+k.p.join(' ')+')"';
     floors.push('<g data-key="'+k.i+'" '+at+'><use href="#well"/>'+
       (color?'<use href="#shadow" y="4"/>':'')+'</g>');
-    const ref=!color?'socket':abilities?k.ref:!lab?'cap'+color:samples.has(k.i)?'hybrid':'tree'+k.tree;
-    const label=!color?'Bare switch':abilities?k.label:!lab?shapes[style][0]:samples.has(k.i)?hybridName():caption(k.tree);
+    const ref=!color?'socket':!decoratedBoard?'cap'+color:samples.has(k.i)?'hybrid':'tree'+k.tree;
+    const label=!color?'Bare switch':abilities?demo.label(k):!lab?shapes[style][0]:samples.has(k.i)?hybridName():caption(k.tree);
     pieces.push('<g data-key="'+k.i+'" '+at+'><g class="key" id="key'+k.i+'">'+
       (lab||abilities?'<title>'+label+'</title>':'')+'<use href="#'+ref+'"/></g></g>');
   }
   stage.innerHTML='<defs>'+defs+'</defs><g transform="scale('+scale+')">'+v.board()+floors.join('')+
-    pieces.join('')+'<g id="mark" pointer-events="none">'+(abilities?'<use/>':v.focus)+'</g></g>';
+    pieces.join('')+'<g id="mark" pointer-events="none">'+(abilities?'<use/>':v.focus)+'</g>'+
+    (abilities?'<g id="effects" pointer-events="none"></g>':'')+'</g>';
+  if(abilities)demo.sync(v,style);
   highlight(selected);
 }
 function highlight(i){
@@ -221,7 +205,7 @@ function hit(e){
 }
 stage.addEventListener('pointerdown',e=>{
   if(drag||e.button!==0)return;
-  drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,pitch,angle:demo.angle,i:hit(e)};
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,pitch,i:hit(e)};
   stage.setPointerCapture(e.pointerId);
 });
 stage.addEventListener('pointermove',e=>{
@@ -232,17 +216,13 @@ stage.addEventListener('pointermove',e=>{
   drag.moved=true;
   selected=-1;
   stage.classList.add('dragging');
-  if(abilities)demo.tilt(drag.angle+y*.14);
-  else{
-    yaw=drag.yaw-x*.007;
-    pitch=Math.max(.45,Math.min(1.49,drag.pitch+y*.006));
-  }
+  yaw=drag.yaw-x*.007;
+  pitch=Math.max(.45,Math.min(1.49,drag.pitch+y*.006));
   if(!frame)frame=requestAnimationFrame(()=>{frame=null;render()});
 });
 function activate(i){
   if(!abilities)return chain(i);
   demo.inspect(i);highlight(i);
-  if(!reduced.matches)$('key'+i).animate([{transform:'translateY(0)'},{transform:'translateY(6px)'},{transform:'translateY(0)'}],{duration:180});
   thock(0);
 }
 function release(e){

@@ -54,17 +54,17 @@ function hull(points){
   }
   return half(ordered).concat(half(ordered.reverse()));
 }
-export function view(yaw,pitch,outline='Original',rowPitch=100){
+export function view(yaw,pitch,outline='Original'){
   const s=Math.sin(yaw),c=Math.cos(yaw),up=Math.cos(pitch),depth=Math.sin(pitch);
   const classic=outline==='Original';
   const project=(x,z,h=0)=>[x*c-z*s,(z*c+x*s)*depth-h*up];
-  function ring(h,w,r,slope=0,length=w){
-    const a=w/2,bottom=length/2;
+  function ring(h,w,r,slope=0){
+    const a=w/2;
     if(r<0)return Array.from({length:6},(_,i)=>project(a*Math.cos(i*Math.PI/3),a*Math.sin(i*Math.PI/3),h));
     const pts=[],steps=r?8:0;
     r=Math.min(r,a);
     for(let j=0;j<4;j++){
-      const x=(j===0||j===3?1:-1)*(a-r),z=(j<2?1:-1)*(bottom-r);
+      const x=(j===0||j===3?1:-1)*(a-r),z=(j<2?1:-1)*(a-r);
       for(let i=0;i<=steps;i++){
         const angle=(j+(steps?i/steps:0))*Math.PI/2;
         const b=z+Math.sin(angle)*r;
@@ -117,7 +117,7 @@ export function view(yaw,pitch,outline='Original',rowPitch=100){
       const size=Math.min(w*.86,kind==='dome'?47:56);
       const scale=size/100;
       const transform=[c*scale,s*depth*scale,-s*scale,(c*depth-slope*up)*scale,0,-height*up];
-      out+='<g transform="matrix('+transform.join(' ')+')">'+mark+'</g>';
+      out+='<g class="keyArt" transform="matrix('+transform.join(' ')+')">'+mark+'</g>';
     }else if(kind==='shine'||kind==='milk'||kind==='dome'){
       out+=line([on(-.35,-.19),on(-.32,-.27),on(-.26,-.32),on(-.16,-.34)],white,5);
       out+=line([on(-.05,-.34),on(-.04,-.34)],white,4);
@@ -138,25 +138,24 @@ export function view(yaw,pitch,outline='Original',rowPitch=100){
     return join(base,lid,'#b2aacd','#867b9e',2.2)+path(lid,'#f9f5ff','#a49cba',1.8)+
       path(cross.map(([x,z])=>project(x,z,9)),'#a79ec0','#857ba2',1.6);
   }
-  const extra=6*(rowPitch-100);
   function board(){
-    const tray=h=>ring(h,642,48,0,642+extra);
+    const tray=h=>ring(h,642,48);
     const bottom=tray(-37),middle=tray(-18),upper=tray(0);
     if(!classic){
       const rim=outline==='Ink'?ink:outline==='Soft'?'#8276b3':'none';
       return '<g transform="translate(6 12)">'+path(bottom,'#d5cfea')+'</g>'+
         join(bottom,upper,'#9180cf',rim,6)+join(middle,upper,'#b4a6e9')+
-        path(upper,'#f1edff')+path(ring(0,608,32,0,608+extra),'#d4cded');
+        path(upper,'#f1edff')+path(ring(0,608,32),'#d4cded');
     }
     return '<g transform="translate(6 12)">'+path(bottom,'#d5cfea')+'</g>'+
       join(bottom,middle,'#9684da',ink,5)+join(middle,upper,'#c2b5ff',ink,4.5)+
-      path(upper,'#efeaff',ink,4.5)+path(ring(0,608,32,0,608+extra),'#d4cded','#9287b6',2.5);
+      path(upper,'#efeaff',ink,4.5)+path(ring(0,608,32),'#d4cded','#9287b6',2.5);
   }
   function capFocus(index){
     const contour=hull(shapes[index][2].flatMap(level=>ring(...level)));
     return path(contour,'none','#fffdf6',7)+path(contour,'none',ink,3.6);
   }
-  return {project,cap,socket,board,capFocus,up,depth,well:path(ring(0,94,18,0,rowPitch-6),'#eae6f8'),
+  return {project,cap,socket,board,capFocus,up,depth,well:path(ring(0,94,18),'#eae6f8'),
     shadow:path(ring(0,88,17),'#bcb3d8'),focus:classic?path(ring(0,97,16),'none',ink,4):
       path(ring(0,98,18),'none','#6954cf',3)};
 }

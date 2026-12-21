@@ -1,5 +1,6 @@
 import {trees,decoration} from './marks.js';
-import {ink,view} from './shapes.js';
+import {ink,view,shapes} from './shapes.js';
+import {easeOutBack,easeInOutCubic,easeInQuad,easeOutCubic} from '@motion-canvas/core';
 
 // The verb is deliberately separate from a tree's identity and trigger.
 const verbs={
@@ -26,92 +27,159 @@ const rules={
   Hawthorn:[['gain'],'On activation, gain 5 Vitality per neighboring tree.']
 };
 const descriptions={
-  A:'Abilities stay on the front wall. The top always shows the tree or its parents.',
-  C:'Fronts stay blank. Hold Space or tap below to replace tree symbols with abilities.',
-  AC:'Keep the front marks. Hold Space or tap below to show abilities on top too.'
+  pulse:'Tap a key. The yellow symbol shows its ability. Follow the pulse to see which keys it can reach.',
+  badges:'Small badges show each ability beside its identity. Tap a key for its rule.',
+  map:'Compare abilities across the board. Tap a symbol to see the tree behind it.'
 };
-function sign(ids){
-  const width=ids.length===1?31:54;
-  const paths=ids.map((id,i)=>'<path transform="translate('+((i-(ids.length-1)/2)*24)+' 0)" d="'+verbs[id][1]+
-    '" fill="'+(['breed','wake'].includes(id)?'white':'none')+'" stroke="white" stroke-width="'+(id==='wake'?2:3.8)+'" stroke-linecap="round" stroke-linejoin="round"/>');
-  return '<rect x="'+(-width/2)+'" y="-13" width="'+width+'" height="26" rx="9" fill="'+ink+'"/>'+paths.join('');
+function sign(ids,color=ink,stroke='white'){
+  const width=ids.length===1?30:51;
+  return '<rect x="'+(-width/2)+'" y="-14" width="'+width+'" height="28" rx="12" fill="'+color+'" stroke="'+stroke+'" stroke-width="2.3"/>'+
+    ids.map((id,i)=>'<path transform="translate('+((i-(ids.length-1)/2)*22)+' 0)" d="'+verbs[id][1]+
+      '" fill="'+(['breed','wake'].includes(id)?stroke:'none')+'" stroke="'+stroke+'" stroke-width="'+(id==='wake'?2:3.8)+'" stroke-linecap="round" stroke-linejoin="round"/>').join('');
 }
+const distance=(a,b)=>Math.max(Math.abs(a.i%6-b.i%6),Math.abs(Math.floor(a.i/6)-Math.floor(b.i/6)));
+const group=(x,y,content,cls='')=>'<g class="'+cls+'" transform="translate('+x+' '+y+')">'+content+'</g>';
+const clamp=t=>Math.min(1,Math.max(0,t));
 
-export function abilityDemo({keys,parents,samples,render,isActive,placed}){
+export function abilityDemo({keys,parents,samples,isActive,placed,reduced,decorated}){
   const $=id=>document.getElementById(id);
-  let trial='A',held=false,pinned=false,inspected=14,angle=48;
-  const revealing=()=>trial!=='A'&&(held||pinned);
+  let trial='pulse',held=false,inspected=9,v,style,frame;
+  const mode=()=>held?'map':trial;
   const family=[...samples];
   function info(k){
     const hybrid=samples.has(k.i);
-    // Equal parent symbols, different inherited actions. A visual comparison only.
     const tree=hybrid?parents[family.indexOf(k.i)%2]:k.tree;
     const name=trees[tree][0], [ids,text]=rules[name];
     const title=hybrid?parents.map(i=>trees[i][0]).join(' × '):name;
     const action=ids.map(id=>verbs[id][0]).join(' + ');
-    return {ids,title,text,action:hybrid?name+' rule · '+action:action,
-      mark:hybrid?decoration(...parents,'Raised','Pair'):decoration(tree,undefined,'Raised'),
-      color:trees[hybrid?parents[0]:tree][2]};
+    return {name,ids,title,text,action:hybrid?name+' rule · '+action:action};
   }
-  function cap(v,data){
-    const symbols=sign(data.ids);
-    const scale=data.ids.length===1?2.1:1.47;
-    const top=revealing()?'<g class="topAbility" transform="scale('+scale+')">'+symbols+'</g>':data.mark;
-    const key=v.cap(1,data.color,false,top);
-    if(trial==='C')return key;
-    // Project the engraving into the SA front wall between its two skirt rings.
-    const y=(v.project(0,45,7)[1]+v.project(0,32.5,49)[1])/2;
-    const height=(42*v.up+12.5*v.depth)/26;
-    return key+'<g class="frontAbility" transform="translate(0 '+y+') scale(1 '+Math.min(1,height*.76)+')">'+symbols+'</g>';
+  function reach(source,name){
+    // Static reach examples, using the illustrated parent's tags for hybrids.
+    const others=keys.filter(k=>placed(k)&&k!==source);
+    if(name==='Aspen'){
+      const seen=new Set([source]),queue=[source],links=[];
+      for(const from of queue){
+        for(const k of others){
+          if(seen.has(k)||distance(k,from)!==1)continue;
+          seen.add(k);queue.push(k);
+          links.push({k,from,step:(links.find(l=>l.k===from)?.step??0)+1});
+        }
+      }
+      return links;
+    }
+    return others.filter(k=>{
+      if(distance(k,source)>(name==='Yew'?2:1))return false;
+      const target=info(k).name;
+      if(name==='Rowan')return false; // No snags on the sample board.
+      if(name==='Oak'||name==='Fig')return ['Oak','Birch','Aspen','Linden','Willow','Fig','Alder'].includes(target);
+      if(name==='Linden')return ['Linden','Rowan','Elder'].includes(target);
+      return true;
+    }).map(k=>({k,from:source,step:distance(k,source)}));
   }
-  function inspect(i){
-    inspected=i;
-    const v=view(0,angle*Math.PI/180,'Soft');
-    const k=keys[i],data=info(k),empty=!placed(k);
-    $('inspect').innerHTML='<svg aria-hidden="true" viewBox="-55 -72 110 120">'+(empty?v.socket():cap(v,data))+
+  function summary(name,n){
+    if(name==='Rowan')return 'No deadwood on this board';
+    if(!n)return 'No matching keys in reach';
+    if(name==='Fig'||name==='Linden')return 'Picks 1 of '+n+' eligible '+(n===1?'key':'keys');
+    if(name==='Aspen')return n+' linked '+(n===1?'key':'keys');
+    return n+(n===1?' key':' keys')+' in reach';
+  }
+  function details(source,links){
+    const data=info(source),empty=!placed(source);
+    const preview=view(-.17,.94,'Soft');
+    const art=empty?preview.socket():samples.has(source.i)?decorated(preview,...parents):decorated(preview,source.tree);
+    $('inspect').innerHTML='<svg aria-hidden="true" viewBox="-60 -75 120 120">'+art+
       '</svg><div><h2>'+(empty?'Bare switch':data.title)+'</h2><strong>'+(empty?'Empty cell':data.action)+
-      '</strong><p>'+(empty?'Pick a colored key to inspect its ability.':data.text)+'</p></div>';
+      '</strong><p>'+(empty?'Tap a colored key to inspect its ability.':data.text)+'</p>'+
+      (empty?'':'<span id="reach">'+summary(data.name,links.length)+'</span>')+'</div>';
+    $('replay').disabled=empty;
+    $('replay').lastChild.textContent=trial==='pulse'?'Replay pulse':'Preview pulse';
   }
-  function sync(){
-    for(const b of $('trials').children)b.setAttribute('aria-pressed',String(b.dataset.trial===trial));
-    $('explain').textContent=descriptions[trial];
-    $('reveal').hidden=trial==='A';
-    $('reveal').setAttribute('aria-pressed',String(revealing()));
-    $('revealText').textContent=revealing()?'Show identities':'Show abilities';
-    $('tilt').value=angle;
-    $('degrees').textContent=angle+'°';
-    inspect(inspected);
+  function draw(animate=false){
+    cancelAnimationFrame(frame);
+    if(!isActive())return;
+    const current=mode(),source=keys[inspected],data=info(source);
+    const links=placed(source)?reach(source,data.name):[];
+    const targets=new Set(links.map(l=>l.k));
+    const pulse=current==='pulse',map=current==='map';
+    for(const art of $('stage').querySelectorAll('.keyArt'))art.style.display=map?'none':'';
+    const height=shapes[style][2].at(-1)[0];
+    const center=k=>v.project(k.x,k.z,height);
+    $('effects').innerHTML='';
+    for(const b of $('trials').children)b.setAttribute('aria-pressed',String(b.dataset.trial===current));
+    $('explain').textContent=descriptions[current];
+    details(source,links);
+    let overlay='';
+    for(const k of keys){
+      const key=$('key'+k.i);
+      key.removeAttribute('transform');
+      key.style.filter=pulse&&placed(source)&&k!==source&&!targets.has(k)?'saturate(.45) contrast(.56) brightness(1.33)':'';
+      if(!placed(k))continue;
+      const [x,y]=center(k),ids=info(k).ids;
+      if(pulse&&k!==source&&!targets.has(k))continue;
+      const active=k===source,idsHere=pulse?data.ids:ids;
+      const scale=map?(ids.length===1?1.56:1.15):active?1.05:.86;
+      const badge=active?sign(idsHere,'#ffda56',ink):pulse?sign(idsHere,'#fffdf6',ink):sign(idsHere);
+      const dx=map?0:idsHere.length===1?26:17,dy=map?0:-19;
+      const content='<g id="token'+k.i+'" transform="scale('+scale+')">'+badge+'</g>';
+      overlay+=group(x+dx,y+dy,content,'abilityToken');
+    }
+    $('effects').innerHTML=overlay;
+    if(!animate||reduced.matches||!placed(source))return;
+    if(!pulse){
+      $('token'+source.i).parentNode.animate([{translate:'0 4px'},{translate:'0 -3px'},{translate:'0 0'}],{duration:250});
+      return;
+    }
+    // Motion Canvas easings drive a single, interruptible SVG timeline.
+    // Transfer a spark along each link, then let the receiving key rebound.
+    const start=performance.now();
+    const actions=links.map(({k,from,step})=>{
+      const [x,y]=center(k),[a,b]=center(from);
+      const spark=document.createElementNS('http://www.w3.org/2000/svg','circle');
+      spark.setAttribute('r',6);spark.setAttribute('stroke',ink);spark.setAttribute('stroke-width',2);
+      spark.setAttribute('fill','#ffda56');$('effects').append(spark);
+      return {x,y,a,b,spark,key:$('key'+k.i),token:$('token'+k.i),delay:90+(step-1)*180};
+    });
+    const duration=Math.max(360,...actions.map(l=>l.delay+530));
+    const pressed=$('key'+source.i);
+    function tick(now){
+      const elapsed=now-start;
+      const down=elapsed<95?easeInQuad(elapsed/95):1-easeOutBack(clamp((elapsed-95)/230));
+      pressed.setAttribute('transform','translate(0 '+(down*8)+')');
+      for(const {x,y,a,b,spark,key,token,delay} of actions){
+        const t=clamp((elapsed-delay)/260),u=clamp((elapsed-delay-230)/295);
+        const p=easeInOutCubic(t);
+        spark.style.display=t>0&&t<1?'':'none';
+        spark.setAttribute('cx',a+(x-a)*p);
+        spark.setAttribute('cy',b+(y-b)*p-24*Math.sin(p*Math.PI));
+        token.setAttribute('transform','scale('+(.86*easeOutBack(u))+')');
+        key.setAttribute('transform','translate(0 '+(-10*Math.sin(easeOutCubic(u)*Math.PI))+')');
+      }
+      if(elapsed<duration)frame=requestAnimationFrame(tick);
+      else for(const {spark} of actions)spark.remove();
+    }
+    tick(start);
   }
-  $('legend').innerHTML=Object.keys(verbs).map(id=>'<span><svg aria-hidden="true" viewBox="-16 -14 32 28">'+
+  $('legend').innerHTML=Object.keys(verbs).map(id=>'<span><svg aria-hidden="true" viewBox="-17 -16 34 32">'+
     sign([id])+'</svg>'+verbs[id][0]+'</span>').join('');
-  for(const b of $('trials').children)b.onclick=()=>{
-    trial=b.dataset.trial;
-    held=pinned=false;
-    render();
-  };
-  $('reveal').onclick=()=>{pinned=!pinned;render()};
-  function tilt(value){
-    angle=Math.max(43,Math.min(68,Math.round(value)));
-  }
-  $('tilt').oninput=e=>{tilt(+e.target.value);render()};
-  // Space works immediately after choosing C, even with the trial button focused.
+  for(const b of $('trials').children)b.onclick=()=>{trial=b.dataset.trial;draw(true)};
+  $('replay').onclick=()=>{trial='pulse';draw(true)};
   window.addEventListener('keydown',e=>{
-    if(!isActive()||e.code!=='Space'||trial==='A'||e.altKey||e.ctrlKey||e.metaKey)return;
-    e.preventDefault();
-    e.stopPropagation();
-    if(!held&&!e.repeat){held=true;render()}
+    if(!isActive()||e.code!=='Space'||e.altKey||e.ctrlKey||e.metaKey)return;
+    e.preventDefault();e.stopPropagation();
+    if(!held&&!e.repeat){held=true;draw()}
   },true);
   function release(){
     if(!held)return;
-    held=false;
-    if(isActive())render();
+    held=false;draw();
   }
   window.addEventListener('keyup',e=>{if(e.code==='Space')release()});
   window.addEventListener('blur',release);
   return {
-    sync,tilt,inspect,cap,info,
-    get angle(){return angle},
+    sync(projection,index){v=projection;style=index;draw()},
+    inspect(i){inspected=i;draw(true)},
+    label(k){const d=info(k);return d.title+' · '+d.action},
     get inspected(){return inspected},
-    reset(){held=pinned=false}
+    reset(){held=false;cancelAnimationFrame(frame)}
   };
 }
