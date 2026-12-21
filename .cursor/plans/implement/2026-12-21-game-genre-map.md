@@ -1,5 +1,7 @@
 # Game Genre Map Implementation Plan
 
+> **Superseded 2026-12-21:** the visual page is now the Genres deck in `docs/game-product/index.html` (plan `2026-12-21-game-product-decks.md`). Task 4 `Genre-Map.html` will not be built; card content tasks still apply.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task (project rule: inline, no subagent-driven-development). Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Build a beginner-friendly genre map: 12 genre cards, a hub, a hybrid mix diagram and a visual HTML page.
