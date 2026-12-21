@@ -46,5 +46,21 @@ if (js) {
   }
 }
 
+// MIX is keyed by game id; p names 2 genre keys of G in G order (many games may share a pair)
+if (js) {
+  const grab = name => (js.match(new RegExp(`const ${name}=\\{[\\s\\S]*?\\n\\};`)) || [])[0];
+  const gs = grab("G"), ms = grab("MIX");
+  need(gs && ms, "G or MIX block not found");
+  if (gs && ms) {
+    const { G, MIX } = new Function(gs + ms + "; return {G,MIX};")();
+    const order = Object.keys(G);
+    for (const [id, m] of Object.entries(MIX)) {
+      need(!id.includes("+"), `MIX key ${id} must be a game id, not a pair`);
+      need(Array.isArray(m.p) && m.p.length === 2 && m.p.every(k => k in G) && order.indexOf(m.p[0]) < order.indexOf(m.p[1]),
+        `MIX ${id}: p must be 2 genre keys in G order`);
+    }
+  }
+}
+
 if (fails.length) { console.log("FAIL\n- " + fails.join("\n- ")); process.exit(1); }
 console.log("OK index.html: script parses, 3 decks, home, engine");

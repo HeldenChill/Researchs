@@ -2,6 +2,30 @@
 
 RESUME HERE for the game product track. Separate from Logical Space theory and Forest_Bloom.
 
+## Current state (latest, 2026-12-21 end of day, after the second session)
+
+**State**
+- Branch `research/game-product`, last commit `6ce8ba2`. **All work since is uncommitted**: `docs/game-product/index.html`, `core-words.md`, `fact-check.md`, `play-notes.md`, `tools/check-index.mjs`, `tools/smoke.html`, new `tools/wiki-genre-counts.py`; plans `complete-research`, `multi-game-pairs`, `typical-game-rule` (design) + implement plans. Commit needs owner OK.
+- Page: 5 decks (Genres, Games, Words, Compare, Sub-genres). 19 genres, **200 researched games (19 typical + 181 mixes)**, **142 of 171 genre pairs covered**, 96 words with pixel icons, 14 sub-genres, **604 videos** (oEmbed-checked).
+- Gates: `node docs/game-product/tools/check-index.mjs` OK; smoke **63/63** with `--virtual-time-budget=250000` (40000 now stops early showing "running").
+
+**Owner decisions this session**
+- Word list tiles and word cards get icons (`WICON` word to icon map, 21 new icons, book fallback).
+- Typical-game rule P1 to P6 + tie-break, in `.cursor/plans/design/2026-12-21-game-product-typical-game-rule.md`.
+- Approved swaps: Roguelike = Binding of Isaac: Rebirth, Platformer = Super Mario Bros. Wonder, Sports & racing = EA Sports FC 24, Rhythm = osu!. Old picks kept as mixes (Slay the Spire, Celeste, Mario Kart 8, Beat Saber).
+- Approved: up to 3 games per common pair, then best real fit for empty pairs even if niche; weak fits carry a "Fit note"; pairs with no real game stay empty (29 left; Gal*Gun skipped for sexual content).
+- Approved: fill all video gaps (only The Idolmaster trailer missing).
+- Card fixes: long names clamp to 2 lines (`long`, `xlong`), tag pill one line with ellipsis (`tlong`, max-width 76%), full text in `title`.
+
+**Open**
+1. Outside-source check done (8 consensus, 5 partial, 6 disagree). **Owner decided:** RPG keeps The Witcher 3 (Final Fantasy = J-RPG sub-genre), Adventure = Myst (done; The Walking Dead moved to Adventure + Visual novel), others stay. 201 games, 182 mixes. Smoke 63/63.
+2. Facts (studio, year, platforms) of about 120 games added today are from memory, logged "not searched" in `fact-check.md`.
+3. Info depth uneven: about 20 best-fit games have short loops and one-word studios.
+4. Pairs with 3 or 4 games: last card may hide behind the open info panel (seen on Platformer + Shooter).
+5. Commit and branch finish need owner OK. Play step (`play-notes.md`) not started.
+
+**History of counts** (superseded): 54 mixes, then 58 (Platformer + Shooter), 87 (29 empty pairs), 91 (swaps), 122 (fill to 3), 181 (best fit).
+
 ## Where things are
 
 - Branch `research/game-product` (from main `8a3c343`), 4 commits, **not pushed, not merged**. Owner did not pick the finish option; kept as is.
@@ -78,3 +102,20 @@ RESUME HERE for the game product track. Separate from Logical Space theory and F
 
 - Cause (confirmed by screenshot test): page opened as `file://` sends no Referer; YouTube refuses the embed ("Video player configuration error", 153). Same embed plays from `http://localhost`.
 - Fix: `vidHTML(v, proto)` shows a "Watch on YouTube" link card under `file:`; `docs/game-product/serve.cmd` starts the server on 8771 and opens the page. Check added to `check-index.mjs` (failed first). Smoke 38/38. Uncommitted.
+
+## Many games per genre pair + Rain World, Combolands (2026-12-21, uncommitted)
+
+- Owner: Combolands fits Roguelike + Strategy (shared with Into the Breach); many future games share genres, so code must allow it.
+- `MIX` now keyed by game id with `p:[genreA,genreB]` in G order; helpers `isMix`, `mixesOf(a,b)`, `genresOf`. Pair with 2+ games: `showMany` row of cards, first auto-opens info, click switches (`.cur`). Found count = games.
+- Added Rain World (platform+surv, facts checked online) and Combolands (rogue+strat, facts from `docs/explorations/combolands-logical-space/source`). Videos oEmbed-checked. Words 67 → 71 (ecosystem, emergent, chain reaction, quota); Combolands words under Strategy tab like Into the Breach.
+- check-index checks `p`; smoke 44/44. Design and plan: `.cursor/plans/{design,implement}/2026-12-21-game-product-multi-game-pairs.md`.
+- Added 13th genre Immersive sim (`imsim`, typical game Dishonored, BAFTA Best Game 2013 checked online, 4 oEmbed-checked videos, keyhole icon). Words 74 (immersive sim, systemic, stealth); word tabs 14. Smoke 45/45. Minor: "Immersive sim" tag pill on the big card slightly overlaps the corner symbol.
+
+## Complete research plan executed (2026-12-21, uncommitted)
+
+- Plan `.cursor/plans/implement/2026-12-21-game-product-complete-research.md`, ledger `.superpowers/sdd/2026-12-21-game-product-complete-research/progress.md`.
+- 19 genres (Core 13 / More 6 tabs, picks survive tab switch, play in G order): + Horror (Silent Hill 2), Rhythm (Beat Saber), Party (Among Us), MOBA (League of Legends), Builder (Cities: Skylines), Visual novel (Steins;Gate).
+- 54 mixes (all with info + 2-3 oEmbed-checked videos; FM filled; Prey + 38 more). Games deck tabs: Typical + one per first genre.
+- New decks: Compare (`COMPARE` verb/lose/session/who, table `#cmp`), Sub-genres (`SUB`, 14). Play notes per genre in localStorage, `exportNotes()`, `play-notes.md`.
+- Words 89, 20 word tabs (at the 20 limit). `fact-check.md`: awards searched; platforms/studios of 35 new mixes and older games still "not searched".
+- Gates: check-index OK, smoke 63/63.

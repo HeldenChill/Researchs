@@ -81,3 +81,32 @@ The main Game Product page reads the same list (`WORDS` in `index.html`); keep b
 | Cozy | Calm and low-pressure; no real way to lose. | Stardew Valley. | Stardew Valley |
 | Turn-based | Players act one at a time; time waits for you. | Civilization VI turns. | Civilization VI |
 | 4X | Explore, expand, exploit, exterminate: the classic empire strategy loop. | Civilization VI. | Civilization VI |
+| Ecosystem | Creatures with their own needs that hunt, flee and eat each other, not only you. | Rain World lizards hunting vultures. | Rain World |
+| Emergent | Stories or results nobody scripted, born from simple rules meeting each other. | Rain World chases. | Rain World |
+| Chain reaction | One move triggers another, which triggers more: a cascade from one placement. | Combolands building combos. | Combolands |
+| Quota | A target you must reach by a deadline, rising each round. | Combolands milestone population. | Combolands |
+| Immersive sim | Genre: a systemic world where you solve each problem your own way. | Dishonored. | Immersive sim |
+| Systemic | Built from rules that interact, so tools combine in ways nobody scripted. | Dishonored powers with rats, time and traps. | Dishonored |
+| Stealth | Avoiding being seen: hide, sneak and pick when to strike. | Dishonored ghost runs. | Dishonored |
+| Horror | Genre: make you afraid with a weak hero, dark places and heavy atmosphere. | Silent Hill 2. | Horror |
+| Rhythm | Genre: act on the beat of the music; timing is the whole game. | Beat Saber. | Rhythm |
+| Party | Genre: games for a group, where the fun comes from the people. | Among Us. | Party |
+| MOBA | Multiplayer online battle arena. Genre: two teams of five heroes push lanes to destroy the enemy base. | League of Legends. | MOBA |
+| Builder | Genre: build and run a city or base, and keep its systems flowing. | Cities: Skylines. | Builder |
+| Visual novel | Genre: read a story with pictures and voices; a few choices change it. | Steins;Gate. | Visual novel |
+| Atmosphere | The mood a place gives you through light, sound and pace. | Silent Hill 2 fog and radio static. | Silent Hill 2 |
+| Flow | Being so absorbed that time disappears and actions feel automatic. | Beat Saber on a song you know. | Beat Saber |
+| Social deduction | Finding the liar in a group by talking, watching and voting. | Among Us meetings. | Among Us |
+| Lane | A path on the map where heroes fight and minions march toward towers. | League of Legends top, mid and bottom. | League of Legends |
+| Zoning | Marking land as homes, shops or industry; the game fills it in. | Cities: Skylines zones. | Cities: Skylines |
+| Branching story | A story that splits by your choices into different paths and endings. | Steins;Gate endings. | Steins;Gate |
+| Battle royale | Many players drop in; the play area shrinks until one is left. | PUBG 100-player matches. | PUBG |
+| Co-op | Players work together toward the same goal. | It Takes Two split screen. | It Takes Two |
+| Automation | Building systems that do tasks for you, so you design instead of doing. | Factorio belts and machines. | Factorio |
+| Run and gun | Run forward and shoot at the same time; enemies and bullets fill the screen. | Contra stages. | Contra |
+| Pattern | A fixed set of enemy moves you can learn, then dodge on cue. | Cuphead bosses. | Cuphead |
+| Bullet time | Slow motion you turn on to aim and dodge like in an action film. | Max Payne dives. | Max Payne |
+| Beat 'em up | Walk through a level and punch crowds of enemies, often with friends. | Streets of Rage 4. | Streets of Rage 4 |
+| Level editor | A tool inside the game for players to build and share their own levels. | Super Mario Maker 2. | Super Mario Maker 2 |
+| Loot | Random items enemies drop, with random stats worth chasing. | Diablo II. | Diablo II |
+| Extraction | You bring gear into a match and must escape alive to keep what you found. | Escape from Tarkov raids. | Escape from Tarkov |
