@@ -1,0 +1,493 @@
+{
+ "trace": {
+  "case": "C7-off",
+  "runs": [
+   {
+    "id": "C7-off:s0:place1",
+    "scope": "place1",
+    "vitalityBefore": 0,
+    "vitalityAfter": 0,
+    "before": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "K",
+       "x": 1,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 2,
+       "name": "V",
+       "x": 2,
+       "y": 2,
+       "age": 1,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "Rw",
+       "x": 3,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [
+      {
+       "id": 1,
+       "bornSeason": -1,
+       "name": "Card1"
+      },
+      {
+       "id": 2,
+       "bornSeason": -1,
+       "name": "Card2"
+      },
+      {
+       "id": 3,
+       "bornSeason": -1,
+       "name": "Card3"
+      }
+     ],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "after": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 1,
+     "trees": [
+      {
+       "id": 1,
+       "name": "K",
+       "x": 1,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "Rw",
+       "x": 3,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 4,
+       "name": "Card1",
+       "x": 1,
+       "y": 1,
+       "age": 0,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [
+      {
+       "x": 2,
+       "y": 2,
+       "blight": true,
+       "fromId": 2
+      }
+     ],
+     "store": [
+      {
+       "id": 2,
+       "bornSeason": -1,
+       "name": "Card2"
+      },
+      {
+       "id": 3,
+       "bornSeason": -1,
+       "name": "Card3"
+      }
+     ],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "pendingBirths": [],
+    "fires": [
+     {
+      "id": "C7-off:s0:place1:w1:t1:r0",
+      "wave": 1,
+      "tree": 1,
+      "name": "K",
+      "rule": 0,
+      "trigger": "neighbor planted",
+      "origin": "player",
+      "targets": [
+       {
+        "cell": "2,2",
+        "treeAtRunStart": 2
+       }
+      ],
+      "fizzled": [],
+      "base": 0,
+      "absorbed": 0,
+      "own": 1,
+      "value": 0,
+      "wakers": []
+     },
+     {
+      "id": "C7-off:s0:place1:w2:t3:r0",
+      "wave": 2,
+      "tree": 3,
+      "name": "Rw",
+      "rule": 0,
+      "trigger": "death",
+      "origin": "player",
+      "targets": [
+       {
+        "cell": "2,2",
+        "treeAtRunStart": 2
+       }
+      ],
+      "fizzled": [],
+      "base": 0,
+      "absorbed": 0,
+      "own": 1,
+      "value": 0,
+      "wakers": [
+       "C7-off:s0:place1:w1:t1:r0"
+      ]
+     }
+    ]
+   }
+  ],
+  "events": [
+   {
+    "seq": 0,
+    "scope": "place1",
+    "season": 0,
+    "type": "neighbor planted",
+    "sourceId": 4,
+    "affectedId": 4,
+    "cell": {
+     "x": 1,
+     "y": 1
+    },
+    "origin": "player",
+    "byFire": null
+   },
+   {
+    "seq": 1,
+    "scope": "place1",
+    "season": 0,
+    "type": "death",
+    "sourceId": 2,
+    "affectedId": 1,
+    "cell": {
+     "x": 2,
+     "y": 2
+    },
+    "origin": "player",
+    "byFire": "C7-off:s0:place1:w1:t1:r0"
+   }
+  ],
+  "marks": [
+   {
+    "at": "setup",
+    "state": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "K",
+       "x": 1,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 2,
+       "name": "V",
+       "x": 2,
+       "y": 2,
+       "age": 1,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "Rw",
+       "x": 3,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [
+      {
+       "id": 1,
+       "bornSeason": -1,
+       "name": "Card1"
+      },
+      {
+       "id": 2,
+       "bornSeason": -1,
+       "name": "Card2"
+      },
+      {
+       "id": 3,
+       "bornSeason": -1,
+       "name": "Card3"
+      }
+     ],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    }
+   },
+   {
+    "at": "after placement 1",
+    "state": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 1,
+     "trees": [
+      {
+       "id": 1,
+       "name": "K",
+       "x": 1,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "Rw",
+       "x": 3,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 4,
+       "name": "Card1",
+       "x": 1,
+       "y": 1,
+       "age": 0,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [
+      {
+       "x": 2,
+       "y": 2,
+       "blight": true,
+       "fromId": 2
+      }
+     ],
+     "store": [
+      {
+       "id": 2,
+       "bornSeason": -1,
+       "name": "Card2"
+      },
+      {
+       "id": 3,
+       "bornSeason": -1,
+       "name": "Card3"
+      }
+     ],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "availableSeeds": [
+     2,
+     3
+    ]
+   },
+   {
+    "at": "after placement 2 attempt",
+    "state": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 1,
+     "trees": [
+      {
+       "id": 1,
+       "name": "K",
+       "x": 1,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "Rw",
+       "x": 3,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 4,
+       "name": "Card1",
+       "x": 1,
+       "y": 1,
+       "age": 0,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [
+      {
+       "x": 2,
+       "y": 2,
+       "blight": true,
+       "fromId": 2
+      }
+     ],
+     "store": [
+      {
+       "id": 2,
+       "bornSeason": -1,
+       "name": "Card2"
+      },
+      {
+       "id": 3,
+       "bornSeason": -1,
+       "name": "Card3"
+      }
+     ],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "availableSeeds": [
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ "plays": [
+  {
+   "action": {
+    "do": "play",
+    "from": "store",
+    "id": 1,
+    "x": 1,
+    "y": 1,
+    "pay": []
+   },
+   "result": {
+    "ok": true,
+    "gained": 0,
+    "cost": 0
+   },
+   "before": {
+    "energy": 0,
+    "store": [
+     1,
+     2,
+     3
+    ]
+   },
+   "after": {
+    "energy": 0,
+    "store": [
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "action": {
+    "do": "play",
+    "from": "store",
+    "id": 2,
+    "x": 2,
+    "y": 2,
+    "pay": [
+     3
+    ],
+    "expectOccupiedAtSetup": true
+   },
+   "result": {
+    "ok": false,
+    "reason": "cell taken"
+   },
+   "before": {
+    "energy": 0,
+    "store": [
+     2,
+     3
+    ]
+   },
+   "after": {
+    "energy": 0,
+    "store": [
+     2,
+     3
+    ]
+   }
+  }
+ ]
+}

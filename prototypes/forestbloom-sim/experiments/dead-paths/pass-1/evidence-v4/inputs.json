@@ -1,0 +1,1254 @@
+{
+ "validated": true,
+ "inputs": {
+  "C2-due": {
+   "sha256": "cbf74bd4d17e274c6aaf0109c806d89cf52303fbb3f5d1920ea6df0b63d4cdfd",
+   "setup": {
+    "case": "C2",
+    "seed": 202,
+    "cfg": {
+     "boardSize": 5,
+     "chainMode": "waves",
+     "scoring": "d",
+     "soilModel": "scalar",
+     "seasonMode": "multi",
+     "presetSet": "reaction",
+     "mutationChance": 0
+    },
+    "intervention": [
+     "trees",
+     2,
+     "countdown"
+    ],
+    "store": [],
+    "trees": [
+     {
+      "name": "A",
+      "tags": [
+       "broadleaf"
+      ],
+      "breedAge": 99,
+      "breedCooldown": 3,
+      "lifespan": 10,
+      "countdown": 1,
+      "x": 1,
+      "y": 2,
+      "age": 3,
+      "rule": {
+       "when": {
+        "every": 1
+       },
+       "reach": {
+        "range": 1
+       },
+       "filter": {
+        "tags": [
+         "flowering"
+        ]
+       },
+       "do": [
+        {
+         "verb": "activate"
+        }
+       ]
+      }
+     },
+     {
+      "name": "S",
+      "tags": [
+       "flowering",
+       "conifer"
+      ],
+      "breedAge": 99,
+      "breedCooldown": 3,
+      "lifespan": 10,
+      "countdown": 4,
+      "x": 2,
+      "y": 2,
+      "age": 3,
+      "rule": {
+       "when": {
+        "every": 4
+       },
+       "reach": {
+        "range": 0
+       },
+       "do": [
+        {
+         "verb": "add",
+         "amount": 10
+        }
+       ]
+      }
+     },
+     {
+      "name": "B",
+      "tags": [
+       "flowering"
+      ],
+      "breedAge": 99,
+      "breedCooldown": 3,
+      "lifespan": 10,
+      "countdown": 1,
+      "x": 2,
+      "y": 1,
+      "age": 3,
+      "rule": {
+       "when": {
+        "every": 3
+       },
+       "reach": {
+        "range": 1
+       },
+       "filter": {
+        "tags": [
+         "conifer"
+        ]
+       },
+       "do": [
+        {
+         "verb": "activate"
+        }
+       ]
+      }
+     }
+    ],
+    "schedule": [
+     {
+      "do": "startSeason"
+     },
+     {
+      "do": "endSeason"
+     }
+    ]
+   }
+  },
+  "C2-late": {
+   "sha256": "8381e0990d2164fe3d0f55f3d4728912cd9799360e354da667aa428061800805",
+   "setup": {
+    "case": "C2",
+    "seed": 202,
+    "cfg": {
+     "boardSize": 5,
+     "chainMode": "waves",
+     "scoring": "d",
+     "soilModel": "scalar",
+     "seasonMode": "multi",
+     "presetSet": "reaction",
+     "mutationChance": 0
+    },
+    "intervention": [
+     "trees",
+     2,
+     "countdown"
+    ],
+    "store": [],
+    "trees": [
+     {
+      "name": "A",
+      "tags": [
+       "broadleaf"
+      ],
+      "breedAge": 99,
+      "breedCooldown": 3,
+      "lifespan": 10,
+      "countdown": 1,
+      "x": 1,
+      "y": 2,
+      "age": 3,
+      "rule": {
+       "when": {
+        "every": 1
+       },
+       "reach": {
+        "range": 1
+       },
+       "filter": {
+        "tags": [
+         "flowering"
+        ]
+       },
+       "do": [
+        {
+         "verb": "activate"
+        }
+       ]
+      }
+     },
+     {
+      "name": "S",
+      "tags": [
+       "flowering",
+       "conifer"
+      ],
+      "breedAge": 99,
+      "breedCooldown": 3,
+      "lifespan": 10,
+      "countdown": 4,
+      "x": 2,
+      "y": 2,
+      "age": 3,
+      "rule": {
+       "when": {
+        "every": 4
+       },
+       "reach": {
+        "range": 0
+       },
+       "do": [
+        {
+         "verb": "add",
+         "amount": 10
+        }
+       ]
+      }
+     },
+     {
+      "name": "B",
+      "tags": [
+       "flowering"
+      ],
+      "breedAge": 99,
+      "breedCooldown": 3,
+      "lifespan": 10,
+      "countdown": 3,
+      "x": 2,
+      "y": 1,
+      "age": 3,
+      "rule": {
+       "when": {
+        "every": 3
+       },
+       "reach": {
+        "range": 1
+       },
+       "filter": {
+        "tags": [
+         "conifer"
+        ]
+       },
+       "do": [
+        {
+         "verb": "activate"
+        }
+       ]
+      }
+     }
+    ],
+    "schedule": [
+     {
+      "do": "startSeason"
+     },
+     {
+      "do": "endSeason"
+     }
+    ]
+   }
+  },
+  "C3-on": {
+   "sha256": "127de4d8fd39c1a792c43c7f632cfa761d2973ae3d9b14c24ec0c0f63f75fbe6",
+   "setup": {
+    "case": "C3",
+    "seed": 203,
+    "cfg": {
+     "boardSize": 5,
+     "chainMode": "waves",
+     "scoring": "d",
+     "soilModel": "scalar",
+     "seasonMode": "multi",
+     "presetSet": "reaction",
+     "mutationChance": 0
+    },
+    "intervention": [
+     "trees",
+     1,
+     "rule",
+     "do"
+    ],
+    "store": [
+     {
+      "id": 1,
+      "bornSeason": -1,
+      "genome": {
+       "name": "Card1",
+       "tags": [
+        "broadleaf"
+       ],
+       "breedAge": 99,
+       "breedCooldown": 3,
+       "lifespan": 10,
+       "rules": [
+        {
+         "when": {
+          "always": true
+         },
+         "reach": {
+          "range": 0
+         },
+         "do": [
+          {
+           "verb": "boost",
+           "amount": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "trees": [
+     {
+      "name": "T",
+      "tags": [
+       "broadleaf"
+      ],
+      "breedAge": 99,
+      "breedCooldown": 3,
+      "lifespan": 10,
+      "countdown": 3,
+      "x": 2,
+      "y": 2,
+      "age": 3,
+      "rule": {
+       "when": {
+        "every": 3
+       },
+       "reach": {
+        "range": 0
+       },
+       "do": [
+        {
+         "verb": "add",
+         "amount": 10
+        }
+       ]
+      }
+     },
+     {
+      "name": "Caller",
+      "tags": [
+       "broadleaf"
+      ],
+      "breedAge": 99,
+      "breedCooldown": 3,
+      "lifespan": 10,
+      "x": 2,
+      "y": 1,
+      "age": 3,
+      "rule": {
+       "when": {
+        "on": "neighbor planted"
+       },
+       "reach": {
+        "range": 1
+       },
+       "do": [
+        {
+         "verb": "add",
+         "amount": 0
+        },
+        {
+         "verb": "activate"
+        }
+       ]
+      }
+     }
+    ],
+    "schedule": [
+     {
+      "do": "startSeason"
+     },
+     {
+      "do": "mark",
+      "label": "before placement"
+     },
+     {
+      "do": "play",
+      "from": "store",
+      "id": 1,
+      "x": 1,
+      "y": 1,
+      "pay": []
+     },
+     {
+      "do": "mark",
+      "label": "after placement"
+     },
+     {
+      "do": "endSeason"
+     },
+     {
+      "do": "mark",
+      "label": "after season 0 end"
+     },
+     {
+      "do": "startSeason"
+     },
+     {
+      "do": "endSeason"
+     },
+     {
+      "do": "mark",
+      "label": "after season 1 end"
+     },
+     {
+      "do": "startSeason"
+     },
+     {
+      "do": "endSeason"
+     },
+     {
+      "do": "mark",
+      "label": "after season 2 end"
+     }
+    ]
+   }
+  },
+  "C3-off": {
+   "sha256": "308d0fc08903ef51f2ce5d6d419cd747acc5074c0e14bee166ffb7f717941303",
+   "setup": {
+    "case": "C3",
+    "seed": 203,
+    "cfg": {
+     "boardSize": 5,
+     "chainMode": "waves",
+     "scoring": "d",
+     "soilModel": "scalar",
+     "seasonMode": "multi",
+     "presetSet": "reaction",
+     "mutationChance": 0
+    },
+    "intervention": [
+     "trees",
+     1,
+     "rule",
+     "do"
+    ],
+    "store": [
+     {
+      "id": 1,
+      "bornSeason": -1,
+      "genome": {
+       "name": "Card1",
+       "tags": [
+        "broadleaf"
+       ],
+       "breedAge": 99,
+       "breedCooldown": 3,
+       "lifespan": 10,
+       "rules": [
+        {
+         "when": {
+          "always": true
+         },
+         "reach": {
+          "range": 0
+         },
+         "do": [
+          {
+           "verb": "boost",
+           "amount": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "trees": [
+     {
+      "name": "T",
+      "tags": [
+       "broadleaf"
+      ],
+      "breedAge": 99,
+      "breedCooldown": 3,
+      "lifespan": 10,
+      "countdown": 3,
+      "x": 2,
+      "y": 2,
+      "age": 3,
+      "rule": {
+       "when": {
+        "every": 3
+       },
+       "reach": {
+        "range": 0
+       },
+       "do": [
+        {
+         "verb": "add",
+         "amount": 10
+        }
+       ]
+      }
+     },
+     {
+      "name": "Caller",
+      "tags": [
+       "broadleaf"
+      ],
+      "breedAge": 99,
+      "breedCooldown": 3,
+      "lifespan": 10,
+      "x": 2,
+      "y": 1,
+      "age": 3,
+      "rule": {
+       "when": {
+        "on": "neighbor planted"
+       },
+       "reach": {
+        "range": 1
+       },
+       "do": [
+        {
+         "verb": "add",
+         "amount": 0
+        }
+       ]
+      }
+     }
+    ],
+    "schedule": [
+     {
+      "do": "startSeason"
+     },
+     {
+      "do": "mark",
+      "label": "before placement"
+     },
+     {
+      "do": "play",
+      "from": "store",
+      "id": 1,
+      "x": 1,
+      "y": 1,
+      "pay": []
+     },
+     {
+      "do": "mark",
+      "label": "after placement"
+     },
+     {
+      "do": "endSeason"
+     },
+     {
+      "do": "mark",
+      "label": "after season 0 end"
+     },
+     {
+      "do": "startSeason"
+     },
+     {
+      "do": "endSeason"
+     },
+     {
+      "do": "mark",
+      "label": "after season 1 end"
+     },
+     {
+      "do": "startSeason"
+     },
+     {
+      "do": "endSeason"
+     },
+     {
+      "do": "mark",
+      "label": "after season 2 end"
+     }
+    ]
+   }
+  },
+  "C6-on": {
+   "sha256": "536e8a8d9291944e504a8969177c915db278c0b51684803116fe7aadbda3959b",
+   "setup": {
+    "case": "C6",
+    "seed": 206,
+    "cfg": {
+     "boardSize": 5,
+     "chainMode": "waves",
+     "scoring": "d",
+     "soilModel": "scalar",
+     "seasonMode": "multi",
+     "presetSet": "reaction",
+     "mutationChance": 0
+    },
+    "intervention": [
+     "trees",
+     0,
+     "rule",
+     "do"
+    ],
+    "store": [],
+    "trees": [
+     {
+      "name": "Linden",
+      "tags": [
+       "broadleaf"
+      ],
+      "breedAge": 99,
+      "breedCooldown": 3,
+      "lifespan": 8,
+      "countdown": 1,
+      "x": 1,
+      "y": 2,
+      "age": 3,
+      "rule": {
+       "when": {
+        "every": 1
+       },
+       "reach": {
+        "range": 1
+       },
+       "do": [
+        {
+         "verb": "add",
+         "amount": 5
+        },
+        {
+         "verb": "change",
+         "op": "create child"
+        }
+       ]
+      }
+     },
+     {
+      "name": "M",
+      "tags": [
+       "broadleaf"
+      ],
+      "breedAge": 99,
+      "breedCooldown": 3,
+      "lifespan": 10,
+      "x": 2,
+      "y": 2,
+      "age": 3,
+      "rule": {
+       "when": {
+        "always": true
+       },
+       "reach": {
+        "range": 0
+       },
+       "do": [
+        {
+         "verb": "boost",
+         "amount": 0
+        }
+       ]
+      }
+     }
+    ],
+    "schedule": [
+     {
+      "do": "startSeason"
+     },
+     {
+      "do": "mark",
+      "label": "season 0 start"
+     },
+     {
+      "do": "endSeason"
+     },
+     {
+      "do": "mark",
+      "label": "after season 0 end"
+     },
+     {
+      "do": "startSeason"
+     },
+     {
+      "do": "mark",
+      "label": "season 1 start"
+     },
+     {
+      "do": "endSeason"
+     },
+     {
+      "do": "mark",
+      "label": "after season 1 end"
+     }
+    ]
+   }
+  },
+  "C6-off": {
+   "sha256": "1775e74dd4bbc3be0587bb4cbb48999b8568d1e30012f23cbf6ecafa2d31facd",
+   "setup": {
+    "case": "C6",
+    "seed": 206,
+    "cfg": {
+     "boardSize": 5,
+     "chainMode": "waves",
+     "scoring": "d",
+     "soilModel": "scalar",
+     "seasonMode": "multi",
+     "presetSet": "reaction",
+     "mutationChance": 0
+    },
+    "intervention": [
+     "trees",
+     0,
+     "rule",
+     "do"
+    ],
+    "store": [],
+    "trees": [
+     {
+      "name": "Linden",
+      "tags": [
+       "broadleaf"
+      ],
+      "breedAge": 99,
+      "breedCooldown": 3,
+      "lifespan": 8,
+      "countdown": 1,
+      "x": 1,
+      "y": 2,
+      "age": 3,
+      "rule": {
+       "when": {
+        "every": 1
+       },
+       "reach": {
+        "range": 1
+       },
+       "do": [
+        {
+         "verb": "add",
+         "amount": 5
+        }
+       ]
+      }
+     },
+     {
+      "name": "M",
+      "tags": [
+       "broadleaf"
+      ],
+      "breedAge": 99,
+      "breedCooldown": 3,
+      "lifespan": 10,
+      "x": 2,
+      "y": 2,
+      "age": 3,
+      "rule": {
+       "when": {
+        "always": true
+       },
+       "reach": {
+        "range": 0
+       },
+       "do": [
+        {
+         "verb": "boost",
+         "amount": 0
+        }
+       ]
+      }
+     }
+    ],
+    "schedule": [
+     {
+      "do": "startSeason"
+     },
+     {
+      "do": "mark",
+      "label": "season 0 start"
+     },
+     {
+      "do": "endSeason"
+     },
+     {
+      "do": "mark",
+      "label": "after season 0 end"
+     },
+     {
+      "do": "startSeason"
+     },
+     {
+      "do": "mark",
+      "label": "season 1 start"
+     },
+     {
+      "do": "endSeason"
+     },
+     {
+      "do": "mark",
+      "label": "after season 1 end"
+     }
+    ]
+   }
+  },
+  "C7-on": {
+   "sha256": "7753f4c4e02114273d4f076ef65fbd225b62a88cdaf2dce9cd99dd215bf4f6fd",
+   "setup": {
+    "case": "C7",
+    "seed": 207,
+    "cfg": {
+     "boardSize": 5,
+     "chainMode": "waves",
+     "scoring": "d",
+     "soilModel": "scalar",
+     "seasonMode": "multi",
+     "presetSet": "reaction",
+     "mutationChance": 0
+    },
+    "intervention": [
+     "trees",
+     2,
+     "rule",
+     "do"
+    ],
+    "store": [
+     {
+      "id": 1,
+      "bornSeason": -1,
+      "genome": {
+       "name": "Card1",
+       "tags": [
+        "broadleaf"
+       ],
+       "breedAge": 99,
+       "breedCooldown": 3,
+       "lifespan": 10,
+       "rules": [
+        {
+         "when": {
+          "always": true
+         },
+         "reach": {
+          "range": 0
+         },
+         "do": [
+          {
+           "verb": "boost",
+           "amount": 0
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "id": 2,
+      "bornSeason": -1,
+      "genome": {
+       "name": "Card2",
+       "tags": [
+        "broadleaf"
+       ],
+       "breedAge": 99,
+       "breedCooldown": 3,
+       "lifespan": 10,
+       "rules": [
+        {
+         "when": {
+          "always": true
+         },
+         "reach": {
+          "range": 0
+         },
+         "do": [
+          {
+           "verb": "boost",
+           "amount": 0
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "id": 3,
+      "bornSeason": -1,
+      "genome": {
+       "name": "Card3",
+       "tags": [
+        "broadleaf"
+       ],
+       "breedAge": 99,
+       "breedCooldown": 3,
+       "lifespan": 10,
+       "rules": [
+        {
+         "when": {
+          "always": true
+         },
+         "reach": {
+          "range": 0
+         },
+         "do": [
+          {
+           "verb": "boost",
+           "amount": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "trees": [
+     {
+      "name": "K",
+      "tags": [
+       "broadleaf"
+      ],
+      "breedAge": 99,
+      "breedCooldown": 3,
+      "lifespan": 10,
+      "x": 1,
+      "y": 2,
+      "age": 3,
+      "rule": {
+       "when": {
+        "on": "neighbor planted"
+       },
+       "reach": {
+        "range": 1
+       },
+       "filter": {
+        "tags": [
+         "conifer"
+        ]
+       },
+       "do": [
+        {
+         "verb": "change",
+         "op": "remove"
+        }
+       ]
+      }
+     },
+     {
+      "name": "V",
+      "tags": [
+       "conifer"
+      ],
+      "breedAge": 99,
+      "breedCooldown": 3,
+      "lifespan": 10,
+      "x": 2,
+      "y": 2,
+      "age": 1,
+      "rule": {
+       "when": {
+        "always": true
+       },
+       "reach": {
+        "range": 0
+       },
+       "do": [
+        {
+         "verb": "boost",
+         "amount": 0
+        }
+       ]
+      }
+     },
+     {
+      "name": "Rw",
+      "tags": [
+       "flowering"
+      ],
+      "breedAge": 99,
+      "breedCooldown": 3,
+      "lifespan": 10,
+      "x": 3,
+      "y": 2,
+      "age": 3,
+      "rule": {
+       "when": {
+        "on": "death"
+       },
+       "reach": {
+        "range": 1
+       },
+       "filter": {
+        "tags": [
+         "deadwood"
+        ]
+       },
+       "do": [
+        {
+         "verb": "add",
+         "amount": 0
+        },
+        {
+         "verb": "change",
+         "op": "remove"
+        }
+       ]
+      }
+     }
+    ],
+    "schedule": [
+     {
+      "do": "startSeason"
+     },
+     {
+      "do": "play",
+      "from": "store",
+      "id": 1,
+      "x": 1,
+      "y": 1,
+      "pay": []
+     },
+     {
+      "do": "mark",
+      "label": "after placement 1"
+     },
+     {
+      "do": "play",
+      "from": "store",
+      "id": 2,
+      "x": 2,
+      "y": 2,
+      "pay": [
+       3
+      ],
+      "expectOccupiedAtSetup": true
+     },
+     {
+      "do": "mark",
+      "label": "after placement 2 attempt"
+     }
+    ]
+   }
+  },
+  "C7-off": {
+   "sha256": "ebc5f0788e089540cb7882426fa79c638fb4688034d0b3d5100a6a68b84656c4",
+   "setup": {
+    "case": "C7",
+    "seed": 207,
+    "cfg": {
+     "boardSize": 5,
+     "chainMode": "waves",
+     "scoring": "d",
+     "soilModel": "scalar",
+     "seasonMode": "multi",
+     "presetSet": "reaction",
+     "mutationChance": 0
+    },
+    "intervention": [
+     "trees",
+     2,
+     "rule",
+     "do"
+    ],
+    "store": [
+     {
+      "id": 1,
+      "bornSeason": -1,
+      "genome": {
+       "name": "Card1",
+       "tags": [
+        "broadleaf"
+       ],
+       "breedAge": 99,
+       "breedCooldown": 3,
+       "lifespan": 10,
+       "rules": [
+        {
+         "when": {
+          "always": true
+         },
+         "reach": {
+          "range": 0
+         },
+         "do": [
+          {
+           "verb": "boost",
+           "amount": 0
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "id": 2,
+      "bornSeason": -1,
+      "genome": {
+       "name": "Card2",
+       "tags": [
+        "broadleaf"
+       ],
+       "breedAge": 99,
+       "breedCooldown": 3,
+       "lifespan": 10,
+       "rules": [
+        {
+         "when": {
+          "always": true
+         },
+         "reach": {
+          "range": 0
+         },
+         "do": [
+          {
+           "verb": "boost",
+           "amount": 0
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "id": 3,
+      "bornSeason": -1,
+      "genome": {
+       "name": "Card3",
+       "tags": [
+        "broadleaf"
+       ],
+       "breedAge": 99,
+       "breedCooldown": 3,
+       "lifespan": 10,
+       "rules": [
+        {
+         "when": {
+          "always": true
+         },
+         "reach": {
+          "range": 0
+         },
+         "do": [
+          {
+           "verb": "boost",
+           "amount": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "trees": [
+     {
+      "name": "K",
+      "tags": [
+       "broadleaf"
+      ],
+      "breedAge": 99,
+      "breedCooldown": 3,
+      "lifespan": 10,
+      "x": 1,
+      "y": 2,
+      "age": 3,
+      "rule": {
+       "when": {
+        "on": "neighbor planted"
+       },
+       "reach": {
+        "range": 1
+       },
+       "filter": {
+        "tags": [
+         "conifer"
+        ]
+       },
+       "do": [
+        {
+         "verb": "change",
+         "op": "remove"
+        }
+       ]
+      }
+     },
+     {
+      "name": "V",
+      "tags": [
+       "conifer"
+      ],
+      "breedAge": 99,
+      "breedCooldown": 3,
+      "lifespan": 10,
+      "x": 2,
+      "y": 2,
+      "age": 1,
+      "rule": {
+       "when": {
+        "always": true
+       },
+       "reach": {
+        "range": 0
+       },
+       "do": [
+        {
+         "verb": "boost",
+         "amount": 0
+        }
+       ]
+      }
+     },
+     {
+      "name": "Rw",
+      "tags": [
+       "flowering"
+      ],
+      "breedAge": 99,
+      "breedCooldown": 3,
+      "lifespan": 10,
+      "x": 3,
+      "y": 2,
+      "age": 3,
+      "rule": {
+       "when": {
+        "on": "death"
+       },
+       "reach": {
+        "range": 1
+       },
+       "filter": {
+        "tags": [
+         "deadwood"
+        ]
+       },
+       "do": [
+        {
+         "verb": "add",
+         "amount": 0
+        }
+       ]
+      }
+     }
+    ],
+    "schedule": [
+     {
+      "do": "startSeason"
+     },
+     {
+      "do": "play",
+      "from": "store",
+      "id": 1,
+      "x": 1,
+      "y": 1,
+      "pay": []
+     },
+     {
+      "do": "mark",
+      "label": "after placement 1"
+     },
+     {
+      "do": "play",
+      "from": "store",
+      "id": 2,
+      "x": 2,
+      "y": 2,
+      "pay": [
+       3
+      ],
+      "expectOccupiedAtSetup": true
+     },
+     {
+      "do": "mark",
+      "label": "after placement 2 attempt"
+     }
+    ]
+   }
+  }
+ }
+}

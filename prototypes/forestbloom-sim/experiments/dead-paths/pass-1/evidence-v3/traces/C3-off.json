@@ -1,0 +1,1210 @@
+{
+ "setup": "multi mode; placement through placeStep (the engine step play() runs; first placement costs 0) at (1,1); Caller (2,1) hears planted; T (2,2) every 3, countdown 3",
+ "prediction": "no placement fire; countdown 3, 2, 1, natural fire at season 2 end",
+ "trace": {
+  "case": "C3",
+  "runs": [
+   {
+    "id": "C3:s0:place1",
+    "scope": "place1",
+    "vitalityBefore": 0,
+    "vitalityAfter": 0,
+    "before": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "T",
+       "x": 2,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        3
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Caller",
+       "x": 2,
+       "y": 1,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "after": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "T",
+       "x": 2,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        3
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Caller",
+       "x": 2,
+       "y": 1,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "P",
+       "x": 1,
+       "y": 1,
+       "age": 0,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "fires": []
+   },
+   {
+    "id": "C3:s0:end",
+    "scope": "end",
+    "vitalityBefore": 0,
+    "vitalityAfter": 0,
+    "before": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "T",
+       "x": 2,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        3
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Caller",
+       "x": 2,
+       "y": 1,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "P",
+       "x": 1,
+       "y": 1,
+       "age": 0,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "after": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "T",
+       "x": 2,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        2
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Caller",
+       "x": 2,
+       "y": 1,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "P",
+       "x": 1,
+       "y": 1,
+       "age": 0,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "fires": []
+   },
+   {
+    "id": "C3:s0:end#2",
+    "scope": "end#2",
+    "vitalityBefore": 0,
+    "vitalityAfter": 0,
+    "before": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "T",
+       "x": 2,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        2
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Caller",
+       "x": 2,
+       "y": 1,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "P",
+       "x": 1,
+       "y": 1,
+       "age": 0,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "after": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "T",
+       "x": 2,
+       "y": 2,
+       "age": 4,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        2
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Caller",
+       "x": 2,
+       "y": 1,
+       "age": 4,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "P",
+       "x": 1,
+       "y": 1,
+       "age": 1,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "fires": []
+   },
+   {
+    "id": "C3:s1:end",
+    "scope": "end",
+    "vitalityBefore": 0,
+    "vitalityAfter": 0,
+    "before": {
+     "season": 1,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "T",
+       "x": 2,
+       "y": 2,
+       "age": 4,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        2
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Caller",
+       "x": 2,
+       "y": 1,
+       "age": 4,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "P",
+       "x": 1,
+       "y": 1,
+       "age": 1,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "after": {
+     "season": 1,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "T",
+       "x": 2,
+       "y": 2,
+       "age": 4,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Caller",
+       "x": 2,
+       "y": 1,
+       "age": 4,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "P",
+       "x": 1,
+       "y": 1,
+       "age": 1,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "fires": []
+   },
+   {
+    "id": "C3:s1:end#2",
+    "scope": "end#2",
+    "vitalityBefore": 0,
+    "vitalityAfter": 0,
+    "before": {
+     "season": 1,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "T",
+       "x": 2,
+       "y": 2,
+       "age": 4,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Caller",
+       "x": 2,
+       "y": 1,
+       "age": 4,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "P",
+       "x": 1,
+       "y": 1,
+       "age": 1,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "after": {
+     "season": 1,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "T",
+       "x": 2,
+       "y": 2,
+       "age": 5,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Caller",
+       "x": 2,
+       "y": 1,
+       "age": 5,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "P",
+       "x": 1,
+       "y": 1,
+       "age": 2,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "fires": []
+   },
+   {
+    "id": "C3:s2:end",
+    "scope": "end",
+    "vitalityBefore": 0,
+    "vitalityAfter": 10,
+    "before": {
+     "season": 2,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "T",
+       "x": 2,
+       "y": 2,
+       "age": 5,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Caller",
+       "x": 2,
+       "y": 1,
+       "age": 5,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "P",
+       "x": 1,
+       "y": 1,
+       "age": 2,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "after": {
+     "season": 2,
+     "vitality": 10,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "T",
+       "x": 2,
+       "y": 2,
+       "age": 5,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        3
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Caller",
+       "x": 2,
+       "y": 1,
+       "age": 5,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "P",
+       "x": 1,
+       "y": 1,
+       "age": 2,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "fires": [
+     {
+      "id": "C3:s2:end:w1:t1:r0",
+      "wave": 1,
+      "tree": 1,
+      "name": "T",
+      "rule": 0,
+      "trigger": "timer",
+      "origin": "auto",
+      "targets": [
+       {
+        "cell": "2,2",
+        "treeAtRunStart": 1
+       }
+      ],
+      "fizzled": [],
+      "base": 10,
+      "absorbed": 0,
+      "own": 1,
+      "value": 10,
+      "wakers": []
+     }
+    ]
+   },
+   {
+    "id": "C3:s2:end#2",
+    "scope": "end#2",
+    "vitalityBefore": 10,
+    "vitalityAfter": 10,
+    "before": {
+     "season": 2,
+     "vitality": 10,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "T",
+       "x": 2,
+       "y": 2,
+       "age": 5,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        3
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Caller",
+       "x": 2,
+       "y": 1,
+       "age": 5,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "P",
+       "x": 1,
+       "y": 1,
+       "age": 2,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "after": {
+     "season": 2,
+     "vitality": 10,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "T",
+       "x": 2,
+       "y": 2,
+       "age": 6,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        3
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Caller",
+       "x": 2,
+       "y": 1,
+       "age": 6,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "P",
+       "x": 1,
+       "y": 1,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "fires": []
+   }
+  ],
+  "events": [
+   {
+    "seq": 0,
+    "scope": "place1",
+    "type": "neighbor planted",
+    "sourceId": 3,
+    "affectedId": 3,
+    "cell": {
+     "x": 1,
+     "y": 1
+    },
+    "origin": "player",
+    "byFire": null
+   }
+  ],
+  "marks": [
+   {
+    "at": "before placement",
+    "state": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "T",
+       "x": 2,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        3
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Caller",
+       "x": 2,
+       "y": 1,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    }
+   },
+   {
+    "at": "place1",
+    "state": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "T",
+       "x": 2,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        3
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Caller",
+       "x": 2,
+       "y": 1,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    }
+   },
+   {
+    "at": "after placement",
+    "state": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "T",
+       "x": 2,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        3
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Caller",
+       "x": 2,
+       "y": 1,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "P",
+       "x": 1,
+       "y": 1,
+       "age": 0,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    }
+   },
+   {
+    "at": "end",
+    "state": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "T",
+       "x": 2,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        3
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Caller",
+       "x": 2,
+       "y": 1,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "P",
+       "x": 1,
+       "y": 1,
+       "age": 0,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    }
+   },
+   {
+    "at": "after season 0 end",
+    "state": {
+     "season": 1,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "T",
+       "x": 2,
+       "y": 2,
+       "age": 4,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        2
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Caller",
+       "x": 2,
+       "y": 1,
+       "age": 4,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "P",
+       "x": 1,
+       "y": 1,
+       "age": 1,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    }
+   },
+   {
+    "at": "end",
+    "state": {
+     "season": 1,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "T",
+       "x": 2,
+       "y": 2,
+       "age": 4,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        2
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Caller",
+       "x": 2,
+       "y": 1,
+       "age": 4,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "P",
+       "x": 1,
+       "y": 1,
+       "age": 1,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    }
+   },
+   {
+    "at": "after season 1 end",
+    "state": {
+     "season": 2,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "T",
+       "x": 2,
+       "y": 2,
+       "age": 5,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Caller",
+       "x": 2,
+       "y": 1,
+       "age": 5,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "P",
+       "x": 1,
+       "y": 1,
+       "age": 2,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    }
+   },
+   {
+    "at": "end",
+    "state": {
+     "season": 2,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "T",
+       "x": 2,
+       "y": 2,
+       "age": 5,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Caller",
+       "x": 2,
+       "y": 1,
+       "age": 5,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "P",
+       "x": 1,
+       "y": 1,
+       "age": 2,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    }
+   },
+   {
+    "at": "after season 2 end",
+    "state": {
+     "season": 3,
+     "vitality": 10,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "T",
+       "x": 2,
+       "y": 2,
+       "age": 6,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        3
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Caller",
+       "x": 2,
+       "y": 1,
+       "age": 6,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "P",
+       "x": 1,
+       "y": 1,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    }
+   }
+  ]
+ },
+ "observed": {
+  "countdowns": [
+   {
+    "at": "before placement",
+    "season": 0,
+    "countdown": 3,
+    "vitality": 0
+   },
+   {
+    "at": "after placement",
+    "season": 0,
+    "countdown": 3,
+    "vitality": 0
+   },
+   {
+    "at": "after season 0 end",
+    "season": 1,
+    "countdown": 2,
+    "vitality": 0
+   },
+   {
+    "at": "after season 1 end",
+    "season": 2,
+    "countdown": 1,
+    "vitality": 0
+   },
+   {
+    "at": "after season 2 end",
+    "season": 3,
+    "countdown": 3,
+    "vitality": 10
+   }
+  ],
+  "tFires": [
+   {
+    "season": 2,
+    "event": "timer",
+    "origin": "auto"
+   }
+  ]
+ }
+}

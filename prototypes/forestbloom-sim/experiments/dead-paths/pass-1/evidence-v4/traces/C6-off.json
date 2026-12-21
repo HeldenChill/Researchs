@@ -1,0 +1,561 @@
+{
+ "trace": {
+  "case": "C6-off",
+  "runs": [
+   {
+    "id": "C6-off:s0:end",
+    "scope": "end",
+    "vitalityBefore": 0,
+    "vitalityAfter": 5,
+    "before": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Linden",
+       "x": 1,
+       "y": 2,
+       "age": 3,
+       "lifespan": 8,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      },
+      {
+       "id": 2,
+       "name": "M",
+       "x": 2,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "after": {
+     "season": 0,
+     "vitality": 5,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Linden",
+       "x": 1,
+       "y": 2,
+       "age": 3,
+       "lifespan": 8,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      },
+      {
+       "id": 2,
+       "name": "M",
+       "x": 2,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "pendingBirths": [],
+    "fires": [
+     {
+      "id": "C6-off:s0:end:w1:t1:r0",
+      "wave": 1,
+      "tree": 1,
+      "name": "Linden",
+      "rule": 0,
+      "trigger": "timer",
+      "origin": "auto",
+      "targets": [
+       {
+        "cell": "2,2",
+        "treeAtRunStart": 2
+       }
+      ],
+      "fizzled": [],
+      "base": 5,
+      "absorbed": 0,
+      "own": 1,
+      "value": 5,
+      "wakers": []
+     }
+    ]
+   },
+   {
+    "id": "C6-off:s0:end#2",
+    "scope": "end#2",
+    "vitalityBefore": 5,
+    "vitalityAfter": 5,
+    "before": {
+     "season": 0,
+     "vitality": 5,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Linden",
+       "x": 1,
+       "y": 2,
+       "age": 3,
+       "lifespan": 8,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      },
+      {
+       "id": 2,
+       "name": "M",
+       "x": 2,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "after": {
+     "season": 0,
+     "vitality": 5,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Linden",
+       "x": 1,
+       "y": 2,
+       "age": 4,
+       "lifespan": 8,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      },
+      {
+       "id": 2,
+       "name": "M",
+       "x": 2,
+       "y": 2,
+       "age": 4,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "pendingBirths": [],
+    "fires": []
+   },
+   {
+    "id": "C6-off:s1:end",
+    "scope": "end",
+    "vitalityBefore": 5,
+    "vitalityAfter": 10,
+    "before": {
+     "season": 1,
+     "vitality": 5,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Linden",
+       "x": 1,
+       "y": 2,
+       "age": 4,
+       "lifespan": 8,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      },
+      {
+       "id": 2,
+       "name": "M",
+       "x": 2,
+       "y": 2,
+       "age": 4,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "after": {
+     "season": 1,
+     "vitality": 10,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Linden",
+       "x": 1,
+       "y": 2,
+       "age": 4,
+       "lifespan": 8,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      },
+      {
+       "id": 2,
+       "name": "M",
+       "x": 2,
+       "y": 2,
+       "age": 4,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "pendingBirths": [],
+    "fires": [
+     {
+      "id": "C6-off:s1:end:w1:t1:r0",
+      "wave": 1,
+      "tree": 1,
+      "name": "Linden",
+      "rule": 0,
+      "trigger": "timer",
+      "origin": "auto",
+      "targets": [
+       {
+        "cell": "2,2",
+        "treeAtRunStart": 2
+       }
+      ],
+      "fizzled": [],
+      "base": 5,
+      "absorbed": 0,
+      "own": 1,
+      "value": 5,
+      "wakers": []
+     }
+    ]
+   },
+   {
+    "id": "C6-off:s1:end#2",
+    "scope": "end#2",
+    "vitalityBefore": 10,
+    "vitalityAfter": 10,
+    "before": {
+     "season": 1,
+     "vitality": 10,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Linden",
+       "x": 1,
+       "y": 2,
+       "age": 4,
+       "lifespan": 8,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      },
+      {
+       "id": 2,
+       "name": "M",
+       "x": 2,
+       "y": 2,
+       "age": 4,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "after": {
+     "season": 1,
+     "vitality": 10,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Linden",
+       "x": 1,
+       "y": 2,
+       "age": 5,
+       "lifespan": 8,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      },
+      {
+       "id": 2,
+       "name": "M",
+       "x": 2,
+       "y": 2,
+       "age": 5,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "pendingBirths": [],
+    "fires": []
+   }
+  ],
+  "events": [],
+  "marks": [
+   {
+    "at": "setup",
+    "state": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Linden",
+       "x": 1,
+       "y": 2,
+       "age": 3,
+       "lifespan": 8,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      },
+      {
+       "id": 2,
+       "name": "M",
+       "x": 2,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    }
+   },
+   {
+    "at": "season 0 start",
+    "state": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Linden",
+       "x": 1,
+       "y": 2,
+       "age": 3,
+       "lifespan": 8,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      },
+      {
+       "id": 2,
+       "name": "M",
+       "x": 2,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "availableSeeds": []
+   },
+   {
+    "at": "after season 0 end",
+    "state": {
+     "season": 1,
+     "vitality": 5,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Linden",
+       "x": 1,
+       "y": 2,
+       "age": 4,
+       "lifespan": 8,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      },
+      {
+       "id": 2,
+       "name": "M",
+       "x": 2,
+       "y": 2,
+       "age": 4,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "availableSeeds": []
+   },
+   {
+    "at": "season 1 start",
+    "state": {
+     "season": 1,
+     "vitality": 5,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Linden",
+       "x": 1,
+       "y": 2,
+       "age": 4,
+       "lifespan": 8,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      },
+      {
+       "id": 2,
+       "name": "M",
+       "x": 2,
+       "y": 2,
+       "age": 4,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "availableSeeds": []
+   },
+   {
+    "at": "after season 1 end",
+    "state": {
+     "season": 2,
+     "vitality": 10,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Linden",
+       "x": 1,
+       "y": 2,
+       "age": 5,
+       "lifespan": 8,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      },
+      {
+       "id": 2,
+       "name": "M",
+       "x": 2,
+       "y": 2,
+       "age": 5,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "availableSeeds": []
+   }
+  ]
+ },
+ "plays": []
+}

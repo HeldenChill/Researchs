@@ -1,0 +1,101 @@
+{
+ "note": "observed return graph: each fire -> each actual in-run waker, with its equal share",
+ "edges": [
+  {
+   "case": "C1-square",
+   "from": "C1:s0:end:w2:t2:r0",
+   "to": "C1:s0:end:w1:t1:r0",
+   "share": 15
+  },
+  {
+   "case": "C1-cross",
+   "from": "C1:s0:end:w2:t2:r0",
+   "to": "C1:s0:end:w1:t1:r0",
+   "share": 10
+  },
+  {
+   "case": "C2-due",
+   "from": "C2:s0:end:w2:t2:r0",
+   "to": "C2:s0:end:w1:t1:r0",
+   "share": 10
+  },
+  {
+   "case": "C2-due",
+   "from": "C2:s0:end:w2:t2:r0",
+   "to": "C2:s0:end:w1:t3:r0",
+   "share": 10
+  },
+  {
+   "case": "C2-late",
+   "from": "C2:s0:end:w2:t2:r0",
+   "to": "C2:s0:end:w1:t1:r0",
+   "share": 10
+  },
+  {
+   "case": "C2-late",
+   "from": "C2:s0:end:w2:t2:r0",
+   "to": "C2:s0:end:w1:t3:r0",
+   "share": 10
+  },
+  {
+   "case": "C4-on",
+   "from": "C4:s0:end:w2:t2:r0",
+   "to": "C4:s0:end:w1:t1:r0",
+   "share": 15
+  },
+  {
+   "case": "C4-on",
+   "from": "C4:s0:end:w3:t3:r0",
+   "to": "C4:s0:end:w2:t2:r0",
+   "share": 10
+  },
+  {
+   "case": "C4-off",
+   "from": "C4:s0:end:w2:t2:r0",
+   "to": "C4:s0:end:w1:t1:r0",
+   "share": 10
+  },
+  {
+   "case": "C4-off",
+   "from": "C4:s0:end:w3:t3:r0",
+   "to": "C4:s0:end:w2:t2:r0",
+   "share": 10
+  },
+  {
+   "case": "R1",
+   "from": "C2:s0:end:w2:t2:r0",
+   "to": "C2:s0:end:w1:t1:r0",
+   "share": 10
+  },
+  {
+   "case": "R1",
+   "from": "C2:s0:end:w2:t2:r0",
+   "to": "C2:s0:end:w1:t3:r0",
+   "share": 10
+  },
+  {
+   "case": "R2",
+   "from": "C2:s0:end:w2:t2:r0",
+   "to": "C2:s0:end:w1:t1:r0",
+   "share": 10
+  },
+  {
+   "case": "R2",
+   "from": "C2:s0:end:w2:t2:r0",
+   "to": "C2:s0:end:w1:t3:r0",
+   "share": 10
+  },
+  {
+   "case": "R3",
+   "from": "C4:s0:end:w2:t2:r0",
+   "to": "C4:s0:end:w1:t1:r0",
+   "share": 15
+  },
+  {
+   "case": "R3",
+   "from": "C4:s0:end:w3:t3:r0",
+   "to": "C4:s0:end:w2:t2:r0",
+   "share": 10
+  }
+ ]
+}

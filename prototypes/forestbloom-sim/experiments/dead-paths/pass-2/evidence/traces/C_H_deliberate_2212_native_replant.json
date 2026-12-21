@@ -1,0 +1,638 @@
+{
+ "key": "C:H:deliberate:2212:native:replant",
+ "siteDiff6": -697.5,
+ "decision": {
+  "route": "A",
+  "stage": 7,
+  "ambiguous": false,
+  "figCard": {
+   "from": "hand",
+   "index": 2,
+   "name": "Strangler Fig"
+  },
+  "ambiguousSites": 0,
+  "fig": {
+   "x": 4,
+   "y": 0
+  },
+  "wakerId": 12,
+  "victim": {
+   "id": 10,
+   "x": 4,
+   "y": 1,
+   "name": "Oak",
+   "age": 4,
+   "lifespan": 12
+  },
+  "triggerCell": {
+   "x": 1,
+   "y": 0
+  },
+  "clearerId": 8,
+  "cards": {
+   "fig": {
+    "from": "hand",
+    "index": 2,
+    "name": "Strangler Fig"
+   },
+   "trigger": {
+    "from": "hand",
+    "index": 0,
+    "name": "Linden"
+   },
+   "successor": {
+    "from": "hand",
+    "index": 1,
+    "name": "Hawthorn"
+   }
+  },
+  "pay": {
+   "fig": [],
+   "trigger": [
+    1
+   ],
+   "successor": [
+    2,
+    3
+   ]
+  }
+ },
+ "armActions": [
+  {
+   "label": "fig",
+   "card": "Strangler Fig",
+   "cell": {
+    "x": 4,
+    "y": 0
+   },
+   "pay": [],
+   "ok": true,
+   "reason": null,
+   "cost": 0,
+   "gained": 0
+  },
+  {
+   "label": "trigger",
+   "card": "Linden",
+   "cell": {
+    "x": 1,
+    "y": 0
+   },
+   "pay": [
+    1
+   ],
+   "ok": true,
+   "reason": null,
+   "cost": 1,
+   "gained": 70
+  },
+  {
+   "label": "successor",
+   "card": "Hawthorn",
+   "cell": {
+    "x": 4,
+    "y": 1
+   },
+   "pay": [
+    2,
+    3
+   ],
+   "ok": true,
+   "reason": null,
+   "cost": 2,
+   "gained": 0
+  }
+ ],
+ "rootBy": {
+  "Yew": 3150,
+  "Oak": 50,
+  "Rowan": 110,
+  "Aspen": 1280
+ },
+ "victimFate": {
+  "end": 0,
+  "cause": "decision action (trigger)"
+ },
+ "successorFate": {
+  "end": 10,
+  "cause": "age",
+  "ageBefore": 9
+ },
+ "chain": [
+  {
+   "season": 13,
+   "wave": 1,
+   "id": 12,
+   "name": "Aspen",
+   "trigger": "neighbor planted",
+   "origin": "player",
+   "targets": [
+    "1,0",
+    "3,0",
+    "4,0",
+    "4,1"
+   ],
+   "fizzled": [],
+   "base": 0,
+   "absorbed": 70,
+   "own": 1,
+   "value": 70,
+   "wakers": []
+  },
+  {
+   "season": 13,
+   "wave": 2,
+   "id": 15,
+   "name": "Linden",
+   "trigger": "activate",
+   "origin": "player",
+   "targets": [
+    "2,0"
+   ],
+   "fizzled": [],
+   "base": 0,
+   "absorbed": 0,
+   "own": 1,
+   "value": 0,
+   "wakers": [
+    12
+   ]
+  },
+  {
+   "season": 13,
+   "wave": 2,
+   "id": 14,
+   "name": "Strangler Fig",
+   "trigger": "activate",
+   "origin": "player",
+   "targets": [
+    "4,1"
+   ],
+   "fizzled": [],
+   "base": 40,
+   "absorbed": 20,
+   "own": 1,
+   "value": 60,
+   "wakers": [
+    12
+   ]
+  },
+  {
+   "season": 13,
+   "wave": 2,
+   "id": 10,
+   "name": "Oak",
+   "trigger": "activate",
+   "origin": "player",
+   "targets": [
+    "4,0"
+   ],
+   "fizzled": [],
+   "base": 10,
+   "absorbed": 0,
+   "own": 1,
+   "value": 10,
+   "wakers": [
+    12
+   ]
+  },
+  {
+   "season": 13,
+   "wave": 3,
+   "id": 8,
+   "name": "Rowan",
+   "trigger": "death",
+   "origin": "player",
+   "targets": [
+    "4,1"
+   ],
+   "fizzled": [],
+   "base": 20,
+   "absorbed": 0,
+   "own": 1,
+   "value": 20,
+   "wakers": [
+    14
+   ]
+  },
+  {
+   "season": 13,
+   "wave": 1,
+   "id": 3,
+   "name": "Yew",
+   "trigger": "timer",
+   "origin": "auto",
+   "targets": [
+    "2,6",
+    "3,6",
+    "0,7",
+    "1,7",
+    "2,7"
+   ],
+   "fizzled": [],
+   "base": 75,
+   "absorbed": 0,
+   "own": 1,
+   "value": 75,
+   "wakers": []
+  },
+  {
+   "season": 13,
+   "wave": 1,
+   "id": 4,
+   "name": "Yew",
+   "trigger": "timer",
+   "origin": "auto",
+   "targets": [
+    "1,6",
+    "2,6",
+    "1,7",
+    "2,7"
+   ],
+   "fizzled": [],
+   "base": 60,
+   "absorbed": 0,
+   "own": 1,
+   "value": 60,
+   "wakers": []
+  },
+  {
+   "season": 13,
+   "wave": 1,
+   "id": 7,
+   "name": "Oak",
+   "trigger": "timer",
+   "origin": "auto",
+   "targets": [],
+   "fizzled": [],
+   "base": 0,
+   "absorbed": 0,
+   "own": 1,
+   "value": 0,
+   "wakers": []
+  },
+  {
+   "season": 13,
+   "wave": 1,
+   "id": 9,
+   "name": "Yew",
+   "trigger": "timer",
+   "origin": "auto",
+   "targets": [
+    "1,6",
+    "3,6",
+    "0,7",
+    "1,7",
+    "2,7"
+   ],
+   "fizzled": [],
+   "base": 75,
+   "absorbed": 0,
+   "own": 1,
+   "value": 75,
+   "wakers": []
+  },
+  {
+   "season": 13,
+   "wave": 1,
+   "id": 13,
+   "name": "Linden",
+   "trigger": "timer",
+   "origin": "auto",
+   "targets": [
+    "2,6"
+   ],
+   "fizzled": [],
+   "base": 0,
+   "absorbed": 0,
+   "own": 1,
+   "value": 0,
+   "wakers": []
+  },
+  {
+   "season": 14,
+   "wave": 1,
+   "id": 12,
+   "name": "Aspen",
+   "trigger": "neighbor planted",
+   "origin": "player",
+   "targets": [
+    "1,0",
+    "3,0",
+    "3,1",
+    "4,0",
+    "4,1"
+   ],
+   "fizzled": [],
+   "base": 0,
+   "absorbed": 35,
+   "own": 1,
+   "value": 35,
+   "wakers": []
+  },
+  {
+   "season": 14,
+   "wave": 2,
+   "id": 15,
+   "name": "Linden",
+   "trigger": "activate",
+   "origin": "player",
+   "targets": [
+    "2,0"
+   ],
+   "fizzled": [],
+   "base": 0,
+   "absorbed": 0,
+   "own": 1,
+   "value": 0,
+   "wakers": [
+    12
+   ]
+  },
+  {
+   "season": 14,
+   "wave": 2,
+   "id": 14,
+   "name": "Strangler Fig",
+   "trigger": "activate",
+   "origin": "player",
+   "targets": [
+    "3,1"
+   ],
+   "fizzled": [],
+   "base": 0,
+   "absorbed": 20,
+   "own": 1,
+   "value": 20,
+   "wakers": [
+    12
+   ]
+  },
+  {
+   "season": 14,
+   "wave": 2,
+   "id": 16,
+   "name": "Hawthorn",
+   "trigger": "activate",
+   "origin": "player",
+   "targets": [
+    "3,0",
+    "4,0",
+    "3,1"
+   ],
+   "fizzled": [],
+   "base": 15,
+   "absorbed": 0,
+   "own": 1,
+   "value": 15,
+   "wakers": [
+    12
+   ]
+  },
+  {
+   "season": 14,
+   "wave": 3,
+   "id": 8,
+   "name": "Rowan",
+   "trigger": "death",
+   "origin": "player",
+   "targets": [
+    "3,1"
+   ],
+   "fizzled": [],
+   "base": 20,
+   "absorbed": 0,
+   "own": 1,
+   "value": 20,
+   "wakers": [
+    14
+   ]
+  },
+  {
+   "season": 14,
+   "wave": 1,
+   "id": 12,
+   "name": "Aspen",
+   "trigger": "neighbor planted",
+   "origin": "player",
+   "targets": [
+    "1,0",
+    "3,0",
+    "3,1",
+    "4,0",
+    "4,1"
+   ],
+   "fizzled": [],
+   "base": 0,
+   "absorbed": 35,
+   "own": 1,
+   "value": 35,
+   "wakers": []
+  },
+  {
+   "season": 14,
+   "wave": 2,
+   "id": 15,
+   "name": "Linden",
+   "trigger": "activate",
+   "origin": "player",
+   "targets": [
+    "2,0"
+   ],
+   "fizzled": [],
+   "base": 0,
+   "absorbed": 0,
+   "own": 1,
+   "value": 0,
+   "wakers": [
+    12
+   ]
+  },
+  {
+   "season": 14,
+   "wave": 2,
+   "id": 14,
+   "name": "Strangler Fig",
+   "trigger": "activate",
+   "origin": "player",
+   "targets": [
+    "3,1"
+   ],
+   "fizzled": [],
+   "base": 0,
+   "absorbed": 20,
+   "own": 1,
+   "value": 20,
+   "wakers": [
+    12
+   ]
+  },
+  {
+   "season": 14,
+   "wave": 2,
+   "id": 18,
+   "name": "Linden",
+   "trigger": "activate",
+   "origin": "player",
+   "targets": [
+    "3,0"
+   ],
+   "fizzled": [],
+   "base": 0,
+   "absorbed": 0,
+   "own": 1,
+   "value": 0,
+   "wakers": [
+    12
+   ]
+  },
+  {
+   "season": 14,
+   "wave": 2,
+   "id": 16,
+   "name": "Hawthorn",
+   "trigger": "activate",
+   "origin": "player",
+   "targets": [
+    "3,0",
+    "4,0",
+    "3,1"
+   ],
+   "fizzled": [],
+   "base": 15,
+   "absorbed": 0,
+   "own": 1,
+   "value": 15,
+   "wakers": [
+    12
+   ]
+  },
+  {
+   "season": 14,
+   "wave": 3,
+   "id": 8,
+   "name": "Rowan",
+   "trigger": "death",
+   "origin": "player",
+   "targets": [
+    "3,1"
+   ],
+   "fizzled": [],
+   "base": 20,
+   "absorbed": 0,
+   "own": 1,
+   "value": 20,
+   "wakers": [
+    14
+   ]
+  },
+  {
+   "season": 14,
+   "wave": 1,
+   "id": 4,
+   "name": "Yew",
+   "trigger": "timer",
+   "origin": "auto",
+   "targets": [
+    "2,6",
+    "1,7",
+    "2,7"
+   ],
+   "fizzled": [],
+   "base": 45,
+   "absorbed": 0,
+   "own": 1,
+   "value": 45,
+   "wakers": []
+  },
+  {
+   "season": 14,
+   "wave": 1,
+   "id": 9,
+   "name": "Yew",
+   "trigger": "timer",
+   "origin": "auto",
+   "targets": [
+    "3,6",
+    "0,7",
+    "1,7",
+    "2,7"
+   ],
+   "fizzled": [],
+   "base": 60,
+   "absorbed": 0,
+   "own": 1,
+   "value": 60,
+   "wakers": []
+  },
+  {
+   "season": 14,
+   "wave": 1,
+   "id": 11,
+   "name": "Yew",
+   "trigger": "timer",
+   "origin": "auto",
+   "targets": [
+    "2,6",
+    "3,6",
+    "0,7",
+    "1,7"
+   ],
+   "fizzled": [],
+   "base": 60,
+   "absorbed": 0,
+   "own": 1,
+   "value": 60,
+   "wakers": []
+  },
+  {
+   "season": 14,
+   "wave": 1,
+   "id": 14,
+   "name": "Strangler Fig",
+   "trigger": "timer",
+   "origin": "auto",
+   "targets": [],
+   "fizzled": [],
+   "base": 0,
+   "absorbed": 0,
+   "own": 1,
+   "value": 0,
+   "wakers": []
+  },
+  {
+   "season": 14,
+   "wave": 1,
+   "id": 15,
+   "name": "Linden",
+   "trigger": "timer",
+   "origin": "auto",
+   "targets": [
+    "2,0"
+   ],
+   "fizzled": [],
+   "base": 0,
+   "absorbed": 0,
+   "own": 1,
+   "value": 0,
+   "wakers": []
+  },
+  {
+   "season": 14,
+   "wave": 1,
+   "id": 8,
+   "name": "Rowan",
+   "trigger": "death",
+   "origin": "auto",
+   "targets": [
+    "2,0"
+   ],
+   "fizzled": [],
+   "base": 20,
+   "absorbed": 0,
+   "own": 1,
+   "value": 20,
+   "wakers": []
+  }
+ ]
+}

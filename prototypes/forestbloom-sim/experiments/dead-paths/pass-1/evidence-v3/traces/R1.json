@@ -1,0 +1,389 @@
+{
+ "setup": "synthetic; A (1,2) activates flowering B and S; B (2,1) activates conifer S only; S (2,2) every 4, countdown 4; B countdown 1",
+ "prediction": "S fires once with 2 wakers (A, B), value 20, shares 10 each",
+ "trace": {
+  "case": "C2",
+  "runs": [
+   {
+    "id": "C2:s0:end",
+    "scope": "end",
+    "vitalityBefore": 0,
+    "vitalityAfter": 20,
+    "before": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "A",
+       "x": 1,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      },
+      {
+       "id": 2,
+       "name": "S",
+       "x": 2,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        4
+       ]
+      },
+      {
+       "id": 3,
+       "name": "B",
+       "x": 2,
+       "y": 1,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "after": {
+     "season": 0,
+     "vitality": 20,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "A",
+       "x": 1,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      },
+      {
+       "id": 2,
+       "name": "S",
+       "x": 2,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        3
+       ]
+      },
+      {
+       "id": 3,
+       "name": "B",
+       "x": 2,
+       "y": 1,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "fires": [
+     {
+      "id": "C2:s0:end:w1:t1:r0",
+      "wave": 1,
+      "tree": 1,
+      "name": "A",
+      "rule": 0,
+      "trigger": "timer",
+      "origin": "auto",
+      "targets": [
+       {
+        "cell": "2,1",
+        "treeAtRunStart": 3
+       },
+       {
+        "cell": "2,2",
+        "treeAtRunStart": 2
+       }
+      ],
+      "fizzled": [],
+      "base": 0,
+      "absorbed": 10,
+      "own": 1,
+      "value": 10,
+      "wakers": []
+     },
+     {
+      "id": "C2:s0:end:w1:t3:r0",
+      "wave": 1,
+      "tree": 3,
+      "name": "B",
+      "rule": 0,
+      "trigger": "timer",
+      "origin": "auto",
+      "targets": [
+       {
+        "cell": "2,2",
+        "treeAtRunStart": 2
+       }
+      ],
+      "fizzled": [],
+      "base": 0,
+      "absorbed": 10,
+      "own": 1,
+      "value": 10,
+      "wakers": []
+     },
+     {
+      "id": "C2:s0:end:w2:t2:r0",
+      "wave": 2,
+      "tree": 2,
+      "name": "S",
+      "rule": 0,
+      "trigger": "activate",
+      "origin": "auto",
+      "targets": [
+       {
+        "cell": "2,2",
+        "treeAtRunStart": 2
+       }
+      ],
+      "fizzled": [],
+      "base": 10,
+      "absorbed": 0,
+      "own": 1,
+      "value": 20,
+      "wakers": [
+       "C2:s0:end:w1:t1:r0",
+       "C2:s0:end:w1:t3:r0"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "C2:s0:end#2",
+    "scope": "end#2",
+    "vitalityBefore": 20,
+    "vitalityAfter": 20,
+    "before": {
+     "season": 0,
+     "vitality": 20,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "A",
+       "x": 1,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      },
+      {
+       "id": 2,
+       "name": "S",
+       "x": 2,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        3
+       ]
+      },
+      {
+       "id": 3,
+       "name": "B",
+       "x": 2,
+       "y": 1,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "after": {
+     "season": 0,
+     "vitality": 20,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "A",
+       "x": 1,
+       "y": 2,
+       "age": 4,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      },
+      {
+       "id": 2,
+       "name": "S",
+       "x": 2,
+       "y": 2,
+       "age": 4,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        3
+       ]
+      },
+      {
+       "id": 3,
+       "name": "B",
+       "x": 2,
+       "y": 1,
+       "age": 4,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "fires": []
+   }
+  ],
+  "events": [
+   {
+    "seq": 0,
+    "scope": "end",
+    "type": "activate",
+    "sourceId": 1,
+    "affectedId": 3,
+    "cell": {
+     "x": 2,
+     "y": 1
+    },
+    "origin": "auto",
+    "byFire": "C2:s0:end:w1:t1:r0"
+   },
+   {
+    "seq": 1,
+    "scope": "end",
+    "type": "activate",
+    "sourceId": 1,
+    "affectedId": 2,
+    "cell": {
+     "x": 2,
+     "y": 2
+    },
+    "origin": "auto",
+    "byFire": "C2:s0:end:w1:t1:r0"
+   },
+   {
+    "seq": 2,
+    "scope": "end",
+    "type": "activate",
+    "sourceId": 3,
+    "affectedId": 2,
+    "cell": {
+     "x": 2,
+     "y": 2
+    },
+    "origin": "auto",
+    "byFire": "C2:s0:end:w1:t3:r0"
+   }
+  ],
+  "marks": [
+   {
+    "at": "end",
+    "state": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "A",
+       "x": 1,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      },
+      {
+       "id": 2,
+       "name": "S",
+       "x": 2,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        4
+       ]
+      },
+      {
+       "id": 3,
+       "name": "B",
+       "x": 2,
+       "y": 1,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    }
+   }
+  ]
+ },
+ "observed": {
+  "sFires": [
+   {
+    "id": "C2:s0:end:w2:t2:r0",
+    "wave": 2,
+    "wakers": [
+     "C2:s0:end:w1:t1:r0",
+     "C2:s0:end:w1:t3:r0"
+    ],
+    "value": 20
+   }
+  ],
+  "vitality": 20
+ }
+}

@@ -1,0 +1,386 @@
+{
+ "checks": [
+  {
+   "name": "raw rows",
+   "pass": true,
+   "detail": 52920
+  },
+  {
+   "name": "status totals",
+   "pass": true,
+   "detail": {
+    "valid": 17838,
+    "unsupported": 33570,
+    "inert": 1512
+   }
+  },
+  {
+   "name": "unique keys",
+   "pass": true,
+   "detail": "all keys distinct"
+  },
+  {
+   "name": "valid soil writers excluded",
+   "pass": true,
+   "detail": 378
+  },
+  {
+   "name": "included count",
+   "pass": true,
+   "detail": 17460
+  },
+  {
+   "name": "membership covers each included key once",
+   "pass": true,
+   "detail": {
+    "memberCount": 17460,
+    "unique": 17460
+   }
+  },
+  {
+   "name": "edge references resolve",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "trigger x target kind matches Codex table",
+   "pass": true,
+   "detail": {
+    "every": [
+     6720,
+     1008
+    ],
+    "always": [
+     72,
+     0
+    ],
+    "on planted": [
+     1680,
+     252
+    ],
+    "on death": [
+     1680,
+     252
+    ],
+    "on remove": [
+     1680,
+     252
+    ],
+    "on activate": [
+     1680,
+     252
+    ],
+    "on birth": [
+     1680,
+     252
+    ]
+   }
+  },
+  {
+   "name": "on activate effect groups (Codex: add 984, remove+add 408, remove 204, activate 168, create child 168)",
+   "pass": true,
+   "detail": {
+    "add": 816,
+    "add-age": 168,
+    "activate": 168,
+    "remove": 204,
+    "remove + add": 204,
+    "remove + add-age": 204,
+    "create child": 168
+   }
+  },
+  {
+   "name": "snag remove + age add: 324, each matches one remove-only sentence",
+   "pass": true,
+   "detail": {
+    "ageSnag": 324,
+    "matched": 324
+   }
+  },
+  {
+   "name": "root credit sums equal season gain (19 traces)",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "static soil in all traces",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "old traces (F1-F7) carry waker IDs",
+   "pass": false,
+   "detail": "NO: report-1 traces store waker counts only; per-waker shares are checked on the new C traces (verify.mjs)"
+  }
+ ],
+ "traceChecks": [
+  {
+   "id": "F1a",
+   "season": 0,
+   "gained": 20,
+   "rootCredit": 20,
+   "ok": true
+  },
+  {
+   "id": "F1b",
+   "season": 0,
+   "gained": 0,
+   "rootCredit": 0,
+   "ok": true
+  },
+  {
+   "id": "F1b",
+   "season": 1,
+   "gained": 0,
+   "rootCredit": 0,
+   "ok": true
+  },
+  {
+   "id": "F1b",
+   "season": 2,
+   "gained": 0,
+   "rootCredit": 0,
+   "ok": true
+  },
+  {
+   "id": "F1c",
+   "season": 0,
+   "gained": 30,
+   "rootCredit": 30,
+   "ok": true
+  },
+  {
+   "id": "F2a",
+   "season": 0,
+   "gained": 48.75,
+   "rootCredit": 48.75,
+   "ok": true
+  },
+  {
+   "id": "F2b",
+   "season": 0,
+   "gained": 0,
+   "rootCredit": 0,
+   "ok": true
+  },
+  {
+   "id": "F2c",
+   "season": 0,
+   "gained": 20,
+   "rootCredit": 20,
+   "ok": true
+  },
+  {
+   "id": "F2d",
+   "season": 0,
+   "gained": 10,
+   "rootCredit": 10,
+   "ok": true
+  },
+  {
+   "id": "F3a",
+   "season": 0,
+   "gained": 10,
+   "rootCredit": 10,
+   "ok": true
+  },
+  {
+   "id": "F3a",
+   "season": 1,
+   "gained": 10,
+   "rootCredit": 10,
+   "ok": true
+  },
+  {
+   "id": "F3a",
+   "season": 2,
+   "gained": 10,
+   "rootCredit": 10,
+   "ok": true
+  },
+  {
+   "id": "F3a",
+   "season": 3,
+   "gained": 0,
+   "rootCredit": 0,
+   "ok": true
+  },
+  {
+   "id": "F3b",
+   "season": 0,
+   "gained": 10,
+   "rootCredit": 10,
+   "ok": true
+  },
+  {
+   "id": "F3b",
+   "season": 1,
+   "gained": 10,
+   "rootCredit": 10,
+   "ok": true
+  },
+  {
+   "id": "F3b",
+   "season": 2,
+   "gained": 10,
+   "rootCredit": 10,
+   "ok": true
+  },
+  {
+   "id": "F3b",
+   "season": 3,
+   "gained": 0,
+   "rootCredit": 0,
+   "ok": true
+  },
+  {
+   "id": "F3c",
+   "season": 0,
+   "gained": 0,
+   "rootCredit": 0,
+   "ok": true
+  },
+  {
+   "id": "F3c",
+   "season": 1,
+   "gained": 0,
+   "rootCredit": 0,
+   "ok": true
+  },
+  {
+   "id": "F3c",
+   "season": 2,
+   "gained": 0,
+   "rootCredit": 0,
+   "ok": true
+  },
+  {
+   "id": "F3c",
+   "season": 3,
+   "gained": 0,
+   "rootCredit": 0,
+   "ok": true
+  },
+  {
+   "id": "F4a",
+   "season": 0,
+   "gained": 15,
+   "rootCredit": 15,
+   "ok": true
+  },
+  {
+   "id": "F4b",
+   "season": 0,
+   "gained": 10,
+   "rootCredit": 10,
+   "ok": true
+  },
+  {
+   "id": "F4c",
+   "season": 0,
+   "gained": 15,
+   "rootCredit": 15,
+   "ok": true
+  },
+  {
+   "id": "F5a",
+   "season": 0,
+   "gained": 0,
+   "rootCredit": 0,
+   "ok": true
+  },
+  {
+   "id": "F5a",
+   "season": 1,
+   "gained": 20,
+   "rootCredit": 20,
+   "ok": true
+  },
+  {
+   "id": "F5b",
+   "season": 0,
+   "gained": 0,
+   "rootCredit": 0,
+   "ok": true
+  },
+  {
+   "id": "F5b",
+   "season": 1,
+   "gained": 0,
+   "rootCredit": 0,
+   "ok": true
+  },
+  {
+   "id": "F5c",
+   "season": 0,
+   "gained": 10,
+   "rootCredit": 10,
+   "ok": true
+  },
+  {
+   "id": "F6a",
+   "season": 0,
+   "gained": 0,
+   "rootCredit": 0,
+   "ok": true
+  },
+  {
+   "id": "F6b",
+   "season": 0,
+   "gained": 10,
+   "rootCredit": 10,
+   "ok": true
+  },
+  {
+   "id": "F7",
+   "season": 0,
+   "gained": 7,
+   "rootCredit": 7,
+   "ok": true
+  }
+ ],
+ "blockedByScope": {
+  "generated": 2376,
+  "roster": 0,
+  "breeding": 0
+ },
+ "onActivateGroups": {
+  "add": 816,
+  "add-age": 168,
+  "activate": 168,
+  "remove": 204,
+  "remove + add": 204,
+  "remove + add-age": 204,
+  "create child": 168
+ },
+ "triggerByKind": {
+  "every": [
+   6720,
+   1008
+  ],
+  "always": [
+   72,
+   0
+  ],
+  "on planted": [
+   1680,
+   252
+  ],
+  "on death": [
+   1680,
+   252
+  ],
+  "on remove": [
+   1680,
+   252
+  ],
+  "on activate": [
+   1680,
+   252
+  ],
+  "on birth": [
+   1680,
+   252
+  ]
+ }
+}

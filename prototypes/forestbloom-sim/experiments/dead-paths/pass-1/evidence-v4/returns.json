@@ -1,0 +1,59 @@
+{
+ "note": "observed return graph: each fire -> each actual in-run waker, with its equal share",
+ "edges": [
+  {
+   "case": "C2-due",
+   "from": "C2-due:s0:end:w2:t2:r0",
+   "to": "C2-due:s0:end:w1:t1:r0",
+   "share": 10
+  },
+  {
+   "case": "C2-due",
+   "from": "C2-due:s0:end:w2:t2:r0",
+   "to": "C2-due:s0:end:w1:t3:r0",
+   "share": 10
+  },
+  {
+   "case": "C2-late",
+   "from": "C2-late:s0:end:w2:t3:r0",
+   "to": "C2-late:s0:end:w1:t1:r0",
+   "share": 0
+  },
+  {
+   "case": "C2-late",
+   "from": "C2-late:s0:end:w2:t2:r0",
+   "to": "C2-late:s0:end:w1:t1:r0",
+   "share": 10
+  },
+  {
+   "case": "C3-on",
+   "from": "C3-on:s0:place1:w2:t1:r0",
+   "to": "C3-on:s0:place1:w1:t2:r0",
+   "share": 10
+  },
+  {
+   "case": "C7-on",
+   "from": "C7-on:s0:place1:w2:t3:r0",
+   "to": "C7-on:s0:place1:w1:t1:r0",
+   "share": 0
+  },
+  {
+   "case": "C7-off",
+   "from": "C7-off:s0:place1:w2:t3:r0",
+   "to": "C7-off:s0:place1:w1:t1:r0",
+   "share": 0
+  },
+  {
+   "case": "R1",
+   "from": "C2-late:s0:end:w2:t3:r0",
+   "to": "C2-late:s0:end:w1:t1:r0",
+   "share": 0
+  },
+  {
+   "case": "R1",
+   "from": "C2-late:s0:end:w2:t2:r0",
+   "to": "C2-late:s0:end:w1:t1:r0",
+   "share": 10
+  }
+ ]
+}

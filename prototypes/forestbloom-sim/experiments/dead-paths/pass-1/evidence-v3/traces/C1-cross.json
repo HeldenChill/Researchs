@@ -1,0 +1,403 @@
+{
+ "setup": "synthetic board; Act (1,2) activates conifer in range 1; Hawthorn (2,2) neighbours Act (orth), X (3,2 orth), Y (3,3 diag)",
+ "prediction": "Hawthorn base 10 (Act, X)",
+ "trace": {
+  "case": "C1",
+  "runs": [
+   {
+    "id": "C1:s0:end",
+    "scope": "end",
+    "vitalityBefore": 0,
+    "vitalityAfter": 10,
+    "before": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Act",
+       "x": 1,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Hawthorn",
+       "x": 2,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "X",
+       "x": 3,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 4,
+       "name": "Y",
+       "x": 3,
+       "y": 3,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "after": {
+     "season": 0,
+     "vitality": 10,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Act",
+       "x": 1,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Hawthorn",
+       "x": 2,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "X",
+       "x": 3,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 4,
+       "name": "Y",
+       "x": 3,
+       "y": 3,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "fires": [
+     {
+      "id": "C1:s0:end:w1:t1:r0",
+      "wave": 1,
+      "tree": 1,
+      "name": "Act",
+      "rule": 0,
+      "trigger": "timer",
+      "origin": "auto",
+      "targets": [
+       {
+        "cell": "2,2",
+        "treeAtRunStart": 2
+       }
+      ],
+      "fizzled": [],
+      "base": 0,
+      "absorbed": 10,
+      "own": 1,
+      "value": 10,
+      "wakers": []
+     },
+     {
+      "id": "C1:s0:end:w2:t2:r0",
+      "wave": 2,
+      "tree": 2,
+      "name": "Hawthorn",
+      "rule": 0,
+      "trigger": "activate",
+      "origin": "auto",
+      "targets": [
+       {
+        "cell": "1,2",
+        "treeAtRunStart": 1
+       },
+       {
+        "cell": "3,2",
+        "treeAtRunStart": 3
+       }
+      ],
+      "fizzled": [],
+      "base": 10,
+      "absorbed": 0,
+      "own": 1,
+      "value": 10,
+      "wakers": [
+       "C1:s0:end:w1:t1:r0"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "C1:s0:end#2",
+    "scope": "end#2",
+    "vitalityBefore": 10,
+    "vitalityAfter": 10,
+    "before": {
+     "season": 0,
+     "vitality": 10,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Act",
+       "x": 1,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Hawthorn",
+       "x": 2,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "X",
+       "x": 3,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 4,
+       "name": "Y",
+       "x": 3,
+       "y": 3,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "after": {
+     "season": 0,
+     "vitality": 10,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Act",
+       "x": 1,
+       "y": 2,
+       "age": 4,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Hawthorn",
+       "x": 2,
+       "y": 2,
+       "age": 4,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "X",
+       "x": 3,
+       "y": 2,
+       "age": 4,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 4,
+       "name": "Y",
+       "x": 3,
+       "y": 3,
+       "age": 4,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "fires": []
+   }
+  ],
+  "events": [
+   {
+    "seq": 0,
+    "scope": "end",
+    "type": "activate",
+    "sourceId": 1,
+    "affectedId": 2,
+    "cell": {
+     "x": 2,
+     "y": 2
+    },
+    "origin": "auto",
+    "byFire": "C1:s0:end:w1:t1:r0"
+   }
+  ],
+  "marks": [
+   {
+    "at": "end",
+    "state": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Act",
+       "x": 1,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Hawthorn",
+       "x": 2,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "X",
+       "x": 3,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 4,
+       "name": "Y",
+       "x": 3,
+       "y": 3,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    }
+   }
+  ]
+ },
+ "observed": {
+  "hawthornFires": [
+   {
+    "id": "C1:s0:end:w2:t2:r0",
+    "base": 10,
+    "targets": [
+     "1,2",
+     "3,2"
+    ],
+    "wakers": [
+     "C1:s0:end:w1:t1:r0"
+    ]
+   }
+  ],
+  "vitality": 10
+ }
+}

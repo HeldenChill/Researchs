@@ -1,0 +1,40 @@
+{
+ "commit": "285e736",
+ "status": "M ../../../../../memory/2026-12-20-forest-bloom-dead-paths-pass-1-opus-handoff.md\n?? ../../../../../memory/2026-12-20-forest-bloom-dead-paths-pass-1-review.md\n?? ../",
+ "node": "v24.12.0",
+ "inputs": {
+  "out/census/rows.json": "e09c719cace4d4aabd08a60b21592faaf696256027371d64318c82e47fe43779",
+  "out/fixtures/traces.json": "333a03859a16c4536d868197aef2eff3189174e3189eba468f9fabc29fa34716",
+  "keysSha256": "808aadc6705114fe9842160046ba7afc5ad5b40b0f7d25820976f0a16b48bb3a"
+ },
+ "src": {
+  "vocab.js": "66ecdb5cc377",
+  "rules.js": "e2ba18e5e7d5",
+  "waves.js": "7292bf533231",
+  "season.js": "ab39164a1fa2",
+  "boardbreed.js": "9c80be1f5a7c",
+  "economy.js": "bb5e15ebf5c0",
+  "presets.js": "1102dd3086c7",
+  "reach.js": "614b5d78b971",
+  "breed.js": "3367ec83dbd9",
+  "board.js": "e52ec86aaba4",
+  "soil.js": "7d59d60f4c62",
+  "config.js": "dafffc48b673"
+ },
+ "commands": [
+  "node --test pacer.test.mjs gate.test.mjs",
+  "node analyze.mjs"
+ ],
+ "cpu": {
+  "wallMs": 2958,
+  "cpuMs": 1438,
+  "avgOneCpu": 0.486,
+  "peak1sMs": 528,
+  "pauses": 0,
+  "slices": 19,
+  "finalSliceMs": 50,
+  "accountingFailures": 0,
+  "shortRun": false
+ },
+ "history": "census-direct.mjs and fixtures.mjs ran earlier (owner override, BelowNormal only, CPU unmeasured; fixtures executed twice = 38 runs against a cap of 24)"
+}

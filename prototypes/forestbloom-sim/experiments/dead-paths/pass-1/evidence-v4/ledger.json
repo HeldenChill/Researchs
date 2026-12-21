@@ -1,0 +1,131 @@
+{
+ "cap": {
+  "cases": 8,
+  "replays": 2
+ },
+ "note": "report-3 slots (18) and report-1 executions (38) are closed and separate",
+ "slots": [
+  {
+   "slot": "C2-due",
+   "kind": "case",
+   "runs": "C2-due",
+   "status": "done",
+   "inputSha256": "cbf74bd4d17e274c6aaf0109c806d89cf52303fbb3f5d1920ea6df0b63d4cdfd",
+   "startedAt": "2026-12-20T10:45:56.934Z",
+   "traceSha256": "e3bf1390ebeddb33fdad2d00b3ab6e15f1e812fa9ca3eefe90749bd32517e190",
+   "setupCheck": "ok",
+   "soilUnchanged": true,
+   "endedAt": "2026-12-20T10:45:56.937Z"
+  },
+  {
+   "slot": "C2-late",
+   "kind": "case",
+   "runs": "C2-late",
+   "status": "done",
+   "inputSha256": "8381e0990d2164fe3d0f55f3d4728912cd9799360e354da667aa428061800805",
+   "startedAt": "2026-12-20T10:45:56.938Z",
+   "traceSha256": "3811cca4b087dabc1b5b604a84b8afb63a4d928e9df4f3700010e2f6d7ea9c8c",
+   "setupCheck": "ok",
+   "soilUnchanged": true,
+   "endedAt": "2026-12-20T10:45:56.939Z"
+  },
+  {
+   "slot": "C3-on",
+   "kind": "case",
+   "runs": "C3-on",
+   "status": "done",
+   "inputSha256": "127de4d8fd39c1a792c43c7f632cfa761d2973ae3d9b14c24ec0c0f63f75fbe6",
+   "startedAt": "2026-12-20T10:45:56.939Z",
+   "traceSha256": "6707677a2caf6dd5533b604c74838f4d99784f8ae864a25582818900cbe3aa5a",
+   "setupCheck": "ok",
+   "soilUnchanged": true,
+   "endedAt": "2026-12-20T10:45:56.940Z"
+  },
+  {
+   "slot": "C3-off",
+   "kind": "case",
+   "runs": "C3-off",
+   "status": "done",
+   "inputSha256": "308d0fc08903ef51f2ce5d6d419cd747acc5074c0e14bee166ffb7f717941303",
+   "startedAt": "2026-12-20T10:45:56.940Z",
+   "traceSha256": "c66eb75fa17e964e4ac6c36909d110b20853f73a9d6b3d61b6853aa45a62bc0c",
+   "setupCheck": "ok",
+   "soilUnchanged": true,
+   "endedAt": "2026-12-20T10:45:56.941Z"
+  },
+  {
+   "slot": "C6-on",
+   "kind": "case",
+   "runs": "C6-on",
+   "status": "done",
+   "inputSha256": "536e8a8d9291944e504a8969177c915db278c0b51684803116fe7aadbda3959b",
+   "startedAt": "2026-12-20T10:45:56.942Z",
+   "traceSha256": "a08099bdaf4ebb5b83d7f5ae3893d9234ce4d8ebeb271edf9521742f2edb6681",
+   "setupCheck": "ok",
+   "soilUnchanged": true,
+   "endedAt": "2026-12-20T10:45:56.943Z"
+  },
+  {
+   "slot": "C6-off",
+   "kind": "case",
+   "runs": "C6-off",
+   "status": "done",
+   "inputSha256": "1775e74dd4bbc3be0587bb4cbb48999b8568d1e30012f23cbf6ecafa2d31facd",
+   "startedAt": "2026-12-20T10:45:56.943Z",
+   "traceSha256": "89dc20f3649a4258e2045e7196e815549f0791a964bbb03afadb93ed06b46760",
+   "setupCheck": "ok",
+   "soilUnchanged": true,
+   "endedAt": "2026-12-20T10:45:56.944Z"
+  },
+  {
+   "slot": "C7-on",
+   "kind": "case",
+   "runs": "C7-on",
+   "status": "done",
+   "inputSha256": "7753f4c4e02114273d4f076ef65fbd225b62a88cdaf2dce9cd99dd215bf4f6fd",
+   "startedAt": "2026-12-20T10:45:56.944Z",
+   "traceSha256": "c0fdf1fa845f560e3924bda0b85dfbeec98d41737b6e85c957695c01a3c846b0",
+   "setupCheck": "ok",
+   "soilUnchanged": true,
+   "endedAt": "2026-12-20T10:45:56.945Z"
+  },
+  {
+   "slot": "C7-off",
+   "kind": "case",
+   "runs": "C7-off",
+   "status": "done",
+   "inputSha256": "ebc5f0788e089540cb7882426fa79c638fb4688034d0b3d5100a6a68b84656c4",
+   "startedAt": "2026-12-20T10:45:56.946Z",
+   "traceSha256": "44b75762c98f540987fe01e9130dd72b0c515cd0585e3877bed629bddb81fc0c",
+   "setupCheck": "ok",
+   "soilUnchanged": true,
+   "endedAt": "2026-12-20T10:45:56.946Z"
+  },
+  {
+   "slot": "R1",
+   "kind": "replay",
+   "runs": "C2-late",
+   "status": "done",
+   "inputSha256": "8381e0990d2164fe3d0f55f3d4728912cd9799360e354da667aa428061800805",
+   "startedAt": "2026-12-20T10:45:56.946Z",
+   "traceSha256": "3811cca4b087dabc1b5b604a84b8afb63a4d928e9df4f3700010e2f6d7ea9c8c",
+   "setupCheck": "ok",
+   "soilUnchanged": true,
+   "replayEqual": true,
+   "endedAt": "2026-12-20T10:45:56.947Z"
+  },
+  {
+   "slot": "R2",
+   "kind": "replay",
+   "runs": "C6-on",
+   "status": "done",
+   "inputSha256": "536e8a8d9291944e504a8969177c915db278c0b51684803116fe7aadbda3959b",
+   "startedAt": "2026-12-20T10:45:56.947Z",
+   "traceSha256": "a08099bdaf4ebb5b83d7f5ae3893d9234ce4d8ebeb271edf9521742f2edb6681",
+   "setupCheck": "ok",
+   "soilUnchanged": true,
+   "replayEqual": true,
+   "endedAt": "2026-12-20T10:45:56.948Z"
+  }
+ ]
+}

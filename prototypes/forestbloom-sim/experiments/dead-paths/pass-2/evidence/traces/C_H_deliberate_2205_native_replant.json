@@ -1,0 +1,418 @@
+{
+ "key": "C:H:deliberate:2205:native:replant",
+ "siteDiff6": 395,
+ "decision": {
+  "route": "A",
+  "stage": 7,
+  "ambiguous": false,
+  "figCard": {
+   "from": "hand",
+   "index": 2,
+   "name": "Strangler Fig"
+  },
+  "ambiguousSites": 0,
+  "fig": {
+   "x": 4,
+   "y": 3
+  },
+  "wakerId": 9,
+  "victim": {
+   "id": 2,
+   "x": 4,
+   "y": 4,
+   "name": "Oak",
+   "age": 8,
+   "lifespan": 12
+  },
+  "triggerCell": {
+   "x": 1,
+   "y": 2
+  },
+  "clearerId": 3,
+  "cards": {
+   "fig": {
+    "from": "hand",
+    "index": 2,
+    "name": "Strangler Fig"
+   },
+   "trigger": {
+    "from": "hand",
+    "index": 0,
+    "name": "Birch"
+   },
+   "successor": {
+    "from": "hand",
+    "index": 1,
+    "name": "Rowan"
+   }
+  },
+  "pay": {
+   "fig": [],
+   "trigger": [
+    1
+   ],
+   "successor": [
+    2,
+    3
+   ]
+  }
+ },
+ "armActions": [
+  {
+   "label": "fig",
+   "card": "Strangler Fig",
+   "cell": {
+    "x": 4,
+    "y": 3
+   },
+   "pay": [],
+   "ok": true,
+   "reason": null,
+   "cost": 0,
+   "gained": 0
+  },
+  {
+   "label": "trigger",
+   "card": "Birch",
+   "cell": {
+    "x": 1,
+    "y": 2
+   },
+   "pay": [
+    1
+   ],
+   "ok": true,
+   "reason": null,
+   "cost": 1,
+   "gained": 165
+  },
+  {
+   "label": "successor",
+   "card": "Rowan",
+   "cell": {
+    "x": 4,
+    "y": 4
+   },
+   "pay": [
+    2,
+    3
+   ],
+   "ok": true,
+   "reason": null,
+   "cost": 2,
+   "gained": 0
+  }
+ ],
+ "rootBy": {
+  "Aspen": 1965,
+  "Oak": 600,
+  "Rowan": 150,
+  "Yew": 645,
+  "Strangler Fig": 30
+ },
+ "victimFate": {
+  "end": 0,
+  "cause": "decision action (trigger)"
+ },
+ "successorFate": {
+  "end": 10,
+  "cause": "age",
+  "ageBefore": 9
+ },
+ "chain": [
+  {
+   "season": 9,
+   "wave": 1,
+   "id": 9,
+   "name": "Aspen",
+   "trigger": "neighbor planted",
+   "origin": "player",
+   "targets": [
+    "1,2",
+    "3,3",
+    "4,3",
+    "4,4"
+   ],
+   "fizzled": [],
+   "base": 0,
+   "absorbed": 110,
+   "own": 1.5,
+   "value": 165,
+   "wakers": []
+  },
+  {
+   "season": 9,
+   "wave": 2,
+   "id": 10,
+   "name": "Strangler Fig",
+   "trigger": "activate",
+   "origin": "player",
+   "targets": [
+    "4,4"
+   ],
+   "fizzled": [],
+   "base": 80,
+   "absorbed": 20,
+   "own": 1,
+   "value": 100,
+   "wakers": [
+    9
+   ]
+  },
+  {
+   "season": 9,
+   "wave": 2,
+   "id": 2,
+   "name": "Oak",
+   "trigger": "activate",
+   "origin": "player",
+   "targets": [
+    "4,3"
+   ],
+   "fizzled": [],
+   "base": 10,
+   "absorbed": 0,
+   "own": 1,
+   "value": 10,
+   "wakers": [
+    9
+   ]
+  },
+  {
+   "season": 9,
+   "wave": 3,
+   "id": 3,
+   "name": "Rowan",
+   "trigger": "death",
+   "origin": "player",
+   "targets": [
+    "4,4"
+   ],
+   "fizzled": [],
+   "base": 20,
+   "absorbed": 0,
+   "own": 1,
+   "value": 20,
+   "wakers": [
+    10
+   ]
+  },
+  {
+   "season": 9,
+   "wave": 1,
+   "id": 7,
+   "name": "Linden",
+   "trigger": "timer",
+   "origin": "auto",
+   "targets": [
+    "2,6"
+   ],
+   "fizzled": [],
+   "base": 0,
+   "absorbed": 0,
+   "own": 1,
+   "value": 0,
+   "wakers": []
+  },
+  {
+   "season": 10,
+   "wave": 1,
+   "id": 9,
+   "name": "Aspen",
+   "trigger": "neighbor planted",
+   "origin": "player",
+   "targets": [
+    "1,2",
+    "3,3",
+    "3,4",
+    "4,3",
+    "4,4"
+   ],
+   "fizzled": [],
+   "base": 0,
+   "absorbed": 170,
+   "own": 1.5,
+   "value": 255,
+   "wakers": []
+  },
+  {
+   "season": 10,
+   "wave": 2,
+   "id": 10,
+   "name": "Strangler Fig",
+   "trigger": "activate",
+   "origin": "player",
+   "targets": [
+    "3,4"
+   ],
+   "fizzled": [],
+   "base": 0,
+   "absorbed": 80,
+   "own": 1,
+   "value": 80,
+   "wakers": [
+    9
+   ]
+  },
+  {
+   "season": 10,
+   "wave": 2,
+   "id": 13,
+   "name": "Strangler Fig",
+   "trigger": "activate",
+   "origin": "player",
+   "targets": [
+    "4,3"
+   ],
+   "fizzled": [],
+   "base": 10,
+   "absorbed": 80,
+   "own": 1,
+   "value": 90,
+   "wakers": [
+    9
+   ]
+  },
+  {
+   "season": 10,
+   "wave": 3,
+   "id": 3,
+   "name": "Rowan",
+   "trigger": "death",
+   "origin": "player",
+   "targets": [
+    "4,3",
+    "3,4"
+   ],
+   "fizzled": [],
+   "base": 40,
+   "absorbed": 0,
+   "own": 1,
+   "value": 80,
+   "wakers": [
+    10,
+    13
+   ]
+  },
+  {
+   "season": 10,
+   "wave": 3,
+   "id": 12,
+   "name": "Rowan",
+   "trigger": "death",
+   "origin": "player",
+   "targets": [
+    "4,3",
+    "3,4"
+   ],
+   "fizzled": [
+    "4,3",
+    "3,4"
+   ],
+   "base": 40,
+   "absorbed": 0,
+   "own": 1,
+   "value": 80,
+   "wakers": [
+    10,
+    13
+   ]
+  },
+  {
+   "season": 10,
+   "wave": 1,
+   "id": 9,
+   "name": "Aspen",
+   "trigger": "neighbor planted",
+   "origin": "player",
+   "targets": [
+    "1,2",
+    "2,2",
+    "3,3",
+    "4,4"
+   ],
+   "fizzled": [],
+   "base": 0,
+   "absorbed": 30,
+   "own": 1.5,
+   "value": 45,
+   "wakers": []
+  },
+  {
+   "season": 10,
+   "wave": 2,
+   "id": 14,
+   "name": "Oak",
+   "trigger": "activate",
+   "origin": "player",
+   "targets": [
+    "1,2",
+    "2,3"
+   ],
+   "fizzled": [],
+   "base": 20,
+   "absorbed": 0,
+   "own": 1.5,
+   "value": 30,
+   "wakers": [
+    9
+   ]
+  },
+  {
+   "season": 10,
+   "wave": 1,
+   "id": 9,
+   "name": "Aspen",
+   "trigger": "neighbor planted",
+   "origin": "player",
+   "targets": [
+    "1,2",
+    "2,2",
+    "3,2",
+    "3,3",
+    "4,4"
+   ],
+   "fizzled": [],
+   "base": 0,
+   "absorbed": 30,
+   "own": 1.5,
+   "value": 45,
+   "wakers": []
+  },
+  {
+   "season": 10,
+   "wave": 2,
+   "id": 14,
+   "name": "Oak",
+   "trigger": "activate",
+   "origin": "player",
+   "targets": [
+    "1,2",
+    "2,3"
+   ],
+   "fizzled": [],
+   "base": 20,
+   "absorbed": 0,
+   "own": 1.5,
+   "value": 30,
+   "wakers": [
+    9
+   ]
+  },
+  {
+   "season": 10,
+   "wave": 1,
+   "id": 8,
+   "name": "Linden",
+   "trigger": "timer",
+   "origin": "auto",
+   "targets": [],
+   "fizzled": [],
+   "base": 0,
+   "absorbed": 0,
+   "own": 1,
+   "value": 0,
+   "wakers": []
+  }
+ ]
+}

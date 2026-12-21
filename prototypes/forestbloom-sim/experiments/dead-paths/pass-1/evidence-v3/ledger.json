@@ -1,0 +1,192 @@
+{
+ "cap": {
+  "cases": 14,
+  "replays": 4
+ },
+ "note": "historical report-1 fixture executions (38) are separate and not counted here",
+ "slots": [
+  {
+   "slot": "C1-square",
+   "kind": "case",
+   "runs": "C1-square",
+   "status": "done",
+   "startedAt": "2026-12-20T10:34:45.240Z",
+   "traceSha256": "a9e48324365ac2b626ef57e9a21cecc5695c4927751a8651916972e816f7c48f",
+   "soilUnchanged": true,
+   "endedAt": "2026-12-20T10:34:45.253Z"
+  },
+  {
+   "slot": "C1-cross",
+   "kind": "case",
+   "runs": "C1-cross",
+   "status": "done",
+   "startedAt": "2026-12-20T10:34:45.253Z",
+   "traceSha256": "447d3ee45c5e2d9cedd2da10fa6b20da7d79e3aed55efbd33d80075f37495c65",
+   "soilUnchanged": true,
+   "endedAt": "2026-12-20T10:34:45.255Z"
+  },
+  {
+   "slot": "C2-due",
+   "kind": "case",
+   "runs": "C2-due",
+   "status": "done",
+   "startedAt": "2026-12-20T10:34:45.256Z",
+   "traceSha256": "0e35f11f41082c023387a899df9fc3e53a564b6a914b685b456e7fc12b53fc1d",
+   "soilUnchanged": true,
+   "endedAt": "2026-12-20T10:34:45.257Z"
+  },
+  {
+   "slot": "C2-late",
+   "kind": "case",
+   "runs": "C2-late",
+   "status": "done",
+   "startedAt": "2026-12-20T10:34:45.257Z",
+   "traceSha256": "85e15454f78bc3e59301c379e5b930f47d68cd973479a9f8749bd3eeb1bd160d",
+   "soilUnchanged": true,
+   "endedAt": "2026-12-20T10:34:45.258Z"
+  },
+  {
+   "slot": "C3-on",
+   "kind": "case",
+   "runs": "C3-on",
+   "status": "done",
+   "startedAt": "2026-12-20T10:34:45.259Z",
+   "traceSha256": "6a20386e68f9d33bdeb6ea2ddaf483dd4fef7a7143968295655cc2dec301df0a",
+   "soilUnchanged": true,
+   "endedAt": "2026-12-20T10:34:45.260Z"
+  },
+  {
+   "slot": "C3-off",
+   "kind": "case",
+   "runs": "C3-off",
+   "status": "done",
+   "startedAt": "2026-12-20T10:34:45.260Z",
+   "traceSha256": "2581964335486296911f30e4fac067a64d57f5dcdf0801bb9f1929ad35fb1718",
+   "soilUnchanged": true,
+   "endedAt": "2026-12-20T10:34:45.261Z"
+  },
+  {
+   "slot": "C4-on",
+   "kind": "case",
+   "runs": "C4-on",
+   "status": "done",
+   "startedAt": "2026-12-20T10:34:45.262Z",
+   "traceSha256": "d33ac5afc7da270366e8dfa4e36681e5c7c24b4132134f5ed9bb4795baff6d2a",
+   "soilUnchanged": true,
+   "endedAt": "2026-12-20T10:34:45.264Z"
+  },
+  {
+   "slot": "C4-off",
+   "kind": "case",
+   "runs": "C4-off",
+   "status": "done",
+   "startedAt": "2026-12-20T10:34:45.264Z",
+   "traceSha256": "ebb39c05a4f589cb53402b475e672830ce81bb344f98f9381aef8d37ca46eb57",
+   "soilUnchanged": true,
+   "endedAt": "2026-12-20T10:34:45.265Z"
+  },
+  {
+   "slot": "C5-on",
+   "kind": "case",
+   "runs": "C5-on",
+   "status": "done",
+   "startedAt": "2026-12-20T10:34:45.265Z",
+   "traceSha256": "c705a89993f9534ce36650631856bf915f19cb5565351adb0f69f68c4c2aedc1",
+   "soilUnchanged": true,
+   "endedAt": "2026-12-20T10:34:45.266Z"
+  },
+  {
+   "slot": "C5-off",
+   "kind": "case",
+   "runs": "C5-off",
+   "status": "done",
+   "startedAt": "2026-12-20T10:34:45.266Z",
+   "traceSha256": "4c1c870781745290d1739bb5f67c849df75f71e3e3a0520b7b8b540bbd0adbba",
+   "soilUnchanged": true,
+   "endedAt": "2026-12-20T10:34:45.267Z"
+  },
+  {
+   "slot": "C6-on",
+   "kind": "case",
+   "runs": "C6-on",
+   "status": "failed",
+   "startedAt": "2026-12-20T10:34:45.267Z",
+   "error": "TypeError: Cannot read properties of undefined (reading 'verb')\n    at breed (file:///G:/Projects/Researchs/prototypes/forestbloom-sim/src/breed.js:90:63)\n    at runWaves (file:///G:/Projects/Researchs/prototypes/forestbloom-sim/src/waves.js:160:36)\n    at endSeason (file:///G:/Projects/Researchs/prototypes/forestbloom-sim/src/economy.js:26:21)\n    at c6 (file:///G:/Projects/Researchs/prototypes/forestbloom-sim/experiments/dead-paths/pass-1/controls.mjs:160:22)\n    at C6-on (file:///G:/Projects/Researchs/prototypes/forestbloom-sim/experiments/dead-paths/pass-1/controls.mjs:73:18)\n    at file:///G:/Projects/Researchs/prototypes/forestbloom-sim/experiments/dead-paths/pass-1/controls.mjs:206:36",
+   "endedAt": "2026-12-20T10:34:45.270Z"
+  },
+  {
+   "slot": "C6-off",
+   "kind": "case",
+   "runs": "C6-off",
+   "status": "done",
+   "startedAt": "2026-12-20T10:34:45.270Z",
+   "traceSha256": "ceb6a85c717c6cb487d0be28e4c81ede5f1845ebe1d176b52a00e65c32fa1b92",
+   "soilUnchanged": true,
+   "endedAt": "2026-12-20T10:34:45.271Z"
+  },
+  {
+   "slot": "C7-on",
+   "kind": "case",
+   "runs": "C7-on",
+   "status": "done",
+   "startedAt": "2026-12-20T10:34:45.271Z",
+   "traceSha256": "db1e5523a5986bdf4d88298005cb7e4ae0c97f572e61f9764c033c043e8ff23f",
+   "soilUnchanged": true,
+   "endedAt": "2026-12-20T10:34:45.272Z"
+  },
+  {
+   "slot": "C7-off",
+   "kind": "case",
+   "runs": "C7-off",
+   "status": "done",
+   "startedAt": "2026-12-20T10:34:45.272Z",
+   "traceSha256": "743ee71664549f3b5e59e238965803f045dea758765920bf941c8683bb992369",
+   "soilUnchanged": true,
+   "endedAt": "2026-12-20T10:34:45.273Z"
+  },
+  {
+   "slot": "R1",
+   "kind": "replay",
+   "runs": "C2-due",
+   "status": "done",
+   "startedAt": "2026-12-20T10:34:45.273Z",
+   "traceSha256": "0e35f11f41082c023387a899df9fc3e53a564b6a914b685b456e7fc12b53fc1d",
+   "soilUnchanged": true,
+   "replayEqual": true,
+   "endedAt": "2026-12-20T10:34:45.274Z"
+  },
+  {
+   "slot": "R2",
+   "kind": "replay",
+   "runs": "C2-late",
+   "status": "done",
+   "startedAt": "2026-12-20T10:34:45.275Z",
+   "traceSha256": "85e15454f78bc3e59301c379e5b930f47d68cd973479a9f8749bd3eeb1bd160d",
+   "soilUnchanged": true,
+   "replayEqual": true,
+   "endedAt": "2026-12-20T10:34:45.275Z"
+  },
+  {
+   "slot": "R3",
+   "kind": "replay",
+   "runs": "C4-on",
+   "status": "done",
+   "startedAt": "2026-12-20T10:34:45.276Z",
+   "traceSha256": "d33ac5afc7da270366e8dfa4e36681e5c7c24b4132134f5ed9bb4795baff6d2a",
+   "soilUnchanged": true,
+   "replayEqual": true,
+   "endedAt": "2026-12-20T10:34:45.277Z"
+  },
+  {
+   "slot": "R4",
+   "kind": "replay",
+   "runs": "C7-on",
+   "status": "done",
+   "startedAt": "2026-12-20T10:34:45.277Z",
+   "traceSha256": "db1e5523a5986bdf4d88298005cb7e4ae0c97f572e61f9764c033c043e8ff23f",
+   "soilUnchanged": true,
+   "replayEqual": true,
+   "endedAt": "2026-12-20T10:34:45.278Z"
+  }
+ ]
+}

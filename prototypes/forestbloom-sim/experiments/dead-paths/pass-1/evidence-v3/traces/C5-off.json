@@ -1,0 +1,880 @@
+{
+ "setup": "synthetic; Willow (1,2) broadleaf body kept in both arms, age 0 lifespan 10; Oak (2,2) every 2, countdown 2, filter broadleaf",
+ "prediction": "period 2: 2 fires (seasons 1 and 3), 2 productive",
+ "trace": {
+  "case": "C5",
+  "runs": [
+   {
+    "id": "C5:s0:end",
+    "scope": "end",
+    "vitalityBefore": 0,
+    "vitalityAfter": 0,
+    "before": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Willow",
+       "x": 1,
+       "y": 2,
+       "age": 0,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Oak",
+       "x": 2,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        2
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "after": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Willow",
+       "x": 1,
+       "y": 2,
+       "age": 0,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Oak",
+       "x": 2,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "fires": []
+   },
+   {
+    "id": "C5:s0:end#2",
+    "scope": "end#2",
+    "vitalityBefore": 0,
+    "vitalityAfter": 0,
+    "before": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Willow",
+       "x": 1,
+       "y": 2,
+       "age": 0,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Oak",
+       "x": 2,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "after": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Willow",
+       "x": 1,
+       "y": 2,
+       "age": 1,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Oak",
+       "x": 2,
+       "y": 2,
+       "age": 4,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "fires": []
+   },
+   {
+    "id": "C5:s1:end",
+    "scope": "end",
+    "vitalityBefore": 0,
+    "vitalityAfter": 10,
+    "before": {
+     "season": 1,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Willow",
+       "x": 1,
+       "y": 2,
+       "age": 1,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Oak",
+       "x": 2,
+       "y": 2,
+       "age": 4,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "after": {
+     "season": 1,
+     "vitality": 10,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Willow",
+       "x": 1,
+       "y": 2,
+       "age": 1,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Oak",
+       "x": 2,
+       "y": 2,
+       "age": 4,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        2
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "fires": [
+     {
+      "id": "C5:s1:end:w1:t2:r0",
+      "wave": 1,
+      "tree": 2,
+      "name": "Oak",
+      "rule": 0,
+      "trigger": "timer",
+      "origin": "auto",
+      "targets": [
+       {
+        "cell": "1,2",
+        "treeAtRunStart": 1
+       }
+      ],
+      "fizzled": [],
+      "base": 10,
+      "absorbed": 0,
+      "own": 1,
+      "value": 10,
+      "wakers": []
+     }
+    ]
+   },
+   {
+    "id": "C5:s1:end#2",
+    "scope": "end#2",
+    "vitalityBefore": 10,
+    "vitalityAfter": 10,
+    "before": {
+     "season": 1,
+     "vitality": 10,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Willow",
+       "x": 1,
+       "y": 2,
+       "age": 1,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Oak",
+       "x": 2,
+       "y": 2,
+       "age": 4,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        2
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "after": {
+     "season": 1,
+     "vitality": 10,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Willow",
+       "x": 1,
+       "y": 2,
+       "age": 2,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Oak",
+       "x": 2,
+       "y": 2,
+       "age": 5,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        2
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "fires": []
+   },
+   {
+    "id": "C5:s2:end",
+    "scope": "end",
+    "vitalityBefore": 10,
+    "vitalityAfter": 10,
+    "before": {
+     "season": 2,
+     "vitality": 10,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Willow",
+       "x": 1,
+       "y": 2,
+       "age": 2,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Oak",
+       "x": 2,
+       "y": 2,
+       "age": 5,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        2
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "after": {
+     "season": 2,
+     "vitality": 10,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Willow",
+       "x": 1,
+       "y": 2,
+       "age": 2,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Oak",
+       "x": 2,
+       "y": 2,
+       "age": 5,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "fires": []
+   },
+   {
+    "id": "C5:s2:end#2",
+    "scope": "end#2",
+    "vitalityBefore": 10,
+    "vitalityAfter": 10,
+    "before": {
+     "season": 2,
+     "vitality": 10,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Willow",
+       "x": 1,
+       "y": 2,
+       "age": 2,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Oak",
+       "x": 2,
+       "y": 2,
+       "age": 5,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "after": {
+     "season": 2,
+     "vitality": 10,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Willow",
+       "x": 1,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Oak",
+       "x": 2,
+       "y": 2,
+       "age": 6,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "fires": []
+   },
+   {
+    "id": "C5:s3:end",
+    "scope": "end",
+    "vitalityBefore": 10,
+    "vitalityAfter": 20,
+    "before": {
+     "season": 3,
+     "vitality": 10,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Willow",
+       "x": 1,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Oak",
+       "x": 2,
+       "y": 2,
+       "age": 6,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "after": {
+     "season": 3,
+     "vitality": 20,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Willow",
+       "x": 1,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Oak",
+       "x": 2,
+       "y": 2,
+       "age": 6,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        2
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "fires": [
+     {
+      "id": "C5:s3:end:w1:t2:r0",
+      "wave": 1,
+      "tree": 2,
+      "name": "Oak",
+      "rule": 0,
+      "trigger": "timer",
+      "origin": "auto",
+      "targets": [
+       {
+        "cell": "1,2",
+        "treeAtRunStart": 1
+       }
+      ],
+      "fizzled": [],
+      "base": 10,
+      "absorbed": 0,
+      "own": 1,
+      "value": 10,
+      "wakers": []
+     }
+    ]
+   },
+   {
+    "id": "C5:s3:end#2",
+    "scope": "end#2",
+    "vitalityBefore": 20,
+    "vitalityAfter": 20,
+    "before": {
+     "season": 3,
+     "vitality": 20,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Willow",
+       "x": 1,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Oak",
+       "x": 2,
+       "y": 2,
+       "age": 6,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        2
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "after": {
+     "season": 3,
+     "vitality": 20,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Willow",
+       "x": 1,
+       "y": 2,
+       "age": 4,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Oak",
+       "x": 2,
+       "y": 2,
+       "age": 7,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        2
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "fires": []
+   }
+  ],
+  "events": [],
+  "marks": [
+   {
+    "at": "end",
+    "state": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Willow",
+       "x": 1,
+       "y": 2,
+       "age": 0,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Oak",
+       "x": 2,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        2
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    }
+   },
+   {
+    "at": "end",
+    "state": {
+     "season": 1,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Willow",
+       "x": 1,
+       "y": 2,
+       "age": 1,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Oak",
+       "x": 2,
+       "y": 2,
+       "age": 4,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    }
+   },
+   {
+    "at": "end",
+    "state": {
+     "season": 2,
+     "vitality": 10,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Willow",
+       "x": 1,
+       "y": 2,
+       "age": 2,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Oak",
+       "x": 2,
+       "y": 2,
+       "age": 5,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        2
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    }
+   },
+   {
+    "at": "end",
+    "state": {
+     "season": 3,
+     "vitality": 10,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "Willow",
+       "x": 1,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 2,
+       "name": "Oak",
+       "x": 2,
+       "y": 2,
+       "age": 6,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        1
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    }
+   }
+  ]
+ },
+ "observed": {
+  "perSeason": [
+   {
+    "season": 0,
+    "countdownBefore": 2,
+    "effectivePeriod": 2,
+    "countdownAfter": 1,
+    "fires": 0,
+    "productiveFires": 0,
+    "targets": [],
+    "gained": 0,
+    "willowAlive": true
+   },
+   {
+    "season": 1,
+    "countdownBefore": 1,
+    "effectivePeriod": 2,
+    "countdownAfter": 2,
+    "fires": 1,
+    "productiveFires": 1,
+    "targets": [
+     [
+      "1,2"
+     ]
+    ],
+    "gained": 10,
+    "willowAlive": true
+   },
+   {
+    "season": 2,
+    "countdownBefore": 2,
+    "effectivePeriod": 2,
+    "countdownAfter": 1,
+    "fires": 0,
+    "productiveFires": 0,
+    "targets": [],
+    "gained": 0,
+    "willowAlive": true
+   },
+   {
+    "season": 3,
+    "countdownBefore": 1,
+    "effectivePeriod": 2,
+    "countdownAfter": 2,
+    "fires": 1,
+    "productiveFires": 1,
+    "targets": [
+     [
+      "1,2"
+     ]
+    ],
+    "gained": 10,
+    "willowAlive": true
+   }
+  ]
+ }
+}

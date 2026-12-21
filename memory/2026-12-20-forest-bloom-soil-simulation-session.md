@@ -1,10 +1,12 @@
 # Forest_Bloom · Soil simulation session, passes 1 to 5 · 2026-12-19 to 20
 
-**Resume Forest_Bloom soil here.** The owner wants players to adapt their forest to the land **and** reshape land for future trees. Keep the rules easy to predict. The [pass 5 review](2026-12-20-forest-bloom-soil-pass-5-results.md) holds the evidence, open choices and proposed next comparison. See [playbook v3.36 and v3.37, section 4](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md) for the methods.
+**Historical Soil v1 record.** [Resume the later session](2026-12-20-forest-bloom-dead-paths-session.md) for deliberate cell and regional upgrades, and the separate dead-path study. The richness comparison below is parked. Commit `8a3c343` subsequently included passes 3–5 and distribution on main.
+
+The owner wants players to adapt their forest to the land **and** reshape land for future trees. Keep the rules easy to predict. The [pass 5 review](2026-12-20-forest-bloom-soil-pass-5-results.md) holds the evidence, open choices and proposed next comparison. See [playbook v3.36 and v3.37, section 4](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md) for the methods.
 
 **Working agreement.** Owner and Codex lead design and interpret results. Claude Opus implements and runs simulations from a handoff. When the owner asked why Codex was implementing during the distribution discussion, Codex stopped and handed the unfinished work to Claude. For progress requests, check saved outputs and report what is complete. For completion requests, verify the work. Leave implementation to Claude unless the owner changes the assignment. A proposal to compare variants leaves the final rule open.
 
-## Where things stand
+## Checkout at the time of the soil study
 
 - Branch `feat/forestbloom-soil-v1`, not merged, not pushed. Last commit `40dce3d` (pass 2). **Passes 3, 4 and 5, the charge timing change and `src/distribution.js` exist only in the working tree.** A clean checkout lacks them.
 - Final review passed 211/211 tests. Claude also reported the same scalar-soil hash as `main` over 60 games. The [pass 5 manifest](../prototypes/forestbloom-sim/experiments/soil-v1/pass-5/MANIFEST.json) identifies the experiment files beyond the commit.

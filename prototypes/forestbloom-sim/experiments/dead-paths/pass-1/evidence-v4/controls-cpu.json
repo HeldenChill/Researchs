@@ -1,0 +1,19 @@
+{
+ "command": "node controls-v4.mjs",
+ "childProcesses": "none",
+ "cpu": {
+  "wallMs": 41,
+  "cpuMs": 16,
+  "avgOneCpu": 0.395,
+  "shortRun": true,
+  "peak1sMsUpperBound": 0,
+  "peakSpanMs": 0,
+  "peakFirstPartialSecondMs": 16,
+  "pauses": 0,
+  "overruns": 0,
+  "overrunLog": [],
+  "slices": 0,
+  "finalSliceMs": 50,
+  "accountingFailures": 0
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "wallMs": 72,
+ "cpuMs": 108,
+ "avgOneCpu": 1.495,
+ "shortRun": true,
+ "peak1sMsUpperBound": 0,
+ "peakSpanMs": 0,
+ "peakFirstPartialSecondMs": 31,
+ "pauses": 0,
+ "overruns": 0,
+ "overrunLog": [],
+ "slices": 0,
+ "finalSliceMs": 50,
+ "accountingFailures": 0
+}

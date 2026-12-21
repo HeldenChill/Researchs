@@ -2,6 +2,14 @@
 
 **Map how the 23 core words interact. Run only the bounded structural study below.** Read the [approved design](../docs/superpowers/specs/2026-12-20-forest-bloom-dead-paths-pass-1-design.md). Owner and Codex lead design and review. Claude implements the experiment, verifies it and reports. Keep the PC cool even if the report remains partial.
 
+## Closed after report 4
+
+See [Codex review and results](2026-12-20-forest-bloom-dead-paths-pass-1-results.md). All allocations below are spent. Keep the standing CPU budget for future work. Continue with the [approved Pass 2 handoff](2026-12-20-forest-bloom-dead-paths-pass-2-opus-handoff.md).
+
+## Historical scope after report 3
+
+**Read the [current execution brief](2026-12-20-forest-bloom-dead-paths-pass-1-replacements.md) first.** It supersedes all earlier run allowances, including report 3's proposal. Validate all setups before spending any slot. Run both arms of C2, C3, C6 and C7 only, up to **8 replacement executions plus 2 exact replays**. Keep C1, C4, C5, the census and the revised map. Pass 2 and vocabulary expansion remain on hold.
+
 ## CPU protection comes first
 
 **Standing rule for all Forest_Bloom simulation passes, tests and reruns on this PC.** The owner monitors temperature and will flag problems. Do not track temperatures or wait for HWMonitor, CSV logging or a sensor preflight. This supersedes the original thermal instructions, including the blocker in the first source review.
@@ -37,7 +45,7 @@ For each family separate trigger, eligibility, effect reach, selection, operatio
 
 Inventory all 23 `WORDS` by actor, slot, inputs, effects and constraints. Distinguish `SOIL_WORDS`, event values, tags and counters. Include world and player consumers even where their rules are hardcoded. List legal constructs the generator omits.
 
-Stream `enumerate()` through `classify()` once in batches. Reconcile the historical 52,920 raw candidates with current bounds, duplicate keys and counts of invalid, unsupported, inert and valid rows. Preserve the original status and record study exclusions separately. Check inert reasons against current engine semantics. A compiler limitation proves nothing about gameplay value.
+Reuse the saved 52,920 rows and their classifications. Preserve the original status and record study exclusions separately. Check inert reasons against current engine semantics. A compiler limitation proves nothing about gameplay value.
 
 ## 1B. Map causal connections
 
@@ -53,7 +61,7 @@ For each link mark engine-witnessed, inferred from a rule, impossible within spe
 
 Use matched deterministic boards with one positive case and one control per interaction below. Change one factor per pair. Hold body, tags, cell, seed and other rules fixed unless that field is the intervention. To isolate a sentence, disable only its effect on a clone and preserve the tree. Log divergent draws or later actions. Compare immediate results and delayed consequences. Keep hypothetical controls separate from legal play.
 
-Reserve up to 20 runs for paired cases and 4 for replays, **24 fixture runs total**, at most 5×5 cells and 6 seasons each. Record season mode, seed, board, actions, fired rules, state deltas and returned points. Use multi mode for store tests. Bound births and waves, flag truncated cases as unresolved.
+All earlier allocations are closed. Use only the four pairs and two replays in the [current execution brief](2026-12-20-forest-bloom-dead-paths-pass-1-replacements.md). The table below describes the original study. Keep at most 5×5 cells and 6 seasons per case. Record season mode, seed, board, actions, fired rules, state deltas and returned points. Use multi mode for store tests. Bound births and waves, flag truncated cases as unresolved.
 
 | Interaction | Check |
 |---|---|

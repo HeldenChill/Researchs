@@ -1,0 +1,53 @@
+{
+ "pass": true,
+ "fails": [],
+ "slots": {
+  "H": 48,
+  "D": 23,
+  "C": 230
+ },
+ "handReport": {
+  "matchedEqual": 23,
+  "matchedGroups": 23,
+  "nativeEqual": 0,
+  "nativeGroups": 23
+ },
+ "replays": [
+  {
+   "key": "C:H:deliberate:2205:native:replant",
+   "equal": true,
+   "traceHash": "192d0666"
+  },
+  {
+   "key": "C:H:deliberate:2212:native:replant",
+   "equal": true,
+   "traceHash": "9b11cc53"
+  },
+  {
+   "key": "C:H:deliberate:2212:native:elsewhere",
+   "equal": true,
+   "traceHash": "77956ec6"
+  },
+  {
+   "key": "C:H:ordinary:2210:native:replant",
+   "equal": true,
+   "traceHash": "4c4b2e5b"
+  }
+ ],
+ "soil": "checked zero after every season in run.mjs (a nonzero cell throws and fails the slot); 0 failed slots",
+ "cpu": {
+  "wallMs": 295,
+  "cpuMs": 125,
+  "avgOneCpu": 0.424,
+  "shortRun": true,
+  "peak1sMsUpperBound": 0,
+  "peakSpanMs": 0,
+  "peakFirstPartialSecondMs": 125,
+  "pauses": 0,
+  "overruns": 0,
+  "overrunLog": [],
+  "slices": 2,
+  "finalSliceMs": 50,
+  "accountingFailures": 0
+ }
+}

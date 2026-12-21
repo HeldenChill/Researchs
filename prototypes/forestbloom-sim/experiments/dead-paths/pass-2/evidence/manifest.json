@@ -1,0 +1,173 @@
+{
+ "study": "Forest_Bloom dead paths Pass 2",
+ "locked": "2026-12-20T11:17:57.006Z",
+ "node": "v24.12.0",
+ "config": {
+  "fireCap": null,
+  "seedlingCap": null,
+  "keepPicks": 1,
+  "mutationChance": 0,
+  "shapeMutation": false,
+  "handSize": 3,
+  "boardSize": 8,
+  "seasonsPerYear": 4,
+  "years": 20,
+  "soilBonus": 0.25,
+  "oldAgeMargin": 2,
+  "chainMode": "waves",
+  "waveCap": 200,
+  "presetSet": "reaction",
+  "breedMode": "hand",
+  "drawMode": "fresh",
+  "graftBonus": 0.5,
+  "sproutMature": 2,
+  "groveLevels": 3,
+  "hazelTimes": 0.2,
+  "seasonMode": "multi",
+  "energyYield": 1,
+  "snagRot": null,
+  "lifeScale": 1,
+  "soilModel": "scalar",
+  "soilK": 0.25,
+  "soilDelta": 0.25,
+  "soilLegacy": 4,
+  "soilEarlyYield": 0.5,
+  "soilChargeCaptured": true,
+  "soilMap": {
+   "type": "regions",
+   "m0": [
+    0.5,
+    1.5
+   ],
+   "p": [
+    0,
+    8
+   ],
+   "scale": 4
+  },
+  "scoring": "d"
+ },
+ "excludedFromPool": [
+  "Alder"
+ ],
+ "seeds": [
+  2201,
+  2202,
+  2203,
+  2204,
+  2205,
+  2206,
+  2207,
+  2208,
+  2209,
+  2210,
+  2211,
+  2212,
+  2213,
+  2214,
+  2215,
+  2216,
+  2217,
+  2218,
+  2219,
+  2220,
+  2221,
+  2222,
+  2223,
+  2224
+ ],
+ "historySeasons": 24,
+ "horizonEnds": 12,
+ "sampleEnds": [
+  1,
+  3,
+  6,
+  12
+ ],
+ "plans": {
+  "replant": "[fig] trigger, then successor on the victim cell if cleared; else no successor (fallback).",
+  "elsewhere": "[fig] trigger, then successor on the rival cell: legal, not the victim cell, most occupied neighbours (trees + snags), then y, x.",
+  "save": "[fig] trigger, end season.",
+  "keep": "Farmer this season with no fig-like or remover cards and no cell within 1 of any waker. Plain farmer afterwards.",
+  "wait": "Keep restrictions plus victim cell barred and a store successor reserved, every season, until the victim is gone and its cell is free; then that season's free placement goes there (reserved store successor if still usable, else hand card 0). Plain farmer afterwards. Fig or blight removal is a competing event, never a natural wait.",
+  "decisionSeason": "Every arm ends the decision season after its plan actions. Later seasons: farmer (wait: the wait rule).",
+  "rivalSites": "Chosen from visible information at the time of the successor placement."
+ },
+ "draws": {
+  "native": "each arm keeps its own RNG",
+  "matched": "later hands drawn from makeRng(fnv(history|season)) swapped in only during startSeason; decision hand unchanged; hand hashes asserted equal each season"
+ },
+ "budget": {
+  "histories": 48,
+  "decisions": 48,
+  "continuations": 480,
+  "replays": 4,
+  "searchGames": 0
+ },
+ "policies": {
+  "ordinary": "BOTS.farmer as farmerLoop (hash-checked against BOTS.farmer on a clone every season). Checkpoint after startSeason, before the first placement.",
+  "deliberate": "Builder. Template rows y+dy: T 1,3, A 2,3, R 3,3, F 4,3, V 4,4; anchors dy 0,-3. Slot order R, V, A, then F only when R, V and A are filled. Hand cards only for slots; store seeds are payment. First placement free; an extra only while usable seeds minus its need stay >= 3. Unused free placement -> nursery rows 6,7 (Linden first, else first card that is neither fig-like nor a remover; most tree neighbours, then y, x; never in the fig reach or trigger cell). Missing draw: count a missed season. Blocked template cell (snag with no clearer in range, unrelated tree, or tree on T) at 2 checkpoints in a row: switch once to anchor dy -3. Builder never fires the trigger itself."
+ },
+ "scan": {
+  "stages": [
+   "no candidate",
+   "candidate",
+   "unique target",
+   "legal trigger",
+   "expected clearer",
+   "distinct successor",
+   "payable seeds",
+   "alternative site"
+  ],
+  "routeB": "Living, awake fig-like tree; victims = living trees its rule could select (pick ignored); unique -> trigger = first waker (on neighbor planted, roots, activate) whose network holds the fig, first legal cell within 1 of it and outside the fig reach (y, x order); clearer = awake death-listening deadwood remover covering the victim cell; cards: trigger = first card (hand order, then store oldest) that is neither remover nor waker (else first non-remover), successor = next distinct non-remover; seeds: oldest first, each placement pays what it lacks (costs p, p+1); alternative site = any other legal cell.",
+  "routeA": "Fig-like card in hand or usable store; fig cell legal, distance >= 2 from every waker, touching that waker network, exactly one victim in its reach; trigger cell within 1 of the waker, outside the fig reach; costs p, p+1, p+2.",
+  "priority": "Route A at stage 7 first, then route B at stage 7 in tree order. Ambiguous targets (more than one) never nominated, counted.",
+  "firstDecision": "First nominated checkpoint per history. The history then continues unmodified and keeps counting."
+ },
+ "outcome": {
+  "primary": "paired difference in cumulative Vitality from the checkpoint through 6 season ends",
+  "horizons": [
+   "post-action",
+   "end 1",
+   "end 3",
+   "end 6",
+   "end 12"
+  ],
+  "comparisons": {
+   "site": "replant - elsewhere",
+   "cost": "replant - save",
+   "strategy": "replant - keep",
+   "timing": "replant - wait"
+  }
+ },
+ "stopping": "Pacer second overrun, owner heat warning, any invalid arm reported (never retried), budget exhausted. Wave cap hit marks a branch unresolved.",
+ "cpu": {
+  "workers": 1,
+  "priority": "below normal",
+  "targetOneCpu": 0.5,
+  "sliceMs": 50,
+  "pauseAtMsPerSecond": 700,
+  "stopOnSecondOverrun": true
+ },
+ "code": {
+  "lib.mjs": "2fecbdf3cbff4024e8839ff3c8011bb6409d5c3b4bdf9ab63298bda0064cafcb",
+  "run.mjs": "b150bff24650c5f1bf64e4360bdccbcff28801c70bce539724a028212793f4cc",
+  "preflight.test.mjs": "0f19a404e1525ae104917117e08c6699940354ebaba7aba946df143e75b3a7ea",
+  "../pass-1/pacer.mjs": "2986ffd4b46457161a385239f899b8a5476eb1584d311cbe1f2f6f9bb4a6b054",
+  "../../../src/board.js": "fc64afd46502032e54fa5e02a0ae47e2f574c1c2e17c8b256f4a004077247678",
+  "../../../src/agent.js": "2662c33ff06a41491b32346d6b7cb203e1d549b666c6a3dc75d9ac7026cd8870",
+  "../../../src/bots.js": "67810af3b04af323d33c72ff7edd129313d868c822a64a7d6859237bdef5104f",
+  "../../../src/economy.js": "a0de918b34980400a1e83a1a7c28c8221329d635c69d82352dd13c9371413a38",
+  "../../../src/season.js": "6a35152c082d2d68a4bc4a83ba40fc70df55d86b06aa821765d463c7a38507b7",
+  "../../../src/waves.js": "876eaafe6f8f294c9a060102e0ffee6a26c434308e6cc9e0db0b541b7882e982",
+  "../../../src/rules.js": "a79012d6913a9b7991e09f9072982aee3a2f2af4675bb77b96d2cc2713d1fd3b",
+  "../../../src/presets.js": "b1d0f686d69ab635c0d4910c2055047e934d0008e6bed0130dc7405fcf393758",
+  "../../../src/rng.js": "45c6462916d6e18e5114a599bb82dc3148e09adbfff8abcfb059fdd4e139d0cc",
+  "../../../src/config.js": "2d7ba1617d3ec46ed0686a986532288167200c8806eccd50413fdb3f1399c7a1",
+  "../../../src/breed.js": "610a433dcb21a387ce2108ca497f3806485d7294a0afcfac71a5af9c514c8055",
+  "../../../src/boardbreed.js": "e54c3f3cb8aae60db14dffbb307255bd46a9afbeb836925f5c2a7f5615b52290",
+  "../../../src/reach.js": "78f51628f1d203dfd34798bfcb7d4c8445adb4940b3e03c16abe96f766081302",
+  "../../../src/soil.js": "0d5ff60c5e260e568131937173dde1bb2b4fa112a1bcaaa3401b0da169136020",
+  "../../../src/distribution.js": "9172090acf70436b9f3ef4ffce1d8d09697a3d04c399a1e55f714aff6cbe9bc1"
+ }
+}

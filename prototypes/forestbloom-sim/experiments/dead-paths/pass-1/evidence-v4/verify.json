@@ -1,0 +1,83 @@
+{
+ "checks": [
+  "all pass"
+ ],
+ "perCase": {
+  "C2-due": {
+   "status": "done",
+   "runs": 2,
+   "fires": 3,
+   "replayEqual": null
+  },
+  "C2-late": {
+   "status": "done",
+   "runs": 2,
+   "fires": 3,
+   "replayEqual": null
+  },
+  "C3-on": {
+   "status": "done",
+   "runs": 7,
+   "fires": 3,
+   "replayEqual": null
+  },
+  "C3-off": {
+   "status": "done",
+   "runs": 7,
+   "fires": 2,
+   "replayEqual": null
+  },
+  "C6-on": {
+   "status": "done",
+   "runs": 4,
+   "fires": 2,
+   "replayEqual": null
+  },
+  "C6-off": {
+   "status": "done",
+   "runs": 4,
+   "fires": 2,
+   "replayEqual": null
+  },
+  "C7-on": {
+   "status": "done",
+   "runs": 2,
+   "fires": 3,
+   "replayEqual": null
+  },
+  "C7-off": {
+   "status": "done",
+   "runs": 1,
+   "fires": 2,
+   "replayEqual": null
+  },
+  "R1": {
+   "status": "done",
+   "runs": 2,
+   "fires": 3,
+   "replayEqual": true
+  },
+  "R2": {
+   "status": "done",
+   "runs": 4,
+   "fires": 2,
+   "replayEqual": true
+  }
+ },
+ "returnEdges": 9,
+ "cpu": {
+  "wallMs": 35,
+  "cpuMs": 16,
+  "avgOneCpu": 0.455,
+  "shortRun": true,
+  "peak1sMsUpperBound": 0,
+  "peakSpanMs": 0,
+  "peakFirstPartialSecondMs": 16,
+  "pauses": 0,
+  "overruns": 0,
+  "overrunLog": [],
+  "slices": 0,
+  "finalSliceMs": 50,
+  "accountingFailures": 0
+ }
+}

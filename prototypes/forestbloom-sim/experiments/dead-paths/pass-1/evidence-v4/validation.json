@@ -1,0 +1,105 @@
+{
+ "setups": {
+  "C2-due": "ok",
+  "C2-late": "ok",
+  "C3-on": "ok",
+  "C3-off": "ok",
+  "C6-on": "ok",
+  "C6-off": "ok",
+  "C7-on": "ok",
+  "C7-off": "ok"
+ },
+ "pairs": {
+  "C2-due vs C2-late": {
+   "intervention": "trees.2.countdown",
+   "differences": [
+    {
+     "path": "trees.2.countdown",
+     "a": 1,
+     "b": 3
+    }
+   ],
+   "stray": [],
+   "ok": true
+  },
+  "C3-on vs C3-off": {
+   "intervention": "trees.1.rule.do",
+   "differences": [
+    {
+     "path": "trees.1.rule.do.1",
+     "a": {
+      "verb": "activate"
+     }
+    }
+   ],
+   "stray": [],
+   "ok": true
+  },
+  "C6-on vs C6-off": {
+   "intervention": "trees.0.rule.do",
+   "differences": [
+    {
+     "path": "trees.0.rule.do.1",
+     "a": {
+      "verb": "change",
+      "op": "create child"
+     }
+    }
+   ],
+   "stray": [],
+   "ok": true
+  },
+  "C7-on vs C7-off": {
+   "intervention": "trees.2.rule.do",
+   "differences": [
+    {
+     "path": "trees.2.rule.do.1",
+     "a": {
+      "verb": "change",
+      "op": "remove"
+     }
+    }
+   ],
+   "stray": [],
+   "ok": true
+  }
+ },
+ "negative": {
+  "old C2-late (every 1, countdown 3)": {
+   "rejected": true,
+   "errors": [
+    "tree 2 B: countdown 3 outside 1..1 (effective period)"
+   ]
+  },
+  "old C3 (raw on planted)": {
+   "rejected": true,
+   "errors": [
+    "tree 1 Caller: runtime event \"planted\" is never emitted (engine names: neighbor planted, death, remove, activate, birth)"
+   ]
+  },
+  "old C6 (partner with empty do)": {
+   "rejected": true,
+   "errors": [
+    "tree 0 Linden: breeding partner M has an empty action list (breed.js reads doSteps[0])",
+    "tree 1 M: empty action list",
+    "tree 1 M: grammar: DO: needs at least one step (only player end season may be empty)"
+   ]
+  },
+  "old C7 (raw on planted)": {
+   "rejected": true,
+   "errors": [
+    "tree 0 K: runtime event \"planted\" is never emitted (engine names: neighbor planted, death, remove, activate, birth)"
+   ]
+  },
+  "unrelated pair difference": {
+   "rejected": true,
+   "stray": [
+    {
+     "path": "trees.0.age",
+     "a": 3,
+     "b": 4
+    }
+   ]
+  }
+ }
+}

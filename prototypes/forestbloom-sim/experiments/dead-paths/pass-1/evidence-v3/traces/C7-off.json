@@ -1,0 +1,484 @@
+{
+ "setup": "multi mode, synthetic store of 3 seeds born before season 0; placement 1 at (1,1) wakes K, which removes young conifer V at (2,2); Rw (3,2) hears death",
+ "prediction": "blight snag stays; placement 2 rejected \"cell taken\", state unchanged",
+ "trace": {
+  "case": "C7",
+  "runs": [
+   {
+    "id": "C7:s0:place1",
+    "scope": "place1",
+    "vitalityBefore": 0,
+    "vitalityAfter": 0,
+    "before": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "K",
+       "x": 1,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 2,
+       "name": "V",
+       "x": 2,
+       "y": 2,
+       "age": 1,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "Rw",
+       "x": 3,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [
+      {
+       "id": 1,
+       "bornSeason": -1,
+       "name": "Card1"
+      },
+      {
+       "id": 2,
+       "bornSeason": -1,
+       "name": "Card2"
+      },
+      {
+       "id": 3,
+       "bornSeason": -1,
+       "name": "Card3"
+      }
+     ],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "after": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 1,
+     "trees": [
+      {
+       "id": 1,
+       "name": "K",
+       "x": 1,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 2,
+       "name": "V",
+       "x": 2,
+       "y": 2,
+       "age": 1,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "Rw",
+       "x": 3,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 4,
+       "name": "Card1",
+       "x": 1,
+       "y": 1,
+       "age": 0,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [
+      {
+       "id": 2,
+       "bornSeason": -1,
+       "name": "Card2"
+      },
+      {
+       "id": 3,
+       "bornSeason": -1,
+       "name": "Card3"
+      }
+     ],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "fires": []
+   }
+  ],
+  "events": [
+   {
+    "seq": 0,
+    "scope": "place1",
+    "type": "neighbor planted",
+    "sourceId": 4,
+    "affectedId": 4,
+    "cell": {
+     "x": 1,
+     "y": 1
+    },
+    "origin": "player",
+    "byFire": null
+   }
+  ],
+  "marks": [
+   {
+    "at": "place1",
+    "state": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 0,
+     "trees": [
+      {
+       "id": 1,
+       "name": "K",
+       "x": 1,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 2,
+       "name": "V",
+       "x": 2,
+       "y": 2,
+       "age": 1,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "Rw",
+       "x": 3,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [
+      {
+       "id": 1,
+       "bornSeason": -1,
+       "name": "Card1"
+      },
+      {
+       "id": 2,
+       "bornSeason": -1,
+       "name": "Card2"
+      },
+      {
+       "id": 3,
+       "bornSeason": -1,
+       "name": "Card3"
+      }
+     ],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    }
+   },
+   {
+    "at": "after placement 1",
+    "state": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 1,
+     "trees": [
+      {
+       "id": 1,
+       "name": "K",
+       "x": 1,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 2,
+       "name": "V",
+       "x": 2,
+       "y": 2,
+       "age": 1,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "Rw",
+       "x": 3,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 4,
+       "name": "Card1",
+       "x": 1,
+       "y": 1,
+       "age": 0,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [
+      {
+       "id": 2,
+       "bornSeason": -1,
+       "name": "Card2"
+      },
+      {
+       "id": 3,
+       "bornSeason": -1,
+       "name": "Card3"
+      }
+     ],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    },
+    "cell22": {
+     "plantable": false
+    }
+   },
+   {
+    "at": "place2",
+    "state": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 1,
+     "trees": [
+      {
+       "id": 1,
+       "name": "K",
+       "x": 1,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 2,
+       "name": "V",
+       "x": 2,
+       "y": 2,
+       "age": 1,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "Rw",
+       "x": 3,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 4,
+       "name": "Card1",
+       "x": 1,
+       "y": 1,
+       "age": 0,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [
+      {
+       "id": 2,
+       "bornSeason": -1,
+       "name": "Card2"
+      },
+      {
+       "id": 3,
+       "bornSeason": -1,
+       "name": "Card3"
+      }
+     ],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    }
+   },
+   {
+    "at": "after placement 2 attempt",
+    "state": {
+     "season": 0,
+     "vitality": 0,
+     "energy": 0,
+     "placements": 1,
+     "trees": [
+      {
+       "id": 1,
+       "name": "K",
+       "x": 1,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 2,
+       "name": "V",
+       "x": 2,
+       "y": 2,
+       "age": 1,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 3,
+       "name": "Rw",
+       "x": 3,
+       "y": 2,
+       "age": 3,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      },
+      {
+       "id": 4,
+       "name": "Card1",
+       "x": 1,
+       "y": 1,
+       "age": 0,
+       "lifespan": 10,
+       "cooldown": 0,
+       "countdown": [
+        0
+       ]
+      }
+     ],
+     "snags": [],
+     "store": [
+      {
+       "id": 2,
+       "bornSeason": -1,
+       "name": "Card2"
+      },
+      {
+       "id": 3,
+       "bornSeason": -1,
+       "name": "Card3"
+      }
+     ],
+     "soil": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    }
+   }
+  ]
+ },
+ "observed": {
+  "play1": {
+   "ok": true,
+   "gained": 0,
+   "cost": 0
+  },
+  "play2": {
+   "ok": false,
+   "reason": "cell taken"
+  },
+  "energyBefore": 0,
+  "energyAfter": 0,
+  "storeBefore": [
+   2,
+   3
+  ],
+  "storeAfter": [
+   2,
+   3
+  ],
+  "cell22Before": {
+   "tree": "V",
+   "snag": null
+  },
+  "cell22After": {
+   "tree": "V",
+   "snag": null
+  },
+  "unchangedOnReject": true
+ }
+}

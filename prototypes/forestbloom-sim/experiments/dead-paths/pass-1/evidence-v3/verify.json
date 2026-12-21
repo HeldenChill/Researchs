@@ -1,0 +1,128 @@
+{
+ "checks": [
+  "all pass"
+ ],
+ "perCase": {
+  "C1-square": {
+   "status": "done",
+   "runs": 2,
+   "fires": 2,
+   "replayEqual": null
+  },
+  "C1-cross": {
+   "status": "done",
+   "runs": 2,
+   "fires": 2,
+   "replayEqual": null
+  },
+  "C2-due": {
+   "status": "done",
+   "runs": 2,
+   "fires": 3,
+   "replayEqual": null
+  },
+  "C2-late": {
+   "status": "done",
+   "runs": 2,
+   "fires": 3,
+   "replayEqual": null
+  },
+  "C3-on": {
+   "status": "done",
+   "runs": 7,
+   "fires": 1,
+   "replayEqual": null
+  },
+  "C3-off": {
+   "status": "done",
+   "runs": 7,
+   "fires": 1,
+   "replayEqual": null
+  },
+  "C4-on": {
+   "status": "done",
+   "runs": 2,
+   "fires": 3,
+   "replayEqual": null
+  },
+  "C4-off": {
+   "status": "done",
+   "runs": 2,
+   "fires": 3,
+   "replayEqual": null
+  },
+  "C5-on": {
+   "status": "done",
+   "runs": 8,
+   "fires": 4,
+   "replayEqual": null
+  },
+  "C5-off": {
+   "status": "done",
+   "runs": 8,
+   "fires": 2,
+   "replayEqual": null
+  },
+  "C6-on": {
+   "status": "failed"
+  },
+  "C6-off": {
+   "status": "done",
+   "runs": 4,
+   "fires": 2,
+   "replayEqual": null
+  },
+  "C7-on": {
+   "status": "done",
+   "runs": 1,
+   "fires": 0,
+   "replayEqual": null
+  },
+  "C7-off": {
+   "status": "done",
+   "runs": 1,
+   "fires": 0,
+   "replayEqual": null
+  },
+  "R1": {
+   "status": "done",
+   "runs": 2,
+   "fires": 3,
+   "replayEqual": true
+  },
+  "R2": {
+   "status": "done",
+   "runs": 2,
+   "fires": 3,
+   "replayEqual": true
+  },
+  "R3": {
+   "status": "done",
+   "runs": 2,
+   "fires": 3,
+   "replayEqual": true
+  },
+  "R4": {
+   "status": "done",
+   "runs": 1,
+   "fires": 0,
+   "replayEqual": true
+  }
+ },
+ "returnEdges": 16,
+ "cpu": {
+  "wallMs": 18,
+  "cpuMs": 0,
+  "avgOneCpu": 0,
+  "shortRun": true,
+  "peak1sMsUpperBound": 0,
+  "peakSpanMs": 0,
+  "peakFirstPartialSecondMs": 0,
+  "pauses": 0,
+  "overruns": 0,
+  "overrunLog": [],
+  "slices": 0,
+  "finalSliceMs": 50,
+  "accountingFailures": 0
+ }
+}

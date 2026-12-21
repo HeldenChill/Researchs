@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: Codex regression: 720 ms burst inside the last second pauses
+ok 1 - Codex regression: 720 ms burst inside the last second pauses
+  ---
+  duration_ms: 1.2466
+  type: 'test'
+  ...
+# Subtest: exact 700 ms in the last second pauses
+ok 2 - exact 700 ms in the last second pauses
+  ---
+  duration_ms: 0.1225
+  type: 'test'
+  ...
+# Subtest: known below-limit case does not pause
+ok 3 - known below-limit case does not pause
+  ---
+  duration_ms: 0.1368
+  type: 'test'
+  ...
+# Subtest: first partial second: burst before 1 s still pauses
+ok 4 - first partial second: burst before 1 s still pauses
+  ---
+  duration_ms: 0.0997
+  type: 'test'
+  ...
+# Subtest: irregular sampling: steady work stays under budget, peak is an upper bound
+ok 5 - irregular sampling: steady work stays under budget, peak is an upper bound
+  ---
+  duration_ms: 1.97
+  type: 'test'
+  ...
+# Subtest: missing accounting pauses work, then resumes
+ok 6 - missing accounting pauses work, then resumes
+  ---
+  duration_ms: 0.1003
+  type: 'test'
+  ...
+# Subtest: accounting that never returns stops
+ok 7 - accounting that never returns stops
+  ---
+  duration_ms: 0.2802
+  type: 'test'
+  ...
+# Subtest: final partial slice: finish rests to the budget
+ok 8 - final partial slice: finish rests to the budget
+  ---
+  duration_ms: 0.0743
+  type: 'test'
+  ...
+# Subtest: final partial slice: finish still catches a burst
+ok 9 - final partial slice: finish still catches a burst
+  ---
+  duration_ms: 0.0896
+  type: 'test'
+  ...
+# Subtest: second overrun more than 10 s later stops the run
+ok 10 - second overrun more than 10 s later stops the run
+  ---
+  duration_ms: 2.9139
+  type: 'test'
+  ...
+# Subtest: long steady run averages at most half of one processor
+ok 11 - long steady run averages at most half of one processor
+  ---
+  duration_ms: 1.1425
+  type: 'test'
+  ...
+# Subtest: slice is at most 50 ms of CPU before a rest
+ok 12 - slice is at most 50 ms of CPU before a rest
+  ---
+  duration_ms: 0.0773
+  type: 'test'
+  ...
+# Subtest: short run is reported separately
+ok 13 - short run is reported separately
+  ---
+  duration_ms: 0.059
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 60.9506

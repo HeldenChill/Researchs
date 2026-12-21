@@ -1,0 +1,545 @@
+{
+ "key": "C:H:ordinary:2210:native:replant",
+ "siteDiff6": 1297.5,
+ "decision": {
+  "route": "B",
+  "figId": 21,
+  "fig": {
+   "x": 2,
+   "y": 3
+  },
+  "figCountdown": [
+   1
+  ],
+  "stage": 7,
+  "ambiguous": false,
+  "victim": {
+   "id": 36,
+   "x": 1,
+   "y": 3,
+   "name": "Aspen",
+   "age": 1,
+   "lifespan": 8
+  },
+  "wakerId": 36,
+  "triggerCell": {
+   "x": 0,
+   "y": 3
+  },
+  "clearerId": 20,
+  "cards": {
+   "trigger": {
+    "from": "hand",
+    "index": 0,
+    "name": "Yew"
+   },
+   "successor": {
+    "from": "hand",
+    "index": 1,
+    "name": "Elder"
+   }
+  },
+  "pay": {
+   "trigger": [],
+   "successor": [
+    17
+   ]
+  }
+ },
+ "armActions": [
+  {
+   "label": "trigger",
+   "card": "Yew",
+   "cell": {
+    "x": 0,
+    "y": 3
+   },
+   "pay": [],
+   "ok": true,
+   "reason": null,
+   "cost": 0,
+   "gained": 360
+  },
+  {
+   "label": "successor",
+   "card": "Elder",
+   "cell": {
+    "x": 1,
+    "y": 3
+   },
+   "pay": [
+    17
+   ],
+   "ok": true,
+   "reason": null,
+   "cost": 1,
+   "gained": 0
+  }
+ ],
+ "rootBy": {
+  "Oak": 470,
+  "Aspen": 5067.5,
+  "Rowan": 350,
+  "Yew": 4417.5,
+  "Strangler Fig": 210
+ },
+ "victimFate": {
+  "end": 0,
+  "cause": "decision action (trigger)"
+ },
+ "successorFate": {
+  "end": 10,
+  "cause": "age",
+  "ageBefore": 9
+ },
+ "chain": [
+  {
+   "season": 21,
+   "wave": 1,
+   "id": 36,
+   "name": "Aspen",
+   "trigger": "neighbor planted",
+   "origin": "player",
+   "targets": [
+    "0,2",
+    "1,2",
+    "2,2",
+    "0,3",
+    "2,3",
+    "3,2",
+    "2,1",
+    "1,0",
+    "2,0",
+    "1,1",
+    "0,0",
+    "0,1"
+   ],
+   "fizzled": [],
+   "base": 0,
+   "absorbed": 360,
+   "own": 1,
+   "value": 360,
+   "wakers": []
+  },
+  {
+   "season": 21,
+   "wave": 2,
+   "id": 30,
+   "name": "Yew",
+   "trigger": "activate",
+   "origin": "player",
+   "targets": [
+    "1,0",
+    "2,0",
+    "0,1",
+    "1,1",
+    "2,1",
+    "0,2",
+    "1,2",
+    "2,2"
+   ],
+   "fizzled": [],
+   "base": 120,
+   "absorbed": 0,
+   "own": 1,
+   "value": 120,
+   "wakers": [
+    36
+   ]
+  },
+  {
+   "season": 21,
+   "wave": 2,
+   "id": 31,
+   "name": "Oak",
+   "trigger": "activate",
+   "origin": "player",
+   "targets": [
+    "1,0",
+    "1,1",
+    "2,1"
+   ],
+   "fizzled": [],
+   "base": 30,
+   "absorbed": 0,
+   "own": 1,
+   "value": 30,
+   "wakers": [
+    36
+   ]
+  },
+  {
+   "season": 21,
+   "wave": 2,
+   "id": 32,
+   "name": "Oak",
+   "trigger": "activate",
+   "origin": "player",
+   "targets": [
+    "1,0",
+    "2,0",
+    "2,1"
+   ],
+   "fizzled": [],
+   "base": 30,
+   "absorbed": 0,
+   "own": 1,
+   "value": 30,
+   "wakers": [
+    36
+   ]
+  },
+  {
+   "season": 21,
+   "wave": 2,
+   "id": 19,
+   "name": "Oak",
+   "trigger": "activate",
+   "origin": "player",
+   "targets": [
+    "1,0",
+    "2,0",
+    "1,1"
+   ],
+   "fizzled": [],
+   "base": 30,
+   "absorbed": 0,
+   "own": 1,
+   "value": 30,
+   "wakers": [
+    36
+   ]
+  },
+  {
+   "season": 21,
+   "wave": 2,
+   "id": 23,
+   "name": "Yew",
+   "trigger": "activate",
+   "origin": "player",
+   "targets": [
+    "1,0",
+    "2,0",
+    "1,1",
+    "2,1",
+    "1,2",
+    "2,2",
+    "1,3",
+    "2,3"
+   ],
+   "fizzled": [],
+   "base": 120,
+   "absorbed": 0,
+   "own": 1,
+   "value": 120,
+   "wakers": [
+    36
+   ]
+  },
+  {
+   "season": 21,
+   "wave": 2,
+   "id": 21,
+   "name": "Strangler Fig",
+   "trigger": "activate",
+   "origin": "player",
+   "targets": [
+    "1,3"
+   ],
+   "fizzled": [],
+   "base": 10,
+   "absorbed": 20,
+   "own": 1,
+   "value": 30,
+   "wakers": [
+    36
+   ]
+  },
+  {
+   "season": 21,
+   "wave": 3,
+   "id": 20,
+   "name": "Rowan",
+   "trigger": "death",
+   "origin": "player",
+   "targets": [
+    "1,3"
+   ],
+   "fizzled": [],
+   "base": 20,
+   "absorbed": 0,
+   "own": 1,
+   "value": 20,
+   "wakers": [
+    21
+   ]
+  },
+  {
+   "season": 21,
+   "wave": 4,
+   "id": 28,
+   "name": "Elder",
+   "trigger": "remove",
+   "origin": "player",
+   "targets": [
+    "1,1",
+    "2,1",
+    "1,2",
+    "3,2",
+    "2,3"
+   ],
+   "fizzled": [],
+   "base": 0,
+   "absorbed": 0,
+   "own": 1,
+   "value": 0,
+   "wakers": [
+    20
+   ]
+  },
+  {
+   "season": 21,
+   "wave": 1,
+   "id": 19,
+   "name": "Oak",
+   "trigger": "timer",
+   "origin": "auto",
+   "targets": [
+    "1,0",
+    "2,0",
+    "1,1"
+   ],
+   "fizzled": [],
+   "base": 30,
+   "absorbed": 0,
+   "own": 1,
+   "value": 30,
+   "wakers": []
+  },
+  {
+   "season": 21,
+   "wave": 1,
+   "id": 21,
+   "name": "Strangler Fig",
+   "trigger": "timer",
+   "origin": "auto",
+   "targets": [],
+   "fizzled": [],
+   "base": 0,
+   "absorbed": 0,
+   "own": 1,
+   "value": 0,
+   "wakers": []
+  },
+  {
+   "season": 21,
+   "wave": 1,
+   "id": 23,
+   "name": "Yew",
+   "trigger": "timer",
+   "origin": "auto",
+   "targets": [
+    "1,0",
+    "2,0",
+    "1,1",
+    "2,1",
+    "1,2",
+    "2,2",
+    "1,3",
+    "2,3"
+   ],
+   "fizzled": [],
+   "base": 120,
+   "absorbed": 0,
+   "own": 1,
+   "value": 120,
+   "wakers": []
+  },
+  {
+   "season": 21,
+   "wave": 1,
+   "id": 30,
+   "name": "Yew",
+   "trigger": "timer",
+   "origin": "auto",
+   "targets": [
+    "1,0",
+    "2,0",
+    "0,1",
+    "1,1",
+    "2,1",
+    "0,2",
+    "1,2",
+    "2,2"
+   ],
+   "fizzled": [],
+   "base": 120,
+   "absorbed": 0,
+   "own": 1,
+   "value": 120,
+   "wakers": []
+  },
+  {
+   "season": 21,
+   "wave": 1,
+   "id": 32,
+   "name": "Oak",
+   "trigger": "timer",
+   "origin": "auto",
+   "targets": [
+    "1,0",
+    "2,0",
+    "2,1"
+   ],
+   "fizzled": [],
+   "base": 30,
+   "absorbed": 0,
+   "own": 1,
+   "value": 30,
+   "wakers": []
+  },
+  {
+   "season": 21,
+   "wave": 1,
+   "id": 27,
+   "name": "Rowan",
+   "trigger": "death",
+   "origin": "auto",
+   "targets": [
+    "1,2"
+   ],
+   "fizzled": [],
+   "base": 20,
+   "absorbed": 0,
+   "own": 1,
+   "value": 20,
+   "wakers": []
+  },
+  {
+   "season": 21,
+   "wave": 2,
+   "id": 28,
+   "name": "Elder",
+   "trigger": "remove",
+   "origin": "auto",
+   "targets": [
+    "1,1",
+    "2,1",
+    "3,2",
+    "1,3"
+   ],
+   "fizzled": [],
+   "base": 0,
+   "absorbed": 0,
+   "own": 1,
+   "value": 0,
+   "wakers": [
+    27
+   ]
+  },
+  {
+   "season": 21,
+   "wave": 2,
+   "id": 39,
+   "name": "Elder",
+   "trigger": "remove",
+   "origin": "auto",
+   "targets": [
+    "0,2",
+    "2,2",
+    "0,3"
+   ],
+   "fizzled": [],
+   "base": 0,
+   "absorbed": 0,
+   "own": 1,
+   "value": 0,
+   "wakers": [
+    27
+   ]
+  },
+  {
+   "season": 22,
+   "wave": 1,
+   "id": 23,
+   "name": "Yew",
+   "trigger": "timer",
+   "origin": "auto",
+   "targets": [
+    "1,0",
+    "2,0",
+    "1,1",
+    "2,1",
+    "1,2",
+    "2,2",
+    "1,3"
+   ],
+   "fizzled": [],
+   "base": 105,
+   "absorbed": 0,
+   "own": 1,
+   "value": 105,
+   "wakers": []
+  },
+  {
+   "season": 22,
+   "wave": 1,
+   "id": 30,
+   "name": "Yew",
+   "trigger": "timer",
+   "origin": "auto",
+   "targets": [
+    "1,0",
+    "2,0",
+    "0,1",
+    "1,1",
+    "2,1",
+    "0,2",
+    "1,2",
+    "2,2"
+   ],
+   "fizzled": [],
+   "base": 120,
+   "absorbed": 0,
+   "own": 1,
+   "value": 120,
+   "wakers": []
+  },
+  {
+   "season": 22,
+   "wave": 1,
+   "id": 31,
+   "name": "Oak",
+   "trigger": "timer",
+   "origin": "auto",
+   "targets": [
+    "1,0",
+    "1,1",
+    "2,1"
+   ],
+   "fizzled": [],
+   "base": 30,
+   "absorbed": 0,
+   "own": 1,
+   "value": 30,
+   "wakers": []
+  },
+  {
+   "season": 22,
+   "wave": 1,
+   "id": 27,
+   "name": "Rowan",
+   "trigger": "death",
+   "origin": "auto",
+   "targets": [
+    "1,0"
+   ],
+   "fizzled": [],
+   "base": 20,
+   "absorbed": 0,
+   "own": 1,
+   "value": 20,
+   "wakers": []
+  }
+ ]
+}
