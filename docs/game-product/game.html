@@ -28,6 +28,20 @@
   .actions .play,.actions #discard{min-width:150px}
   #discard{background:#c23b5a}
   #home{color:#bdb6d6;font-weight:800}
+  /* scoring panel: hand name, chips x mult, total */
+  .hname{min-height:34px;text-align:center;font-weight:900;font-size:1.2rem;color:#fff}
+  .hname.pop{animation:pop .3s cubic-bezier(.2,1.6,.4,1)}
+  .cm{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px}
+  .cm .x{font-weight:900;font-size:1.4rem;color:#ff4d3d}
+  .cm b{display:block;text-align:center;font-size:1.8rem;font-weight:900;color:#fff;border:3px solid #1c1a26;border-radius:8px;padding:6px 4px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.25)}
+  #chips{background:#1f8bff}#mult{background:#ff4d3d}
+  .tot{text-align:center;font-weight:900;font-size:2rem;color:#ffd23f;min-height:46px;text-shadow:0 3px 0 #1c1a26}
+  .tot.burn{animation:burn .5s ease-out}
+  @keyframes burn{0%{transform:scale(.4);color:#fff}50%{transform:scale(1.35);color:#ff8a3d;text-shadow:0 0 18px #ff4d3d,0 3px 0 #1c1a26}100%{transform:scale(1)}}
+  .bump{animation:jolt .25s}
+  .chipf{position:fixed;font:900 1.5rem Consolas,monospace;pointer-events:none;z-index:40;text-shadow:0 3px 0 #1c1a26;animation:up .9s ease-out forwards}
+  .chipf.c{color:#4db1ff}.chipf.m{color:#ff5a4d}.chipf.g{color:#7be06a}
+  .reveal .card.hit{animation:jolt .28s}
   #summary{position:fixed;inset:0;display:none;place-items:center;background:rgba(10,6,20,.7);z-index:50}
   #summary.open{display:grid}
   #summary .pn{padding:22px;max-width:560px;color:#fff}
@@ -46,6 +60,9 @@
       <div class="sc">Score<b id="score">0</b></div><div>Left<b><span id="plays">4</span> / <span id="discards">3</span></b></div>
     </div>
     <div class="rule" id="rule"></div>
+    <div class="hname" id="hname">&nbsp;</div>
+    <div class="cm"><b id="chips">0</b><span class="x">×</span><b id="mult">0</b></div>
+    <div class="tot" id="tot"></div>
     <div class="in live" id="hands"></div>
     <div class="btns">
       <a id="home" href="index.html">Back to research</a>
@@ -69,7 +86,7 @@ const $=id=>document.getElementById(id);
 const fmt=s=>String(s||"").replace(/\[\[([^\]]+)\]\]/g,(_,w)=>`<b>${w}</b>`);
 const kw=g=>`<span class="kw" style="background:${G[g].c}">${G[g].n}</span>`;
 const seedArg=Number(new URLSearchParams(location.search).get("seed"));
-var state=null;let sel=[],call="none",busy=false;const pairsSeen=new Set();
+var state=null,busy=false,scoreLog=[];let sel=[],call="none";const pairsSeen=new Set();
 
 function face(k){
   const gs=PK.genres(k),a=G[gs[0]],b=G[gs[1]]||a;
@@ -82,7 +99,7 @@ function face(k){
 }
 function cardEl(k,i){
   const el=document.createElement("div"),{p,tip}=face(k);
-  el.className="card";el.dataset.k=k;el.style.setProperty("--c",p.c);el.style.setProperty("--dd",(i*.05)+"s");
+  el.className="card";el.dataset.k=k;el.style.setProperty("--c",p.c);el.style.setProperty("--c2",p.c2);el.style.setProperty("--dd",(i*.05)+"s");
   el.innerHTML=faceHTML(p)+tip;return el;
 }
 function renderHand(deal){
@@ -112,27 +129,48 @@ function updateSide(){
   $("play").textContent=`Play (${state.plays})`;$("discard").textContent=`Discard (${state.discards})`;
   $("hands").innerHTML=`Found: ${state.found.length?state.found.map(id=>PK.HANDS.find(h=>h.id===id).name).join(", "):"none yet"}<br>Calls right: ${state.calls.right}/${state.calls.total}`;
 }
+// Balatro-like scoring: name pops, each scoring card adds chips, mult lands, total burns, score rolls up
+const fast=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const beat=ms=>wait(fast?0:ms);
+function floatAt(el,txt,cls){const r=el.getBoundingClientRect(),f=document.createElement("div");f.className="chipf "+cls;f.textContent=txt;
+  f.style.left=(r.left+r.width/2-20)+"px";f.style.top=(r.top-10)+"px";document.body.appendChild(f);setTimeout(()=>f.remove(),900)}
+async function roll(el,from,to,ms){const n=Math.max(1,Math.min(20,to-from));for(let i=1;i<=n;i++){el.textContent=Math.round(from+(to-from)*i/n);await beat(ms/n)}}
 async function onPlay(){
   if(busy)return;const played=[...sel],c=call==="none"?null:call;
-  const res=PK.play(state,played,c);if(!res)return;
-  busy=true;sel=[];updateSide();
+  const before=state.score,res=PK.play(state,played,c);if(!res)return;
+  busy=true;scoreLog=[];sel=[];updateSide();$("score").textContent=before;
   const name=id=>PK.HANDS.find(h=>h.id===id).name;
   const row=document.createElement("div");row.className="row";
-  played.forEach((k,i)=>{const el=cardEl(k,i);el.classList.add("deal");el.classList.toggle("sel",res.scored.includes(k));el.classList.toggle("dim",!res.scored.includes(k));row.appendChild(el)});
+  const els=played.map((k,i)=>{const el=cardEl(k,i);el.classList.add("deal");el.classList.toggle("dim",!res.scored.includes(k));row.appendChild(el);return el});
   const link=document.createElement("div");link.className="link";
-  if(res.called==="wrong") link.innerHTML=res.pattern?`It was <span class="h">${name(res.pattern.id)}</span>: ${res.pattern.link}`:"No link";
-  else link.innerHTML=res.pattern?`<span class="h">${name(res.pattern.id)}</span>: ${res.pattern.link}`:"No link";
-  const math=document.createElement("div");math.className="math";
-  math.innerHTML=`<b>${res.chips}</b> chips × <b>${res.mult}</b>${res.called==="right"?' × <b class="called">2 called</b>':""} = <b>${res.total}</b>`;
-  $("reveal").replaceChildren(row,link,math);
+  $("reveal").replaceChildren(row,link);renderHand(true);
+  const hn=$("hname"),ch=$("chips"),mu=$("mult"),tot=$("tot");tot.textContent="";tot.classList.remove("burn");
+  await beat(450);
+  // hand name and base mult
+  hn.textContent=res.pattern&&res.called!=="wrong"?name(res.pattern.id):res.pattern?"No call match":"High card";
+  jolt(hn,"pop");ch.textContent=0;mu.textContent=res.called==="wrong"?1:(res.pattern?res.pattern.mult:1);jolt(mu,"bump");sfx.soft();
+  if(res.pattern)link.innerHTML=(res.called==="wrong"?"It was ":"")+`<span class="h">${name(res.pattern.id)}</span>: ${res.pattern.link}`;
+  else link.textContent="No link";
+  await beat(500);
+  // each scoring card in order: lift, +chips, chips box ticks
+  let sum=0;
+  for(const [i,k] of played.entries()){
+    if(!res.scored.includes(k))continue;
+    const el=els[i],v=PK.chips(k,state.rule);sum+=v;
+    el.classList.add("sel");jolt(el,"hit");floatAt(el,"+"+v,"c");sfx.step(scoreLog.length);
+    ch.textContent=sum;jolt(ch,"bump");scoreLog.push("card");
+    await beat(380);
+  }
+  // call bonus
+  if(res.called==="right"){mu.textContent=res.mult*2;jolt(mu,"bump");floatAt(mu,"×2 called","g");floatText("Called it!",row);sfx.pop();scoreLog.push("call");await beat(600)}
+  else if(res.called==="wrong"){floatAt(mu,"no bonus","m");sfx.thud();await beat(450)}
+  // total burns in, score rolls up, shake by size
+  tot.textContent=res.total;tot.classList.remove("burn");void tot.offsetWidth;tot.classList.add("burn");scoreLog.push("total");
+  tone(220,880,.25,"sawtooth",.08);if(res.total>=state.target/2)shakeApp("shake");else if(res.total>0)shakeApp("thud");
+  await beat(500);
+  await roll($("score"),before,state.score,500);jolt($("score"));
   if(res.pattern&&(res.pattern.id==="pair"||res.pattern.id==="bridge"))res.pattern.cards.forEach(k=>{if(!PK.isTypical(k))pairsSeen.add(MIX[k].p.map(g=>G[g].n).join(" + "))});
-  renderHand(true);
-  await wait(250);
-  res.scored.forEach((k,i)=>sfx.step(i));
-  if(res.called==="right"){floatText("Called it!",row);sfx.pop()}
-  else if(res.total>0)sfx.soft();else sfx.thud();
-  updateSide();jolt($("score"));
-  await wait(500);busy=false;afterPlay();
+  await beat(300);busy=false;afterPlay();
 }
 function afterPlay(){
   updateSide();
