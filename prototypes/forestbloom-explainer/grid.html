@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chain reaction · Forest_Bloom motion study</title>
+<style>
+:root{--ink:#172749;--blue:#254edb;--paper:#f6f8fe;--line:#c4cfe3;--muted:#485c7e;--apricot:#ffac57}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.52 'Segoe UI',system-ui,sans-serif}
+main{width:min(1080px,91%);margin:auto;padding:28px 0 64px}
+a{color:#1842bf;text-underline-offset:3px}
+header,nav,.controls,.pair{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header{justify-content:space-between;font-size:15px;font-weight:600}
+header a{text-decoration:none}
+header b{display:flex;align-items:center;gap:10px}
+header svg{width:46px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.1;letter-spacing:-.035em}
+h1{font-size:clamp(43px,6.5vw,80px);margin:46px 0 13px;letter-spacing:-.055em}
+h2{font-size:clamp(29px,4vw,44px);margin-bottom:14px}
+h3{font-size:23px}
+.lead{max-width:780px;font-size:clamp(18px,2vw,22px);line-height:1.42}
+section{border-top:1px solid var(--line);padding-top:32px;margin-top:44px}
+section>p{max-width:77ch}
+p+p{margin-top:10px}
+.examples,.triptych,.score{display:grid;grid-template-columns:1fr 1fr;gap:26px 34px;margin-top:22px}
+.triptych{grid-template-columns:repeat(3,1fr);gap:25px}
+figure svg,#chain{display:block;width:100%;background:#e5ecfa;border-radius:12px}
+figcaption{margin-top:13px}
+figcaption p,.note,.refs{font-size:16px;color:var(--muted)}
+figcaption p{margin-top:5px}
+.pair{justify-content:space-between;gap:6px}
+.pair span{font:600 15px/1.3 Consolas,monospace;color:var(--blue)}
+.controls{margin-top:24px;gap:12px}
+button,select{font:600 15px 'Segoe UI',system-ui;color:var(--ink);background:transparent;border:1px solid #92a3c3;border-radius:8px;padding:10px 16px;cursor:pointer;min-height:42px}
+button:hover,select:hover{border-color:var(--blue);color:var(--blue)}
+button.play{min-width:106px;background:var(--blue);border-color:var(--blue);color:white}
+.play:hover{background:#183dbe}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #b7580b;outline-offset:4px}
+input{accent-color:var(--blue);flex:1;min-width:90px;cursor:pointer;margin:0;height:32px}
+.controls span,.controls label{font-size:15px;color:var(--muted);font-weight:600}
+#compare{border:0;margin-top:22px;padding-top:0}
+#compare .controls{margin-top:0}
+#methods{margin-top:32px}
+.score{grid-template-columns:1.2fr 1fr;align-items:center}
+#steps{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+#steps button{width:100%;text-align:left;display:grid;grid-template-columns:24px 1fr;gap:2px 8px;border:1px solid transparent;padding:10px 12px}
+#steps button span{grid-column:2;font:400 15px/1.45 'Segoe UI',system-ui;color:var(--muted)}
+#steps b{color:var(--blue);font-variant-numeric:tabular-nums}
+#steps [aria-current=true]{background:#e3eaff;border-color:#99b1f9}
+#steps [aria-current=true] strong{color:#143bb4}
+.score .controls{margin:12px 0 0}
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:20px 36px;margin-top:24px}
+.refs strong{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+.note{margin-top:20px;max-width:80ch}
+footer{border-top:1px solid var(--line);margin-top:38px;padding-top:18px;font-size:14px;color:var(--muted)}
+@media(max-width:760px){
+ main{width:min(92%,545px);padding-top:20px}h1{margin-top:30px}section{margin-top:34px;padding-top:24px}
+ .examples,.score,.refs,.triptych{grid-template-columns:1fr;gap:24px}
+ .triptych figure{display:grid;grid-template-columns:40% 1fr;gap:14px;align-items:center}
+ .triptych figcaption{margin:0}.triptych h3{font-size:19px}.triptych p{font-size:14px}
+ .controls{gap:8px}.controls label{width:100%}#compare .controls{position:sticky;top:0;background:var(--paper);padding:10px 0;z-index:1}
+ .controls span{font-size:13px}.play,button,select{padding:9px 11px}button.play{min-width:85px}
+}
+.kb{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+#board{display:block;width:100%}
+#keyinfo{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;min-height:220px}
+#keyinfo h3{display:flex;gap:12px;align-items:center}
+#keyinfo kbd{font:700 20px Consolas,monospace;background:#e3eaff;border-radius:8px;padding:2px 10px}
+#keyinfo dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:12px 0 0;font-size:16px}
+#keyinfo dt{color:var(--muted)}#keyinfo dd{margin:0;font-weight:600}
+.bar{height:10px;border-radius:5px;background:#e8e0d4;margin-top:6px}.bar i{display:block;height:100%;border-radius:5px;background:#7a5534}
+@media(max-width:760px){.kb{grid-template-columns:1fr}}
+@media print{section,figure,.score{break-inside:avoid}nav,.controls{display:none}body{font-size:12pt}main{width:100%}}
+
+body{background:#f4f5ff;color:#171d50}
+main{max-width:1130px}
+#score{margin-top:25px;padding-top:23px}
+#score h1{margin:0;font-size:clamp(36px,4.6vw,59px);font-weight:800}
+.modes{display:flex;align-items:center;gap:8px}
+#sound[aria-pressed=true]{color:#fff;background:#364bcb;border-color:#364bcb}
+.score{grid-template-columns:minmax(0,1.26fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center}
+.machine{background:#1a2257;border-radius:30px;padding:8px 10px 17px;box-shadow:0 7px 0 #111637,0 16px 22px -12px #38469465}
+#chain{background:transparent;border-radius:24px}
+.machine .controls{margin:6px 10px 0;gap:9px}
+.machine button,.machine select{background:#303c7a;color:white;border:0;border-radius:13px;box-shadow:0 3px 0 #10143d}
+.machine button:hover,.machine select:hover{background:#4355a1}
+.machine button:active{transform:translateY(2px);box-shadow:none}
+.machine #playScore{background:#ffbe57;color:#36200b;box-shadow:0 4px 0 #bc6218;font-weight:800}
+.machine #playScore:hover{background:#ffd572}
+.machine #restart{font-size:23px;line-height:1;padding:8px 12px}
+.machine input{accent-color:#ffbd54}
+#live{display:flex;flex-direction:column;margin:0 0 16px 12px;gap:2px}
+#cue{font-weight:650;color:#4b5891;font-size:17px}
+#math{font-size:clamp(25px,2.8vw,37px);font-weight:800;letter-spacing:-.04em;color:#233ac0;line-height:1.22;font-variant-numeric:tabular-nums}
+#live.finish #math{color:#b84c06}
+#steps{gap:2px}
+#steps button{padding:8px 11px;border-radius:14px;grid-template-columns:25px 1fr;align-items:center}
+#steps button span{font-size:14px}
+#steps b{background:#dae2ff;border-radius:50%;width:24px;text-align:center;line-height:24px}
+#steps button[aria-current=true] b{color:white;background:#254edb}
+#steps button:hover{background:#e5eafe}
+#steps li:last-child button[aria-current=true]{background:#fff1d9;border-color:#f2b251}
+#steps li:last-child button[aria-current=true] strong{color:#893e08}
+#steps li:last-child button[aria-current=true] b{background:#a64306}
+#compare{border-top:1px solid var(--line);padding-top:36px;margin-top:40px}
+#compare .controls{margin-top:16px}
+#compare svg{cursor:pointer}
+#compare svg:focus-visible{outline:3px solid var(--blue)}
+@media(max-width:870px){
+ .score{grid-template-columns:1fr}
+ main{width:min(92%,570px)}
+ #score .pair{gap:16px}
+ #live{margin:6px 0 12px 8px}
+ #math{font-size:clamp(22px,6.3vw,32px)}
+ #score{margin-top:18px;padding-top:18px}
+ #steps button span{display:none}
+ #steps button[aria-current=true] span{display:block}
+ #steps button{padding:6px 8px}
+ .machine{padding:3px 5px 13px;border-radius:21px}
+ .machine .controls{margin:2px 6px;gap:6px}
+ .machine .controls input{min-width:38px}
+ .machine button,.machine select,.machine #restart{padding:8px;min-width:36px}
+ #playScore{min-width:74px}
+ .examples{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<main>
+<header><b><svg viewBox="0 0 48 28" aria-hidden="true"><rect x="1" y="2" width="24" height="24" rx="6" fill="#254edb"/><circle cx="34" cy="14" r="12" fill="#ffac57"/><path d="M18 14h12" stroke="#172749" stroke-width="4"/></svg>Forest_Bloom &nbsp; / &nbsp; Motion study</b>
+<nav><a href="#score">Scoring</a><a href="#compare">Merges</a><a href="#anchors">Anchors</a><a href="#keyboard">Keyboard</a><a href="#sources">Sources</a></nav></header>
+<section id="score">
+<div class="pair"><h1>Chain reaction</h1><div class="modes">
+<label><select id="feel" aria-label="Motion style"><option value="1">Punchy</option><option value=".32">Soft</option><option value="0">Reduced motion</option></select></label>
+<button id="sound" aria-pressed="false">Sound off</button></div></div>
+<div class="score">
+<div class="machine"><svg id="chain" viewBox="0 0 540 422" role="img" aria-label="Four stationary pieces A, B, C and D with animated paths and returning scores"></svg>
+<div class="controls"><button id="playScore" class="play">Play</button><button id="restart" aria-label="Restart score" title="Restart score">↻</button><input id="scoreTime" aria-label="Score animation progress" type="range" min="0" max="5000" value="0"><select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select></div></div>
+<div class="readout"><div id="live"><span id="cue">Wake the grid</span><strong id="math">A → B + C</strong></div>
+<ol id="steps">
+<li><button><b>1</b><strong>A wakes B and C</strong><span>Both respond in the same wave. Each label shows base points × local multiplier.</span></button></li>
+<li><button><b>2</b><strong>B and C wake D together</strong><span>Two incoming paths. D activates once.</span></button></li>
+<li><button><b>3</b><strong>D returns 4 along each path</strong><span>4 × 1 × 2 activators = 8. Split 8 equally into 4 and 4.</span></button></li>
+<li><button><b>4</b><strong>B returns 10 and C returns 7</strong><span>B gives (1 + 4) × 2 = 10. C gives (3 + 4) × 1 = 7.</span></button></li>
+<li><button><b>5</b><strong>A takes the total</strong><span>(2 + 10 + 7) × 2 = 38. Only A contributes to the final total here. The intermediate values have already been counted.</span></button></li>
+</ol></div>
+</div>
+<p class="note">Blue paths show activations. Gold discs carry points back. This example applies the <a href="../../../prototypes/forestbloom-explainer/src/lab/scored.ts">Shape D formula</a> to invented values. The route records who activated whom. A neighbouring piece that did nothing gets no line. A distant activation would need a separate path, even across occupied cells.</p>
+</section>
+<section id="compare" aria-label="Four merge comparisons">
+<h2>What merges on a grid?</h2><p>Tap a diagram to replay the group. Watch which parts move and which cells stay occupied.</p><div class="controls"><button class="play" id="run">Replay</button><span>Before</span><input id="time" type="range" min="0" max="1000" value="1000" aria-label="Merge progress"><span>After</span>
+<label>Shared edge &nbsp;<select id="join"><option value="bridge">Bridge</option><option value="body">Continuous body</option><option value="rim">Common outline</option></select></label></div>
+<div class="examples">
+<figure><svg id="one" viewBox="0 0 460 158" role="img" aria-label="Two occupied cells form one group and retain both marks"></svg>
+<figcaption><div class="pair"><h3>Join neighbours</h3><span>2 → 2 cells</span></div><p id="joinText">A bridge links two bases. Each piece keeps its silhouette. Switch the shared edge above to compare how strongly they group.</p></figcaption></figure>
+<figure><svg id="two" viewBox="0 0 460 158" role="img" aria-label="Both pieces move into a new central piece, freeing both starting cells"></svg>
+<figcaption><div class="pair"><h3>Collapse into one</h3><span>2 → 1 cell</span></div><p>Both bases leave their cells. The centre gains a new outline and mark. Use this when both inputs really disappear.</p></figcaption></figure>
+<figure><svg id="three" viewBox="0 0 460 158" role="img" aria-label="A copy of the left frame combines with a copy of the right mark"></svg>
+<figcaption><div class="pair"><h3>Inherit parts</h3><span>2 → 3 cells</span></div><p id="inheritText">Copy the square frame and the twin bars into a third cell. Both parents stay. The centre is a preview of the result.</p>
+<div class="controls" style="margin-top:10px"><button id="swap">Swap inherited parts</button></div></figcaption></figure>
+<figure><svg id="four" viewBox="0 0 460 158" role="img" aria-label="A score of four travels from the circle to the square, where it combines with two"></svg>
+<figcaption><div class="pair"><h3>Combine points</h3><span>2 → 2 cells</span></div><p>Only the numbered disc travels. The left piece receives 4 and adds its own 2. Both bases stay visible throughout. <a href="#score">Try a branching example.</a></p></figcaption></figure>
+</div>
+<p class="note">These are original diagrams of possible outcomes. In the first example the pieces start adjacent. The others leave a gap for a result or a moving number. Drag the timeline to compare the instant of contact.</p>
+</section>
+<section id="anchors">
+<h2>Which cell owns the piece?</h2>
+<p>The footprint tells you where a piece lives. Its silhouette tells you what it is. When the two disagree on screen, give the footprint a cue of its own.</p>
+<div class="triptych">
+<figure><svg id="flat" viewBox="0 0 300 198" role="img" aria-label="Top-down piece with a clear margin inside the middle cell"></svg><figcaption><h3>Contained</h3><p>Leave a gutter around the silhouette. An unbroken gap makes empty cells easy to count.</p></figcaption></figure>
+<figure><svg id="tall" viewBox="0 0 300 198" role="img" aria-label="Tall piece projects into the row behind, with a marked base in its own cell"></svg><figcaption><h3>Raised</h3><p>Anchor the foot. Let the top project behind it. A contact shadow and four corners identify the occupied square.</p></figcaption></figure>
+<figure><svg id="seam" viewBox="0 0 300 198" role="img" aria-label="Three joined surfaces form an L shape with one pin per occupied cell"></svg><figcaption><h3>Continuous</h3><p>Remove interior seams only on valid sides. Keep one pin per occupied cell when individual selection still matters.</p></figcaption></figure>
+</div>
+<p class="note">For a square grid, test north, east, south and west separately. Four yes/no tests give 16 edge patterns, including isolated pieces, bends and junctions. Two pieces touching only at a corner stay separate in this example. Check diagonals separately if the art needs inner corners.</p>
+</section>
+<section id="keyboard">
+<h2>Keyboard: caps are trees, switches are soil</h2>
+<p>Each key is a cell. The cap is the tree. The switch under it is the soil, and its spring height is the stored Potential. When a tree wakes, its cap dips and draws the spring down. Worn soil bottoms out early. Then the spring slowly returns. Press any letter key on your keyboard, or click a key, to inspect it.</p>
+<div class="score kb">
+<div class="machine"><svg id="board" viewBox="0 0 900 330" role="img" aria-label="Thirty keys in three staggered rows. Nine have tree caps. A chain spreads from S."></svg>
+<div class="controls"><button id="playKeys" class="play">Play</button><input id="keysTime" aria-label="Keyboard chain progress" type="range" min="0" max="6000" value="0"></div></div>
+<aside id="keyinfo" aria-live="polite"><p class="note">Press a key to inspect its tree and soil.</p></aside>
+</div>
+<p class="note">Example values, not simulation output. Rich soil: tall brown stem. Worn soil: short pale stem. A dark rim means the press bottomed out.</p>
+</section>
+<section id="sources">
+<h2>What the references show</h2>
+<p>Each source answers a different design question. The diagrams above are interpretations. The linked game pages include original examples.</p>
+<div class="refs">
+<div><strong>How can an object overhang its cell?</strong>
+<a href="https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Grid.GetCellCenterWorld.html">Unity’s cell centre</a> gives a stable world position. <a href="https://docs.godotengine.org/en/stable/tutorials/2d/using_tilesets.html">Godot’s tile settings</a> separate drawing offset from depth sorting. In an angled sprite view, put the sorting origin at the foot so a tall top can overlap the next row without changing which cell owns it.</div>
+<div><strong>How can separate cells look continuous?</strong>
+<a href="https://store.steampowered.com/app/1455840/Dorfromantik?l=english">Dorfromantik</a> rewards how a tile fits the landscape. <a href="https://www.gamedeveloper.com/game-platforms/how-townscaper-works-a-story-four-games-in-the-making">Townscaper’s construction system</a> chooses architectural pieces from the local configuration. A simple square-grid version can redraw matching borders using <a href="https://docs.unity3d.com/ja/Packages/com.unity.2d.tilemap.extras%406.0/api/UnityEngine.RuleTile.TilingRuleOutput.Neighbor.html">neighbour tests</a>. Recheck nearby cells when a piece leaves, too.</div>
+<div><strong>When should the group disappear?</strong>
+<a href="https://gamecenter-guide.sega.com/en/arcade/videogame-puyopuyo/">Puyo Puyo</a> removes a qualifying connected group, which can set up a chain. <a href="https://support.spryfox.com/hc/en-us/articles/219104828-How-to-play-Triple-Town">Triple Town’s illustrated guide</a> shows adjacent matches becoming one upgraded object. Look at the empty spaces after each move. They distinguish clearing a group from upgrading it.</div>
+<div><strong>How can motion explain a replacement?</strong>
+The <a href="https://github.com/gabrielecirulli/2048/blob/master/js/html_actuator.js">2048 renderer</a> uses prior positions and references to both merge inputs. Keep the two sources and destination available until a merge finishes. Drawing only the final board loses the path that explains the change.</div>
+<div><strong>How can a new object resemble both inputs?</strong>
+In a <a href="https://www.gamedeveloper.com/design/cassette-beasts-is-a-fun-rpg-that-turns-monster-into-mixtapes">Cassette Beasts developer interview</a>, Jay Baylis describes separate modular art for fusion. Here every frame accepts the same size mark. Two independent features remain legible without colour. If a feature signals a rule, copy it from the source of that rule.</div>
+<div><strong>Why compare outlines and moving values?</strong>
+<a href="https://pubmed.ncbi.nlm.nih.gov/24203413/">Palmer and Rock</a> discuss how continuous regions influence perceptual grouping. <a href="https://idl.uw.edu/papers/animated-transitions">Heer and Robertson</a> studied transitions in charts. Both motivate comparisons here. Neither establishes which animation players will understand fastest.</div>
+</div>
+</section>
+<section id="methods"><h2>First playtest</h2>
+<p>Show one motion without its caption. Ask which cells are empty, which parts came from each source and where the points landed. Repeat with the shared outline and the bridge on a crowded board. Record wrong cells, wrong source attribution and double-counted points separately.</p>
+<p class="note">For a first scoring trial, keep each base fixed and move only numbered discs. If people think a piece vanished, strengthen its base. If they add a subtotal twice, shorten the time it remains visible after it leaves. Check those changes one at a time.</p>
+</section>
+<footer>Forest_Bloom design research · 21 December 2026 · Abstract motion studies, no production art or balance decisions.</footer>
+</main>
+<script>/*__BUNDLE__*/</script>
+</body>
+</html>

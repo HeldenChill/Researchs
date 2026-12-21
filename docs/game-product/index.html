@@ -274,9 +274,65 @@ const WORDS={
   "roguelite":["A roguelike with meta-progression, so runs build on each other.","Hades"],
   "meta-progression":["Progress that stays between runs.","Hades"],
   "fail state":["What makes you lose, and what happens next.","Hades"],
-  "arc":["The long goal stretched across many loops.","Hades"]
+  "arc":["The long goal stretched across many loops.","Hades"],
+  "precision":["Success depends on exact timing and position.","Platformer"],
+  "level design":["How a space is built to teach, test and surprise the player.","Platformer"],
+  "checkpoint":["A saved spot you return to after you fail.","Platformer"],
+  "aim":["Pointing at a target fast and accurately.","Shooter"],
+  "loadout":["The set of weapons and tools you bring.","Shooter"],
+  "matchup":["How one character or side fares against another.","Fighting"],
+  "read":["Guessing what the opponent will do next and answering it.","Fighting"],
+  "stats":["Numbers that describe how strong a character is.","RPG"],
+  "leveling":["Gaining experience to raise stats and unlock powers.","RPG"],
+  "quest":["A task with a goal and a reward, often with a story.","RPG"],
+  "aha moment":["The sudden click when you see how a puzzle works.","Puzzle"],
+  "difficulty curve":["How fast challenge rises as the game goes on.","Puzzle"],
+  "narrative":["The story and how the game tells it.","Adventure"],
+  "choice":["A decision that changes what happens later.","Adventure"],
+  "crafting":["Combining resources into tools, food or buildings.","Survival"],
+  "resource":["Something you gather and spend, like wood or food.","Survival"],
+  "sandbox":["A world with tools and few fixed goals; you set your own.","Survival"],
+  "catch-up mechanic":["A rule that helps players who fall behind stay in the race.","Sports"],
+  "metroidvania":["One big connected map; new abilities open old blocked paths.","Hollow Knight"],
+  "backtracking":["Going back to earlier places with new abilities.","Hollow Knight"],
+  "open world":["One large map you can explore in almost any order.","Elden Ring"],
+  "souls-like":["Hard fights, learn by dying, lose your currency until you reclaim it.","Elden Ring"],
+  "cinematic":["Told like a film: camera, acting and scripted scenes.","The Last of Us"],
+  "stress":["A second health bar for the mind; too much breaks a hero.","Darkest Dungeon"],
+  "trade-off":["Gaining one thing by giving up another.","Frostpunk"],
+  "pressure":["A rising threat that forces decisions before you feel ready.","Frostpunk"],
+  "perfect information":["You can see everything, including what enemies will do next.","Into the Breach"],
+  "skill check":["A dice roll against a stat that decides if an action works.","Disco Elysium"],
+  "platform fighter":["A fighting game where you knock rivals off the stage instead of draining health.","Smash Ultimate"],
+  "first-person":["The camera sits in the character's eyes.","Portal"],
+  "dialogue":["Conversations you take part in by picking lines.","Disco Elysium"],
+  "action":["Genre: react fast with your hands; dodge, hit and chain attacks.","Action"],
+  "roguelike":["Genre: runs that start fresh after death, on a new random map.","Roguelike"],
+  "simulation":["Genre: run a place or a life and watch it grow over time.","Simulation"],
+  "strategy":["Genre: plan ahead, build and outsmart others.","Strategy"],
+  "platformer":["Genre: run and jump across gaps and obstacles.","Platformer"],
+  "shooter":["Genre: fight at range by aiming and shooting.","Shooter"],
+  "fighting":["Genre: one-on-one battles of moves, timing and reads.","Fighting"],
+  "rpg":["Role-playing game. Genre: grow a character through stats, levels and quests.","RPG"],
+  "puzzle":["Genre: solve problems with clear rules.","Puzzle"],
+  "adventure":["Genre: live a story; explore, talk and make choices.","Adventure"],
+  "survival":["Genre: stay alive by gathering and crafting in a hostile world.","Survival"],
+  "sports & racing":["Genre: real-world contests, matches and races, made into games.","Sports"],
+  "style rank":["A live grade for how varied and stylish your attacks are.","Devil May Cry 5"],
+  "deckbuilder":["A game where you build your deck while you play.","Slay the Spire"],
+  "cozy":["Calm and low-pressure; no real way to lose.","Stardew Valley"],
+  "turn-based":["Players act one at a time; time waits for you.","Civilization VI"],
+  "4x":["Explore, expand, exploit, exterminate: the classic empire strategy loop.","Civilization VI"],
+  "management":["Running a group or system through decisions, not direct action.","Football Manager"]
 };
-const SRC_C={Start:"#5a6378",Action:"#e0344f",Roguelike:"#8a3ce0",Hades:"#d98a00"};
+const SRC_C={Start:"#5a6378",Action:"#e0344f",Roguelike:"#8a3ce0",Hades:"#d98a00",Platformer:"#f08a24",Shooter:"#6b7a2f",Fighting:"#d63aa0",RPG:"#1e9bd0",Puzzle:"#c9a400",Simulation:"#1fa58f",Strategy:"#2f6fd6",Adventure:"#8c5a3c",Survival:"#4f8f2f",Sports:"#ff6f61",
+  "Hollow Knight":"#4a5a8a","Elden Ring":"#b08a2e","The Last of Us":"#5e7d5a","Darkest Dungeon":"#7a2e2e",Frostpunk:"#3d7fa6","Into the Breach":"#2e6f8f","Disco Elysium":"#a65a8c","Smash Ultimate":"#c0392b",Portal:"#e07b1f","Football Manager":"#2f8f6f","Devil May Cry 5":"#a0283c","Slay the Spire":"#6a2fb0","Stardew Valley":"#5aa02c","Civilization VI":"#2a4f9a"};
+/* word tabs: Start + one per genre; each game's words sit under its main genre */
+const WGROUPS=["Start","Action","Roguelike","Simulation","Strategy","Platformer","Shooter","Fighting","RPG","Puzzle","Adventure","Survival","Sports"];
+const SRC_GENRE={Hades:"Roguelike","Devil May Cry 5":"Action","Slay the Spire":"Roguelike","Stardew Valley":"Simulation","Civilization VI":"Strategy",
+  "Hollow Knight":"Platformer","Elden Ring":"RPG","The Last of Us":"Adventure","Darkest Dungeon":"RPG",Frostpunk:"Strategy","Into the Breach":"Strategy",
+  "Disco Elysium":"RPG","Smash Ultimate":"Fighting",Portal:"Puzzle","Football Manager":"Simulation"};
+const wgroup=src=>SRC_GENRE[src]||src;
 const fmt=s=>s.replace(/\[\[([^\]]+)\]\]/g,(_,w)=>{const e=WORDS[w.toLowerCase()];return e?`<span class="word" tabindex="0" data-w="${w.toLowerCase()}" style="--wc:${SRC_C[e[1]]||"#888"}">${w}</span>`:w});
 
 /* research data */
@@ -284,7 +340,112 @@ const G={
   action:{n:"Action",s:"Ac",g:"Devil May Cry 5",y:2019,c:"#e0344f",m:"React fast with your hands: dodge, hit, chain [[combo]]s. Good [[game feel]] matters most.",t:"Fight crowds of demons with fast combos. Style and timing earn the best rank."},
   rogue:{n:"Roguelike",s:"Rl",g:"Slay the Spire",y:2019,c:"#8a3ce0",m:"Each [[run]] is new; with [[permadeath]] you start over on a fresh map.",t:"Climb a tower with a deck of cards. Die and you start again on a new map."},
   sim:{n:"Simulation",s:"Sm",g:"Stardew Valley",y:2016,c:"#1fa58f",m:"Run a place or a life and watch it grow over time.",t:"Run a farm day by day: plant, harvest, make friends in a small town."},
-  strat:{n:"Strategy",s:"St",g:"Civilization VI",y:2016,c:"#2f6fd6",m:"Think ahead: plan, build and outsmart others.",t:"Grow a nation over thousands of years, one turn at a time."}
+  strat:{n:"Strategy",s:"St",g:"Civilization VI",y:2016,c:"#2f6fd6",m:"Think ahead: plan, build and outsmart others.",t:"Grow a nation over thousands of years, one turn at a time."},
+  platform:{n:"Platformer",s:"Pf",g:"Celeste",y:2018,c:"#f08a24",m:"Run and jump across gaps. [[precision]] and clever [[level design]] are the game.",t:"Climb a mountain screen by screen. Die often, back at the [[checkpoint]] in a second."},
+  shoot:{n:"Shooter",s:"Sh",g:"DOOM",y:2016,c:"#6b7a2f",m:"Fight at range: [[aim]], move, pick the right gun from your [[loadout]].",t:"Run fast through arenas full of demons; keep moving, keep shooting."},
+  fight:{n:"Fighting",s:"Fg",g:"Street Fighter 6",y:2023,c:"#d63aa0",m:"One on one. Win the [[matchup]] by learning moves and making the right [[read]].",t:"Two fighters, short rounds. Learn special moves, then outguess a real opponent."},
+  rpg:{n:"RPG",s:"Rp",g:"The Witcher 3",y:2015,c:"#1e9bd0",m:"Grow a character: [[stats]] rise through [[leveling]] as you take on each [[quest]].",t:"Play a monster hunter in a huge world full of quests with hard choices."},
+  puzzle:{n:"Puzzle",s:"Pz",g:"Tetris",y:1984,c:"#c9a400",m:"Solve problems with clear rules. The reward is the [[aha moment]]; the [[difficulty curve]] keeps it fresh.",t:"Falling blocks; fill a full line to clear it. Speed rises until you can't keep up."},
+  adv:{n:"Adventure",s:"Av",g:"The Walking Dead",y:2012,c:"#8c5a3c",m:"Live a story. [[narrative]] leads; each [[choice]] shapes how it goes.",t:"Protect a young girl through a zombie outbreak; your choices decide who lives."},
+  surv:{n:"Survival",s:"Sv",g:"Minecraft",y:2011,c:"#4f8f2f",m:"Stay alive: gather each [[resource]], use [[crafting]] to build tools and shelter.",t:"A [[sandbox]] of blocks. Gather by day, hide from monsters by night, build anything."},
+  sport:{n:"Sports & racing",s:"Sp",g:"Mario Kart 8",y:2014,c:"#ff6f61",m:"Real-world contests made into games: win the race or the match. A [[catch-up mechanic]] keeps it close.",t:"Kart races with items; the last players get the strongest items to catch up."}
+};
+/* research on each genre's typical game */
+const SOLO={
+  action:{studio:"Capcom",plat:"PC, PlayStation 4 and Xbox One (2019); PS5 and Series X/S (2020).",
+    loop:["Enter an area","Fight a wave","Chain a [[combo]]","Raise your [[style rank]]","Buy moves, next mission"],
+    why:[["Style is the score","The [[style rank]] rewards varied attacks, not just winning."],["Deep move set","Three heroes, many weapons: a very high [[skill ceiling]]."],["Pure [[game feel]]","Hit pause, sound and animation make every hit land."]],
+    awards:"Best Action Game at The Game Awards 2019.",videos:[
+        {id:"CWi5gjxdh4o",t:"Devil May Cry 5: Creating a Standout Action Game",by:"GDC Festival of Gaming",k:"Analysis"},
+        {id:"KMSGj9Y2T9Q",t:"Devil May Cry 5 - E3 2018 Announcement Trailer",by:"Devil May Cry",k:"Trailer"},
+        {id:"15ULYzd2-C8",t:"Devil May Cry 5 *Full Game* Gameplay Playthrough (No commentary)",by:"Rainyx Games",k:"Gameplay"}],
+      search:[["Devil May Cry 5 gameplay","Devil May Cry 5 gameplay"]]},
+  rogue:{studio:"MegaCrit",plat:"PC (2019, early access 2017); Switch, PlayStation 4 and Xbox One (2019); mobile later.",
+    loop:["Pick a path on the map","Fight with your cards","Add a card or relic","Rest or upgrade","Boss, next act"],
+    why:[["A [[deckbuilder]] [[run]]","Your deck grows each fight, so every [[build]] is different."],["Readable [[randomness]]","Enemies show their next move; luck sets the puzzle, skill solves it."],["Short loss, quick restart","[[permadeath]] stings less when a new [[run]] starts in seconds."]],
+    videos:[
+        {id:"terD4Bk3L_8",t:"How Synergies Make Slay the Spire Fun",by:"Game Maker's Toolkit",k:"Analysis"},
+        {id:"9SZUtyYSOjQ",t:"Slay the Spire - Official Launch Trailer",by:"Mega Crit",k:"Trailer"},
+        {id:"Qj2F-PvKxO4",t:"Slay the Spire 1 (Ironclad) No Commentary",by:"Erothaur",k:"Gameplay"}],
+      search:[["Slay the Spire gameplay","Slay the Spire gameplay"]]},
+  sim:{studio:"ConcernedApe (Eric Barone, alone)",plat:"PC (2016), then consoles and mobile.",
+    loop:["Wake up","Water and harvest","Sell crops","Mine, fish or visit friends","Sleep, next day"],
+    why:[["[[cozy]] by design","No [[fail state]]; days end, you never lose."],["Many small goals","Farm, friends, mines and the community center: pick your own."],["Visible growth","A messy field becomes a rich farm over seasons."]],
+    awards:"Made by one person; one of the best-selling indie games.",videos:[
+        {id:"A_gvgYCE7DY",t:"The Anatomy of Stardew Valley",by:"Design Delve",k:"Analysis"},
+        {id:"ot7uXNQskhs",t:"Stardew Valley Trailer",by:"ConcernedApe",k:"Trailer"},
+        {id:"NjvFF2Kvx1U",t:"STARDEW VALLEY Chill gameplay for relax or study - Full spring Year 1 | No commentary",by:"Chill Gaming",k:"Gameplay"}],
+      search:[["Stardew Valley first day gameplay","Stardew Valley first day gameplay"]]},
+  strat:{studio:"Firaxis Games",plat:"PC (2016), later Switch, PlayStation 4, Xbox One and mobile.",
+    loop:["Move units, explore","Found or grow cities","Pick research","Trade or fight","End turn"],
+    why:[["[[turn-based]] calm","Time waits while you think."],["The [[4X]] loop","Explore, expand, exploit, exterminate: always one more goal."],["One more turn","Many goals finish on different turns, so there is always a reason to keep going."]],
+    videos:[
+        {id:"5KdE0p2joJw",t:"CIVILIZATION VI Launch Trailer",by:"Sid Meier's Civilization",k:"Trailer"},
+        {id:"Htd1_mRe4Fc",t:"Civilization 6 - Longplay - Japan - Science Game (No commentary)",by:"Blizzard0199",k:"Gameplay"}],
+      search:[["Civilization VI gameplay","Civilization VI gameplay"]]},
+  platform:{studio:"Maddy Makes Games",plat:"PC, Switch, PlayStation 4 and Xbox One (2018).",
+    loop:["Enter a screen","Try a path","Die","Respawn at once","Clear it, next screen"],
+    why:[["Death costs nothing","Instant [[checkpoint]] restart turns failure into practice."],["[[precision]] with kindness","Hard jumps, but assist mode lets anyone finish."],["Story about climbing","The mountain stands for anxiety; play and theme match."]],
+    awards:"Best Independent Game and Games for Impact at The Game Awards 2018.",videos:[
+        {id:"yorTG9at90g",t:"Why Does Celeste Feel So Good to Play?",by:"Game Maker's Toolkit",k:"Analysis"},
+        {id:"FqBj2IGg6Uw",t:"Celeste Launch Trailer",by:"Maddy Thorson",k:"Trailer"},
+        {id:"HV0yJ2cae9Q",t:"Celeste Walkthrough Part 1 No Commentary",by:"Noire Blue",k:"Gameplay"}],
+      search:[["Celeste gameplay","Celeste gameplay"]]},
+  shoot:{studio:"id Software",plat:"PC, PlayStation 4 and Xbox One (2016); Switch (2017).",
+    loop:["Enter an arena","Shoot and keep moving","Finish a staggered demon for health","Chainsaw for ammo","Clear the arena"],
+    why:[["Push forward, don't hide","Health and ammo come from killing, so the game pushes you into the fight."],["Weapon for every job","Switching your [[loadout]] fast is the skill."],["Raw [[game feel]]","Speed, sound and metal music make it intense."]],
+    awards:"Best Action Game at The Game Awards 2016.",videos:[
+        {id:"yuOObGjCA7Q",t:"What We Can Learn From DOOM",by:"Game Maker's Toolkit",k:"Analysis"},
+        {id:"RO90omga8D4",t:"DOOM – Launch Trailer",by:"Bethesda Softworks",k:"Trailer"},
+        {id:"3WPkly_rnqk",t:"DOOM (2016) - FULL GAME - (Ultra Violence) - No Commentary",by:"SourceSpy91",k:"Gameplay"}],
+      search:[["DOOM 2016 gameplay","DOOM 2016 gameplay"]]},
+  fight:{studio:"Capcom",plat:"PC, PlayStation 4 and 5, Xbox Series X/S (2023).",
+    loop:["Pick a fighter","Fight a round","Make a [[read]]","Land a [[combo]]","Next round or rematch"],
+    why:[["Easy and deep","Modern controls for new players; classic controls for experts."],["Mind game","Each [[matchup]] is about guessing what the other player does."],["[[mastery]] you can feel","Practice turns lost rounds into wins."]],
+    awards:"Best Fighting Game at The Game Awards 2023.",videos:[
+        {id:"1INU3FOJsTw",t:"Street Fighter 6 - Announce Trailer",by:"Street Fighter",k:"Trailer"},
+        {id:"i_EyASwuW30",t:"Ryu - Arcade | Street Fighter 6 (No Commentary Gameplay)",by:"NYX",k:"Gameplay"}],
+      search:[["Street Fighter 6 gameplay","Street Fighter 6 gameplay"]]},
+  rpg:{studio:"CD Projekt Red",plat:"PC, PlayStation 4 and Xbox One (2015); Switch (2019).",
+    loop:["Take a [[quest]]","Travel and explore","Fight or talk","Gain XP and loot","[[leveling]]: spend points"],
+    why:[["Side quests matter","Small [[quest]]s carry real stories with hard [[choice]]s."],["Big [[open world]]","Places worth exploring, full of things to do."],["You are Geralt","[[stats]] and gear shape how you fight."]],
+    awards:"Game of the Year at The Game Awards 2015.",videos:[
+        {id:"f2gVLzWpw_k",t:"Designing the Quests of The Witcher 3: Wild Hunt",by:"/noclip",k:"Analysis"},
+        {id:"c0i88t0Kacs",t:"The Witcher 3: Wild Hunt - Killing Monsters Cinematic Trailer",by:"The Witcher",k:"Trailer"},
+        {id:"cn_taKva-AQ",t:"The Witcher 3: Wild Hunt FULL Walkthrough Gameplay - No Commentary (PC Longplay)",by:"Lacry",k:"Gameplay"}],
+      search:[["The Witcher 3 gameplay","The Witcher 3 gameplay"]]},
+  puzzle:{studio:"Alexey Pajitnov",plat:"Electronika 60 computer (1984); famous on Game Boy (1989); almost every platform since.",
+    loop:["A piece falls","Rotate and move it","Drop it","Clear a full line","Speed goes up"],
+    why:[["Rules in seconds","Seven shapes, one goal: anyone gets it."],["Endless [[difficulty curve]]","Speed rises until you fail, so you always want one more try."],["Calm into panic","Flow at low speed, [[pressure]] at high speed."]],
+    awards:"One of the best-selling games of all time.",videos:[
+        {id:"mGuYUEuVDYc",t:"A Complete Analysis Of TETRIS Game Design History",by:"Acerola",k:"Analysis"},
+        {id:"6YhkkyXydNI",t:"Unsolved Tetris Mysteries With Creator Alexy Pajitnov & Designer Henk Rogers | Ars Technica",by:"Ars Technica",k:"Interview"},
+        {id:"wdKd7CZZBzg",t:"\"Tetris\" (NES, 1989`) gameplay, no commentary, no logos",by:"Jackler",k:"Gameplay"}],
+      search:[["Tetris gameplay","Tetris gameplay"]]},
+  adv:{studio:"Telltale Games",plat:"PC, Xbox 360 and PlayStation 3 (2012), in five episodes; later many platforms.",
+    loop:["Explore a scene","Talk: pick a line","Quick action moment","Make a hard [[choice]]","Episode ends"],
+    why:[["Choice under time","You often have seconds to decide, so you act on feeling."],["People remember","Characters react to what you said earlier."],["[[narrative]] first","Simple play, strong story: Lee and Clementine."]],
+    awards:"Game of the Year at the 2012 Spike Video Game Awards.",videos:[
+        {id:"plA5DFv7VcU",t:"Walking Dead S1 Mysteries Explained By Its Own Developers - Boundary Break",by:"Boundary Break",k:"Analysis"},
+        {id:"fhL776xz9YU",t:"The Walking Dead - Story Trailer",by:"Telltale Games",k:"Trailer"},
+        {id:"-1reJEP_gsI",t:"The Walking Dead Season 1 Full Game Walkthrough - No Commentary (Telltale Games)",by:"NRMwalkthroughHD",k:"Gameplay"}],
+      search:[["The Walking Dead Telltale gameplay","The Walking Dead Telltale gameplay"]]},
+  surv:{studio:"Mojang",plat:"PC (2011), then nearly every platform.",
+    loop:["Gather each [[resource]]","[[crafting]] tools","Build a shelter","Survive the night","Explore further"],
+    why:[["A true [[sandbox]]","No fixed goal: survive, build, or explore."],["Blocks are simple","Everything is made of cubes, so anyone can build."],["Shared worlds","Playing with friends gives endless stories."]],
+    awards:"The best-selling video game of all time.",videos:[
+        {id:"ANN2ginIV8Y",t:"Minecraft - Game Design Analysis",by:"Bret Wardle",k:"Analysis"},
+        {id:"MmB9b5njVbA",t:"Official Minecraft Trailer",by:"Minecraft",k:"Trailer"},
+        {id:"HSwGH710EgA",t:"Minecraft Survival - FULL GAME Walkthrough - No commentary",by:"Danvacraft",k:"Gameplay"}],
+      search:[["Minecraft survival first night","Minecraft survival first night"]]},
+  sport:{studio:"Nintendo",plat:"Wii U (2014); Deluxe on Switch (2017).",
+    loop:["Pick a racer and kart","Race","Grab an item box","Use or dodge items","Next cup"],
+    why:[["Everyone can play","Steering assist and auto-accelerate for beginners."],["Races stay close","The [[catch-up mechanic]] gives the best items to the last racers."],["Couch fun","Four players on one screen."]],
+    awards:"Mario Kart 8 Deluxe is the best-selling game on Switch.",videos:[
+        {id:"CCTU_jErVs4",t:"The Secret to Mario Kart Track Design",by:"SnesM3ss",k:"Analysis"},
+        {id:"ZKB9FEXhJ68",t:"Mario Kart 8 Deluxe Overview Trailer - Nintendo Switch",by:"Nintendo of America",k:"Trailer"},
+        {id:"SLptdIpW1yQ",t:"MARIO KART 8 DELUXE Full Game Walkthrough - No Commentary (Mario Kart 8 Deluxe Full Game All Cups)",by:"RabidRetrospectGames",k:"Gameplay"}],
+      search:[["Mario Kart 8 Deluxe gameplay","Mario Kart 8 Deluxe gameplay"]]}
 };
 const MIX={
   "action+rogue":{n:"Hades",y:2020,t:"Fight fast in rooms. When you die, start a new run but keep some upgrades.",
@@ -301,8 +462,125 @@ const MIX={
         {id:"p08S-p8lpR8",t:"HADES - Longplay - Part 1 [PC]",by:"Zopelix",k:"Gameplay"},
         {id:"G0k2xgZjsmY",t:"Hades Playthrough Runs 3 - 4 No Commentary",by:"No Commentary Casual Gaming",k:"Gameplay"}],
       search:[["Noclip documentary: Developing Hell","Noclip Developing Hell Hades"]]}},
-  "sim+strat":{n:"Frostpunk",y:2018,t:"Run a city in deadly cold. Plan buildings and laws so people survive."}
+  "sim+strat":{n:"Frostpunk",y:2018,t:"Run a city in deadly cold. Plan buildings and laws so people survive.",
+    info:{studio:"11 bit studios",plat:"PC (2018), PlayStation 4 and Xbox One (2019).",
+      loop:["Gather coal, wood, steel","Build and heat","Pass a law","Answer hope and discontent","Survive the next storm"],
+      why:[["Every law is a [[trade-off]]","Child labour or empty mines, food stretched with sawdust or hunger: no clean answer."],
+           ["[[pressure]] never stops","Cold keeps dropping on a schedule, so you must act before you feel ready."],
+           ["People judge you","Hope and discontent turn your choices into a story about what kind of leader you are."]],
+      videos:[
+        {id:"33wmo1Ieymw",t:"Why Frostpunk handles Moral Choices better than most games",by:"Blaze",k:"Analysis"},
+        {id:"qqEpSOFDXGA",t:"Frostpunk | Official Launch Trailer",by:"11 bit studios",k:"Trailer"},
+        {id:"kx1-cCM5nLU",t:"Frostpunk 1 Full Walkthrough Gameplay - No Commentary 4K (PC Longplay)",by:"Lacry",k:"Gameplay"}],
+      search:[["Frostpunk gameplay first hour","Frostpunk gameplay first hour"]]}},
+  "action+platform":{n:"Hollow Knight",y:2017,t:"A small knight explores a ruined bug kingdom; new abilities open old paths.",
+    info:{studio:"Team Cherry",plat:"PC (2017), Switch, PlayStation 4 and Xbox One (2018).",
+      loop:["Explore the caverns","Fight bugs and bosses","Find a new ability","[[backtracking]] to a blocked path","Rest at a bench"],
+      why:[["The map is the puzzle","A [[metroidvania]]: every new ability turns old dead ends into new routes."],
+           ["Tight [[game feel]]","Short, exact attacks and dashes; [[mastery]] beats bosses, not grinding."],
+           ["Death costs, but not all","Die and you drop your money; go back to your shade to get it, like a [[souls-like]]."]],
+      videos:[
+        {id:"7ITtPPE-pXE",t:"The World Design of Hollow Knight | Boss Keys",by:"Game Maker's Toolkit",k:"Analysis"},
+        {id:"UAO2urG23S4",t:"Hollow Knight - Release Trailer",by:"Team Cherry",k:"Trailer"},
+        {id:"76wIRNsDPPw",t:"HOLLOW KNIGHT Gameplay Walkthrough FULL GAME (4K 60FPS) No Commentary",by:"Shirrako",k:"Gameplay"}],
+      search:[["Hollow Knight gameplay no commentary","Hollow Knight gameplay no commentary"]]}},
+  "action+rpg":{n:"Elden Ring",y:2022,t:"A huge dark fantasy [[open world]] with hard fights you learn by dying.",
+    info:{studio:"FromSoftware",plat:"PC, PlayStation 4 and 5, Xbox One and Series X/S (2022).",
+      loop:["Ride out and explore","Find a dungeon or boss","Die and learn its moves","Win, spend runes on [[leveling]]","Choose the next place"],
+      why:[["Freedom to route around","Stuck on a boss? Ride elsewhere in the [[open world]], grow, come back."],
+           ["Hard but fair","A [[souls-like]]: every death teaches a pattern, so the win feels earned."],
+           ["Many builds","[[stats]], weapons and spells give many ways to play."]],
+      awards:"Game of the Year at The Game Awards 2022, D.I.C.E. and GDC.",
+      videos:[
+        {id:"LvnlvB9n6ic",t:"The World Design of Elden Ring",by:"Game Maker's Toolkit",k:"Analysis"},
+        {id:"K_03kFqWfqs",t:"ELDEN RING - Story Trailer",by:"BANDAI NAMCO Europe",k:"Trailer"},
+        {id:"bg8i4CvE74M",t:"ELDEN RING Gameplay Walkthrough FULL GAME [4K 60FPS PS5] - No Commentary",by:"MKIceAndFire",k:"Gameplay"}],
+      search:[["Elden Ring gameplay first hour","Elden Ring gameplay first hour"]]}},
+  "action+adv":{n:"The Last of Us",y:2013,t:"Escort a girl across a ruined America; tense fights between strong story scenes.",
+    info:{studio:"Naughty Dog",plat:"PlayStation 3 (2013), PlayStation 4 remaster (2014), remake on PS5 (2022) and PC (2023).",
+      loop:["Walk and talk","Search for scraps","[[crafting]] in the moment","Sneak or fight","Story scene"],
+      why:[["[[cinematic]] story","Acting and camera like a film; you care about Joel and Ellie."],
+           ["Scarcity makes fights tense","Few bullets: every [[resource]] spent is a real [[trade-off]]."],
+           ["Play and story agree","What you do in fights matches who the characters are."]],
+      awards:"Game of the Year at D.I.C.E. and GDC 2014; Best Game at the BAFTA Games Awards 2014.",
+      videos:[
+        {id:"oGM8lR9znDY",t:"The Last of Us - Level Design Breakdown",by:"Peter Field",k:"Analysis"},
+        {id:"-5-ZzB4OC34",t:"The Last of Us Part I Official Launch Trailer",by:"GameSpot Trailers",k:"Trailer"},
+        {id:"aGBPysEgDb0",t:"The Last of Us Part 1 Gameplay Walkthrough FULL GAME (No Commentary)",by:"Gameplay Only",k:"Gameplay"}],
+      search:[["The Last of Us gameplay","The Last of Us gameplay"]]}},
+  "rogue+rpg":{n:"Darkest Dungeon",y:2016,t:"Lead a team of flawed heroes into dungeons; fear can break them.",
+    info:{studio:"Red Hook Studios",plat:"PC (2016, early access 2015), later PlayStation, Switch and Xbox.",
+      loop:["Hire heroes in town","Pick a party of four","Enter a dungeon","Fight turn by turn, manage [[stress]]","Return or lose them"],
+      why:[["Heroes are replaceable","[[permadeath]] for each hero, but the town stays: a [[roguelite]] of people."],
+           ["Two health bars","[[stress]] can break a hero as surely as damage."],
+           ["Tough choices","Push deeper for loot or retreat while the party still stands."]],
+      videos:[
+        {id:"zGoXAGc5A2k",t:"Darkest Dungeon Analysis | Game Designer Plays",by:"Game Designer Plays",k:"Analysis"},
+        {id:"h-mXN3akTPU",t:"Darkest Dungeon - Release Trailer [OFFICIAL]",by:"Red Hook Studios",k:"Trailer"},
+        {id:"l51I0wS_hlQ",t:"Darkest Dungeon | Full Game | 100% | All Bosses | No Commentary",by:"Secret.Archive",k:"Gameplay"}],
+      search:[["Darkest Dungeon gameplay","Darkest Dungeon gameplay"]]}},
+  "rogue+strat":{n:"Into the Breach",y:2018,t:"Small turn-based battles: mechs defend cities from giant bugs.",
+    info:{studio:"Subset Games",plat:"PC (2018), Switch (2018), later mobile and more.",
+      loop:["Pick an island","See every enemy's next move","Push and block to stop it","Save cities, finish the mission","Upgrade mechs"],
+      why:[["[[perfect information]]","You see every enemy attack first, so each turn is a puzzle with an answer."],
+           ["Small and clear","An 8 by 8 board; few units; every move counts."],
+           ["Runs and timelines","Lose and send one pilot to a new [[run]] in another timeline."]],
+      awards:"Best Strategy Game at The Game Awards 2018.",
+      videos:[
+        {id:"s_I07Iq_2XM",t:"Into the Breach Design Postmortem",by:"GDC Festival of Gaming",k:"Analysis"},
+        {id:"oaiFvuWsfy8",t:"Into the Breach Official Launch Trailer",by:"GameTrailers",k:"Trailer"},
+        {id:"8JrasqQvbjM",t:"Into the Breach Gameplay (No Commentary)",by:"No Commentary Casual Gaming",k:"Gameplay"}],
+      search:[["Into the Breach gameplay","Into the Breach gameplay"]]}},
+  "rogue+surv":{n:"Don't Starve",y:2013,t:"Stranded in a strange wild; survive hunger, darkness and monsters as long as you can.",
+    info:{studio:"Klei Entertainment",plat:"PC (2013), later consoles and mobile.",
+      loop:["Gather by day","[[crafting]] tools and fire","Feed yourself and keep sane","Survive the night","Prepare for winter"],
+      why:[["No hand-holding","You learn the world by dying; [[permadeath]] makes each mistake count."],
+           ["New world each [[run]]","[[procedural generation]] keeps maps fresh."],
+           ["Seasons as [[pressure]]","Winter is coming; every day you must plan ahead."]],
+      videos:[
+        {id:"ClEeO8WhxmQ",t:"How Don’t Starve Was Made and Why The Devs Had Many Heated Discussion",by:"ThatGuyGlen",k:"Analysis"},
+        {id:"fXP4_2qRHng",t:"Don't Starve - Origin Trailer",by:"GameSpot Trailers",k:"Trailer"},
+        {id:"XC65mmBamxw",t:"Don't Starve #1 | In the beginning... (No Commentary)",by:"HexaChop",k:"Gameplay"}],
+      search:[["Don't Starve first days gameplay","Don't Starve first days gameplay"]]}},
+  "shoot+puzzle":{n:"Portal",y:2007,t:"A [[first-person]] puzzle game: a gun that makes portals, not bullets.",
+    info:{studio:"Valve",plat:"PC, Xbox 360 and PlayStation 3, in The Orange Box (2007).",
+      loop:["Enter a test chamber","Look at the room","Place two portals","[[aha moment]]","Reach the exit"],
+      why:[["One tool, many uses","Portals plus momentum unlock surprising solutions."],
+           ["Smooth [[difficulty curve]]","Each chamber teaches one new idea before testing it."],
+           ["Funny and short","A dark-funny AI narrator and a 3-hour length keep it tight."]],
+      awards:"Game of the Year at the Game Developers Choice Awards 2008.",
+      videos:[
+        {id:"7337wlKw-6Y",t:"When the ENTIRE GAME is a Tutorial - Portal Game Design Analysis",by:"Game Design Library",k:"Analysis"},
+        {id:"-cO_DIVuSyQ",t:"Official Portal Trailer",by:"ValveVideos",k:"Trailer"},
+        {id:"wA82CD9YFG0",t:"PORTAL | Full Gameplay Walkthrough | No Commentary",by:"giedmich",k:"Gameplay"}],
+      search:[["Portal gameplay walkthrough","Portal gameplay walkthrough"]]}},
+  "platform+fight":{n:"Super Smash Bros. Ultimate",y:2018,t:"Nintendo characters knock each other off floating stages.",
+    info:{studio:"Bandai Namco and Sora Ltd. for Nintendo",plat:"Nintendo Switch (2018).",
+      loop:["Pick a fighter","Hit to raise damage percent","Knock the rival off the stage","Recover back to the ledge","Next stock or match"],
+      why:[["Easy to pick up","A [[platform fighter]]: simple controls, one button per move type."],
+           ["Deep at the top","High [[skill ceiling]]; [[read]]s and [[matchup]]s matter in tournaments."],
+           ["Party and pro at once","Items and four players for fun; plain stages for serious play."]],
+      awards:"The best-selling fighting game of all time.",
+      videos:[
+        {id:"_TjTBE9ii8k",t:"How a Super Smash Bros. Fighter is Designed",by:"Game Maker's Toolkit",k:"Analysis"},
+        {id:"WLu7e8RZoYc",t:"Super Smash Bros. Ultimate - Overview Trailer feat. The Announcer - Nintendo Switch",by:"Nintendo of America",k:"Trailer"},
+        {id:"yqTo5Cyr47E",t:"Smash Bros Ultimate - Free For All Gameplay - No Commentary",by:"Gameplay Cache",k:"Gameplay"}],
+      search:[["Smash Bros Ultimate gameplay","Smash Bros Ultimate gameplay"]]}},
+  "rpg+adv":{n:"Disco Elysium",y:2019,t:"A detective with amnesia solves a murder by talking, not fighting.",
+    info:{studio:"ZA/UM",plat:"PC (2019); The Final Cut on consoles (2021).",
+      loop:["Talk to someone","Your skills speak too","Make a [[skill check]]","Learn a clue or fail forward","Shape who you are"],
+      why:[["No combat at all","Every [[stats]] point is a voice in your head that changes [[dialogue]]."],
+           ["Failing is fun","Failed [[skill check]]s open new, often funny, paths."],
+           ["Writing first","A [[narrative]] RPG where your [[choice]]s define your politics and self."]],
+      awards:"Four awards at The Game Awards 2019: Best Narrative, Best Role Playing Game, Best Independent Game, Fresh Indie Game.",
+      videos:[
+        {id:"iLPGRc06ohA",t:"Disco Elysium: Reinventing the RPG | Games Every Designer Should Play Podcast",by:"Games Every Designer Should Play",k:"Analysis"},
+        {id:"dz4K8KbKQ9w",t:"DISCO ELYSIUM - Release Gameplay Trailer (new detective rpg game)",by:"VideoGameTrailers",k:"Trailer"},
+        {id:"B9Xkep2SVWs",t:"Disco Elysium The Final Cut - Full Game Longplay (No Commentary)",by:"Indie James",k:"Gameplay"}],
+      search:[["Disco Elysium gameplay","Disco Elysium gameplay"]]}},
+  "sim+sport":{n:"Football Manager",y:2023,t:"[[management]] of a club: pick tactics, buy players, watch the match play out."}
 };
+Object.entries(SOLO).forEach(([k,i])=>G[k].info=i);
 const PAL={w:"#ffffff",k:"#2a1d33",y:"#ffd23f",b:"#8a5a2b",g:"#7be06a",s:"#cfd6e6"};
 const ICON={
   action:["..........ss",".........sws","........sws.",".......sws..","......sws...",".....sws....","..y.sws.....","...yws......","...byy......","..b..y......",".b..........","b..........."],
@@ -310,10 +588,18 @@ const ICON={
   sim:["............","..gg....gg..",".gggg..gggg.",".ggggg.gggg.","..gggg.ggg..","....gggg....",".....gg.....",".....gg.....","..bbbbbbbb..","..bbbbbbbb..","...bbbbbb...","............"],
   strat:["......y.....","......yy....",".w.w..w.w.w.",".www..w.www.",".www.www.ww.",".wwwwwwwwww.",".wwwkkkkwww.",".wwwkkkkwww.",".wwwkkkkwww.",".wwwkkkkwww.","............","............"],
   star:[".....yy.....",".....yy.....","....yyyy....","yyyyyyyyyyyy",".yyyyyyyyyy.","..yyyyyyyy..","...yyyyyy...","..yyyyyyyy..","..yyy..yyy..",".yyy....yyy.",".yy......yy.","............"],
+  platform:["............","............","....kk......","...kwwk.....","...kwwk.....","....yy......","...yyyy.....","...y..y.....","..y....y....","............","bbbb....bbbb","bbbb....bbbb"],
+  shoot:["............",".....ww.....",".....ww.....","............",".w..wwww..w.",".ww.w..w.ww.",".w..wwww..w.","............",".....ww.....",".....ww.....","............","............"],
+  fight:["............","..wwww......",".wwwwww.....",".wwwwwwyy...",".wwwwwwyy...",".wwwwwwyy...","..wwwwwyy...","..wwwww.....","...wwww.....","...wwww.....","............","............"],
+  rpg:["............",".....ss.....","....ssss....","....ssss....","...ssssss...","...ssssss...","...ssssss...","....ssss....","..yyyyyyyy..",".....bb.....",".....bb.....","....bbbb...."],
+  puzzle:["............","..yyyy......","..yyyy......","..yyyy......","..yyyyyyyy..","..yyyyyyyy..","......yyyy..","..wwww.yyy..","..wwww......","..wwwwwwww..","..wwwwwwww..","............"],
+  adv:["............","....wwww....","...wkkkkw...","..wk.y..kw..","..wk.yy.kw..","..wk..y.kw..","..wk....kw..","...wkkkkw...","....wwww....","............","............","............"],
+  surv:["............","......y.....",".....yyy....","....yyyyy...","....ywyyy...","...yyywyyy..","...yywwwyy..","............","..bbbbbbbb..","...bb..bb...","..bb....bb..","............"],
+  sport:["............","...wwwwww...","..wwkkwwww..",".wwkkkwwwkw.",".wwwkwwwkkw.",".wkwwwwwkkw.",".wkkwwwkwww.",".wwkwwkkkww.","..wwwwkkww..","...wwwwww...","............","............"],
   book:["............","..wwwwwwww..","..wkkkkkkw..","..wwwwwwww..","..wkkkkkkw..","..wwwwwwww..","..wkkkkw.w..","..wwwwwwww..","..ww....ww..","..wwyyyyww..","...yyyyyy...","............"]
 };
 function pix(rows){let r="";rows.forEach((row,y)=>[...row].forEach((ch,x)=>{if(PAL[ch])r+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${PAL[ch]}"/>`}));return `<svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`}
-const kw=k=>`<span class="kw" style="background:${G[k].c}">${G[k].n}</span>`;
+const kw=k=>`<span class="kw word" tabindex="0" data-w="${G[k].n.toLowerCase()}" style="background:${G[k].c};--wc:${G[k].c}">${G[k].n}</span>`;
 
 /* sound */
 let ac=null,muted=false;
@@ -335,6 +621,11 @@ function floatText(txt,el){const r=el.getBoundingClientRect(),f=document.createE
 const mixesWith=k=>Object.keys(MIX).filter(m=>m.split("+").includes(k));
 function liveLine(k){const all=mixesWith(k),f=all.filter(m=>found.has(m)).length;return `Mixes with this genre found: ${f} of ${all.length}`}
 const gameKeys=()=>Object.keys(MIX).filter(k=>MIX[k].info);
+const soloKeys=()=>Object.keys(G).filter(k=>G[k].info);
+const gameOf=k=>k.includes("+")?MIX[k]:{n:G[k].g,y:G[k].y,t:G[k].t,info:G[k].info};
+const gameFace=k=>k.includes("+")?mixFace(k):soloFace(k);
+function soloFace(k){const g=G[k];return {c:g.c,sym:g.s,art:pix(ICON[k]),name:g.g,tag:g.n,
+  tip:tipHTML(g.g,`A typical ${kw(k)} game, from <span class="gold">${g.y}</span>. ${fmt(g.t)}`,"Typical")}}
 
 /* one card face; spec: {c,c2,sym,art,name,tag,tagBg,tip} */
 function faceHTML(p){return `<span class="corner">${p.sym}</span><div class="art">${p.art}</div><div class="name${p.name.length>11?" long":""}">${p.name}</div><div class="tag"><span${p.tagBg?` style="background:${p.tagBg}"`:""}>${p.tag}</span></div><span class="corner b">${p.sym}</span>${p.tip||""}`}
@@ -350,8 +641,7 @@ const DECKS={
     face:k=>{const g=G[k];return {c:g.c,sym:g.s,art:pix(ICON[k]),name:g.n,tag:g.g,
       tip:tipHTML(g.n,`${fmt(g.m)}<br>Typical game: <span class="gold">${g.g}</span><span class="live" data-live="${k}">${liveLine(k)}</span>`,g.n)}},
     async play(ks){const r=$("res"),a=G[ks[0]],b=G[ks[1]],key=ks.join("+"),m=MIX[key];
-      if(ks.length===1){r.textContent=a.g;r.className="res win";sfx.soft();shakeApp("thud");setGame(null);
-        showBig({c:a.c,sym:a.s,art:pix(ICON[ks[0]]),name:a.g,tag:a.n,tip:tipHTML(a.g,`A typical ${kw(ks[0])} game, from <span class="gold">${a.y}</span>. ${a.t}`,"Typical")});return}
+      if(ks.length===1){r.textContent=a.g;r.className="res win";sfx.soft();shakeApp("thud");showBig(soloFace(ks[0]));revealGame(ks[0]);return}
       if(!m){r.textContent="No mix";r.className="res";sfx.thud();shakeApp("thud");setGame(null);
         table.innerHTML=`<p class="empty">${kw(ks[0])} + ${kw(ks[1])}: no famous mix yet. More pairs come with more research.</p>`;return}
       r.textContent=m.n;r.className="res win";
@@ -361,15 +651,17 @@ const DECKS={
       revealGame(key)}},
   games:{id:"games",name:"Games",c:"#d98a00",icon:ICON.star,maxPick:1,
     hint:"Play a game card to open its research: info and videos.",
-    cards:gameKeys,
-    progress:()=>`Games researched: ${gameKeys().length}`,
-    face:k=>mixFace(k),
-    async play(ks){const k=ks[0];$("res").textContent=MIX[k].n;$("res").className="res win";showBig(mixFace(k),true);sfx.pop();shakeApp("shake");revealGame(k)}},
+    groups:()=>["Mixes","Typical"],
+    groupColor:g=>g==="Mixes"?"#d98a00":"#2f6fd6",
+    cards:g=>g==="Typical"?soloKeys():g==="Mixes"?gameKeys():[...gameKeys(),...soloKeys()],
+    progress:()=>`Games researched: ${gameKeys().length+soloKeys().length}`,
+    face:k=>gameFace(k),
+    async play(ks){const k=ks[0];$("res").textContent=gameOf(k).n;$("res").className="res win";showBig(gameFace(k),k.includes("+"));sfx.pop();shakeApp("shake");revealGame(k)}},
   words:{id:"words",name:"Core words",c:"#1fa58f",icon:ICON.book,maxPick:1,
     hint:"Play a word card to read what it means and where we learned it.",
-    groups:()=>[...new Set(Object.values(WORDS).map(v=>v[1]))],
+    groups:()=>WGROUPS,
     groupColor:g=>SRC_C[g]||"#5a6378",
-    cards:g=>Object.keys(WORDS).filter(w=>!g||WORDS[w][1]===g),
+    cards:g=>Object.keys(WORDS).filter(w=>!g||wgroup(WORDS[w][1])===g),
     progress:()=>`Words learned: ${Object.keys(WORDS).length}`,
     face:w=>{const [d,src]=WORDS[w],c=SRC_C[src]||"#5a6378";return {c,sym:"Aa",art:`<span class="wsym">Aa</span>`,name:w,tag:src,
       tip:tipHTML(w,`${d}<span class="live">Learned from: ${src}</span>`,src)}},
@@ -378,8 +670,8 @@ const DECKS={
 };
 function mixFace(key){const m=MIX[key],[ka,kb]=key.split("+"),a=G[ka],b=G[kb];
   return {c:a.c,c2:b.c,sym:"★",art:`${pix(ICON[ka])}<span class="badge">${pix(ICON[kb])}</span>`,name:m.n,tag:"Mix",tagBg:`linear-gradient(90deg,${a.c} 50%,${b.c} 50%)`,
-    tip:tipHTML(m.n,`Mixes ${kw(ka)} + ${kw(kb)}, from <span class="gold">${m.y}</span>. ${m.t}`,"Mix","--c:#ffb020;color:#1c1a26")}}
-function revealGame(key){const m=MIX[key];setGame(m.info?m:null,key.split("+"));
+    tip:tipHTML(m.n,`Mixes ${kw(ka)} + ${kw(kb)}, from <span class="gold">${m.y}</span>. ${fmt(m.t)}`,"Mix","--c:#ffb020;color:#1c1a26")}}
+function revealGame(key){const m=gameOf(key);setGame(m.info?m:null,key.split("+"));
   if(m.info){const t=++revealToken,deckAt=curDeck;wait(1100).then(()=>{if(t===revealToken&&curDeck===deckAt)openInfo(m,key.split("+"))})}}
 
 /* home */
@@ -449,10 +741,10 @@ function showWord(el){const [d,src]=WORDS[el.dataset.w];wtip.querySelector(".in"
 ["mouseover","focusin"].forEach(ev=>document.addEventListener(ev,e=>{const w=e.target.closest&&e.target.closest(".word");if(w)showWord(w)}));
 ["mouseout","focusout"].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.closest&&e.target.closest(".word"))wtip.classList.remove("on")}));
 /* word list window: colour chips filter a grid of word tiles */
-(function buildWordList(){const srcs=[...new Set(Object.values(WORDS).map(v=>v[1]))],all=Object.keys(WORDS).length;
+(function buildWordList(){const srcs=WGROUPS,all=Object.keys(WORDS).length;
   $("glBody").innerHTML=`<p class="live">${all} words learned so far. Each colour is the research that taught the word.</p>
-    <div class="chips"><button class="chip" data-g="" style="--c:#2a2540" aria-pressed="true">All (${all})</button>${srcs.map(s=>`<button class="chip" data-g="${s}" style="--c:${SRC_C[s]}" aria-pressed="false">${s} (${Object.values(WORDS).filter(v=>v[1]===s).length})</button>`).join("")}</div>
-    <div class="wgrid">${Object.entries(WORDS).map(([w,[d,s]])=>`<div class="wtile" data-g="${s}" style="--c:${SRC_C[s]}"><div class="band">${s}</div><b>${w}</b><p>${d}</p></div>`).join("")}</div>`;
+    <div class="chips"><button class="chip" data-g="" style="--c:#2a2540" aria-pressed="true">All (${all})</button>${srcs.map(s=>`<button class="chip" data-g="${s}" style="--c:${SRC_C[s]}" aria-pressed="false">${s} (${Object.values(WORDS).filter(v=>wgroup(v[1])===s).length})</button>`).join("")}</div>
+    <div class="wgrid">${Object.entries(WORDS).map(([w,[d,s]])=>`<div class="wtile" data-g="${wgroup(s)}" style="--c:${SRC_C[s]}"><div class="band">${s}</div><b>${w}</b><p>${d}</p></div>`).join("")}</div>`;
   $("glBody").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{const g=c.dataset.g;
     $("glBody").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));
     $("glBody").querySelectorAll(".wtile").forEach(t=>t.style.display=!g||t.dataset.g===g?"":"none");tone(520,780,.06)})})();
@@ -469,24 +761,31 @@ const info=$("info");
 function openInfo(m,ks){const f=m.info;
   info.innerHTML=fmt(`<div class="stagger">
     <h2>${m.n}</h2>
-    <div class="in">A [[hybrid]]: ${ks.map(kw).join(" + ")}. Made by <span class="gold">${f.studio}</span>, ${m.y}.<br>${f.plat}</div>
+    <div class="in">${ks.length>1?`A [[hybrid]]: ${ks.map(kw).join(" + ")}.`:`A typical ${kw(ks[0])} game.`} Made by <span class="gold">${f.studio}</span>, ${m.y}.<br>${f.plat}</div>
     <div class="in"><h3>Core loop</h3><div class="loop">${f.loop.map(s=>`<span>${s}</span>`).join("<i>▶</i>")}<i>↺</i></div></div>
     <div class="in"><h3>Why it works</h3><ul class="why">${f.why.map(([h,t])=>`<li><b>${h}</b>${t}</li>`).join("")}</ul></div>
-    <div class="in"><h3>Awards</h3>${f.awards}</div>
+    ${f.awards?`<div class="in"><h3>Awards</h3>${f.awards}</div>`:""}
     <button class="clear" id="infoClose">Close</button>
   </div>`);
   info.classList.add("open");app.classList.add("infoOpen");info.setAttribute("aria-hidden","false");tone(300,820,.16,"sine",.18);
   $("infoClose").onclick=closeInfo;$("infoClose").focus({preventScroll:true})}
 function closeInfo(){if(!info.classList.contains("open"))return;info.classList.remove("open");app.classList.remove("infoOpen");info.setAttribute("aria-hidden","true");tone(700,260,.14,"sine",.15)}
 function setGame(m,ks){const b=$("gbtns");if(!m){b.classList.remove("on");closeInfo();return}
-  $("gname").textContent="Research on "+m.n;$("vidBtn").textContent=`Watch videos (${m.info.videos.length})`;
+  $("gname").textContent="Research on "+m.n;$("vidBtn").textContent=m.info.videos.length?`Watch videos (${m.info.videos.length})`:"Find videos";
   $("moreBtn").onclick=()=>openInfo(m,ks);$("vidBtn").onclick=()=>openVideos(m);b.classList.add("on")}
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const o=document.querySelector(".ov.open");if(o){closeOv(o);return}if(info.classList.contains("open")){closeInfo();return}if(curDeck)showHome()});
 
 /* videos: built-in IDs were checked against YouTube; more can be pasted */
 let curVids=[];
 function ytId(u){const x=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return x?x[1]:(/^[\w-]{11}$/.test(u.trim())?u.trim():null)}
-function playVid(i){const v=curVids[i];$("vscr").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0" title="${v.t}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+/* YouTube refuses embeds from a page opened as a file (no Referer: error 153), so link out there */
+function vidHTML(v,proto){const watch=`https://www.youtube.com/watch?v=${v.id}`,t=String(v.t).replace(/"/g,"&quot;");
+  if(proto==="file:")return `<div style="display:grid;place-content:center;gap:12px;height:100%;padding:24px;text-align:center;color:#efe9dc">
+    <b>${v.t}</b><span style="font-size:.85rem;opacity:.8">YouTube blocks videos inside a page opened as a file. Start the page with serve.cmd to watch here.</span>
+    <a class="play" style="justify-self:center;text-decoration:none" href="${watch}" target="_blank" rel="noopener">Watch on YouTube</a></div>`;
+  return `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0" title="${t}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+}
+function playVid(i){const v=curVids[i];$("vscr").innerHTML=vidHTML(v,location.protocol);
   $("vlist").querySelectorAll("button[data-i]").forEach(b=>b.classList.toggle("on",+b.dataset.i===i))}
 function renderVids(m){
   $("vlist").innerHTML=curVids.map((v,i)=>`<li><button data-i="${i}">${v.k}: ${v.t}<small>${v.by}</small></button></li>`).join("")+

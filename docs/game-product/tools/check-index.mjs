@@ -33,5 +33,18 @@ if (js) {
   need(js.indexOf("const WORDS") < js.indexOf("dealHand("), "WORDS must be defined before dealHand");
 }
 
+// YouTube refuses embeds from file:// (no Referer, error 153): vidHTML must link out instead
+if (js) {
+  const src = (js.match(/function vidHTML\([\s\S]*?\n\}/) || [])[0];
+  need(src, "vidHTML() missing");
+  if (src) {
+    const vidHTML = new Function(src + "; return vidHTML;")();
+    const v = { id: "mGuYUEuVDYc", t: 'A "quoted" title', by: "Acerola", k: "Analysis" };
+    const f = vidHTML(v, "file:"), h = vidHTML(v, "http:");
+    need(!/<iframe/.test(f) && /youtube\.com\/watch\?v=mGuYUEuVDYc/.test(f), "file:// must show a YouTube link, not an iframe");
+    need(/<iframe[^>]+embed\/mGuYUEuVDYc/.test(h), "http must embed the video");
+  }
+}
+
 if (fails.length) { console.log("FAIL\n- " + fails.join("\n- ")); process.exit(1); }
 console.log("OK index.html: script parses, 3 decks, home, engine");
