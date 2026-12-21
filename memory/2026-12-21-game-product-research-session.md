@@ -2,7 +2,31 @@
 
 RESUME HERE for the game product track. Separate from Logical Space theory and Forest_Bloom.
 
-## Current state (latest, 2026-12-21 end of day, after the second session)
+## LATEST: Genre Poker learning game designed, plan ready (2026-12-21, third session)
+
+**Resume here.** Next step: execute `.cursor/plans/implement/2026-12-21-genre-poker.md` inline (superpowers:executing-plans), starting Task 0. Owner has not yet said "start"; ask once, then go.
+
+**State**
+- Owner committed the earlier uncommitted research as `550901a` ("~FIX: Game Product"). Baseline for the plan = `550901a`. Only the new design and plan files are uncommitted (playbook v3.42 + this memory too).
+- Design (approved): `.cursor/plans/design/2026-12-21-genre-poker.md`. Plan (written, self-checked, not yet reviewed by owner): `.cursor/plans/implement/2026-12-21-genre-poker.md`.
+
+**Owner goal**: research content is enough; make a game inside Game Product that helps a player remember and understand the content deeper, **without tedious questions**. Owner has no experience with study games, so asked for 5 to 10 loop demos.
+
+**Owner decisions**
+- Loop: **Genre Poker** (option 4 of 8: Alchemy, Who Am I, Build-a-Game, Genre Poker, Timeline, Odd One Out, Expedition, Pitch Duel). Balatro-like: play up to 5 game cards; hands are links between games; score chips x mult.
+- Hands: Pair x2 (share genre), Era x2 (3 within 5 years), Same Verb x3, Same Doom x3, Family x4 (3+ share genre), Bridge x5 (3+ mixes chained A+B, B+C, C+D), Typical Flush x6 (typical game + 2 of its mixes).
+- **Call B**: player calls the hand type before playing. Right call x2; wrong call = plain chip sum and the real hand + link shown; no penalty screen, no lives. "No call" allowed. Calling a present-but-lesser hand counts as right.
+- **Approach 2**: separate `game.html`; data moved out of `index.html` into shared plain-script `data.js` (works from `file://`); card feel into `feel.css`/`feel.js`; engine `poker.js` (global `PK`, pure).
+- **Families A**: COMPARE verbs are unique per genre, so raw "same verb" = same genre. New `FAMILY` data: verb families Combat (action, shoot, fight, moba), Build (sim, surv, builder), Mind (strat, puzzle, imsim), Story (adv, vn, rpg), Body (platform, rhythm, horror, rogue), Social (party, sport). Doom families Death 7, Defeat 5, Collapse 4, Soft 3 (table in design 5.2). Rhythm = Collapse and RPG = Death are Claude's calls.
+- First build = layers 1 to 3 (hand, call, 3 rounds with round-3 blind). Shop, word jokers, unlock-on-score, 8-round run, Book = later.
+
+**Claude's calls (owner may override)**: chips 10 + 5 per unique [[word]] in t/loop/why (Hades = 45); targets 150/300/500; 4 plays, 3 discards, hand 8; blinds zeroGenre / before2010 / noEra.
+
+**Plan tasks**: 0 baseline (check-index OK, smoke 63/63 at budget 250000); 1 data.js + FAMILY; 2 feel.js/css; 3 poker.js engine with 17 node:test tests (expected values reasoned from data and checked by script); 4 game.html + game-smoke.html; 5 home Play card (smoke 64/64), runtime checklist, memory. Tests: `node --test docs/game-product/tools/poker.test.mjs` (vm loader, top-level const needs `globalThis.X=X` lines).
+
+**Lessons** in playbook v3.42.
+
+## Earlier state (2026-12-21 end of day, after the second session)
 
 **State**
 - Branch `research/game-product`, last commit `6ce8ba2`. **All work since is uncommitted**: `docs/game-product/index.html`, `core-words.md`, `fact-check.md`, `play-notes.md`, `tools/check-index.mjs`, `tools/smoke.html`, new `tools/wiki-genre-counts.py`; plans `complete-research`, `multi-game-pairs`, `typical-game-rule` (design) + implement plans. Commit needs owner OK.
