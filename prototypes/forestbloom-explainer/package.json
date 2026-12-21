@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "grid": "node build.mjs ../../docs/explorations/forest-bloom-word-game/grid-merge-study.html src/grid-motion.js grid.html",
     "lab:check": "esbuild src/lab/check.ts --bundle --platform=node --format=esm --outfile=out/check.mjs --log-level=warning && node out/check.mjs",
     "lab": "node build.mjs ../../docs/explorations/forest-bloom-word-game/ForestBloom-Combo-Lab.html src/lab/main.ts lab.html",
     "test": "echo \"Error: no test specified\" && exit 1"

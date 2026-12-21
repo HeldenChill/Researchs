@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forest_Bloom · keycap style board</title>
+<style>
+:root{--bg:#121410;--panel:#1b1e18;--ink:#eee9dc;--muted:#a19c8c;--line:#30342b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 30% -10%,#2a2f22,transparent 60%),var(--bg);color:var(--ink);font:16px/1.5 'Segoe UI',system-ui,sans-serif}
+main{width:min(1560px,95%);margin:auto;padding:34px 0 70px}
+h1{font-size:clamp(34px,4.4vw,58px);line-height:1;letter-spacing:-.04em;margin:0 0 12px}
+.lead{max-width:900px;color:var(--muted);margin:0}.lead b{color:var(--ink)}
+.hint{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;color:#c9c3b0;font-size:14px;align-items:center}
+kbd{font:700 13px Consolas,monospace;background:#2b2f25;border:1px solid #3d4235;border-bottom-width:3px;border-radius:6px;padding:1px 7px}
+button.snd{font:600 13px 'Segoe UI';color:var(--ink);background:#2b2f25;border:1px solid #3d4235;border-radius:8px;padding:6px 12px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:20px;margin-top:26px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px 16px 16px;outline:none}
+.card.active{border-color:#d9c27a}
+.card h2{margin:0;font-size:20px;letter-spacing:-.02em}
+.card h2 span{color:#d9c27a;font:700 14px Consolas,monospace;margin-right:8px}
+.card p{margin:3px 0 0;color:var(--muted);font-size:13.5px;min-height:40px}
+.tags{font:600 11.5px Consolas,monospace;color:#8f8a78;margin-top:4px}
+.stage{height:360px;margin-top:10px;border-radius:14px;cursor:grab;touch-action:none;background:var(--stage)}
+.stage:active{cursor:grabbing}
+#gl{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<main>
+<h1>Keycap styles on a 6×6 grid</h1>
+<p class="lead">Twelve keycap styles from the keycap market, drawn with a <b>flat cel shader</b>: one lit tone and one shade tone with a crisp edge, a flat specular band, a rim light, a height gradient and ink outlines. Caps have real dishes and spring back with overshoot. Green cells are trees. Drag to rotate. Click a cap, or click a board and type Q–Y, A–H or Z–N.</p>
+<div class="hint"><span><kbd>drag</kbd> rotate</span><span><kbd>click</kbd> press</span><button class="snd" id="snd" aria-pressed="true">Sound on</button></div>
+<div class="grid" id="grid"></div>
+</main>
+<!--APP-->
+</body>
+</html>

@@ -1,0 +1,66 @@
+// Gate for docs/game-product/index.html: script parses and deck structure exists.
+// Run: node docs/game-product/tools/check-index.mjs
+import { readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const page = join(dirname(fileURLToPath(import.meta.url)), "..", "index.html");
+const html = readFileSync(page, "utf8");
+const fails = [];
+const need = (cond, msg) => { if (!cond) fails.push(msg); };
+
+const js = (html.match(/<script>([\s\S]*)<\/script>/) || [])[1];
+need(js, "no <script> block");
+if (js) {
+  const tmp = join(tmpdir(), "check-index.js");
+  writeFileSync(tmp, js);
+  try { execFileSync(process.execPath, ["--check", tmp], { stdio: "pipe" }); }
+  catch (e) { fails.push("script syntax: " + e.stderr.toString().split("\n")[4]); }
+
+  // Task 1: decks and home
+  need(/const DECKS\s*=/.test(js), "DECKS object missing");
+  for (const id of ["genres", "games", "words"]) need(new RegExp(`\\b${id}\\s*:\\s*\\{`).test(js), `deck ${id} missing`);
+  need(/function showHome\(/.test(js), "showHome() missing");
+  need(/function openDeck\(/.test(js), "openDeck() missing");
+  need(/id="home"/.test(html), "#home view missing");
+  // Task 2: engine
+  need(/function dealHand\(/.test(js), "dealHand() missing");
+  need(/function resetTable\(/.test(js), "resetTable() missing");
+  need(/Back to decks/.test(html), "Back to decks button missing");
+  // order: WORDS defined before first use in card building
+  need(js.indexOf("const WORDS") < js.indexOf("dealHand("), "WORDS must be defined before dealHand");
+}
+
+// YouTube refuses embeds from file:// (no Referer, error 153): vidHTML must link out instead
+if (js) {
+  const src = (js.match(/function vidHTML\([\s\S]*?\n\}/) || [])[0];
+  need(src, "vidHTML() missing");
+  if (src) {
+    const vidHTML = new Function(src + "; return vidHTML;")();
+    const v = { id: "mGuYUEuVDYc", t: 'A "quoted" title', by: "Acerola", k: "Analysis" };
+    const f = vidHTML(v, "file:"), h = vidHTML(v, "http:");
+    need(!/<iframe/.test(f) && /youtube\.com\/watch\?v=mGuYUEuVDYc/.test(f), "file:// must show a YouTube link, not an iframe");
+    need(/<iframe[^>]+embed\/mGuYUEuVDYc/.test(h), "http must embed the video");
+  }
+}
+
+// MIX is keyed by game id; p names 2 genre keys of G in G order (many games may share a pair)
+if (js) {
+  const grab = name => (js.match(new RegExp(`const ${name}=\\{[\\s\\S]*?\\n\\};`)) || [])[0];
+  const gs = grab("G"), ms = grab("MIX");
+  need(gs && ms, "G or MIX block not found");
+  if (gs && ms) {
+    const { G, MIX } = new Function(gs + ms + "; return {G,MIX};")();
+    const order = Object.keys(G);
+    for (const [id, m] of Object.entries(MIX)) {
+      need(!id.includes("+"), `MIX key ${id} must be a game id, not a pair`);
+      need(Array.isArray(m.p) && m.p.length === 2 && m.p.every(k => k in G) && order.indexOf(m.p[0]) < order.indexOf(m.p[1]),
+        `MIX ${id}: p must be 2 genre keys in G order`);
+    }
+  }
+}
+
+if (fails.length) { console.log("FAIL\n- " + fails.join("\n- ")); process.exit(1); }
+console.log("OK index.html: script parses, 3 decks, home, engine");
