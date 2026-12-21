@@ -38,7 +38,7 @@ test("same verb only", () => { assert.deepEqual(ids(PK.detect(["platform", "rhyt
 test("same doom only", () => { assert.deepEqual(ids(PK.detect(["action", "imsim", "rpg"])), ["doom"]); });
 test("era only", () => { assert.deepEqual(ids(PK.detect(["sim", "strat", "shoot"])), ["era"]); });
 test("pair", () => { assert.equal(PK.best(["hades", "tlou"]).id, "pair"); });
-test("right call doubles", () => { const k = ["hades", "tlou"], s = PK.score(k, "pair"); assert.equal(s.total, (PK.chips("hades") + PK.chips("tlou")) * 2 * 2); assert.equal(s.called, "right"); });
+test("right call doubles", () => { const k = ["hades", "tlou"], s = PK.score(k, "pair"); assert.equal(s.total, (PK.chips("hades") + PK.chips("tlou") + 10) * 2 * 2); /* Pair base 10 joins the card chips */ assert.equal(s.called, "right"); });
 test("wrong call plain sum", () => { const k = ["hades", "tlou"], s = PK.score(k, "bridge"); assert.equal(s.total, PK.chips("hades") + PK.chips("tlou")); assert.equal(s.called, "wrong"); assert.equal(s.pattern.id, "pair"); });
 test("lesser call", () => { const s = PK.score(["rogue", "hades", "intothebreach"], "family"); assert.equal(s.called, "right"); assert.equal(s.mult, 4); });
 test("single card", () => { const s = PK.score(["hades"], "pair"); assert.equal(s.pattern, null); assert.equal(s.total, 45); });
@@ -46,8 +46,8 @@ test("blind all zero", () => { const s = PK.score(["hades", "tlou"], null, { id:
 test("before2010", () => { assert.equal(PK.chips("hades", { id: "before2010" }), 0); assert.ok(PK.chips("portal", { id: "before2010" }) > 0); });
 test("noEra", () => { assert.equal(PK.detect(["sim", "strat", "shoot"], { id: "noEra" }).length, 0); });
 test("guards", () => { const s = PK.newRun(1), h = [...s.hand]; assert.equal(PK.play(s, [], null), false); assert.equal(PK.discard(s, h.slice(0, 6)), false); assert.deepEqual([...s.hand], h); });
-test("run flow", () => { const s = PK.newRun(1); assert.equal(s.hand.length, 8); assert.deepEqual([s.plays, s.discards, s.target], [4, 3, 150]); PK.discard(s, s.hand.slice(0, 2)); assert.equal(s.discards, 2); assert.equal(s.hand.length, 8); });
-test("round 3 has rule", () => { const s = PK.newRun(1); s.round = 2; s.phase = "won"; PK.nextRound(s); assert.equal(s.round, 3); assert.ok(s.rule); assert.equal(s.target, 500); });
+test("run flow", () => { const s = PK.newRun(1); assert.equal(s.hand.length, 8); assert.deepEqual([s.plays, s.discards, s.target], [4, 3, 600]); /* targets x4 after hand base chips, see sim in ledger */ PK.discard(s, s.hand.slice(0, 2)); assert.equal(s.discards, 2); assert.equal(s.hand.length, 8); });
+test("round 3 has rule", () => { const s = PK.newRun(1); s.round = 2; s.phase = "won"; PK.nextRound(s); assert.equal(s.round, 3); assert.ok(s.rule); assert.equal(s.target, 2000); });
 
 // Explain (why a hand fired): one sentence plus a tag per scoring card
 test("explain flush", () => {
@@ -78,4 +78,17 @@ test("words are clean link names", () => {
   const w = [...PK.words("hades")];
   assert.ok(w.includes("fail state"));
   for (const k of PK.deck()) for (const x of PK.words(k)) assert.ok(!/["\[\]]/.test(x), `${k}: bad word ${x}`);
+});
+
+// Hand base chips (owner pick, 2026-12-21): added once when the hand scores, never on a wrong call
+test("hand base chips", () => {
+  assert.deepEqual([...PK.HANDS].map(h => h.chips), [10, 10, 30, 30, 40, 50, 60]);
+  const k = ["rogue", "hades", "intothebreach"], s = PK.score(k, null);
+  assert.equal(s.chips, PK.chips("rogue") + PK.chips("hades") + PK.chips("intothebreach") + 60); // Typical Flush base 60
+  const w = PK.score(["hades", "tlou"], "bridge");
+  assert.equal(w.chips, PK.chips("hades") + PK.chips("tlou")); // wrong call: plain card chips, no base
+});
+test("base chips need a live card", () => {
+  // both cards zeroed by the blind: the Pair base does not score either, total stays 0
+  assert.equal(PK.score(["hades", "tlou"], "pair", { id: "zeroGenre", genre: "action" }).total, 0);
 });

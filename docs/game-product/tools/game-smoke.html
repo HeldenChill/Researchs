@@ -23,7 +23,7 @@ document.getElementById("f").onload=async()=>{
     ok(qa("#calls .call").map(b=>b.dataset.id).join()==="pair,era,verb,doom,family,bridge,flush,none","call ids in hand order plus none");
     ok(q("#play").disabled&&q("#discard").disabled,"Play and Discard disabled with nothing selected");
     ok(q("#home").getAttribute("href").endsWith("index.html"),"home link goes to index.html");
-    ok(q("#round").textContent.includes("1")&&q("#target").textContent==="150","round 1, target 150");
+    ok(q("#round").textContent.includes("1")&&q("#target").textContent==="600","round 1, target 600");
     const cs=qa("#hand .card");cs[0].click();cs[1].click();
     ok(qa("#hand .card.sel").length===2&&!q("#play").disabled,"two selected, Play enabled");
     q('#calls [data-id="none"]').click();

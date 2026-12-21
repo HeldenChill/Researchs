@@ -1,13 +1,13 @@
 /* Genre Poker engine: pure, no DOM. Needs data.js (G, MIX, FAMILY). Global PK. */
 const PK = (() => {
   const HANDS = [
-    { id: "pair", name: "Pair", mult: 2 },
-    { id: "era", name: "Era", mult: 2 },
-    { id: "verb", name: "Same Verb", mult: 3 },
-    { id: "doom", name: "Same Doom", mult: 3 },
-    { id: "family", name: "Family", mult: 4 },
-    { id: "bridge", name: "Bridge", mult: 5 },
-    { id: "flush", name: "Typical Flush", mult: 6 },
+    { id: "pair", name: "Pair", mult: 2, chips: 10 },
+    { id: "era", name: "Era", mult: 2, chips: 10 },
+    { id: "verb", name: "Same Verb", mult: 3, chips: 30 },
+    { id: "doom", name: "Same Doom", mult: 3, chips: 30 },
+    { id: "family", name: "Family", mult: 4, chips: 40 },
+    { id: "bridge", name: "Bridge", mult: 5, chips: 50 },
+    { id: "flush", name: "Typical Flush", mult: 6, chips: 60 },
   ];
   const H = Object.fromEntries(HANDS.map(h => [h.id, h]));
   const RULES = [
@@ -15,7 +15,7 @@ const PK = (() => {
     { id: "before2010", text: () => "Only games before 2010 score" },
     { id: "noEra", text: () => "Era hands are off" },
   ];
-  const TARGETS = [150, 300, 500];
+  const TARGETS = [600, 1200, 2000]; // ponytail: set from a best-play sim (no call ~575, right calls ~1150 per play); retune after owner play
 
   const isTypical = k => !(k in MIX);
   const genres = k => (isTypical(k) ? [k] : MIX[k].p);
@@ -37,6 +37,8 @@ const PK = (() => {
   const verbs = k => new Set(genres(k).map(g => FAMILY[g].verb));
   const dooms = k => new Set(genres(k).map(g => FAMILY[g].doom));
   const sum = (ks, rule) => ks.reduce((n, k) => n + chips(k, rule), 0);
+  // a scored hand adds its base chips once, but only if some card still scores (a blind can zero them all)
+  const handChips = (p, rule) => { const c = sum(p.cards, rule); return c > 0 ? c + H[p.id].chips : 0; };
   const gname = g => G[g].n;
 
   // group cards by a key list; return the biggest group (ties: first seen)
@@ -115,12 +117,12 @@ const PK = (() => {
     const real = best(keys, rule);
     if (call) {
       const hit = detect(keys, rule).find(p => p.id === call);
-      if (hit) { const c = sum(hit.cards, rule); return { pattern: hit, scored: hit.cards, called: "right", chips: c, mult: hit.mult, total: c * hit.mult * 2 }; }
+      if (hit) { const c = handChips(hit, rule); return { pattern: hit, scored: hit.cards, called: "right", chips: c, mult: hit.mult, total: c * hit.mult * 2 }; }
       const c = sum(keys, rule);
       return { pattern: real, scored: [...keys], called: "wrong", chips: c, mult: 1, total: c };
     }
     if (!real) { const c = sum(keys, rule); return { pattern: null, scored: [...keys], called: "none", chips: c, mult: 1, total: c }; }
-    const c = sum(real.cards, rule);
+    const c = handChips(real, rule);
     return { pattern: real, scored: real.cards, called: "none", chips: c, mult: real.mult, total: c * real.mult };
   }
 

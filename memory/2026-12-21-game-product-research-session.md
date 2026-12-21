@@ -15,8 +15,11 @@ RESUME HERE for the game product track. Separate from Logical Space theory and F
 6. Owner: "number in score is bad". Own 5x7 chunky pixel digits as SVG (`pnum`, `num(el,v)`, hidden `.sr` text), panel in Balatro order: blind bar, big round score, hand name, chips x mult, hand total, Hands/Discards.
 7. Owner: reason must be clearer + more text juice. Link band under linked cards (label = shared thing, ticks to cards), genre chips that light the linking genre, sentence with genre chips and gold game names; words pop in, band letters pop, scored card name wobbles, hand-name letters jump on right call, tilted +N labels, select/call juice.
 
+8. Owner: chip value too small and not on the card; played cards had no hover. Fixed: chip badge on top of every card (grey when a blind zeroes it); played-card tooltip opens below the card; `PK.words` bug (JSON brackets broke word names) fixed. Owner picked **hand base chips** (Pair 10, Era 10, Verb 30, Doom 30, Family 40, Bridge 50, Flush 60; only when a card still scores); targets now **600 / 1200 / 2000** from a best-play sim; call buttons show chips×mult.
+
 **State**
-- Gates: `node --test docs/game-product/tools/poker.test.mjs` **22/22**; check-index OK; game smoke **19/19** (`--virtual-time-budget=150000`); research smoke **64/64** (250000).
+- Gates (latest): `node --test docs/game-product/tools/poker.test.mjs` **25/25**; game smoke **21/21**; research smoke 64/64.
+- Earlier gates: `node --test docs/game-product/tools/poker.test.mjs` **22/22**; check-index OK; game smoke **19/19** (`--virtual-time-budget=150000`); research smoke **64/64** (250000).
 - Key code in `game.html`: `SPEED` knob, `after()`, `juice(el,amt,rot)`, `dyna()` letters, `status()` +N labels, `bandOf/chipsOf/wordsHTML/popWords/drawBand`, `pnum/num`, `var busy, scoreLog, state` for the smoke.
 - Rulings in ledger `.superpowers/sdd/2026-12-21-genre-poker/progress.md` (whole style block moved to feel.css; Pair = 2 top-chip cards; Play card is `a.playgame`; drained-boxes smoke assertion).
 

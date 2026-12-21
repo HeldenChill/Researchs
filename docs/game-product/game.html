@@ -157,7 +157,7 @@ function toggle(k,el){
   el.setAttribute("aria-pressed",sel.includes(k));updateSide();
 }
 function renderCalls(){
-  $("calls").innerHTML=[...PK.HANDS.map(h=>`<button class="call" data-id="${h.id}">${h.name} ×${h.mult}</button>`),`<button class="call" data-id="none">No call</button>`].join("");
+  $("calls").innerHTML=[...PK.HANDS.map(h=>`<button class="call" data-id="${h.id}">${h.name} <span style="color:#4db1ff">${h.chips}</span>×<span style="color:#ff7a70">${h.mult}</span></button>`),`<button class="call" data-id="none">No call</button>`].join("");
   $("calls").querySelectorAll(".call").forEach(b=>b.onclick=()=>{call=b.dataset.id;sfx.soft();markCall();juice(b,.35)});markCall();
 }
 function markCall(){$("calls").querySelectorAll(".call").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===call))}
@@ -273,12 +273,13 @@ async function onPlay(){
   const shown=res.called==="wrong"?null:res.pattern;
   const extra=res.called==="wrong"?`<small>${res.pattern?"It was "+hname(res.pattern.id):"No link"}</small>`:"";
   dyna(hn,shown?hname(shown.id):res.called==="wrong"?"No match":"No link",extra);juice(hn,.15);
-  num(ch,0);num(mu,res.called==="wrong"?1:(res.pattern?res.pattern.mult:1));juice(ch,.25);juice(mu,.25);sfx.soft();
+  const base=res.chips-res.scored.reduce((n,k)=>n+PK.chips(k,state.rule),0);
+  num(ch,base);num(mu,res.called==="wrong"?1:(res.pattern?res.pattern.mult:1));juice(ch,.25);juice(mu,.25);sfx.soft();
   why.innerHTML=wordsHTML((res.called==="wrong"?(res.pattern?"It was "+hname(res.pattern.id)+". ":"No link. "):"")+ex.text,played);popWords(why);
   if(res.called!=="wrong")drawBand(row,slots,slots.filter((_,i)=>scoreSet.has(played[i])),res.pattern);
   await after(.45);
   // each scoring card, left to right: card juices, its why tag lights, a "+N" label pops on it, chips box swaps and wobbles
-  let sum=0,n=0;
+  let sum=base,n=0;
   for(const [i,k] of played.entries()){
     const sl=slots[i];
     if(!scoreSet.has(k)){sl.classList.add("off");continue}
