@@ -7,7 +7,7 @@ metadata:
 
 # Forest_Bloom keycap art direction (2026-12-21)
 
-**Resume here for art.** Owner likes the direction: Forest_Bloom shown as a mechanical keyboard. Latest result "not good" yet. Continue in a new session. Branch `research/game-product`. Nothing committed.
+**Historical 3D study.** Resume with the [December 22 Keypop handoff](2026-12-22-forest-bloom-keypop-session.md). The same grid filename now opens the later SVG prototype. The decisions, artifacts and open questions below describe December 21. Branch `research/game-product`. Nothing committed at the time.
 
 ## Decisions by owner
 | ID | Decision |

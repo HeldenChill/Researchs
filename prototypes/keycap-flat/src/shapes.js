@@ -156,6 +156,7 @@ export function view(yaw,pitch,outline='Original'){
     return path(contour,'none','#fffdf6',7)+path(contour,'none',ink,3.6);
   }
   return {project,cap,socket,board,capFocus,up,depth,well:path(ring(0,94,18),'#eae6f8'),
+    switchLight:path(ring(0,94,18),'var(--glow)','var(--glow)',9)+path(ring(0,92,18),'none','white',3),
     shadow:path(ring(0,88,17),'#bcb3d8'),focus:classic?path(ring(0,97,16),'none',ink,4):
       path(ring(0,98,18),'none','#6954cf',3)};
 }

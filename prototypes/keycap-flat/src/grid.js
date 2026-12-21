@@ -1,6 +1,7 @@
 import {shapes,palettes,view} from './shapes.js';
 import {trees,icon,decoration} from './marks.js';
 import {abilityDemo} from './abilities.js';
+import {gameplayDemo} from './gameplay.js';
 
 const $=id=>document.getElementById(id),stage=$('stage');
 const board=[
@@ -20,7 +21,8 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const placed=k=>k.color||(full?k.extra:0);
 const pressed=(b,value)=>b.setAttribute('aria-pressed',String(value));
 const prompt='Or tap any colored key to start a ripple.';
-let lab=false,abilities=false;
+let lab=false,abilities=false,gameplay=false;
+const game=gameplayDemo({stage,reduced,thock});
 const parents=[1,2],settings={finish:'Raised',layout:'Pair',outline:'Soft'};
 let active=0,plainOutline='Original';
 const edge=()=>lab?settings.outline:plainOutline;
@@ -90,16 +92,22 @@ $('symbols').append(swap);
 $('backShape').onclick=()=>choose(style-1);
 $('nextShape').onclick=()=>choose(style+1);
 function mode(){
+  game.pause();
   lab=location.hash==='#hybrids';
   abilities=location.hash==='#abilities';
+  gameplay=location.hash==='#gameplay';
+  document.body.classList.toggle('gameMode',gameplay);
+  $('gamePanel').hidden=$('gameHud').hidden=!gameplay;
+  $('fill').hidden=gameplay;
+  $('gameMode').setAttribute('aria-current',gameplay?'page':'false');
   demo.reset();
   selected=-1;
   document.body.classList.toggle('abilityMode',abilities);
   $('abilityPanel').hidden=!abilities;
-  $('outlineRow').hidden=$('play').hidden=$('feedback').hidden=abilities;
-  $('original').hidden=$('faces').hidden=lab||abilities;
+  $('outlineRow').hidden=$('play').hidden=$('feedback').hidden=abilities||gameplay;
+  $('original').hidden=$('faces').hidden=lab||abilities||gameplay;
   $('lab').hidden=!lab;
-  $('plainMode').setAttribute('aria-current',lab||abilities?'false':'page');
+  $('plainMode').setAttribute('aria-current',lab||abilities||gameplay?'false':'page');
   $('hybridMode').setAttribute('aria-current',lab?'page':'false');
   $('abilityMode').setAttribute('aria-current',abilities?'page':'false');
   updateThumbnails();
@@ -149,17 +157,22 @@ $('sound').onclick=()=>{
   pressed($('sound'),sound=!sound);
   $('wave').setAttribute('d',sound?waves:'M16 9L22 15M22 9L16 15');
   if(sound)thock(0);
+  else game.quiet();
 };
 
 let projection;
 const position=k=>projection.project(k.x,k.z);
 function render(){
   stopChain();
-  const decoratedBoard=lab||abilities;
+  const decoratedBoard=lab||abilities||gameplay;
   projection=view(yaw,pitch,decoratedBoard?settings.outline:plainOutline);
   const v=projection,diag=Math.abs(Math.cos(yaw))+Math.abs(Math.sin(yaw));
   const scale=Math.min(764/(642*diag),674/(642*diag*v.depth+95*v.up));
   const cells=keys.map(k=>({...k,p:position(k)})).sort((a,b)=>a.p[1]-b.p[1]);
+  if(gameplay){
+    game.sync({v,style,cells,scale,decorated});
+    return;
+  }
   let defs='<g id="socket">'+v.socket()+'</g><g id="well">'+v.well+'</g><g id="shadow">'+v.shadow+'</g>';
   if(abilities)defs+='<g id="capFocus">'+v.capFocus(style)+'</g><g id="switchFocus">'+v.focus+'</g>';
   if(decoratedBoard){
@@ -185,6 +198,7 @@ function render(){
   highlight(selected);
 }
 function highlight(i){
+  if(gameplay)return;
   selected=i;
   const mark=$('mark');
   if(abilities&&i<0)i=demo.inspected;
@@ -221,6 +235,7 @@ stage.addEventListener('pointermove',e=>{
   if(!frame)frame=requestAnimationFrame(()=>{frame=null;render()});
 });
 function activate(i){
+  if(gameplay)return game.play();
   if(!abilities)return chain(i);
   demo.inspect(i);highlight(i);
   thock(0);
@@ -237,6 +252,11 @@ stage.addEventListener('pointerleave',()=>{if(!drag)highlight(-1)});
 stage.addEventListener('blur',()=>highlight(-1));
 stage.addEventListener('focus',()=>{if(!drag)highlight(14)});
 stage.addEventListener('keydown',e=>{
+  if(gameplay){
+    if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)game.play()}
+    else if(e.key==='ArrowRight'){e.preventDefault();game.step()}
+    return;
+  }
   const i=selected<0?14:selected;
   if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)activate(i);return}
   const offsets={ArrowLeft:i%6?-1:0,ArrowRight:i%6<5?1:0,ArrowUp:i>=6?-6:0,ArrowDown:i<30?6:0};
@@ -281,6 +301,7 @@ function thock(step){
   vol.gain.exponentialRampToValueAtTime(.001,t+.095);
   osc.connect(vol).connect(audio.destination);
   click.start(t);osc.start(t);osc.stop(t+.1);
+  return audio;
 }
 let timers=[],animations=[];
 function stopChain(){

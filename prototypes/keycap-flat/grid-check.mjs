@@ -18,6 +18,200 @@ try{
  await p.goto(new URL('../../docs/explorations/forest-bloom-word-game/keycap-grid.html',import.meta.url).href);
  await snapshot('desktop');
  const camera=()=>p.$$eval('#stage [data-key] .key',nodes=>nodes.map(n=>n.parentNode.getAttribute('transform')));
+ const baseCamera=await camera();
+ await p.click('#gameMode');await p.waitForSelector('#gamePanel',{visible:true});
+ assert.deepEqual(await camera(),baseCamera);
+ await snapshot('game');
+ // Count scheduled tones without depending on an audio output device.
+ await p.evaluate(()=>{
+   window.tones=0;
+   const start=OscillatorNode.prototype.start;
+   OscillatorNode.prototype.start=function(...args){
+     window.tones++;
+     return start.apply(this,args);
+   };
+ });
+ await p.click('#runGame');await pause(220);await p.click('#runGame');
+ const progress=()=>p.$eval('#scrub',s=>s.value);
+ const atPause=await progress();await pause(110);assert.equal(await progress(),atPause);
+ await p.click('#rate button:last-child');await p.click('#ramp');
+ await p.click('#rewind');
+ await p.waitForFunction(()=>document.querySelector('#advance').disabled,{timeout:10000});
+ assert.equal(await text('bank'),'150');
+ const tones=await p.evaluate(()=>window.tones);
+ assert.ok(tones>12,'Big combo should play a sequence of tones');
+ await p.click('#sound');await p.click('#rewind');
+ await pause(850);await p.click('#runGame');
+ assert.equal(await p.evaluate(()=>window.tones),tones,'Muted replay scheduled tones');
+ await p.click('#sound');
+ console.log('Big combo playback, payout and mute OK');
+ for(const [n,total] of [20,45,75,30,60,150].entries()){
+   await p.click('#cases button:nth-child('+(n+1)+')');
+   const step=()=>p.$eval('#advance',b=>b.click());
+   for(let j=0;j<26&&await text('bank')==='0';j++){
+     await step();
+     if(n===2&&j===3){
+       await snapshot('earned');
+       assert.equal(await p.$$eval('#flight [data-score]',ts=>ts.map(t=>t.dataset.score).join(',')),'+20,+30');
+       assert.ok(await p.$eval('#plainOak',el=>el.innerHTML.includes('#ff827e')));
+     }
+     if(n===3&&j===3)await snapshot('broken');
+   }
+   assert.equal(await text('bank'),String(total));
+   if(n===3)assert.equal(await p.$eval('#key15',k=>k.dataset.piece),'blight');
+   if(n===4)assert.equal(await p.$eval('#key15',k=>k.dataset.piece),'socket');
+ }
+ const seek=position=>p.$eval('#scrub',(el,value)=>{el.value=value;el.dispatchEvent(new Event('input'))},position);
+ const readNumbers=()=>p.$$eval('#flight [data-score]',nodes=>nodes.map(g=>g.dataset.score));
+ const limit=await p.$eval('#scrub',s=>Number(s.max));
+ await seek(limit-620);
+ assert.deepEqual(await readNumbers(),['+150']);
+ assert.equal(await text('bank'),'0');
+ await snapshot('jackpot');
+ await seek(limit-100);
+ assert.equal(await text('bank'),'150');
+ await p.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
+ await seek(limit-740);
+ assert.equal(await p.$('#flight polygon'),null);
+ await p.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'no-preference'}]);
+ const switches=await p.$$('#motions button');
+ const ids=[1,3,6,8];
+ assert.equal(switches.length,ids.length);
+ const onCap=()=>p.$$eval('[data-multiply] [data-score]',els=>els.map(el=>el.dataset.score));
+ const checkSeated=async moving=>{
+   const state=await p.evaluate(()=>{
+     const cap=document.querySelector('#key14');
+     const rig=document.querySelector('#rig'),flight=document.querySelector('#flight');
+     return [cap.getAttribute('transform'),cap.getBoundingClientRect().width>0,cap.dataset.ref,
+       rig.getAttribute('transform'),flight.getAttribute('transform')];
+   });
+   assert.equal(state[0],'');
+   assert.equal(state[1],true);
+   assert.match(state[2],/^plain/);
+   assert.equal(state[3],state[4]);
+   assert.equal(state[3]!=='translate(0 0)',moving);
+ };
+ const samples=async()=>p.$eval('#flight',el=>el.innerHTML);
+ const transfers=new Set(),payouts=new Set();
+ for(const [i,b] of switches.entries()){
+   await b.click();
+   assert.equal(await text('runGame'),'Pause');
+   assert.ok(Number(await progress())>=limit-6000);
+   assert.equal(await p.$eval('#motions button[aria-pressed=true] b',b=>Number(b.textContent)),ids[i]);
+   await seek(limit-4770);
+   transfers.add(await samples());
+   await seek(limit-3850);
+   assert.deepEqual(await onCap(),['1.5×','60']);
+   assert.equal(await p.$eval('#switchLight',el=>el.getAttribute('opacity')),'1');
+   await checkSeated(false);
+   if(i===0)await snapshot('powered');
+   await seek(limit-3720);
+   await checkSeated(false);
+   if(i===0)await snapshot('attach');
+   await seek(limit-3600);
+   assert.deepEqual(await onCap(),['1.5×','60']);
+   if(i===0)await snapshot('oncap');
+   await seek(limit-3370);
+   await checkSeated(true);
+   if(i===0)await snapshot('merge');
+   await seek(limit-3080);
+   await checkSeated(false);
+   assert.deepEqual(await onCap(),['90']);
+   assert.equal(await text('bank'),'0');
+   if(i===0)await snapshot('product');
+   await seek(limit-620);
+   const hit=await samples();
+   payouts.add(hit);
+   assert.deepEqual(await readNumbers(),['+150']);
+   assert.equal(await text('bank'),'0');
+   if(process.argv[2]&&i)await snapshot('motion-'+ids[i]);
+   await seek(limit-100);assert.equal(await text('bank'),'150');
+   await seek(limit-620);assert.equal(await samples(),hit);
+ }
+ assert.equal(transfers.size,4);
+ assert.equal(payouts.size,4);
+ await p.keyboard.press('2');assert.match(await text('motionName'),/Comet/);
+ await p.keyboard.press('3');assert.match(await text('motionName'),/Bolt/);
+ await p.keyboard.press('6');assert.match(await text('motionName'),/Clash/);
+ await p.click('#skipSetup');
+ await p.keyboard.press('1');assert.ok(Number(await progress())<1000);
+ await p.click('#skipSetup');await p.keyboard.press('8');
+ assert.match(await text('motionName'),/Comet/);
+ await p.waitForFunction(()=>document.querySelector('#advance').disabled,{timeout:6500});
+ assert.equal(await text('bank'),'150');
+ const totals=await p.evaluate(()=>{
+   const scrub=document.querySelector('#scrub');
+   return [...document.querySelectorAll('#motions button')].map(style=>{
+     style.click();
+     return [...document.querySelectorAll('#cases button')].map(scenario=>{
+       scenario.click();
+       scrub.value=scrub.max;
+       scrub.dispatchEvent(new Event('input'));
+       return +document.querySelector('#bank').textContent;
+     });
+   });
+ });
+ for(const row of totals)assert.deepEqual(row,[20,45,75,30,60,150,1000]);
+ await p.click('#switchRun');
+ assert.equal(await text('runGame'),'Pause');
+ const glows=new Set();
+ for(const [i,base] of [30,20,30,30,250].entries()){
+   const at=[4,5,6,7,9][i]*1000;
+   await seek(at+280);
+   assert.deepEqual(await onCap(),[[1.5,2,2.5,3,4][i]+'×',String(base)]);
+   assert.equal(await p.$eval('#switchRun .lit',b=>b.textContent),(await onCap())[0]);
+   glows.add(await p.$eval('#switchGlow stop:nth-child(3)',el=>getComputedStyle(el).stopColor));
+   if(i===1||i===4)await snapshot('glow-'+i);
+   await seek(at+890);
+   assert.deepEqual(await onCap(),[String([45,40,75,90,1000][i])]);
+   assert.equal(await text('bank'),'0');
+ }
+ assert.equal(glows.size,5);
+ await seek(8940);assert.deepEqual(await readNumbers(),['+250']);
+ await seek(10400);assert.deepEqual(await readNumbers(),['+1000']);
+ await snapshot('thousand');
+ await p.click('#switchRun');
+ await p.waitForFunction(()=>document.querySelector('#advance').disabled,{timeout:7000});
+ assert.equal(await text('bank'),'1000');
+ console.log('Five distinct switch glows and single 1000 payout OK');
+ await p.click('#cases button:nth-child(2)');
+ const gap=()=>p.$$eval('[data-multiply] [data-score]',els=>{
+   const [left,right]=els.map(el=>el.getBoundingClientRect());
+   return right.left+right.width/2-left.left-left.width/2;
+ });
+ await seek(3380);assert.deepEqual(await onCap(),['1.5×','30']);
+ assert.equal(await text('calc'),'1.5× 30');
+ const apart=await gap();
+ await snapshot('mult-pair');
+ await seek(3560);
+ const closing=await gap();
+ assert.ok(closing>0&&closing<apart*.6);
+ await seek(3610);assert.deepEqual(await onCap(),['45']);
+ assert.equal(await text('calc'),'45');
+ await seek(3850);assert.deepEqual(await onCap(),['45']);
+ await snapshot('mult-result');
+ await p.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
+ await seek(3100);assert.deepEqual(await onCap(),['1.5×','30']);
+ await seek(3630);await checkSeated(false);
+ await seek(3700);assert.deepEqual(await onCap(),['45']);
+ await p.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'no-preference'}]);
+ console.log('Slam, Bolt, Clash, Comet, shortcuts, switch and on-cap multiplication OK');
+ await p.click('#cases button:nth-child(3)');
+ await seek(4300);
+ await snapshot('return');
+ await seek(4430);assert.ok((await readNumbers()).includes('+20'));
+ await seek(4730);assert.deepEqual(await readNumbers(),['+50']);
+ await seek(5400);await snapshot('multiply');
+ await seek(5850);assert.deepEqual(await onCap(),['75']);
+ await seek(6400);
+ await snapshot('flight');
+ await seek(0);assert.equal(await text('bank'),'0');
+ await p.click('#rewind');await pause(80);assert.equal(await text('bank'),'0');
+ await p.waitForFunction(()=>document.querySelector('#bank').textContent==='75',{timeout:6000});
+ await p.waitForFunction(()=>document.querySelector('#advance').disabled,{timeout:2500});
+ await p.click('#rewind');await pause(120);
+ await p.click('#plainMode');await p.waitForSelector('#gamePanel',{hidden:true});
+ const afterLeaving=await progress();await pause(150);assert.equal(await progress(),afterLeaving);
  const contour=()=>p.$eval('#tree0',g=>g.innerHTML);
  const count=sel=>p.$$eval('#stage '+sel,nodes=>nodes.length);
  await p.click('#hybridMode');await p.waitForSelector('#tree0');
@@ -122,6 +316,19 @@ try{
  await p.setViewport({width:390,height:844,isMobile:true,hasTouch:true});
  await pause(250);
  await snapshot('mobile');
+ await p.tap('#gameMode');await p.waitForSelector('#gamePanel',{visible:true});
+ await p.tap('#motions button:nth-child(3)');
+ assert.match(await text('motionName'),/Clash/);
+ await seek(limit-3600);await snapshot('oncap-mobile');
+ await seek(limit-3140);await snapshot('product-mobile');
+ await seek(0);
+ await p.tap('#advance');await snapshot('game-mobile');
+ const playTop=()=>p.$eval('#runGame',b=>b.getBoundingClientRect().top+window.scrollY);
+ const startTop=await playTop();
+ await seek(limit-620);await snapshot('jackpot-mobile');
+ assert.equal(await playTop(),startTop);
+ await p.tap('#switchRun');
+ await seek(6250);await snapshot('glow-mobile');
  await p.tap('#abilityMode');await p.waitForSelector('#effects');
  await p.tap('#trials button:nth-child(3)');
  assert.equal(await count('.abilityToken'),26);
@@ -139,5 +346,5 @@ try{
  await p.tap('#hybridMode');await p.waitForSelector('#hybrid');
  await snapshot('hybrid-small');
  assert.deepEqual(errors,[]);
- console.log('10 distinct shapes, navigation, grid, chains, rotation, keyboard, touch, responsive layouts OK');
+ console.log('Gameplay, seven scores, single payout, pause, replay, scrub, tab exit, 10 shapes, hybrids, abilities, chains, rotation, keyboard, touch and layouts OK');
 }finally{await browser.close()}

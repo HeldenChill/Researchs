@@ -133,6 +133,99 @@ kbd{font:700 13px "Segoe UI",sans-serif;border:1.5px solid var(--ink);box-shadow
  #explain{font-size:14px}
 }
 @media(max-width:370px){#legend{grid-template-columns:repeat(2,1fr)}#trials button{font-size:12px}}
+.gameMode #stage{max-height:65vh}
+.gameMode .editor{padding:clamp(18px,1.8vw,28px)}
+#gameHud{display:flex;justify-content:space-between;align-items:center;width:90%;margin:auto auto 5px}
+#handKey,#wallet{height:58px;display:flex;align-items:center;gap:10px;padding:4px 16px;border:var(--line);border-radius:17px;font-weight:800}
+#handKey{background:#fffef9;padding-left:8px}
+#handArt{width:50px;height:48px}
+#handLabel{font-size:14px}
+#wallet{background:var(--ink);color:white;border-color:var(--ink);box-shadow:0 4px #aca1cf}
+#wallet svg{width:24px}
+#bank{font:italic 950 34px/1 "Segoe UI Black","Arial Black",sans-serif;color:var(--accent);min-width:46px;text-align:right;letter-spacing:-.04em;text-shadow:0 3px #b74928}
+#charge{display:flex;gap:5px;align-items:center;transform:skewX(-10deg)}
+#charge i{border:2px solid var(--ink);height:23px;width:22px;background:#e6e1f6;border-radius:5px;box-shadow:0 3px var(--ink)}
+#charge i.on{background:#ffda56}
+#charge i.hot{background:#ff6585}
+#charge b{font:900 16px "Segoe UI Black",system-ui,sans-serif;margin-left:6px}
+#gamePanel h1{font-size:clamp(30px,2.6vw,39px)}
+.motionHead{display:flex;align-items:center;gap:10px;margin:10px 0 8px}
+.motionHead strong{margin-right:auto;letter-spacing:-.03em}
+.motionHead label{display:flex;align-items:center;gap:5px;cursor:pointer;color:#574f69;font-size:13px}
+#skipSetup{margin:0;width:16px;height:16px;accent-color:#6840bb}
+#motions,#cases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px 7px}
+#motions button,#cases button{position:relative;height:69px;padding:3px 0;gap:1px;flex-direction:column;font-size:14px;border:2px solid #d8d1e2;border-radius:12px;box-shadow:0 2px #d8d1e2;background:white}
+#motions b{position:absolute;top:3px;left:5px;font:800 10px/1.2 "Segoe UI",sans-serif;color:#695d83}
+#motions svg{width:37px;height:32px;margin-left:6px}
+#cases{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0;padding-top:12px;border-top:2px dashed #ded8ea}
+#cases button{height:38px;flex-direction:row;gap:5px;font-size:clamp(12px,.96vw,14px)}
+#cases svg{width:35px;height:33px}
+#cases button[aria-pressed=true]{background:var(--lav);border-color:#675492;box-shadow:0 2px #675492}
+#cases #switchRun{grid-column:1/-1;flex-direction:row;height:43px;gap:6px;padding:0 10px}
+#switchRun strong{margin-right:auto}
+#cases #switchRun svg{width:17px;height:17px;fill:var(--ink)}
+#switchRun span{font:900 14px/23px "Segoe UI",sans-serif;background:var(--chip);min-width:39px;border:1.5px solid var(--edge);border-radius:7px}
+#switchRun span.lit{outline:2px solid var(--ink);outline-offset:1px;box-shadow:0 0 12px var(--edge)}
+@media(max-width:410px){
+ #cases #switchRun{gap:4px;padding:0 6px}
+ #switchRun span{font-size:12px;min-width:30px}
+ #cases #switchRun svg{display:none}
+}
+#motions button[aria-pressed=true]{background:#ffe994;border-color:var(--ink);box-shadow:0 3px var(--ink)}
+#moment{background:var(--lav);border-radius:18px;padding:10px 15px;min-height:128px}
+#moment small{font-weight:800;color:#665190}
+#moment h2{font:900 25px/1.2 "Segoe UI",sans-serif;letter-spacing:-.03em;margin:2px 0}
+#moment p{font-size:15px;margin:3px 0 0}
+#moment[data-kind=boost]{background:color-mix(in srgb,var(--light) 42%,white)}
+#moment[data-kind=return],#moment[data-kind=score]{background:#cdf7ee}
+#moment[data-kind=collect]{background:var(--ink);color:white}
+#moment[data-kind=collect] small{color:#d3caff}
+#moment[data-kind=collect] h2{color:var(--accent)}
+#moment h2.scoreMath{font:italic 950 clamp(26px,2.35vw,35px)/1.1 "Segoe UI Black","Arial Black",system-ui,sans-serif;word-spacing:.04em;letter-spacing:-.04em;white-space:pre}
+#moment .mult{color:var(--deep)}
+#scrub{display:block;width:100%;margin:8px 0;height:22px;cursor:pointer;accent-color:#7050c5}
+#transport{display:flex;gap:10px}
+#transport button{height:50px;padding:0 14px}
+#transport #runGame{flex:1;font-size:20px}
+#gamePanel button:disabled{opacity:.5;cursor:default;transform:none;box-shadow:none}
+#gamePanel .row{margin:14px 0 0}
+#gamePanel .row+ .row{margin-top:10px}
+#ramp{accent-color:#7050c5;width:42%;cursor:pointer}
+#rampValue{font-size:14px;min-width:42px;text-align:right}
+.gameMode #stage{isolation:isolate}
+.gameMode #stage [data-key]{cursor:grab}
+@media(min-width:851px) and (max-width:1240px){.tools span{display:none}.tools button{width:42px}.modes{margin-left:16px}.modes a{padding:6px 10px}}
+@media(max-width:850px){
+ .modes{gap:0}.modes a{font-size:clamp(12px,3.5vw,15px);padding:4px 0}
+ .gameMode #stage{max-height:37vh;min-height:210px}.gameMode .hint{font-size:12px}.gameMode main{gap:12px}
+ #gameHud{width:100%;margin-top:6px}#handKey,#wallet{height:43px;padding:3px 9px;gap:5px;font-size:13px}
+ #handArt{height:36px;width:36px}#bank{font-size:21px;min-width:25px}
+ #charge i{height:16px;width:12px}#charge{gap:3px}#charge b{display:none}
+ #moment h2.scoreMath{font-size:24px}
+ #gamePanel{display:flex;flex-direction:column}#gamePanel .heading{display:none}
+ .motionHead{margin-top:0}.motionHead strong{font-size:15px}
+ #motions{margin-bottom:14px;gap:8px 5px}#motions button{font-size:12px;height:55px}
+ #motions svg{height:27px}#motions b{font-size:9px;left:3px}
+ #cases{order:2;margin-bottom:6px}#cases button{font-size:12px;height:52px;flex-direction:column;gap:0}
+ #cases svg{height:27px}
+ #moment{min-height:114px;padding:9px 12px}#moment p{font-size:14px}#moment h2{font-size:21px}
+ #scrub{margin:7px 0}#transport button{padding:0 8px;height:43px;font-size:14px}
+ #gamePanel .row{font-size:14px}
+}
+@media(max-width:400px){
+ .gameMode .editor{padding:14px 10px;border-radius:22px}
+ .motionHead{gap:6px}.motionHead label{font-size:12px}
+ #motions button{font-size:11px}#motions svg{width:29px;margin-left:7px}
+}
+@media(min-width:851px) and (max-height:800px){
+ .gameMode main{padding-top:0}.gameMode .editor{padding:14px 18px}
+ #gamePanel h1{font-size:29px}.motionHead{margin:5px 0 7px}
+ #motions button{height:55px}#motions svg{height:27px}
+ #cases{margin:11px 0;padding-top:9px}#moment{min-height:118px;padding:7px 14px}
+ #transport button{height:43px}
+}
+@media(max-width:380px){#cases button{font-size:11px}#transport{gap:6px}#transport #runGame{font-size:16px}#transport button{padding:0 6px}#ramp{width:34%}}
+@media(max-width:415px),(min-width:851px) and (max-width:958px){#wallet span{display:none}#charge b{display:none}#charge i{width:12px}}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
 </style>
 </head>
@@ -143,7 +236,7 @@ kbd{font:700 13px "Segoe UI",sans-serif;border:1.5px solid var(--ink);box-shadow
  <path d="M7 23Q7 12 16 12H42Q51 12 52 20L56 39Q57 48 47 48H13Q3 48 4 39Z" fill="#f59536"/>
  <rect x="7" y="9" width="44" height="30" rx="10" fill="#ffda56"/>
  <path d="M20 21V25M37 21V25M25 28Q29 32 33 28M54 10L59 5M58 17L65 16" fill="none"/></g></svg>Keypop!</div>
- <nav class="modes" aria-label="Demo"><a href="#keycaps" id="plainMode">Keycaps</a><a href="#hybrids" id="hybridMode">Hybrids</a><a href="#abilities" id="abilityMode">Abilities</a></nav>
+ <nav class="modes" aria-label="Demo"><a href="#keycaps" id="plainMode">Keycaps</a><a href="#hybrids" id="hybridMode">Hybrids</a><a href="#abilities" id="abilityMode">Abilities</a><a href="#gameplay" id="gameMode">Gameplay</a></nav>
  <div class="tools">
  <button id="fill" aria-label="Full board" title="Full board" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z"/></svg><span>Full board</span></button>
  <button id="faces" aria-label="Faces" title="Faces" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M8.5 9V10M15.5 9V10M8 14Q12 19 16 14"/></svg><span>Faces</span></button>
@@ -152,6 +245,11 @@ kbd{font:700 13px "Segoe UI",sans-serif;border:1.5px solid var(--ink);box-shadow
 </header>
 <main>
  <section class="board" aria-label="Keycap playground">
+  <div id="gameHud" hidden>
+   <button id="handKey" title="Play from hand"><svg id="handArt" viewBox="-60 -75 120 120"></svg><span id="handLabel"></span></button>
+   <div id="charge" role="img"></div>
+   <div id="wallet"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28C-10 11 8 -2 16 9C24 -2 42 11 16 28Z" fill="#ff827e" stroke="white" stroke-width="2"/></svg><span>Vitality</span><output aria-label="Vitality" id="bank">0</output></div>
+  </div>
   <svg id="stage" tabindex="0" role="group" aria-label="Six by six keycap board. Arrow keys select a cell. Space or Enter presses it." viewBox="-400 -354 800 708"></svg>
   <div class="hint"><svg class="ico" viewBox="0 0 24 24"><path d="M5 7C-4 12 4 17 18 14M15 11L19 14L16 18M10 6Q24 6 22 12"/></svg><span id="gesture">Drag to rotate</span><button id="home" aria-label="Reset view" title="Reset view"><svg class="ico" viewBox="0 0 24 24"><path d="M4 10A8 8 0 1 1 5 16M4 4V10H10"/></svg></button></div>
  </section>
@@ -198,6 +296,24 @@ kbd{font:700 13px "Segoe UI",sans-serif;border:1.5px solid var(--ink);box-shadow
    <div id="legend" aria-label="Ability symbols"></div>
    <button class="play" id="replay"><svg class="ico" viewBox="0 0 24 24"><path d="M4 10A8 8 0 1 1 5 16M4 4V10H10"/></svg>Replay pulse</button>
    <p class="foot"><kbd>Hold Space for map</kbd> Hybrid rules are examples.</p>
+  </div>
+  <div id="gamePanel" hidden>
+   <div class="heading"><h1>Gameplay</h1><span class="count" id="motionName"></span></div>
+   <div class="motionHead">
+    <strong>Scoring animation</strong>
+    <label title="Start each animation preview at the last scoring wave"><input type="checkbox" id="skipSetup" checked>Skip setup</label>
+   </div>
+   <div id="motions" role="group" aria-label="Scoring animation"></div>
+   <div id="cases" role="group" aria-label="Choose a scenario"></div>
+   <div id="moment" aria-live="polite"><small id="stepName"></small><h2 id="calc"></h2><p id="explanation"></p></div>
+   <input id="scrub" type="range" min="0" step="1" value="0" aria-label="Playback position">
+   <div id="transport">
+    <button id="rewind" aria-label="Replay" title="Replay"><svg class="ico" viewBox="0 0 24 24"><path d="M4 10A8 8 0 1 1 5 16M4 4V10H10"/></svg></button>
+    <button id="runGame" class="play">Play</button>
+    <button id="advance">Step<svg class="ico" viewBox="0 0 24 24"><path d="M5 5L15 12L5 19ZM19 5V19"/></svg></button>
+   </div>
+   <div class="row">Speed<div class="seg" id="rate" role="group" aria-label="Playback speed"><button>0.5×</button><button aria-pressed="true">1×</button><button>2×</button></div></div>
+   <label class="row">Acceleration<input id="ramp" type="range" min="0" max="3" value="1" step="1"><output id="rampValue" for="ramp">Low</output></label>
   </div>
   <div class="row" id="outlineRow">Outline<div class="seg" id="outline" role="group" aria-label="Outline style"></div></div>
   <button class="play" id="play"><svg class="ico" viewBox="0 0 24 24"><path d="M14 2L4 14H11L10 22L20 10H13Z" fill="#fffdf6"/></svg>Start chain</button>
