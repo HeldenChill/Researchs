@@ -11,11 +11,19 @@ const html = readFileSync(page, "utf8");
 const fails = [];
 const need = (cond, msg) => { if (!cond) fails.push(msg); };
 
-const js = (html.match(/<script>([\s\S]*)<\/script>/) || [])[1];
+const inline = (html.match(/<script>([\s\S]*)<\/script>/) || [])[1];
+// shared plain scripts load before the inline script; data checks read them joined
+const SHARED = ["data.js"];
+for (const f of SHARED) {
+  need(html.includes(`<script src="${f}"></script>`), `index.html must load ${f}`);
+  try { execFileSync(process.execPath, ["--check", join(dirname(page), f)], { stdio: "pipe" }); }
+  catch (e) { fails.push(f + " syntax: " + (e.stderr || e.message).toString().split("\n")[4]); }
+}
+const js = inline && SHARED.map(f => readFileSync(join(dirname(page), f), "utf8")).join("\n") + "\n" + inline;
 need(js, "no <script> block");
 if (js) {
   const tmp = join(tmpdir(), "check-index.js");
-  writeFileSync(tmp, js);
+  writeFileSync(tmp, inline);
   try { execFileSync(process.execPath, ["--check", tmp], { stdio: "pipe" }); }
   catch (e) { fails.push("script syntax: " + e.stderr.toString().split("\n")[4]); }
 
