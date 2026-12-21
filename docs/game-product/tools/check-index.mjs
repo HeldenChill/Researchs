@@ -19,6 +19,11 @@ for (const f of SHARED) {
   try { execFileSync(process.execPath, ["--check", join(dirname(page), f)], { stdio: "pipe" }); }
   catch (e) { fails.push(f + " syntax: " + (e.stderr || e.message).toString().split("\n")[4]); }
 }
+// game-only scripts: syntax only
+for (const f of ["poker.js"]) {
+  try { execFileSync(process.execPath, ["--check", join(dirname(page), f)], { stdio: "pipe" }); }
+  catch (e) { fails.push(f + " syntax: " + (e.stderr || e.message).toString().split("\n")[4]); }
+}
 const js = inline && SHARED.map(f => readFileSync(join(dirname(page), f), "utf8")).join("\n") + "\n" + inline;
 need(js, "no <script> block");
 if (js) {
