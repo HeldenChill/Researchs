@@ -126,7 +126,24 @@
   .why li{color:#cfc9e2}
 
   /* core words */
-  .word{border-bottom:2px dotted currentColor;cursor:help}
+  .word{--wc:#888;cursor:help;background:color-mix(in srgb,var(--wc) 24%,transparent);border-bottom:2px solid var(--wc);border-radius:3px;padding:0 2px}
+  /* source tabs for big decks */
+  .groups{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .groups:empty,#app.athome .groups{display:none}
+  .groups button,.chip{padding:5px 14px;font-size:.85rem;background:var(--c);color:#fff;box-shadow:0 4px 0 #1c1a26}
+  .groups button[aria-pressed="true"],.chip[aria-pressed="true"]{outline:3px solid #fff;outline-offset:2px}
+  .groups button[aria-pressed="false"],.chip[aria-pressed="false"]{opacity:.7}
+  .main{grid-template-rows:1fr auto auto auto}
+  .name{padding:0 6px;line-height:1.1}
+  .name.long{font-size:.72rem}
+  /* word list window */
+  .ov .gl{width:min(980px,94vw)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
+  .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+  .wtile{background:#efe9dc;color:#1c1a26;border:3px solid #1c1a26;border-radius:9px;overflow:hidden;box-shadow:4px 5px 0 rgba(10,6,20,.5)}
+  .wtile .band{background:var(--c);color:#fff;font-size:.72rem;font-weight:800;padding:3px 10px;border-bottom:3px solid #1c1a26}
+  .wtile b{display:block;padding:8px 10px 2px;font-size:1rem}
+  .wtile p{padding:0 10px 10px;font-size:.82rem;line-height:1.35}
   #wtip{position:fixed;z-index:70;max-width:260px;padding:6px;pointer-events:none;opacity:0;transition:opacity .1s}
   #wtip.on{opacity:1}
   #wtip .in{background:#efe9dc;color:#1c1a26;font-size:.82rem}
@@ -214,6 +231,7 @@
   <section class="main">
     <div class="home" id="home"></div>
     <div class="table" id="table"></div>
+    <div class="groups" id="groups"></div>
     <div class="hand" id="hand"></div>
     <div class="actions"><button class="play" id="play" disabled>Play hand</button><button class="clear" id="clear">Clear</button></div>
   </section>
@@ -222,7 +240,7 @@
 <aside class="info pn" id="info" aria-hidden="true"></aside>
 <div id="wtip" class="pn"><div class="in"></div></div>
 <div class="ov" id="gl" role="dialog" aria-modal="true" aria-labelledby="glT">
-  <div class="pn gl"><h2 id="glT">Core words</h2><div id="glBody"></div><button class="clear" data-close>Close</button></div>
+  <div class="pn gl"><h2 id="glT">Word list</h2><div id="glBody"></div><button class="clear" data-close>Close</button></div>
 </div>
 <div class="ov" id="vid" role="dialog" aria-modal="true" aria-labelledby="vidT">
   <div class="pn vp">
@@ -259,7 +277,7 @@ const WORDS={
   "arc":["The long goal stretched across many loops.","Hades"]
 };
 const SRC_C={Start:"#5a6378",Action:"#e0344f",Roguelike:"#8a3ce0",Hades:"#d98a00"};
-const fmt=s=>s.replace(/\[\[([^\]]+)\]\]/g,(_,w)=>WORDS[w.toLowerCase()]?`<span class="word" tabindex="0" data-w="${w.toLowerCase()}">${w}</span>`:w);
+const fmt=s=>s.replace(/\[\[([^\]]+)\]\]/g,(_,w)=>{const e=WORDS[w.toLowerCase()];return e?`<span class="word" tabindex="0" data-w="${w.toLowerCase()}" style="--wc:${SRC_C[e[1]]||"#888"}">${w}</span>`:w});
 
 /* research data */
 const G={
@@ -319,7 +337,7 @@ function liveLine(k){const all=mixesWith(k),f=all.filter(m=>found.has(m)).length
 const gameKeys=()=>Object.keys(MIX).filter(k=>MIX[k].info);
 
 /* one card face; spec: {c,c2,sym,art,name,tag,tagBg,tip} */
-function faceHTML(p){return `<span class="corner">${p.sym}</span><div class="art">${p.art}</div><div class="name">${p.name}</div><div class="tag"><span${p.tagBg?` style="background:${p.tagBg}"`:""}>${p.tag}</span></div><span class="corner b">${p.sym}</span>${p.tip||""}`}
+function faceHTML(p){return `<span class="corner">${p.sym}</span><div class="art">${p.art}</div><div class="name${p.name.length>11?" long":""}">${p.name}</div><div class="tag"><span${p.tagBg?` style="background:${p.tagBg}"`:""}>${p.tag}</span></div><span class="corner b">${p.sym}</span>${p.tip||""}`}
 function tipHTML(title,body,tag,tagStyle){return `<div class="tip pn"><div class="t">${title}</div><div class="in">${body}</div><span class="rar"${tagStyle?` style="${tagStyle}"`:""}>${tag}</span></div>`}
 function showBig(p,mix){table.innerHTML=`<div class="stage"><div class="card big${mix?" mixc":""}" style="--c:${p.c};--c2:${p.c2||p.c}">${faceHTML(p)}</div></div>`}
 
@@ -349,7 +367,9 @@ const DECKS={
     async play(ks){const k=ks[0];$("res").textContent=MIX[k].n;$("res").className="res win";showBig(mixFace(k),true);sfx.pop();shakeApp("shake");revealGame(k)}},
   words:{id:"words",name:"Core words",c:"#1fa58f",icon:ICON.book,maxPick:1,
     hint:"Play a word card to read what it means and where we learned it.",
-    cards:()=>Object.keys(WORDS),
+    groups:()=>[...new Set(Object.values(WORDS).map(v=>v[1]))],
+    groupColor:g=>SRC_C[g]||"#5a6378",
+    cards:g=>Object.keys(WORDS).filter(w=>!g||WORDS[w][1]===g),
     progress:()=>`Words learned: ${Object.keys(WORDS).length}`,
     face:w=>{const [d,src]=WORDS[w],c=SRC_C[src]||"#5a6378";return {c,sym:"Aa",art:`<span class="wsym">Aa</span>`,name:w,tag:src,
       tip:tipHTML(w,`${d}<span class="live">Learned from: ${src}</span>`,src)}},
@@ -371,11 +391,17 @@ function showHome(){const prev=curDeck;resetTable();curDeck=null;app.classList.a
   $("home").querySelectorAll(".pile").forEach(p=>p.onclick=()=>{if(busy)return;busy=true;p.classList.add("fly");tone(400,900,.12,"sine",.15);
     setTimeout(()=>{busy=false;openDeck(p.dataset.deck)},matchMedia("(prefers-reduced-motion:reduce)").matches?0:300)});
   ($("home").querySelector(`[data-deck="${prev}"]`)||$("home").querySelector(".pile")).focus({preventScroll:true})}
+let curGroup=null;
 function openDeck(id){const d=DECKS[id];curDeck=id;app.classList.remove("athome");resetTable();
-  $("deckTitle").textContent=d.name;$("eqRow").style.display=d.maxPick>1?"":"none";$("live").textContent=d.progress();dealHand(id);$("backBtn").focus({preventScroll:true})}
+  $("deckTitle").textContent=d.name;$("eqRow").style.display=d.maxPick>1?"":"none";$("play").style.display=d.maxPick>1?"":"none";$("live").textContent=d.progress();
+  curGroup=d.groups?d.groups()[0]:null;renderGroups(d);dealHand(id);$("backBtn").focus({preventScroll:true})}
+/* big decks split into source tabs so the hand never gets crowded */
+function renderGroups(d){const g=$("groups");if(!d.groups){g.innerHTML="";return}
+  g.innerHTML=d.groups().map(x=>`<button data-g="${x}" style="--c:${d.groupColor(x)}" aria-pressed="${x===curGroup}">${x} (${d.cards(x).length})</button>`).join("");
+  g.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(busy||b.dataset.g===curGroup)return;curGroup=b.dataset.g;resetTable();renderGroups(d);dealHand(d.id)})}
 
 /* engine */
-function dealHand(id){const d=DECKS[id],ks=d.cards(),n=ks.length,step=Math.min(6,24/Math.max(n,1));
+function dealHand(id){const d=DECKS[id],ks=d.cards(curGroup||undefined),n=ks.length,step=Math.min(6,24/Math.max(n,1));
   hand.innerHTML="";hand.classList.toggle("many",n>8);
   ks.forEach((k,i)=>{const p=d.face(k),el=document.createElement("div");
     el.className="card deal";el.tabIndex=0;el.setAttribute("role","button");el.setAttribute("aria-pressed","false");el.setAttribute("aria-label",p.name+" card");
@@ -384,7 +410,9 @@ function dealHand(id){const d=DECKS[id],ks=d.cards(),n=ks.length,step=Math.min(6
     el.addEventListener("mousemove",e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
       el.style.setProperty("--ry",((x-.5)*24)+"deg");el.style.setProperty("--rx",((.5-y)*24)+"deg");el.style.setProperty("--sx",x*100+"%");el.style.setProperty("--sy",y*100+"%")});
     el.addEventListener("mouseleave",()=>{el.style.setProperty("--rx","0deg");el.style.setProperty("--ry","0deg")});
-    const toggle=()=>{if(busy)return;if(sel.includes(k)){sel=sel.filter(x=>x!==k);sfx.unpick()}else{if(sel.length>=d.maxPick){if(d.maxPick===1){const old=hand.querySelector(".card.sel");if(old){old.classList.remove("sel");old.setAttribute("aria-pressed","false")}sel=[]}else return}sel.push(k);sfx.pick()}
+    const toggle=()=>{if(busy)return;
+      if(d.maxPick===1){sel=[k];el.classList.add("sel");sfx.pick();play.disabled=false;play.onclick();return}
+      if(sel.includes(k)){sel=sel.filter(x=>x!==k);sfx.unpick()}else{if(sel.length>=d.maxPick){if(d.maxPick===1){const old=hand.querySelector(".card.sel");if(old){old.classList.remove("sel");old.setAttribute("aria-pressed","false")}sel=[]}else return}sel.push(k);sfx.pick()}
       el.classList.toggle("sel",sel.includes(k));el.setAttribute("aria-pressed",sel.includes(k));play.disabled=sel.length===0;updateSide()};
     el.onclick=e=>{if(e.target.closest(".word"))return;toggle()};
     el.onkeydown=e=>{if(e.target!==el)return;if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}};
@@ -407,7 +435,7 @@ function updateSide(){const d=DECKS[curDeck];if(!d)return;
 
 let playGen=0;
 play.onclick=async()=>{const d=DECKS[curDeck];if(busy||!d||!sel.length)return;busy=true;play.disabled=true;revealToken++;closeInfo();
-  const gen=++playGen,order=d.cards(),ks=[...sel].sort((a,b)=>order.indexOf(a)-order.indexOf(b));
+  const gen=++playGen,order=[...hand.children].map(c=>c.dataset.k),ks=[...sel].sort((a,b)=>order.indexOf(a)-order.indexOf(b));
   for(let i=0;i<ks.length;i++){const c=hand.querySelector(`[data-k="${CSS.escape(ks[i])}"]`);if(c)jolt(c,"fire");if(d.maxPick>1)jolt($(i?"s2":"s1"));sfx.step(i);await wait(380);if(gen!==playGen)return}
   await d.play(ks);if(gen!==playGen)return;
   sel=[];hand.querySelectorAll(".card").forEach(c=>{c.classList.remove("sel");c.setAttribute("aria-pressed","false")});busy=false};
@@ -420,8 +448,14 @@ function showWord(el){const [d,src]=WORDS[el.dataset.w];wtip.querySelector(".in"
   const r=el.getBoundingClientRect();wtip.style.left=Math.max(8,Math.min(r.left,innerWidth-270))+"px";wtip.style.top=(r.bottom+8)+"px";wtip.classList.add("on")}
 ["mouseover","focusin"].forEach(ev=>document.addEventListener(ev,e=>{const w=e.target.closest&&e.target.closest(".word");if(w)showWord(w)}));
 ["mouseout","focusout"].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.closest&&e.target.closest(".word"))wtip.classList.remove("on")}));
-$("glBody").innerHTML=`<p class="live">${Object.keys(WORDS).length} words learned so far. New research adds new words.</p>`+
-  [...new Set(Object.values(WORDS).map(v=>v[1]))].map(src=>`<h3>From ${src}</h3><dl>${Object.entries(WORDS).filter(([,v])=>v[1]===src).map(([w,[d]])=>`<dt>${w}</dt><dd>${d}</dd>`).join("")}</dl>`).join("");
+/* word list window: colour chips filter a grid of word tiles */
+(function buildWordList(){const srcs=[...new Set(Object.values(WORDS).map(v=>v[1]))],all=Object.keys(WORDS).length;
+  $("glBody").innerHTML=`<p class="live">${all} words learned so far. Each colour is the research that taught the word.</p>
+    <div class="chips"><button class="chip" data-g="" style="--c:#2a2540" aria-pressed="true">All (${all})</button>${srcs.map(s=>`<button class="chip" data-g="${s}" style="--c:${SRC_C[s]}" aria-pressed="false">${s} (${Object.values(WORDS).filter(v=>v[1]===s).length})</button>`).join("")}</div>
+    <div class="wgrid">${Object.entries(WORDS).map(([w,[d,s]])=>`<div class="wtile" data-g="${s}" style="--c:${SRC_C[s]}"><div class="band">${s}</div><b>${w}</b><p>${d}</p></div>`).join("")}</div>`;
+  $("glBody").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{const g=c.dataset.g;
+    $("glBody").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));
+    $("glBody").querySelectorAll(".wtile").forEach(t=>t.style.display=!g||t.dataset.g===g?"":"none");tone(520,780,.06)})})();
 
 /* overlays */
 function openOv(id,focusSel){const o=$(id);o.classList.add("open");tone(300,820,.16,"sine",.18);(o.querySelector(focusSel||"[data-close]")||o.querySelector("[data-close]")).focus()}
