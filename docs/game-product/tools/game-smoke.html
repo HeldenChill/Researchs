@@ -31,7 +31,7 @@ document.getElementById("f").onload=async()=>{
     ok(q("#plays").textContent==="3","plays left 3 after one play");
     ok(Number(q("#score").textContent)>0||q("#reveal").textContent.includes("No link"),"score rose or reveal says No link");
     ok(qa("#reveal .card").length===2,"reveal shows the 2 played cards");
-    ok(Number(q("#chips").textContent)>0&&Number(q("#mult").textContent)>=1,"chips and mult boxes show the scored hand");
+    ok(q("#chips").textContent==="0"&&q("#mult").textContent==="0"&&q("#hn").textContent.trim().length>0,"after scoring chips and mult drain to 0 and the hand name stays");
     ok(w.scoreLog.filter(e=>e==="card").length>=1&&w.scoreLog.at(-1)==="total","scoring steps card by card, then total");
     ok(qa("#hand .card").length===8,"hand refilled to 8");
     qa("#hand .card")[0].click();q("#discard").click();await wait(800);

@@ -28,29 +28,34 @@
   .actions .play,.actions #discard{min-width:150px}
   #discard{background:#c23b5a}
   #home{color:#bdb6d6;font-weight:800}
-  /* scoring stage, centre column: hand name, chips x mult, total, then the cards and why they link */
-  .reveal{gap:10px;justify-content:flex-start;padding-top:6px}
-  .hud{display:grid;justify-items:center;gap:8px;min-height:150px}
-  .hn{font-weight:900;font-size:1.9rem;color:#fff;text-shadow:0 4px 0 #1c1a26;min-height:2.3rem;letter-spacing:.02em}
-  .hn small{display:block;text-align:center;font-size:.9rem;color:#ffb020;text-shadow:none}
-  .cm{position:relative;display:grid;grid-template-columns:150px 44px 150px;align-items:center}
-  .cm .x{font-weight:900;font-size:2rem;color:#ff4d3d;text-align:center;text-shadow:0 3px 0 #1c1a26}
-  .cm b{display:block;text-align:right;font-size:2.6rem;font-weight:900;color:#fff;border:4px solid #1c1a26;border-radius:10px;padding:4px 14px;text-align:center!important;box-shadow:inset 0 -6px 0 rgba(0,0,0,.25),0 6px 0 #1c1a26;text-shadow:0 3px 0 rgba(0,0,0,.35);font-variant-numeric:tabular-nums}
-  #chips{background:#1f8bff}#mult{background:#ff4d3d;text-align:left}
-  .total{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:3.6rem;color:#ffd23f;text-shadow:0 5px 0 #1c1a26,0 0 26px rgba(255,140,40,.7);opacity:0;pointer-events:none;font-variant-numeric:tabular-nums}
-  .reveal .row{gap:18px;perspective:none;margin-top:18px}
+  /* score panel (side, like a scoreboard): hand name, chips x mult, hand total */
+  .hud{display:grid;gap:8px;background:#1c1a26;border-radius:10px;padding:10px}
+  .hn{font-weight:900;font-size:1.35rem;color:#fff;text-align:center;min-height:1.8rem;text-shadow:0 3px 0 #000}
+  .hn i{display:inline-block;font-style:normal;animation:bobl 1.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.12s)}
+  @keyframes bobl{50%{translate:0 -2px}}
+  .hn small{display:block;font-size:.8rem;color:#ffb020;text-shadow:none}
+  .cm{position:relative;display:grid;grid-template-columns:1fr 30px 1fr;align-items:center}
+  .cm .x{font-weight:900;font-size:1.6rem;color:#ff4d3d;text-align:center}
+  .cm b{display:block;text-align:center;font-size:2.1rem;font-weight:900;color:#fff;border-radius:8px;padding:2px 6px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.25);text-shadow:0 3px 0 rgba(0,0,0,.4);font-variant-numeric:tabular-nums;will-change:scale,rotate}
+  #chips{background:#009dff}#mult{background:#fe5f55}
+  .cm.fire b{animation:flame .18s steps(2) infinite;box-shadow:inset 0 -5px 0 rgba(0,0,0,.25),0 -6px 14px #ff8a3d,0 -12px 22px rgba(255,80,40,.6)}
+  @keyframes flame{50%{box-shadow:inset 0 -5px 0 rgba(0,0,0,.25),0 -9px 16px #ffb020,0 -16px 26px rgba(255,80,40,.75)}}
+  .total{text-align:center;font-weight:900;font-size:1.6rem;color:#fff;min-height:2.1rem;font-variant-numeric:tabular-nums}
+  .total:empty{visibility:hidden}
+  .pill{display:inline-block;font-weight:900;font-size:.95rem;color:#1c1a26;background:#7be06a;border-radius:8px;padding:0 8px;margin-left:8px;vertical-align:middle}
+  /* centre: played cards, their status labels, why they link */
+  .reveal{gap:10px}
+  .reveal .row{gap:18px;perspective:none;margin-top:36px}
   .slot{display:grid;justify-items:center;gap:6px;position:relative}
-  .slot .card{margin:0}
+  .slot .card{margin:0;transition:translate .25s cubic-bezier(.34,1.56,.64,1)}
+  .slot.on .card{translate:0 -16px}
   .slot .why{font-weight:800;font-size:.8rem;padding:3px 8px;border-radius:999px;border:3px solid #1c1a26;background:#3b3556;color:#bdb6d6;opacity:.35;white-space:nowrap;max-width:170px;overflow:hidden;text-overflow:ellipsis}
   .slot.on .why{opacity:1;background:var(--c);color:#fff}
   .slot.off .card{opacity:.4;filter:grayscale(.7)}
-  .plus{position:absolute;top:-20px;left:50%;translate:-50% 0;font-weight:900;font-size:1.7rem;color:#fff;background:#1f8bff;border:4px solid #1c1a26;border-radius:10px;padding:0 10px;box-shadow:0 5px 0 #1c1a26;opacity:0;z-index:3}
-  .pill{position:absolute;font-weight:900;font-size:1.3rem;color:#fff;background:#ff4d3d;border:4px solid #1c1a26;border-radius:10px;padding:0 10px;box-shadow:0 5px 0 #1c1a26;opacity:0;white-space:nowrap}
-  .pill.call{background:#7be06a;color:#1c1a26;position:static;display:inline-block;margin-left:14px;vertical-align:middle;font-size:1rem}
-  .pill.x2{right:-30px;top:-26px}
-  .whytext{max-width:62ch;text-align:center;color:#fff;font-size:1.05rem;line-height:1.5;min-height:3em;opacity:0}
+  .stat-t{position:absolute;top:-34px;left:50%;margin-left:-40px;width:80px;text-align:center;font-weight:900;font-size:1.5rem;color:#fff;border-radius:8px;padding:0 6px;text-shadow:0 2px 0 rgba(0,0,0,.4);z-index:3;pointer-events:none}
+  .stat-t.c{background:#009dff}.stat-t.m{background:#fe5f55}
+  .whytext{max-width:62ch;text-align:center;color:#fff;font-size:1.05rem;line-height:1.5;min-height:3em}
   .whytext b{color:#ffd23f}
-  .fly{position:fixed;z-index:60;font-weight:900;font-size:3.6rem;color:#ffd23f;text-shadow:0 5px 0 #1c1a26;pointer-events:none}
   #summary{position:fixed;inset:0;display:none;place-items:center;background:rgba(10,6,20,.7);z-index:50}
   #summary.open{display:grid}
   #summary .pn{padding:22px;max-width:560px;color:#fff}
@@ -69,6 +74,7 @@
       <div class="sc">Score<b id="score">0</b></div><div>Left<b><span id="plays">4</span> / <span id="discards">3</span></b></div>
     </div>
     <div class="rule" id="rule"></div>
+    <div class="hud"><div class="hn" id="hn">&nbsp;</div><div class="cm" id="cm"><b id="chips">0</b><span class="x">×</span><b id="mult">0</b></div><div class="total" id="total"></div></div>
     <div class="in live" id="hands"></div>
     <div class="btns">
       <a id="home" href="index.html">Back to research</a>
@@ -76,7 +82,7 @@
     </div>
   </aside>
   <section class="main">
-    <div class="reveal" id="reveal"><div class="hud"><div class="hn" id="hn"></div><div class="cm"><b id="chips">0</b><span class="x">×</span><b id="mult">0</b><div class="total" id="total"></div></div></div><div class="row" id="row"></div><div class="whytext" id="whytext" style="opacity:1">Pick cards, call a hand, play.</div></div>
+    <div class="reveal" id="reveal"><div class="row" id="row"></div><div class="whytext" id="whytext" style="opacity:1">Pick cards, call a hand, play.</div></div>
     <div class="calls" id="calls" role="group" aria-label="Call a hand"></div>
     <div class="hand" id="hand"></div>
     <div class="actions"><button class="play" id="play" disabled>Play (4)</button><button id="discard" disabled>Discard (3)</button></div>
@@ -135,84 +141,87 @@ function updateSide(){
   $("play").textContent=`Play (${state.plays})`;$("discard").textContent=`Discard (${state.discards})`;
   $("hands").innerHTML=`Found: ${state.found.length?state.found.map(id=>PK.HANDS.find(h=>h.id===id).name).join(", "):"none yet"}<br>Calls right: ${state.calls.right}/${state.calls.total}`;
 }
-// Scoring, one beat at a time (pose to pose): cards land, hand name stamps, each card adds chips,
-// mult lands, chips and mult slam into the total, total flies to the round score.
+// Scoring after Balatro's feel (LOVE engine, read from community docs of its event queue and juice_up):
+// - an event queue of short "after" delays, all scaled by one game speed
+// - juice: damped high-frequency wobble of scale and rotation (sin, cubic decay, 0.4 s) on anything that changes
+// - numbers swap instantly and the box wobbles; status labels pop on the card that scored
+// - at the end the round score eases up with ticks while chips and mult drain; big hands set the boxes on fire
 const fast=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const OUT="cubic-bezier(.33,1,.68,1)",IN="cubic-bezier(.32,0,.67,0)",BACK="cubic-bezier(.34,1.56,.64,1)",INOUT="cubic-bezier(.65,0,.35,1)";
-const beat=ms=>wait(fast?0:ms);
-const anim=(el,kf,ms,ease,delay=0)=>{const a=el.animate(kf,{duration:fast?1:ms,easing:ease,delay:fast?0:delay,fill:"both"});// ponytail: timer fallback, headless virtual time never resolves finished
-  return Promise.race([a.finished.catch(()=>{}),wait(fast?0:ms+delay+30)])};
-const bump=el=>anim(el,[{transform:"scale(1.28)"},{transform:"scale(1)"}],220,BACK);
-async function count(el,from,to,ms){const t0=performance.now();for(;;){const k=fast?1:Math.min(1,(performance.now()-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k>=1)break;await wait(16)}}
+const SPEED=1;               // ponytail: one game-speed knob, like Balatro's setting; raise to play faster
+const after=s=>wait(fast?0:s*1000/SPEED);
+const jz=new Map();let jzRun=false;
+function juice(el,amt=.3,rot){if(fast||!el)return;jz.set(el,{a:amt,r:rot??(Math.random()<.5?-1:1)*amt*20,t0:performance.now()});if(!jzRun){jzRun=true;requestAnimationFrame(jzTick)}}
+function jzTick(now){
+  for(const [el,j] of jz){const t=(now-j.t0)/1000,d=Math.max(0,(.4-t)/.4)**3;
+    el.style.scale=1+j.a*Math.sin(50.8*t)*d;el.style.rotate=(j.r*Math.sin(40.8*t)*d)+"deg";
+    if(d<=0){el.style.scale="";el.style.rotate="";jz.delete(el)}}
+  if(jz.size)requestAnimationFrame(jzTick);else jzRun=false;
+}
+// per-letter pop-in with a gentle bob, for the hand name
+function dyna(el,txt,extra=""){el.innerHTML=[...txt].map((c,i)=>`<i style="--i:${i}">${c===" "?"&nbsp;":c}</i>`).join("")+extra;
+  if(!fast)el.querySelectorAll("i").forEach((l,i)=>l.animate([{transform:"scale(0) translateY(6px)"},{transform:"scale(1.25)",offset:.6},{transform:"none"}],{duration:220,delay:i*28,easing:"ease-out",fill:"backwards"}))}
+const note=n=>440*Math.pow(2,n/12)*(.97+Math.random()*.06);
+const sChip=n=>{tone(note(n),note(n)*1.01,.09,"square",.09);tone(note(n+12),note(n+12),.05,"triangle",.05,.02)};
+const sMult=()=>{tone(660,990,.16,"triangle",.12);tone(990,1320,.18,"sine",.08,.05)};
+const sTick=()=>tone(1200+Math.random()*200,900,.025,"square",.035);
+function status(slot,txt,kind){const t=document.createElement("div");t.className="stat-t "+kind;t.textContent=txt;slot.append(t);juice(t,.6);
+  if(!fast)t.animate([{transform:"scale(0)"},{transform:"scale(1)"}],{duration:140,easing:"cubic-bezier(.34,1.56,.64,1)"});
+  setTimeout(()=>t.animate([{opacity:1},{opacity:0,transform:"translateY(-8px)"}],{duration:250,fill:"forwards"}),fast?0:900/SPEED)}
 const hname=id=>PK.HANDS.find(h=>h.id===id).name;
 async function onPlay(){
   if(busy)return;const played=[...sel],c=call==="none"?null:call;
   const before=state.score,oldHand=[...state.hand],res=PK.play(state,played,c);if(!res)return;
   busy=true;scoreLog=[];sel=[];updateSide();$("score").textContent=before;
-  const hn=$("hn"),ch=$("chips"),mu=$("mult"),tot=$("total"),why=$("whytext"),row=$("row");
-  hn.innerHTML="";ch.textContent=0;mu.textContent=0;tot.textContent="";tot.style.opacity=0;why.style.opacity=0;
-  [ch,mu].forEach(b=>b.getAnimations().forEach(a=>a.cancel()));
-  // the hand leaves the selected cards, which land in the stage
+  const hn=$("hn"),ch=$("chips"),mu=$("mult"),tot=$("total"),cm=$("cm"),why=$("whytext"),row=$("row");
+  tot.textContent="";cm.classList.remove("fire");
   renderHand(state.hand.filter(k=>!oldHand.includes(k)));
+  // cards slide to the play area one after another and land with a little juice
   const ex=PK.explain(res.pattern),scoreSet=new Set(res.scored);
-  row.innerHTML="";
-  const slots=played.map((k,i)=>{const sl=document.createElement("div");sl.className="slot";const el=cardEl(k,i);el.classList.remove("deal");
-    const gk=PK.genres(k);sl.style.setProperty("--c",G[gk[0]].c);
-    sl.append(el);const w=document.createElement("div");w.className="why";w.textContent=ex.tags[k]||"no link";w.title=w.textContent;sl.append(w);row.append(sl);
-    anim(sl,[{transform:"translateY(160px) rotate(10deg)",opacity:0},{transform:"none",opacity:1}],380,OUT,i*110);return sl});
-  await beat(380+played.length*110+150);
-  // 1. hand name stamps in; wrong call names the real hand under it
+  row.innerHTML="";why.textContent="";
+  const slots=played.map((k,i)=>{const sl=document.createElement("div");sl.className="slot";const el=cardEl(k,i);
+    sl.style.setProperty("--c",G[PK.genres(k)[0]].c);sl.append(el);
+    const w=document.createElement("div");w.className="why";w.textContent=ex.tags[k]||"no link";w.title=w.textContent;sl.append(w);row.append(sl);
+    if(!fast)sl.animate([{transform:"translateY(220px) rotate(14deg)",opacity:0},{transform:"translateY(-6px)",offset:.8},{transform:"none",opacity:1}],{duration:300,delay:i*90,easing:"cubic-bezier(.22,1,.36,1)",fill:"backwards"});
+    setTimeout(()=>{juice(el,.08);sfx.deal(0)},fast?0:300+i*90);return sl});
+  await after(.3+played.length*.09+.15);
+  // hand name and base values swap in instantly, boxes wobble
   const shown=res.called==="wrong"?null:res.pattern;
-  hn.innerHTML=shown?hname(shown.id):res.called==="wrong"?"No match":"No link";
-  if(res.called==="wrong")hn.innerHTML+=`<small>${res.pattern?"It was "+hname(res.pattern.id):"No link between these cards"}</small>`;
-  anim(hn,[{transform:"scale(1.7)",opacity:0},{transform:"scale(1)",opacity:1}],280,BACK);sfx.soft();
-  mu.textContent=res.called==="wrong"?1:(res.pattern?res.pattern.mult:1);bump(mu);
-  // why sentence stays readable for the whole sequence
-  why.innerHTML=(res.called==="wrong"&&res.pattern?"It was <b>"+hname(res.pattern.id)+"</b>. ":"")+ex.text;
-  anim(why,[{transform:"translateY(10px)",opacity:0},{transform:"none",opacity:1}],300,OUT);
-  await beat(650);
-  // 2. each scoring card: lift with squash, why tag lights, +chips pill pops, chips box counts
+  const extra=res.called==="wrong"?`<small>${res.pattern?"It was "+hname(res.pattern.id):"No link"}</small>`:"";
+  dyna(hn,shown?hname(shown.id):res.called==="wrong"?"No match":"No link",extra);juice(hn,.15);
+  ch.textContent=0;mu.textContent=res.called==="wrong"?1:(res.pattern?res.pattern.mult:1);juice(ch,.25);juice(mu,.25);sfx.soft();
+  why.innerHTML=(res.called==="wrong"?(res.pattern?"It was <b>"+hname(res.pattern.id)+"</b>. ":"<b>No link.</b> "):"")+ex.text;
+  await after(.45);
+  // each scoring card, left to right: card juices, its why tag lights, a "+N" label pops on it, chips box swaps and wobbles
   let sum=0,n=0;
   for(const [i,k] of played.entries()){
     const sl=slots[i];
     if(!scoreSet.has(k)){sl.classList.add("off");continue}
     const v=PK.chips(k,state.rule);sum+=v;
-    sl.classList.add("on");
-    anim(sl.firstChild,[{transform:"translateY(0) scale(1,1)"},{transform:"translateY(-26px) scale(.94,1.08)",offset:.45},{transform:"translateY(-18px) scale(1.04,.97)",offset:.75},{transform:"translateY(-20px) scale(1,1)"}],300,OUT);
-    const pl=document.createElement("div");pl.className="plus";pl.textContent="+"+v;sl.append(pl);
-    anim(pl,[{transform:"scale(0)",opacity:0},{transform:"scale(1)",opacity:1}],220,BACK);
-    sfx.step(n++);ch.textContent=sum;bump(ch);scoreLog.push("card");
-    await beat(440);
+    sl.classList.add("on");juice(sl.firstChild,.18);status(sl,"+"+v,"c");
+    ch.textContent=sum;juice(ch,.3);sChip(n++);scoreLog.push("card");
+    await after(.35);
   }
-  if(!scoreLog.length){ch.textContent=0}
-  await beat(200);
-  // 3. call bonus
+  // the call is a joker-like trigger: x2 label on the call chip's spot, mult box swaps and wobbles
   if(res.called==="right"){
-    const pl=document.createElement("div");pl.className="pill x2";pl.textContent="×2";mu.parentElement.append(pl);
-    anim(pl,[{transform:"scale(0) rotate(-20deg)",opacity:0},{transform:"scale(1) rotate(6deg)",opacity:1}],260,BACK);
-    const cp=document.createElement("div");cp.className="pill call";cp.textContent="Called it!";hn.parentElement.style.position="relative";hn.append(cp);
-    anim(cp,[{transform:"scale(0)",opacity:0},{transform:"scale(1)",opacity:1}],260,BACK,120);
-    mu.textContent=res.mult*2;bump(mu);sfx.pop();scoreLog.push("call");
-    await beat(700);
+    await after(.1);
+    const cb=document.querySelector(`#calls [data-id="${c}"]`);juice(cb,.4);
+    mu.textContent=res.mult*2;juice(mu,.4);sMult();hn.insertAdjacentHTML("beforeend",'<span class="pill">Called it!</span>');juice(hn.lastChild,.5);scoreLog.push("call");
+    await after(.45);
   }
-  // 4. anticipation, then chips and mult slam into the total, which counts up
-  await Promise.all([anim(ch,[{transform:"none"},{transform:"translateX(-10px)"}],140,OUT),anim(mu,[{transform:"none"},{transform:"translateX(10px)"}],140,OUT)]);
-  await Promise.all([anim(ch,[{transform:"translateX(-10px)",opacity:1},{transform:"translateX(97px) scale(.6)",opacity:0}],190,IN),anim(mu,[{transform:"translateX(10px)",opacity:1},{transform:"translateX(-97px) scale(.6)",opacity:0}],190,IN)]);
-  mu.parentElement.querySelectorAll(".pill").forEach(x=>x.remove());
-  tot.style.opacity=1;tone(160,640,.3,"sawtooth",.07);
-  anim(tot,[{transform:"scale(.4)"},{transform:"scale(1.15)",offset:.7},{transform:"scale(1)"}],320,OUT);
-  await count(tot,0,res.total,520);scoreLog.push("total");
-  if(res.total>=state.target/2)shakeApp("shake");else if(res.total>0)shakeApp("thud");else sfx.thud();
-  await beat(450);
-  // 5. total flies along an arc into the round score
-  const a=tot.getBoundingClientRect(),b=$("score").getBoundingClientRect(),f=document.createElement("div");
-  f.className="fly";f.textContent=res.total;f.style.left=a.left+a.width/2-40+"px";f.style.top=a.top+a.height/2-30+"px";document.body.append(f);tot.style.opacity=0;
-  const dx=b.left-(a.left+a.width/2-40),dy=b.top-(a.top+a.height/2-30);
-  await anim(f,[{transform:"translate(0,0) scale(1)"},{transform:`translate(${dx*.5}px,${dy*.5-80}px) scale(.8)`,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.35)`,opacity:.6}],520,INOUT);
-  f.remove();bump($("score"));await count($("score"),before,state.score,400);
+  await after(.2);
+  // hand total appears under the boxes; big hands set them on fire
+  const big=res.total>=state.target/2;
+  tot.textContent=res.total;juice(tot,.4);scoreLog.push("total");
+  if(big){cm.classList.add("fire");shakeApp("shake")}else if(res.total>0)shakeApp("thud");else sfx.thud();
+  tone(180,720,.22,"sawtooth",.06);
+  await after(.5);
+  // round score eases up with ticks while chips and mult drain to zero
+  const steps=fast?1:18,cs0=sum,mu0=Number(mu.textContent);
+  for(let i=1;i<=steps;i++){const e=i/steps;$("score").textContent=Math.round(before+(state.score-before)*e);
+    ch.textContent=Math.round(cs0*(1-e));mu.textContent=Math.round(mu0*(1-e));if(i%2)sTick();await after(.6/steps)}
+  juice($("score"),.35);tot.textContent="";cm.classList.remove("fire");
   if(res.pattern&&(res.pattern.id==="pair"||res.pattern.id==="bridge"))res.pattern.cards.forEach(k=>{if(!PK.isTypical(k))pairsSeen.add(MIX[k].p.map(g=>G[g].n).join(" + "))});
-  [ch,mu].forEach(x=>x.getAnimations().forEach(an=>an.cancel()));
-  await beat(200);busy=false;afterPlay();
+  await after(.2);busy=false;afterPlay();
 }
 function afterPlay(){
   updateSide();
