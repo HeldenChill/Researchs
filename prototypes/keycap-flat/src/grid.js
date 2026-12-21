@@ -1,132 +1,340 @@
-// Keycap grid: SA style. Every cell is a socket with a switch (soil); keycaps sit only on tree cells.
-import {THREE,flat,outlineMat,capGeo} from './flat.js';
+import {shapes,palettes,view} from './shapes.js';
+import {trees,icon,decoration} from './marks.js';
+import {abilityDemo} from './abilities.js';
 
-const N=6,P=1; // grid size and cell pitch
-// Example values, not simulation output.
-const TREES={'1,1':['Oak','#6f9a4c','#46652f'],'1,2':['Willow','#8fbf72','#5b8248'],'2,1':['Aspen','#c9c25a','#8a8236'],
- '2,2':['Fig','#c97a4a','#86482a'],'2,3':['Yew','#4f7a52','#2e4a31'],'3,2':['Elder','#9a86c2','#62528a'],
- '4,4':['Linden','#7fb35a','#507a36'],'0,5':['Pine','#3f7a6a','#244a40'],'5,0':['Birch','#efe8d2','#b5ab8e']};
-const rich=(r,c)=>TREES[r+','+c]?.92:+(.2+.16*((r*3+c*5)%5)).toFixed(2);
-const LED='#ffb347'; // warm backlight
-const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');
- const r=g.createRadialGradient(32,32,2,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.6,'rgba(255,255,255,.35)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);
- return new THREE.CanvasTexture(c)})();
-
-const canvas=document.getElementById('stage');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(2,devicePixelRatio));renderer.setClearColor(0,0);
-const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,1,60);
-let yaw=-.5,pitch=.86,dist=17;
-const place=()=>{cam.position.set(Math.sin(yaw)*Math.cos(pitch)*dist,Math.sin(pitch)*dist,Math.cos(yaw)*Math.cos(pitch)*dist);cam.lookAt(0,0,0)};place();
-
-const ink=outlineMat('#2a241b',.012);
-const M={
- slab:flat({base:'#d6caae',dim:'#9b8f74'}),
- rail:flat({base:'#e9dfc6',dim:'#a99b7c',rim:'#fff8e8',rimAmt:.4}),
- housing:flat({base:'#3b3a36',dim:'#1f1e1b',spec:'#8a8a84',specSize:.15}),
- housingTop:flat({base:'#cfcabd',dim:'#8a8476',opacity:.55}),
- stem:flat({base:'#f3efe6',dim:'#a9a395'}),
- floor:flat({base:'#2e2c28',dim:'#1c1b18'}), // neutral dark socket floor so the backlight reads // plain switch stem, same in every cell
- hover:new THREE.MeshBasicMaterial({color:'#ffd35a'}),
-};
-const add=(g,m,x=0,y=0,z=0,parent=scene)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);parent.add(o);return o};
-
-// Board: slab, then soil floor per cell, then raised rails on every cell edge.
-const W=N*P;
-const slabG=capGeo({w:W+.7,h:.45,inset:0,rad:.25,dish:'flat',depth:0,lip:.04});
-add(slabG,[M.slab,M.slab],0,-.5);add(slabG,ink,0,-.5);
-const RAIL_H=.14,RAIL_W=.09;
-for(let i=0;i<=N;i++){
- const t=(i-N/2)*P;
- add(new THREE.BoxGeometry(W+RAIL_W,RAIL_H,RAIL_W),M.rail,0,RAIL_H/2-.05,t);
- add(new THREE.BoxGeometry(RAIL_W*.98,RAIL_H+.012,W+RAIL_W*.98),M.rail,t,(RAIL_H+.012)/2-.05,0); // a hair taller: no shared top where rails cross
+const $=id=>document.getElementById(id),stage=$('stage');
+const board=[
+  '012045',
+  '350210',
+  '504321',
+  '241053',
+  '032510',
+  '150042'
+].join('');
+const keys=Array.from(board,(v,i)=>({i,x:(i%6-2.5)*100,z:(Math.floor(i/6)-2.5)*100,
+  color:Number(v),extra:1+(i*3+Math.floor(i/6))%5}));
+const defaultYaw=-.17,defaultPitch=.94;
+let style=0,palette=0,yaw=defaultYaw,pitch=defaultPitch;
+let full=false,faces=false,sound=true,selected=-1,drag=null,frame;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const placed=k=>k.color||(full?k.extra:0);
+const pressed=(b,value)=>b.setAttribute('aria-pressed',String(value));
+const prompt='Or tap any colored key to start a ripple.';
+let lab=false,abilities=false;
+const parents=[1,2],settings={finish:'Raised',layout:'Pair',outline:'Soft'};
+let active=0,plainOutline='Original';
+const edge=()=>lab?settings.outline:plainOutline;
+const samples=new Set([9,14,22,31]);
+const demo=abilityDemo({keys,parents,samples,render,isActive:()=>abilities,placed});
+// Two copies of each original on the sparse board and four hybrid samples.
+let serial=0;
+for(const k of keys)k.tree=k.color&&!samples.has(k.i)?(serial++*7)%trees.length:(k.i*3)%trees.length;
+const caption=i=>trees[i][0]+' · '+trees[i][1];
+const hybridName=()=>parents.map(i=>trees[i][0]).join(' × ');
+function decorated(v,first,second){
+  return v.cap(style,trees[first][2],false,decoration(first,second,settings.finish,settings.layout));
 }
-const cells=[];
-const capG=capGeo({w:.78,h:.4,inset:.12,rad:.11,dish:'sph',depth:.04});
-const stemG=[new THREE.BoxGeometry(.2,1,.06),new THREE.BoxGeometry(.06,1,.2)];
-for(let r=0;r<N;r++)for(let c=0;c<N;c++){
- const x=(c-(N-1)/2)*P,z=(r-(N-1)/2)*P,q=rich(r,c),tree=TREES[r+','+c];
- const root=new THREE.Group();root.position.set(x,0,z);scene.add(root);
- const floor=add(new THREE.BoxGeometry(P-RAIL_W*1.2,.1,P-RAIL_W*1.2),flat({base:'#2e2c28',dim:'#1c1b18',emit:'#'+new THREE.Color(LED).multiplyScalar(.08+.55*q).getHexString()}),0,-.07,0,root);
- // Backlight: soft glow in the socket plus an LED on the switch. Brightness = soil richness.
- const glow=add(new THREE.PlaneGeometry(P*.86,P*.86),new THREE.MeshBasicMaterial({map:glowTex,color:LED,transparent:true,opacity:Math.min(1,.1+1.4*q),blending:THREE.AdditiveBlending,depthWrite:false}),0,-.015,0,root);
- glow.rotation.x=-Math.PI/2;
- add(new THREE.BoxGeometry(.08,.03,.05),new THREE.MeshBasicMaterial({color:new THREE.Color(LED).multiplyScalar(.35+.65*q)}),0,.075,-.17,root); // top at -.02, clear of slab top -.05
- // Switch housing: dark bottom, smoky top, like a mechanical switch.
- add(new THREE.BoxGeometry(.46,.12,.46),M.housing,0,.01,0,root);
- add(new THREE.BoxGeometry(.4,.08,.4),M.housingTop,0,.11,0,root);
- // Stem: a plain plus-shaped post.
- const stemH=.2,stem=new THREE.Group();root.add(stem);
- for(const g of stemG){const s=add(g,M.stem,0,0,0,stem);s.scale.y=stemH;s.position.y=.08+stemH/2}
- let cap=null;
- if(tree){
-  const m=flat({base:tree[1],dim:tree[2],rim:'#fff8e8',rimAmt:.5});
-  cap=new THREE.Group();cap.position.y=.08+stemH-.06;root.add(cap);
-  add(capG,[m,m],0,0,0,cap);add(capG,ink,0,0,0,cap);
- }
- // Hover frame sits on the rails of this cell.
- const hv=new THREE.Group();hv.visible=false;root.add(hv);
- for(const [w,d,ox,oz] of [[P,.05,0,-P/2],[P,.05,0,P/2],[.05,P,-P/2,0],[.05,P,P/2,0]])add(new THREE.BoxGeometry(w+.04,.03,d+.04),M.hover,ox,RAIL_H-.03,oz,hv);
- cells.push({r,c,q,tree,root,stem,cap,floor,hv,y:0,v:0,down:false,pick:[floor,...stem.children,...(cap?cap.children:[])]});
+function updateLab(){
+  const preview=view(-.14,.86,edge());
+  $('profile').textContent=shapes[style][0];
+  const keyArt=(a,b)=>'<svg aria-hidden="true" viewBox="-60 -76 120 120">'+decorated(preview,a,b)+'</svg>';
+  parents.forEach((i,n)=>{
+    const b=$('parent'+n);
+    b.innerHTML=keyArt(i)+trees[i][0];
+    b.setAttribute('aria-label','Select parent '+(n+1)+', '+caption(i));
+    pressed(b,n===active);
+  });
+  $('child').innerHTML=keyArt(...parents)+'Hybrid';
+  $('child').setAttribute('aria-label',hybridName());
+  $('instruction').textContent='Pick a tree for the '+(active?'second':'first')+' key. Tap a parent to edit it.';
+  [...$('symbols').children].slice(0,trees.length).forEach((b,i)=>pressed(b,parents[active]===i));
 }
-
-// ---------- info ----------
-const info=document.getElementById('info'),legend=info.querySelector('.legend:last-child').outerHTML;
-function show(k){
- const pct=Math.round(k.q*100);
- info.innerHTML='<h2>'+(k.tree?k.tree[0]+' tree':'Empty cell')+'</h2><dl><dt>Cell</dt><dd>row '+(k.r+1)+', col '+(k.c+1)+'</dd>'+
-  '<dt>Keycap</dt><dd>'+(k.tree?'yes, '+k.tree[0]:'none, bare switch')+'</dd>'+
-  '<dt>Soil</dt><dd>'+pct+'% Potential<div class="bar"><i style="width:'+pct+'%"></i></div></dd></dl>'+legend;
+function refresh(){
+  if(lab)updateLab();
+  for(const id of Object.keys(settings)){
+    const value=id==='outline'?edge():settings[id];
+    for(const b of $(id).children)pressed(b,b.textContent===value);
+  }
+  render();
 }
-
-// ---------- sound (SA thock) ----------
-let ac=null,NB=null;
-function thock(up,soft){
- ac=ac||new AudioContext();
- if(!NB){NB=ac.createBuffer(1,ac.sampleRate*.2,ac.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
- const t=ac.currentTime,out=ac.createGain();out.gain.value=(up?.3:.8)*(soft?.5:1);out.connect(ac.destination);
- const n=ac.createBufferSource();n.buffer=NB;const fl=ac.createBiquadFilter();fl.type='lowpass';fl.frequency.value=soft?2200:1100;
- const ng=ac.createGain();ng.gain.setValueAtTime(.0001,t);ng.gain.exponentialRampToValueAtTime(.5,t+.003);ng.gain.exponentialRampToValueAtTime(.0001,t+.1);
- n.connect(fl).connect(ng).connect(out);n.start(t);n.stop(t+.2);
- const o=ac.createOscillator(),og=ac.createGain();const f=soft?320:140;
- o.frequency.setValueAtTime(f*(up?1.25:1),t);o.frequency.exponentialRampToValueAtTime(f*.6,t+.1);
- og.gain.setValueAtTime(.0001,t);og.gain.exponentialRampToValueAtTime(.35,t+.004);og.gain.exponentialRampToValueAtTime(.0001,t+.14);
- o.connect(og).connect(out);o.start(t);o.stop(t+.25);
+for(const [id,choices] of Object.entries({
+  layout:['Pair','Badge','Split'],finish:['Raised','Print','Inset'],outline:['Original','Soft','Ink','Off']
+})){
+  for(const value of choices){
+    const b=document.createElement('button');b.textContent=value;
+    b.onclick=()=>{
+      if(id==='outline'&&!lab)plainOutline=value;
+      else settings[id]=value;
+      if(id==='outline')updateThumbnails();
+      refresh();
+    };
+    $(id).append(b);
+  }
 }
-
-// ---------- input ----------
-const ray=new THREE.Raycaster();
-const all=cells.flatMap(k=>k.pick.map(m=>(m.userData.cell=k,m)));
-function pick(e){
- const b=canvas.getBoundingClientRect();
- ray.setFromCamera(new THREE.Vector2((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1),cam);
- const h=ray.intersectObjects(all,false)[0];return h?h.object.userData.cell:null;
-}
-let hover=null,drag=null;
-const setHover=k=>{if(hover)hover.hv.visible=false;hover=k;if(k){k.hv.visible=true;show(k)}};
-const press=(k,d)=>{if(!k||k.down===d)return;k.down=d;thock(!d,!k.tree)};
-canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw,pitch,moved:false,k:pick(e)};canvas.setPointerCapture(e.pointerId);if(drag.k){setHover(drag.k);press(drag.k,true)}});
-canvas.addEventListener('pointermove',e=>{
- if(!drag){setHover(pick(e));return}
- const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
- if(!drag.moved&&Math.abs(dx)+Math.abs(dy)>6){drag.moved=true;if(drag.k){press(drag.k,false);drag.k=null}}
- if(drag.moved){yaw=drag.yaw-dx*.008;pitch=Math.min(1.45,Math.max(.3,drag.pitch+dy*.006));place()}
+for(const n of [0,1])$('parent'+n).onclick=()=>{active=n;updateLab()};
+trees.forEach(([name],i)=>{
+  const b=document.createElement('button');
+  b.innerHTML=icon(i)+name;b.title=caption(i);
+  b.onclick=()=>{
+    if(parents[1-active]===i)parents.reverse();
+    else parents[active]=i;
+    active=1-active;
+    refresh();
+  };
+  $('symbols').append(b);
 });
-const end=()=>{if(drag&&drag.k)press(drag.k,false);drag=null};
-canvas.addEventListener('pointerup',end);canvas.addEventListener('pointercancel',end);
-canvas.addEventListener('pointerleave',()=>{if(!drag)setHover(null)});
-
-// ---------- loop: spring press (SA feel) ----------
-let last=performance.now();
-function frame(now){
- const dt=Math.min(.033,(now-last)/1000);last=now;
- const w=canvas.clientWidth,h=canvas.clientHeight;
- if(canvas.width!==Math.round(w*renderer.getPixelRatio())||canvas.height!==Math.round(h*renderer.getPixelRatio())){renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
- for(const k of cells){
-  const travel=k.tree?.16:.06,target=k.down?-travel:0,kk=k.down?1150:520,damp=k.down?2*Math.sqrt(kk):2*Math.sqrt(kk)*.42;
-  k.v+=(-(k.y-target)*kk-k.v*damp)*dt;k.y+=k.v*dt;
-  k.stem.position.y=k.y;if(k.cap)k.cap.position.y=.08+.2-.06+k.y;
- }
- renderer.render(scene,cam);requestAnimationFrame(frame);
+const swap=document.createElement('button');
+swap.innerHTML='<svg class="ico" viewBox="0 0 24 24"><path d="M3 7H21L17 3M21 17H3L7 21"/></svg>Swap';
+swap.onclick=()=>{parents.reverse();refresh()};
+$('symbols').append(swap);
+$('backShape').onclick=()=>choose(style-1);
+$('nextShape').onclick=()=>choose(style+1);
+function mode(){
+  lab=location.hash==='#hybrids';
+  abilities=location.hash==='#abilities';
+  demo.reset();
+  selected=-1;
+  document.body.classList.toggle('abilityMode',abilities);
+  $('abilityPanel').hidden=!abilities;
+  $('outlineRow').hidden=$('play').hidden=$('feedback').hidden=abilities;
+  $('gesture').textContent=abilities?'Drag vertically to tilt':'Drag to rotate';
+  $('original').hidden=$('faces').hidden=lab||abilities;
+  $('lab').hidden=!lab;
+  $('plainMode').setAttribute('aria-current',lab||abilities?'false':'page');
+  $('hybridMode').setAttribute('aria-current',lab?'page':'false');
+  $('abilityMode').setAttribute('aria-current',abilities?'page':'false');
+  updateThumbnails();
+  refresh();
 }
-requestAnimationFrame(frame);
+window.addEventListener('hashchange',mode);
+
+function choose(next){
+  style=(next+shapes.length)%shapes.length;
+  $('count').textContent='Style '+String(style+1).padStart(2,'0')+' / '+shapes.length;
+  $('name').textContent=shapes[style][0];
+  $('detail').textContent=shapes[style][1];
+  Array.from($('choices').children).forEach((b,i)=>pressed(b,i===style));
+  refresh();
+}
+function recolor(next){
+  palette=next;
+  Array.from(document.querySelectorAll('.palette')).forEach((b,i)=>pressed(b,i===palette));
+  updateThumbnails();
+  render();
+}
+function updateThumbnails(){
+  const miniature=view(-.32,.63,plainOutline);
+  Array.from($('choices').children).forEach((b,i)=>{
+    const cap=miniature.cap(i,palettes[palette][i%5+1]);
+    b.innerHTML='<svg aria-hidden="true" viewBox="-69 -77 138 128">'+cap+'</svg>'+shapes[i][0];
+  });
+}
+shapes.forEach((s,i)=>{
+  const b=document.createElement('button');
+  b.className='style';b.title=s[1];b.onclick=()=>choose(i);
+  $('choices').append(b);
+});
+palettes.forEach(([name,...colors],i)=>{
+  const b=document.createElement('button');
+  b.title=name;b.setAttribute('aria-label',name);b.className='palette';
+  b.innerHTML=colors.map(c=>'<i style="background:'+c+'"></i>').join('');
+  b.onclick=()=>recolor(i);document.querySelector('.swatches').append(b);
+});
+$('prev').onclick=()=>choose(style-1);
+$('next').onclick=()=>choose(style+1);
+$('home').onclick=()=>{
+  if(abilities)demo.tilt(48);
+  else {yaw=defaultYaw;pitch=defaultPitch}
+  render();
+};
+$('fill').onclick=()=>{pressed($('fill'),full=!full);render()};
+$('faces').onclick=()=>{pressed($('faces'),faces=!faces);render()};
+const waves=$('wave').getAttribute('d');
+$('sound').onclick=()=>{
+  pressed($('sound'),sound=!sound);
+  $('wave').setAttribute('d',sound?waves:'M16 9L22 15M22 9L16 15');
+  if(sound)thock(0);
+};
+
+let projection,rowPitch;
+const position=k=>projection.project(k.x,k.z*rowPitch/100);
+function render(){
+  stopChain();
+  // At 43° even a full row of SA caps clears the front wall of the row behind.
+  rowPitch=abilities?140:100;
+  projection=abilities?view(0,demo.angle*Math.PI/180,'Soft',rowPitch):view(yaw,pitch,edge());
+  const v=projection,diag=abilities?1:Math.abs(Math.cos(yaw))+Math.abs(Math.sin(yaw));
+  const scale=Math.min(764/(642*diag),674/((42+6*rowPitch)*diag*v.depth+95*v.up));
+  const cells=keys.map(k=>({...k,p:position(k)})).sort((a,b)=>a.p[1]-b.p[1]);
+  let defs='<g id="socket">'+v.socket()+'</g><g id="well">'+v.well+'</g><g id="shadow">'+v.shadow+'</g>';
+  if(abilities){
+    demo.sync();
+    defs+='<g id="capFocus">'+v.capFocus(1)+'</g><g id="switchFocus">'+v.focus+'</g>';
+    const seen=new Set();
+    for(const k of cells){
+      if(!placed(k))continue;
+      const data=demo.info(k);
+      k.ref=samples.has(k.i)?'child'+k.i:'rule'+k.tree;
+      k.label=data.title+' · '+data.action;
+      if(seen.has(k.ref))continue;
+      seen.add(k.ref);
+      defs+='<g id="'+k.ref+'">'+demo.cap(v,data)+'</g>';
+    }
+  }else if(lab){
+    trees.forEach((_,i)=>{defs+='<g id="tree'+i+'">'+decorated(v,i)+'</g>'});
+    defs+='<g id="hybrid">'+decorated(v,...parents)+'</g>';
+  }else palettes[palette].slice(1).forEach((color,i)=>{
+    defs+='<g id="cap'+(i+1)+'">'+v.cap(style,color,faces)+'</g>';
+  });
+  const floors=[],pieces=[];
+  for(const k of cells){
+    const color=placed(k),at='transform="translate('+k.p.join(' ')+')"';
+    floors.push('<g data-key="'+k.i+'" '+at+'><use href="#well"/>'+
+      (color?'<use href="#shadow" y="4"/>':'')+'</g>');
+    const ref=!color?'socket':abilities?k.ref:!lab?'cap'+color:samples.has(k.i)?'hybrid':'tree'+k.tree;
+    const label=!color?'Bare switch':abilities?k.label:!lab?shapes[style][0]:samples.has(k.i)?hybridName():caption(k.tree);
+    pieces.push('<g data-key="'+k.i+'" '+at+'><g class="key" id="key'+k.i+'">'+
+      (lab||abilities?'<title>'+label+'</title>':'')+'<use href="#'+ref+'"/></g></g>');
+  }
+  stage.innerHTML='<defs>'+defs+'</defs><g transform="scale('+scale+')">'+v.board()+floors.join('')+
+    pieces.join('')+'<g id="mark" pointer-events="none">'+(abilities?'<use/>':v.focus)+'</g></g>';
+  highlight(selected);
+}
+function highlight(i){
+  selected=i;
+  const mark=$('mark');
+  if(abilities&&i<0)i=demo.inspected;
+  mark.style.display=i<0?'none':'';
+  if(i<0){
+    stage.setAttribute('aria-label','Six by six keycap board. Arrow keys select a cell. Space or Enter presses it.');
+    return;
+  }
+  const k=keys[i];
+  if(abilities)mark.firstElementChild.setAttribute('href',placed(k)?'#capFocus':'#switchFocus');
+  mark.setAttribute('transform','translate('+position(k).join(' ')+')');
+  stage.setAttribute('aria-label','Row '+(Math.floor(i/6)+1)+', column '+(i%6+1)+
+    (placed(k)?', '+(lab||abilities?$('key'+i).querySelector('title').textContent:shapes[style][0])+' key':', bare switch'));
+}
+function hit(e){
+  const item=e.target.closest('[data-key]');
+  return item?Number(item.dataset.key):-1;
+}
+stage.addEventListener('pointerdown',e=>{
+  if(drag||e.button!==0)return;
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,pitch,angle:demo.angle,i:hit(e)};
+  stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener('pointermove',e=>{
+  if(!drag){highlight(hit(e));return}
+  if(drag.id!==e.pointerId)return;
+  const x=e.clientX-drag.x,y=e.clientY-drag.y;
+  if(!drag.moved&&Math.hypot(x,y)<6)return;
+  drag.moved=true;
+  selected=-1;
+  stage.classList.add('dragging');
+  if(abilities)demo.tilt(drag.angle+y*.14);
+  else{
+    yaw=drag.yaw-x*.007;
+    pitch=Math.max(.45,Math.min(1.49,drag.pitch+y*.006));
+  }
+  if(!frame)frame=requestAnimationFrame(()=>{frame=null;render()});
+});
+function activate(i){
+  if(!abilities)return chain(i);
+  demo.inspect(i);highlight(i);
+  if(!reduced.matches)$('key'+i).animate([{transform:'translateY(0)'},{transform:'translateY(6px)'},{transform:'translateY(0)'}],{duration:180});
+  thock(0);
+}
+function release(e){
+  if(drag?.id!==e.pointerId)return;
+  const tap=!drag.moved&&e.type==='pointerup';
+  const i=drag.i;
+  drag=null;stage.classList.remove('dragging');
+  if(tap&&i>=0)activate(i);
+}
+for(const type of ['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(type,release);
+stage.addEventListener('pointerleave',()=>{if(!drag)highlight(-1)});
+stage.addEventListener('blur',()=>highlight(-1));
+stage.addEventListener('focus',()=>{if(!drag)highlight(14)});
+stage.addEventListener('keydown',e=>{
+  const i=selected<0?14:selected;
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)activate(i);return}
+  const offsets={ArrowLeft:i%6?-1:0,ArrowRight:i%6<5?1:0,ArrowUp:i>=6?-6:0,ArrowDown:i<30?6:0};
+  if(Object.hasOwn(offsets,e.key)){e.preventDefault();highlight(i+offsets[e.key])}
+});
+
+// Orthogonal neighbors relay a press once. Empty switches interrupt the wave.
+function groups(start){
+  const layers=[[start]],seen=new Set([start]);
+  if(!placed(keys[start]))return layers;
+  for(const layer of layers){
+    const next=[];
+    for(const i of layer){
+      for(const n of [i-6,i+6,i-1,i+1]){
+        if(!keys[n]||seen.has(n)||!placed(keys[n]))continue;
+        if(Math.abs(n-i)===1&&Math.floor(n/6)!==Math.floor(i/6))continue;
+        seen.add(n);next.push(n);
+      }
+    }
+    if(next.length)layers.push(next);
+  }
+  return layers;
+}
+
+let audio,noise;
+function thock(step){
+  if(!sound||!window.AudioContext)return;
+  if(!audio){
+    audio=new AudioContext();
+    noise=audio.createBuffer(1,Math.ceil(audio.sampleRate*.045),audio.sampleRate);
+    const samples=noise.getChannelData(0);
+    for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
+  }
+  if(audio.state==='suspended')audio.resume();
+  const t=audio.currentTime,osc=audio.createOscillator(),click=audio.createBufferSource();
+  const filter=audio.createBiquadFilter(),vol=audio.createGain();
+  click.buffer=noise;filter.frequency.value=1350;
+  click.connect(filter).connect(vol);
+  const f=185*2**(step/12);
+  osc.frequency.setValueAtTime(f,t);osc.frequency.exponentialRampToValueAtTime(f*.6,t+.08);
+  vol.gain.setValueAtTime(.001,t);vol.gain.exponentialRampToValueAtTime(.18,t+.003);
+  vol.gain.exponentialRampToValueAtTime(.001,t+.095);
+  osc.connect(vol).connect(audio.destination);
+  click.start(t);osc.start(t);osc.stop(t+.1);
+}
+let timers=[],animations=[];
+function stopChain(){
+  timers.forEach(clearTimeout);timers=[];
+  animations.forEach(a=>a.cancel());animations=[];
+  $('feedback').textContent=prompt;
+}
+function chain(start){
+  stopChain();
+  const layers=groups(start);
+  let count=0;
+  function pulse(layer,n){
+    count+=layer.length;
+    $('feedback').textContent=placed(keys[start])?
+      count+(count===1?' key':' keys')+' triggered · '+(n+1)+(n?' waves':' wave'):'Bare switch · no chain';
+    for(const i of layer){
+      const height=placed(keys[i])?shapes[style][2].at(-1)[0]:9;
+      const down=Math.min(19,height*.65)*projection.up;
+      const lift=25*projection.up;
+      const frames=reduced.matches?[{opacity:.45},{opacity:1}]:[
+        {transform:'translateY(0)',offset:0},
+        {transform:'translateY('+down+'px)',filter:'brightness(1.45)',offset:.23},
+        {transform:'translateY(-'+lift+'px)',filter:'brightness(1.12)',offset:.55},
+        {transform:'translateY(2px)',offset:.86},
+        {transform:'translateY(0)',offset:1}
+      ];
+      animations.push($('key'+i).animate(frames,{duration:reduced.matches?150:350,easing:'ease-in-out'}));
+    }
+    thock(n);
+  }
+  layers.forEach((layer,n)=>{
+    if(!n)pulse(layer,n);
+    else timers.push(setTimeout(()=>pulse(layer,n),n*105));
+  });
+}
+$('play').onclick=()=>chain(1);
+recolor(0);choose(0);mode();

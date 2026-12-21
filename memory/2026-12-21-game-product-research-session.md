@@ -4,7 +4,7 @@ RESUME HERE for the game product track. Separate from Logical Space theory and F
 
 ## LATEST: Genre Poker playable, juice pass done (2026-12-21, fourth session end)
 
-**Resume here.** Branch `feat/genre-poker` (from main `055e12c`), 10 commits, last `bdef334`, **not pushed, not merged**. Owner verdict at end: "still needs to improve, but now OK". Next session: owner plays more, names what still feels off; then merge decision.
+**Resume here.** Branch `feat/genre-poker` (from main `055e12c`), last commit `55f6bf1`, **not pushed, not merged**. Owner verdict at end: "still needs to improve, but now OK". Next session: owner plays more, names what still feels off; then merge decision.
 
 **Session timeline**
 1. Resolved merge conflicts (CLAUDE.md, playbook) after owner merged `research/game-product` into main; both branches had used playbook v3.38 and v3.39, so merge = v3.43.
@@ -16,6 +16,9 @@ RESUME HERE for the game product track. Separate from Logical Space theory and F
 7. Owner: reason must be clearer + more text juice. Link band under linked cards (label = shared thing, ticks to cards), genre chips that light the linking genre, sentence with genre chips and gold game names; words pop in, band letters pop, scored card name wobbles, hand-name letters jump on right call, tilted +N labels, select/call juice.
 
 8. Owner: chip value too small and not on the card; played cards had no hover. Fixed: chip badge on top of every card (grey when a blind zeroes it); played-card tooltip opens below the card; `PK.words` bug (JSON brackets broke word names) fixed. Owner picked **hand base chips** (Pair 10, Era 10, Verb 30, Doom 30, Family 40, Bridge 50, Flush 60; only when a card still scores); targets now **600 / 1200 / 2000** from a best-play sim; call buttons show chips×mult.
+
+9. Owner could not open the game: Claude had stopped the 8771 server after tests. Lesson: leave the server running at hand-off (or point to `serve.cmd`).
+10. Owner: hovering a selected hand card showed no info. Cause: `feel.css` `.card.sel .tip{opacity:0}` (research page rule). Fixed in `game.html` only (`#hand .card.sel:hover .tip`), checked in real Chrome (`55f6bf1`).
 
 **State**
 - Gates (latest): `node --test docs/game-product/tools/poker.test.mjs` **25/25**; game smoke **21/21**; research smoke 64/64.

@@ -2,39 +2,209 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Forest_Bloom · keycap grid</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keypop! · Forest_Bloom keycap grid</title>
 <style>
-:root{--ink:#eee9dc;--muted:#a19c8c;--line:#3a352b}
+:root{--ink:#312945;--accent:#ffda56;--paper:#fffdf6;--lav:#e6e2ff;--line:2.5px solid var(--ink)}
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(#3a352b,#1c1914);color:var(--ink);font:16px/1.5 'Segoe UI',system-ui,sans-serif;min-height:100vh}
-main{width:min(1300px,95%);margin:auto;padding:28px 0 40px}
-h1{font-size:clamp(30px,4vw,50px);line-height:1;letter-spacing:-.04em;margin:0 0 10px}
-.lead{max-width:880px;color:var(--muted);margin:0}.lead b{color:var(--ink)}
-.wrap{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(260px,1fr);gap:22px;margin-top:20px}
-@media(max-width:820px){.wrap{grid-template-columns:1fr}}
-#stage{height:min(72vh,680px);border-radius:18px;background:radial-gradient(circle at 50% 35%,#4a4336,#221e18);cursor:grab;touch-action:none;display:block;width:100%}
-#stage:active{cursor:grabbing}
-aside{background:#26221b;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
-aside h2{margin:0 0 8px;font-size:22px}
-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
-dt{color:var(--muted)}dd{margin:0;font-weight:600}
-.bar{height:10px;border-radius:5px;background:#3a3127;margin-top:6px}.bar i{display:block;height:100%;border-radius:5px;background:#8a5a2f}
-.legend{margin-top:18px;font-size:14px;color:var(--muted)}
-.legend b{color:var(--ink)}
-.legend p{margin:6px 0}
-kbd{font:700 12px Consolas,monospace;background:#2b2f25;border:1px solid #3d4235;border-bottom-width:3px;border-radius:6px;padding:0 6px}
+body{margin:0;color:var(--ink);background:radial-gradient(#ded9e6 1.1px,transparent 1.4px) 0 0/23px 23px,#faf8ff;font:600 16px/1.4 "Trebuchet MS","Segoe UI",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,#stage:focus-visible{outline:4px solid #4464ea;outline-offset:5px}
+header,main{width:min(1400px,93%);margin:auto;display:flex;align-items:center}
+header{height:clamp(76px,11vh,118px);justify-content:space-between}
+.brand,h1,.play{font-family:"Segoe UI Black","Arial Black",system-ui,sans-serif;font-weight:950;letter-spacing:-.055em}
+.brand,.tools,button,.hint,.options,.heading,.controls,.swatches{display:flex;align-items:center;justify-content:center}
+.brand{font-size:clamp(32px,3.2vw,50px);line-height:1;gap:10px;transform:rotate(-3deg);font-style:italic}
+.brand svg{width:1.32em}
+svg{display:block;overflow:visible}
+.ico{width:21px;height:21px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.3;flex:none}
+.tools,.controls,.swatches{gap:12px}
+button{border:var(--line);background:var(--paper);border-radius:15px;box-shadow:0 3px var(--ink);transition:transform .13s,box-shadow .13s,background .13s;gap:8px;padding:0 15px;height:43px}
+button[aria-pressed=true]{background:var(--accent)}
+@media(hover:hover){button:hover{transform:translateY(-3px);box-shadow:0 6px var(--ink)}}
+button:active{transform:translateY(3px);box-shadow:none}
+main{min-height:78vh;gap:clamp(18px,3vw,50px);padding:15px 0 45px}
+.board{flex:1;min-width:0;position:relative}
+#stage{display:block;width:100%;height:auto;aspect-ratio:1.13;touch-action:none;cursor:grab;user-select:none;max-height:76vh}
+#stage [data-key]{cursor:pointer}
+#stage.dragging,#stage.dragging *{cursor:grabbing}
+.hint{gap:9px;margin-top:6px;color:#554c6b;font-size:15px}
+#home{height:34px;width:34px;padding:0;border-radius:50%;border-width:2px;box-shadow:0 2px var(--ink);margin-left:6px}
+#home .ico{width:17px}
+.editor{width:clamp(440px,39vw,555px);padding:clamp(21px,2vw,33px);background:#fffcf5;border:3px solid var(--ink);box-shadow:5px 7px var(--ink);border-radius:32px}
+.heading,.options{justify-content:space-between;gap:10px}
+.heading{position:relative}
+.count{font-size:15px;color:#645b81;font-weight:bold}
+h1{font-size:clamp(38px,3.6vw,58px);margin:3px 0;line-height:1.05}
+#detail{margin:8px 0 20px;font-size:16px;color:#584f69;min-height:1.4em}
+.controls button{width:43px;padding:0;border-radius:50%;background:var(--lav)}
+#choices{display:grid;grid-template-columns:repeat(5,1fr);gap:15px 10px}
+.style{position:relative;flex-direction:column;border:2px solid #d7d2e3;background:white;box-shadow:0 3px #d7d2e3;height:auto;padding:5px 1px 7px;min-width:0;gap:1px;font-size:clamp(13px,1vw,16px);border-radius:15px}
+.style[aria-pressed=true]{border-color:var(--ink);background:#ffe992;box-shadow:0 3px var(--ink)}
+.style svg{width:100%;height:auto;aspect-ratio:1.08}
+.style[aria-pressed=true]::after{content:"✓";font:bold 13px/21px "Segoe UI",sans-serif;background:var(--ink);border-radius:50%;color:white;width:21px;position:absolute;right:-6px;top:-7px}
+.options{margin:24px 0 20px;font-size:17px}
+.swatches{gap:8px}
+.palette{width:62px;height:30px;border:2px solid var(--ink);border-radius:17px;padding:2px;gap:0;box-shadow:none;overflow:hidden;background:transparent}
+.palette[aria-pressed=true]{background:white;outline:2px solid var(--ink);outline-offset:2px}
+.palette i{height:100%;flex:1}
+.palette i:first-child{border-radius:15px 0 0 15px}
+.palette i:last-child{border-radius:0 15px 15px 0}
+.play{height:58px;font-size:22px;width:100%;letter-spacing:-.025em;gap:10px;background:var(--accent);border-radius:17px;box-shadow:0 4px var(--ink)}
+.play svg{width:25px;height:25px}
+#feedback{text-align:center;font-size:14px;color:#655c75;margin:14px 0 0}
+@media(max-width:1000px){main{gap:12px} .editor{width:402px;padding:20px}#choices{column-gap:7px}.style{font-size:12px}.hint{font-size:13px}}
+@media(max-width:850px){
+ header,main{width:min(94%,590px)}header{height:70px}main{flex-direction:column;padding-top:0;gap:20px}
+ .board,.editor{width:100%}#stage{max-height:49vh;min-height:260px}.hint{margin:0}
+ .editor{border-radius:24px;padding:20px;box-shadow:3px 5px var(--ink)}#detail{margin:6px 0 15px;font-size:14px}
+ .tools{gap:8px}.tools button{width:40px;height:38px;padding:0;border-radius:12px}.tools span{display:none}
+ h1{font-size:34px}.count{font-size:13px}.style{font-size:clamp(11px,2.85vw,15px)}.options{margin:20px 0 15px}
+}
+@media(max-width:400px){.editor{padding:15px 11px}.style{letter-spacing:-.04em}.swatches{gap:5px}.palette{width:48px}.controls{gap:7px}.controls button{width:37px;height:37px}.hint{font-size:12px}}
+@media(max-width:360px){.brand{font-size:26px;gap:5px}.tools{gap:5px}.tools button{width:36px;height:35px}}
+[hidden]{display:none!important}
+.modes,.seg{display:flex;align-items:center;gap:4px}
+.modes{background:#e8e4f9;border:var(--line);border-radius:17px;padding:4px;margin-right:auto;margin-left:clamp(20px,4vw,60px)}
+.modes a{font-weight:800;text-decoration:none;color:var(--ink);padding:6px 15px;border:2px solid transparent;border-radius:12px}
+.modes [aria-current=page]{background:var(--paper);border-color:var(--ink);box-shadow:0 2px var(--ink)}
+.modes a:focus-visible{outline:3px solid #4464ea}
+.row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:14px 0}
+.seg button{border:2px solid #d6d0e3;box-shadow:none;border-radius:11px;font-size:14px;padding:0 11px;height:34px;background:white}
+.seg button[aria-pressed=true]{border-color:var(--ink);background:var(--lav)}
+.seg button:hover{transform:none;border-color:var(--ink)}
+#lab h1{font-size:clamp(27px,2.6vw,40px);margin:0}
+#lab .controls{gap:6px}
+#lab .controls button{height:32px;width:32px;box-shadow:0 2px var(--ink)}
+#profile{min-width:66px;text-align:center;font-size:15px}
+.equation{display:grid;grid-template-columns:1fr auto 1fr auto 1.12fr;align-items:center;gap:8px;margin:15px 0 10px}
+.equation button,#child{height:auto;flex-direction:column;background:#fff;border:2px solid #d7d2e3;gap:0;padding:4px 0 6px;font-size:15px;box-shadow:none}
+.equation button[aria-pressed=true]{background:#fff1b6;border-color:var(--ink);box-shadow:0 3px var(--ink)}
+.equation svg{width:100%;height:clamp(69px,8vw,104px)}
+.equation b{font:bold 26px/1 "Segoe UI",sans-serif}
+#child{display:flex;align-items:center;background:transparent;border-color:transparent}
+#child svg{transform:scale(1.12)}
+#instruction{font-size:14px;margin:15px 0 9px;color:#554c6b}
+#symbols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px 6px;margin-bottom:19px}
+#symbols button{font-size:12px;padding:3px 0;flex-direction:column;gap:0;line-height:1.2;border:2px solid #d7d2e3;border-radius:11px;box-shadow:0 2px #d7d2e3;height:54px;background:#fff}
+#symbols svg{height:28px;width:28px;margin-bottom:2px}
+#symbols [aria-pressed=true]{border-color:var(--ink);box-shadow:0 2px var(--ink);background:#fff1b6}
+#symbols button:last-child{background:var(--lav)}
+#symbols button:hover{border-color:var(--ink)}
+.options{margin:22px 0 14px}
+#lab .row{margin:10px 0}
+@media(min-width:851px) and (max-width:1100px){.tools button{padding:0 10px}.tools{gap:7px}.modes{margin-left:14px}.modes a{padding:5px 10px}}
+@media(max-width:850px){header{height:auto;flex-wrap:wrap;row-gap:14px;padding:12px 0}.modes{order:3;margin:0 auto}.modes a{padding:3px 18px}.brand{margin-right:auto}.tools{margin-left:8px}.modes{flex-basis:100%;justify-content:center}.modes a{flex:1;text-align:center}#stage{max-height:43vh}.equation svg{height:80px}}
+@media(max-width:480px){.row{font-size:14px}.seg button{font-size:12px;padding:0 7px}.equation{gap:5px}.equation svg{height:64px}.equation button,#child{font-size:13px}#symbols button{font-size:11px}#symbols{gap:8px 4px}#profile{font-size:13px;min-width:54px}}
+@media(max-width:360px){.seg button{padding:0 5px}.seg{gap:2px}.row{font-size:13px}.equation svg{height:54px}#symbols button{font-size:10px}#symbols button:nth-child(11){font-size:9px;letter-spacing:-.6px}#lab .controls{gap:3px}}
+.abilityMode .tools{gap:8px}
+.abilityMode #stage{cursor:ns-resize}
+#stage:focus:not(:focus-visible){outline:none}
+#trials{display:flex;gap:8px;margin-top:16px}
+#trials button{flex:1;flex-direction:column;gap:0;padding:7px 3px;height:auto;line-height:1.3;font-size:14px}
+#trials strong{font:900 21px "Segoe UI",sans-serif}
+#abilityPanel h1{font-size:clamp(32px,3vw,46px)}
+#explain{font-size:15px;margin:16px 0 12px;color:#574f69;min-height:2.8em}
+#inspect{display:flex;align-items:center;gap:12px;background:var(--lav);padding:14px;border-radius:18px;min-height:139px}
+#inspect svg{flex:none;width:27%}
+#inspect h2{margin:0 0 3px;font-size:21px;line-height:1.1}
+#inspect strong{display:block;color:#614698;font-size:15px}
+#inspect p{margin:5px 0 0;font-size:14px;line-height:1.28}
+#legend{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 5px;margin:18px 0}
+#legend span{display:flex;align-items:center;gap:6px;font-size:14px}
+#legend svg{width:26px;flex:none}
+#tiltRow{display:flex;align-items:center;gap:12px;margin:16px 0 0;border-top:2px solid #e3dfea;padding-top:14px;font-size:15px}
+#tilt{flex:1;min-width:0;accent-color:#6452b7;cursor:pointer}
+#degrees{width:34px;font-variant-numeric:tabular-nums}
+#reveal{width:100%;font-size:17px;background:var(--lav);height:46px}
+#reveal[aria-pressed=true]{background:var(--accent)}
+kbd{font:700 13px "Segoe UI",sans-serif;border:1.5px solid var(--ink);box-shadow:0 2px var(--ink);background:white;border-radius:6px;padding:1px 6px}
+#abilityPanel .foot{font-size:14px;margin:14px 0 0;text-align:center;color:#574f69}
+@media(min-width:851px) and (max-width:1120px){
+ .tools button{padding:0 8px}.tools{gap:7px}.modes{margin-left:12px}.modes a{padding:5px 8px}
+ .tools span{display:none}.tools button{width:42px}
+}
+@media(max-width:850px){
+ .modes a{padding:4px 2px;font-size:15px}.abilityMode #stage{max-height:45vh}
+ #abilityPanel h1{font-size:28px}#trials{margin-top:9px}
+ #trials button{font-size:13px;padding:4px 2px}
+ #inspect{padding:9px;gap:8px}#inspect h2{font-size:18px}
+ #legend span{font-size:12px;gap:4px}#legend svg{width:21px}
+ #reveal{font-size:15px}#reveal kbd{display:none}
+ #explain{font-size:14px}
+}
+@media(max-width:370px){#legend{grid-template-columns:repeat(2,1fr)}#tiltRow{gap:6px}#trials button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
 </style>
 </head>
 <body>
+<header>
+ <div class="brand"><svg viewBox="0 0 68 54" aria-hidden="true">
+ <g stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-9 32 30)">
+ <path d="M7 23Q7 12 16 12H42Q51 12 52 20L56 39Q57 48 47 48H13Q3 48 4 39Z" fill="#f59536"/>
+ <rect x="7" y="9" width="44" height="30" rx="10" fill="#ffda56"/>
+ <path d="M20 21V25M37 21V25M25 28Q29 32 33 28M54 10L59 5M58 17L65 16" fill="none"/></g></svg>Keypop!</div>
+ <nav class="modes" aria-label="Demo"><a href="#keycaps" id="plainMode">Keycaps</a><a href="#hybrids" id="hybridMode">Hybrids</a><a href="#abilities" id="abilityMode">Abilities</a></nav>
+ <div class="tools">
+ <button id="fill" aria-label="Full board" title="Full board" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z"/></svg><span>Full board</span></button>
+ <button id="faces" aria-label="Faces" title="Faces" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M8.5 9V10M15.5 9V10M8 14Q12 19 16 14"/></svg><span>Faces</span></button>
+ <button id="sound" aria-label="Sound" title="Sound" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/><path id="wave" d="M16 9Q19 12 16 15M19 6Q25 12 19 18"/></svg><span>Sound</span></button>
+ </div>
+</header>
 <main>
-<h1>Keycap grid · SA style</h1>
-<p class="lead">Each cell is a socket on the board. Every cell has a plain <b>switch</b>. Each cell is <b>backlit</b>: the brighter the glow, the richer the <b>soil</b>. A <b>keycap</b> sits only where a <b>tree</b> grows. Empty cells show a bare switch. Hover to see a cell's border. Click to press. Drag to rotate.</p>
-<div class="wrap">
-<canvas id="stage"></canvas>
-<aside id="info"><h2>Pick a cell</h2><p class="legend">Hover or click a cell.</p>
-<div class="legend"><p><b>Keycap</b> = tree. Its colour is the species.</p><p><b>Switch</b> = plain mechanism, same in every cell.</p><p><b>Backlight</b> = soil. Bright glow means rich, dim means worn.</p><p><b>Rails</b> = cell borders.</p><p><kbd>drag</kbd> rotate · <kbd>click</kbd> press</p></div></aside>
-</div>
+ <section class="board" aria-label="Keycap playground">
+  <svg id="stage" tabindex="0" role="group" aria-label="Six by six keycap board. Arrow keys select a cell. Space or Enter presses it." viewBox="-400 -354 800 708"></svg>
+  <div class="hint"><svg class="ico" viewBox="0 0 24 24"><path d="M5 7C-4 12 4 17 18 14M15 11L19 14L16 18M10 6Q24 6 22 12"/></svg><span id="gesture">Drag to rotate</span><button id="home" aria-label="Reset view" title="Reset view"><svg class="ico" viewBox="0 0 24 24"><path d="M4 10A8 8 0 1 1 5 16M4 4V10H10"/></svg></button></div>
+ </section>
+ <section class="editor" aria-label="Keycap styles">
+  <div id="original">
+  <div class="heading">
+   <div aria-live="polite"><div class="count" id="count"></div><h1 id="name"></h1></div>
+   <div class="controls">
+    <button id="prev" aria-label="Previous style"><svg class="ico" viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></svg></button>
+    <button id="next" aria-label="Next style"><svg class="ico" viewBox="0 0 24 24"><path d="M9 5L16 12L9 19"/></svg></button>
+   </div>
+  </div>
+  <p id="detail"></p>
+  <div id="choices" role="group" aria-label="Choose a shape"></div>
+  <div class="options">Palette<div class="swatches" role="group" aria-label="Choose colors"></div></div>
+  </div>
+  <div id="lab" hidden>
+   <div class="heading">
+    <h1>Hybrids</h1>
+    <div class="controls">
+     <button id="backShape" aria-label="Previous shape"><svg class="ico" viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></svg></button>
+     <span id="profile"></span>
+     <button id="nextShape" aria-label="Next shape"><svg class="ico" viewBox="0 0 24 24"><path d="M9 5L16 12L9 19"/></svg></button>
+    </div>
+   </div>
+   <div class="equation">
+    <button id="parent0"></button><b>+</b><button id="parent1"></button><b>=</b>
+    <div id="child" aria-live="polite"></div>
+   </div>
+   <p id="instruction"></p>
+   <div id="symbols" role="group" aria-label="Tree symbols"></div>
+   <div class="row">Hybrid<div class="seg" id="layout" role="group" aria-label="Hybrid layout"></div></div>
+   <div class="row">Marks<div class="seg" id="finish" role="group" aria-label="Symbol finish"></div></div>
+  </div>
+  <div id="abilityPanel" hidden>
+   <h1>Abilities</h1>
+   <div id="trials" role="group" aria-label="Ability display">
+    <button data-trial="A"><strong>A</strong>Front</button>
+    <button data-trial="C"><strong>C</strong>Top reveal</button>
+    <button data-trial="AC"><strong>A+C</strong>Both</button>
+   </div>
+   <p id="explain"></p>
+   <button id="reveal" aria-pressed="false"><span id="revealText">Show abilities</span><kbd>Hold Space</kbd></button>
+   <div id="legend" aria-label="Ability symbols"></div>
+   <div id="inspect" aria-live="polite"></div>
+   <label id="tiltRow">Camera tilt<input type="range" min="43" max="68" value="48" id="tilt" aria-label="Camera elevation in degrees"><output id="degrees" for="tilt"></output></label>
+   <p class="foot">Tap a key to inspect its rule. Hybrid rules are examples.</p>
+  </div>
+  <div class="row" id="outlineRow">Outline<div class="seg" id="outline" role="group" aria-label="Outline style"></div></div>
+  <button class="play" id="play"><svg class="ico" viewBox="0 0 24 24"><path d="M14 2L4 14H11L10 22L20 10H13Z" fill="#fffdf6"/></svg>Start chain</button>
+  <p id="feedback" aria-live="polite">Or tap any colored key to start a ripple.</p>
+ </section>
 </main>
 <!--APP-->
 </body>
