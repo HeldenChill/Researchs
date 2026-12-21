@@ -72,3 +72,10 @@ test("explain bridge", () => {
   const e = PK.explain(PK.best(["hades", "intothebreach", "frostpunk"]));
   assert.match(e.text, /^Each mix shares one genre with the next: Action, Roguelike, Strategy, Simulation\.$/);
 });
+
+// words come from the text only, not from JSON brackets of the why array
+test("words are clean link names", () => {
+  const w = [...PK.words("hades")];
+  assert.ok(w.includes("fail state"));
+  for (const k of PK.deck()) for (const x of PK.words(k)) assert.ok(!/["\[\]]/.test(x), `${k}: bad word ${x}`);
+});

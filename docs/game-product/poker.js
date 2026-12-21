@@ -25,7 +25,8 @@ const PK = (() => {
   const deck = () => [...Object.keys(G).filter(k => G[k].info), ...Object.keys(MIX).filter(k => MIX[k].info)];
   function words(k) {
     const g = isTypical(k) ? G[k] : MIX[k], i = info(k) || {};
-    const txt = JSON.stringify([g.t, i.loop, i.why]);
+    // ponytail: flatten text, JSON brackets of the why array look like [[ and broke parsing
+    const txt = [g.t, i.loop, ...[i.why || []].flat(2)].filter(x => typeof x === "string").join(" ");
     return [...new Set([...txt.matchAll(/\[\[([^\]]+)\]\]/g)].map(m => m[1].toLowerCase()))];
   }
   function chips(k, rule) {

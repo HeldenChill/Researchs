@@ -12,6 +12,13 @@
   .reveal{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:280px}
   .reveal .row{display:flex;justify-content:center;perspective:900px}
   .reveal .card{cursor:default}
+  /* played cards sit at the top of the screen: open their tooltip below the card */
+  .reveal .card .tip{bottom:auto;top:calc(100% + 44px);translate:-50% -8px}
+  .reveal .card:hover .tip{translate:-50% 0}
+  .reveal .slot:hover{z-index:30}
+  /* chip value badge on top of every card */
+  .chipv{position:absolute;top:-16px;left:50%;translate:-50% 0;z-index:4;background:#009dff;color:#fff;border:3px solid #1c1a26;border-radius:8px;padding:4px 8px;font-size:1.15rem;box-shadow:0 3px 0 #1c1a26;pointer-events:none}
+  .chipv.zero{background:#5a546e;color:#bdb6d6}
   .reveal .card.dim{opacity:.45;filter:grayscale(.6)}
   .reveal .link{font-weight:900;font-size:1.15rem;color:#fff;text-align:center;animation:rise .35s backwards}
   .reveal .link .h{color:#ffd23f}
@@ -61,7 +68,7 @@
   .slot .why{font-weight:800;font-size:.8rem;padding:3px 8px;border-radius:999px;border:3px solid #1c1a26;background:#3b3556;color:#bdb6d6;opacity:.35;white-space:nowrap;max-width:170px;overflow:hidden;text-overflow:ellipsis}
   .slot.on .why{opacity:1;background:var(--c);color:#fff}
   .slot.off .card{opacity:.4;filter:grayscale(.7)}
-  .stat-t{position:absolute;top:-38px;left:50%;translate:-50% 0;text-align:center;font-size:1.6rem;color:#fff;border-radius:8px;padding:5px 8px;border:3px solid #1c1a26;text-shadow:0 2px 0 rgba(0,0,0,.4);z-index:3;pointer-events:none}
+  .stat-t{position:absolute;top:-62px;left:50%;translate:-50% 0;text-align:center;font-size:1.6rem;color:#fff;border-radius:8px;padding:5px 8px;border:3px solid #1c1a26;text-shadow:0 2px 0 rgba(0,0,0,.4);z-index:3;pointer-events:none}
   .stat-t.c{background:#009dff}.stat-t.m{background:#fe5f55}
   /* reason: a band under the linked cards, genre chips that light the shared part, coloured words */
   .reveal .row{position:relative;padding-bottom:54px}
@@ -133,7 +140,8 @@ function face(k){
 function cardEl(k,i){
   const el=document.createElement("div"),{p,tip}=face(k);
   el.className="card";el.dataset.k=k;el.style.setProperty("--c",p.c);el.style.setProperty("--c2",p.c2);el.style.setProperty("--dd",(i*.05)+"s");
-  el.innerHTML=faceHTML(p)+tip;return el;
+  const cv=PK.chips(k,state&&state.rule);
+  el.innerHTML=faceHTML(p)+tip+`<span class="chipv${cv?"":" zero"}" title="${cv} chips">${pnum(cv)}</span>`;return el;
 }
 function renderHand(deal){const fresh=Array.isArray(deal)?deal:deal?state.hand:[];
   const h=$("hand");h.innerHTML="";
