@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genre Poker</title>
+<link rel="stylesheet" href="feel.css">
+<style>
+  /* game layout; card face, tooltip, buttons and motion come from feel.css */
+  .stat{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .stat div{background:#3b3556;border:3px solid #1c1a26;border-radius:8px;padding:6px 8px;color:#bdb6d6;font-weight:800;font-size:.8rem}
+  .stat b{display:block;color:#fff;font-size:1.4rem}
+  .stat .sc b{color:#ffd23f}
+  .rule{background:#c23b5a;color:#fff;border:3px solid #1c1a26;border-radius:999px;padding:6px 12px;font-weight:900;text-align:center}
+  .rule:empty{display:none}
+  .reveal{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:280px}
+  .reveal .row{display:flex;justify-content:center;perspective:900px}
+  .reveal .card{cursor:default}
+  .reveal .card.dim{opacity:.45;filter:grayscale(.6)}
+  .reveal .link{font-weight:900;font-size:1.15rem;color:#fff;text-align:center;animation:rise .35s backwards}
+  .reveal .link .h{color:#ffd23f}
+  .reveal .math{font-weight:900;color:#bdb6d6}
+  .reveal .math b{color:#fff}
+  .reveal .called{color:#7be06a}
+  .calls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  .calls .call{padding:6px 12px;font-size:.85rem;background:#3b3556}
+  .calls .call[aria-pressed="true"]{background:#ffb020;color:#1c1a26}
+  .actions .play,.actions #discard{min-width:150px}
+  #discard{background:#c23b5a}
+  #home{color:#bdb6d6;font-weight:800}
+  #summary{position:fixed;inset:0;display:none;place-items:center;background:rgba(10,6,20,.7);z-index:50}
+  #summary.open{display:grid}
+  #summary .pn{padding:22px;max-width:560px;color:#fff}
+  #summary h2{margin-top:0}
+  #summary li{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="grain"></div>
+<div id="app">
+  <aside class="side pn">
+    <h1>Genre Poker</h1>
+    <div class="in live">Play up to 5 game cards. Cards that share something score together. Call the hand before you play to double it.</div>
+    <div class="stat">
+      <div>Round<b id="round">1/3</b></div><div>Target<b id="target">150</b></div>
+      <div class="sc">Score<b id="score">0</b></div><div>Left<b><span id="plays">4</span> / <span id="discards">3</span></b></div>
+    </div>
+    <div class="rule" id="rule"></div>
+    <div class="in live" id="hands"></div>
+    <div class="btns">
+      <a id="home" href="index.html">Back to research</a>
+      <button class="mute" id="mute" aria-pressed="false">Sound on</button>
+    </div>
+  </aside>
+  <section class="main">
+    <div class="reveal" id="reveal"><div class="link">Pick cards, call a hand, play.</div></div>
+    <div class="calls" id="calls" role="group" aria-label="Call a hand"></div>
+    <div class="hand" id="hand"></div>
+    <div class="actions"><button class="play" id="play" disabled>Play (4)</button><button id="discard" disabled>Discard (3)</button></div>
+  </section>
+</div>
+<div id="summary" role="dialog" aria-modal="true" aria-labelledby="sumT"><div class="pn"><h2 id="sumT">Run over</h2><div id="sumBody"></div><button class="play" id="again">New run</button></div></div>
+
+<script src="data.js"></script>
+<script src="feel.js"></script>
+<script src="poker.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=s=>String(s||"").replace(/\[\[([^\]]+)\]\]/g,(_,w)=>`<b>${w}</b>`);
+const kw=g=>`<span class="kw" style="background:${G[g].c}">${G[g].n}</span>`;
+const seedArg=Number(new URLSearchParams(location.search).get("seed"));
+var state=null;let sel=[],call="none",busy=false;const pairsSeen=new Set();
+
+function face(k){
+  const gs=PK.genres(k),a=G[gs[0]],b=G[gs[1]]||a;
+  const p={c:a.c,c2:b.c,sym:PK.isTypical(k)?a.s:"★",art:pix(ICON[gs[0]])+(gs[1]?`<span class="badge">${pix(ICON[gs[1]])}</span>`:""),
+    name:PK.name(k),tag:PK.isTypical(k)?"Typical":"Mix",tagBg:gs[1]?`linear-gradient(90deg,${a.c} 50%,${b.c} 50%)`:a.c};
+  const words=PK.words(k);
+  const body=`${gs.map(kw).join(" + ")}, <span class="gold">${PK.year(k)}</span>. ${fmt((PK.isTypical(k)?G[k]:MIX[k]).t)}`+
+    (words.length?`<br><span class="live">Words: ${words.join(", ")}</span>`:"")+`<br><span class="live">${PK.chips(k,state&&state.rule)} chips</span>`;
+  return {p,tip:tipHTML(p.name,body,p.tag)};
+}
+function cardEl(k,i){
+  const el=document.createElement("div"),{p,tip}=face(k);
+  el.className="card";el.dataset.k=k;el.style.setProperty("--c",p.c);el.style.setProperty("--dd",(i*.05)+"s");
+  el.innerHTML=faceHTML(p)+tip;return el;
+}
+function renderHand(deal){
+  const h=$("hand");h.innerHTML="";
+  state.hand.forEach((k,i)=>{const el=cardEl(k,i);if(deal)el.classList.add("deal");el.tabIndex=0;el.setAttribute("role","button");
+    el.setAttribute("aria-pressed",sel.includes(k));if(sel.includes(k))el.classList.add("sel");
+    el.onclick=()=>toggle(k,el);el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle(k,el)}};h.appendChild(el)});
+  if(deal)state.hand.forEach((_,i)=>sfx.deal(i));
+}
+function toggle(k,el){
+  if(busy||state.phase!=="play")return;
+  if(sel.includes(k)){sel=sel.filter(x=>x!==k);el.classList.remove("sel");sfx.unpick()}
+  else{if(sel.length>=5){jolt(el,"fire");return}sel.push(k);el.classList.add("sel");sfx.pick()}
+  el.setAttribute("aria-pressed",sel.includes(k));updateSide();
+}
+function renderCalls(){
+  $("calls").innerHTML=[...PK.HANDS.map(h=>`<button class="call" data-id="${h.id}">${h.name} ×${h.mult}</button>`),`<button class="call" data-id="none">No call</button>`].join("");
+  $("calls").querySelectorAll(".call").forEach(b=>b.onclick=()=>{call=b.dataset.id;sfx.soft();markCall()});markCall();
+}
+function markCall(){$("calls").querySelectorAll(".call").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===call))}
+function updateSide(){
+  $("round").textContent=`${state.round}/3`;$("target").textContent=state.target;$("score").textContent=state.score;
+  $("plays").textContent=state.plays;$("discards").textContent=state.discards;
+  $("rule").textContent=PK.ruleText(state.rule);
+  const can=state.phase==="play"&&!busy&&sel.length>0;
+  $("play").disabled=!(can&&state.plays>0);$("discard").disabled=!(can&&state.discards>0);
+  $("play").textContent=`Play (${state.plays})`;$("discard").textContent=`Discard (${state.discards})`;
+  $("hands").innerHTML=`Found: ${state.found.length?state.found.map(id=>PK.HANDS.find(h=>h.id===id).name).join(", "):"none yet"}<br>Calls right: ${state.calls.right}/${state.calls.total}`;
+}
+async function onPlay(){
+  if(busy)return;const played=[...sel],c=call==="none"?null:call;
+  const res=PK.play(state,played,c);if(!res)return;
+  busy=true;sel=[];updateSide();
+  const name=id=>PK.HANDS.find(h=>h.id===id).name;
+  const row=document.createElement("div");row.className="row";
+  played.forEach((k,i)=>{const el=cardEl(k,i);el.classList.add("deal");el.classList.toggle("sel",res.scored.includes(k));el.classList.toggle("dim",!res.scored.includes(k));row.appendChild(el)});
+  const link=document.createElement("div");link.className="link";
+  if(res.called==="wrong") link.innerHTML=res.pattern?`It was <span class="h">${name(res.pattern.id)}</span>: ${res.pattern.link}`:"No link";
+  else link.innerHTML=res.pattern?`<span class="h">${name(res.pattern.id)}</span>: ${res.pattern.link}`:"No link";
+  const math=document.createElement("div");math.className="math";
+  math.innerHTML=`<b>${res.chips}</b> chips × <b>${res.mult}</b>${res.called==="right"?' × <b class="called">2 called</b>':""} = <b>${res.total}</b>`;
+  $("reveal").replaceChildren(row,link,math);
+  if(res.pattern&&(res.pattern.id==="pair"||res.pattern.id==="bridge"))res.pattern.cards.forEach(k=>{if(!PK.isTypical(k))pairsSeen.add(MIX[k].p.map(g=>G[g].n).join(" + "))});
+  renderHand(true);
+  await wait(250);
+  res.scored.forEach((k,i)=>sfx.step(i));
+  if(res.called==="right"){floatText("Called it!",row);sfx.pop()}
+  else if(res.total>0)sfx.soft();else sfx.thud();
+  updateSide();jolt($("score"));
+  await wait(500);busy=false;afterPlay();
+}
+function afterPlay(){
+  updateSide();
+  if(state.phase==="won"){
+    sfx.pop();shakeApp("thud");
+    const b=document.createElement("button");b.className="play";b.id="next";b.textContent=state.round>=3?"Finish run":"Next round";
+    b.onclick=()=>{PK.nextRound(state);b.remove();if(state.phase==="done")return summary("Run won");
+      sel=[];$("reveal").innerHTML=`<div class="link">Round ${state.round}${state.rule?": "+PK.ruleText(state.rule):""}</div>`;renderHand(true);updateSide()};
+    $("reveal").appendChild(b);
+  } else if(state.phase==="over"){shakeApp("shake");sfx.thud();summary("Run over")}
+}
+function summary(title){
+  $("sumT").textContent=title;
+  const found=state.found.map(id=>PK.HANDS.find(h=>h.id===id).name);
+  $("sumBody").innerHTML=`<ul><li>Reached round ${state.round}, score ${state.score} of ${state.target}</li>
+    <li>Hands found: ${found.length?found.join(", "):"none"}</li>
+    <li>Calls right: ${state.calls.right}/${state.calls.total}</li>
+    <li>Genre pairs seen: ${pairsSeen.size?[...pairsSeen].join("; "):"none"}</li></ul>`;
+  $("summary").classList.add("open");$("again").focus();
+}
+function onDiscard(){
+  if(busy)return;const d=[...sel];if(!PK.discard(state,d))return;
+  sel=[];sfx.thud();renderHand(true);updateSide();
+}
+function newRun(){
+  state=PK.newRun(seedArg||Math.floor(Math.random()*1e9));sel=[];call="none";pairsSeen.clear();busy=false;
+  $("summary").classList.remove("open");$("reveal").innerHTML=`<div class="link">Pick cards, call a hand, play.</div>`;
+  renderCalls();renderHand(true);updateSide();
+}
+$("play").onclick=onPlay;$("discard").onclick=onDiscard;$("again").onclick=newRun;
+$("mute").onclick=e=>{setMuted(!muted);e.target.textContent=muted?"Sound off":"Sound on";e.target.setAttribute("aria-pressed",muted)};
+newRun();
+</script>
+</body>
+</html>

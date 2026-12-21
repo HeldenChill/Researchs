@@ -75,5 +75,24 @@ if (js) {
   }
 }
 
+// game.html loads the shared scripts in order and its inline script parses
+{
+  const gp = join(dirname(page), "game.html");
+  let g = "";
+  try { g = readFileSync(gp, "utf8"); } catch { fails.push("game.html missing"); }
+  if (g) {
+    const tags = [...g.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1]).join(" ");
+    need(tags === "data.js feel.js poker.js", "game.html must load data.js feel.js poker.js in order, got: " + tags);
+    const gi = (g.match(/<script>([\s\S]*)<\/script>/) || [])[1];
+    need(gi, "game.html: no inline <script>");
+    if (gi) {
+      const tmp = join(tmpdir(), "check-game.js");
+      writeFileSync(tmp, gi);
+      try { execFileSync(process.execPath, ["--check", tmp], { stdio: "pipe" }); }
+      catch (e) { fails.push("game.html script syntax: " + e.stderr.toString().split("\n")[4]); }
+    }
+  }
+}
+
 if (fails.length) { console.log("FAIL\n- " + fails.join("\n- ")); process.exit(1); }
-console.log("OK index.html: script parses, 3 decks, home, engine");
+console.log("OK index.html + game.html: scripts parse, 3 decks, home, engine");
