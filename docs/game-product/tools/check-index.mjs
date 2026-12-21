@@ -13,7 +13,7 @@ const need = (cond, msg) => { if (!cond) fails.push(msg); };
 
 const inline = (html.match(/<script>([\s\S]*)<\/script>/) || [])[1];
 // shared plain scripts load before the inline script; data checks read them joined
-const SHARED = ["data.js"];
+const SHARED = ["data.js", "feel.js"];
 for (const f of SHARED) {
   need(html.includes(`<script src="${f}"></script>`), `index.html must load ${f}`);
   try { execFileSync(process.execPath, ["--check", join(dirname(page), f)], { stdio: "pipe" }); }
