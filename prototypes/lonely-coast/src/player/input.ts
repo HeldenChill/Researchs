@@ -13,7 +13,10 @@ export function createInput(canvas: HTMLCanvasElement) {
   };
   const release = () => held.clear();
 
-  canvas.addEventListener('click', () => void canvas.requestPointerLock());
+  canvas.addEventListener('click', () => {
+    // Chrome refuses a lock right after Escape; the next click works.
+    Promise.resolve(canvas.requestPointerLock()).catch(() => {});
+  });
   document.addEventListener('pointerlockchange', () => {
     if (document.pointerLockElement !== canvas) release();
   });

@@ -59,3 +59,11 @@ test('trees keep clear of bridges', () => {
     }
   }
 });
+
+test('low meadow is not bare', () => {
+  const world = createWorld(1);
+  for (let x = 4410; x < 5700; x += 100) {
+    const z = world.shore(x) - 120;
+    expect(scatterTile(world, 'grass', Math.floor(x / 20), Math.floor(z / 20)).length).toBeGreaterThan(400);
+  }
+});

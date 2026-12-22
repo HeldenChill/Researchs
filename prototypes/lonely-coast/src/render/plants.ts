@@ -103,6 +103,8 @@ export function createPlants(world: World, root: THREE.Group) {
         s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', 'vec3 normal = normalize(vNormal);\nvec3 nonPerturbedNormal = normal;');
       }
     };
+    // Without this, kinds would share one compiled shader and its fade range.
+    material.customProgramCacheKey = () => `plant ${kind}`;
     return material;
   };
 

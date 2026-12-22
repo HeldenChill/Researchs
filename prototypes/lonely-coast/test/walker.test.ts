@@ -136,3 +136,14 @@ test('walks far from the origin', () => {
   expect(end.x - start.x).toBeGreaterThan(25);
   expect(end.y).toBeCloseTo(world.height(end.x, end.z), 6);
 });
+
+test('can start at any giant', () => {
+  const world = createWorld(1);
+  let cell = 1;
+  while (!world.giant(cell)) cell++;
+  const g = world.giant(cell)!;
+  const p = spawn(world, cell);
+  expect(p.x).toBeGreaterThan(g.x0);
+  expect(p.x).toBeLessThan(g.x1);
+  expect(p.y).toBe(world.height(p.x, p.z));
+});

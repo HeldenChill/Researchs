@@ -64,5 +64,7 @@ export function addGrain<T extends THREE.MeshStandardMaterial>(material: T, stre
         }`,
       );
   };
+  // Three.js reuses a compiled shader when the patch function's text matches, so name each variant.
+  material.customProgramCacheKey = () => `grain ${strength} ${blocks}`;
   return material;
 }

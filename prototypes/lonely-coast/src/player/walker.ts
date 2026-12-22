@@ -124,8 +124,9 @@ export function stepWalker(world: World, start: Walker, move: Move, frame: numbe
 }
 
 /** Stand on the bay shore looking along the bridge to its far end. */
-export function spawn(world: World): Walker & { yaw: number } {
-  const g = world.giant(0)!;
+export function spawn(world: World, cell = 0): Walker & { yaw: number } {
+  const g = world.giant(cell);
+  if (!g) throw new Error(`No giant in cell ${cell}`);
   const x = g.x0 + 0.3 * (g.x1 - g.x0);
   const z = world.shore(x) - 60;
   const y = world.height(x, z);

@@ -41,7 +41,9 @@ export function createTerrain(seed: number): Terrain {
     if (inland <= 0) return -CONFIG.seaDepth * smooth(0, 150, -inland);
     const width = ridgeWidth(x);
     const bumps = 10 * noise2(seed, 4, x / 500, z / 500) + 2 * noise2(seed, 5, x / 90, z / 90);
-    let h = Math.max(2.5, 4 + 22 * smooth(0, width, inland) + bumps * smooth(20, 150, inland));
+    const rolling = 4 + 22 * smooth(0, width, inland) + bumps * smooth(20, 150, inland);
+    // Soft floor at 2.5 m: hollows stay rounded and dry instead of turning into flat plates.
+    let h = 2.5 + 2 * Math.log(1 + Math.exp((rolling - 2.5) / 2));
     const g = at(x);
     if (g) {
       const r = Math.min(Math.hypot(x - g.x0, z - g.z), Math.hypot(x - g.x1, z - g.z));

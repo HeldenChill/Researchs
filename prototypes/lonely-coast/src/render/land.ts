@@ -46,6 +46,15 @@ export interface LandGrid {
 
 /** One column of coast. x is local to x0; z and y are world values. */
 export function landGrid(world: World, x0: number, size: number, step: number): LandGrid {
+  const work = landGridSteps(world, x0, size, step);
+  for (;;) {
+    const next = work.next();
+    if (next.done) return next.value;
+  }
+}
+
+/** The same work in small pieces, so a frame can stop part way. */
+function* landGridSteps(world: World, x0: number, size: number, step: number): Generator<void, LandGrid> {
   const inland = rowDistances(step);
   const rows = inland.length;
   const cols = Math.round(size / step) + 1;
@@ -72,6 +81,7 @@ export function landGrid(world: World, x0: number, size: number, step: number): 
       paint(world, x, y, z, (2 * e) / length, colour);
       colors.set([colour.r, colour.g, colour.b], i);
     }
+    yield;
   }
 
   const indices: number[] = [];
@@ -117,8 +127,9 @@ export function createLand(world: World, root: THREE.Group) {
   const columns = new Map<number, { mesh: THREE.Mesh; step: number }>();
   const reach = Math.ceil(CONFIG.view.distance / COLUMN);
 
-  const build = (c: number, step: number) => {
-    const grid = landGrid(world, c * COLUMN, COLUMN, step);
+  let job: { c: number; step: number; work: Generator<void, LandGrid> } | null = null;
+
+  const place = (c: number, step: number, grid: LandGrid) => {
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute('position', new THREE.BufferAttribute(grid.positions, 3));
     geometry.setAttribute('normal', new THREE.BufferAttribute(grid.normals, 3));
@@ -140,21 +151,35 @@ export function createLand(world: World, root: THREE.Group) {
     columns.delete(c);
   };
 
+  /** Nearest column whose detail is missing or too coarse. */
+  const nextJob = (x: number): typeof job => {
+    const here = Math.floor(x / COLUMN);
+    for (let k = 0; k <= reach * 2; k++) {
+      const c = here + (k % 2 ? (k + 1) / 2 : -k / 2);
+      const away = Math.abs(x - clamp(x, c * COLUMN, (c + 1) * COLUMN));
+      const have = columns.get(c)?.step;
+      const want = detail(away);
+      // Finer than needed is kept until 250 m past the limit, so pacing on a border does not rebuild.
+      if (have !== undefined && (have === want || (have < want && detail(Math.max(0, away - 250)) <= have))) continue;
+      return { c, step: want, work: landGridSteps(world, c * COLUMN, COLUMN, want) };
+    }
+    return null;
+  };
+
   return {
-    /** Build up to `budget` missing columns, nearest first. */
+    /** Work on missing columns, nearest first, for about `budget` milliseconds. */
     update(x: number, budget: number): void {
       const here = Math.floor(x / COLUMN);
       for (const c of [...columns.keys()]) if (Math.abs(c - here) > reach + 1) remove(c);
-      for (let k = 0; k <= reach * 2 && budget > 0; k++) {
-        const c = here + (k % 2 ? (k + 1) / 2 : -k / 2);
-        const nearest = clamp(x, c * COLUMN, (c + 1) * COLUMN);
-        const want = detail(Math.abs(x - nearest));
-        const have = columns.get(c)?.step;
-        // Keep finer detail until well clear, so pacing on a border does not rebuild.
-        if (have !== undefined && have <= want && detail(Math.max(0, Math.abs(x - nearest) - 250)) <= have) continue;
-        if (have === want) continue;
-        build(c, want);
-        budget--;
+      if (job && Math.abs(job.c - here) > reach + 1) job = null;
+      const end = performance.now() + budget;
+      while (performance.now() < end) {
+        job ??= nextJob(x);
+        if (!job) return;
+        const next = job.work.next();
+        if (!next.done) continue;
+        place(job.c, job.step, next.value);
+        job = null;
       }
     },
   };
