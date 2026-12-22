@@ -24,7 +24,8 @@ const ROCK = new THREE.Color('#cfc3a6');
 const ROCK_DARK = new THREE.Color('#948b78');
 const SAND = new THREE.Color('#e6dab5');
 
-function paint(world: World, x: number, y: number, z: number, up: number, out: THREE.Color): void {
+/** Ground colour, shared with grass so blades melt into the meadow. */
+export function paint(world: World, x: number, y: number, z: number, up: number, out: THREE.Color): void {
   const patch = noise2(world.seed, 20, x / 60, z / 60) * 0.6 + noise2(world.seed, 21, x / 17, z / 17) * 0.4;
   out.copy(GRASS).lerp(patch > 0 ? GRASS_DRY : GRASS_DARK, Math.abs(patch) * 0.8);
   const layers = noise2(world.seed, 22, x / 40, y / 7) * 0.5 + 0.5;

@@ -4,6 +4,7 @@ import { createInput } from './player/input.ts';
 import { spawn, stepWalker, type Walker } from './player/walker.ts';
 import { createBridges } from './render/bridges.ts';
 import { createLand } from './render/land.ts';
+import { createPlants } from './render/plants.ts';
 import { createSea } from './render/sea.ts';
 import { createStage } from './render/stage.ts';
 import { createWorld } from './world/world.ts';
@@ -29,8 +30,10 @@ if (options.x !== undefined || options.z !== undefined) {
 
 const land = createLand(world, stage.root);
 const bridges = createBridges(world, stage.root);
+const plants = createPlants(world, stage.root);
 const sea = createSea(world, stage.scene);
 land.update(walker.x, Infinity);
+plants.update(walker, 0, Infinity);
 
 if (import.meta.env.DEV) {
   Object.assign(window, { lonely: { input, world, get walker() { return walker; }, set walker(w: Walker) { walker = w; } } });
@@ -46,6 +49,7 @@ stage.renderer.setAnimationLoop((now) => {
   stage.camera.rotation.set(input.pitch, input.yaw, 0);
   land.update(walker.x, 1);
   bridges.update(walker.x);
+  plants.update(walker, now / 1000, 2);
   sea.update(stage.camera.position, stage.origin.x, now / 1000);
   stage.renderer.render(stage.scene, stage.camera);
 });

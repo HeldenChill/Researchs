@@ -5,6 +5,7 @@ import { createWorld } from '../src/world/world.ts';
 
 const samples: Bridge[] = [];
 for (let s = 1; s <= 15; s++) samples.push(createWorld(s).bridge(0)!);
+const built = new Map(samples.map((b) => [b, bridgeGeometry(b)]));
 
 test('some samples are broken', () => {
   expect(samples.some((b) => b.spans.some((s) => !s.present))).toBe(true);
@@ -12,20 +13,22 @@ test('some samples are broken', () => {
 
 test('nothing is drawn where a span is missing', () => {
   for (const b of samples) {
-    const p = bridgeGeometry(b).getAttribute('position').array;
+    let drawnInGap = 0;
+    const p = built.get(b)!.getAttribute('position').array;
     for (let t = 0; t < p.length; t += 9) {
       const x = (p[t]! + p[t + 3]! + p[t + 6]!) / 3 + b.giant.x0;
       const y = (p[t + 1]! + p[t + 4]! + p[t + 7]!) / 3;
       if (y < b.giant.deckY - 5.9) continue;
       const span = b.spans.find((s) => x > s.xa && x < s.xb);
-      expect(span?.present ?? true).toBe(true);
+      if (span && !span.present) drawnInGap++;
     }
+    expect(drawnInGap).toBe(0);
   }
 });
 
 test('mesh stays within the bridge and has no NaN', () => {
   for (const b of samples) {
-    const g = bridgeGeometry(b);
+    const g = built.get(b)!;
     expect(g.getAttribute('position').array.every(Number.isFinite)).toBe(true);
     expect(g.getAttribute('normal').array.every(Number.isFinite)).toBe(true);
     g.computeBoundingBox();
@@ -39,7 +42,7 @@ test('mesh stays within the bridge and has no NaN', () => {
 
 test('deck surface faces up at walking height', () => {
   const b = samples[0]!;
-  const g = bridgeGeometry(b);
+  const g = built.get(b)!;
   const p = g.getAttribute('position').array;
   const n = g.getAttribute('normal').array;
   let up = 0;
