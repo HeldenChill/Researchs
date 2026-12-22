@@ -1,6 +1,6 @@
 # Lonely Coast: what is wrong with light and shaders
 
-**Date:** 2026-12-23. **Status:** all five steps applied the same day, sun on the land side; see [Result](#result). The findings below describe the version before the fix. The rendering code is in `prototypes/lonely-coast/src/render/`.
+**Date:** 2026-12-23. **Status:** all five steps applied the same day, sun on the land side; see [Result](#result). Owner's verdict: "not so good", kept as is until deeper research. The findings below describe the version before the fix. The rendering code is in `prototypes/lonely-coast/src/render/`.
 
 ![Four live tests](lighting-tests.jpg)
 

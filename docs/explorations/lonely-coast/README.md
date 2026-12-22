@@ -6,6 +6,8 @@ Exploration of a reasonable, beautiful procedural world: an endless coast where 
 
 ![Start view, seed 1](spawn-seed-1.jpg)
 
+**Status, 2026-12-23:** paused as is. The owner finds the look "not so good" after the lighting rework and wants deep visual research later. [Session handoff](../../../memory/2026-12-23-lonely-coast-session.md).
+
 ## Run
 
 ```powershell

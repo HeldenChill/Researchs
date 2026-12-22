@@ -1,6 +1,6 @@
 # Lonely Coast: giants-first procedural world
 
-**Status:** approved by owner 2026-12-22. Nothing built.
+**Status:** approved by owner 2026-12-22. Version 1 built 2026-12-23; look not accepted yet, research to follow.
 **Tags:** [Owner] = the owner said or approved it. [Call] = Claude's choice, open to correction.
 
 ## Intent
