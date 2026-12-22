@@ -28,6 +28,7 @@ Follow the [CPU budget](memory/2026-12-20-forest-bloom-dead-paths-pass-1-opus-ha
 ---
 
 ## Project-Internal Memory (`memory/`)
+- [Lonely Coast · Procedural world with giant bridges](memory/2026-12-23-lonely-coast-session.md) — First-person endless coast, giants-first generation. Version 1 playable on branch `feat/lonely-coast`, not merged. Waiting on owner's ten-minute walk: lonely and small? [Hub](docs/explorations/lonely-coast/README.md).
 - [Forest_Bloom · Resume Keypop visuals and scoring](memory/2026-12-22-forest-bloom-keypop-session.md) — Owner liked the offline [Gameplay demo](docs/explorations/forest-bloom-word-game/keycap-grid.html#gameplay). Try Five switches and styles 1, 3, 6, 8. Demo values only. Uncommitted. Playbook v3.45.
 - [Forest_Bloom keyboard study](memory/2026-12-21-forest-bloom-keycap-art-direction-session.md) — Earlier 3D study and mechanical keyboard direction. The December 22 Keypop handoff supersedes its grid and next steps. Playbook v3.39.
 - [Game Product research: genre cards, deck home, Genre Poker](memory/2026-12-21-game-product-research-session.md) — Resume here. Genre Poker playable on branch `feat/genre-poker` (`55f6bf1`, not merged): Balatro-style juice, pixel score digits, link band explains hands, chip badge on cards, hand base chips, targets 600/1200/2000. Owner: "OK, still needs improving". Tests 25/25, game smoke 21/21, smoke 64/64. Playbook v3.44.

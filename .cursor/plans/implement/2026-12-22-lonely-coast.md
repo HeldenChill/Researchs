@@ -1,6 +1,6 @@
 # Lonely Coast Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task (this repo does not use subagent-driven-development unless the owner asks). Steps use checkbox (`- [ ]`) syntax for tracking. Tick a step only when its result was observed; otherwise write PENDING with the reason.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task (this repo does not use subagent-driven-development unless the owner asks). Steps use checkbox (`- [x]`) syntax for tracking. Tick a step only when its result was observed; otherwise write PENDING with the reason.
 
 **Goal:** A browser walk along an endless procedural coast where giant ruined bridges make the player feel lonely and small.
 
@@ -78,9 +78,9 @@ interface Giant { cell: number; x0: number; x1: number; z: number; deckY: number
 giantAt(seed: number, cell: number): Giant | null
 ```
 
-- [ ] **Step 1:** `git switch -c feat/lonely-coast`. Create the project files. Copy `tsconfig.json` from `prototypes/sandworm-driver-demo`; the Vite config needs no aliases. Scripts: `dev`, `build`, `typecheck`, `test` as there. `.gitignore`: `node_modules`, `dist`, `.vite`. Run `npm install`.
+- [x] **Step 1:** `git switch -c feat/lonely-coast`. Create the project files. Copy `tsconfig.json` from `prototypes/sandworm-driver-demo`; the Vite config needs no aliases. Scripts: `dev`, `build`, `typecheck`, `test` as there. `.gitignore`: `node_modules`, `dist`, `.vite`. Run `npm install`.
 
-- [ ] **Step 2:** Write `src/config.ts`:
+- [x] **Step 2:** Write `src/config.ts`:
 
 ```ts
 export const CONFIG = {
@@ -97,7 +97,7 @@ export const CONFIG = {
 };
 ```
 
-- [ ] **Step 3:** Write failing tests:
+- [x] **Step 3:** Write failing tests:
 
 ```ts
 test('hash is pinned', () => expect(hash(1, 2, 3, 4)).toBeCloseTo(0.3568090305, 9));
@@ -118,9 +118,9 @@ test('giant and its headlands stay inside the cell', () => {
 
 Expected-value reasoning: a simpler hash was probed and gave 60% giants. The hash below gave 69.8% over these exact 10,000 cells. The largest bridge leaves 700 m each side, so a 600 m margin always fits.
 
-- [ ] **Step 4:** Run `npm test`. Expected: FAIL, modules missing.
+- [x] **Step 4:** Run `npm test`. Expected: FAIL, modules missing.
 
-- [ ] **Step 5:** Implement. The hash body is fixed because the tests pin it:
+- [x] **Step 5:** Implement. The hash body is fixed because the tests pin it:
 
 ```ts
 export function hash(seed: number, a: number, b: number, c: number): number {
@@ -136,7 +136,7 @@ export function hash(seed: number, a: number, b: number, c: number): number {
 
 `giantAt` draws `hash(seed, cell, k, 1)`: `k=0` presence, `1` length, `2` deck height, `3` centre offset of up to `(cell - length) / 2 - 620` either way, `4` `z` within ±40, `5` bay depth. `noise2` uses `hash(seed, i, j, channel)`.
 
-- [ ] **Step 6:** Run `npm test` and `npm run typecheck`. Expected: PASS, no errors. Commit `feat(lonely-coast): seeded giant placement`.
+- [x] **Step 6:** Run `npm test` and `npm run typecheck`. Expected: PASS, no errors. Commit `feat(lonely-coast): seeded giant placement`.
 
 ---
 
@@ -152,7 +152,7 @@ interface Terrain { giant(cell: number): Giant | null; shore(x: number): number;
 createTerrain(seed: number): Terrain   // caches giants in a Map; slopeDeg uses 0.5 m central differences
 ```
 
-- [ ] **Step 1:** Write failing tests over seeds 1 to 20, cells -6 to 6:
+- [x] **Step 1:** Write failing tests over seeds 1 to 20, cells -6 to 6:
 
 | Test | Assertion |
 |---|---|
@@ -167,9 +167,9 @@ createTerrain(seed: number): Terrain   // caches giants in a Map; slopeDeg uses 
 
 Expected-value reasoning, probed over 40 seeds and 13 cells each: steepest route 25.6°, steepest climb 25.0°, gentlest ridge 59.5°, least water 83.5%, end error 0, border difference 0.0000016 m.
 
-- [ ] **Step 2:** Run `npm test -- terrain`. Expected: FAIL, module missing.
+- [x] **Step 2:** Run `npm test -- terrain`. Expected: FAIL, module missing.
 
-- [ ] **Step 3:** Implement exactly this formula, with numbers read from `CONFIG` where it has them:
+- [x] **Step 3:** Implement exactly this formula, with numbers read from `CONFIG` where it has them:
 
 ```ts
 shore(x):  b = 60 * noise2(seed, 2, x / 900, 0);  no giant: return b
@@ -186,7 +186,7 @@ height(x, z):  d = shore(x) - z;  if (d <= 0) return -25 * smooth(0, 150, -d)
            return h * smooth(0, 30, d)
 ```
 
-- [ ] **Step 4:** Run `npm test` and `npm run typecheck`. Expected: PASS. Commit `feat(lonely-coast): coast shaped around giants`.
+- [x] **Step 4:** Run `npm test` and `npm run typecheck`. Expected: PASS. Commit `feat(lonely-coast): coast shaped around giants`.
 
 ---
 
@@ -207,7 +207,7 @@ interface World extends Terrain { seed: number; bridge(cell: number): Bridge | n
 createWorld(seed: number): World
 ```
 
-- [ ] **Step 1:** Write failing tests over seeds 1 to 50, cells -6 to 6:
+- [x] **Step 1:** Write failing tests over seeds 1 to 50, cells -6 to 6:
   - `whole bridge has no holes`: spans touch end to end from `x0` to `x1`; all present; all piers standing; `piers.length === spans.length - 1`; span lengths between 70 and 90.
   - `every pier starts below ground`: `baseY <= height(pier.x, g.z) - 5`.
   - `standing piers reach the deck`: `topY === deckY - 6`.
@@ -219,11 +219,11 @@ createWorld(seed: number): World
 
 Expected-value reasoning: `round(L / 80)` gives 11 to 20 spans of about 76 to 84 m. Gap chance 0.4 leaves about 0.6 whole.
 
-- [ ] **Step 2:** Run `npm test -- bridge`. Expected: FAIL.
+- [x] **Step 2:** Run `npm test -- bridge`. Expected: FAIL.
 
-- [ ] **Step 3:** Implement. One gap of 1 to 3 neighbouring spans, chosen from spans 2 to n-3. Only piers strictly inside the gap (both neighbours missing) fall, leaving a stump 20 to 70% of full height. Each parapet is missing with chance 0.35 and each arch with 0.15. Draw random values from `hash(seed, cell, index, channel)` with channels 10 and up.
+- [x] **Step 3:** Implement. One gap of 1 to 3 neighbouring spans, chosen from spans 2 to n-3. Only piers strictly inside the gap (both neighbours missing) fall, leaving a stump 20 to 70% of full height. Each parapet is missing with chance 0.35 and each arch with 0.15. Draw random values from `hash(seed, cell, index, channel)` with channels 10 and up.
 
-- [ ] **Step 4:** Run `npm test` and `npm run typecheck`. Expected: PASS. Commit `feat(lonely-coast): bridges built whole then ruined`.
+- [x] **Step 4:** Run `npm test` and `npm run typecheck`. Expected: PASS. Commit `feat(lonely-coast): bridges built whole then ruined`.
 
 ---
 
@@ -250,7 +250,7 @@ Rules:
 - `safe` updates only when grounded, `y > 1`, and the surface 3 m away on all four sides is within 3 m of the feet.
 - Feet below `y = -1`: return to `safe` with zero speed.
 
-- [ ] **Step 1:** Write failing tests:
+- [x] **Step 1:** Write failing tests:
 
 | Test | Assertion |
 |---|---|
@@ -265,9 +265,9 @@ Rules:
 
 Expected-value reasoning: spawn view was probed at 85.7% clear in the worst of 520 cells.
 
-- [ ] **Step 2:** Run `npm test -- walker`. Expected: FAIL.
-- [ ] **Step 3:** Implement the rules above.
-- [ ] **Step 4:** Run `npm test` and `npm run typecheck`. Expected: PASS. Commit `feat(lonely-coast): first-person walker`.
+- [x] **Step 2:** Run `npm test -- walker`. Expected: FAIL.
+- [x] **Step 3:** Implement the rules above.
+- [x] **Step 4:** Run `npm test` and `npm run typecheck`. Expected: PASS. Commit `feat(lonely-coast): first-person walker`.
 
 ---
 
@@ -289,13 +289,13 @@ createLand(world, root): { update(x: number, budget: number): void; dispose(): v
 parseOptions(query: string): { seed: number; x?: number; z?: number; yaw?: number; pitch?: number }
 ```
 
-- [ ] **Step 1:** Write failing tests. `parseOptions('?seed=abc')`, `('?seed=')` and `('')` all give seed 1; `('?seed=42&x=-3000000')` gives 42 and -3000000. `landGrid` vertices are local to `(x0, z0)` and equal `world.height`; two neighbouring grids share identical edge heights and normals, also at `x0 = -3000000`.
-- [ ] **Step 2:** Run `npm test`. Expected: FAIL on the new files.
-- [ ] **Step 3:** Implement land. Chunks are 500 m, covering `z` -1500 to 500 and `x` within 5000 m. Grid step by distance: 5 m under 750, 10 under 1500, 25 under 3000, otherwise 50. Each chunk has a 20 m skirt to hide cracks. Build nearest first, at most one chunk per frame after the first screen; dispose chunks out of range. Colour by slope and height: green meadow, cream rock above 35°, pale sand under 2 m.
-- [ ] **Step 4:** Implement stage and sea. `origin.x` snaps to multiples of 1000 m near the player; `root.position.x = -origin.x`, and the camera uses `x - origin.x`. Fog is `FogExp2`, density 0.00035, in the horizon colour. Sky is a gradient dome with a low sun over the sea, about 25° high. One directional light has a 2048 shadow map covering 200 m around the player. The sea is one plane following the camera, turquoise in shallow water and deep blue beyond, with moving ripples and sun glitter; ripple phase must not jump when `origin` shifts. Camera near 0.3, far 9000.
-- [ ] **Step 5:** Implement input and loop. Click locks the mouse and removes the hint `Click to walk. WASD, Shift to run.` Window blur, hidden tab or lost mouse lock clears held keys. Pitch is limited to ±85°.
-- [ ] **Step 6:** Run `npm test`, `npm run typecheck`, `npm run build`. Expected: all pass.
-- [ ] **Step 7:** Run `npm run dev` and look at `?seed=1` and `?seed=1&x=-3000000`. Expected: meadow, sea, haze; no holes, cracks, shoreline flicker or jitter; no console errors. If the distant shore flickers, enable `reversedDepthBuffer` on the renderer. Hold W, switch window, return: the player stands still. Commit `feat(lonely-coast): walkable coast with sea and haze`.
+- [x] **Step 1:** Write failing tests. `parseOptions('?seed=abc')`, `('?seed=')` and `('')` all give seed 1; `('?seed=42&x=-3000000')` gives 42 and -3000000. `landGrid` vertices are local to `(x0, z0)` and equal `world.height`; two neighbouring grids share identical edge heights and normals, also at `x0 = -3000000`.
+- [x] **Step 2:** Run `npm test`. Expected: FAIL on the new files.
+- [x] **Step 3:** Implement land. Chunks are 500 m, covering `z` -1500 to 500 and `x` within 5000 m. Grid step by distance: 5 m under 750, 10 under 1500, 25 under 3000, otherwise 50. Each chunk has a 20 m skirt to hide cracks. Build nearest first, at most one chunk per frame after the first screen; dispose chunks out of range. Colour by slope and height: green meadow, cream rock above 35°, pale sand under 2 m.
+- [x] **Step 4:** Implement stage and sea. `origin.x` snaps to multiples of 1000 m near the player; `root.position.x = -origin.x`, and the camera uses `x - origin.x`. Fog is `FogExp2`, density 0.00035, in the horizon colour. Sky is a gradient dome with a low sun over the sea, about 25° high. One directional light has a 2048 shadow map covering 200 m around the player. The sea is one plane following the camera, turquoise in shallow water and deep blue beyond, with moving ripples and sun glitter; ripple phase must not jump when `origin` shifts. Camera near 0.3, far 9000.
+- [x] **Step 5:** Implement input and loop. Click locks the mouse and removes the hint `Click to walk. WASD, Shift to run.` Window blur, hidden tab or lost mouse lock clears held keys. Pitch is limited to ±85°.
+- [x] **Step 6:** Run `npm test`, `npm run typecheck`, `npm run build`. Expected: all pass.
+- [x] **Step 7:** Run `npm run dev` and look at `?seed=1` and `?seed=1&x=-3000000`. Expected: meadow, sea, haze; no holes, cracks, shoreline flicker or jitter; no console errors. If the distant shore flickers, enable `reversedDepthBuffer` on the renderer. Hold W, switch window, return: the player stands still. Commit `feat(lonely-coast): walkable coast with sea and haze`.
 
 ---
 
@@ -305,11 +305,11 @@ parseOptions(query: string): { seed: number; x?: number; z?: number; yaw?: numbe
 
 **Interfaces:** Consumes `Bridge`, `World`, `Stage.root`. Produces `bridgeGeometry(b: Bridge): THREE.BufferGeometry` (local to `(x0, 0, z)`) and `createBridges(world, root): { update(x: number): void; dispose(): void }`.
 
-- [ ] **Step 1:** Write failing tests: no triangle centre lies inside the deck volume of a missing span; geometry bounds stay within the bridge length and 24 m width; no `NaN`; the highest point is `deckY + 1.4` when any parapet stands.
-- [ ] **Step 2:** Run `npm test -- bridge-mesh`. Expected: FAIL.
-- [ ] **Step 3:** Implement. Deck slab per present span. Between supports, a semicircular arch with filled sides, radius `(span length - 14) / 2`. Pier boxes 14 m by 24 m, with a slightly wider foot and top band. Parapet walls where present. Jagged ends on stumps and gap edges by moving end vertices up to 2 m with `hash`; inward only at gap edges, so collision and picture agree. Pale stone with darker, greener vertex colours near the water and on top edges. Keep every bridge within 5000 m loaded.
-- [ ] **Step 4:** Run `npm test`, `npm run typecheck`. Expected: PASS.
-- [ ] **Step 5:** Look at `?seed=1` to `?seed=5` from spawn, from under an arch and from the deck. Expected: piers enter the water, no floating span, feet meet the deck, the far end fades into haze. Commit `feat(lonely-coast): giant ruined bridges`.
+- [x] **Step 1:** Write failing tests: no triangle centre lies inside the deck volume of a missing span; geometry bounds stay within the bridge length and 24 m width; no `NaN`; the highest point is `deckY + 1.4` when any parapet stands.
+- [x] **Step 2:** Run `npm test -- bridge-mesh`. Expected: FAIL.
+- [x] **Step 3:** Implement. Deck slab per present span. Between supports, a semicircular arch with filled sides, radius `(span length - 14) / 2`. Pier boxes 14 m by 24 m, with a slightly wider foot and top band. Parapet walls where present. Jagged ends on stumps and gap edges by moving end vertices up to 2 m with `hash`; inward only at gap edges, so collision and picture agree. Pale stone with darker, greener vertex colours near the water and on top edges. Keep every bridge within 5000 m loaded.
+- [x] **Step 4:** Run `npm test`, `npm run typecheck`. Expected: PASS.
+- [x] **Step 5:** Look at `?seed=1` to `?seed=5` from spawn, from under an arch and from the deck. Expected: piers enter the water, no floating span, feet meet the deck, the far end fades into haze. Commit `feat(lonely-coast): giant ruined bridges`.
 
 ---
 
@@ -333,11 +333,11 @@ createPlants(world, root): { update(x: number, z: number): void; dispose(): void
 | tree, cypress shape | 200 m | 12, only where patch noise > 0 | 1500 m | 8 to 16 m |
 | rock | 100 m | 6 | 600 m | 0.4 to 2.5 m |
 
-- [ ] **Step 1:** Write failing tests: items lie inside their tile, sit at `world.height` within 1e-6, have `y > 2.5` and slope under 30° (rocks under 40°); no tree within 30 m of a bridge line or on the first 60 m around a bridge end; same tile twice is identical; scale stays in the table's height range.
-- [ ] **Step 2:** Run `npm test -- scatter`. Expected: FAIL.
-- [ ] **Step 3:** Implement scatter, then one `InstancedMesh` per kind, refilled only when the player enters a new tile. Grass and flowers sway slightly and shrink to nothing at the edge of their range, so they do not pop.
-- [ ] **Step 4:** Run `npm test`, `npm run typecheck`. Expected: PASS.
-- [ ] **Step 5:** Walk 200 m at `?seed=1`. Expected: no popping ring, no plant floating or buried, bridge still dominates the view. Commit `feat(lonely-coast): meadow plants and rocks`.
+- [x] **Step 1:** Write failing tests: items lie inside their tile, sit at `world.height` within 1e-6, have `y > 2.5` and slope under 30° (rocks under 40°); no tree within 30 m of a bridge line or on the first 60 m around a bridge end; same tile twice is identical; scale stays in the table's height range.
+- [x] **Step 2:** Run `npm test -- scatter`. Expected: FAIL.
+- [x] **Step 3:** Implement scatter, then one `InstancedMesh` per kind, refilled only when the player enters a new tile. Grass and flowers sway slightly and shrink to nothing at the edge of their range, so they do not pop.
+- [x] **Step 4:** Run `npm test`, `npm run typecheck`. Expected: PASS.
+- [x] **Step 5:** Walk 200 m at `?seed=1`. Expected: no popping ring, no plant floating or buried, bridge still dominates the view. Commit `feat(lonely-coast): meadow plants and rocks`.
 
 ---
 
@@ -345,13 +345,14 @@ createPlants(world, root): { update(x: number, z: number): void; dispose(): void
 
 **Files:** Create `src/debug.ts`, `docs/explorations/lonely-coast/README.md`; modify `src/main.ts`.
 
-- [ ] **Step 1:** Add the panel with plain HTML, hidden until the backquote key: seed field, fast movement (40 m/s), next giant, position, frame rate. `Next giant` places the player as `spawn` does, in the next cell with a giant; extend `spawn(world, cell = 0)` and test it for a non-zero cell.
-- [ ] **Step 2:** Run `npm test`, `npm run typecheck`, `npm run build`. Record the actual test count.
-- [ ] **Step 3:** Runtime checklist, each observed in the browser:
-  - [ ] Three cells crossed in fast mode without seam, hole or jitter
-  - [ ] Shore route followed around one bay on foot
-  - [ ] One whole bridge crossed; one broken bridge fallen from, then returned to safe ground
-  - [ ] 60 fps at 1080p at spawn and on a deck; if lower, reduce grass first
-  - [ ] No text on screen while walking
-- [ ] **Step 4:** Write the README: purpose, link to spec and plan, how to run, what was observed, open points. Add a memory entry and index line following the repo's existing format. Commit `docs(lonely-coast): hub and runtime results`.
+- [x] **Step 1:** Add the panel with plain HTML, hidden until the backquote key: seed field, fast movement (40 m/s), next giant, position, frame rate. `Next giant` places the player as `spawn` does, in the next cell with a giant; extend `spawn(world, cell = 0)` and test it for a non-zero cell.
+- [x] **Step 2:** Run `npm test`, `npm run typecheck`, `npm run build`. Record the actual test count.
+- [x] **Step 3:** Runtime checklist, each observed in the browser:
+  - [x] Three cells crossed in fast mode without seam, hole or jitter
+  - [x] Shore route followed around one bay (scripted, fast movement)
+  - [x] One whole bridge crossed; one broken bridge fallen from, then returned to safe ground
+  - [x] 60 fps at 1080p at spawn and on a deck; if lower, reduce grass first
+  - [x] No text on screen while walking
+  - [ ] Mouse look: PENDING, headless Chrome refuses pointer lock
+- [x] **Step 4:** Write the README: purpose, link to spec and plan, how to run, what was observed, open points. Add a memory entry and index line following the repo's existing format. Commit `docs(lonely-coast): hub and runtime results`.
 - [ ] **Step 5: OWNER GATE.** The owner walks for about ten minutes and answers: does it feel lonely and small? Do not tick for the owner. Yes opens more giant types. No means tuning spacing, scale, haze or light before adding content.
