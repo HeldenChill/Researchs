@@ -2,7 +2,7 @@
 
 Exploration of a reasonable, beautiful procedural world: an endless coast where giant ruined bridges should make the player feel lonely and small.
 
-[Design](../../../.cursor/plans/design/2026-12-22-lonely-coast.md) · [Plan](../../../.cursor/plans/implement/2026-12-22-lonely-coast.md) · [Code](../../../prototypes/lonely-coast/)
+[Design](../../../.cursor/plans/design/2026-12-22-lonely-coast.md) · [Plan](../../../.cursor/plans/implement/2026-12-22-lonely-coast.md) · [Light and shaders](lighting-research.md) · [Code](../../../prototypes/lonely-coast/)
 
 ![Start view, seed 1](spawn-seed-1.jpg)
 
@@ -24,8 +24,8 @@ Giants first: place the bridge, shape land around it, build it whole, break it, 
 
 | Check | Result |
 |---|---|
-| Automated tests | 54 of 54 pass |
-| Frame rate, 1080p, RTX 3070 | 181 fps at the start and on a deck; 174 fps with fast movement, slowest frame 22 ms |
+| Automated tests | 60 of 60 pass |
+| Frame rate, 1080p, RTX 3070 | After the lighting fix: 180 fps at the start, 181 on a deck, 177 with fast movement over 800 m, slowest frame 19 ms |
 | Walk | Script followed the shore through most of three cells, crossing the borders at 0, 3000 and 6000 m: always on the ground; screenshots show no seam |
 | Whole bridge, 1521 m | Crossed end to end |
 | Broken bridge | Fell from 112 m to the sea, returned to the deck edge's safe ground |
@@ -45,3 +45,4 @@ Giants first: place the bridge, shape land around it, build it whole, break it, 
 - The player walks through trees and rocks.
 - Up to 2 m of jagged deck edge can be stood on although the stone there is broken away.
 - One giant type. No sound.
+- Contact shading does not reach large spaces such as the underside of an arch.

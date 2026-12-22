@@ -17,12 +17,12 @@ function rowDistances(step: number): number[] {
   return rows;
 }
 
-const GRASS = new THREE.Color('#6f9a3a');
-const GRASS_DRY = new THREE.Color('#a3ab55');
-const GRASS_DARK = new THREE.Color('#47702f');
-const ROCK = new THREE.Color('#cfc3a6');
-const ROCK_DARK = new THREE.Color('#948b78');
-const SAND = new THREE.Color('#e6dab5');
+const GRASS = new THREE.Color('#4c6829');
+const GRASS_DRY = new THREE.Color('#6b7033');
+const GRASS_DARK = new THREE.Color('#385223');
+const ROCK = new THREE.Color('#a89b80');
+const ROCK_DARK = new THREE.Color('#7d7464');
+const SAND = new THREE.Color('#c9b98f');
 
 /** Ground colour, shared with grass so blades melt into the meadow. */
 export function paint(world: World, x: number, y: number, z: number, up: number, out: THREE.Color): void {
@@ -137,7 +137,7 @@ export function createLand(world: World, root: THREE.Group) {
     geometry.setIndex(new THREE.BufferAttribute(grid.indices, 1));
     const mesh = new THREE.Mesh(geometry, material);
     mesh.position.x = c * COLUMN;
-    mesh.receiveShadow = true;
+    mesh.castShadow = mesh.receiveShadow = true;
     remove(c);
     root.add(mesh);
     columns.set(c, { mesh, step });

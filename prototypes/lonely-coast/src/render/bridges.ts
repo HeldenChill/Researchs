@@ -7,10 +7,10 @@ import { addGrain } from './grain.ts';
 
 type Point = [number, number, number];
 
-const STONE = new THREE.Color('#dccfae');
-const STONE_OLD = new THREE.Color('#a59a80');
-const DAMP = new THREE.Color('#5d6a4c');
-const IVY = new THREE.Color('#4c7434');
+const STONE = new THREE.Color('#bdab88');
+const STONE_OLD = new THREE.Color('#8b7f68');
+const DAMP = new THREE.Color('#4b5540');
+const IVY = new THREE.Color('#43612d');
 const { width, thickness, pierLength, parapetHeight, parapetThick } = CONFIG.bridge;
 const HALF = width / 2;
 const CROWN = 2;

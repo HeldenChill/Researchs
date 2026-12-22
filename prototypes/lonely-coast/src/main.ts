@@ -46,7 +46,7 @@ const debug = createDebug(options.seed, () => {
 });
 
 if (import.meta.env.DEV) {
-  Object.assign(window, { lonely: { input, world, get walker() { return walker; }, set walker(w: Walker) { walker = w; } } });
+  Object.assign(window, { lonely: { input, world, stage, get walker() { return walker; }, set walker(w: Walker) { walker = w; } } });
 }
 
 let last = performance.now();
@@ -62,5 +62,5 @@ stage.renderer.setAnimationLoop((now) => {
   bridges.update(walker.x);
   plants.update(walker, now / 1000, 2);
   sea.update(stage.camera.position, stage.origin.x, now / 1000);
-  stage.renderer.render(stage.scene, stage.camera);
+  stage.draw();
 });

@@ -1,7 +1,6 @@
 import * as THREE from 'three';
-import { CONFIG } from '../config.ts';
 import type { World } from '../world/world.ts';
-import { HAZE, SUN, raw } from './stage.ts';
+import { swap } from './air.ts';
 
 const SAMPLES = 2048;
 const SPACING = 5.5;
@@ -24,63 +23,78 @@ export function createSea(world: World, scene: THREE.Scene) {
   // Shore position along x, read by the shader to colour shallows and foam.
   const shoreData = new Float32Array(SAMPLES);
   const shore = new THREE.DataTexture(shoreData, SAMPLES, 1, THREE.RedFormat, THREE.FloatType);
-  const uniforms = {
-    shore: { value: shore },
-    from: { value: 0 },
-    eye: { value: new THREE.Vector3() },
-    time: { value: 0 },
-    haze: { value: raw(HAZE) },
-    sun: { value: SUN },
-  };
-  const material = new THREE.ShaderMaterial({
-    uniforms,
-    vertexShader: `
-      varying vec3 at;
-      void main() {
-        vec4 w = modelMatrix * vec4(position, 1.0);
-        at = w.xyz;
-        gl_Position = projectionMatrix * viewMatrix * w;
-      }`,
-    fragmentShader: `
-      precision highp sampler2D;
-      varying vec3 at;
-      uniform sampler2D shore;
+  const uniforms = { shore: { value: shore }, from: { value: 0 }, time: { value: 0 } };
+  // Starts from a built-in material, so sunlight, shadows and haze arrive as they do on land.
+  const material = new THREE.MeshLambertMaterial();
+  material.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, uniforms);
+    shader.vertexShader = swap(shader.vertexShader, '#include <common>', '#include <common>\nvarying vec3 at;');
+    shader.vertexShader = swap(
+      shader.vertexShader, '#include <fog_vertex>', '#include <fog_vertex>\nat = (modelMatrix * vec4(transformed, 1.0)).xyz;',
+    );
+    shader.fragmentShader = swap(
+      shader.fragmentShader,
+      'void main() {',
+      `varying vec3 at;
+      uniform highp sampler2D shore;
       uniform float from, time;
-      uniform vec3 eye, haze, sun;
       float shoreAt(float x) {
         float p = clamp((x - from) / ${glsl(SPACING)}, 0.0, ${glsl(SAMPLES - 1.001)});
         int i = int(p);
         return mix(texelFetch(shore, ivec2(i, 0), 0).r, texelFetch(shore, ivec2(i + 1, 0), 0).r, fract(p));
       }
-      void main() {
-        vec3 toEye = eye - at;
+      vec3 seaLight(float lit) {
+        vec3 toEye = cameraPosition - at;
         float dist = length(toEye);
         vec3 v = toEye / dist;
-        float slopeX = 0.0, slopeZ = 0.0, w;
-        ${WAVES.map(
-          (q) => `w = cos(at.x * ${glsl(q.x)} + at.z * ${glsl(q.z)} + time * ${glsl(q.speed)})
-            * ${glsl(q.size)} / (1.0 + dist * ${glsl(Math.hypot(q.x, q.z) * 0.006)});
-          slopeX += w * ${glsl(q.x / Math.hypot(q.x, q.z))}; slopeZ += w * ${glsl(q.z / Math.hypot(q.x, q.z))};`,
-        ).join('\n')}
+        float slopeX = 0.0, slopeZ = 0.0, lost = 0.0, w, keep;
+        ${WAVES.map((q) => {
+          const k = Math.hypot(q.x, q.z);
+          // Ripples smaller than a pixel become roughness instead of stripes.
+          return `keep = 1.0 / (1.0 + pow(dist * ${glsl(k * 0.0045)}, 2.0));
+          w = cos(at.x * ${glsl(q.x)} + at.z * ${glsl(q.z)} + time * ${glsl(q.speed)}) * ${glsl(q.size)};
+          slopeX += w * keep * ${glsl(q.x / k)}; slopeZ += w * keep * ${glsl(q.z / k)};
+          lost += (1.0 - keep) * ${glsl(q.size * q.size * 0.5)};`;
+        }).join('\n')}
         vec3 n = normalize(vec3(-slopeX, 1.0, -slopeZ));
-        float out_ = at.z - shoreAt(at.x);
-        float wobble = 6.0 * slopeX * 20.0;
-        vec3 c = mix(vec3(0.27, 0.80, 0.78), vec3(0.05, 0.47, 0.66), smoothstep(2.0, 90.0, out_ + wobble));
-        c = mix(c, vec3(0.04, 0.24, 0.50), smoothstep(70.0, 330.0, out_ + wobble));
-        float fresnel = 0.03 + 0.75 * pow(1.0 - max(dot(v, n), 0.0), 5.0);
-        c = mix(c, vec3(0.55, 0.75, 0.93), fresnel);
-        c += 0.10 * (slopeX + slopeZ);
-        float glint = pow(max(dot(reflect(-v, n), sun), 0.0), 220.0);
-        float path = pow(max(dot(reflect(-v, vec3(0, 1, 0)), sun), 0.0), 14.0);
-        c += vec3(1.0, 0.93, 0.76) * (glint * 0.9 + path * 0.22);
-        float lap = 3.5 + 2.0 * sin(time * 0.7 + at.x * 0.0628318) + wobble * 0.35;
-        c = mix(c, vec3(0.95, 0.98, 0.97), 0.75 * (1.0 - smoothstep(lap - 2.0, lap, out_)));
-        float fog = exp(-pow(dist * ${glsl(CONFIG.view.fogDensity)}, 2.0));
-        gl_FragColor = vec4(mix(haze, c, fog), 1.0);
-      }`,
-  });
+        float away = at.z - shoreAt(at.x);
+        float wobble = slopeX * 90.0;
+
+        // Water body: sunlight and skylight scattered back up. Shallows show pale sand.
+        vec3 body = mix(vec3(0.10, 0.42, 0.38), vec3(0.015, 0.16, 0.22), smoothstep(0.0, 80.0, away + wobble));
+        body = mix(body, vec3(0.006, 0.045, 0.10), smoothstep(60.0, 320.0, away + wobble));
+        vec3 sun = sunLights[0].color * lit;
+        vec3 fill = hemisphereLights[0].skyColor;
+        vec3 light = (sun * SUN_DIR.y + fill) * RECIPROCAL_PI;
+        vec3 c = body * light;
+
+        // Mirror of the same sky. Rough far water reflects higher sky, never the exact horizon.
+        float facing = max(dot(v, n), 0.0);
+        float fresnel = 0.02 + 0.98 * pow(1.0 - facing, 5.0) / (1.0 + 12.0 * sqrt(lost + 0.0004));
+        vec3 r = reflect(-v, n);
+        r.y = abs(r.y) + 1.5 * sqrt(lost);
+        c = mix(c, skyLight(normalize(r)), fresnel);
+
+        // Sun glitter, spread by the ripples that are too small to draw.
+        vec3 mid = normalize(v + SUN_DIR);
+        float a2 = 0.0016 + 2.0 * lost;
+        float nh = max(dot(n, mid), 0.0);
+        float d = nh * nh * (a2 - 1.0) + 1.0;
+        float f = 0.02 + 0.98 * pow(1.0 - max(dot(v, mid), 0.0), 5.0);
+        c += sun * f * a2 / (12.566 * d * d) / max(facing, 0.15);
+
+        float lap = 3.5 + 2.0 * sin(time * 0.7 + at.x * 0.0628318) + wobble * 0.3;
+        return mix(c, 0.85 * light, 0.8 * (1.0 - smoothstep(lap - 2.0, lap, away)));
+      }
+      void main() {`,
+    );
+    shader.fragmentShader = swap(
+      shader.fragmentShader, '#include <opaque_fragment>', 'outgoingLight = seaLight(sunLit);\n#include <opaque_fragment>',
+    );
+  };
   const mesh = new THREE.Mesh(new THREE.CircleGeometry(8900, 64).rotateX(-Math.PI / 2), material);
   mesh.frustumCulled = false;
+  mesh.receiveShadow = true;
   scene.add(mesh);
 
   let sampledAt = Infinity;
@@ -88,7 +102,6 @@ export function createSea(world: World, scene: THREE.Scene) {
   return {
     update(eye: THREE.Vector3, originX: number, time: number): void {
       mesh.position.set(eye.x, 0, eye.z);
-      uniforms.eye.value.copy(eye);
       uniforms.time.value = time;
       const worldX = eye.x + originX;
       if (Math.abs(worldX - sampledAt) < 200 && sampledOrigin === originX) return;

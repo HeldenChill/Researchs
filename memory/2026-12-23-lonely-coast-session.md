@@ -9,6 +9,8 @@
 - Goal: a reasonable, beautiful, possibly endless 3D world with enormous old structures that make the player feel lonely and small.
 - First person. Approach A, giants first. Look reference: an AI-made Instagram reel linked in the design.
 
+- 2026-12-23: owner said light and shaders were wrong, then approved all five [lighting steps](../docs/explorations/lonely-coast/lighting-research.md) with the sun on the land side. Applied.
+
 ## Assistant's calls, still open to change
 
 - Endless along one coast only. Bridges only. No map, story or sound.

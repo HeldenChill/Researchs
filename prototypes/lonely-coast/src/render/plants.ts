@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { hash } from '../world/random.ts';
 import { KINDS, scatterTile, type Kind } from '../world/scatter.ts';
 import type { World } from '../world/world.ts';
+import { swap } from './air.ts';
 import { paint } from './land.ts';
 
 /** All shapes are one unit tall and stand on y = 0. */
@@ -15,6 +16,7 @@ function shape(points: number[], normals: number[], shades: number[]): THREE.Buf
 
 function grassShape(): THREE.BufferGeometry {
   const points: number[] = [];
+  const normals: number[] = [];
   const shades: number[] = [];
   for (let i = 0; i < 16; i++) {
     const a = i * 2.4;
@@ -24,10 +26,12 @@ function grassShape(): THREE.BufferGeometry {
     const w = 0.045;
     const [sx, sz] = [Math.cos(a * 3.1) * w, Math.sin(a * 3.1) * w];
     points.push(x - sx, -0.1, z - sz, x + sx, -0.1, z + sz, x + Math.cos(a * 1.7) * lean, 0.55 + 0.45 * hash(5, i, 1, 0), z + Math.sin(a * 1.7) * lean);
-    shades.push(0.75, 0.75, 1.35);
+    shades.push(0.75, 0.75, 1.75);
+    // Mostly up, like the ground, but tilted outward so a tuft has a lit and a shaded side.
+    const out = new THREE.Vector3(Math.cos(a) * 0.55, 1, Math.sin(a) * 0.55).normalize();
+    for (let k = 0; k < 3; k++) normals.push(out.x, out.y, out.z);
   }
-  // Normals point up, so blades take the same light as the ground.
-  return shape(points, points.map((_, i) => (i % 3 === 1 ? 1 : 0)), shades);
+  return shape(points, normals, shades);
 }
 
 function flowerShape(): THREE.BufferGeometry {
@@ -77,31 +81,43 @@ function rockShape(): THREE.BufferGeometry {
 }
 
 const FLOWERS = ['#ffffff', '#f7f3e6', '#8fa8ff', '#7f95f0', '#ffd95a'].map((c) => new THREE.Color(c));
-const TREE = [new THREE.Color('#3b5c2c'), new THREE.Color('#5a7a38')] as const;
-const ROCK = [new THREE.Color('#b9ae97'), new THREE.Color('#d6cbb0')] as const;
+const TREE = [new THREE.Color('#4a6635'), new THREE.Color('#6b8543')] as const;
+const ROCK = [new THREE.Color('#978c78'), new THREE.Color('#b0a48a')] as const;
 
 export function createPlants(world: World, root: THREE.Group) {
   const time = { value: 0 };
   /** Fades and sways plants in the vertex shader. Distance is taken from the camera to the plant's foot. */
-  const living = (kind: Kind, sway: number, side: THREE.Side) => {
+  const living = (kind: Kind, sway: number, side: THREE.Side, through: number) => {
     const material = new THREE.MeshLambertMaterial({ vertexColors: true, side });
     const { range } = KINDS[kind];
     material.onBeforeCompile = (s) => {
       s.uniforms.time = time;
-      s.vertexShader = s.vertexShader
-        .replace('#include <common>', '#include <common>\nuniform float time;')
-        .replace(
-          '#include <begin_vertex>',
-          `#include <begin_vertex>
-          vec4 foot = modelMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
-          transformed *= 1.0 - smoothstep(${(range * 0.7).toFixed(1)}, ${(range * 0.97).toFixed(1)}, distance(foot.xyz, cameraPosition));
-          float gust = sin(time * 1.3 + foot.z * 0.21 + foot.x * 0.0628318) + 0.5 * sin(time * 2.9 + foot.z * 0.9 + foot.x * 0.6283185);
-          transformed.x += ${sway.toFixed(3)} * gust * max(position.y, 0.0) * max(position.y, 0.0);`,
-        );
+      s.vertexShader = swap(s.vertexShader, '#include <common>', '#include <common>\nuniform float time;\nvarying float tip;');
+      s.vertexShader = swap(
+        s.vertexShader,
+        '#include <begin_vertex>',
+        `#include <begin_vertex>
+        tip = clamp(position.y, 0.0, 1.0);
+        vec4 foot = modelMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+        transformed *= 1.0 - smoothstep(${(range * 0.7).toFixed(1)}, ${(range * 0.97).toFixed(1)}, distance(foot.xyz, cameraPosition));
+        float gust = sin(time * 1.3 + foot.z * 0.21 + foot.x * 0.0628318) + 0.5 * sin(time * 2.9 + foot.z * 0.9 + foot.x * 0.6283185);
+        transformed.x += ${sway.toFixed(3)} * gust * max(position.y, 0.0) * max(position.y, 0.0);`,
+      );
+      s.fragmentShader = swap(s.fragmentShader, '#include <common>', '#include <common>\nvarying float tip;');
       // Both faces of a blade take light from above.
       if (side === THREE.DoubleSide) {
-        s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', 'vec3 normal = normalize(vNormal);\nvec3 nonPerturbedNormal = normal;');
+        s.fragmentShader = swap(
+          s.fragmentShader, '#include <normal_fragment_begin>', 'vec3 normal = normalize(vNormal);\nvec3 nonPerturbedNormal = normal;',
+        );
       }
+      // Leaves glow when the sun is behind them.
+      s.fragmentShader = swap(
+        s.fragmentShader,
+        '#include <lights_fragment_end>',
+        `#include <lights_fragment_end>
+        float against = pow(max(dot(normalize((vec4(vAir, 0.0) * viewMatrix).xyz), SUN_DIR), 0.0), 3.0);
+        reflectedLight.directDiffuse += diffuseColor.rgb * vec3(1.15, 1.2, 0.5) * sunLights[0].color * (${(through / Math.PI).toFixed(4)} * sunLit * against * tip);`,
+      );
     };
     // Without this, kinds would share one compiled shader and its fade range.
     material.customProgramCacheKey = () => `plant ${kind}`;
@@ -109,10 +125,10 @@ export function createPlants(world: World, root: THREE.Group) {
   };
 
   const looks = {
-    grass: { geometry: grassShape(), material: living('grass', 0.13, THREE.DoubleSide) },
-    flower: { geometry: flowerShape(), material: living('flower', 0.12, THREE.DoubleSide) },
-    tree: { geometry: treeShape(), material: living('tree', 0.012, THREE.FrontSide) },
-    rock: { geometry: rockShape(), material: living('rock', 0, THREE.FrontSide) },
+    grass: { geometry: grassShape(), material: living('grass', 0.13, THREE.DoubleSide, 0.7) },
+    flower: { geometry: flowerShape(), material: living('flower', 0.12, THREE.DoubleSide, 0.5) },
+    tree: { geometry: treeShape(), material: living('tree', 0.012, THREE.FrontSide, 0.12) },
+    rock: { geometry: rockShape(), material: living('rock', 0, THREE.FrontSide, 0) },
   };
   const kinds = (Object.keys(KINDS) as Kind[]).map((kind) => ({ kind, ...KINDS[kind], ...looks[kind], tiles: new Map<string, THREE.InstancedMesh | null>() }));
 

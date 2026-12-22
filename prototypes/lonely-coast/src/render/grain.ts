@@ -1,4 +1,5 @@
 import type * as THREE from 'three';
+import { swap } from './air.ts';
 
 /** Cut stone on walls and paving, 4 m by 2 m: a known size that shows how big the wall is. */
 const BLOCKS = `{
@@ -22,9 +23,10 @@ const BLOCKS = `{
  */
 export function addGrain<T extends THREE.MeshStandardMaterial>(material: T, strength: number, blocks = false): T {
   material.onBeforeCompile = (shader) => {
-    shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 grainAt;')
-      .replace('#include <fog_vertex>', '#include <fog_vertex>\ngrainAt = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    shader.vertexShader = swap(shader.vertexShader, '#include <common>', '#include <common>\nvarying vec3 grainAt;');
+    shader.vertexShader = swap(
+      shader.vertexShader, '#include <fog_vertex>', '#include <fog_vertex>\ngrainAt = (modelMatrix * vec4(transformed, 1.0)).xyz;',
+    );
     shader.fragmentShader = shader.fragmentShader
       .replace(
         '#include <common>',
