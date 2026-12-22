@@ -1,10 +1,24 @@
 import type * as THREE from 'three';
 
+/** Courses of cut stone, 4 m by 2 m: a known size that shows how big the wall is. */
+const BLOCKS = `{
+  vec3 face = abs(cross(dFdx(grainAt), dFdy(grainAt)));
+  float along = face.x > face.z ? grainAt.z : grainAt.x;
+  float row = floor(grainAt.y / 2.0);
+  vec2 cell = vec2(along / 4.0 + 0.5 * mod(row, 2.0), grainAt.y / 2.0);
+  vec2 edge = 0.5 - abs(fract(cell) - 0.5);
+  vec2 soft = vec2(length(vViewPosition) * 0.0006);
+  float joint = 1.0 - min(smoothstep(0.012, 0.03 + soft.x, edge.x), smoothstep(0.024, 0.06 + soft.y, edge.y));
+  float fade = steepness * (1.0 - smoothstep(150.0, 700.0, length(vViewPosition)));
+  float tone = gh(vec3(mod(floor(cell.x), 250.0), row, 3.0)) - 0.5;
+  diffuseColor.rgb *= 1.0 + fade * (0.16 * tone - 0.4 * joint);
+}`;
+
 /**
  * Adds stone and soil grain to a material, computed from position.
  * The noise repeats every 1000 m along x, matching how the origin shifts, so grain never slides.
  */
-export function addGrain<T extends THREE.MeshStandardMaterial>(material: T, strength: number): T {
+export function addGrain<T extends THREE.MeshStandardMaterial>(material: T, strength: number, blocks = false): T {
   material.onBeforeCompile = (shader) => {
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 grainAt;')
@@ -37,6 +51,7 @@ export function addGrain<T extends THREE.MeshStandardMaterial>(material: T, stre
         float steepness = 1.0 - smoothstep(0.6, 0.9, abs(dot(normal, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz))));
         float grainValue = grain(steepness) * ${strength.toFixed(2)};
         diffuseColor.rgb *= 1.0 + grainValue * mix(0.45, 1.3, steepness);
+        ${blocks ? BLOCKS : ''}
         {
           vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition);
           vec3 r1 = cross(sy, normal), r2 = cross(normal, sx);

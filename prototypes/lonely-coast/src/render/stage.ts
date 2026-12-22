@@ -70,8 +70,8 @@ export function createStage(canvas: HTMLCanvasElement) {
   sky.renderOrder = -1;
   scene.add(sky);
 
-  scene.add(new THREE.HemisphereLight('#bfdcff', '#8a8a5c', 1.7));
-  const sun = new THREE.DirectionalLight('#ffe2b0', 3.6);
+  scene.add(new THREE.HemisphereLight('#cfe3ff', '#b3a878', 2.2));
+  const sun = new THREE.DirectionalLight('#ffe2b0', 3.3);
   sun.castShadow = true;
   sun.shadow.mapSize.set(SHADOW_MAP, SHADOW_MAP);
   sun.shadow.normalBias = 0.12;

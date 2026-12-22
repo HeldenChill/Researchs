@@ -2,6 +2,7 @@ import { CONFIG } from './config.ts';
 import { parseOptions } from './options.ts';
 import { createInput } from './player/input.ts';
 import { spawn, stepWalker, type Walker } from './player/walker.ts';
+import { createBridges } from './render/bridges.ts';
 import { createLand } from './render/land.ts';
 import { createSea } from './render/sea.ts';
 import { createStage } from './render/stage.ts';
@@ -27,6 +28,7 @@ if (options.x !== undefined || options.z !== undefined) {
 }
 
 const land = createLand(world, stage.root);
+const bridges = createBridges(world, stage.root);
 const sea = createSea(world, stage.scene);
 land.update(walker.x, Infinity);
 
@@ -43,6 +45,7 @@ stage.renderer.setAnimationLoop((now) => {
   stage.follow({ x: walker.x, y: walker.y + CONFIG.player.eye, z: walker.z });
   stage.camera.rotation.set(input.pitch, input.yaw, 0);
   land.update(walker.x, 1);
+  bridges.update(walker.x);
   sea.update(stage.camera.position, stage.origin.x, now / 1000);
   stage.renderer.render(stage.scene, stage.camera);
 });
