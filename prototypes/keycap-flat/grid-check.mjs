@@ -333,7 +333,7 @@ try{
  await p.tap('#trials button:nth-child(3)');
  assert.equal(await count('.abilityToken'),26);
  await snapshot('abilities-mobile');
- await p.tap('#hybridMode');await p.waitForSelector('#hybrid');
+ await p.tap('#hybridMode');await p.waitForSelector('#lab:not([hidden]) #child[aria-label]');
  // Switching to mobile emulation creates a fresh page.
  assert.equal(await child(),'Birch × Aspen');
  await p.tap('#layout button:nth-child(3)');
@@ -343,7 +343,7 @@ try{
  await p.setViewport({width:320,height:640,isMobile:true,hasTouch:true});
  assert.ok(await p.evaluate(()=>document.querySelector('.brand').getBoundingClientRect().right<document.querySelector('.tools').getBoundingClientRect().left));
  await snapshot('small');
- await p.tap('#hybridMode');await p.waitForSelector('#hybrid');
+ await p.tap('#hybridMode');await p.waitForSelector('#lab:not([hidden]) #child[aria-label]');
  await snapshot('hybrid-small');
  assert.deepEqual(errors,[]);
  console.log('Gameplay, seven scores, single payout, pause, replay, scrub, tab exit, 10 shapes, hybrids, abilities, chains, rotation, keyboard, touch and layouts OK');

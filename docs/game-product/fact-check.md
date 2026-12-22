@@ -40,3 +40,6 @@ Facts on game cards (studio, year, platforms, awards). Each award line was check
 | 31 games of the fill-to-3 batch (Dark Souls to Project Zomboid) | studio, year, platforms; BotW and God of War GOTY lines | as on page | not searched | memory |
 | 59 best-fit games for empty pairs (Ace Combat 7 to Monster Prom) | studio, year, platforms | as on page | not searched | memory |
 | Myst | studio, year, platforms | Cyan, Mac 1993, PC 1994, remake 2021 | not searched | memory |
+| Dorfromantik | studio, dates, platforms | Toukana Interactive; PC April 28, 2022; Switch Sept 2022; PlayStation/Xbox Aug 2025; macOS June 2026 | confirmed | https://en.wikipedia.org/wiki/Dorfromantik |
+| Terra Nil | studio, dates, platforms, loop | Free Lives / Devolver; PC and mobile March 28, 2023; Mac/Linux Oct 5, 2023; Switch Dec 18, 2023 | confirmed | https://en.wikipedia.org/wiki/Terra_Nil |
+| Roots of Yggdrasil | studio, dates, loop | ManaVoid Entertainment; early access Jan 24, 2024; 1.0 Sept 6, 2024; void, portal, Holt, drafted buildings | confirmed (one aggregator says Sept 5) | https://worthplaying.com/game/16476-roots-of-yggdrasil/ |

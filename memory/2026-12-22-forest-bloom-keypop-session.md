@@ -7,7 +7,9 @@ metadata:
 
 # Forest_Bloom · Keypop · 2026-12-22
 
-**Resume here for visuals and scoring feedback.** The owner reviewed the five-switch version, said “ok, it quite good now” and ended the session. Keep this baseline. No new feature, winning motion style or balance change was selected. Branch `research/game-product`. The work is uncommitted, including new source and test files. Check the working tree before editing.
+> **Later the same day:** the art direction moved to trees on dirt. Read the [grove handoff](2026-12-22-forest-bloom-grove-art-session.md) first. This note stays valid for scoring feedback. The Keypop work described here is now committed (`65466c6`, `ac5d810`), and the repository path is `D:/Projects/Research`. A fifth tab, Figures, was added and is uncommitted.
+
+**Resume here for scoring feedback.** The owner reviewed the five-switch version, said “ok, it quite good now” and ended the session. Keep this baseline. No new feature, winning motion style or balance change was selected. Branch `research/game-product`. The work is uncommitted, including new source and test files. Check the working tree before editing.
 
 **Fastest way to see it.** Open [Gameplay](../docs/explorations/forest-bloom-word-game/keycap-grid.html#gameplay) locally. The Windows URL is `file:///G:/Projects/Researchs/docs/explorations/forest-bloom-word-game/keycap-grid.html#gameplay`. Click **Five switches**. Leave **Skip setup** checked for quick comparisons. Press **1, 3, 6, 8** to replay the same example with different motion. Gameplay opens on Big combo with Slam selected. For a single hit choose **Multiplier** and play. Refresh an already open file after rebuilding.
 

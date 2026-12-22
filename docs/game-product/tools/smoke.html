@@ -27,7 +27,7 @@ document.getElementById("f").onload=async()=>{
     ok(q("#gbtns").classList.contains("on"),"game buttons visible in side panel");
     q("#clear").click();await wait(100);q('#hand [data-k="rpg"]').click();q('#hand [data-k="action"]').click();q("#play").click();await wait(1000);
     ok(q("#table .big .name")?.textContent==="Elden Ring","RPG + Action in any click order finds Elden Ring");
-    ok(q("#live").textContent.includes("6 of 182"),"mix progress 6 of 182");
+    ok(q("#live").textContent.includes("6 of 184"),"mix progress 6 of 184");
     await wait(900);
     ok(q("#info").classList.contains("open"),"info panel auto-opened");
     d.dispatchEvent(new w.KeyboardEvent("keydown",{key:"Escape"}));await wait(100);q("#clear").click();await wait(100);q('#hand [data-k="puzzle"]').click();q("#play").click();await wait(2400);
@@ -52,7 +52,7 @@ document.getElementById("f").onload=async()=>{
     q("#backBtn").click();await wait(200);
     ok(q("#app").classList.contains("athome"),"back returns home");
     ok(!q("#info").classList.contains("open"),"info closed after back");
-    ok(q('.pile[data-deck="genres"] .meta').textContent.includes("7 of 182"),"progress kept on home (RE4 found too)");
+    ok(q('.pile[data-deck="genres"] .meta').textContent.includes("7 of 184"),"progress kept on home (RE4 found too)");
     q('.pile[data-deck="genres"]').click();await wait(500);
     ok(qa("#hand .card.sel").length===0,"no selection carried over");
     q("#backBtn").click();await wait(200);
@@ -62,12 +62,12 @@ document.getElementById("f").onload=async()=>{
     ok(getComputedStyle(q("#play")).display==="none"||w.getComputedStyle(q("#play")).display==="none","play button hidden for one-card deck");
     ok(q("#eqRow").style.display==="none","genre slots hidden in words deck");
     q('#groups button[data-g="Roguelike"]').click();await wait(700);
-    ok(qa("#hand .card").length===13,"Roguelike tab deals 13 words incl. Hades and Slay the Spire words");
+    ok(qa("#hand .card").length===14,"Roguelike tab deals 14 words incl. Hades and Slay the Spire words");
     q('#hand [data-k="arc"]').click();await wait(700);
     ok(q("#table .big .name")?.textContent==="arc","word card plays on one click");
     ok(q('#gl')&&true,"word list exists");
     q("#wordsBtn").click();await wait(300);
-    ok(qa("#glBody .wtile").length===96&&qa("#glBody .chip").length===21,"word list shows 96 tiles and 21 filter chips");
+    ok(qa("#glBody .wtile").length===99&&qa("#glBody .chip").length===21,"word list shows 99 tiles and 21 filter chips");
     q('#glBody .chip[data-g="Action"]').click();
     ok(qa("#glBody .wtile").filter(t=>t.style.display!=="none").length===7,"word list filter shows Action words incl. Devil May Cry 5");
     d.dispatchEvent(new w.KeyboardEvent("keydown",{key:"Escape"}));await wait(100);
@@ -75,7 +75,7 @@ document.getElementById("f").onload=async()=>{
     q('.pile[data-deck="games"]').click();await wait(500);
     ok(qa("#groups button")[0]?.dataset.g==="Typical"&&qa("#groups button").length===1+w.eval("new Set(Object.values(MIX).filter(m=>m.info).map(m=>m.p[0])).size"),"games deck: Typical tab plus one tab per first genre");
     q('#groups button[data-g="Roguelike"]').click();await wait(700);
-    ok(qa("#hand .card").length===23,"Roguelike mixes tab has 23: "+qa("#hand .card").length);
+    ok(qa("#hand .card").length===24,"Roguelike mixes tab has 24: "+qa("#hand .card").length);
     q('#hand .card').click();await wait(2200);
     ok(q("#info").classList.contains("open"),"game card opens info");
     q("#vidBtn").click();await wait(400);
@@ -100,14 +100,14 @@ document.getElementById("f").onload=async()=>{
     q('#hand [data-k="strat"]').click();q('#hand [data-k="rogue"]').click();q("#play").click();await wait(1000);
     const many=qa("#table .stage.multi .big .name").map(n=>n.textContent);
     ok(many.length===3&&many.includes("Into the Breach")&&many.includes("Combolands")&&many.includes("Slay the Spire"),"Strategy + Roguelike shows 3 games: "+many.join(", "));
-    ok(q("#live").textContent.includes("10 of 182"),"both games of the pair count as found: "+q("#live").textContent);
+    ok(q("#live").textContent.includes("10 of 184"),"both games of the pair count as found: "+q("#live").textContent);
     await wait(900);
     ok(q("#info").classList.contains("open")&&q("#info h2").textContent===many[0],"first game of the pair opens its info");
     q('#table [data-id="combolands"]').click();await wait(400);
     ok(q("#info h2").textContent==="Combolands"&&q('#table [data-id="combolands"]').classList.contains("cur"),"clicking second card switches info to Combolands");
     d.dispatchEvent(new w.KeyboardEvent("keydown",{key:"Escape"}));await wait(100);q("#clear").click();await wait(100);
     q('#hand [data-k="rogue"]').click();q('#hand [data-k="strat"]').click();q("#play").click();await wait(1000);
-    ok(q("#live").textContent.includes("10 of 182"),"replaying the pair does not count again");
+    ok(q("#live").textContent.includes("10 of 184"),"replaying the pair does not count again");
     q("#clear").click();await wait(100);q('#hand [data-k="platform"]').click();q('#hand [data-k="surv"]').click();q("#play").click();await wait(2400);
     ok(q("#table .big .name")?.textContent==="Rain World","Platformer + Survival finds Rain World");
     d.dispatchEvent(new w.KeyboardEvent("keydown",{key:"Escape"}));await wait(100);

@@ -2,6 +2,10 @@
 
 RESUME HERE for the game product track. Separate from Logical Space theory and Forest_Bloom.
 
+## Update 2026-12-22: three games added (uncommitted)
+
+Branch `research/game-product`. Terra Nil and Roots of Yggdrasil added, Dorfromantik improved, words `tile placement`, `reverse city builder`, `drafting`. Now **203 games (184 mixes), 99 words**. Poker tests 25/25, research smoke 64/64, game smoke 21/21. Details in the [grove handoff](2026-12-22-forest-bloom-grove-art-session.md#game-product-additions). Genre Poker itself is unchanged.
+
 ## LATEST: Genre Poker playable, juice pass done (2026-12-21, fourth session end)
 
 **Resume here.** Branch `feat/genre-poker` (from main `055e12c`), last commit `55f6bf1`, **not pushed, not merged**. Owner verdict at end: "still needs to improve, but now OK". Next session: owner plays more, names what still feels off; then merge decision.

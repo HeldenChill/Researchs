@@ -110,3 +110,6 @@ The main Game Product page reads the same list (`WORDS` in `index.html`); keep b
 | Level editor | A tool inside the game for players to build and share their own levels. | Super Mario Maker 2. | Super Mario Maker 2 |
 | Loot | Random items enemies drop, with random stats worth chasing. | Diablo II. | Diablo II |
 | Extraction | You bring gear into a match and must escape alive to keep what you found. | Escape from Tarkov raids. | Escape from Tarkov |
+| Tile placement | Lay pieces of land next to each other; what touches what decides your score. | Dorfromantik hexagons: forest edge to forest edge. | Dorfromantik |
+| Reverse city builder | You place buildings to heal the land, then take them all away. | Terra Nil ends with recycling every building. | Terra Nil |
+| Drafting | Pick one option from a small random set, again and again, to form your plan. | Choosing buildings in Roots of Yggdrasil. | Roots of Yggdrasil |

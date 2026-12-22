@@ -2,6 +2,7 @@ import {shapes,palettes,view} from './shapes.js';
 import {trees,icon,decoration} from './marks.js';
 import {abilityDemo} from './abilities.js';
 import {gameplayDemo} from './gameplay.js';
+import {figureDemo} from './figures.js';
 
 const $=id=>document.getElementById(id),stage=$('stage');
 const board=[
@@ -23,6 +24,7 @@ const pressed=(b,value)=>b.setAttribute('aria-pressed',String(value));
 const prompt='Or tap any colored key to start a ripple.';
 let lab=false,abilities=false,gameplay=false;
 const game=gameplayDemo({stage,reduced,thock});
+const artisan=figureDemo();
 const parents=[1,2],settings={finish:'Raised',layout:'Pair',outline:'Soft'};
 let active=0,plainOutline='Original';
 const edge=()=>lab?settings.outline:plainOutline;
@@ -96,6 +98,11 @@ function mode(){
   lab=location.hash==='#hybrids';
   abilities=location.hash==='#abilities';
   gameplay=location.hash==='#gameplay';
+  const figures=location.hash==='#figures';
+  $('flatView').hidden=figures;$('figureView').hidden=!figures;
+  document.querySelector('.tools').hidden=figures;
+  $('figureMode').setAttribute('aria-current',figures?'page':'false');
+  artisan.show(figures);
   document.body.classList.toggle('gameMode',gameplay);
   $('gamePanel').hidden=$('gameHud').hidden=!gameplay;
   $('fill').hidden=gameplay;
@@ -107,7 +114,7 @@ function mode(){
   $('outlineRow').hidden=$('play').hidden=$('feedback').hidden=abilities||gameplay;
   $('original').hidden=$('faces').hidden=lab||abilities||gameplay;
   $('lab').hidden=!lab;
-  $('plainMode').setAttribute('aria-current',lab||abilities||gameplay?'false':'page');
+  $('plainMode').setAttribute('aria-current',lab||abilities||gameplay||figures?'false':'page');
   $('hybridMode').setAttribute('aria-current',lab?'page':'false');
   $('abilityMode').setAttribute('aria-current',abilities?'page':'false');
   updateThumbnails();
