@@ -47,7 +47,10 @@ export function createTerrain(seed: number): Terrain {
       const r = Math.min(Math.hypot(x - g.x0, z - g.z), Math.hypot(x - g.x1, z - g.z));
       h = mix(h, g.deckY, 1 - smooth(headland.plateau, headland.radius, r));
     }
-    h += meadow.ridgeRise * smooth(0, meadow.ridgeRun, inland - width);
+    if (inland > width) {
+      const crest = 1 + 0.32 * noise2(seed, 6, x / 420, 0) + 0.06 * noise2(seed, 7, x / 70, 0);
+      h += meadow.ridgeRise * crest * smooth(0, meadow.ridgeRun, inland - width);
+    }
     return h * smooth(0, 30, inland);
   };
 
