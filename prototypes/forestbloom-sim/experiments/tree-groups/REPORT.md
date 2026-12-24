@@ -4,6 +4,8 @@
 
 **Answer:** no tree rules the clustered forest any more. **Strangler Fig costs its owner most of the score, but it is also the bridge to every chain of four steps or more. Cypress adds neither points nor links.** The numbers were not changed. The owner decides.
 
+> **Later the same day:** [two changes were tested](#two-changes-tested). Fig picking the oldest failed. Cypress hearing a birth helps, close to its pass rule.
+>
 > **Corrected the same day.** The owner: a tree's effect is "not only from point, but from it connecting ability too". The first version ranked trees mostly by points and called Fig only a harm. Read [Points and connections](#points-and-connections) first. It also replaces the medians for silent trees with geometric means, as the playbook asks for an exploding economy.
 
 ## Setup
@@ -147,17 +149,26 @@ Seen in the tables, without a warning rule:
 
 Its own points are 3% and it carries 28%. Even so, the forest scores three times as much without it.
 
-## Proposed changes, not applied
+## Two changes tested
 
-Judge each change by two numbers: score **and** long chains. One change per test.
+Owner: yes to both, one at a time. 56 new games. The pass rules and predictions were written in `changes.mjs` before the first game. The set itself is unchanged. Both changes are switches in `balance.mjs`.
 
-| Change | Points | Connections | Test |
-|---|---|---|---|
-| **Fig: `pick 1 by oldest`** in place of `by random` | Old trees pay more, lose fewer remaining years and leave less blight | Keeps the bridge: the same number of kills to hear | 28 games (farmer 20, scorer 8) |
-| **Cypress: `on birth`, living trees, add age × 3** in place of `on death` | About the same kind of pay | **Gives Linden its first listener.** A second road, Aspen, Linden, Cypress, without killing. No longer eaten by its partner. It loses the idea of counting dead trees | 28 games |
-| Cypress: years lived × 10 (first proposal) | More | None. It stays an end that few trees can reach | weaker choice now |
+| Change | Farmer, 20 seeds: score against today | Chains of 3+ steps | Chains of 4+ steps | Pass rule |
+|---|---|---|---|---|
+| **Fig picks the oldest** | × 0.86 (0.56 to 1.32) | 276 of 379, 73% | 63 of 102, 62% | **Failed both parts** |
+| **Cypress hears a birth** | × 1.11 (0.94 to 1.31), higher in 16 seeds, lower in 3 | 430 of 379, 113% | 103 of 102 | **Chains passed, score narrowly failed** |
 
-No new word is needed. Fig's change needs a small addition in the simulator.
+Scorer bot, 8 seeds, a hint only: × 1.14 (0.53 to 2.45) and × 0.96 (0.63 to 1.47).
+
+**Fig, why the idea was wrong.** It assumed old neighbors. Its victims are on average **1.7 years old**, and 81% are 3 or younger. Picking the oldest moves that to 2.2. Many plantings a year wake Fig through Aspen: 303 of 718 kills come right after a planting. Young victims leave blight, and all blight in this set starts with a kill. The proposal promised the same number of kills to hear and less blight for each. Neither came true.
+
+**Cypress, how to read the narrow miss.** The rule asked for a score clearly under 0.95 without Cypress. Result: × 0.88 (0.74 to 1.03), against × 0.97 (0.90 to 1.05) before. That test compares games that drift apart by luck. Looked at afterwards: in all 20 seeds the changed game has the same births, plantings and kills as today, so the difference is Cypress alone. Its own points rise from 3.8% to 10.7% (mean) and Linden gets a listener, 200 times. No tree has to die for it. Cypress still wakes nobody, so no chain gets longer than before.
+
+## Why the player's chain stops
+
+A chain started by planting cannot pass 4 steps with these 14 trees. Aspen wakes every connected tree at step 2 and a tree acts once per chain. Whatever Elder touches is connected to Aspen, so it has already acted. Measured: 78 acts at step 4, none at step 5. `probe-chains.mjs` shows it on small boards, and shows 5 steps with one bred tree.
+
+Farmer and scorer never plant a bred seed, so nothing above measures bred trees. Findings on breeding and a proposal: [chains and breeding](../../../../.cursor/plans/design/2026-12-25-forest-bloom-chains-and-breeding.md).
 
 ## What this run cannot show
 

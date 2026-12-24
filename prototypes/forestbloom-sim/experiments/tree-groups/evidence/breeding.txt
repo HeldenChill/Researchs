@@ -1,0 +1,61 @@
+
+Set today: roads of the 14 trees: timer or woken > end; always on > end; planted > activate; timer or woken > birth; death > remove; timer or woken > death; remove > activate; woken > end; death > end
+today: four coins: 2912 cases, 291 different sentences, same as a parent 43%, repaired 19%, can wake others 29%, road no tree has 14%: timer or woken > activate 3.6%, death > death 2.1%, remove > end 1.8%, planted > end 1.7%, timer or woken > remove 1.2%, death > activate 0.5%, woken > activate 0.5%, planted > death 0.4%, remove > death 0.4%, woken > death 0.4%, planted > birth 0.3%, death > birth 0.3%, remove > birth 0.3%, woken > birth 0.3%, remove > remove 0.1%, woken > remove 0.1%, planted > remove 0.1%
+does + whom | when + reach: 182 cases, 74 different sentences, same as a parent 41%, repaired 32%, can wake others 29%, road no tree has 27%: timer or woken > activate 6.6%, remove > end 3.8%, planted > end 3.3%, timer or woken > remove 3.3%, death > activate 2.2%, woken > activate 1.1%, death > birth 1.1%, death > death 1.1%, planted > birth 0.5%, remove > birth 0.5%, woken > birth 0.5%, remove > remove 0.5%, woken > remove 0.5%, planted > death 0.5%, remove > death 0.5%, woken > death 0.5%
+does + whom + reach | when: 182 cases, 71 different sentences, same as a parent 47%, repaired 29%, can wake others 29%, road no tree has 29%: timer or woken > activate 7.7%, timer or woken > remove 3.8%, planted > end 3.3%, remove > end 3.3%, death > activate 2.2%, woken > activate 1.1%, death > birth 1.1%, death > death 1.1%, planted > birth 0.5%, remove > birth 0.5%, woken > birth 0.5%, planted > remove 0.5%, remove > remove 0.5%, woken > remove 0.5%, planted > death 0.5%, remove > death 0.5%, woken > death 0.5%
+does + reach | when + whom: 182 cases, 115 different sentences, same as a parent 24%, repaired 33%, can wake others 29%, road no tree has 21%: timer or woken > activate 7.7%, planted > end 3.3%, remove > end 3.3%, woken > activate 1.1%, death > death 1.1%, planted > death 1.1%, remove > death 1.1%, woken > death 1.1%, planted > birth 0.5%, remove > birth 0.5%, woken > birth 0.5%
+does | when + whom + reach: 182 cases, 112 different sentences, same as a parent 19%, repaired 32%, can wake others 29%, road no tree has 21%: timer or woken > activate 6.6%, planted > end 3.8%, remove > end 3.8%, woken > activate 1.1%, death > death 1.1%, planted > death 1.1%, remove > death 1.1%, woken > death 1.1%, planted > birth 0.5%, remove > birth 0.5%, woken > birth 0.5%
+
+Set cypress-birth: roads of the 14 trees: timer or woken > end; always on > end; planted > activate; timer or woken > birth; death > remove; timer or woken > death; remove > activate; woken > end; birth > end
+today: four coins: 2912 cases, 307 different sentences, same as a parent 43%, repaired 17%, can wake others 36%, road no tree has 17%: timer or woken > activate 3.6%, death > death 2.1%, planted > end 1.8%, death > end 1.8%, remove > end 1.8%, timer or woken > remove 1.0%, woken > activate 0.5%, birth > activate 0.5%, planted > death 0.4%, remove > death 0.4%, woken > death 0.4%, birth > death 0.4%, planted > birth 0.3%, death > activate 0.3%, remove > birth 0.3%, woken > birth 0.3%, birth > birth 0.3%, death > birth 0.1%, remove > remove 0.1%, woken > remove 0.1%, birth > remove 0.1%, planted > remove 0.1%
+does + whom | when + reach: 182 cases, 80 different sentences, same as a parent 40%, repaired 31%, can wake others 36%, road no tree has 32%: timer or woken > activate 6.6%, planted > end 3.8%, death > end 3.8%, remove > end 3.8%, timer or woken > remove 3.3%, death > activate 1.1%, woken > activate 1.1%, birth > activate 1.1%, planted > birth 0.5%, death > birth 0.5%, remove > birth 0.5%, woken > birth 0.5%, birth > birth 0.5%, remove > remove 0.5%, woken > remove 0.5%, birth > remove 0.5%, planted > death 0.5%, death > death 0.5%, remove > death 0.5%, woken > death 0.5%, birth > death 0.5%
+does + whom + reach | when: 182 cases, 83 different sentences, same as a parent 46%, repaired 28%, can wake others 36%, road no tree has 32%: timer or woken > activate 7.7%, timer or woken > remove 3.8%, planted > end 3.3%, death > end 3.3%, remove > end 3.3%, death > activate 1.1%, woken > activate 1.1%, birth > activate 1.1%, planted > birth 0.5%, death > birth 0.5%, remove > birth 0.5%, woken > birth 0.5%, birth > birth 0.5%, planted > remove 0.5%, remove > remove 0.5%, woken > remove 0.5%, birth > remove 0.5%, planted > death 0.5%, death > death 0.5%, remove > death 0.5%, woken > death 0.5%, birth > death 0.5%
+does + reach | when + whom: 182 cases, 124 different sentences, same as a parent 22%, repaired 31%, can wake others 36%, road no tree has 27%: timer or woken > activate 7.7%, planted > end 3.3%, death > end 3.3%, remove > end 3.3%, woken > activate 1.1%, birth > activate 1.1%, death > death 1.1%, planted > death 1.1%, remove > death 1.1%, woken > death 1.1%, birth > death 1.1%, planted > birth 0.5%, remove > birth 0.5%, woken > birth 0.5%, birth > birth 0.5%
+does | when + whom + reach: 182 cases, 120 different sentences, same as a parent 18%, repaired 31%, can wake others 36%, road no tree has 28%: timer or woken > activate 6.6%, planted > end 3.8%, death > end 3.8%, remove > end 3.8%, woken > activate 1.1%, birth > activate 1.1%, death > death 1.1%, planted > death 1.1%, remove > death 1.1%, woken > death 1.1%, birth > death 1.1%, planted > birth 0.5%, remove > birth 0.5%, woken > birth 0.5%, birth > birth 0.5%
+
+farmer today: {"births":1709,"planted":0,"paid":1651}  Fig: kills 718, mean age of victim 1.7, 3 years or younger 81%, blighted cells 880
+Fig kills: {"right after a planting":303,"at year end":415}. Born with less than 4 years to live: 2%. First pairs with a Linden 50%, two of one kind 6%
+acts at step 3 or later, by road: planted > activate > death 234, death > remove > activate 194, timer > death > remove 93, planted > activate > death > remove 78, timer > death > remove > activate 64, timer > death > remove > activate > death 1
+  acts of planted kind: 13986, base points per act 24.7, trees woken per act 0.50
+  born gen 1: 1709, life 8.5, breeding age 4.6, rest 3.0, fixed points 17.5
+  roads of the born: timer or woken > end 360, timer or woken > birth 325, timer or woken > death 160, remove > activate 112, always on > end 98, timer or woken > activate 95, planted > activate 94, death > remove 93, death > end 60, woken > end 55, death > death 48, timer or woken > remove 38
+  first pairs: Linden + Rowan 141, Linden + Strangler Fig 135, Aspen + Linden 119, Elder + Linden 114, Alder + Linden 68, Linden + Yew 59, Linden + Maple 48, Rowan + Strangler Fig 47
+
+farmer fig-oldest: {"births":1577,"planted":0,"paid":1539}  Fig: kills 638, mean age of victim 2.2, 3 years or younger 74%, blighted cells 784
+Fig kills: {"right after a planting":259,"at year end":379}. Born with less than 4 years to live: 2%. First pairs with a Linden 46%, two of one kind 6%
+acts at step 3 or later, by road: planted > activate > death 168, death > remove > activate 143, timer > death > remove 80, planted > activate > death > remove 49, timer > death > remove > activate 43
+  acts of planted kind: 13520, base points per act 24.7, trees woken per act 0.48
+  born gen 1: 1577, life 8.6, breeding age 4.6, rest 3.0, fixed points 17.4
+  roads of the born: timer or woken > end 373, timer or woken > birth 295, timer or woken > death 120, always on > end 117, remove > activate 96, timer or woken > activate 85, death > end 74, planted > activate 73, death > remove 68, woken > end 58, timer or woken > remove 28, remove > end 27
+  first pairs: Elder + Linden 99, Linden + Strangler Fig 98, Linden + Rowan 88, Aspen + Linden 66, Linden + Yew 58, Cypress + Linden 53, Hawthorn + Linden 50, Linden + Oak 49
+
+network today: {"births":2008,"planted":761,"paid":1166}  Fig: kills 221, mean age of victim 2.1, 3 years or younger 76%, blighted cells 403
+Fig kills: {"at year end":167,"right after a planting":54}. Born with less than 4 years to live: 30%. First pairs with a Linden 41%, two of one kind 5%
+acts at step 3 or later, by road: death > remove > activate 24, planted > activate > death 7, timer > death > remove 7, death > remove > activate (bred) 6, timer > death > remove (bred) 3, planted > activate > death (bred) 3, death > remove > activate > death (bred) 3, planted > activate > activate (bred) 1, planted > activate > death > remove 1, timer > death > activate (bred) 1, death > remove > activate > death 1, death > remove > remove (bred) 1, death > remove > remove > remove (bred) 1, timer > death > death (bred) 1
+  acts of planted kind: 5500, base points per act 23.0, trees woken per act 0.30
+  acts of gen 2: 235, base points per act 19.9, trees woken per act 0.64
+  acts of gen 1: 384, base points per act 22.1, trees woken per act 0.79
+  acts of gen 3 to 5: 403, base points per act 28.0, trees woken per act 0.29
+  acts of gen 6+: 337, base points per act 9.7, trees woken per act 0.05
+  born gen 1: 616, life 9.0, breeding age 4.7, rest 3.0, fixed points 18.1
+  born gen 2: 192, life 7.5, breeding age 4.6, rest 3.0, fixed points 18.6
+  born gen 3 to 5: 614, life 1.2, breeding age 4.5, rest 3.0, fixed points 19.1
+  born gen 6+: 586, life -2.8, breeding age 4.7, rest 3.0, fixed points 17.9
+  roads of the born: planted > birth 500, timer or woken > end 257, timer or woken > birth 162, death > birth 143, death > end 116, planted > activate 103, woken > birth 93, planted > end 84, woken > end 61, timer or woken > death 61, remove > activate 57, timer or woken > activate 53
+  first pairs: Linden + Strangler Fig 41, Aspen + Linden 34, Linden + Sequoia 25, Linden + Oak 23, Elder + Linden 22, Cypress + Linden 22, Alder + Linden 20, Linden + Maple 16
+
+saver today: {"births":1756,"planted":836,"paid":872}  Fig: kills 149, mean age of victim 2.5, 3 years or younger 72%, blighted cells 341
+Fig kills: {"at year end":131,"right after a planting":18}. Born with less than 4 years to live: 13%. First pairs with a Linden 43%, two of one kind 4%
+acts at step 3 or later, by road: death > remove > activate (bred) 9, death > remove > activate 8, timer > death > remove (bred) 5, timer > birth > activate (bred) 3, timer > death > remove > activate 2, timer > activate > activate (bred) 1, planted > activate > death (bred) 1, planted > activate > death 1, planted > activate > death > remove (bred) 1, timer > activate > death 1, planted > activate > remove (bred) 1, timer > death > remove 1
+  acts of planted kind: 3943, base points per act 23.2, trees woken per act 0.26
+  acts of gen 1: 886, base points per act 26.2, trees woken per act 0.11
+  acts of gen 2: 495, base points per act 19.1, trees woken per act 0.25
+  acts of gen 3 to 5: 784, base points per act 16.9, trees woken per act 0.15
+  acts of gen 6+: 374, base points per act 15.1, trees woken per act 0.08
+  born gen 1: 431, life 9.1, breeding age 4.8, rest 3.0, fixed points 19.7
+  born gen 2: 263, life 8.8, breeding age 4.8, rest 3.0, fixed points 19.0
+  born gen 3 to 5: 459, life 7.9, breeding age 4.8, rest 3.0, fixed points 18.3
+  born gen 6+: 603, life 4.6, breeding age 4.9, rest 3.0, fixed points 18.8
+  roads of the born: timer or woken > birth 483, timer or woken > end 385, planted > birth 150, timer or woken > death 88, death > end 86, always on > end 83, timer or woken > activate 82, planted > activate 60, remove > activate 53, woken > end 44, planted > end 36, death > birth 30
+  first pairs: Aspen + Linden 30, Linden + Strangler Fig 26, Linden + Sequoia 23, Cypress + Linden 22, Linden + Yew 21, Hawthorn + Linden 14, Linden + Rowan 14, Elder + Linden 12
+CPU 593 0.50 overruns 0

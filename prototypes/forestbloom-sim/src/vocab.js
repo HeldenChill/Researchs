@@ -213,7 +213,7 @@ export function ruleToSentence(rule) {
   if (r.pick === 'per group') s.select = { onePer: 'group', by: 'oldest' };
   if (typeof r.pick === 'number') {
     const forced = steps.some((d) => d.verb === 'change' && d.op === 'create child');
-    s.select = { pick: r.pick, by: forced ? 'oldest' : 'random' };
+    s.select = { pick: r.pick, by: forced ? 'oldest' : r.by ?? 'random' };
   }
   s.do = steps.map((d) => {
     const o = { verb: d.verb };

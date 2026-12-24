@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pace } from '../../paced.mjs';
-import { startSeason } from '../../src/economy.js';
+import { startSeason, placeStep } from '../../src/economy.js';
 import { multiplier, effectiveN } from '../../src/rules.js';
 import { placeTree } from '../../src/board.js';
 import { PARTS, keyOf, newGame, playJob, runPart, pacedStep, warnings, summary } from './balance.mjs';
@@ -95,4 +95,23 @@ test('a stopped game is listed and not compared', () => {
   const rows = [...full, ...mute('Elder', 100), { ...row({ seed: 21, silent: 'Elder' }, 9999), stopped: true }];
   assert.deepEqual(warnings(rows), []);
   assert.match(summary(rows), /Stopped.*Elder/);
+});
+
+test('changes: one tree differs from the set, nothing else', () => {
+  const rules = (change) => Object.fromEntries(newGame({ set: 'groups', seed: 1, change }).pool.map((g) => [g.name, [g.tags, g.rules]]));
+  const now = rules(), differs = (c) => { const r = rules(c); return Object.keys(now).filter((n) => JSON.stringify(now[n]) !== JSON.stringify(r[n])); };
+  assert.deepEqual(differs('fig-oldest'), ['Strangler Fig']);
+  assert.deepEqual(differs('cypress-birth'), ['Cypress']);
+  assert.deepEqual(rules('cypress-birth').Cypress[0], ['conifer']);
+  assert.throws(() => newGame({ set: 'groups', seed: 1, change: 'typo' }));
+});
+// By hand: Aspen hears the planted Birch and wakes Linden, Linden breeds with its oldest neighbour Cypress, Cypress hears the birth.
+test('cypress-birth: Aspen, Linden, Cypress is a chain of three without a death', () => {
+  const s = newGame({ set: 'groups', seed: 1, change: 'cypress-birth' }), G = (n) => structuredClone(s.pool.find((g) => g.name === n));
+  const put = (n, x, y, age) => placeTree(s, G(n), x, y, { age, countdown: [9] });
+  put('Aspen', 2, 2, 1); put('Linden', 3, 2, 2); put('Cypress', 4, 2, 5);
+  placeStep(s, G('Birch'), 1, 2);
+  assert.deepEqual(s.chainLog.map((e) => [e.name, e.wave]), [['Aspen', 1], ['Linden', 2], ['Cypress', 3]]);
+  assert.equal(s.chainLog[2].base, 6); // its one neighbour Linden is 2 years old, x 3
+  assert.equal(s.trees.length, 4);
 });

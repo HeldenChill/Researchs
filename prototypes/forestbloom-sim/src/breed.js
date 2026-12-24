@@ -96,6 +96,7 @@ export function breed(a, b, rng, cfg) {
   let rule = { when, reach: structuredClone(ruleOf(coin()).reach) };
   if (sel.filter) rule.filter = structuredClone(sel.filter);
   if (sel.pick !== undefined) rule.pick = sel.pick;
+  if (sel.by) rule.by = sel.by; // the chooser belongs to the pick
   if (ruleOf(doP).kind) rule.kind = ruleOf(doP).kind; // soil v1: cell targeting belongs to the steps
   rule.do = doSteps;
   const own = grouped(cfg);

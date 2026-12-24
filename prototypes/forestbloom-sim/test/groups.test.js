@@ -118,3 +118,16 @@ test('the old set stores nothing new in a dead tree', () => {
   endSeason(s);
   assert.ok(snag(s, '2,2')); assert.ok(!('lived' in snag(s, '2,2')));
 });
+
+// "pick N by oldest" outside breeding (2026-12-25): the chooser is a word of the rule, `by`.
+const pickRule = (by, filter) => ({ when: { every: 2 }, reach: { range: 1 }, ...(filter && { filter }), pick: 1, ...(by && { by }), do: [{ verb: 'change', op: 'remove' }] });
+test('pick 1 by oldest takes the oldest tree, equal age the one planted first, and draws no luck', () => {
+  const s = board([['Strangler Fig', 2, 2], ['Oak', 1, 1, 3], ['Maple', 3, 2, 7], ['Yew', 3, 3, 7], ['Oak', 1, 2, 5]]);
+  s.rng.shuffle = () => assert.fail('random pick');
+  for (let i = 0; i < 5; i++) assert.deepEqual(selectTargets(s, s.trees[0], pickRule('oldest', { tags: ['broadleaf', 'conifer'] })).map((c) => c.tree.genome.name), ['Maple']);
+});
+test('pick 1 by oldest among dead trees takes the one that lived longest', () => {
+  const s = board([['Rowan', 2, 2]]);
+  s.cells.get('1,1').snag = { tags: ['deadwood'], lived: 2 }; s.cells.get('3,3').snag = { tags: ['deadwood'], lived: 9 };
+  assert.deepEqual(selectTargets(s, s.trees[0], pickRule('oldest', { tags: ['deadwood'] })).map((c) => `${c.x},${c.y}`), ['3,3']);
+});

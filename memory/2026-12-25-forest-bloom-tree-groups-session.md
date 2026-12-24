@@ -32,7 +32,18 @@
 - **No tree hears a birth,** so Linden wakes nobody.
 - Alder multiplies (score × 0.10 without it), Aspen wakes (× 0.18).
 
-Proposed, not applied, one per test: Fig picks the oldest target instead of a random one, Cypress hears a birth instead of a death. 28 games each.
+**Tested, 56 games, owner said yes** ([results](../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#two-changes-tested)). The set is unchanged, both are switches in `balance.mjs`:
+
+- Fig picks the oldest: **failed**, score × 0.86, long chains down. Its victims are 1.7 years old on average, so there is no old neighbor to pick.
+- Cypress hears a birth: score × 1.11, 13% more chains of 3+ steps, its own points 3.8% to 10.7%. Missed the written score rule narrowly. Owner decides.
+
+**Chains and breeding** ([proposal, not approved](../.cursor/plans/design/2026-12-25-forest-bloom-chains-and-breeding.md)):
+
+- A planting chain cannot pass 4 steps: Aspen wakes the whole connected forest at step 2, so later waking finds nobody. Only trees that turn one event into another lengthen it.
+- **Flaw in the code, not repaired:** the year Linden charges is taken from the parent's genes, so lines are born with ever shorter, even negative, life.
+- Bred numbers never grow. 43% of possible mixes copy a parent.
+- Proposed: different groups, older gives the job and younger the rest. Same group, one number one step better.
+- Farmer and scorer never plant bred seeds. Use network and saver to test breeding.
 
 ## Next
 

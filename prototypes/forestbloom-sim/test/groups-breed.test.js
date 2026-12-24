@@ -121,3 +121,13 @@ test('a mutation never changes the group and keeps numbers in the list', () => {
   assert.deepEqual(amounts('Oak'), [10, 20, 30]);
   assert.deepEqual(amounts('Maple'), [20, 30]);
 });
+
+test('the chooser travels with the pick', () => {
+  const fig = structuredClone(G('Strangler Fig')), oak = G('Oak');
+  fig.rules[0].by = 'oldest';
+  const kids = Array.from({ length: 60 }, (_, i) => breed(fig, oak, makeRng(i + 1), CFG).rules[0]);
+  assert.ok(kids.some((r) => r.pick === 1) && kids.some((r) => r.pick === undefined));
+  for (const r of kids) assert.equal(r.by, r.pick === 1 ? 'oldest' : undefined);
+  assert.deepEqual(genomeToSentences(fig)[0].select, { pick: 1, by: 'oldest' });
+  assert.ok(validateSentence(genomeToSentences(fig)[0]).ok);
+});

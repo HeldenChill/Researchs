@@ -28,10 +28,17 @@ export const PARTS = {
 };
 export const keyOf = (j) => [j.set, j.bot, j.seed, j.silent ?? ''].join('|');
 
+// Changes the owner asked to test one at a time (2026-12-25). Not in the set.
+const CHANGES = {
+  'fig-oldest': ['Strangler Fig', (r) => ({ ...r, by: 'oldest' })],
+  'cypress-birth': ['Cypress', ({ filter, ...r }) => ({ ...r, when: { on: 'birth' } })], // age of living neighbours, not of dead ones
+};
+
 // A silent tree, or every tree of a silent group, stays in the draw but its rule never fires.
-export function newGame({ set, seed, silent }) {
+export function newGame({ set, seed, silent, change }) {
   const s = makeState(seed, { ...CFG, presetSet: set });
   if (set === 'reaction') s.pool.find((g) => g.name === 'Yew').rules[0].reach = { range: 2, shape: 'cross' }; // as agreed 2026-12-17
+  if (change) { const [name, edit] = CHANGES[change], g = s.pool.find((p) => p.name === name); g.rules = g.rules.map(edit); }
   for (const g of s.pool) if (silent && (g.name === silent || g.tags[0] === silent)) for (const r of g.rules) r.when = { on: 'never' };
   return s;
 }
