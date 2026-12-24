@@ -1,3 +1,5 @@
+import { groupOf } from './groups.js';
+
 // The 9 presets, copied verbatim from docs/explorations/forest-bloom-word-game/03-presets.md.
 export const PRESETS = [
   { name: 'Oak', tags: ['broadleaf'], lifespan: 12, breedAge: 6, breedCooldown: 3,
@@ -51,3 +53,27 @@ export const REACTION_PRESETS = [
   { name: 'Hawthorn', tags: ['conifer'], lifespan: 10, breedAge: 5, breedCooldown: 3,
     rules: [{ when: { on: 'activate' }, reach: { range: 1 }, do: [{ verb: 'add', amount: 5 }] }] },
 ];
+
+// Group set (design 2026-12-25-forest-bloom-tree-groups, owner approved). Numbers are first values, to be tested.
+// The group is never typed: it is read from the rule (L14). Old trees keep their life and breeding ages.
+const add = (amount) => [{ verb: 'add', amount }];
+const age = (times) => ({ read: 'target age', times });
+const GROUP_RULES = {
+  Oak: { when: { every: 2 }, reach: { range: 1 }, filter: { tags: ['pioneer'] }, do: add(20) },
+  Hawthorn: { when: { on: 'activate' }, reach: { range: 1 }, filter: { tags: ['flowering'] }, do: add(20) },
+  Yew: { when: { every: 1 }, reach: { range: 2, shape: 'cross' }, do: add(age(3)) },
+  'Strangler Fig': { when: { every: 2 }, reach: { range: 1 }, filter: { tags: ['broadleaf', 'conifer'] }, pick: 1,
+    do: [{ verb: 'change', op: 'remove' }, ...add(age(10))] },
+  Maple: { when: { every: 2 }, reach: { range: 1 }, pick: 'per group', do: add(30) },
+  Sequoia: { when: { every: 2 }, reach: { range: 0 }, do: add(age(10)) },
+  Cypress: { when: { on: 'death' }, reach: { range: 1 }, filter: { tags: ['deadwood'] }, do: add(age(3)) }, // of a dead tree: the years it lived
+};
+export const GROUP_PRESETS = [
+  ...REACTION_PRESETS,
+  { name: 'Maple', lifespan: 10, breedAge: 5, breedCooldown: 3 },
+  { name: 'Sequoia', lifespan: 12, breedAge: 6, breedCooldown: 3 },
+  { name: 'Cypress', lifespan: 12, breedAge: 6, breedCooldown: 3 },
+].map((p) => {
+  const rules = structuredClone(GROUP_RULES[p.name] ? [GROUP_RULES[p.name]] : p.rules);
+  return { ...p, tags: [groupOf(rules[0])], rules };
+});

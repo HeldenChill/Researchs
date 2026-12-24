@@ -77,11 +77,11 @@ A throwaway build in a temporary folder gave these facts. The tests below hold t
 **Interfaces:**
 - Produces: `GROUPS: string[]`, `grouped(cfg): boolean`, `groupOf(rule): string`, `canAct(rule): boolean` in `src/groups.js`; `GROUP_PRESETS: Genome[]` in `src/presets.js`; `cfg.presetSet === 'groups'`; `npm run test:paced -- <files>`; `pace()` from `paced.mjs`.
 
-- [ ] **Step 1: Create the branch and commit the design, this plan and the memory note**
+- [x] **Step 1: Create the branch and commit the design, this plan and the memory note**
 
 `git switch -c feat/forestbloom-tree-groups`, then commit those three files: `docs(forest-bloom): design and plan for tree groups`.
 
-- [ ] **Step 2: Paced test runner**
+- [x] **Step 2: Paced test runner**
 
 `paced.mjs` sets its own process to below-normal priority (`os.setPriority`), makes a pacer from `./experiments/dead-paths/pass-1/pacer.mjs`, calls `tick()` in a global `afterEach`, and in a global `after` calls `finish()` and prints `CPU <report as JSON>`. It exports `pace(): Promise<void>`, the same `tick()`, for long loops inside one test. Script in `package.json`:
 
@@ -92,7 +92,7 @@ A throwaway build in a temporary folder gave these facts. The tests below hold t
 Run: `npm run test:paced -- test/breed.test.js test/presets.test.js`
 Expected: all pass, one `CPU` line, `avgOneCpu` at most 0.5.
 
-- [ ] **Step 3: Write the failing tests in `test/groups.test.js`**
+- [x] **Step 3: Write the failing tests in `test/groups.test.js`**
 
 ```js
 test('14 trees, group read from the job', () => {
@@ -133,7 +133,7 @@ test('old set games are unchanged', () => {
 
 Run: `npm run test:paced -- test/groups.test.js`. Expected: FAIL, `groups.js` not found.
 
-- [ ] **Step 4: `src/groups.js`**
+- [x] **Step 4: `src/groups.js`**
 
 `groupOf` reads only `rule.do[0]`: `change` is flowering; `add` to Vitality is broadleaf with a fixed number and conifer with a read amount; everything else is pioneer. `canAct` needs this exact logic:
 
@@ -148,11 +148,11 @@ export function canAct(rule) {
 }
 ```
 
-- [ ] **Step 5: `GROUP_PRESETS`** in the order of `REACTION_PRESETS`, then Maple, Sequoia, Cypress. `tags` is always `[groupOf(rules[0])]`, never typed. Lives, breeding age and rest of the 11 old trees come from `REACTION_PRESETS`. Pool choice in `makeState`.
+- [x] **Step 5: `GROUP_PRESETS`** in the order of `REACTION_PRESETS`, then Maple, Sequoia, Cypress. `tags` is always `[groupOf(rules[0])]`, never typed. Lives, breeding age and rest of the 11 old trees come from `REACTION_PRESETS`. Pool choice in `makeState`.
 
-- [ ] **Step 6: Run** `npm run test:paced -- test/groups.test.js test/presets.test.js test/reaction-presets.test.js`. Expected: PASS.
+- [x] **Step 6: Run** `npm run test:paced -- test/groups.test.js test/presets.test.js test/reaction-presets.test.js`. Expected: PASS.
 
-- [ ] **Step 7: Commit** `feat(forestbloom-sim): 14 trees grouped by their job`
+- [x] **Step 7: Commit** `feat(forestbloom-sim): 14 trees grouped by their job`
 
 ---
 

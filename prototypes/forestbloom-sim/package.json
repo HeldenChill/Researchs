@@ -1,1 +1,1 @@
-{"name":"forestbloom-sim","private":true,"type":"module","scripts":{"test":"node --test"}}
+{"name":"forestbloom-sim","private":true,"type":"module","scripts":{"test":"node --test","test:paced":"node --test --test-isolation=none --import ./paced.mjs"}}
