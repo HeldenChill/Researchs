@@ -139,6 +139,10 @@ const phone=async()=>{
   await p.evaluate(()=>{const s=document.getElementById('store');while(s.children.length<30)s.append(s.children[0].cloneNode(true));dispatchEvent(new Event('resize'))});assert.deepEqual(await fits(),{page:true,tall:true,store:true,scrolls:true});await snap('cards-phone-30');
   assert.deepEqual(errors,[]);
 };
-const hands=()=>[held({width:1280,height:760}),held({width:1366,height:650}),held({width:800,height:800}),held({width:1280,height:760},'reduce'),held({width:390,height:844,deviceScaleFactor:3,isMobile:true,hasTouch:true})];
-// Two waves, because eleven browsers at once are slow enough to miss a card in the air.
-try{await Promise.all(hands());if(process.env.ONLY!=='hand')await Promise.all([pay(),moving(),shown(),phone(),room({width:1280,height:760}),room({width:1366,height:650})]);console.log('Cards: hand, cost, pins, drag, keys, undo, skip, replay, demo, three looks, 30 seeds on a phone OK')}finally{await Promise.all(browsers.map(b=>b.close()))}
+const parts={'hand 1280':()=>held({width:1280,height:760}),'hand 1366':()=>held({width:1366,height:650}),'hand 800':()=>held({width:800,height:800}),'hand calm':()=>held({width:1280,height:760},'reduce'),'hand phone':()=>held({width:390,height:844,deviceScaleFactor:3,isMobile:true,hasTouch:true}),
+  pay,moving,shown,phone,'room 1280':()=>room({width:1280,height:760}),'room 1366':()=>room({width:1366,height:650})};
+for(const [name,part] of Object.entries(parts)){
+  if(process.env.ONLY&&!name.startsWith(process.env.ONLY))continue;
+  try{await part();console.log('OK  ',name)}catch(e){process.exitCode=1;console.log('FAIL',name,String(e.message).replace(/data:image[^'"]+/g,'…').slice(0,300))}
+  finally{while(browsers.length)await browsers.pop().close()}
+}

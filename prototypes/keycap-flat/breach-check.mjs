@@ -114,4 +114,9 @@ const rising=async()=>{
   if(process.env.SEEN)console.log('Rising tiles:',seen);
   assert.ok(top>40&&up.length>60,seen);assert.ok(flat.length>30&&share(flat,x=>x.foot)>70,seen);assert.ok(share(tall,x=>x.left>x.right+20)>70,seen);assert.ok(fall<26,seen);assert.deepEqual(errors,[]);
 };
-try{if(process.env.ONLY==='rising'){await rising();console.log('Rising tiles only OK')}else{await Promise.all([mouse(),rising(),moving(),phone(),whole(),looks([1,2,3,4,9]),looks([5,6,7,8]),looks([8,2,4,5,1],true)]);console.log('Breach page: plan, plant, undo, years, story, skip, sound, nine looks, rising tiles, keyboard and phone OK')}}finally{await Promise.all(browsers.map(b=>b.close()))}
+const parts={mouse,rising,moving,phone,whole,'looks 1 2 3 4 9':()=>looks([1,2,3,4,9]),'looks 5 to 8':()=>looks([5,6,7,8]),'looks on a year':()=>looks([8,2,4,5,1],true)};
+for(const [name,part] of Object.entries(parts)){
+  if(process.env.ONLY&&!name.startsWith(process.env.ONLY))continue;
+  try{await part();console.log('OK  ',name)}catch(e){process.exitCode=1;console.log('FAIL',name,String(e.message).replace(/data:image[^'"]+/g,'…').slice(0,300))}
+  finally{while(browsers.length)await browsers.pop().close()}
+}
