@@ -44,6 +44,15 @@ export function selectTargets(state, tree, rule) {
   let out = rule.kind === 'cells' && !tags ? cells : tags?.includes('deadwood')
     ? cells.filter((c) => c.snag && c.snag.tags.some((t) => tags.includes(t)))
     : cells.filter((c) => c.tree && (!tags || c.tree.genome.tags.some((t) => tags.includes(t))));
+  if (rule.pick === 'per group') { // FBW-25 one per group: the oldest tree of each group, ties by lower order
+    const top = new Map();
+    for (const { tree: t } of out) {
+      const best = t && top.get(t.genome.tags[0]);
+      if (t && (!best || t.age > best.age || (t.age === best.age && t.order < best.order))) top.set(t.genome.tags[0], t);
+    }
+    const keep = new Set(top.values());
+    out = out.filter((c) => keep.has(c.tree));
+  }
   const forced = rule.do.some((d) => d.verb === 'change' && d.op === 'create child');
   if (forced && typeof rule.pick === 'number') {
     // FBG-14 forced breed: oldest neighbours first, ties by lower order.

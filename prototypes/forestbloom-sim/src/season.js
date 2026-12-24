@@ -1,9 +1,13 @@
 // Season order, death and blight.
 import { key } from './board.js';
 import { depositDeath } from './soil.js';
+import { grouped } from './groups.js';
 
 // Life length in seasons: genome lifespan x cfg.lifeScale (1 = unchanged).
 export const lifeOf = (state, tree) => tree.genome.lifespan * (state.cfg.lifeScale ?? 1);
+
+// Group set only: a dead tree remembers the years it lived (Cypress).
+const lived = (state, tree) => (grouped(state.cfg) ? { lived: tree.age } : {});
 
 // age: normal snag. removed: old (age >= lifespan - oldAgeMargin) gives a normal snag, young a blight snag.
 export function killTree(state, tree, cause) {
@@ -12,7 +16,7 @@ export function killTree(state, tree, cause) {
   const cell = state.cells.get(key(tree.x, tree.y));
   depositDeath(state, tree, lifeOf(state, tree), old, cause);
   cell.tree = null;
-  cell.snag = blight ? { tags: ['deadwood', 'blight', ...tree.genome.tags], blight: true, fromId: tree.id } : { tags: ['deadwood'], blight: false, fromId: tree.id };
+  cell.snag = blight ? { tags: ['deadwood', 'blight', ...tree.genome.tags], blight: true, fromId: tree.id, ...lived(state, tree) } : { tags: ['deadwood'], blight: false, fromId: tree.id, ...lived(state, tree) };
   if (blight) state.stats.blightSnags++;
   tree.alive = false;
   state.trees = state.trees.filter((t) => t !== tree);
@@ -51,7 +55,7 @@ export function ageAndBlight(state) {
     const cell = state.cells.get(key(t.x, t.y)), life = lifeOf(state, t);
     depositDeath(state, t, life, t.age >= life - state.cfg.oldAgeMargin, 'blight');
     cell.tree = null;
-    cell.snag = { tags: ['deadwood', 'blight', ...t.genome.tags], blight: true, fromId: t.id };
+    cell.snag = { tags: ['deadwood', 'blight', ...t.genome.tags], blight: true, fromId: t.id, ...lived(state, t) };
     t.alive = false;
     deaths.push(t);
     state.stats.blightSnags++;

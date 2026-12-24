@@ -166,7 +166,7 @@ export function canAct(rule) {
 - Consumes: `grouped(cfg)`, `GROUP_PRESETS`.
 - Produces: `rule.pick === 'per group'`; `snag.lived: number`, only in the set `groups`. `{ read: 'target age' }` means the years lived when the target is a dead tree.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 Helper: `board(list)` makes a 6×6 board with `{ chainMode: 'waves', scoring: 'd', seasonMode: 'multi', presetSet: 'groups', mutationChance: 0 }` and seed 1. A list entry is `[name, x, y, age = 0, due = false]`. The countdown is 1 when due, else 9. `year(list)` runs `endSeason` and returns the state.
 
@@ -185,17 +185,17 @@ Helper: `board(list)` makes a 6×6 board with `{ chainMode: 'waves', scoring: 'd
 | `Hawthorn and Oak` | Aspen (1,1), Hawthorn (2,1), Linden (3,1), Rowan (3,2), Oak (0,1), then `placeStep` Willow at (0,0) | gained 80: Oak 40, Hawthorn 40 |
 | `old set stores nothing new` | old Oak age 11 in the set `reaction` | dead tree has no `lived` field |
 
-- [ ] **Step 2: Run** `npm run test:paced -- test/groups.test.js`. Expected: the `Maple`, `Cypress` and `old age` rows FAIL.
+- [x] **Step 2: Run** `npm run test:paced -- test/groups.test.js`. Expected: the `Maple`, `Cypress` and `old age` rows FAIL.
 
-- [ ] **Step 3: Implement**
+- [x] **Step 3: Implement**
 
 `selectTargets`: for `'per group'` keep, for each `tree.genome.tags[0]`, the cell with the oldest tree. Equal age: lower `order`. Result stays in cell order. No random draw.
 `season.js`: both places that make a dead tree add `lived: tree.age` when `grouped(state.cfg)`.
 `rawAmount`: age is `cell.tree?.age ?? cell.snag?.lived ?? 0`.
 
-- [ ] **Step 4: Run** `npm run test:paced -- test/groups.test.js test/rules.test.js test/season.test.js test/waves.test.js test/triggers.test.js`. Expected: PASS.
+- [x] **Step 4: Run** `npm run test:paced -- test/groups.test.js test/rules.test.js test/season.test.js test/waves.test.js test/triggers.test.js`. Expected: PASS.
 
-- [ ] **Step 5: Commit** `feat(forestbloom-sim): one per group and years lived`
+- [x] **Step 5: Commit** `feat(forestbloom-sim): one per group and years lived`
 
 ---
 

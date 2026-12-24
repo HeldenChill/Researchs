@@ -53,7 +53,7 @@ function listenersOf(state, ev) {
 }
 
 function rawAmount(state, step, cell) {
-  const age = cell.tree?.age ?? 0;
+  const age = cell.tree?.age ?? cell.snag?.lived ?? 0;
   return typeof step.amount !== 'object' ? step.amount
     : step.amount.read === 'seeds' ? (state.seeds ?? 0) * step.amount.times : age * step.amount.times;
 }
