@@ -1,6 +1,6 @@
 ---
 name: forest-bloom-art-concepts-session
-description: Forest_Bloom art handoff for 2026-12-24. Pixel board like Into the Breach is liked and is now played with cards, seeds, real hybrids and life motions. The owner reacted to the cards only: smooth ones were "terrible", so all cards are now pixel art in one centered hand, with three ways to show a bred card. Nine score looks stay, no pick. Also holds the earlier work of that day, from 24 concepts to Simple trees and True to rules.
+description: Forest_Bloom art handoff for 2026-12-24. Pixel board like Into the Breach is liked and is now played with cards, seeds, real hybrids and life motions. The owner reacted to the cards only: smooth ones were "terrible", so all cards are now pixel art in one centered hand, with three ways to show a bred card. Nine score looks stay, no pick. Newest: a Flat, 3D and 3D flat view switch, built on branch feat/pixel-board-3d, not merged, not judged by the owner. Also holds the earlier work of that day, from 24 concepts to Simple trees and True to rules.
 metadata:
   type: project
 ---
@@ -9,9 +9,11 @@ metadata:
 
 **Resume here for Forest_Bloom art.** Open [breach-trees.html](../docs/explorations/forest-bloom-word-game/breach-trees.html) and press 1 to 9.
 
+**Newest, built, not judged:** the [Flat and 3D view switch](#flat-and-3d-view-switch) on branch `feat/pixel-board-3d`, local, not merged. Finished 2026-12-25. Open question for the owner: keep 3D?
+
 **Where it stands.** The owner could not understand play in the grove demo and asked for pixel art like Into the Breach, with clusters of trees. That page got "ohh, it good". The open problem is showing how points are made. Eight looks without words are built, plus the older list as look 9. The owner reported errors in Rising tiles, they were fixed, and the answer was "ok, good". Then: "let it be like that now", so **all nine looks stay and none is picked**.
 
-**Newest part:** [pixel cards in one hand](#pixel-cards-in-one-hand), on top of [cards, life and hybrids](#cards-life-and-hybrids). The owner has seen the page twice since then and spoke about the cards both times. The first cards, smooth paper with a separate seed box, were "terrible". The pixel version got "ok" together with the request to save the session. **That is not a pick.** Nothing was said about the hybrid looks on the board or the motions for growing, dying and breeding.
+**Before that:** [pixel cards in one hand](#pixel-cards-in-one-hand), on top of [cards, life and hybrids](#cards-life-and-hybrids). The owner has seen the page twice since then and spoke about the cards both times. The first cards, smooth paper with a separate seed box, were "terrible". The pixel version got "ok" together with the request to save the session. **That is not a pick.** Nothing was said about the hybrid looks on the board or the motions for growing, dying and breeding.
 
 **Next, in this order**
 
@@ -24,7 +26,7 @@ metadata:
 
 Do not draw a new theme or style round, and do not continue Living keycaps, unless asked. Do not delete the looks that lose without asking.
 
-**State.** Branch `main`, everything from this day uncommitted. Commit only when the owner asks. No rule, vocabulary, simulator or balance change was made. The pixel page is only a local file. Older versions are in `.superpowers/sdd/2026-12-24-pixel-board-cards-life-hybrids/`, outside git, with the ledger of decisions: `base/` from before the cards, `before-balatro/` with the first cards, `before-pixel-cards/` with the smooth paper cards, `tools/` with small picture scripts. Keep that folder until the work is committed. The online private copy of the grove demo is an old version.
+**State.** The work up to the pixel cards is on `main` (`7463c12`). The view switch is on `feat/pixel-board-3d`, local only. Commit only when the owner asks; for the view switch, one commit per task was agreed in the plan. No rule, vocabulary, simulator or balance change was made. The pixel page is only a local file. Older versions are in `.superpowers/sdd/2026-12-24-pixel-board-cards-life-hybrids/`, outside git, with the ledger of decisions: `base/` from before the cards, `before-balatro/` with the first cards, `before-pixel-cards/` with the smooth paper cards, `tools/` with small picture scripts. Keep that folder until the work is committed. The online private copy of the grove demo is an old version.
 
 ## What the owner said
 
@@ -59,6 +61,30 @@ Do not draw a new theme or style round, and do not continue Living keycaps, unle
 | 27 | "i want each tree in hand is a card, and have balatro style like this http://127.0.0.1:8771/" (the Game Product page) | Hand and seeds rebuilt as [Balatro style cards](#pixel-cards-in-one-hand). |
 | 28 | "make it pixel art too, and center all card (even the card be breed). Try other way to showing that what card randomfrom pool, what card is hybrid, now it Ui is terrible" | [Pixel cards in one hand](#pixel-cards-in-one-hand), three ways to show a bred card. |
 | 29 | "ok, update memory with this all session's content. Update playbook to absord all experience we gain in this session too" | Stopped here. The question which way reads best for bred cards was not answered. |
+
+## Flat and 3D view switch
+
+2026-12-24, evening. The owner asked "try to build a 3D version of this demo", got a throwaway three.js page (`breach-trees-3d.html`), gave no verdict, asked for a plan and picked **view switch**: Flat stays what loads, 3D is a choice on the same page. [Design](../.cursor/plans/design/2026-12-24-pixel-board-3d-view-switch.md) · [Plan, 4 tasks](../.cursor/plans/implement/2026-12-24-pixel-board-3d-view-switch.md). Claude asked whether to execute it here, with the branch, local commits and the removal of the spike at the end. The owner answered by starting the inline execution ("inline /superpowers:executing-plans for me"), later "stop", without a reason, then "We will continue in other new session". In that session: "continue", and the plan was finished.
+
+| Task | State |
+|---|---|
+| 1. Checks run one browser at a time | Done, `247bcba`. Breach 8/8, cards 11/11, life and hybrids OK on the flat page |
+| 2. The switch | Done, `60b0656`. Flat is pixel-identical to the page at `7463c12` |
+| 3. No WebGL, lost GPU context | Done, `a5d80d9`. Without WebGL the page stays flat, greys out the 3D choices and says why. After a lost context the board comes back by itself |
+| 4. Remove the spike, final checks, this note | Done, in the commit that holds this line. The spike page and `src/breach3d.js` are gone |
+
+**Final checks**, on the final build: switch 7/7. Breach 8/8, cards 11/11 and life OK, in Flat and in 3D. Breach 8/8 in 3D flat. Cards and life were not run in 3D flat, and hybrids (`genes-check.mjs`) only before the switch: neither was in the plan. The final review was a self-review by Claude, no separate reviewer.
+
+**On the page now:** one dropdown, Flat / 3D / 3D flat, in the row of Cards and All trees, and a ↺ button in 3D. Drag, `Z`, `X` and `R` turn the board. Claude looked at 3D at 1280, 800 and 390 px wide: no new row and no cell newly covered. The page grew to about 670 KB. The owner has not judged the switch.
+
+**Next:** ask the owner whether to keep 3D, then merge or drop the branch.
+
+**Useful**
+
+- After a lost WebGL context three.js restores itself, but resets the clear color to solid black. Set it again before the first frame.
+- Checks stay serial because of the CPU budget. One check browser alone measured 0 to 114 % of one logical processor over 2.5 s samples (first 35 s of a run), so even serial runs pass the 70 % line at moments. The flat set takes about 2 minutes. Run it in the background on a copy of the page (`PAGE=`), so that building does not disturb it.
+- `VIEW=3d` or `VIEW=3d-sprites` runs a page check in that view. `ONLY=<start of a part's name>` runs one part.
+- Seen in the code, not reproduced: after a full turn, ↺ ends at yaw 405 instead of 45, so `3D flat` may keep drawing raised tiles in 3D. Turn polish is outside this plan.
 
 ## Cards, life and hybrids
 

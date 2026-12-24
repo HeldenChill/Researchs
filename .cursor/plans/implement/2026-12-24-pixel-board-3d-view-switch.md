@@ -83,11 +83,11 @@ Unchanged: `src/view.js`, `src/trees3d.js`, `src/land.js`, `src/life.js`, `src/p
 **Interfaces:**
 - Produces: each check prints `OK   <part>` or `FAIL <part> <message>` and exits 1 on any failure. `ONLY=<prefix>` runs the parts whose name starts with it.
 
-- [ ] **Step 1: Branch**
+- [x] **Step 1: Branch**
 
 Run: `git switch -c feat/pixel-board-3d`. The uncommitted spike comes along.
 
-- [ ] **Step 2: Commit the spike sources and these documents**
+- [x] **Step 2: Commit the spike sources and these documents**
 
 `git status --short` must list only: modified `breach.js`, `land.js`, `life.js`, `pixel-trees.js`; untracked `board3d.js`, `breach3d.js`, `trees3d.js`, `view.js`, `breach-trees-3d.html` and the two `2026-12-24-pixel-board-3d-view-switch.md` files. Anything else: stop and ask.
 
@@ -100,7 +100,7 @@ git commit -m "docs(pixel-board): design and plan for the view switch"
 
 `breach3d.js` and `breach-trees-3d.html` stay untracked. Task 4 removes them.
 
-- [ ] **Step 3: `breach-check.mjs` runs its parts one at a time**
+- [x] **Step 3: `breach-check.mjs` runs its parts one at a time**
 
 Replace the last line (`try{if(process.env.ONLY==='rising')…`) with:
 
@@ -113,7 +113,7 @@ for(const [name,part] of Object.entries(parts)){
 }
 ```
 
-- [ ] **Step 4: The same in `cards-check.mjs`**
+- [x] **Step 4: The same in `cards-check.mjs`**
 
 Replace the last three lines (`const hands=…`, the "Two waves" comment, the `try` line) with the same loop over:
 
@@ -122,7 +122,7 @@ const parts={'hand 1280':()=>held({width:1280,height:760}),'hand 1366':()=>held(
   pay,moving,shown,phone,'room 1280':()=>room({width:1280,height:760}),'room 1366':()=>room({width:1366,height:650})};
 ```
 
-- [ ] **Step 5: Baseline on the current sources**
+- [x] **Step 5: Baseline on the current sources**
 
 ```bash
 T="$(mktemp -d)"; node build.mjs src/breach.js src/breach-page.html "$T/now.html"
@@ -133,7 +133,7 @@ unset PAGE
 
 Expected: 8 `OK` lines, 11 `OK` lines, `Life: … OK`, `Hybrids: … OK`.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add breach-check.mjs cards-check.mjs
@@ -157,7 +157,7 @@ git commit -m "test(pixel-board): run browser checks one at a time"
   - Page ids `#pick`, `#sight`, `#view`, `#spin-home`.
   - `VIEW=3d` or `VIEW=3d-sprites` makes a page check choose that view after each load.
 
-- [ ] **Step 1: Write `view-check.mjs`**
+- [x] **Step 1: Write `view-check.mjs`**
 
 ```js
 // The view switch of breach-trees.html, one browser at a time.
@@ -241,14 +241,14 @@ for(const [name,part] of Object.entries({flat,trip,telling,turning,layout})){
 
 `298` is the score of one year from the start board, the number `breach-check.mjs` already asserts.
 
-- [ ] **Step 2: Let the three page checks run in a chosen view**
+- [x] **Step 2: Let the three page checks run in a chosen view**
 
 - `breach-check.mjs`: add `if(process.env.VIEW)await p.select('#view',process.env.VIEW);` after `await p.goto(url);` in `open()`, and again in `rising()` after the `waitForFunction` that follows `p.reload()`.
 - `cards-check.mjs`: the same line after `await p.goto(url);` in `open()`.
 - `life-check.mjs`: the same line after the `waitForFunction` that follows `p.goto(url)`.
 - In `breach-check.mjs` (`rising`) and `life-check.mjs`, pass the `getContext` override's options to 2D canvases only: `function(k,a){return make.call(this,k,k==='2d'?{willReadFrequently:true}:a)}`.
 
-- [ ] **Step 3: Run, expect failure**
+- [x] **Step 3: Run, expect failure**
 
 ```bash
 git show 7463c12:docs/explorations/forest-bloom-word-game/breach-trees.html > "$TEMP/pixel-before.html"
@@ -258,7 +258,7 @@ VIEW=3d ONLY=mouse nice -n 10 node breach-check.mjs
 
 Expected: 5 `FAIL` lines from the first, 1 from the second, each because `#view`, `#spin-home` or `#pick` does not exist.
 
-- [ ] **Step 4: Page markup and styles in `src/breach-page.html`**
+- [x] **Step 4: Page markup and styles in `src/breach-page.html`**
 
 Replace the `<div id="deck" …>…</div>` element with:
 
@@ -279,7 +279,7 @@ Styles:
 | `#try,#set,#deck{pointer-events:auto;max-width:330px}` in `max-width:1119px` | `#deck` becomes `#pick` |
 | `#deck{position:absolute;right:12px;top:84px}` in `761px` to `1119px` | `#pick{position:absolute;right:12px;top:84px}` |
 
-- [ ] **Step 5: `src/board3d.js`**
+- [x] **Step 5: `src/board3d.js`**
 
 - Delete `import {useView} from './view.js';` and the line `useView(board);`.
 - `const board={flat:false,` becomes `export const view3d={sprites:false,`. Rename `flat` to `sprites` in `columns()`, `render()` and the parameter of `draw()`.
@@ -291,7 +291,7 @@ Styles:
 - `$('spin-home').onclick=reset;`
 - Delete the row, select and buttons made in script, the load-time `touchAction`, `document.title=…` and the `$('say').textContent+=…` line.
 
-- [ ] **Step 6: `src/breach.js`**
+- [x] **Step 6: `src/breach.js`**
 
 - Import: `import {view,useView} from './view.js';` and `import {view3d} from './board3d.js';`
 - In `paintLand()`, use `flatLeft(i)` and `flatTop(i)` in the `sides(…)` and `tile(…)` calls. That sheet is only ever drawn on the flat board.
@@ -309,7 +309,7 @@ const showView=name=>{
 $('view').onchange=e=>{thock(3);showView(e.target.value)};
 ```
 
-- [ ] **Step 7: Build and check the switch**
+- [x] **Step 7: Build and check the switch**
 
 ```bash
 node build.mjs src/breach.js src/breach-page.html ../../docs/explorations/forest-bloom-word-game/breach-trees.html
@@ -318,7 +318,7 @@ BASE="$TEMP/pixel-before.html" nice -n 10 node view-check.mjs
 
 Expected: `OK` for `flat`, `trip`, `telling`, `turning`, `layout`.
 
-- [ ] **Step 8: Page checks in every view**
+- [x] **Step 8: Page checks in every view**
 
 ```bash
 nice -n 10 node breach-check.mjs; nice -n 10 node cards-check.mjs; nice -n 10 node life-check.mjs
@@ -328,7 +328,7 @@ VIEW=3d-sprites nice -n 10 node breach-check.mjs; unset VIEW
 
 Expected: 8 `OK`, 11 `OK`, `Life: … OK`, the same again in 3D, then 8 `OK`.
 
-- [ ] **Step 9: Commit**
+- [x] **Step 9: Commit**
 
 ```bash
 git add view-check.mjs breach-check.mjs cards-check.mjs life-check.mjs src/breach-page.html src/breach.js src/board3d.js ../../docs/explorations/forest-bloom-word-game/breach-trees.html
@@ -347,7 +347,7 @@ git commit -m "feat(pixel-board): choose Flat or 3D on the pixel page"
 - Consumes: `view3d.start()`, `showView(name)`.
 - Produces: `start()` returns `false` without WebGL, on the first and every later call.
 
-- [ ] **Step 1: Add two parts to `view-check.mjs`** and add `nowebgl,lost` to the object of the last loop
+- [x] **Step 1: Add two parts to `view-check.mjs`** and add `nowebgl,lost` to the object of the last loop
 
 ```js
 const nowebgl=async()=>{
@@ -365,16 +365,16 @@ const lost=async()=>{
 };
 ```
 
-- [ ] **Step 2: Run, expect failure**
+- [x] **Step 2: Run, expect failure**
 
 Run: `ONLY=nowebgl nice -n 10 node view-check.mjs`, then `ONLY=lost nice -n 10 node view-check.mjs`
 Expected: `nowebgl` fails with the view left at `3d`. `lost` fails with "the board comes back by itself".
 
-- [ ] **Step 3: `view3d.start()` in `src/board3d.js`**
+- [x] **Step 3: `view3d.start()` in `src/board3d.js`**
 
-Create only while `renderer===null`, inside `try`; on a throw set `renderer=false`; `return renderer!==false`. After creating, add `gl.addEventListener('webglcontextrestored',()=>request());`. three.js restores its own state first.
+Create only while `renderer===null`, inside `try`; on a throw set `renderer=false`; `return renderer!==false`. After creating, add `gl.addEventListener('webglcontextrestored',()=>{renderer.setClearColor(0x000000,0);request()});`. three.js restores itself first, but resets the clear color to solid black, so without the first call one frame has a black background (found while executing).
 
-- [ ] **Step 4: `showView` in `src/breach.js`**
+- [x] **Step 4: `showView` in `src/breach.js`**
 
 Replace `if(three)view3d.start();` with:
 
@@ -382,7 +382,7 @@ Replace `if(three)view3d.start();` with:
 if(three&&!view3d.start()){for(const o of $('view').options)o.disabled=o.value!=='flat';$('view').value='flat';return say('This browser cannot draw in 3D.')}
 ```
 
-- [ ] **Step 5: Build and run the whole switch check**
+- [x] **Step 5: Build and run the whole switch check**
 
 ```bash
 node build.mjs src/breach.js src/breach-page.html ../../docs/explorations/forest-bloom-word-game/breach-trees.html
@@ -391,7 +391,7 @@ BASE="$TEMP/pixel-before.html" nice -n 10 node view-check.mjs   # made in Task 2
 
 Expected: 7 `OK` lines.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add view-check.mjs src/board3d.js src/breach.js ../../docs/explorations/forest-bloom-word-game/breach-trees.html
@@ -406,7 +406,7 @@ git commit -m "fix(pixel-board): stay flat without WebGL, repaint after a lost c
 - Delete: `src/breach3d.js`, `docs/explorations/forest-bloom-word-game/breach-trees-3d.html`
 - Modify: `src/board3d.js` (header comment), `memory/2026-12-24-forest-bloom-art-concepts-session.md`
 
-- [ ] **Step 1: Remove the spike entry and page**
+- [x] **Step 1: Remove the spike entry and page**
 
 ```bash
 rm src/breach3d.js ../../docs/explorations/forest-bloom-word-game/breach-trees-3d.html
@@ -415,25 +415,25 @@ grep -rn "breach3d\|breach-trees-3d" . ../../docs
 
 Expected: the `grep` prints nothing.
 
-- [ ] **Step 2: Fix the header comment of `src/board3d.js`**
+- [x] **Step 2: Fix the header comment of `src/board3d.js`**
 
 Its third line becomes `// At the first view (yaw 45, pitch 30) the land matches the flat art but for a few hundred pixels on the slab rim.`
 
-- [ ] **Step 3: Final gates on the final build**
+- [x] **Step 3: Final gates on the final build**
 
 Rebuild, then run Task 3 Step 5 and Task 2 Step 8. Expected: 7 `OK`, then 8, 11 and `Life: … OK` flat and in 3D, then 8 in `3d-sprites`. Record the counts.
 
-- [ ] **Step 4: Note the result**
+- [x] **Step 4: Note the result**
 
 Add to `memory/2026-12-24-forest-bloom-art-concepts-session.md`: the view switch, branch and commits, the gate counts, and the open question "keep 3D?".
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/board3d.js ../../docs/explorations/forest-bloom-word-game/breach-trees.html ../../memory/2026-12-24-forest-bloom-art-concepts-session.md
 git commit -m "chore(pixel-board): drop the 3D spike page, note the view switch"
 ```
 
-- [ ] **Step 6: Show the owner**
+- [x] **Step 6: Show the owner**
 
 Open `docs/explorations/forest-bloom-word-game/breach-trees.html` and send one screenshot in Flat and one in 3D.

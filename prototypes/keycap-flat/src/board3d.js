@@ -1,6 +1,6 @@
 // The 3D board of the pixel demo. breach.js keeps the game and draws its 2D effects. This says where each cell
 // stands on screen, and draws the land and the trees with three.js on the stage's own pixel grid.
-// At the first view (yaw 45, pitch 30) the land lines up with the flat art pixel for pixel.
+// At the first view (yaw 45, pitch 30) the land matches the flat art but for a few hundred pixels on the slab rim.
 import * as THREE from 'three';
 import {N,CLIFF,LAND,tile,earth,walls,DEEP} from './land.js';
 import {canvas,mix,random} from './pixel-trees.js';
