@@ -1,8 +1,14 @@
-// Merged breeding, switch breedRule 'merge' (design 2026-12-25-forest-bloom-merging-abilities). No luck in here: breed.js draws the coin.
+// Merged breeding, switch breedRule 'merge' (design 2026-12-25-forest-bloom-merging-abilities). breed.js draws the coin for the body.
 // A tree has up to two abilities, the main one first. Sizes are first values, to be tested.
 import { canAct, groupOf } from './groups.js';
 
-const SLOTS = 2, MAX_RANGE = 3, MAX_LIFE = 12; // 12: no drawn tree lives longer
+const SLOTS = 2;
+// Breeding is no sure gain (owner, 2026-12-25): each number of a child rolls once, rarely a step up, rarely a step down, else it stays.
+// An ability both parents have rises twice as often.
+const RISE = 0.1, FALL = 0.1;
+// [step, lowest, highest]. Life and range end at the best drawn tree, ability numbers two steps past it. cfg.mergeMax moves the highest.
+// times: points from age. years: taken from another tree.
+const STATS = { life: [2, 4, 12], range: [1, 1, 2], points: [10, 10, 50], times: [2, 3, 14], soil: [1, 1, 3], boost: [0.5, 0.5, 1.5], years: [1, 1, 4] };
 
 export function abilityOf(d) {
   if (d.verb === 'activate') return 'wake';
@@ -38,31 +44,50 @@ function starting(step) {
   if (name === 'life') d.amount = -1;
   return d;
 }
-// One step stronger. Waking, breeding and clearing have no number: they reach one cell farther, else the tree lives longer.
-// With reach and life both full such an ability is full-grown, and the child may equal its parent.
-function grow(tree, d) {
-  const name = abilityOf(d), { reach } = tree.rules[0], part = reach.parts?.[0] ?? reach;
-  if (name === 'points') { if (byAge(d)) d.amount.times += 2; else d.amount += 10; }
-  else if (name === 'soil') d.amount += 1;
-  else if (name === 'boost') d.amount += 0.5;
-  else if (name === 'life') d.amount -= 1;
-  else if (part.range > 0 && part.range < MAX_RANGE) part.range++;
-  else tree.lifespan = Math.min(MAX_LIFE, tree.lifespan + 2);
-}
-
+// The body with the other parent's ability in it. No luck in here.
 export function mergeTrees(body, other) {
   const tree = { tags: [], lifespan: body.lifespan, rules: [structuredClone(body.rules[0])] }, rule = tree.rules[0];
-  const mine = abilitiesOf(rule), theirs = abilitiesOf(other.rules[0]), shared = mine.filter((d) => has(theirs, abilityOf(d)));
+  const mine = abilitiesOf(rule), theirs = abilitiesOf(other.rules[0]);
   let abilities = mine;
-  for (const d of shared) grow(tree, d);
-  if (mine.length < SLOTS || !shared.length) {
+  if (mine.length < SLOTS || !mine.some((d) => has(theirs, abilityOf(d)))) {
     const keep = mine.slice(0, SLOTS - 1), room = { ...rule, do: keep };
     const joins = theirs.find((d) => !has(mine, abilityOf(d)) && fits(d, room));
     if (joins) abilities = [...keep, starting(joins)];
-    else if (!shared.length) grow(tree, mine[0]);
   }
   rule.do = [...abilities];
   if (timedWake(rule) && !has(rule.do, 'life')) rule.do.push({ verb: 'add', amount: -1, to: 'lifespan' });
   tree.tags = [groupOf(rule)];
   return tree;
+}
+
+const partOf = (rule) => rule.reach.parts?.[0] ?? rule.reach;
+// A mutation may not pass the highest range either. Its other lists end inside the limits.
+export const reachFits = (rule, max) => !(partOf(rule).range > (max?.range ?? STATS.range[2]));
+
+export function driftStats(child, body, other, rng, max) {
+  const tree = structuredClone(child), rule = tree.rules[0], part = partOf(rule);
+  const [mine, theirs] = [body, other].map((p) => abilitiesOf(p.rules[0])), shared = (name) => has(mine, name) && has(theirs, name);
+  const roll = (stat, value, twice) => {
+    const [step, low, high] = STATS[stat], r = rng.next();
+    if (r < FALL) return Math.max(low, value - step);
+    return r >= 1 - (twice ? 2 : 1) * RISE ? Math.min(max?.[stat] ?? high, value + step) : value;
+  };
+  tree.lifespan = roll('life', tree.lifespan);
+  if (part.range > 0) part.range = roll('range', part.range, ['wake', 'birth', 'clear'].some(shared)); // these have no number, their reach is their size
+  for (const d of abilitiesOf(rule)) {
+    const name = abilityOf(d), twice = shared(name);
+    if (name === 'points' && byAge(d)) d.amount.times = roll('times', d.amount.times, twice);
+    else if (name === 'life') d.amount = -roll('years', -d.amount, twice);
+    else if (typeof d.amount === 'number') d.amount = roll(name, d.amount, twice);
+  }
+  return tree;
+}
+
+// How strong a kind of tree is, for bots that keep the best seeds: one per ability, one per step above the lowest number.
+export function strength({ lifespan, rules: [rule] }) {
+  const steps = (stat, value) => (value - STATS[stat][1]) / STATS[stat][0], reach = partOf(rule).range;
+  return steps('life', lifespan) + (reach > 0 ? steps('range', reach) : 0) + abilitiesOf(rule).reduce((sum, d) => {
+    const name = abilityOf(d);
+    return sum + 1 + (name === 'points' && byAge(d) ? steps('times', d.amount.times) : name === 'life' ? steps('years', -d.amount) : typeof d.amount === 'number' ? steps(name, d.amount) : 0);
+  }, 0);
 }

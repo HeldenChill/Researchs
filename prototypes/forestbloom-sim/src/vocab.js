@@ -310,6 +310,6 @@ export const LAWS = [
   ['L15', 'Every child can act: a mix whose job, its first step, can never change anything becomes the whole sentence of the parent that gave the job.'],
   ['L16', 'Waking for a price: a tree woken by a sentence that also takes years acts first and pays after. No act, no price.'],
   // A switch under test, not in the set (design 2026-12-25-forest-bloom-merging-abilities).
-  ['L17', 'Merged breeding (switch breedRule merge): one coin picks the body, which gives when, where, whom, life and its abilities. Shared abilities grow one step. Another ability joins at starting size if it can act, two at most. If neither happens, the main ability grows. Growth never brings life above 12 years.'],
+  ['L17', 'Merged breeding (switch breedRule merge): one coin picks the body, which gives when, where, whom, life and its abilities. Another ability joins at starting size if it can act, two at most. Then each number rolls once: 1 in 10 a step up, 1 in 10 a step down, else it stays. An ability both parents have rises twice as often. Life ends at 12 years, reach at 2 cells, ability numbers two steps past the strongest drawn tree.'],
   ['L18', 'With merged breeding, a birth takes one partner, the oldest target, and waking on a timer costs each woken tree one year after it acted, or the years the tree takes anyway.'],
 ].map(([id, text]) => ({ id, text }));

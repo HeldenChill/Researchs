@@ -3,6 +3,7 @@
 import { canPlace, rootsOf, inRange } from './board.js';
 import { play, nextCost, availableSeeds, endSeason } from './economy.js';
 import { cloneState, candidates } from './agent.js';
+import { strength } from './merge.js';
 
 const dist = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 const legal = (state) => [...state.cells.values()].filter((c) => canPlace(state, c.x, c.y));
@@ -13,9 +14,16 @@ export function centre(state) {
   return canPlace(state, m, m) ? state.cells.get(`${m},${m}`) : legal(state)[0] ?? null;
 }
 
-// n oldest available seeds, never the card being planted; null when there are not enough.
+// Oldest first. cfg.bestSeeds, a switch for tests: strongest first, and the weakest pay.
+export function seedsToPlant(state) {
+  const seeds = availableSeeds(state);
+  return state.cfg.bestSeeds ? seeds.sort((a, b) => strength(b.genome) - strength(a.genome)) : seeds;
+}
+
+// n seeds to pay with, the oldest, never the card being planted; null when there are not enough.
 export function oldestSeeds(state, n, excludeId) {
-  const seeds = availableSeeds(state).filter((it) => it.id !== excludeId).slice(0, Math.max(0, n));
+  const all = state.cfg.bestSeeds ? seedsToPlant(state).reverse() : availableSeeds(state);
+  const seeds = all.filter((it) => it.id !== excludeId).slice(0, Math.max(0, n));
   return seeds.length < n ? null : seeds.map((it) => it.id);
 }
 
@@ -51,7 +59,7 @@ const spreadScore = (state, c) => {
 
 const handCard = (state) => (state.hand.length ? { from: 'hand', index: 0 } : null);
 const storeCard = (state, filter = () => true) => {
-  const it = availableSeeds(state).find((s) => filter(s.genome));
+  const it = seedsToPlant(state).find((s) => filter(s.genome));
   return it ? { from: 'store', id: it.id } : null;
 };
 

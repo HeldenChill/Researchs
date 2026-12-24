@@ -1,6 +1,6 @@
 // Breeding (04 section 3): each part from one parent, repair, mutation by one step in a list.
 import { grouped, groupOf, canAct } from './groups.js';
-import { mergeTrees, everyAbilityActs } from './merge.js';
+import { driftStats, mergeTrees, everyAbilityActs, reachFits } from './merge.js';
 
 export const MUTATION_LISTS = {
   tags: ['broadleaf', 'conifer', 'flowering'],
@@ -110,10 +110,10 @@ function breedMerged(a, b, rng, cfg) {
   if (!grouped(cfg)) throw new Error("breedRule 'merge' needs presetSet 'groups'");
   const [body, other] = rng.next() < 0.5 ? [a, b] : [b, a];
   const gen = Math.max(a.lineage?.gen ?? 0, b.lineage?.gen ?? 0) + 1;
-  let child = mergeTrees(body, other);
+  let child = driftStats(mergeTrees(body, other), body, other, rng, cfg.mergeMax);
   if (rng.next() < cfg.mutationChance) {
     const changed = mutate(child, rng, cfg);
-    if (everyAbilityActs(changed.rules[0])) child = changed;
+    if (everyAbilityActs(changed.rules[0]) && reachFits(changed.rules[0], cfg.mergeMax)) child = changed;
   }
   // Breeding age and rest are no parts of their own: they follow life, also after a mutation of it.
   return { name: `${kindOfName(body.name)} x ${kindOfName(other.name)} g${gen}`, ...child,

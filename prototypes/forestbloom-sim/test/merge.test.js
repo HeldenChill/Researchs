@@ -1,8 +1,9 @@
 // Merged breeding, switch breedRule 'merge' (design 2026-12-25-forest-bloom-merging-abilities, owner approved):
-// one coin picks the body, a shared ability grows, another one joins at starting size, two at most.
+// one coin picks the body, another ability joins at starting size, two at most. Then every number rolls: rarely up, rarely down (owner, 2026-12-25).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { abilityOf, abilitiesOf, everyAbilityActs, mergeTrees } from '../src/merge.js';
+import { abilityOf, abilitiesOf, driftStats, everyAbilityActs, mergeTrees, strength } from '../src/merge.js';
+import { oldestSeeds, seedsToPlant } from '../src/bots.js';
 import { GROUP_PRESETS as KINDS } from '../src/presets.js';
 import { genomeToSentences, validateSentence } from '../src/vocab.js';
 import { breed } from '../src/breed.js';
@@ -28,23 +29,23 @@ const CASES = [
   ['Elder', 'Linden', [WAKE, BIRTH], { range: 1 }, 10],
   ['Yew', 'Linden', [age(3), BIRTH], { range: 2, shape: 'cross' }, 12],
   ['Sequoia', 'Alder', [age(10), soil(1)], { range: 0 }, 12],
-  // a shared ability grows, and a free slot is filled too
-  ['Oak', 'Hawthorn', [pts(30)], { range: 1 }, 12],
-  ['Sequoia', 'Oak', [age(12)], { range: 0 }, 12],
-  ['Strangler Fig', 'Oak', [years(2), age(12)], { range: 1 }, 10],
-  ['Oak', 'Strangler Fig', [pts(30), years(1)], { range: 1 }, 12],
-  ['Walnut', 'Aspen', [WAKE, years(1)], { range: 2 }, 8],
-  ['Aspen', 'Elder', [WAKE], { roots: true }, 10],
+  // a shared ability stays as it is, and a free slot is filled
+  ['Oak', 'Hawthorn', [pts(20)], { range: 1 }, 12],
+  ['Sequoia', 'Oak', [age(10)], { range: 0 }, 12],
+  ['Strangler Fig', 'Oak', [years(2), age(10)], { range: 1 }, 10],
+  ['Oak', 'Strangler Fig', [pts(20), years(1)], { range: 1 }, 12],
+  ['Walnut', 'Aspen', [WAKE, years(1)], { range: 1 }, 8],
+  ['Aspen', 'Elder', [WAKE], { roots: true }, 8],
   // both slots full, nothing shared: the new one takes the second slot
   ['Rowan', 'Alder', [CLEAR, soil(1)], { range: 1 }, 10],
   ['Strangler Fig', 'Aspen', [years(2), WAKE], { range: 1 }, 10],
   // the first ability does not fit, the second does
   ['Alder', 'Rowan', [soil(1), pts(10)], { range: 1 }, 8],
   ['Walnut', 'Strangler Fig', [WAKE, age(3), years(1)], { range: 1 }, 8],
-  // nothing fits: the main ability grows
-  ['Oak', 'Birch', [pts(30)], { range: 1 }, 12],
-  ['Birch', 'Oak', [{ verb: 'boost', amount: 1 }], { range: 1 }, 4],
-  ['Rowan', 'Aspen', [CLEAR, pts(20)], { range: 2 }, 10],
+  // nothing fits: the body as it is
+  ['Oak', 'Birch', [pts(20)], { range: 1 }, 12],
+  ['Birch', 'Oak', [{ verb: 'boost', amount: 0.5 }], { range: 1 }, 4],
+  ['Rowan', 'Aspen', [CLEAR, pts(20)], { range: 1 }, 10],
 ];
 test('each case: does, where, life', () => {
   for (const [body, other, does, where, life] of CASES) {
@@ -58,32 +59,68 @@ test('the rest of the rule comes from the body', () => {
     assert.deepEqual([rest(c.rules[0]), c.tags], [rest(a.rules[0]), a.tags], `${a.name} with ${b.name}`);
   }
 });
-test('every pair: no copy, two abilities at most, each can act', () => {
-  const flat = ({ when, reach, filter, pick, by, do: d }) => J([when, reach, filter, pick, by, d]), rules = new Set(), same = [];
+test('every pair: two abilities at most, each can act, half of the pairs give the body unless a number rolls', () => {
+  const flat = ({ when, reach, filter, pick, by, do: d }) => J([when, reach, filter, pick, by, d]), rules = new Set(); let same = 0;
   for (const [a, b] of pairs.filter(([x, y]) => x !== y)) {
     const c = mergeTrees(a, b), r = c.rules[0], name = `${a.name} with ${b.name}`;
     assert.ok(abilitiesOf(r).length <= 2, name);
     assert.ok(everyAbilityActs(r), name);
     assert.deepEqual(validateSentence(genomeToSentences(c)[0]).errors, [], name);
-    if ([a, b].some((p) => flat(p.rules[0]) === flat(r))) same.push([name, c.lifespan]);
+    if ([a, b].some((p) => flat(p.rules[0]) === flat(r))) same++;
     rules.add(flat(r));
   }
-  assert.deepEqual(same, [['Aspen with Birch', 10], ['Aspen with Walnut', 10], ['Aspen with Elder', 10]]); // the same rule, a longer life
-  assert.equal(rules.size, 65);
+  assert.equal(same, 91); // the other 91 of 182 get a new ability (design, section 4)
 });
-test('two generations: both shared abilities grow', () => {
-  const { rules: [r], lifespan } = mergeTrees(M('Oak', 'Aspen'), M('Aspen', 'Oak'));
-  assert.deepEqual([r.do, r.reach, lifespan], [[pts(30), WAKE, years(1)], { range: 2 }, 12]);
+// Every number rolls once, in this order: life, reach, then the abilities. 0 falls, 0.5 stays, 0.99 rises.
+const rolls = (...list) => ({ next: () => { if (!list.length) throw new Error('one roll too many'); return list.shift(); }, left: () => list.length });
+const drift = (body, other, list, limits) => {
+  const rng = rolls(...list), { rules: [r], lifespan } = driftStats(mergeTrees(body, other), body, other, rng, limits);
+  assert.equal(rng.left(), 0);
+  return [r.do, r.reach, lifespan];
+};
+const OAKSPEN = M('Oak', 'Aspen'), LOW = 0, STAY = 0.5, HIGH = 0.99;
+test('roll: each number moves alone, up, down or not at all', () => {
+  assert.deepEqual(drift(G('Elder'), G('Oak'), [STAY, STAY, STAY]), [[WAKE, pts(10)], { range: 1 }, 10]);
+  assert.deepEqual(drift(G('Elder'), G('Oak'), [HIGH, STAY, STAY]), [[WAKE, pts(10)], { range: 1 }, 12]);
+  assert.deepEqual(drift(G('Elder'), G('Oak'), [LOW, STAY, HIGH]), [[WAKE, pts(20)], { range: 1 }, 8]);
+  assert.deepEqual(drift(G('Elder'), G('Oak'), [STAY, HIGH, STAY]), [[WAKE, pts(10)], { range: 2 }, 10]);
+  assert.deepEqual(drift(G('Yew'), G('Alder'), [LOW, LOW, HIGH, HIGH]), [[age(5), soil(2)], { range: 1, shape: 'cross' }, 10]);
+  assert.deepEqual(drift(G('Strangler Fig'), G('Oak'), [STAY, STAY, LOW, LOW]), [[years(1), age(8)], { range: 1 }, 10]);
+  assert.deepEqual(drift(G('Birch'), G('Oak'), [HIGH, STAY, HIGH]), [[{ verb: 'boost', amount: 1 }], { range: 1 }, 6]);
 });
-test('life grows to 12, the longest life of a drawn tree, and stops', () => {
-  const line = (g, n) => Array.from({ length: n }, () => { g = mergeTrees(g, g); return g.lifespan; });
-  assert.deepEqual(line(G('Aspen'), 4), [10, 12, 12, 12]); // by roots, so only life can grow
-  assert.deepEqual(line(M('Oak', 'Aspen'), 4), [12, 12, 12, 12]); // reach 2, reach 3, then nothing
+test('roll: the price of a timed wake, roots and "only itself" do not roll', () => {
+  assert.deepEqual(drift(G('Walnut'), G('Elder'), [HIGH, HIGH]), [[WAKE, years(1)], { range: 2 }, 10]);
+  assert.deepEqual(drift(G('Aspen'), G('Elder'), [LOW]), [[WAKE], { roots: true }, 6]);
+  assert.deepEqual(drift(G('Sequoia'), G('Oak'), [LOW, HIGH]), [[age(12)], { range: 0 }, 10]);
 });
-test('a full life does not stop the other ability', () => {
-  let g = M('Oak', 'Aspen');
-  for (let i = 0; i < 4; i++) g = mergeTrees(g, g);
-  assert.deepEqual([g.rules[0].do, g.rules[0].reach], [[pts(60), WAKE, years(1)], { range: 3 }]);
+const line = (g, roll, limits) => { for (let i = 0; i < 12; i++) g = driftStats(mergeTrees(g, g), g, g, { next: () => roll }, limits); return [g.rules[0].do, g.rules[0].reach, g.lifespan]; };
+test('roll: the ceiling, even when every roll goes up', () => {
+  assert.deepEqual(line(OAKSPEN, HIGH), [[pts(50), WAKE, years(1)], { range: 2 }, 12]);
+  assert.deepEqual(line(G('Sequoia'), HIGH), [[age(14)], { range: 0 }, 12]);
+  assert.deepEqual(line(G('Alder'), HIGH)[0], [soil(3)]);
+  assert.deepEqual(line(G('Birch'), HIGH), [[{ verb: 'boost', amount: 1.5 }], { range: 2 }, 12]);
+  assert.deepEqual(line(G('Strangler Fig'), HIGH)[0], [years(4), age(14)]);
+  assert.deepEqual(line(OAKSPEN, HIGH, { range: 3, points: Infinity }), [[pts(140), WAKE, years(1)], { range: 3 }, 12]); // cfg.mergeMax
+});
+test('roll: the floor, even when every roll goes down', () => {
+  assert.deepEqual(line(OAKSPEN, LOW), [[pts(10), WAKE, years(1)], { range: 1 }, 4]);
+  assert.deepEqual(line(G('Sequoia'), LOW), [[age(3)], { range: 0 }, 4]);
+  assert.deepEqual(line(G('Alder'), LOW)[0], [soil(1)]);
+  assert.deepEqual(line(G('Birch'), LOW), [[{ verb: 'boost', amount: 0.5 }], { range: 1 }, 4]);
+  assert.deepEqual(line(G('Strangler Fig'), LOW)[0], [years(1), age(3)]);
+});
+test('roll: 1 in 10 down, 1 in 10 up, 2 in 10 up when both parents have the ability', () => {
+  const rng = makeRng(5), n = 4000, share = (body, other, read, start) => {
+    const seen = Array.from({ length: n }, () => read(driftStats(mergeTrees(body, other), body, other, rng)));
+    return [seen.filter((x) => x < start).length / n, seen.filter((x) => x > start).length / n];
+  };
+  const near = (got, want) => got.forEach((x, i) => assert.ok(Math.abs(x - want[i]) < 0.025, `${got} against ${want}`));
+  const points = (t) => t.rules[0].do.find((d) => abilityOf(d) === 'points').amount, reach = (t) => t.rules[0].reach.range;
+  near(share(G('Oak'), G('Aspen'), points, 20), [0.1, 0.1]);
+  near(share(G('Oak'), G('Hawthorn'), points, 20), [0.1, 0.2]);
+  near(share(G('Elder'), G('Oak'), (t) => t.lifespan, 10), [0.1, 0.1]);
+  near(share(G('Elder'), G('Oak'), reach, 1), [0, 0.1]);
+  near(share(G('Elder'), G('Aspen'), reach, 1), [0, 0.2]); // waking has no number, its reach is its size
 });
 test('the price is not an ability', () => {
   const names = (g) => abilitiesOf(g.rules[0]).map(abilityOf);
@@ -92,21 +129,23 @@ test('the price is not an ability', () => {
 });
 test('parents are not changed', () => {
   const before = J(KINDS);
-  for (const [a, b] of pairs) { const c = mergeTrees(a, b); mergeTrees(c, c); }
+  for (const [a, b] of pairs) { const c = mergeTrees(a, b), text = J(c); driftStats(c, a, b, makeRng(1)); mergeTrees(c, c); assert.equal(J(c), text); }
   assert.equal(J(KINDS), before);
 });
 
-// The switch in breed.js: one coin for the body, then the mutation as before.
+// The switch in breed.js: one coin for the body, the rolls, then the mutation as before.
 const CFG = { ...CONFIG, presetSet: 'groups', chainMode: 'waves', scoring: 'd', breedRule: 'merge', mutationChance: 0 };
 test('one coin: each parent is the body about half the time', () => {
-  const gene = ({ rules, tags, lifespan }) => J([rules, tags, lifespan]), count = {};
+  const gene = ({ tags }) => tags[0], count = {};
   for (let seed = 0; seed < 200; seed++) { const k = gene(breed(G('Oak'), G('Aspen'), makeRng(seed), CFG)); count[k] = (count[k] ?? 0) + 1; }
   assert.deepEqual(Object.keys(count).sort(), [gene(M('Oak', 'Aspen')), gene(M('Aspen', 'Oak'))].sort());
   for (const n of Object.values(count)) assert.ok(n >= 70 && n <= 130, `${n} of 200`);
 });
 test('breeding age follows life', () => {
-  const child = Array.from({ length: 20 }, (_, i) => breed(G('Aspen'), G('Elder'), makeRng(i), CFG)).find((c) => c.rules[0].reach.roots);
-  assert.deepEqual([child.lifespan, child.breedAge, child.breedCooldown], [10, 5, 3]);
+  for (let i = 0; i < 40; i++) {
+    const c = breed(G('Aspen'), G('Elder'), makeRng(i), CFG);
+    assert.deepEqual([c.breedAge, c.breedCooldown], [c.lifespan / 2, 3]);
+  }
 });
 test('names stay short', () => {
   let c = G('Oak');
@@ -122,12 +161,14 @@ test('names stay short', () => {
 test('deep lines stay sound', async () => {
   const rng = makeRng(7), pool = [...KINDS], cfg = { ...CFG, mutationChance: 1 };
   let deepest = 0;
+  const inside = (d) => d.verb !== 'add' || d.to || (d.amount.times ? d.amount.times >= 3 && d.amount.times <= 14 : d.amount >= 10 && d.amount <= 50);
   for (let i = 0; i < 4000; i++) {
     const c = breed(pool[rng.int(pool.length)], pool[rng.int(pool.length)], rng, cfg), r = c.rules[0], text = J(c);
     assert.ok(abilitiesOf(r).length <= 2 && r.do.length <= 3, text);
     assert.ok(everyAbilityActs(r), text);
     assert.deepEqual(validateSentence(genomeToSentences(c)[0]).errors, [], text);
     assert.equal(c.breedAge * 2, c.lifespan, text);
+    assert.ok(c.lifespan >= 4 && c.lifespan <= 12 && !((r.reach.parts?.[0] ?? r.reach).range > 2) && r.do.every(inside), text); // a mutation keeps the limits too
     assert.ok(c.lifespan <= 12, text);
     pool[KINDS.length + (i % 400)] = c;
     deepest = Math.max(deepest, c.lineage.gen);
@@ -170,4 +211,18 @@ test('waking on a timer costs a year, waking after an event is free', () => {
   assert.deepEqual([paid.chainLog.map((e) => e.name), paid.trees[1].worn], [['merged', 'Alder'], 1]);
   const free = planting(board([[M('Aspen', 'Oak'), 2, 2, 4], [G('Alder'), 3, 2, 3], [G('Birch'), 1, 2, 0]]), '1,2');
   assert.deepEqual([free.chainLog.map((e) => e.name), free.trees[1].worn], [['merged', 'Alder'], undefined]);
+});
+
+// Bots plant the oldest seed. cfg.bestSeeds (a switch for tests) plays like a person who keeps the best: plants the strongest, pays with the weakest.
+test('strength: every step above the lowest number counts one, every ability one', () => {
+  assert.deepEqual([G('Oak'), G('Birch'), G('Aspen'), M('Oak', 'Aspen'), M('Yew', 'Linden')].map(strength), [6, 1, 3, 7, 7]);
+});
+test('bestSeeds: the strongest is planted, the weakest pay', () => {
+  const store = [G('Birch'), M('Oak', 'Aspen'), G('Aspen')].map((genome, id) => ({ id, genome, bornSeason: 0 }));
+  const s = (bestSeeds) => ({ season: 1, store, cfg: { bestSeeds } });
+  assert.deepEqual([seedsToPlant(s(true)).map((x) => x.id), oldestSeeds(s(true), 2, 1)], [[1, 2, 0], [0, 2]]);
+  assert.deepEqual([seedsToPlant(s()).map((x) => x.id), oldestSeeds(s(), 2, 1)], [[0, 1, 2], [0, 2]]);
+  assert.deepEqual([oldestSeeds(s(true), 1), oldestSeeds(s(), 1)], [[0], [0]]);
+  store.reverse().forEach((x, i) => { x.id = i; }); // now Aspen, Oak x Aspen, Birch
+  assert.deepEqual([oldestSeeds(s(true), 1), oldestSeeds(s(), 1)], [[2], [0]]);
 });
