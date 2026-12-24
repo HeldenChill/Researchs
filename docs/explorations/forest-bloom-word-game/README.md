@@ -17,7 +17,7 @@ Design: `.cursor/plans/design/2026-12-16-forest-bloom-word-game.md`. Plan: `.cur
 | 07-sim-results.md | Phase 2 simulator: 20-seed sweeps, natural Vitality curve, knobs, findings | waiting on owner (FBG-13) |
 | 08-breeding-modes.md | Breeding experiment: hand, graft, sprout, grove, bank compared | waiting on owner |
 | 11-multi-placement-baseline.md | Multi-placement economy baseline: 5 bots vs old single-placement loop | waiting on owner |
-| 12-vocabulary-grammar.md | Vocabulary authority: one sentence shape, 23 words, world and player sentences, laws L1 to L13, reach shapes | approved |
+| 12-vocabulary-grammar.md | Vocabulary authority: one sentence shape, 24 words, world and player sentences, laws L1 to L15, reach shapes, tree sentences of the group set | approved |
 | ForestBloom-Combo-Lab.html | Live combo simulation on the real engine, with the agreed scoring rule (source `prototypes/forestbloom-explainer/src/lab`) | built, rule not in the simulator yet |
 | ForestBloom-Word-Game-Explainer.html | Animated explainer of the whole game and the breeding modes (source `prototypes/forestbloom-explainer`) | built |
 

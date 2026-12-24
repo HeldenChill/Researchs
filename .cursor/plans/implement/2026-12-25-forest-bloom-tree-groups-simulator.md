@@ -267,7 +267,7 @@ In `mutate`, only when `grouped(cfg)`: `tags` is not a part that can change, and
 **Interfaces:**
 - Produces: `WORDS` entry `FBW-25`; sentence select `{ onePer: 'group', by: 'oldest' }`; read value `target.lived`; laws `L14`, `L15`.
 
-- [ ] **Step 1: Change and add tests in `test/vocab.test.js`**
+- [x] **Step 1: Change and add tests in `test/vocab.test.js`**
 
 Allowed count changes: words 23 to 24 (two asserts and the title), laws 13 to 15 (two asserts and the titles). `FBW-25` joins the list of new words. The "every word is used" test also reads `GROUP_PRESETS`, with `'FBW-25': all.some((s) => s.select?.onePer)`. New:
 
@@ -286,19 +286,19 @@ test('group set sentences', () => {
 
 Run: `npm run test:paced -- test/vocab.test.js`. Expected: FAIL on the counts and on `group set sentences`.
 
-- [ ] **Step 2: Implement in `src/vocab.js`** with these texts:
+- [x] **Step 2: Implement in `src/vocab.js`** with these texts:
 
 - `FBW-25`, word `one per group`, slot `SELECT`, status `new`, meaning `keeps one target from each group, the oldest`.
 - L14: `The group follows the job: it is read from the first step of a tree's sentence, never inherited on its own, never mutated.`
 - L15: `Every child can act: a mix that can never change anything becomes the whole sentence of the parent that gave its job.`
 
-- [ ] **Step 3: Doc 12 and README.** Doc 12: section 3 title and table (24 words), `one per group` in the SELECT row of section 2, `years lived` in the FBW-15 row, a table "Trees, group set (2026-12-25)" with the 14 sentences in section 4, L14 and L15 in section 5. One line says L14 and L15 hold for the set `groups` only. README: 24 words, laws L1 to L15.
+- [x] **Step 3: Doc 12 and README.** Doc 12: section 3 title and table (24 words), `one per group` in the SELECT row of section 2, `years lived` in the FBW-15 row, a table "Trees, group set (2026-12-25)" with the 14 sentences in section 4, L14 and L15 in section 5. One line says L14 and L15 hold for the set `groups` only. README: 24 words, laws L1 to L15.
 
 The explainer page shows words and laws from `vocab.js`, but it is not rebuilt here. Its saved HTML still says 23.
 
-- [ ] **Step 4: Run** `npm run test:paced -- test/vocab.test.js test/groups.test.js test/groups-breed.test.js`. Expected: PASS.
+- [x] **Step 4: Run** `npm run test:paced -- test/vocab.test.js test/groups.test.js test/groups-breed.test.js`. Expected: PASS.
 
-- [ ] **Step 5: Commit** `feat(forest-bloom): vocabulary 24 words, laws L14 and L15`
+- [x] **Step 5: Commit** `feat(forest-bloom): vocabulary 24 words, laws L14 and L15`
 
 ---
 

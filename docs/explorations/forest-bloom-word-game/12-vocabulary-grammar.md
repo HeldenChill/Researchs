@@ -27,7 +27,7 @@ flowchart LR
 | REACH | where it looks | range 1 |
 | KIND | what kind of target | trees |
 | FILTER | which of those | all |
-| SELECT | how many, chosen how | all |
+| SELECT | how many, chosen how (`pick N by W`, or `one per group`) | all |
 | DO | steps, in order | required (player end season may be empty) |
 | AMOUNT | how much | the step's number |
 | TO | which counter or place receives | vitality (add), board (create) |
@@ -47,7 +47,7 @@ World sentences may add one second reach clause, `then REACH KIND FILTER`, to ac
 
 **Values are not words**: numbers, tag names, event names, counters, places, kinds. Same rule as tag values in 02.
 
-## 3. The 23 words
+## 3. The 24 words
 
 Status: kept (as in 02, 06, 09), widened (same word, more values), new.
 
@@ -64,6 +64,7 @@ Status: kept (as in 02, 06, 09), widened (same word, more values), new.
 | FBW-22 | of K | KIND | targets are trees, snags, cells or cards | Rowan: snags | new |
 | FBW-10 | tags T | FILTER | keeps targets with any of tags T; `mine` = source's tags | Oak: tags broadleaf | widened |
 | FBW-11 | pick N by W | SELECT | keeps N targets chosen by random, oldest or player | Linden: pick 1 by oldest | widened |
+| FBW-25 | one per group | SELECT | keeps one target from each group, the oldest | Maple: one per group, add 30 | new (2026-12-25) |
 | FBW-1 | add | DO | adds AMOUNT to TO (vitality by default, scaled by multiplier) | Oak: add 10 | kept |
 | FBW-2 | boost | DO | aura: adds AMOUNT to the target's multiplier | Birch: boost 0.5 | kept |
 | FBW-3 | change | DO | changes what a target is; needs a setting below | Fig: change remove | kept |
@@ -74,12 +75,12 @@ Status: kept (as in 02, 06, 09), widened (same word, more values), new.
 | FBW-5 | modify | DO | changes a setting of the target; needs a setting below | Willow: modify timer −1 | kept |
 | FBW-14 | timer | DO setting of modify | target's `every N` changes by AMOUNT, minimum 1 | Willow: modify timer −1 | kept |
 | FBW-24 | tags | DO setting of modify | target gains tags (values or `mine`) | W3: modify tags blight + mine | new |
-| FBW-15 | read V × k | AMOUNT | amount is value V times k | Fig: add read age × 10 | widened |
+| FBW-15 | read V × k | AMOUNT | amount is value V times k; for a dead tree the value is the years it lived | Fig: add read age × 10; Cypress: add read years lived × 3 | widened |
 | FBW-17 | to C | TO | the counter or place that receives the step | Alder: add 1 to soil | widened |
 
 Merged out: FBW-16 `mature M` = `reaches age M`. Now values: `neighbor planted` (event `planted`), `deadwood` (kind `snags`).
 
-### Composite checks (built from the 23, no new word)
+### Composite checks (built from the 24, no new word)
 
 | Behaviour | Built as |
 |---|---|
@@ -113,6 +114,27 @@ Format: `ACTOR | WHEN | CONDITION | REACH | KIND | FILTER | SELECT | DO`.
 | Hawthorn | tree, on activate, —, range 1, trees, —, all, add 5 |
 
 Linden's lifespan cost is not in its sentence: W7 charges it (O2).
+
+### Trees, group set (2026-12-25)
+
+Design: `.cursor/plans/design/2026-12-25-forest-bloom-tree-groups.md`. The simulator plays it with `presetSet: 'groups'`. Numbers are first values.
+
+| Group | Tree | Sentence |
+|---|---|---|
+| Broadleaf | Oak | tree, every 2, —, range 1, trees, tags pioneer, all, add 20 |
+| Broadleaf | Hawthorn | tree, on activate, —, range 1, trees, tags flowering, all, add 20 |
+| Broadleaf | Maple | tree, every 2, —, range 1, trees, —, one per group, add 30 |
+| Conifer | Yew | tree, every 1, —, range 2 cross, trees, —, all, add read age × 3 |
+| Conifer | Sequoia | tree, every 2, —, range 0, trees, —, all, add read age × 10 |
+| Conifer | Cypress | tree, on death, —, range 1, snags, —, all, add read years lived × 3 |
+| Flowering | Linden | tree, every 2, —, range 1, trees, —, pick 1 by oldest, create child to store |
+| Flowering | Rowan | tree, on death, —, range 1, snags, —, all, remove; add 20 |
+| Flowering | Strangler Fig | tree, every 2, —, range 1, trees, tags broadleaf or conifer, pick 1 by random, remove; add read age × 10 |
+| Pioneer | Birch | tree, always, —, range 1, trees, —, all, boost 0.5 |
+| Pioneer | Aspen | tree, on planted, —, roots, trees, —, all, activate |
+| Pioneer | Willow | tree, always, —, range 1, trees, —, all, modify timer −1 |
+| Pioneer | Alder | tree, every 2, —, range 1, cells, —, all, add 1 to soil |
+| Pioneer | Elder | tree, on remove, —, range 1, trees, —, all, activate |
 
 ### World (fixed, same every game)
 
@@ -157,6 +179,10 @@ Linden's lifespan cost is not in its sentence: W7 charges it (O2).
 | L11 | Breeding pairs per season: each tree at most once; pairs ordered by age sum, then lower order. Visible part: `pick 1 by oldest` (O3). |
 | L12 | A rejected player sentence changes nothing. |
 | L13 | The parts of a reach add up; a cell counts once. |
+| L14 | The group follows the job: it is read from the first step of a tree's sentence, never inherited on its own, never mutated. |
+| L15 | Every child can act: a mix that can never change anything becomes the whole sentence of the parent that gave its job. |
+
+L14 and L15 hold for the group set only. In the older sets a child draws its tags from one parent, as in L10.
 
 ## 6. Discussion board
 

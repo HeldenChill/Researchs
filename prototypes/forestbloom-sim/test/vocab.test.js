@@ -1,20 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { WORDS, validateSentence, genomeToSentences, WORLD_SENTENCES, PLAYER_SENTENCES, LAWS } from '../src/vocab.js';
-import { PRESETS, REACTION_PRESETS, HAZEL } from '../src/presets.js';
+import { PRESETS, REACTION_PRESETS, GROUP_PRESETS, HAZEL } from '../src/presets.js';
 import { breed } from '../src/breed.js';
 import { makeRng } from '../src/rng.js';
 import { CONFIG } from '../src/config.js';
 
-test('23 words, mature merged out', () => {
-  assert.equal(WORDS.length, 23);
+test('24 words, mature merged out', () => {
+  assert.equal(WORDS.length, 24);
   assert.ok(!WORDS.some((w) => w.word.startsWith('mature')));
   assert.ok(!WORDS.some((w) => ['neighbor planted', 'deadwood'].includes(w.word)));
-  assert.equal(new Set(WORDS.map((w) => w.id)).size, 23);
+  assert.equal(new Set(WORDS.map((w) => w.id)).size, 24);
 });
-test('new words FBW-19 to FBW-24, pick widened', () => {
+test('new words FBW-19 to FBW-25, pick widened', () => {
   const st = (id) => WORDS.find((w) => w.id === id).status;
-  for (const id of ['FBW-19', 'FBW-20', 'FBW-21', 'FBW-22', 'FBW-23', 'FBW-24']) assert.equal(st(id), 'new', id);
+  for (const id of ['FBW-19', 'FBW-20', 'FBW-21', 'FBW-22', 'FBW-23', 'FBW-24', 'FBW-25']) assert.equal(st(id), 'new', id);
   assert.equal(st('FBW-11'), 'widened');
 });
 const oak = { actor: 'tree', when: { every: 2 }, reach: { range: 1 }, kind: 'trees',
@@ -73,10 +73,10 @@ test('every bred child validates', () => {
 });
 
 // Task 4: world and player sentences as data
-test('13 world, 3 player, 12 laws, all valid', () => {
+test('13 world, 3 player, 15 laws, all valid', () => {
   assert.deepEqual(WORLD_SENTENCES.map((s) => s.id), Array.from({ length: 13 }, (_, i) => `W${i + 1}`));
   assert.deepEqual(PLAYER_SENTENCES.map((s) => s.id), ['P1', 'P2', 'P3']);
-  assert.equal(LAWS.length, 13);
+  assert.equal(LAWS.length, 15);
   for (const s of [...WORLD_SENTENCES, ...PLAYER_SENTENCES]) assert.deepEqual(validateSentence(s).errors, [], s.id);
 });
 test('only W4 uses then', () => {
@@ -92,7 +92,7 @@ test('every sentence names the code it replaces', () => {
   for (const s of [...WORLD_SENTENCES, ...PLAYER_SENTENCES]) assert.match(s.replaces, /src\/\w+\.js/, s.id);
 });
 test('every word is used by at least one sentence', () => {
-  const all = [...WORLD_SENTENCES, ...PLAYER_SENTENCES, ...REACTION_PRESETS.flatMap(genomeToSentences)];
+  const all = [...WORLD_SENTENCES, ...PLAYER_SENTENCES, ...[...REACTION_PRESETS, ...GROUP_PRESETS].flatMap(genomeToSentences)];
   const steps = all.flatMap((s) => s.do);
   const reaches = all.flatMap((s) => [s.reach, s.then?.reach].filter(Boolean));
   const isRead = (a) => a && typeof a === 'object' && !Array.isArray(a) && 'read' in a;
@@ -102,7 +102,7 @@ test('every word is used by at least one sentence', () => {
     'FBW-8': reaches.some((r) => 'range' in r), 'FBW-9': reaches.some((r) => r.roots),
     'FBW-20': reaches.some((r) => r.in), 'FBW-21': reaches.some((r) => r.event),
     'FBW-22': all.some((s) => s.kind), 'FBW-10': all.some((s) => s.filter || s.then?.filter),
-    'FBW-11': all.some((s) => s.select),
+    'FBW-11': all.some((s) => s.select?.pick), 'FBW-25': all.some((s) => s.select?.onePer),
     'FBW-1': steps.some((d) => d.verb === 'add'), 'FBW-2': steps.some((d) => d.verb === 'boost'),
     'FBW-3': steps.some((d) => d.verb === 'change'), 'FBW-13': steps.some((d) => d.op === 'remove'),
     'FBW-12': steps.some((d) => d.op === 'create child'), 'FBW-23': steps.some((d) => d.op === 'create copy'),
@@ -126,8 +126,8 @@ test('shape limits', () => {
   assert.equal(s({ parts: [{ range: 1 }, { range: 1 }, { range: 1 }, { range: 1 }] }), false);
   assert.equal(s({ roots: true, shape: 'cross' }), false);
 });
-test('13 laws, L13 joins reach parts', () => {
-  assert.equal(LAWS.length, 13);
+test('15 laws, L13 joins reach parts', () => {
+  assert.equal(LAWS.length, 15);
   assert.equal(LAWS[12].text, 'The parts of a reach add up; a cell counts once.');
 });
 test('shaped bred children validate', () => {
@@ -141,4 +141,17 @@ test('shaped bred children validate', () => {
       assert.deepEqual(s.reach, d.rules[0].reach); // translator keeps shape and parts
     }
   }
+});
+
+// Group set (design 2026-12-25-forest-bloom-tree-groups)
+test('group set sentences', () => {
+  const by = (n) => genomeToSentences(GROUP_PRESETS.find((g) => g.name === n))[0];
+  for (const g of GROUP_PRESETS) assert.deepEqual(validateSentence(genomeToSentences(g)[0]).errors, [], g.name);
+  assert.deepEqual(by('Maple').select, { onePer: 'group', by: 'oldest' });
+  assert.deepEqual(by('Sequoia').reach, { range: 0 });
+  assert.equal(by('Cypress').kind, 'snags');
+  assert.deepEqual(by('Cypress').do[0].amount, { read: 'target.lived', times: 3 });
+  assert.deepEqual(by('Yew').do[0].amount, { read: 'target.age', times: 3 });
+  assert.equal(validateSentence({ ...oak, select: { onePer: 'tree', by: 'oldest' } }).ok, false);
+  assert.equal(validateSentence({ ...oak, select: { onePer: 'group', pick: 1, by: 'oldest' } }).ok, false);
 });

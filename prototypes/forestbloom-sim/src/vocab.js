@@ -16,6 +16,7 @@ export const WORDS = [
   { id: 'FBW-22', word: 'of K', slot: 'KIND', status: 'new', meaning: 'targets are of kind K: trees, snags, cells, cards' },
   { id: 'FBW-10', word: 'tags T', slot: 'FILTER', status: 'widened', meaning: 'keeps targets with any of tags T; mine = the source tags' },
   { id: 'FBW-11', word: 'pick N by W', slot: 'SELECT', status: 'widened', meaning: 'keeps N targets chosen by random, oldest or player' },
+  { id: 'FBW-25', word: 'one per group', slot: 'SELECT', status: 'new', meaning: 'keeps one target from each group, the oldest' },
   { id: 'FBW-1', word: 'add', slot: 'DO', status: 'kept', meaning: 'adds AMOUNT to counter TO of each target (vitality by default, scaled by the multiplier)' },
   { id: 'FBW-2', word: 'boost', slot: 'DO', status: 'kept', meaning: 'aura: adds AMOUNT to the target multiplier' },
   { id: 'FBW-3', word: 'change', slot: 'DO', status: 'kept', meaning: 'changes what a target is; needs a setting' },
@@ -124,8 +125,10 @@ function checkFilter(f, slot, errors) {
 
 function checkSelect(s, errors) {
   if (s === undefined) return;
-  keysOnly(s, ['pick', 'by'], 'SELECT', errors);
-  if (!((Number.isInteger(s.pick) && s.pick >= 1) || s.pick === 'handSize')) errors.push(`SELECT: bad pick ${s.pick}`);
+  keysOnly(s, ['pick', 'onePer', 'by'], 'SELECT', errors);
+  if (s.onePer !== undefined) {
+    if (s.onePer !== 'group' || s.pick !== undefined) errors.push('SELECT: one per takes only group, without pick');
+  } else if (!((Number.isInteger(s.pick) && s.pick >= 1) || s.pick === 'handSize')) errors.push(`SELECT: bad pick ${s.pick}`);
   if (!VALUES.choosers.includes(s.by)) errors.push(`SELECT: unknown chooser "${s.by}"`);
 }
 
@@ -183,9 +186,9 @@ export function validateSentence(s) {
 const EVENT_ALIAS = { 'neighbor planted': 'planted' };
 const READ_ALIAS = { 'target age': 'target.age' };
 
-function amountOf(a) {
+function amountOf(a, kind) {
   if (a === undefined || typeof a !== 'object' || a === null || Array.isArray(a)) return a;
-  const out = { read: READ_ALIAS[a.read] ?? a.read };
+  const out = { read: kind === 'snags' && a.read === 'target age' ? 'target.lived' : READ_ALIAS[a.read] ?? a.read }; // a dead tree has years lived, not an age
   if (a.times !== undefined) out.times = a.times;
   if (a.plus !== undefined) out.plus = a.plus;
   return out;
@@ -207,6 +210,7 @@ export function ruleToSentence(rule) {
   else s.kind = 'trees';
   const kept = tags?.filter((t) => t !== 'deadwood');
   if (kept?.length) s.filter = { tags: kept };
+  if (r.pick === 'per group') s.select = { onePer: 'group', by: 'oldest' };
   if (typeof r.pick === 'number') {
     const forced = steps.some((d) => d.verb === 'change' && d.op === 'create child');
     s.select = { pick: r.pick, by: forced ? 'oldest' : 'random' };
@@ -215,7 +219,7 @@ export function ruleToSentence(rule) {
     const o = { verb: d.verb };
     if (d.op !== undefined) o.op = d.op;
     if (d.verb === 'modify') { o.what = d.what; if (d.by !== undefined) o.amount = d.by; }
-    else if (d.amount !== undefined) o.amount = amountOf(d.amount);
+    else if (d.amount !== undefined) o.amount = amountOf(d.amount, s.kind);
     if (d.to !== undefined) o.to = d.to;
     if (d.dir !== undefined) o.dir = d.dir;
     if (d.distribution !== undefined) o.distribution = d.distribution;
@@ -298,4 +302,7 @@ export const LAWS = [
   ['L11', 'Breeding pairs per season: each tree at most once; pairs ordered by age sum, then lower order.'],
   ['L12', 'A rejected player sentence changes nothing.'],
   ['L13', 'The parts of a reach add up; a cell counts once.'],
+  // Group set only (design 2026-12-25-forest-bloom-tree-groups).
+  ['L14', "The group follows the job: it is read from the first step of a tree's sentence, never inherited on its own, never mutated."],
+  ['L15', 'Every child can act: a mix that can never change anything becomes the whole sentence of the parent that gave its job.'],
 ].map(([id, text]) => ({ id, text }));
