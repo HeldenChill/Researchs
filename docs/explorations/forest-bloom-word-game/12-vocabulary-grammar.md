@@ -188,8 +188,11 @@ Design: `.cursor/plans/design/2026-12-25-forest-bloom-tree-groups.md`. The simul
 | L17 | Merged breeding, in place of L10 and L15: one coin picks the body, which gives when, where, whom, life and its abilities. Another ability joins at starting size if it can act, two at most. Then each number rolls once: 1 in 10 a step up, 1 in 10 a step down, else it stays. An ability both parents have rises twice as often. Life ends at 12 years, reach at 2 cells, ability numbers two steps past the strongest drawn tree. |
 | L18 | A birth takes one partner, the oldest target, and waking on a timer costs each woken tree one year after it acted, or the years the tree takes anyway. |
 | L19 | A birth costs both parents a tenth of their whole life, a forced birth too. A tree that would die of it cannot breed. In place of the cost in W7. |
+| L20 | A tree that clears and wakes: the waking takes the living trees in its reach, after it cleared a dead one. Nothing cleared, nobody woken. |
 
-L14 to L19 hold for the group set only. In the older sets a child mixes as in L10, and only a forced birth costs its parents, one year (W7).
+L14 to L20 hold for the group set only. In the older sets a child mixes as in L10, and only a forced birth costs its parents, one year (W7).
+
+**L20 is under test** ([recipe 1](../../../.cursor/plans/design/2026-12-25-forest-bloom-recipe-clear-and-wake.md)): only the switch `recipes: ['wake']` makes such a tree.
 
 **L17 to L19 are in the group set** since 2026-12-25 ([design](../../../.cursor/plans/design/2026-12-25-forest-bloom-merging-abilities.md)). They stand in place of L10, L15 and the cost in W7. The simulator still plays the older rule with `breedRule: 'coins'`, and there L15 holds.
 

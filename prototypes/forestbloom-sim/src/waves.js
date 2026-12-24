@@ -1,9 +1,10 @@
 // Snapshot wave chain engine (design 2026-12-17 T4 to T7). Used when cfg.chainMode === 'waves'.
 import { rootsOf } from './board.js';
-import { covers } from './reach.js';
+import { covers, reachCells } from './reach.js';
 import { selectTargets, multiplier } from './rules.js';
 import { killTree, mayBreed, payBirth, takeYears } from './season.js';
 import { breedRuleOf } from './groups.js';
+import { clearsAndWakes } from './merge.js';
 import { breedTrees } from './breed.js';
 import { startCooldown } from './boardbreed.js';
 import { isV1, isSoilStep, applySoil, chargeRun } from './soil.js';
@@ -114,7 +115,7 @@ export function runWaves(state, seeds) {
     if (waves >= cfg.waveCap) { state.stats.waveCapHits++; break; }
     waves++;
     // Collect against the unmutated board: this is the wave snapshot.
-    const planned = [], debts = [];
+    const planned = [], debts = [], callers = new Map(); // L20: entry of a clearing tree -> the living in its reach, called when it clears
     for (const f of fires) {
       const { tree, i } = f;
       if (!awake(tree)) continue;
@@ -126,6 +127,8 @@ export function runWaves(state, seeds) {
       state.chainLog.push(entry); run.push(entry);
       tree.fires++;
       if (f.toll) debts.push({ tree, years: f.toll, entry });
+      const calls = clearsAndWakes(rule);
+      if (calls) callers.set(entry, reachCells(state, tree.x, tree.y, rule.reach).map((c) => c.tree).filter((t) => t && t !== tree));
       const price = rule.do.some((d) => d.verb === 'activate') ? rule.do.find((d) => d.to === 'lifespan') : undefined; // L16: goes with the waking
       // A shared transfer competes for stock once, after deposits and before conversion.
       for (const step of rule.do) if (step.verb === 'transfer' && step.distribution && isV1(state)) {
@@ -134,6 +137,7 @@ export function runWaves(state, seeds) {
       const mate = breedRuleOf(cfg) === 'merge' && rule.do.some((d) => d.op === 'create child') ? oldest(targets.filter((c) => c.tree && mayBreed(state, c.tree))) : undefined; // L18, L19
       for (const cell of targets) for (const step of rule.do) {
         if (mate && step.op === 'create child' && cell !== mate) continue;
+        if (calls && step.verb === 'activate') continue; // the dead do not wake
         if (step.verb === 'transfer' && step.distribution && isV1(state)) continue;
         if (step.verb === 'boost' || step.verb === 'modify' || step === price) continue; // auras: read by multiplier and effectiveN
         planned.push({ tree, step, cell, entry, lockedId: cell.tree?.id ?? null, snag: cell.snag,
@@ -164,7 +168,10 @@ export function runWaves(state, seeds) {
         if (cell.tree !== tree) emit(state, 'activate', tree, cell.tree, cell, entry.origin, entry, p.toll);
       } else if (step.op === 'remove') {
         if (cell.tree) kill();
-        else { const from = cell.snag.fromId ?? null; cell.snag = null; emit(state, 'remove', from, tree, cell, entry.origin, entry); }
+        else { const from = cell.snag.fromId ?? null; cell.snag = null; emit(state, 'remove', from, tree, cell, entry.origin, entry);
+          const living = callers.get(entry);
+          if (living) { entry.raised = living.length; for (const t of living) emit(state, 'activate', tree, t, t, entry.origin, entry); callers.delete(entry); } // once, however many it clears
+        }
       } else if (step.op === 'create child') {
         const target = cell.tree;
         if (tree.alive && ![tree, target].every((t) => mayBreed(state, t))) { entry.fizzled.push(`${cell.x},${cell.y}`); fizzles++; state.stats.fizzles++; } // L19
