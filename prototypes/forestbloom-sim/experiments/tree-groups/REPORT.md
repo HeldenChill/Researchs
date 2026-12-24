@@ -343,7 +343,7 @@ Breeding rule `merge`: one coin picks the body, shared abilities grow, another a
 
 **What works**
 - Lines become special, as the owner asked. Points per act rise from 28 in drawn trees to 67 in generation 3 and 179 in generation 5 (network), and to 57 and 76 (saver). With coins they fall below drawn trees.
-- One partner per birth stops the explosion of births. No merge game was ended, three coin games were.
+- Births no longer explode. No merge game was ended, three coin games were. One partner per birth is the likely reason, but it was not tested alone.
 - For saver the chains are also denser, not only more.
 
 **What does not**
@@ -352,7 +352,8 @@ Breeding rule `merge`: one coin picks the body, shared abilities grow, another a
   - *Points from age with birth* (seed 16). Points gain "times age", the shared birth gains reach and then life, and a longer life means a higher age. All of it multiplies: base points per act go from 33 in the first quarter of the game to 3,023 in the last.
   - *Waking or birth past its limit* (seed 19). These have no number, so after reach 3, or with roots, every generation adds two years of life without end. Lives reach 38, a drawn tree has at most 12. The forest fills 59 of 64 cells and hardly dies.
 - **Variety inside one game drops.** Rule 4 counted all games together and missed it. In one network game the most planted sort takes 38% in the middle game and more than a third in 13 of 20. With coins it is 23% and 4 of 20. Saver: 26% against 17%.
-- For network, more chains come from more acts. The share of acts that chain is the same as with coins.
+- For network, more chains come from more acts. The share of acts that chain is about the same as with coins.
+- **The pass rules had no upper limit for the score.** The Walnut test had "at most × 3". It was left out here by mistake, and this rule would have failed it for both bots.
 
 **Predictions:** rules 1 to 4 were right. Two were wrong: the size (score × 1.2 to 3 and chains × 1.2 to 2 were expected, it became × 5 to 7 and about × 3), and the danger. The CPU limit held, the score did not stay in hand.
 

@@ -4,32 +4,62 @@
 
 ## Start here: breeding
 
-The second session of the day closed at `abaea59` with Fig's new kill and Walnut in the set. Breeding is next (owner: "we will fix breed later"). **The [design](../.cursor/plans/design/2026-12-25-forest-bloom-merging-abilities.md) is approved, [step A](../.cursor/plans/implement/2026-12-25-forest-bloom-merging-abilities.md) is built and tested as the switch `breedRule: 'merge'`, off by default. The owner has not decided yet whether it goes into the set.**
+**State at the end of the third session of the day.** Merged breeding is designed, approved, built and tested as the switch `breedRule: 'merge'`. It is off by default. [Design](../.cursor/plans/design/2026-12-25-forest-bloom-merging-abilities.md), [plan](../.cursor/plans/implement/2026-12-25-forest-bloom-merging-abilities.md) (done up to the owner's answer), [report](../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#merged-abilities-tested).
 
-**Result of step A** ([report](../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#merged-abilities-tested)): all five pass rules hold for both bots. Score × 7.2 for network and × 4.9 for saver, points per act grow every generation, no game ended by the CPU limit. **Open problem: growth has no ceiling.** Waking and birth add two years of life per generation once reach is 3 (up to 38 years), and points from age multiply with that. Four of 17 network games are 58 to 653 times their coin game, and one sort of tree fills more of each game than with coins. Proposed next: a ceiling on growth, tested the same way, before the set changes. After that step C, the recipes.
+**Open question, asked and not answered:** add a ceiling first and test again, or put `merge` into the set as it is? The owner closed the session to continue in a new one. Ask again before changing anything. My pick is the ceiling.
 
 **What the owner wants from breeding**
-- Players discover both intended and surprising combinations themselves (2026-12-17, [seed energy note](2026-12-17-forest-bloom-seed-energy.md)). An earlier version of this file called this unanswered. It was not.
-- Over many generations: first the numbers grow, second the abilities of both parents merge into a new one. So DOES is broken into seven abilities.
-- Picked: two slots per tree first (approach A), then a few special pairs as recipes (approach C). A recipe must not cost a new word lightly.
+- Players discover both intended and surprising combinations themselves (2026-12-17, [seed energy note](2026-12-17-forest-bloom-seed-energy.md)).
+- Over many generations: first the numbers grow, second the abilities of both parents merge into a new one. "The DOES need to be more break, to become a new logical skill space."
+- Two slots per tree first (approach A), then special pairs as recipes (approach C) "with reasonable ability, maybe C can causing new word, so becareful".
+- **No choice at birth.** Two possible children with the player picking one was rejected: twenty births would mean twenty choices.
 
-**How it works today** (details in the [design, sections 2 and 3](../.cursor/plans/design/2026-12-25-forest-bloom-chains-and-breeding.md)): at year end two touching trees past their breeding age breed, and Linden forces a birth when it acts. Does, when, whom, reach, life and breeding age each come from one parent by a hidden coin. The child goes to the seed store.
+**How merged breeding works**
 
-| Weak point | Number |
-|---|---|
-| Children copy a parent | 43% of all mixes, counted with Willow. Walnut's own mixes: 46% |
-| Numbers never grow, except by mutation | 18.1 points in generation 1, 17.9 in generation 6 and later |
-| The player cannot foresee the child | Against the owner's rule that the picture must explain |
+```mermaid
+flowchart TD
+  A["Two trees breed"] --> B["One coin picks the body: when, where, whom, life, abilities"]
+  B --> C{"Same ability in both"}
+  C -->|yes| D["It grows one step, a free slot is filled too"]
+  C -->|no| E{"Can the other ability act here"}
+  E -->|yes| F["It joins at starting size, two at most"]
+  E -->|no| G["The main ability grows one step"]
+```
 
-**Ideas so far**
-- Show two possible children, the player picks one. **Rejected by the owner:** twenty births would mean twenty choices.
-- Older gives the job, younger the rest. Tested and failed (table below), switch `breedRule: 'age'`.
+- Seven abilities: points, wake, birth, soil, boost, life, clear. Fig (life, points) and Rowan (clear, points) start with two. **Walnut's lost year is the price of waking, not an ability.**
+- One step: points +10 or age times 2 more, soil +1, boost +0.5, life 1 year more. Waking, birth and clearing have no number: reach grows to 3, then **life grows by 2 years**.
+- Laws L17 (merging) and L18 (a birth takes one partner, the oldest target, and waking on a timer always costs a year), in [doc 12](../docs/explorations/forest-bloom-word-game/12-vocabulary-grammar.md).
+- Without the switch every part still comes from one parent by its own coin: 39% of the children are copies, nearly 5% can never act, and numbers do not grow. With `merge`: no copies, all can act, but only 65 different rules in the first generation against 318.
+
+**Result:** 80 games, network and saver, 20 seeds each, against coins
+
+| | Network | Saver |
+|---|---|---|
+| Score, geometric mean | × 7.2 (2.7 to 19.0) | × 4.9 (3.1 to 7.6) |
+| Score, middle game | × 3.9 | × 4.1 |
+| Chains of 3+ steps | 265 against 97, within luck. Not denser per act | 349 against 111, denser too |
+| Points per act, drawn trees, then generation 3 and later | 28, then 434 | 23, then 107 |
+| Ended by the CPU limit | 0 against 3 | 0 against 0 |
+| Most planted sort inside one game, middle | 38%, coins 23% | 26%, coins 17% |
+
+All five written rules pass. **They missed two problems:**
+1. **Growth has no ceiling.** Four of 17 network games are 58 to 653 times their coin game (seeds 12, 16, 18 and 19). Life reaches 38 years, a drawn tree has at most 12. The design said "time limits them". That was wrong: a forced birth ignores the breeding age, and growth itself makes life longer.
+2. **Less variety inside one game.** The rule counted all games together.
+
+**If the owner says ceiling, start here**
+- Code: the last line of `grow` in `src/merge.js`, `else tree.lifespan += 2`. Proposed: stop at 12.
+- Decide what grows when life is full. If nothing does, some children become copies, and the test `every pair: no copy` will show it.
+- A life ceiling may not be enough: "points from age" also multiplies times, age and number of trees in reach (seed 16). Test life alone first, then look at that game again.
+- Update L17, the size table in design section 3, and the 19 cases in `test/merge.test.js`.
+- **New pass rules:** keep the five, add a highest score (the Walnut test had "at most × 3", it was forgotten here) and measure variety inside each game.
+- 40 merge games are enough. The coin games are saved. All 80 took under a minute, so testing is cheap. Move the old merge rows to a file of their own first, or finished games are skipped.
+
+**After that:** step C, two recipes without new words: clear + wake and clear + birth, each with its own plan.
 
 **Know before testing**
-- Only the network and saver bots plant bred trees. Farmer and scorer say nothing about breeding.
-- The present set was played by network and saver with coins too: the 40 coin games in `evidence/merge-rule.jsonl`. Three network games ended by the limit. Walnut as a 15th tree was: 8 network games, 1 ended by the CPU limit, against 3 with a silent Walnut.
-- **Bred trees are what can lengthen a planted chain.** With Walnut as a 15th tree, network reached 5 or more steps in 4 of 8 games, up to 8 steps, nearly all outside year end. One game holds 66 of those 88 chains, so read it as possible, not usual.
-- Watch two Walnut mixes: with Aspen's reach a child wakes the whole forest every year and all of it pays (1 in 8 of that pair), and Linden can get "every year".
+- Only the network and saver bots plant bred trees. Farmer and scorer say nothing about breeding. No bot chooses who stands beside whom, so aiming for a child is not measured.
+- Bred trees are what can lengthen a planted chain. With Walnut as a 15th tree, network reached up to 8 steps, but one game holds 66 of 88 such chains.
+- Mutation steps through fixed lists. A number that grew past its list no longer mutates. It never falls back.
 
 **Branch: keep as is** (owner, 2026-12-25). No merge, no push. Local commits are fine. Pushing `main` is an older open question.
 
@@ -43,6 +73,7 @@ The second session of the day closed at `abaea59` with Fig's new kill and Walnut
 - **Poison is a tool, not a punishment.** Asked "can we change the way poison affect?" and picked C of three ideas: touching trees act an extra time and pay a year for it. After two tests: "yes, put Walnut in Willow's place, end old poison". Breeding gets fixed later.
 - Yes to repairing the inherited life, putting the new Cypress in the set, and testing the breeding rule.
 - **Fig's poison is too much, find a new mechanism.** The owner's own ideas: kill and absorb, kill and do something with the soil.
+- **Merged breeding:** approved the design and the plan, and chose to have it built inline. Whether it goes into the set is open.
 - **Fig strangles, two years per act, and the dead host feeds the soil.** Approved with the 58% of long chains known ("good, approve 2 year per act").
 
 ## The set now
@@ -85,7 +116,7 @@ flowchart LR
 
 **Breeding** ([design](../.cursor/plans/design/2026-12-25-forest-bloom-chains-and-breeding.md))
 - Flaw, repaired: the year Linden charges was taken from the parent's genes, so lines were born with ever shorter life, down to an average of minus 2.8. The tree now carries it itself (`worn`).
-- Bred numbers never grow. 43% of all possible mixes copy a parent. Linden is in about half of the first pairs.
+- With coins, bred numbers never grow: 18.1 points in generation 1, 17.9 in generation 6 and later. 43% of all possible mixes copied a parent, counted with Willow. Linden is in about half of the first pairs.
 - Farmer and scorer never plant a bred seed. Only network and saver say anything about bred trees.
 
 **Tests, one change at a time**
@@ -95,6 +126,7 @@ flowchart LR
 | Fig picks the oldest | 28 | Score × 0.86, chains of 4+ at 62%. Its victims are 1.7 years old on average, so there is no old neighbor to pick | Failed, switch `fig-oldest` |
 | Cypress hears a birth | 28 | Score × 1.11, chains of 3+ at 113%. Missed the written score rule narrowly | **In the set** |
 | Breeding by age: older gives the job, younger when, whom and reach. One group: one number a step better | 80 | Numbers grow and runaway games stop, but chains of 3+ about halve. 2 of 4 rules failed | Failed, switch `breedRule: 'age'` |
+| **Breeding that merges abilities** (network and saver) | 80 | × 7.2 and × 4.9, all 5 rules passed, but growth has no ceiling | Switch `breedRule: 'merge'`, **waiting for the owner** |
 | Fig's old kill, at once | | The "today" of the four rows below | Switch `fig-fast` |
 | Fig kills without poison (control) | 28 | × 1.55 (0.90 to 2.66), chains of 4+ at 57% | Switch `fig-clean` |
 | **Fig strangles slowly** | 28 | **× 3.35** (2.26 to 4.97), chains of 4+ at **29%**, victims 7.5 years old, no poison | Switch `fig-strangle` |
@@ -113,13 +145,16 @@ flowchart LR
 |---|---|
 | `balance.mjs` | Plays games inside the CPU limit. `CHANGES` holds the switches, `playJob(job, pacer, seen)` lets a script read each year |
 | `connect.mjs`, `connect-report.mjs` | Who woke whom, points carried, chain length |
-| `changes.mjs`, `breed-rule.mjs`, `fig-kill.mjs`, `walnut.mjs` | One test each. Pass rules and predictions stand at the top |
+| `changes.mjs`, `fig-kill.mjs`, `walnut.mjs` | One test each. Pass rules and predictions stand at the top |
 | `breeding.mjs`, `probe-*.mjs` | Every possible child, how trees die, poison, small hand-built boards |
+| `breed-rule.mjs age` or `merge` | A breeding rule against coins, with a verdict per rule. `sortOf` names what a tree does without its sizes |
 | `evidence/` | All games as rows. Finished games are kept by name: move a file away before playing with new numbers |
 
-Games before the Cypress and life changes belong to commit `adb39a4`. Check it out to replay them. **Newest baseline:** the rows with side `swap` in `evidence/walnut.jsonl` are the present set, farmer 20 and scorer 8. The set before Walnut is side `feed2` of `fig-kill.jsonl`, switch `willow`.
+Games before the Cypress and life changes belong to commit `adb39a4`. Check it out to replay them. **Newest baseline:** the rows with side `swap` in `evidence/walnut.jsonl` are the present set, farmer 20 and scorer 8. For network and saver: the `coins` rows in `evidence/merge-rule.jsonl`, 20 each. The set before Walnut is side `feed2` of `fig-kill.jsonl`, switch `willow`.
 
 After an engine change, replay saved games with `playJob({ set: 'groups', bot, seed, change })` and compare `vitality`. 27 of 27 were the same at `abaea59`.
+
+Merging: `src/merge.js` (no luck in it), the coin and the name in `src/breed.js`, one partner per birth in `src/waves.js`, tests in `test/merge.test.js`. Five saved farmer games in `balance.test.mjs` guard that a switch changes nothing while it is off.
 
 Strangling in the engine: a step `add −2 to lifespan`, with `pick 1 by oldest`. No new word. `killSoil` is 1 in the group set and 0 elsewhere, `killPoison` is off in the group set and on elsewhere. The price of a Walnut wake travels as `toll` on the wake event (`waves.js`). L15 now says "a mix whose job, its first step, can never change anything": Fig's job on dead trees could still score with its second step.
 
@@ -136,8 +171,8 @@ Small things left:
 - The pixel page still plays the old trees with Willow, the old Fig and poison.
 - The explainer page still says "23 words". The sentence checker accepts "one per group by random".
 - `keycap-flat/src/scoring.js` was adapted to the life repair, but `breach-trees.html` was not rebuilt.
-- The engine writes all ancestors into a bred tree's name, which doubles with each generation. `balance.mjs` shortens names, the engine does not.
-- With today's coin breeding, 4 of 20 network games run away and are ended by the limit.
+- The engine writes all ancestors into a bred tree's name, which doubles with each generation. `balance.mjs` shortens names, the engine does not. With `merge` names stay short (`Oak x Aspen g3`).
+- With today's coin breeding, 3 of 20 network games run away and are ended by the limit (4 of 20 before Walnut).
 
 ## Reusable lessons
 
@@ -145,13 +180,16 @@ Small things left:
 - **A rule can pass and still prove nothing.** Chains of 4+ rose from 55 to 60, which passes "more than today" and is within luck. Say both. The clear gain, chains of 5+, was not a written rule, so say that too.
 - **Measure variety inside one game, not over all games together.** The most planted sort was 14% of all games and 38% of a typical one. A player sees one game.
 - **Growth without a number still needs a limit.** "One step stronger" became more life without end, and every other size multiplied with it.
+- **Carry the pass rules of the last test over.** "Score at most × 3" stood in the Walnut test and was forgotten here. It would have stopped this rule.
+- **Search `memory/` and the playbook before calling a question open.** What breeding is for was answered on 2026-12-17.
+- A simulator season is one year of a tree's life. A game is 80 of them, and `seasonsPerYear: 4` is a different year, the one `breed-rule.mjs` prints for an ended game.
 - A hand-built board shows that a chain is possible, not that it happens. Walnut looked good there and failed as a 15th tree.
-- **CPU:** follow the [CPU budget](2026-12-20-forest-bloom-dead-paths-pass-1-opus-handoff.md#cpu-protection-comes-first). Run tests with `npm run test:paced -- <files>`, one worker, nothing beside it. The full suite passes in five parts, one after another: `run`, `groups-breed`, then the other 21 files in three parts. 225 of 225 on 2026-12-25.
+- **CPU:** follow the [CPU budget](2026-12-20-forest-bloom-dead-paths-pass-1-opus-handoff.md#cpu-protection-comes-first). Run tests with `npm run test:paced -- <files>`, one worker, nothing beside it. The full suite passes in five parts, one after another: `run`, `groups-breed`, then the other 22 files in three parts. 243 of 243 on 2026-12-25, and 19 of 19 for `balance.test.mjs` and `breed-rule.test.mjs`.
 - The pacer cannot pause inside one year. `pacedStep` rests a second after a heavy step and ends a game that explodes. `run.test.js` rests by itself after each move, and the guard still counts one overrun for it.
 - Points per tree in Shape D are `base × mult` through the whole chain. `base × own` missed more than half. `addPoints` does it, with a test that holds the sum to Vitality.
 - **Judge a tree by points, points carried, and what happens to long chains when its rule is off.** Points alone called the best connector a pure harm.
 - Hands, breeding and random picks share one row of random numbers. A small change can alter later hands. Compare seed by seed with geometric means and intervals, not single seeds.
-- Source files have CRLF line ends. Scripted edits must handle that and fail loudly.
-- General lessons are in the playbook: [v3.54](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#connect-not-only-score-2026-12-25) for the first session, [v3.55](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#swap-not-add-2026-12-25) for Fig and Walnut.
+- Git may check files out with CRLF or LF line ends. Scripted edits must handle both and fail loudly.
+- General lessons are in the playbook: [v3.54](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#connect-not-only-score-2026-12-25) for the first session, [v3.55](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#swap-not-add-2026-12-25) for Fig and Walnut, [v3.56](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#merge-and-grow-2026-12-25) for merged breeding.
 
 Related: [dead paths and the 23-word decision](2026-12-20-forest-bloom-dead-paths-session.md) · [pixel page and art](2026-12-24-forest-bloom-art-concepts-session.md)

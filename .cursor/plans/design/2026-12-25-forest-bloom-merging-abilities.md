@@ -89,7 +89,7 @@ So a pair has **two possible children, both known before breeding**, and no chil
 | Take life | 1 year | 1 year more |
 | Wake, birth, clear | no number | Where reaches one cell farther, up to 3. If it cannot, life grows by 2 years |
 
-Points that are added keep the giver's kind, fixed or from age. If both parents have points, the child keeps the body's kind. A longer reach counts for the whole rule: the tree also hears events from farther away. There is no upper limit on sizes. Time limits them: a child is planted a year after birth and breeds after half its life.
+Points that are added keep the giver's kind, fixed or from age. If both parents have points, the child keeps the body's kind. A longer reach counts for the whole rule: the tree also hears events from farther away. There is no upper limit on sizes. Time limits them: a child is planted a year after birth and breeds after half its life. **Wrong, as the test showed:** a forced birth ignores the breeding age, and growth itself makes life longer.
 
 ### Two safety laws
 
