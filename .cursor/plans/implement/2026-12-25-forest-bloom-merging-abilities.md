@@ -61,14 +61,14 @@ flowchart LR
   - `everyAbilityActs(rule) → boolean`
   - `mergeTrees(body, other) → { tags, lifespan, rules }`, new objects, parents untouched
 
-- [ ] **Step 1: Commit the approved design, this plan and the memory note**
+- [x] **Step 1: Commit the approved design, this plan and the memory note**
 
 ```bash
 git add ../../.cursor/plans/design/2026-12-25-forest-bloom-merging-abilities.md ../../.cursor/plans/implement/2026-12-25-forest-bloom-merging-abilities.md ../../memory/2026-12-25-forest-bloom-tree-groups-session.md
 git commit -m "docs(forest-bloom): design and plan for breeding that merges abilities"
 ```
 
-- [ ] **Step 2: Write the failing tests in `test/merge.test.js`**
+- [x] **Step 2: Write the failing tests in `test/merge.test.js`**
 
 Header comment: what merging is, link to the design. Helpers and values:
 
@@ -116,12 +116,12 @@ const CASES = [
 | `the price is not an ability` | `abilitiesOf` names: Walnut `['wake']`, Fig `['life','points']`, Fig's body with Aspen `['life','wake']`, Aspen's body with Fig `['wake','life']` |
 | `parents are not changed` | deep-frozen parents merge without an error |
 
-- [ ] **Step 3: Run and see it fail**
+- [x] **Step 3: Run and see it fail**
 
 Run: `npm run test:paced -- test/merge.test.js`
 Expected: FAIL, `src/merge.js` not found.
 
-- [ ] **Step 4: Write `src/merge.js`**
+- [x] **Step 4: Write `src/merge.js`**
 
 `fits(step, rule)` is false when: boost is in a rule that is not always on, or another ability is in one that is. Clear has no `deadwood` filter. Life meets `every` and `activate` in the same rule. Otherwise it is `canAct` of the rule with only this step.
 
@@ -135,12 +135,12 @@ Expected: FAIL, `src/merge.js` not found.
 
 Where grows on the first part when a reach has parts, as `mutate` does.
 
-- [ ] **Step 5: Run and see it pass**
+- [x] **Step 5: Run and see it pass**
 
 Run: `npm run test:paced -- test/merge.test.js`
 Expected: PASS, 6 tests, 0 overruns.
 
-- [ ] **Step 6: Commit** `feat(forestbloom-sim): merge the abilities of two trees`
+- [x] **Step 6: Commit** `feat(forestbloom-sim): merge the abilities of two trees`
 
 ---
 
@@ -155,7 +155,7 @@ Expected: PASS, 6 tests, 0 overruns.
 - Consumes: `mergeTrees`, `everyAbilityActs`, `abilitiesOf` from Task 1. `mutate(genome, rng, cfg)`.
 - Produces: `breed(a, b, rng, cfg)` with `cfg.breedRule === 'merge'` returns a full genome: `name, tags, lifespan, rules, lineage { parents, gen }, breedAge, breedCooldown`. `breedTrees` needs no change.
 
-- [ ] **Step 1: Write the failing tests in `test/merge.test.js`**
+- [x] **Step 1: Write the failing tests in `test/merge.test.js`**
 
 `CFG = { ...CONFIG, presetSet: 'groups', chainMode: 'waves', scoring: 'd', breedRule: 'merge', mutationChance: 0 }`
 
@@ -167,7 +167,7 @@ Expected: PASS, 6 tests, 0 overruns.
 | `deep lines stay sound` | `mutationChance: 1`, `makeRng(7)`, 4,000 births from a rolling pool of the 14 kinds and the last 400 children: at most two abilities, at most three steps, `everyAbilityActs`, a valid sentence, `breedAge` is half of `lifespan`. `await pace()` in the loop |
 | `only for the group set` | `breed` with `presetSet: 'classic'` throws an error that names `breedRule` |
 
-- [ ] **Step 2: Write the guard for the default in `balance.test.mjs`**
+- [x] **Step 2: Write the guard for the default in `balance.test.mjs`**
 
 ```js
 test('saved games replay to the same score', async () => {
@@ -178,20 +178,20 @@ test('saved games replay to the same score', async () => {
 });
 ```
 
-- [ ] **Step 3: Run both files**
+- [x] **Step 3: Run both files**
 
 Run: `npm run test:paced -- test/merge.test.js`, then `npm run test:paced -- experiments/tree-groups/balance.test.mjs`
 Expected: the new tests in `merge.test.js` FAIL. The saved games PASS already, since nothing has changed yet.
 
-- [ ] **Step 4: Add the merge branch to `breed`**
+- [x] **Step 4: Add the merge branch to `breed`**
 
 First line of `breed`: with `merge`, return the new function's child. The function draws one coin for the body, calls `mergeTrees`, then draws the mutation chance as today. A mutated child is kept only when `everyAbilityActs`. Breeding age and rest are set after the mutation, so `mutate` never touches them. Root kind for the name: the part of a parent's name before the first ` x `.
 
-- [ ] **Step 5: Run both files and `test/breed.test.js`**
+- [x] **Step 5: Run both files and `test/breed.test.js`**
 
 Expected: PASS, 0 overruns.
 
-- [ ] **Step 6: Commit** `feat(forestbloom-sim): breeding that merges abilities, as a switch`
+- [x] **Step 6: Commit** `feat(forestbloom-sim): breeding that merges abilities, as a switch`
 
 ---
 
@@ -207,7 +207,7 @@ Expected: PASS, 0 overruns.
 - Consumes: `mergeTrees`, `abilitiesOf` from Task 1. In `groups-breed.test.js`, the existing helper `acts(rule)`.
 - Produces: no new names.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 In `test/merge.test.js`, on a 6 × 6 board, `s.answered = new Set()` before each run:
 
@@ -233,16 +233,16 @@ test('merged children: every ability changes something on a real board', async (
 
 In `test/vocab.test.js`: `LAWS` has 18 entries. The sentence of `M('Oak','Alder')` has kind `trees`, Alder alone keeps kind `cells`.
 
-- [ ] **Step 2: Run and see them fail**
+- [x] **Step 2: Run and see them fail**
 
 Run: `npm run test:paced -- test/merge.test.js test/vocab.test.js`, then `npm run test:paced -- test/groups-breed.test.js`
 Expected: FAIL on both birth limits, the law count and the kind. The price test and the board test may pass already: the engine knows L16, and Task 1 did the rest. If the board test fails, stop and find out why before going on.
 
-- [ ] **Step 3: Limit births in `runWaves`**
+- [x] **Step 3: Limit births in `runWaves`**
 
 Only with `breedRule === 'merge'`: a `create child` step is planned for one target, the living tree with the highest age, ties by lower `order`. Other steps of the same rule keep all targets. The old queue engine in `rules.js` stays as it is.
 
-- [ ] **Step 4: Update `vocab.js` and doc 12**
+- [x] **Step 4: Update `vocab.js` and doc 12**
 
 `ruleToSentence`: kind `cells` from soil only when **every** step goes to soil. New laws, the same text in both places:
 
@@ -251,12 +251,12 @@ Only with `breedRule === 'merge'`: a `create child` step is planned for one targ
 
 Say in doc 12 that L17 replaces L10 and L15 while the switch is on, and that it is a test, not part of the set.
 
-- [ ] **Step 5: Run and see them pass**
+- [x] **Step 5: Run and see them pass**
 
 Run: the two commands of Step 2, then `npm run test:paced -- test/waves.test.js test/groups.test.js`
 Expected: PASS, 0 overruns.
 
-- [ ] **Step 6: Commit** `feat(forestbloom-sim): one partner per birth and the laws of merged breeding`
+- [x] **Step 6: Commit** `feat(forestbloom-sim): one partner per birth and the laws of merged breeding`
 
 ---
 
@@ -270,16 +270,16 @@ Expected: PASS, 0 overruns.
 - Consumes: `playJob({ set, bot, seed, breedRule }, pacer, seen)`, `abilitiesOf`, `abilityOf`.
 - Produces: `node breed-rule.mjs age` and `node breed-rule.mjs merge`. Exports `sortOf(rule) → string` and `verdict(rows, bot) → { name, value, ok }[]`, five entries in the order of the table in Step 3.
 
-- [ ] **Step 1: Save today's report:** `node breed-rule.mjs > <scratchpad>/age-before.txt`. All 80 of its games are saved, so it plays nothing.
+- [x] **Step 1: Save today's report:** `node breed-rule.mjs > <scratchpad>/age-before.txt`. All 80 of its games are saved, so it plays nothing.
 
-- [ ] **Step 2: Write the failing tests in `breed-rule.test.mjs`**
+- [x] **Step 2: Write the failing tests in `breed-rule.test.mjs`**
 
 - `sortOf` ignores sizes and distance: Oak and `M('Oak','Oak')` are one sort. Oak and Maple are two, and so are Oak and `M('Oak','Aspen')`.
 - `verdict` on hand-made rows, two seeds per side: all five pass, then one test per rule where only that rule fails. Edges: exactly a third passes, equal chains pass, score exactly 1 passes, one more stopped game passes, two more fail.
 
 Run: `npm run test:paced -- experiments/tree-groups/breed-rule.test.mjs`. Expected: FAIL, no such exports.
 
-- [ ] **Step 3: Change the script**
+- [x] **Step 3: Change the script**
 
 - The first argument picks the rule to compare with coins. Playing happens only when the file is run directly. `merge` saves to `evidence/merge-rule.jsonl` and plays its **own** coin games: the old ones were played with Willow in the set.
 - Each row gets `planted`: bred trees counted once by tree id, by `sortOf`, when alive at a year's end. A `coins` job is `breedRule: 'coins'`.
@@ -296,12 +296,12 @@ Run: `npm run test:paced -- experiments/tree-groups/breed-rule.test.mjs`. Expect
 
 Predictions: 1 to 4 hold, since a child never loses its body's main ability and sizes only rise. 5 is the danger: waking and points together in Aspen's body.
 
-- [ ] **Step 4: Run the tests, then compare the old report**
+- [x] **Step 4: Run the tests, then compare the old report**
 
 Run: the test command of Step 2, then `node breed-rule.mjs age > <scratchpad>/age-after.txt`
 Expected: tests PASS. The two reports are the same except for the CPU line.
 
-- [ ] **Step 5: Commit** `feat(forestbloom-sim): test script for the merge rule`
+- [x] **Step 5: Commit** `feat(forestbloom-sim): test script for the merge rule`
 
 ---
 
@@ -311,15 +311,15 @@ Expected: tests PASS. The two reports are the same except for the CPU line.
 - Create: `experiments/tree-groups/evidence/merge-rule.jsonl` (by the script)
 - Modify: `experiments/tree-groups/REPORT.md`, the design's status line, `../../memory/2026-12-25-forest-bloom-tree-groups-session.md`
 
-- [ ] **Step 1: Full test suite before playing,** one command after another: `test/run.test.js`. `test/groups-breed.test.js`. The other 22 files of `test/` in three parts. The two test files in `experiments/tree-groups/` that this plan touches.
+- [x] **Step 1: Full test suite before playing,** one command after another: `test/run.test.js`. `test/groups-breed.test.js`. The other 22 files of `test/` in three parts. The two test files in `experiments/tree-groups/` that this plan touches.
 Expected: 0 failures, 0 overruns except the known one of `run.test.js`. Write down the counts.
 
-- [ ] **Step 2: Play the 80 games:** `node breed-rule.mjs merge`, in the background, nothing beside it. A game ends at 15 seconds of CPU, so all 80 need at most 20 minutes of CPU, about 40 minutes at half speed. A stopped run continues where it ended.
+- [x] **Step 2: Play the 80 games:** `node breed-rule.mjs merge`, in the background, nothing beside it. A game ends at 15 seconds of CPU, so all 80 need at most 20 minutes of CPU, about 40 minutes at half speed. A stopped run continues where it ended.
 
-- [ ] **Step 3: Check the evidence:** 80 different rows, 40 per rule, `overruns` read from the CPU line. Replay two merge games and compare the score with the saved row.
+- [x] **Step 3: Check the evidence:** 80 different rows, 40 per rule, `overruns` read from the CPU line. Replay two merge games and compare the score with the saved row.
 
-- [ ] **Step 4: Write the report section** "Merged abilities, tested": the five verdicts per bot, the table, which predictions were wrong, and what the bots cannot show (they never choose who stands beside whom). Say when a pass is within luck. A failed rule is reported as failed, with the switch left off.
+- [x] **Step 4: Write the report section** "Merged abilities, tested": the five verdicts per bot, the table, which predictions were wrong, and what the bots cannot show (they never choose who stands beside whom). Say when a pass is within luck. A failed rule is reported as failed, with the switch left off.
 
-- [ ] **Step 5: Update the design's status and the session memory,** then commit `feat(forestbloom-sim): test merged abilities`
+- [x] **Step 5: Update the design's status and the session memory,** then commit `feat(forestbloom-sim): test merged abilities`
 
 - [ ] **Step 6: Owner gate.** Show the result and ask whether `merge` goes into the set. Do not change the default, start the recipes or touch the pixel page before the answer.

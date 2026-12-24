@@ -4,7 +4,9 @@
 
 ## Start here: breeding
 
-The second session of the day closed at `abaea59` with Fig's new kill and Walnut in the set. Breeding is next (owner: "we will fix breed later"). **The [design](../.cursor/plans/design/2026-12-25-forest-bloom-merging-abilities.md) is approved, the [plan for step A](../.cursor/plans/implement/2026-12-25-forest-bloom-merging-abilities.md) is written. Nothing is built.**
+The second session of the day closed at `abaea59` with Fig's new kill and Walnut in the set. Breeding is next (owner: "we will fix breed later"). **The [design](../.cursor/plans/design/2026-12-25-forest-bloom-merging-abilities.md) is approved, [step A](../.cursor/plans/implement/2026-12-25-forest-bloom-merging-abilities.md) is built and tested as the switch `breedRule: 'merge'`, off by default. The owner has not decided yet whether it goes into the set.**
+
+**Result of step A** ([report](../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#merged-abilities-tested)): all five pass rules hold for both bots. Score × 7.2 for network and × 4.9 for saver, points per act grow every generation, no game ended by the CPU limit. **Open problem: growth has no ceiling.** Waking and birth add two years of life per generation once reach is 3 (up to 38 years), and points from age multiply with that. Four of 17 network games are 58 to 653 times their coin game, and one sort of tree fills more of each game than with coins. Proposed next: a ceiling on growth, tested the same way, before the set changes. After that step C, the recipes.
 
 **What the owner wants from breeding**
 - Players discover both intended and surprising combinations themselves (2026-12-17, [seed energy note](2026-12-17-forest-bloom-seed-energy.md)). An earlier version of this file called this unanswered. It was not.
@@ -25,7 +27,7 @@ The second session of the day closed at `abaea59` with Fig's new kill and Walnut
 
 **Know before testing**
 - Only the network and saver bots plant bred trees. Farmer and scorer say nothing about breeding.
-- **The present set, with Walnut in Willow's place, was never played by network or saver.** Play that baseline first. Walnut as a 15th tree was: 8 network games, 1 ended by the CPU limit, against 3 with a silent Walnut.
+- The present set was played by network and saver with coins too: the 40 coin games in `evidence/merge-rule.jsonl`. Three network games ended by the limit. Walnut as a 15th tree was: 8 network games, 1 ended by the CPU limit, against 3 with a silent Walnut.
 - **Bred trees are what can lengthen a planted chain.** With Walnut as a 15th tree, network reached 5 or more steps in 4 of 8 games, up to 8 steps, nearly all outside year end. One game holds 66 of those 88 chains, so read it as possible, not usual.
 - Watch two Walnut mixes: with Aspen's reach a child wakes the whole forest every year and all of it pays (1 in 8 of that pair), and Linden can get "every year".
 
@@ -141,6 +143,8 @@ Small things left:
 
 - **Before adding a tree, check what the present ones already do and what a new card costs.** Willow already gave "acts every year", and a 15th card alone took long chains from 55 to 33. Swap a tree in place of another instead: the same hands are drawn, so seeds compare well.
 - **A rule can pass and still prove nothing.** Chains of 4+ rose from 55 to 60, which passes "more than today" and is within luck. Say both. The clear gain, chains of 5+, was not a written rule, so say that too.
+- **Measure variety inside one game, not over all games together.** The most planted sort was 14% of all games and 38% of a typical one. A player sees one game.
+- **Growth without a number still needs a limit.** "One step stronger" became more life without end, and every other size multiplied with it.
 - A hand-built board shows that a chain is possible, not that it happens. Walnut looked good there and failed as a 15th tree.
 - **CPU:** follow the [CPU budget](2026-12-20-forest-bloom-dead-paths-pass-1-opus-handoff.md#cpu-protection-comes-first). Run tests with `npm run test:paced -- <files>`, one worker, nothing beside it. The full suite passes in five parts, one after another: `run`, `groups-breed`, then the other 21 files in three parts. 225 of 225 on 2026-12-25.
 - The pacer cannot pause inside one year. `pacedStep` rests a second after a heavy step and ends a game that explodes. `run.test.js` rests by itself after each move, and the guard still counts one overrun for it.

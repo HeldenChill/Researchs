@@ -1,6 +1,6 @@
 # Forest_Bloom: breeding merges abilities
 
-**Status:** 2026-12-25. Approved by the owner. Nothing is built yet. [Plan for step A](../implement/2026-12-25-forest-bloom-merging-abilities.md).
+**Status:** 2026-12-25. Approved by the owner. **Step A is built and tested as the switch `breedRule: 'merge'`, off by default** ([plan](../implement/2026-12-25-forest-bloom-merging-abilities.md)). All five pass rules hold for both bots, but growth has no ceiling and a few games run away ([report](../../../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#merged-abilities-tested)). Waiting for the owner: into the set or not. Step C is not started.
 **Asked by the owner:** breeding over many generations should first "increase its stat", second "merge the ability of each parent and create a new ability", so "the DOES need to be more break, to become a new logical skill space". Picked: **approach A, then C** with reasonable abilities, "maybe C can cause a new word, so be careful".
 **Set it changes:** the 14-tree group set only. The older sets and the pixel page stay as they are.
 **Evidence:** every ordered pair of two different trees, 182 children, counted on paper with mutation off. No game was played. The numbers of today's rule come from the real breeding code.

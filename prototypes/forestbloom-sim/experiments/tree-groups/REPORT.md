@@ -316,6 +316,48 @@ Owner: yes to 28 more games. Same Walnut, in Willow's slot, so the set stays at 
 - The scorer (8 seeds, a hint) points the same way: score × 1.35 (0.35 to 5.30), chains of 4+ 10 against 8.
 - Predictions: all inside the written ranges.
 
+## Merged abilities, tested
+
+Breeding rule `merge`: one coin picks the body, shared abilities grow, another ability joins, two at most ([design](../../../../.cursor/plans/design/2026-12-25-forest-bloom-merging-abilities.md)). It ran against today's coins, with Walnut in the set: network and saver, 20 seeds each, 80 games. The pass rules stood in the [script](breed-rule.mjs) before the first game.
+
+**All five rules pass for both bots. Growth has no ceiling, so the rule is not ready for the set as it is.**
+
+| Pass rule | Network, 17 seeds | Saver, 20 seeds |
+|---|---|---|
+| 1 Chains of 3+ steps, at least as many | Yes, 265 against 97. **Within luck:** 9.9 more per game (0.8 fewer to 20.6 more) | Yes, 349 against 111, 11.9 more per game (1.9 to 21.9) |
+| 2 Score, geometric mean at least 1 | Yes, × 7.22 (2.74 to 18.99), higher in 16 | Yes, × 4.89 (3.14 to 7.61), higher in 19 |
+| 3 Points per act, generation 3 and later above drawn trees | Yes, 434.3 against 28.4 | Yes, 107.2 against 22.6 |
+| 4 Most planted sort at most a third, all games | Yes, 14% | Yes, 17% |
+| 5 At most one more game ended by the CPU limit | Yes, 0 against 3 | Yes, 0 against 0 |
+
+| | Network: coins | merge | Saver: coins | merge |
+|---|---|---|---|---|
+| Median score | 34,341 | 154,751 | 32,160 | 143,879 |
+| Chains of 4+ | 18 | 23 | 5 | 41 |
+| Chains of 5+ | 4 | 3 | 1 | 3 |
+| Chains of 3+ per 1,000 acts | 11.9 | 13.0 | 11.9 | 25.7 |
+| Births per game | 1,268 | 362 | 225 | 222 |
+| Life at birth, mean | 10.9 | 21.5 | 9.9 | 11.4 |
+| Own points of bred trees | 23% | 63% | 41% | 69% |
+| Sorts of bred trees planted | 137 | 49 | 171 | 72 |
+
+**What works**
+- Lines become special, as the owner asked. Points per act rise from 28 in drawn trees to 67 in generation 3 and 179 in generation 5 (network), and to 57 and 76 (saver). With coins they fall below drawn trees.
+- One partner per birth stops the explosion of births. No merge game was ended, three coin games were.
+- For saver the chains are also denser, not only more.
+
+**What does not**
+- **A few games run away.** Four of the 17 compared network games are 58 to 653 times their coin game, the best one at 19 million points. The middle game is × 3.9 for network and × 4.1 for saver, so the gain itself is not luck, but its size depends on those games.
+- **Two spirals, read from the end boards of two of those games:**
+  - *Points from age with birth* (seed 16). Points gain "times age", the shared birth gains reach and then life, and a longer life means a higher age. All of it multiplies: base points per act go from 33 in the first quarter of the game to 3,023 in the last.
+  - *Waking or birth past its limit* (seed 19). These have no number, so after reach 3, or with roots, every generation adds two years of life without end. Lives reach 38, a drawn tree has at most 12. The forest fills 59 of 64 cells and hardly dies.
+- **Variety inside one game drops.** Rule 4 counted all games together and missed it. In one network game the most planted sort takes 38% in the middle game and more than a third in 13 of 20. With coins it is 23% and 4 of 20. Saver: 26% against 17%.
+- For network, more chains come from more acts. The share of acts that chain is the same as with coins.
+
+**Predictions:** rules 1 to 4 were right. Two were wrong: the size (score × 1.2 to 3 and chains × 1.2 to 2 were expected, it became × 5 to 7 and about × 3), and the danger. The CPU limit held, the score did not stay in hand.
+
+**What the bots cannot show:** they never choose who stands beside whom, so they say nothing about aiming for a child or being surprised by one.
+
 ## What this run cannot show
 
 - Bots are not players. Only the owner playing shows fun and readability.
@@ -340,3 +382,4 @@ Owner: yes to 28 more games. Same Walnut, in Willow's slot, so the set stays at 
 - Walnut: 72 games in four parts, one overrun of 734 ms in the silent network games, none after. Full suite in serial parts: 225 of 225, and 16 of 16 in this folder. The 19 replays gave the saved scores again.
 - Walnut in Willow's place: 28 games, no overrun, highest second 594 ms. Only `balance.test.mjs` was run (14 of 14), because the simulator itself did not change.
 - Walnut in the set: 27 saved games from both sides of every change replayed, all scores the same. Full suite in serial parts: 225 of 225, and 16 of 16 in this folder.
+- Merged abilities: 80 games, no overrun, highest second 656 ms, 0.28 of one processor. All 40 merge games were played again with the same scores. Before playing, the full suite in serial parts: 243 of 243, and 19 of 19 in this folder, with the known overrun of `run.test.js`. Five saved farmer games gave their old scores, so the switch changes nothing while it is off.
