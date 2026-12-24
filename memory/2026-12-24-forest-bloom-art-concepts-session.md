@@ -1,6 +1,6 @@
 ---
 name: forest-bloom-art-concepts-session
-description: Forest_Bloom art handoff for 2026-12-24. Pixel board like Into the Breach is liked and is now played with cards, seeds, real hybrids and life motions. The owner reacted to the cards only: smooth ones were "terrible", so all cards are now pixel art in one centered hand, with three ways to show a bred card. Nine score looks stay, no pick. Newest: a Flat, 3D and 3D flat view switch, built on branch feat/pixel-board-3d, not merged, not judged by the owner. Also holds the earlier work of that day, from 24 concepts to Simple trees and True to rules.
+description: Forest_Bloom art handoff for 2026-12-24. Pixel board like Into the Breach is liked and is now played with cards, seeds, real hybrids and life motions. The owner reacted to the cards only: smooth ones were "terrible", so all cards are now pixel art in one centered hand, with three ways to show a bred card. Nine score looks stay, no pick. Newest: a Flat, 3D and 3D flat view switch, kept by the owner ("3D is good") and merged to main 2026-12-25. Also holds the earlier work of that day, from 24 concepts to Simple trees and True to rules.
 metadata:
   type: project
 ---
@@ -9,7 +9,7 @@ metadata:
 
 **Resume here for Forest_Bloom art.** Open [breach-trees.html](../docs/explorations/forest-bloom-word-game/breach-trees.html) and press 1 to 9.
 
-**Newest, built, not judged:** the [Flat and 3D view switch](#flat-and-3d-view-switch) on branch `feat/pixel-board-3d`, local, not merged. Finished 2026-12-25. Open question for the owner: keep 3D?
+**Newest:** the [Flat and 3D view switch](#flat-and-3d-view-switch), finished 2026-12-25. Owner: "yeah, 3D is good. Keep it, and merge it into main for me". Flat still loads first.
 
 **Where it stands.** The owner could not understand play in the grove demo and asked for pixel art like Into the Breach, with clusters of trees. That page got "ohh, it good". The open problem is showing how points are made. Eight looks without words are built, plus the older list as look 9. The owner reported errors in Rising tiles, they were fixed, and the answer was "ok, good". Then: "let it be like that now", so **all nine looks stay and none is picked**.
 
@@ -26,7 +26,7 @@ metadata:
 
 Do not draw a new theme or style round, and do not continue Living keycaps, unless asked. Do not delete the looks that lose without asking.
 
-**State.** The work up to the pixel cards is on `main` (`7463c12`). The view switch is on `feat/pixel-board-3d`, local only. Commit only when the owner asks; for the view switch, one commit per task was agreed in the plan. No rule, vocabulary, simulator or balance change was made. The pixel page is only a local file. Older versions are in `.superpowers/sdd/2026-12-24-pixel-board-cards-life-hybrids/`, outside git, with the ledger of decisions: `base/` from before the cards, `before-balatro/` with the first cards, `before-pixel-cards/` with the smooth paper cards, `tools/` with small picture scripts. Keep that folder until the work is committed. The online private copy of the grove demo is an old version.
+**State.** The work up to the pixel cards is on `main` (`7463c12`). The view switch is on `main` too, merged 2026-12-25, not pushed by Claude. Commit only when the owner asks; for the view switch, one commit per task was agreed in the plan. No rule, vocabulary, simulator or balance change was made. The pixel page is only a local file. Older versions are in `.superpowers/sdd/2026-12-24-pixel-board-cards-life-hybrids/`, outside git, with the ledger of decisions: `base/` from before the cards, `before-balatro/` with the first cards, `before-pixel-cards/` with the smooth paper cards, `tools/` with small picture scripts. Keep that folder until the work is committed. The online private copy of the grove demo is an old version.
 
 ## What the owner said
 
@@ -73,11 +73,11 @@ Do not draw a new theme or style round, and do not continue Living keycaps, unle
 | 3. No WebGL, lost GPU context | Done, `a5d80d9`. Without WebGL the page stays flat, greys out the 3D choices and says why. After a lost context the board comes back by itself |
 | 4. Remove the spike, final checks, this note | Done, in the commit that holds this line. The spike page and `src/breach3d.js` are gone |
 
-**Final checks**, on the final build: switch 7/7. Breach 8/8, cards 11/11 and life OK, in Flat and in 3D. Breach 8/8 in 3D flat. Cards and life were not run in 3D flat, and hybrids (`genes-check.mjs`) only before the switch: neither was in the plan. The final review was a self-review by Claude, no separate reviewer.
+**Final checks**, on the final build: switch 7/7. Breach 8/8, cards 11/11 and life OK, in Flat and in 3D. Breach 8/8 in 3D flat. Hybrid rules (`genes-check.mjs`) OK. Cards and life were not run in 3D flat, which the plan did not ask for. The final review was a self-review by Claude, no separate reviewer.
 
-**On the page now:** one dropdown, Flat / 3D / 3D flat, in the row of Cards and All trees, and a ↺ button in 3D. Drag, `Z`, `X` and `R` turn the board. Claude looked at 3D at 1280, 800 and 390 px wide: no new row and no cell newly covered. The page grew to about 670 KB. The owner has not judged the switch.
+**On the page now:** one dropdown, Flat / 3D / 3D flat, in the row of Cards and All trees, and a ↺ button in 3D. Drag, `Z`, `X` and `R` turn the board. Claude looked at 3D at 1280, 800 and 390 px wide: no new row and no cell newly covered. The page grew to about 670 KB. The owner on the switch: "3D is good".
 
-**Next:** ask the owner whether to keep 3D, then merge or drop the branch.
+**Decided 2026-12-25:** 3D stays, as a choice next to Flat. Making it the default or replacing Flat was not discussed.
 
 **Useful**
 
