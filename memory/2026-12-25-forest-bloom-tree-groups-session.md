@@ -46,7 +46,10 @@ flowchart TD
 - **The one runaway game left (network, seed 35) comes from soil:** 45 soil in a cell makes a tree score × 11.5, and a chain multiplies that at every step. Soil has no ceiling. A question of its own.
 - A tenth of a life is a part of a year, and trees die on whole years. The first birth takes no year from a tree with 4, 6 or 8 years. If the owner wants every birth to be felt, round up to a year.
 
-**After that:** step C, two recipes without new words: clear + wake and clear + birth, each with its own plan.
+**After that:** step C, two recipes without new words, each with its own plan.
+- **Clear + wake: built, tested, did not pass** (fifth session). [Design](../.cursor/plans/design/2026-12-25-forest-bloom-recipe-clear-and-wake.md), [report](../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#recipe-1-clear-and-wake). Switch `recipes: ['wake']`, off, law L20. Over 80 seeds saver gets +0.95 chains of 3+ a game (0.15 to 1.75), network −0.99 (−2.16 to 0.19) and × 0.70 score on the fresh half. Only 13% (network) and 29% (saver) of the trees it calls can answer. Why network loses is not known.
+- **Open for the owner:** leave it off (my advice) or keep it for what it is on the board.
+- **Clear + birth: next,** no design yet. A dead tree must remember its rule. Price: a year of life, as Linden pays.
 
 **Know before testing**
 - Bots plant the oldest seed. `bestSeeds` (test switch) plants the strongest, as a person would. It found the breeding loop that plain bots mostly missed.
@@ -188,6 +191,6 @@ Small things left:
 - **Judge a tree by points, points carried, and what happens to long chains when its rule is off.** Points alone called the best connector a pure harm.
 - Hands, breeding and random picks share one row of random numbers. A small change can alter later hands. Compare seed by seed with geometric means and intervals, not single seeds.
 - Git may check files out with CRLF or LF line ends. Scripted edits must handle both and fail loudly.
-- General lessons are in the playbook: [v3.54](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#connect-not-only-score-2026-12-25) for the first session, [v3.55](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#swap-not-add-2026-12-25) for Fig and Walnut, [v3.56](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#merge-and-grow-2026-12-25) for merged breeding, [v3.57](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#rare-growth-and-price-2026-12-25) for rare growth and the price.
+- General lessons are in the playbook: [v3.54](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#connect-not-only-score-2026-12-25) for the first session, [v3.55](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#swap-not-add-2026-12-25) for Fig and Walnut, [v3.56](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#merge-and-grow-2026-12-25) for merged breeding, [v3.57](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#rare-growth-and-price-2026-12-25) for rare growth and the price, [v3.58](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#rule-needs-margin-2026-12-25) for pass rules and the first recipe.
 
 Related: [dead paths and the 23-word decision](2026-12-20-forest-bloom-dead-paths-session.md) · [pixel page and art](2026-12-24-forest-bloom-art-concepts-session.md)

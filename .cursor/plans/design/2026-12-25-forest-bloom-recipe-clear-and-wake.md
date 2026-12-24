@@ -1,6 +1,6 @@
 # Forest_Bloom: recipe 1, clear and wake
 
-**Status:** 2026-12-25. Approved by the owner, together with writing the plan and carrying it out. [Plan](../implement/2026-12-25-forest-bloom-recipe-clear-and-wake.md). It is built behind a switch. Whether it goes into the set is the owner's choice after the test.
+**Status:** 2026-12-25. Approved by the owner, together with writing the plan and carrying it out. [Plan](../implement/2026-12-25-forest-bloom-recipe-clear-and-wake.md). **Built and tested: it does not pass and is not in the set.** Saver passes, network fails the chain rule twice and the score rule on fresh seeds ([report](../../../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#recipe-1-clear-and-wake)). It stays behind the switch `recipes: ['wake']`, off.
 **Comes from:** step C of [merged breeding](2026-12-25-forest-bloom-merging-abilities.md#5-step-c-recipes). The owner's own example of 2026-12-17: Rowan's "when a tree dies" with Aspen's waking.
 
 ## 1. What it is

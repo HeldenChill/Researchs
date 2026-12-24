@@ -192,7 +192,7 @@ Design: `.cursor/plans/design/2026-12-25-forest-bloom-tree-groups.md`. The simul
 
 L14 to L20 hold for the group set only. In the older sets a child mixes as in L10, and only a forced birth costs its parents, one year (W7).
 
-**L20 is under test** ([recipe 1](../../../.cursor/plans/design/2026-12-25-forest-bloom-recipe-clear-and-wake.md)): only the switch `recipes: ['wake']` makes such a tree.
+**L20 is not in the set**, its tree did not pass the test ([recipe 1](../../../.cursor/plans/design/2026-12-25-forest-bloom-recipe-clear-and-wake.md)): only the switch `recipes: ['wake']` makes such a tree.
 
 **L17 to L19 are in the group set** since 2026-12-25 ([design](../../../.cursor/plans/design/2026-12-25-forest-bloom-merging-abilities.md)). They stand in place of L10, L15 and the cost in W7. The simulator still plays the older rule with `breedRule: 'coins'`, and there L15 holds.
 

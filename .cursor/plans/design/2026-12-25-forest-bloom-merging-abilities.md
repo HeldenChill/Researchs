@@ -138,7 +138,7 @@ Recipes are only worth making where plain merging is **blocked**. These two both
 
 | Recipe | What it does | New words | What it needs |
 |---|---|---|---|
-| **Clear + wake** | Clears a dead tree and wakes the living trees in its reach. The owner's example from 2026-12-17: Rowan's "on death" with Aspen's waking | 0 | One law: here waking takes the living, not the dead |
+| **Clear + wake** | Clears a dead tree and wakes the living trees in its reach. The owner's example from 2026-12-17: Rowan's "on death" with Aspen's waking | 0 | One law: here waking takes the living, not the dead. **Tested, did not pass, off** ([design](2026-12-25-forest-bloom-recipe-clear-and-wake.md)) |
 | **Clear + birth** | The dead tree comes back as a seed in the store. A line outlives its trees, an idea open since 2026-12-17 | 0: `create copy` and `to store` exist | A dead tree must remember its rule. Price: one year of life, as Linden pays |
 
 **Not proposed:** boost with anything else. Boost is always on and the others happen at a moment, so it needs a word for how long a boost lasts. Birch's children only grow for now.

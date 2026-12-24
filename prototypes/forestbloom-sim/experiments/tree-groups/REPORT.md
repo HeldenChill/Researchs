@@ -425,6 +425,47 @@ The price does this, not the merging: parents die sooner, so farmer's trees act 
 - A tenth of a life is 0.4 to 1.2 years and trees die on whole years. So the first birth takes no year from a tree with 4, 6 or 8 years, and one or two births later it does. Nine births are the most a tree can have.
 - 10% up and down are first values.
 
+## Recipe 1, clear and wake
+
+**Question:** does a tree that clears a dead tree and wakes the living around it make chains longer? [Design](../../../../.cursor/plans/design/2026-12-25-forest-bloom-recipe-clear-and-wake.md). It is bred: Rowan's body with a parent that wakes. Rowan's points go.
+
+**Answer: it does not pass, so it is not in the set.** It works as designed on the board. The saver bot passes all six rules twice and gets more chains. The network bot fails twice. The recipe stays behind the switch `recipes: ['wake']`, off.
+
+| | Network, seeds 1 to 40 | Network, fresh 41 to 80 | Saver, seeds 1 to 40 | Saver, fresh 41 to 80 |
+|---|---|---|---|---|
+| Seen, games with it planted | 24 of 40 | 20 of 40 | 12 of 40 | 14 of 40 |
+| Chains of 3+, without to with | **339 to 324, fail** | **339 to 275, fail** | 326 to 362 | 380 to 420 |
+| Score | × 1.01 (0.81 to 1.26) | **× 0.70 (0.52 to 0.96), fail** | × 1.17 (1.01 to 1.37) | × 0.98 (0.86 to 1.12) |
+| Games above 10 times the middle | 1 to 0 | 1 to 1 | 0 to 0 | 1 to 1 |
+| Most planted sort, middle game | 33% to 32% | 31% to 33% | 20% to 21% | 21% to 21% |
+| Ended by the CPU limit | 0 | 0 | 0 | 0 |
+
+All 80 seeds together, 95% intervals:
+
+| | Chains of 3+ per game | Score |
+|---|---|---|
+| Network | −0.99 (−2.16 to 0.19) | × 0.84 (0.69 to 1.03) |
+| Saver | +0.95 (0.15 to 1.75) | × 1.07 (0.97 to 1.19) |
+
+By the reading fixed before the fresh games: it gives the saver chains. For network no effect on chains is certain, but everything leans down.
+
+**Why fresh seeds.** The chain rule had no margin, so a recipe that changes nothing fails it about every second time. After the first fail the rules stayed as they were, and 40 new seeds were added, with the reading committed before they were played. They made the result for network worse, not better.
+
+**The connection is thin**
+
+- **Few of the called trees can answer.** It calls about 3 trees per act. 102 of 787 acted for network, 88 of 302 for saver. Only trees on a timer and trees that hear waking can answer, and each acts once per chain.
+- **Woken per act, in the same games:** network 0.39, saver 0.93. Elder 0.38 and 0.47, Aspen 5.1 and 5.5. For network it links as much as an Elder does.
+- **It acts rarely:** 0.65% of all acts for network, 0.23% for saver. It carried 0.6% to 2.2% of a game's points.
+- **In a planted chain it often comes too late.** Aspen wakes its whole grove at step 2, so the recipe tree can only wake trees outside of it. A hand-built board shows the road: Aspen, Fig, clear and wake, Yew, four steps without an Elder.
+
+**Why network loses is not known.** The points it gives up explain little: one act of Rowan makes about 0.15% of a game, and the recipe tree acts about 6 times in a game that has it. So about 1%, not 30%. Births rose from 69 to 98 per game in the fresh games, and every birth costs the parents life. That may be the cause or only go along with it.
+
+**Stress: every Rowan clears and wakes** (farmer, 20 seeds). Inside its one limit, no game ended. Chains of 3+ 272 to 310, of 4+ 32 to 36, of 5+ 8 to 3. Per game +1.9 (−0.9 to 4.7), so within luck. Score × 0.75 (0.45 to 1.25). It carried 9.8% of the points. Many such trees do not break the game, and do not clearly lengthen chains either.
+
+**Predictions.** Right: seen in about half of the games for network, chains × 1.0 to 1.2 for saver (× 1.11 both times). Wrong: network chains went down, saver saw it in a third of the games, stress has no clear gain in chains, and its score lies just under the predicted × 0.8. Not measured: whether most of its work comes at year end.
+
+**What it cannot show:** no bot stands trees around a clear and wake tree on purpose. A player who does may get more out of it.
+
 ## What this run cannot show
 
 - Bots are not players. Only the owner playing shows fun and readability.
@@ -451,3 +492,4 @@ The price does this, not the merging: parents die sooner, so farmer's trees act 
 - Walnut in the set: 27 saved games from both sides of every change replayed, all scores the same. Full suite in serial parts: 225 of 225, and 16 of 16 in this folder.
 - Merged abilities: 80 games, no overrun, highest second 656 ms, 0.28 of one processor. All 40 merge games were played again with the same scores. Before playing, the full suite in serial parts: 243 of 243, and 19 of 19 in this folder, with the known overrun of `run.test.js`. Five saved farmer games gave their old scores, so the switch changes nothing while it is off.
 - Rare growth and price: 556 new games, with the 40 of `life`, one worker. **One overrun:** 766 ms in one second, in the coin games of seeds 21 to 40, paused by the guard, none after. Highest second otherwise 687 ms. Sides `free` and `life` belong to the engines of `800c745` and `2a9038f`, the script only prints them. Full suite in serial parts: 259 of 259, and 20 of 20 in this folder, with the known overrun of `run.test.js`. The five saved farmer games gave their old scores. In the set: 16 saved games of four sides replayed, all the same, and 28 of 28 coin games of farmer and scorer equal the saved Walnut games. Scorer took 3 minutes at 0.3 of one processor. Full suite after the change of the set: 261 of 261, and 20 of 20 in this folder.
+- Recipe 1: 260 new games in three parts, no overrun, highest second 594 ms, 0.5 of one processor. Full suite in serial parts: 275 of 275, with the known overrun of `run.test.js`, and 25 of 25 in `recipe`, `breed-rule` and `balance` here. **One part first failed 43 of 113 tests in a block**, and its log was overwritten. Most likely the CPU guard stopped the run at a second overrun: two long tests ran without a pause and the next run counted one overrun of 766 ms. Both tests pause now, no expected value was changed, and the part passed twice. With the switch off, 16 saved games gave their old scores. Commands: `node recipe.mjs games`, `fresh`, `stress`.
