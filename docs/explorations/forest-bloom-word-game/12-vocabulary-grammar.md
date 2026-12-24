@@ -67,7 +67,7 @@ Status: kept (as in 02, 06, 09), widened (same word, more values), new.
 | FBW-25 | one per group | SELECT | keeps one target from each group, the oldest | Maple: one per group, add 30 | new (2026-12-25) |
 | FBW-1 | add | DO | adds AMOUNT to TO (vitality by default, scaled by multiplier) | Oak: add 10 | kept |
 | FBW-2 | boost | DO | aura: adds AMOUNT to the target's multiplier | Birch: boost 0.5 | kept |
-| FBW-3 | change | DO | changes what a target is; needs a setting below | Fig: change remove | kept |
+| FBW-3 | change | DO | changes what a target is; needs a setting below | Rowan: change remove | kept |
 | FBW-13 | remove | DO setting of change | tree becomes snag; snag or card disappears | Rowan: remove; add 20 | kept |
 | FBW-12 | create child | DO setting of change | new card bred from source and target, sent TO a place | Linden: create child to store | kept |
 | FBW-23 | create copy | DO setting of change | new card copied from the target card | W11: create copy to hand | new |
@@ -117,7 +117,7 @@ Linden's lifespan cost is not in its sentence: W7 charges it (O2).
 
 ### Trees, group set (2026-12-25)
 
-Design: `.cursor/plans/design/2026-12-25-forest-bloom-tree-groups.md`. The simulator plays it with `presetSet: 'groups'`. Numbers are first values.
+Design: `.cursor/plans/design/2026-12-25-forest-bloom-tree-groups.md`. The simulator plays it with `presetSet: 'groups'`. Numbers are first values. Strangler Fig strangles since 2026-12-25: before, it killed a random neighbor at once. A tree with no year left dies inside the chain (W2 does not wait for year end), and a tree killed this way always counts as old, so W3 leaves it clean.
 
 | Group | Tree | Sentence |
 |---|---|---|
@@ -129,7 +129,7 @@ Design: `.cursor/plans/design/2026-12-25-forest-bloom-tree-groups.md`. The simul
 | Conifer | Cypress | tree, on birth, —, range 1, trees, —, all, add read age × 3 |
 | Flowering | Linden | tree, every 2, —, range 1, trees, —, pick 1 by oldest, create child to store |
 | Flowering | Rowan | tree, on death, —, range 1, snags, —, all, remove; add 20 |
-| Flowering | Strangler Fig | tree, every 2, —, range 1, trees, tags broadleaf or conifer, pick 1 by random, remove; add read age × 10 |
+| Flowering | Strangler Fig | tree, every 2, —, range 1, trees, tags broadleaf or conifer, pick 1 by oldest, add −2 to lifespan; add read age × 10 |
 | Pioneer | Birch | tree, always, —, range 1, trees, —, all, boost 0.5 |
 | Pioneer | Aspen | tree, on planted, —, roots, trees, —, all, activate |
 | Pioneer | Willow | tree, always, —, range 1, trees, —, all, modify timer −1 |
@@ -153,6 +153,7 @@ Design: `.cursor/plans/design/2026-12-25-forest-bloom-tree-groups.md`. The simul
 | W11 | world, every 1, —, in pool, cards, —, pick handSize by random, create copy to hand |
 | W12 | world, every 1, —, range 0, —, —, —, add −read energy to energy; add −read placements to placements |
 | W13 | world, every 1, —, in board, snags, —, all, add 1 to age; reaches age snagRot: remove |
+| W14 | world, on death, —, event, snags, —, all, add read age to soil (deaths from a tree sentence only, group set only) |
 
 ### Player
 
@@ -180,7 +181,7 @@ Design: `.cursor/plans/design/2026-12-25-forest-bloom-tree-groups.md`. The simul
 | L12 | A rejected player sentence changes nothing. |
 | L13 | The parts of a reach add up; a cell counts once. |
 | L14 | The group follows the job: it is read from the first step of a tree's sentence, never inherited on its own, never mutated. |
-| L15 | Every child can act: a mix that can never change anything becomes the whole sentence of the parent that gave its job. |
+| L15 | Every child can act: a mix whose job, its first step, can never change anything becomes the whole sentence of the parent that gave the job. |
 
 L14 and L15 hold for the group set only. In the older sets a child draws its tags from one parent, as in L10.
 

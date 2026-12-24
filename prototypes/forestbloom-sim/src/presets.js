@@ -62,8 +62,9 @@ const GROUP_RULES = {
   Oak: { when: { every: 2 }, reach: { range: 1 }, filter: { tags: ['pioneer'] }, do: add(20) },
   Hawthorn: { when: { on: 'activate' }, reach: { range: 1 }, filter: { tags: ['flowering'] }, do: add(20) },
   Yew: { when: { every: 1 }, reach: { range: 2, shape: 'cross' }, do: add(age(3)) },
-  'Strangler Fig': { when: { every: 2 }, reach: { range: 1 }, filter: { tags: ['broadleaf', 'conifer'] }, pick: 1,
-    do: [{ verb: 'change', op: 'remove' }, ...add(age(10))] },
+  // Strangles since 2026-12-25 (it killed at once before): holds the oldest, each act takes two years of its life, the last two kill it.
+  'Strangler Fig': { when: { every: 2 }, reach: { range: 1 }, filter: { tags: ['broadleaf', 'conifer'] }, pick: 1, by: 'oldest',
+    do: [{ verb: 'add', amount: -2, to: 'lifespan' }, ...add(age(10))] },
   Maple: { when: { every: 2 }, reach: { range: 1 }, pick: 'per group', do: add(30) },
   Sequoia: { when: { every: 2 }, reach: { range: 0 }, do: add(age(10)) },
   Cypress: { when: { on: 'birth' }, reach: { range: 1 }, do: add(age(3)) }, // heard a death until 2026-12-25

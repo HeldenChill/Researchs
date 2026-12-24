@@ -75,7 +75,7 @@ Rowan and Fig also earn points, but their first step removes something. So they 
 | Conifer | **Cypress** | when a birth happens next to it (until 2026-12-25: when a tree dies) | next to it | each living tree | scores 3 per year of its age |
 | Flowering | Linden | every 2 years | next to it | oldest tree | makes a child |
 | Flowering | Rowan | when a tree dies next to it | next to it | each dead tree | clears it, scores 20 |
-| Flowering | Fig | every 2 years | next to it | **one Broadleaf or Conifer** | kills it, scores 10 per year of its age |
+| Flowering | Fig | every 2 years | next to it | **the oldest Broadleaf or Conifer** | takes 2 years of its life, scores 10 per year of its age. The last years kill it, and the ground gets 1 soil per year it lived (until 2026-12-25: killed a random one at once) |
 | Pioneer | Birch | always | next to it | each tree | boosts by 0.5 |
 | Pioneer | Aspen | when a tree is planted next to it | roots | each tree | wakes it |
 | Pioneer | Willow | always | next to it | each tree | makes its timer 1 year shorter |

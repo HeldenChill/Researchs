@@ -28,16 +28,18 @@ export const PARTS = {
 };
 export const keyOf = (j) => [j.set, j.bot, j.seed, j.silent ?? ''].join('|');
 
-// Switches for tests, not in the set: [tree, its rule, world rules]. fig-oldest failed on 2026-12-25.
-// The others are new kills for Fig: no poison, strangle slowly, strangle slowly with the years going into the ground, and the same at two years per act.
-const FIG = 'Strangler Fig', same = (r) => r;
-const strangle = (years) => (r) => ({ ...r, by: 'oldest', do: [{ verb: 'add', amount: -years, to: 'lifespan' }, r.do[1]] });
+// Switches for tests, not in the set: [tree, its rule, world rules]. All are other kills for Fig. The set has two years per act and soil.
+//   fig-fast: the kill until 2026-12-25, at once, with poison. fig-oldest: the same on the oldest tree. fig-clean: the same without poison.
+//   fig-strangle: one year per act, no soil. fig-strangle-feed: one year per act, with soil.
+const FIG = 'Strangler Fig', noSoil = { killSoil: 0 };
+const fast = (by) => ({ by: _, ...r }) => ({ ...r, ...(by && { by }), do: [{ verb: 'change', op: 'remove' }, r.do[1]] });
+const oneYear = (r) => ({ ...r, do: [{ verb: 'add', amount: -1, to: 'lifespan' }, r.do[1]] });
 const CHANGES = {
-  'fig-oldest': [FIG, (r) => ({ ...r, by: 'oldest' })],
-  'fig-clean': [FIG, same, { killPoison: false }],
-  'fig-strangle': [FIG, strangle(1)],
-  'fig-strangle-feed': [FIG, strangle(1), { killSoil: 1 }],
-  'fig-strangle-feed-2': [FIG, strangle(2), { killSoil: 1 }],
+  'fig-fast': [FIG, fast(), noSoil],
+  'fig-oldest': [FIG, fast('oldest'), noSoil],
+  'fig-clean': [FIG, fast(), { ...noSoil, killPoison: false }],
+  'fig-strangle': [FIG, oneYear, noSoil],
+  'fig-strangle-feed': [FIG, oneYear],
 };
 
 // A silent tree, or every tree of a silent group, stays in the draw but its rule never fires.

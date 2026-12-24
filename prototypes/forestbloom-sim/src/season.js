@@ -22,7 +22,7 @@ export function killTree(state, tree, cause) {
   const blight = cause === 'removed' && !old && state.cfg.killPoison !== false;
   const cell = state.cells.get(key(tree.x, tree.y));
   depositDeath(state, tree, lifeOf(state, tree), old, cause);
-  if (cause === 'removed') cell.soil += tree.age * (state.cfg.killSoil ?? 0);
+  if (cause === 'removed') cell.soil += tree.age * (state.cfg.killSoil ?? (grouped(state.cfg) ? 1 : 0)); // W14
   cell.tree = null;
   cell.snag = blight ? { tags: ['deadwood', 'blight', ...tree.genome.tags], blight: true, fromId: tree.id, ...lived(state, tree) } : { tags: ['deadwood'], blight: false, fromId: tree.id, ...lived(state, tree) };
   if (blight) state.stats.blightSnags++;

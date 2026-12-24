@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { GROUPS, groupOf } from '../src/groups.js';
 import { ruleToSentence, validateSentence } from '../src/vocab.js';
 import { GROUP_PRESETS, REACTION_PRESETS } from '../src/presets.js';
-import { makeState, placeTree } from '../src/board.js';
+import { canPlace, makeState, placeTree } from '../src/board.js';
 import { selectTargets } from '../src/rules.js';
 import { placeStep, endSeason } from '../src/economy.js';
 import { CONFIG } from '../src/config.js';
@@ -35,8 +35,8 @@ test('new and changed rules', () => {
   assert.deepEqual(G('Yew').rules, [{ when: { every: 1 }, reach: { range: 2, shape: 'cross' }, do: add(age(3)) }]);
   assert.deepEqual(G('Sequoia').rules, [{ when: { every: 2 }, reach: { range: 0 }, do: add(age(10)) }]);
   assert.deepEqual(G('Cypress').rules, [{ when: { on: 'birth' }, reach: { range: 1 }, do: add(age(3)) }]);
-  assert.deepEqual(G('Strangler Fig').rules, [{ when: { every: 2 }, reach: { range: 1 }, filter: { tags: ['broadleaf', 'conifer'] }, pick: 1,
-    do: [{ verb: 'change', op: 'remove' }, ...add(age(10))] }]);
+  assert.deepEqual(G('Strangler Fig').rules, [{ when: { every: 2 }, reach: { range: 1 }, filter: { tags: ['broadleaf', 'conifer'] }, pick: 1, by: 'oldest',
+    do: [{ verb: 'add', amount: -2, to: 'lifespan' }, ...add(age(10))] }]);
   assert.deepEqual(['Maple', 'Sequoia', 'Cypress'].map((n) => [G(n).lifespan, G(n).breedAge, G(n).breedCooldown]), [[10, 5, 3], [12, 6, 3], [12, 6, 3]]);
 });
 test('the set is a choice', () => {
@@ -54,13 +54,23 @@ test('old set games are unchanged', () => {
 });
 
 // One per group, and the years a dead tree lived. List entry: name, x, y, age, due (fires at this season end).
-const CFG = { ...CONFIG, boardSize: 6, chainMode: 'waves', scoring: 'd', seasonMode: 'multi', presetSet: 'groups', mutationChance: 0 };
+const CFG = { ...CONFIG, boardSize: 6, chainMode: 'waves', scoring: 'd', seasonMode: 'multi', presetSet: 'groups', mutationChance: 0, snagRot: 2 };
 const board = (list) => {
   const s = makeState(1, CFG);
   for (const [n, x, y, age = 0, due = false] of list) placeTree(s, G(n), x, y, { age, countdown: [due ? 1 : 9] });
   return s;
 };
-const year = (list) => { const s = board(list); endSeason(s); return s; };
+const year = (list, cfg) => { const s = board(list); s.cfg = { ...s.cfg, ...cfg }; endSeason(s); return s; };
+// Fig's rule until 2026-12-25: kills at once. A bred tree still can, with Rowan's job and a filter for living trees.
+const FAST = { when: { every: 2 }, reach: { range: 1 }, filter: { tags: ['broadleaf', 'conifer'] }, pick: 1,
+  do: [{ verb: 'change', op: 'remove' }, { verb: 'add', amount: { read: 'target age', times: 10 } }] };
+const fastYear = (list, cfg) => {
+  const s = board(list);
+  s.cfg = { ...s.cfg, ...cfg };
+  for (const t of s.trees) if (t.genome.name === 'Strangler Fig') t.genome.rules = [structuredClone(FAST)];
+  endSeason(s);
+  return s;
+};
 const picks = (list) => { const s = board(list); return selectTargets(s, s.trees[0], s.trees[0].genome.rules[0]).map((c) => c.tree.genome.name); };
 const names = (s) => s.trees.map((t) => t.genome.name);
 const snag = (s, at) => s.cells.get(at).snag;
@@ -97,10 +107,10 @@ test('Cypress no longer hears a death', () => assert.equal(year([['Oak', 2, 2, 1
 const mourner = { name: 'mourner', tags: ['conifer'], lifespan: 12, breedAge: 6, breedCooldown: 3, rules: [{ when: { on: 'death' }, reach: { range: 1 }, filter: { tags: ['deadwood'] }, do: [{ verb: 'add', amount: { read: 'target age', times: 3 } }] }] };
 const withMourner = (list, x, y) => { const s = board(list); placeTree(s, structuredClone(mourner), x, y, { countdown: [9] }); endSeason(s); return s; };
 test('a dead tree counts the years it lived: killed, killed and cleared, old', () => {
-  const killed = [['Strangler Fig', 2, 2, 0, true], ['Sequoia', 3, 2, 6]];
+  const killed = [['Strangler Fig', 2, 2, 0, true], ['Sequoia', 3, 2, 10]];
   const a = withMourner(killed, 4, 2), b = withMourner([...killed, ['Rowan', 3, 3]], 4, 2), c = withMourner([['Oak', 2, 2, 11]], 3, 2);
-  assert.deepEqual([a.vitality, snag(a, '3,2').lived], [78, 6]); // Fig 60, mourner 18
-  assert.deepEqual([b.vitality, snag(b, '3,2')], [98, null]); // and Rowan 20
+  assert.deepEqual([a.vitality, snag(a, '3,2').lived], [130, 10]); // Fig 100, mourner 30
+  assert.deepEqual([b.vitality, snag(b, '3,2')], [150, null]); // and Rowan 20
   assert.deepEqual([c.vitality, snag(c, '2,2').lived], [36, 12]);
 });
 test('a tree lost to blight remembers its years too', () => {
@@ -112,8 +122,8 @@ test('a tree lost to blight remembers its years too', () => {
 test('Figs spare each other', () => {
   assert.equal(year([['Strangler Fig', 2, 2, 3, true], ['Strangler Fig', 3, 2, 3, true], ['Birch', 3, 3]]).trees.length, 3);
 });
-test('blight stays in the group of the victim', () => {
-  const s = year([['Strangler Fig', 2, 2, 0, true], ['Oak', 3, 2, 3], ['Maple', 4, 2, 3], ['Birch', 4, 3]]);
+test('a kill at once of a young tree still poisons, and blight stays in the group of the victim', () => {
+  const s = fastYear([['Strangler Fig', 2, 2, 0, true], ['Oak', 3, 2, 3], ['Maple', 4, 2, 3], ['Birch', 4, 3]]);
   assert.deepEqual(names(s), ['Strangler Fig', 'Birch']);
   assert.equal(s.vitality, 30);
 });
@@ -143,43 +153,43 @@ test('pick 1 by oldest among dead trees takes the one that lived longest', () =>
   assert.deepEqual(selectTargets(s, s.trees[0], pickRule('oldest', { tags: ['deadwood'] })).map((c) => `${c.x},${c.y}`), ['3,3']);
 });
 
-// A new kill for Fig (owner 2026-12-25, switches): no poison, strangle slowly, feed the ground.
-const strangle = { when: { every: 2 }, reach: { range: 1 }, filter: { tags: ['broadleaf', 'conifer'] }, pick: 1, by: 'oldest',
-  do: [{ verb: 'add', amount: -1, to: 'lifespan' }, { verb: 'add', amount: { read: 'target age', times: 10 } }] };
-const slowYear = (list, cfg = {}) => {
-  const s = board(list);
-  s.cfg = { ...s.cfg, ...cfg };
-  for (const t of s.trees) if (t.genome.name === 'Strangler Fig') t.genome.rules = [structuredClone(strangle)];
-  endSeason(s);
-  return s;
-};
-test('strangle: the host loses one year, Fig scores its age, the host lives on', () => {
-  const s = slowYear([['Strangler Fig', 2, 2, 0, true], ['Oak', 3, 2, 5], ['Maple', 1, 2, 3]]);
-  assert.deepEqual([s.vitality, names(s), s.trees.map((t) => t.worn ?? 0)], [50, ['Strangler Fig', 'Oak', 'Maple'], [0, 1, 0]]);
+// Fig strangles (owner 2026-12-25, in the set): holds the oldest, each act takes two years, no poison, the dead host feeds the ground.
+test('Fig: the host loses two years, Fig scores its age, the host lives on', () => {
+  const s = year([['Strangler Fig', 2, 2, 0, true], ['Oak', 3, 2, 5], ['Maple', 1, 2, 3]]);
+  assert.deepEqual([s.vitality, names(s), s.trees.map((t) => t.worn ?? 0)], [50, ['Strangler Fig', 'Oak', 'Maple'], [0, 2, 0]]);
   assert.deepEqual(s.trees[1].genome, G('Oak')); // its children keep the full life
 });
-test('strangle: the last year kills inside the chain, without poison, and Rowan hears it', () => {
-  const s = slowYear([['Strangler Fig', 2, 2, 0, true], ['Oak', 3, 2, 11], ['Maple', 4, 2, 3], ['Rowan', 3, 3]]);
-  assert.deepEqual(s.chainLog.map((e) => [e.name, e.wave, e.base, e.kills ?? 0]), [['Strangler Fig', 1, 110, 1], ['Rowan', 2, 20, 0]]);
+test('Fig: the last two years kill inside the chain, without poison, and Rowan hears it', () => {
+  const s = year([['Strangler Fig', 2, 2, 0, true], ['Oak', 3, 2, 10], ['Maple', 4, 2, 3], ['Rowan', 3, 3]]);
+  assert.deepEqual(s.chainLog.map((e) => [e.name, e.wave, e.base, e.kills ?? 0]), [['Strangler Fig', 1, 100, 1], ['Rowan', 2, 20, 0]]);
   assert.equal(s.stats.blightSnags, 0);
   assert.deepEqual(names(s), ['Strangler Fig', 'Maple', 'Rowan']);
 });
-test('strangle: two Figs on one host, the second finds it dead', () => {
-  const s = slowYear([['Strangler Fig', 2, 2, 0, true], ['Strangler Fig', 4, 2, 0, true], ['Oak', 3, 2, 11]]);
+test('two Figs on one host, the second finds it dead', () => {
+  const s = year([['Strangler Fig', 2, 2, 0, true], ['Strangler Fig', 4, 2, 0, true], ['Oak', 3, 2, 10]]);
   assert.deepEqual(s.chainLog.map((e) => e.kills ?? 0), [1, 0]);
 });
-test('strangle counts as birth and death, and a sentence with old words says it', () => {
-  assert.equal(groupOf(strangle), 'flowering');
-  const said = ruleToSentence(strangle);
-  assert.deepEqual([validateSentence(said).errors, said.do[0], said.select], [[], { verb: 'add', amount: -1, to: 'lifespan' }, { pick: 1, by: 'oldest' }]);
+test('Fig is about birth and death, and a sentence with old words says it', () => {
+  const [rule] = G('Strangler Fig').rules, said = ruleToSentence(rule);
+  assert.equal(groupOf(rule), 'flowering');
+  assert.deepEqual([validateSentence(said).errors, said.do[0], said.select], [[], { verb: 'add', amount: -2, to: 'lifespan' }, { pick: 1, by: 'oldest' }]);
+});
+// The cell after Fig's kill: a plain dead tree, soil for the years lived, blocked for one more year, then free. The soil stays.
+test('the cell of a dead host: clean dead tree for one year, then free, and the soil stays', () => {
+  const s = year([['Strangler Fig', 2, 2, 0, true], ['Oak', 3, 2, 10]]), cell = s.cells.get('3,2');
+  assert.deepEqual([cell.tree, cell.snag.tags, cell.snag.blight, cell.snag.lived, cell.soil, canPlace(s, 3, 2)], [null, ['deadwood'], false, 10, 10, false]);
+  endSeason(s);
+  assert.deepEqual([cell.snag, cell.soil, canPlace(s, 3, 2)], [null, 10, true]);
 });
 test('kill without poison: the neighbour of the same group lives', () => {
-  const s = board([['Strangler Fig', 2, 2, 0, true], ['Oak', 3, 2, 3], ['Maple', 4, 2, 3]]);
-  s.cfg = { ...s.cfg, killPoison: false };
-  endSeason(s);
+  const s = fastYear([['Strangler Fig', 2, 2, 0, true], ['Oak', 3, 2, 3], ['Maple', 4, 2, 3]], { killPoison: false });
   assert.deepEqual([names(s), s.stats.blightSnags, s.vitality, snag(s, '3,2').blight], [['Strangler Fig', 'Maple'], 0, 30, false]);
 });
-test('a kill feeds the ground with the years lived, old age does not', () => {
-  const soil = (list, cfg) => slowYear(list, cfg).cells.get('3,2').soil, killed = [['Strangler Fig', 2, 2, 0, true], ['Oak', 3, 2, 11]];
-  assert.deepEqual([soil(killed, { killSoil: 1 }), soil(killed, {}), soil([['Oak', 3, 2, 11]], { killSoil: 1 })], [11, 0, 0]);
+test('a kill feeds the ground, old age does not, and the old sets do neither', () => {
+  const soil = (s) => s.cells.get('3,2').soil, killed = [['Strangler Fig', 2, 2, 0, true], ['Oak', 3, 2, 10]];
+  assert.deepEqual([soil(year(killed)), soil(year(killed, { killSoil: 0 })), soil(year([['Oak', 3, 2, 11]]))], [10, 0, 0]);
+  const old = makeState(1, { ...CFG, presetSet: 'reaction' }), O = (n) => structuredClone(REACTION_PRESETS.find((p) => p.name === n));
+  placeTree(old, O('Strangler Fig'), 2, 2, { countdown: [1] }); placeTree(old, O('Oak'), 3, 2, { age: 10, countdown: [9] });
+  endSeason(old);
+  assert.deepEqual([old.cells.get('3,2').tree, soil(old)], [null, 0]);
 });

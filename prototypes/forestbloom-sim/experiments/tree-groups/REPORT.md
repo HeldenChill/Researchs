@@ -4,7 +4,7 @@
 
 **Answer:** no tree rules the clustered forest any more. **Strangler Fig costs its owner most of the score, but it is also the bridge to every chain of four steps or more. Cypress adds neither points nor links.** The numbers were not changed. The owner decides.
 
-> **Newest:** [two years per act](#two-years-per-act). Faster strangling keeps the score repaired and brings back about twice as many chains of 4+ steps as the slow one, but still only 58% of today.
+> **In the set since 2026-12-25 (owner):** [two years per act](#two-years-per-act), and the dead host feeds the soil. "Today" below means the kill before it, now the switch `fig-fast`. Faster strangling keeps the score repaired and brings back about twice as many chains of 4+ steps as the slow one, but still only 58% of today.
 >
 > [A new kill for Fig](#a-new-kill-for-fig-tested). Strangling slowly repairs the score and ends the poison, but costs most of the chains of 4+ steps.
 >
@@ -231,7 +231,7 @@ Owner: the poison after a kill is too much, find a new mechanism. [Seven ideas](
 
 ### Two years per act
 
-Owner: yes to 28 more games. The same as "slow and feed", but each act takes **two** years of the host's life. Switch `fig-strangle-feed-2`. Rules unchanged, predictions written in `fig-kill.mjs` before the first game. The simulator did not change since the 140 games, so they are the comparison.
+Owner: yes to 28 more games. The same as "slow and feed", but each act takes **two** years of the host's life. It is the set's rule now, so it needs no switch. Rules unchanged, predictions written in `fig-kill.mjs` before the first game. The simulator did not change since the 140 games, so they are the comparison.
 
 | Farmer, 20 seeds | Today | Slow and feed, 1 year | **2 years** | Silent Fig |
 |---|---|---|---|---|
@@ -254,6 +254,9 @@ Owner: yes to 28 more games. The same as "slow and feed", but each act takes **t
 - **The price is about a third of the score of the slow kill:** × 0.67 (0.44 to 1.01), higher in 7 of 20 seeds. The interval just touches 1.
 - **As many long chains as "no poison" (54), at about twice its score,** and without the many young victims: 26% against 74%.
 - The scorer (8 seeds, a hint) points the same way: score × 2.70 (1.26 to 5.78) against today, chains of 4+ 8, against 1 for the slow kill and 18 today.
+- **After the kill** the cell holds a plain dead tree. It stands through the next year and blocks planting, unless Rowan clears it first, which scores and wakes Elder. The ground keeps 1 soil per year the host lived.
+- **Poison is not gone from the rules.** Fig cannot cause it any more. A bred tree can: Rowan's job with another parent's living target kills at once, and a young victim is poisoned. Farmer and scorer plant no bred trees, so these games show none of it. In 6 network games (seeds 1 to 6, one ended by the CPU limit) bred trees killed 3 times and 3 trees were poisoned, all in one game.
+- **Check after the change:** 19 saved games, played again with the new set and the old kills as switches, gave exactly the saved scores.
 - Predictions: kills, victim age, score and all three rules came out as predicted. Long chains did a little better than the predicted 40 to 55%.
 
 ## What this run cannot show
@@ -276,3 +279,4 @@ Owner: yes to 28 more games. The same as "slow and feed", but each act takes **t
 - One check of old against new engine ran without the CPU limiter and ended out of memory: a bred tree's name lists all its ancestors and doubles with each generation. `balance.mjs` shortens the names, the engine itself does not.
 - New kill for Fig: 140 games in five parts, no overrun, highest second 641 ms. Full suite in five parts: 218 of 218. The long test in `run.test.js` now rests after each move, so it uses about half a processor. The guard cannot see inside it and still counts one overrun.
 - Two years per act: 28 games, no overrun, highest second 610 ms, 0.47 of one processor. Only `balance.test.mjs` was run (12 of 12), because the simulator itself did not change.
+- The new rule in the set: full suite in five parts, 219 of 219, and 15 of 15 in this folder. One overrun of 720 ms when three test files ran together, and the known one in `run.test.js`. The 19 replays: no overrun, highest second 625 ms.

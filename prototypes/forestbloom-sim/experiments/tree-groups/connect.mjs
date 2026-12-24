@@ -20,7 +20,7 @@ import { makePacer } from '../dead-paths/pass-1/pacer.mjs';
 import { PARTS, keyOf, playJob } from './balance.mjs';
 
 const EMITS = { activate: 'activate', remove: 'death', 'create child': 'birth' }; // removing a dead tree emits 'remove' instead
-export const emitted = ({ filter, do: [d] }) => (filter?.tags.includes('deadwood') && d.op === 'remove' ? 'remove' : EMITS[d.verb === 'change' ? d.op : d.verb]);
+export const emitted = ({ filter, do: [d] }) => (d.to === 'lifespan' ? 'death' : filter?.tags.includes('deadwood') && d.op === 'remove' ? 'remove' : EMITS[d.verb === 'change' ? d.op : d.verb]);
 export function canWake() {
   const out = {};
   for (const { name, rules: [r] } of GROUP_PRESETS) {

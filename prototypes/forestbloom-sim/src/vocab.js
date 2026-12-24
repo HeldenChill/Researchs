@@ -271,6 +271,9 @@ export const WORLD_SENTENCES = [
   { id: 'W13', actor: 'world', when: { every: 1 }, reach: { in: ['board'] }, kind: 'snags',
     do: [{ verb: 'add', amount: 1, to: 'age' }, { verb: 'change', op: 'remove', condition: [{ of: 'target', counter: 'age', reaches: r('snagRot') }] }],
     replaces: 'snag rot in ageAndBlight, src/season.js (off when snagRot is Infinity)' },
+  { id: 'W14', actor: 'world', when: { on: 'death' }, reach: { event: true }, kind: 'snags', onlyFrom: 'tree sentence',
+    do: [{ verb: 'add', amount: r('target.age'), to: 'soil' }],
+    replaces: 'soil under a killed tree in killTree, src/season.js (group set only, not for old age or blight)' },
 ];
 
 export const PLAYER_SENTENCES = [
@@ -304,5 +307,5 @@ export const LAWS = [
   ['L13', 'The parts of a reach add up; a cell counts once.'],
   // Group set only (design 2026-12-25-forest-bloom-tree-groups).
   ['L14', "The group follows the job: it is read from the first step of a tree's sentence, never inherited on its own, never mutated."],
-  ['L15', 'Every child can act: a mix that can never change anything becomes the whole sentence of the parent that gave its job.'],
+  ['L15', 'Every child can act: a mix whose job, its first step, can never change anything becomes the whole sentence of the parent that gave the job.'],
 ].map(([id, text]) => ({ id, text }));

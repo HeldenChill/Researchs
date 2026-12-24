@@ -1,6 +1,6 @@
 # Forest_Bloom: what should happen when Fig kills?
 
-**Status:** 2026-12-25. Tests 1 to 3 of section 4 and D2 of section 5 are done, as switches. Nothing is in the set. Results in section 5, the owner decides.
+**Status:** 2026-12-25. **Decided:** the owner put D2 with C into the set: two years per act, and the dead host feeds the soil. The other tested kills stay as switches. Results in section 5.
 **Asked by the owner:** the poison after a kill reaches 8 cells and even kills Fig itself. Wanted: a new mechanism. Owner's first two: kill and absorb, kill and do something with soil.
 **Evidence:** `experiments/tree-groups/probe-poison.mjs`, 20 farmer games. CPU: [budget](../../../memory/2026-12-20-forest-bloom-dead-paths-pass-1-opus-handoff.md#cpu-protection-comes-first).
 

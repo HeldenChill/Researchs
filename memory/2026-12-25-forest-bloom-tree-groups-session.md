@@ -1,10 +1,10 @@
 # Forest_Bloom · Tree groups, chains, breeding and Fig · 2026-12-25
 
-**Resume here for words and rules.** Everything is on branch `feat/forestbloom-tree-groups` (16 commits from `bed915a`, which is `main`). Not merged, not pushed.
+**Resume here for words and rules.** Everything is on branch `feat/forestbloom-tree-groups` (from `bed915a`, which is `main`). Not merged, not pushed.
 
 ## Open, waiting for the owner
 
-1. **Fig's new kill: which one goes into the set?** Two years per act was tested (owner said yes): score × 3.06, chains of 4+ at 58%. It misses the 80% chain rule. All kills are still switches. Recommended: two years per act with soil.
+1. **Poison from bred trees.** Fig's poison is gone. A bred tree with Rowan's job and a living target still kills at once and poisons a young victim. Rare: 3 poisoned trees in 6 network games. Asked: end poison in the whole group set?
 2. **Branch: keep as is** (owner, 2026-12-25). No merge, no push. Pushing `main` is an older open question.
 
 Do none of these without a yes.
@@ -18,6 +18,7 @@ Do none of these without a yes.
 - Yes to testing Fig picking the oldest and Cypress hearing a birth, one at a time.
 - Yes to repairing the inherited life, putting the new Cypress in the set, and testing the breeding rule.
 - **Fig's poison is too much, find a new mechanism.** The owner's own ideas: kill and absorb, kill and do something with the soil.
+- **Fig strangles, two years per act, and the dead host feeds the soil.** Approved with the 58% of long chains known.
 
 ## The set now
 
@@ -29,7 +30,7 @@ Do none of these without a yes.
 | Pioneer (new) | helps others | Birch, Aspen, Willow, Alder, Elder |
 
 - 14 trees, 24 of up to 30 words. New word: `one per group` (FBW-25). New game laws in [doc 12](../docs/explorations/forest-bloom-word-game/12-vocabulary-grammar.md): L14, the group follows the job, and L15, every child can act. These are not the L-numbers of the base theory.
-- **Changed after the first 544 games:** Cypress scores its living neighbors when a **birth** happens beside it. It waited for a death before, and then added neither points nor links (score × 0.97 without it, 0.90 to 1.05). **Children get the full life.**
+- **Changed after the first 544 games:** Cypress scores its living neighbors when a **birth** happens beside it. It waited for a death before, and then added neither points nor links (score × 0.97 without it, 0.90 to 1.05). **Children get the full life.** **Fig strangles:** holds the oldest Broadleaf or Conifer, each act takes 2 years of its life and scores its age × 10. The last years kill it inside the chain, without poison, and the ground gets 1 soil per year it lived (world law W14). The dead tree blocks the cell through the next year, unless Rowan clears it.
 - Simulator: `presetSet: 'groups'`. The older sets keep their trees. Only the life repair changed their numbers.
 
 ## What was found
@@ -68,10 +69,11 @@ flowchart LR
 | Fig picks the oldest | 28 | Score × 0.86, chains of 4+ at 62%. Its victims are 1.7 years old on average, so there is no old neighbor to pick | Failed, switch `fig-oldest` |
 | Cypress hears a birth | 28 | Score × 1.11, chains of 3+ at 113%. Missed the written score rule narrowly | **In the set** |
 | Breeding by age: older gives the job, younger when, whom and reach. One group: one number a step better | 80 | Numbers grow and runaway games stop, but chains of 3+ about halve. 2 of 4 rules failed | Failed, switch `breedRule: 'age'` |
+| Fig's old kill, at once | | The "today" of the four rows below | Switch `fig-fast` |
 | Fig kills without poison (control) | 28 | × 1.55 (0.90 to 2.66), chains of 4+ at 57% | Switch `fig-clean` |
 | **Fig strangles slowly** | 28 | **× 3.35** (2.26 to 4.97), chains of 4+ at **29%**, victims 7.5 years old, no poison | Switch `fig-strangle` |
 | **The same, and the dead host feeds the soil** | 28 | **× 4.57** (3.00 to 6.98), same chains. The soil alone adds × 1.36 | Switch `fig-strangle-feed` |
-| **The same, two years per act** | 28 | × 3.06 (1.94 to 4.85), chains of 4+ at **58%**, chains of 3+ at 104%, victims 5.5 years old | Switch `fig-strangle-feed-2` |
+| **The same, two years per act** | 28 | × 3.06 (1.94 to 4.85), chains of 4+ at **58%**, chains of 3+ at 104%, victims 5.5 years old | **In the set** |
 
 **Fig's poison:** in the new set it takes 0.26 extra trees per kill and cannot reach Fig. 96% of the kills hit a tree with more than 2 years left, so the fast kill of young trees was the bigger loss. On the **pixel page** the old trees play, and there poison can kill Fig, as the owner saw. [Seven ideas and the results](../.cursor/plans/design/2026-12-25-forest-bloom-fig-kill-ideas.md).
 
@@ -89,11 +91,13 @@ flowchart LR
 
 Games before the Cypress and life changes belong to commit `adb39a4`. Check it out to replay them. `fig-kill.mjs` has the newest baseline.
 
-Slow strangling in the engine: a step `add −1 to lifespan`, with `pick 1 by oldest`. No new word. If it enters the set: change the test "lifespan cost only in W7", the sentence in doc 12, and write the soil gift as a world law. Config: `killPoison`, `killSoil`.
+Strangling in the engine: a step `add −2 to lifespan`, with `pick 1 by oldest`. No new word. `killSoil` is 1 in the group set and 0 elsewhere, `killPoison` switches poison off. L15 now says "a mix whose job, its first step, can never change anything": Fig's job on dead trees could still score with its second step.
+
+The probes, `breeding.mjs` and `connect.mjs` count every act of Fig as a kill or expect the fast kill. Play them again at commit `ea0723c` or older.
 
 ## Next
 
-1. The open answer on Fig above.
+1. The open answer on poison above.
 2. A plan for the pixel page: fourth color, signs, three new tree drawings (design section 7), and the new trees and kill.
 3. Check the 29 older tree ideas against the 24 words. Six words are free.
 4. More event-to-event trees, if the owner wants longer chains.
@@ -106,7 +110,7 @@ Small things left:
 
 ## Reusable lessons
 
-- **CPU:** follow the [CPU budget](2026-12-20-forest-bloom-dead-paths-pass-1-opus-handoff.md#cpu-protection-comes-first). Run tests with `npm run test:paced -- <files>`, one worker, nothing beside it. The full suite passes in five parts, one after another: `run`, `groups-breed`, then the other 21 files in three parts. 218 of 218 on 2026-12-25.
+- **CPU:** follow the [CPU budget](2026-12-20-forest-bloom-dead-paths-pass-1-opus-handoff.md#cpu-protection-comes-first). Run tests with `npm run test:paced -- <files>`, one worker, nothing beside it. The full suite passes in five parts, one after another: `run`, `groups-breed`, then the other 21 files in three parts. 219 of 219 on 2026-12-25.
 - The pacer cannot pause inside one year. `pacedStep` rests a second after a heavy step and ends a game that explodes. `run.test.js` rests by itself after each move, and the guard still counts one overrun for it.
 - Points per tree in Shape D are `base × mult` through the whole chain. `base × own` missed more than half. `addPoints` does it, with a test that holds the sum to Vitality.
 - **Judge a tree by points, points carried, and what happens to long chains when its rule is off.** Points alone called the best connector a pure harm.

@@ -100,8 +100,7 @@ test('a stopped game is listed and not compared', () => {
 test('changes: one tree differs from the set, nothing else', () => {
   const rules = (change) => Object.fromEntries(newGame({ set: 'groups', seed: 1, change }).pool.map((g) => [g.name, [g.tags, g.rules]]));
   const now = rules(), differs = (c) => { const r = rules(c); return Object.keys(now).filter((n) => JSON.stringify(now[n]) !== JSON.stringify(r[n])); };
-  assert.deepEqual(['fig-oldest', 'fig-clean', 'fig-strangle', 'fig-strangle-feed'].map(differs), [['Strangler Fig'], [], ['Strangler Fig'], ['Strangler Fig']]);
-  assert.deepEqual([undefined, 'fig-clean', 'fig-strangle', 'fig-strangle-feed'].map((change) => { const { cfg } = newGame({ set: 'groups', seed: 1, change }); return [cfg.killPoison, cfg.killSoil]; }), [[true, 0], [false, 0], [true, 0], [true, 1]]);
+  for (const c of ['fig-fast', 'fig-oldest', 'fig-clean', 'fig-strangle', 'fig-strangle-feed']) assert.deepEqual(differs(c), ['Strangler Fig'], c);
   assert.throws(() => newGame({ set: 'groups', seed: 1, change: 'typo' }));
 });
 // One year with Fig beside one Oak (life 12): Oak's age, years taken, kills in the chain, Fig's base points, soil under Oak.
@@ -112,8 +111,11 @@ const hostYear = (change, age) => {
   endSeason(s);
   return [oak.alive, oak.worn, s.chainLog.map((e) => e.kills ?? 0), s.chainLog.map((e) => e.base), s.cells.get('3,2').soil, s.stats.blightSnags];
 };
-test('faster strangling: one act takes two years, and the last two kill and feed the ground', () => {
-  assert.deepEqual(hostYear('fig-strangle-feed-2', 8), [true, 2, [0], [80], 0, 0]);
-  assert.deepEqual(hostYear('fig-strangle-feed-2', 10), [false, 2, [1], [100], 10, 0]);
-  assert.deepEqual(hostYear('fig-strangle-feed', 8), [true, 1, [0], [80], 0, 0]); // the slow one still takes one
+test('Fig in the set and its older kills: years taken, points, soil, poison', () => {
+  assert.deepEqual(hostYear(undefined, 8), [true, 2, [0], [80], 0, 0]);
+  assert.deepEqual(hostYear(undefined, 10), [false, 2, [1], [100], 10, 0]);
+  assert.deepEqual(hostYear('fig-fast', 8), [false, undefined, [1], [80], 0, 1]);
+  assert.deepEqual(hostYear('fig-clean', 8), [false, undefined, [1], [80], 0, 0]);
+  assert.deepEqual(hostYear('fig-strangle', 11), [false, 1, [1], [110], 0, 0]);
+  assert.deepEqual(hostYear('fig-strangle-feed', 11), [false, 1, [1], [110], 11, 0]);
 });
