@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import '../../paced.mjs';
 import { newGame } from './balance.mjs';
-import { recipeVerdict } from './recipe.mjs';
+import { chainGap, recipeVerdict } from './recipe.mjs';
 
 const SORT = 'clear + wake, death, around, deadwood, all', even = { a: 30, b: 30, c: 30 };
 const row = (side, seed, more = {}) => ({ bot: 'network', seed, side, vitality: 100, chains: { 2: 9, 3: 2 }, planted: { ...even, ...(side === 'with' && seed <= 10 && { [SORT]: 1 }) }, ...more });
@@ -28,6 +28,12 @@ test('a runaway game on both sides, one more ended game and times 3 still pass',
   assert.deepEqual(failed(games((_, seed) => (seed === 3 ? { vitality: 1001 } : {}))), []);
   assert.deepEqual(failed(games((side, seed) => (side === 'with' && seed === 40 ? { stopped: true, vitality: 1 } : {}))), []);
   assert.deepEqual(failed(withSide({ vitality: 300 })), []);
+});
+test('chain gap: chains of 3+ per game, with less without, and its 95% interval', () => {
+  assert.deepEqual(chainGap(games(), 'network'), { mean: 0, low: 0, high: 0 });
+  const g = chainGap(games((side, seed) => (side === 'with' && seed % 2 ? { chains: { 2: 9, 3: 3, 5: 1 } } : {})), 'network'); // 2 more in every other game
+  assert.equal(g.mean, 1);
+  assert.ok(Math.abs(g.high - 1 - 2.023 * Math.sqrt(40 / 39 / 40)) < 1e-9 && Math.abs(g.low + g.high - 2) < 1e-9, JSON.stringify(g));
 });
 test('the switches: recipes off by default, and a game where every Rowan clears and wakes', () => {
   const rowan = (more) => { const s = newGame({ set: 'groups', seed: 1, ...more }); return [s.cfg.recipes, s.pool.find((g) => g.name === 'Rowan').rules[0].do.map((d) => d.op ?? d.verb)]; };
