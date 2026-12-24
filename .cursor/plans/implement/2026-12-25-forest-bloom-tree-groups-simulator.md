@@ -209,7 +209,7 @@ Helper: `board(list)` makes a 6×6 board with `{ chainMode: 'waves', scoring: 'd
 - Consumes: `grouped`, `groupOf`, `canAct`, `pace`. The two long tests call `await pace()` once per rule or per pair, else they break the CPU budget. They take about 10 s in all.
 - Produces: `breed(a, b, rng, cfg)` and `mutate(genome, rng, cfg)`, same signatures.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```js
 test('three generations', () => { // 12 rounds over all 14 x 14 pairs, every third partner drawn from earlier children, mutationChance 0 and then 1
@@ -243,9 +243,9 @@ test('mutation steps', () => { // Oak and Maple, 500 single mutations of a fresh
 
 Expected-value reasoning: 1,568 and 416 were measured with this check on the trial build. They depend only on the 14 rules.
 
-- [ ] **Step 2: Run** `npm run test:paced -- test/groups-breed.test.js`. Expected: `canAct agrees` PASS, the others FAIL.
+- [x] **Step 2: Run** `npm run test:paced -- test/groups-breed.test.js`. Expected: `canAct agrees` PASS, the others FAIL.
 
-- [ ] **Step 3: Implement in `breed`, only when `grouped(cfg)`**
+- [x] **Step 3: Implement in `breed`, only when `grouped(cfg)`**
 
 1. After the rule is mixed: if it cannot act, use a copy of the whole rule of the parent that gave `do`.
 2. `tags = [groupOf(rule)]`, with no coin flip for tags.
@@ -253,9 +253,9 @@ Expected-value reasoning: 1,568 and 416 were measured with this check on the tri
 
 In `mutate`, only when `grouped(cfg)`: `tags` is not a part that can change, and the steps for `add` are `[10, 20, 30]`. `MUTATION_LISTS` itself stays.
 
-- [ ] **Step 4: Run** `npm run test:paced -- test/groups-breed.test.js test/groups.test.js test/breed.test.js test/boardbreed.test.js test/tg6-forced-pick.test.js`. Expected: PASS.
+- [x] **Step 4: Run** `npm run test:paced -- test/groups-breed.test.js test/groups.test.js test/breed.test.js test/boardbreed.test.js test/tg6-forced-pick.test.js`. Expected: PASS.
 
-- [ ] **Step 5: Commit** `feat(forestbloom-sim): group follows the job, every child can act`
+- [x] **Step 5: Commit** `feat(forestbloom-sim): group follows the job, every child can act`
 
 ---
 

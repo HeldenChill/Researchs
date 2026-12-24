@@ -1,4 +1,6 @@
 // Breeding (04 section 3): each part from one parent, repair, mutation by one step in a list.
+import { grouped, groupOf, canAct } from './groups.js';
+
 export const MUTATION_LISTS = {
   tags: ['broadleaf', 'conifer', 'flowering'],
   lifespan: [4, 6, 8, 10, 12],
@@ -40,7 +42,9 @@ function step(list, value, rng) {
 export function mutate(genome, rng, cfg = {}) {
   const g = structuredClone(genome);
   const r = g.rules[0];
-  const parts = ['tags', 'lifespan', 'reach'];
+  // Group set: the group follows the job, so it cannot mutate (L14), and its trees score 20 or 30.
+  const own = grouped(cfg), lists = own ? { ...MUTATION_LISTS, add: [10, 20, 30] } : MUTATION_LISTS;
+  const parts = own ? ['lifespan', 'reach'] : ['tags', 'lifespan', 'reach'];
   if (typeof g.breedAge === 'number') parts.push('breedAge');
   if (typeof g.breedCooldown === 'number') parts.push('breedCooldown');
   if (r.when.every) parts.push('every');
@@ -74,7 +78,7 @@ export function mutate(genome, rng, cfg = {}) {
   else if (part === 'pick') r.pick = step(MUTATION_LISTS.pick, r.pick, rng);
   else {
     const [kind, i] = part.split(':');
-    r.do[i].amount = step(MUTATION_LISTS[kind], r.do[i].amount, rng);
+    r.do[i].amount = step(lists[kind], r.do[i].amount, rng);
   }
   return g;
 }
@@ -89,18 +93,23 @@ export function breed(a, b, rng, cfg) {
   const doSteps = structuredClone(ruleOf(doP).do);
   const needsAlways = ['boost', 'modify'].includes(doSteps[0].verb);
   if (needsAlways !== !!when.always) when = structuredClone(ruleOf(doP).when); // repair
-  const rule = { when, reach: structuredClone(ruleOf(coin()).reach) };
+  let rule = { when, reach: structuredClone(ruleOf(coin()).reach) };
   if (sel.filter) rule.filter = structuredClone(sel.filter);
   if (sel.pick !== undefined) rule.pick = sel.pick;
   if (ruleOf(doP).kind) rule.kind = ruleOf(doP).kind; // soil v1: cell targeting belongs to the steps
   rule.do = doSteps;
+  const own = grouped(cfg);
+  if (own && !canAct(rule)) rule = structuredClone(ruleOf(doP)); // L15: a useless mix becomes the job parent's rule
   const gen = Math.max(a.lineage?.gen ?? 0, b.lineage?.gen ?? 0) + 1;
-  let child = { name: '', tags: [...coin().tags], lifespan: coin().lifespan, rules: [rule], lineage: { parents: [a.name, b.name], gen } };
+  let child = { name: '', tags: own ? [groupOf(rule)] : [...coin().tags], lifespan: coin().lifespan, rules: [rule], lineage: { parents: [a.name, b.name], gen } };
   child.breedAge = coin().breedAge ?? Math.max(1, Math.round(child.lifespan / 2));
   if (doP.legacy !== undefined) child.legacy = doP.legacy; // soil v1: no extra RNG draw
   if (doP.sacrifice !== undefined) child.sacrifice = structuredClone(doP.sacrifice);
   child.breedCooldown = coin().breedCooldown ?? 3;
-  if (rng.next() < cfg.mutationChance) child = mutate(child, rng, cfg);
+  if (rng.next() < cfg.mutationChance) {
+    const changed = mutate(child, rng, cfg);
+    if (!own || canAct(changed.rules[0])) child = changed; // L15 holds after a mutation too
+  }
   child.name = `${a.name} x ${b.name} g${gen}`;
   return child;
 }
