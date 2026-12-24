@@ -4,7 +4,9 @@
 
 **Answer:** no tree rules the clustered forest any more. **Strangler Fig costs its owner most of the score, but it is also the bridge to every chain of four steps or more. Cypress adds neither points nor links.** The numbers were not changed. The owner decides.
 
-> **Newest:** [a new kill for Fig](#a-new-kill-for-fig-tested). Strangling slowly repairs the score and ends the poison, but costs most of the chains of 4+ steps.
+> **Newest:** [two years per act](#two-years-per-act). Faster strangling keeps the score repaired and brings back about twice as many chains of 4+ steps as the slow one, but still only 58% of today.
+>
+> [A new kill for Fig](#a-new-kill-for-fig-tested). Strangling slowly repairs the score and ends the poison, but costs most of the chains of 4+ steps.
 >
 > **Later the same day:** [two changes were tested](#two-changes-tested). Fig picking the oldest failed. Cypress hearing a birth helps, close to its pass rule.
 >
@@ -227,6 +229,33 @@ Owner: the poison after a kill is too much, find a new mechanism. [Seven ideas](
 - The scorer (8 seeds, a hint) points the same way for the slow kills: × 2.39 (0.98 to 5.86) and × 3.34 (1.36 to 8.21). Chains of 4+ fall from 18 to 1.
 - Predictions: the slow kills came out as predicted, also the failure in long chains. The control scored a little more than predicted, within a wide interval.
 
+### Two years per act
+
+Owner: yes to 28 more games. The same as "slow and feed", but each act takes **two** years of the host's life. Switch `fig-strangle-feed-2`. Rules unchanged, predictions written in `fig-kill.mjs` before the first game. The simulator did not change since the 140 games, so they are the comparison.
+
+| Farmer, 20 seeds | Today | Slow and feed, 1 year | **2 years** | Silent Fig |
+|---|---|---|---|---|
+| Score against today | 1 | × 4.57 (3.00 to 6.98) | **× 3.06** (1.94 to 4.85) | × 3.66 (2.26 to 5.94) |
+| Score of a forest without Fig's rule, against this | × 3.66 | × 0.80 (0.47 to 1.37) | × 1.20 (0.66 to 2.16) | |
+| Chains of 3+ steps | 407 | 349 (86%) | **424 (104%)** | 366 (90%) |
+| **Chains of 4+ steps** | 95 | 28 (29%) | **55 (58%)** | 0 |
+| Kills | 708 | 339 (48%) | 477 (67%) | |
+| Mean age of the victim, 3 or younger | 1.7, 81% | 7.5, 5% | 5.5, 26% | |
+| Fig's own points / carried | 3% / 23% | 13% / 4% | 11% / 10% | |
+| Broadleaf and Conifer alive per year | 3.4 | 7.5 | 6.6 | 9.7 |
+
+| Pass rule | 2 years |
+|---|---|
+| Score clearly above today | **Yes** |
+| Chains of 4+ at least 80% of today | **No**, 58% |
+| Fig's own points under 50% | Yes |
+
+- **It brings chains back, not all of them.** Against 1 year: 1.35 more chains of 4+ per game (0.40 to 2.30), more in 14 of 20 seeds. Against today: 2.00 fewer (0.26 to 3.74 fewer), fewer in 13.
+- **The price is about a third of the score of the slow kill:** × 0.67 (0.44 to 1.01), higher in 7 of 20 seeds. The interval just touches 1.
+- **As many long chains as "no poison" (54), at about twice its score,** and without the many young victims: 26% against 74%.
+- The scorer (8 seeds, a hint) points the same way: score × 2.70 (1.26 to 5.78) against today, chains of 4+ 8, against 1 for the slow kill and 18 today.
+- Predictions: kills, victim age, score and all three rules came out as predicted. Long chains did a little better than the predicted 40 to 55%.
+
 ## What this run cannot show
 
 - Bots are not players. Only the owner playing shows fun and readability.
@@ -246,3 +275,4 @@ Owner: the poison after a kill is too much, find a new mechanism. [Seven ideas](
 - Breeding rule: 80 games, one overrun (750 ms in a second), none after. The full suite then ran in five parts, one after another: 211 of 211. `same seed, same result` in `run.test.js` cannot pause and used a full processor for about 10 seconds, as before.
 - One check of old against new engine ran without the CPU limiter and ended out of memory: a bred tree's name lists all its ancestors and doubles with each generation. `balance.mjs` shortens the names, the engine itself does not.
 - New kill for Fig: 140 games in five parts, no overrun, highest second 641 ms. Full suite in five parts: 218 of 218. The long test in `run.test.js` now rests after each move, so it uses about half a processor. The guard cannot see inside it and still counts one overrun.
+- Two years per act: 28 games, no overrun, highest second 610 ms, 0.47 of one processor. Only `balance.test.mjs` was run (12 of 12), because the simulator itself did not change.

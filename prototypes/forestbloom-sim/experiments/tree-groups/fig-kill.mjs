@@ -1,5 +1,5 @@
 // A new kill for Fig in place of poison (owner said yes, 2026-12-25). Ideas: .cursor/plans/design/2026-12-25-forest-bloom-fig-kill-ideas.md
-//   node fig-kill.mjs <part>   parts: today, silent, clean, strangle, feed. 28 games each: farmer 20 seeds, scorer 8. One part at a time.
+//   node fig-kill.mjs <part>   parts: today, silent, clean, strangle, feed, feed2. 28 games each: farmer 20 seeds, scorer 8. One part at a time.
 //   node fig-kill.mjs report
 // The set changed after the older games (Cypress on birth, full lives), so "today" and "silent" are played again.
 //
@@ -12,6 +12,10 @@
 // The goal behind it: a forest without Fig's rule should no longer score more (today about x 3).
 // Predictions: clean helps a little (x 1.1 to 1.4) and Fig still costs its owner. strangle passes 1 and 3, and fails 2, because kills
 //   come later and so there are fewer. feed scores more than strangle, with the same chains.
+//
+//   feed2:    feed, but each act takes two years (owner said yes, 2026-12-25, after the five parts above). Same three rules.
+// The question: does a faster kill bring back the long chains? Predictions, before its first game: passes 1 and 3. Kills 60 to 75% of
+//   today (feed 48%), victims about 5 years old, chains of 4+ steps 40 to 55% of today, so rule 2 fails again. Score 0.6 to 0.9 of feed.
 import os from 'node:os';
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { PARTS, playJob } from './balance.mjs';
@@ -19,7 +23,7 @@ import { newTally, readLog } from './connect.mjs';
 import { makePacer } from '../dead-paths/pass-1/pacer.mjs';
 
 const FILE = new URL('./evidence/fig-kill.jsonl', import.meta.url), FIG = 'Strangler Fig', id = (r) => `${r.kill}|${r.bot}|${r.seed}`;
-const KILLS = { today: {}, silent: { silent: FIG }, clean: { change: 'fig-clean' }, strangle: { change: 'fig-strangle' }, feed: { change: 'fig-strangle-feed' } };
+const KILLS = { today: {}, silent: { silent: FIG }, clean: { change: 'fig-clean' }, strangle: { change: 'fig-strangle' }, feed: { change: 'fig-strangle-feed' }, feed2: { change: 'fig-strangle-feed-2' } };
 const read = () => (existsSync(FILE) ? readFileSync(FILE, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
 const jobs = (kill) => [...PARTS['bots-new'].filter((j) => j.bot === 'farmer'), ...PARTS['scorer-new']].map((j) => ({ ...j, ...KILLS[kill], kill }));
 
@@ -55,7 +59,7 @@ function report() {
     out.push('', `**${bot}**`, '', `| | ${have.join(' | ')} |`, `|---|${have.map(() => '---|').join('')}`);
     const row = (label, f) => out.push(`| ${label} | ${have.map((k) => f(get(k), k)).join(' | ')} |`), of = (f) => (g) => `${sum(g, f)} (${Math.round(100 * sum(g, f) / sum(t, f))}%)`;
     const share = (n, key) => (g) => `${Math.round(100 * mean(g.map((r) => (r.kinds[n]?.[key] ?? 0) / r.vitality)))}%`, figs = (f) => (g, k) => (k === 'silent' ? '' : f(g));
-    row('score against today', (g, k) => (k === 'today' ? 1 : ratio(g, t))); row('score without Fig against this', (g, k) => (k === 'silent' ? '' : ratio(get('silent'), g)));
+    row('score against today', (g, k) => (k === 'today' ? 1 : ratio(g, t))); row('score against feed', (g, k) => (k === 'feed2' ? ratio(g, get('feed')) : '')); row('score without Fig against this', (g, k) => (k === 'silent' ? '' : ratio(get('silent'), g)));
     row('chains of 3+ steps', of(steps(3))); row('chains of 4+ steps', of(steps(4))); row('chains of 5+ steps', (g) => sum(g, steps(5)));
     row('Fig own points', share(FIG, 'points')); row('Fig points carried', share(FIG, 'carried')); row('Rowan own points', share('Rowan', 'points'));
     row('Fig acts, without a host', figs((g) => `${sum(g, (r) => r.fig.acts)}, ${sum(g, (r) => r.fig.idle)}`)); row('kills', figs(of((r) => r.fig.kills)));

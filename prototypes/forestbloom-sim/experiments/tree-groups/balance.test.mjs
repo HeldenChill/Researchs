@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pace } from '../../paced.mjs';
-import { startSeason } from '../../src/economy.js';
+import { startSeason, endSeason } from '../../src/economy.js';
 import { multiplier, effectiveN } from '../../src/rules.js';
 import { placeTree } from '../../src/board.js';
 import { PARTS, keyOf, newGame, playJob, runPart, pacedStep, warnings, summary } from './balance.mjs';
@@ -103,4 +103,17 @@ test('changes: one tree differs from the set, nothing else', () => {
   assert.deepEqual(['fig-oldest', 'fig-clean', 'fig-strangle', 'fig-strangle-feed'].map(differs), [['Strangler Fig'], [], ['Strangler Fig'], ['Strangler Fig']]);
   assert.deepEqual([undefined, 'fig-clean', 'fig-strangle', 'fig-strangle-feed'].map((change) => { const { cfg } = newGame({ set: 'groups', seed: 1, change }); return [cfg.killPoison, cfg.killSoil]; }), [[true, 0], [false, 0], [true, 0], [true, 1]]);
   assert.throws(() => newGame({ set: 'groups', seed: 1, change: 'typo' }));
+});
+// One year with Fig beside one Oak (life 12): Oak's age, years taken, kills in the chain, Fig's base points, soil under Oak.
+const hostYear = (change, age) => {
+  const s = newGame(job({ change })), g = (n) => structuredClone(s.pool.find((p) => p.name === n));
+  placeTree(s, g('Strangler Fig'), 2, 2, { countdown: [1] });
+  const oak = placeTree(s, g('Oak'), 3, 2, { age, countdown: [9] });
+  endSeason(s);
+  return [oak.alive, oak.worn, s.chainLog.map((e) => e.kills ?? 0), s.chainLog.map((e) => e.base), s.cells.get('3,2').soil, s.stats.blightSnags];
+};
+test('faster strangling: one act takes two years, and the last two kill and feed the ground', () => {
+  assert.deepEqual(hostYear('fig-strangle-feed-2', 8), [true, 2, [0], [80], 0, 0]);
+  assert.deepEqual(hostYear('fig-strangle-feed-2', 10), [false, 2, [1], [100], 10, 0]);
+  assert.deepEqual(hostYear('fig-strangle-feed', 8), [true, 1, [0], [80], 0, 0]); // the slow one still takes one
 });

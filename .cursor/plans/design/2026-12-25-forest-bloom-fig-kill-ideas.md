@@ -1,6 +1,6 @@
 # Forest_Bloom: what should happen when Fig kills?
 
-**Status:** 2026-12-25. Tests 1 to 3 of section 4 are done, as switches. Nothing is in the set. Results in section 5, the owner decides.
+**Status:** 2026-12-25. Tests 1 to 3 of section 4 and D2 of section 5 are done, as switches. Nothing is in the set. Results in section 5, the owner decides.
 **Asked by the owner:** the poison after a kill reaches 8 cells and even kills Fig itself. Wanted: a new mechanism. Owner's first two: kill and absorb, kill and do something with soil.
 **Evidence:** `experiments/tree-groups/probe-poison.mjs`, 20 farmer games. CPU: [budget](../../../memory/2026-12-20-forest-bloom-dead-paths-pass-1-opus-handoff.md#cpu-protection-comes-first).
 
@@ -66,10 +66,11 @@ Farmer 20 and scorer 8 games each, 28 per step. Judge by score **and** chains of
 | No poison | × 1.55, not certain | 57% |
 | D, slow | × 3.35 | 29% |
 | D with C, slow and feed | × 4.57 | 29% |
+| **D2 with C, two years per act** | × 3.06 | 58% |
 
 D does what it should for the forest: grown victims, no poison, Fig no longer costs its owner. It loses the long chains, because it kills half as often.
 
-**Next question: can the slow kill keep the chains?** Ideas, none tested:
+**Can the slow kill keep the chains?** D2 was tested: [about twice as many long chains as D, two thirds of its score](../../../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#two-years-per-act). It still misses the 80% rule. The other two are not tested:
 
 | | Idea | Why it may help | Weak point |
 |---|---|---|---|

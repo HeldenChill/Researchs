@@ -4,8 +4,8 @@
 
 ## Open, waiting for the owner
 
-1. **Fig's new kill.** Slow strangling was tested and is a switch, not in the set. Last question asked, **not answered:** test "strangle, then feed the soil" with **two years per act**, 28 games?
-2. **Branch:** merge to `main`, push and open a PR, or keep. Asked once, not answered. Pushing `main` is an older open question.
+1. **Fig's new kill: which one goes into the set?** Two years per act was tested (owner said yes): score × 3.06, chains of 4+ at 58%. It misses the 80% chain rule. All kills are still switches. Recommended: two years per act with soil.
+2. **Branch: keep as is** (owner, 2026-12-25). No merge, no push. Pushing `main` is an older open question.
 
 Do none of these without a yes.
 
@@ -71,6 +71,7 @@ flowchart LR
 | Fig kills without poison (control) | 28 | × 1.55 (0.90 to 2.66), chains of 4+ at 57% | Switch `fig-clean` |
 | **Fig strangles slowly** | 28 | **× 3.35** (2.26 to 4.97), chains of 4+ at **29%**, victims 7.5 years old, no poison | Switch `fig-strangle` |
 | **The same, and the dead host feeds the soil** | 28 | **× 4.57** (3.00 to 6.98), same chains. The soil alone adds × 1.36 | Switch `fig-strangle-feed` |
+| **The same, two years per act** | 28 | × 3.06 (1.94 to 4.85), chains of 4+ at **58%**, chains of 3+ at 104%, victims 5.5 years old | Switch `fig-strangle-feed-2` |
 
 **Fig's poison:** in the new set it takes 0.26 extra trees per kill and cannot reach Fig. 96% of the kills hit a tree with more than 2 years left, so the fast kill of young trees was the bigger loss. On the **pixel page** the old trees play, and there poison can kill Fig, as the owner saw. [Seven ideas and the results](../.cursor/plans/design/2026-12-25-forest-bloom-fig-kill-ideas.md).
 
@@ -92,7 +93,7 @@ Slow strangling in the engine: a step `add −1 to lifespan`, with `pick 1 by ol
 
 ## Next
 
-1. The two open answers above.
+1. The open answer on Fig above.
 2. A plan for the pixel page: fourth color, signs, three new tree drawings (design section 7), and the new trees and kill.
 3. Check the 29 older tree ideas against the 24 words. Six words are free.
 4. More event-to-event trees, if the owner wants longer chains.

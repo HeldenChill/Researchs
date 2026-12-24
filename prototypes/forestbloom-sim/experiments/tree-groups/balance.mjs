@@ -29,14 +29,15 @@ export const PARTS = {
 export const keyOf = (j) => [j.set, j.bot, j.seed, j.silent ?? ''].join('|');
 
 // Switches for tests, not in the set: [tree, its rule, world rules]. fig-oldest failed on 2026-12-25.
-// The other three are new kills for Fig: no poison, strangle slowly, and strangle slowly with the years going into the ground.
+// The others are new kills for Fig: no poison, strangle slowly, strangle slowly with the years going into the ground, and the same at two years per act.
 const FIG = 'Strangler Fig', same = (r) => r;
-const strangle = (r) => ({ ...r, by: 'oldest', do: [{ verb: 'add', amount: -1, to: 'lifespan' }, r.do[1]] });
+const strangle = (years) => (r) => ({ ...r, by: 'oldest', do: [{ verb: 'add', amount: -years, to: 'lifespan' }, r.do[1]] });
 const CHANGES = {
   'fig-oldest': [FIG, (r) => ({ ...r, by: 'oldest' })],
   'fig-clean': [FIG, same, { killPoison: false }],
-  'fig-strangle': [FIG, strangle],
-  'fig-strangle-feed': [FIG, strangle, { killSoil: 1 }],
+  'fig-strangle': [FIG, strangle(1)],
+  'fig-strangle-feed': [FIG, strangle(1), { killSoil: 1 }],
+  'fig-strangle-feed-2': [FIG, strangle(2), { killSoil: 1 }],
 };
 
 // A silent tree, or every tree of a silent group, stays in the draw but its rule never fires.
