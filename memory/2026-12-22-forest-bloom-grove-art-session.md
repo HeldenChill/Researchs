@@ -7,7 +7,9 @@ metadata:
 
 # Forest_Bloom · Trees on dirt, three looks · 2026-12-22
 
-**Resume here for Forest_Bloom art.** The owner looked at the three looks and said "ok, let them be like current". Keep all three as built. The owner picked no winner, and did not take up the mix Claude proposed (Yggdrasil trees on Terra Nil dirt). Do not build the mix unless asked. Ask which look to continue with, or follow the owner's next question.
+> **Superseded 2026-12-24.** The Yggdrasil look became the owner's favorite and now carries the Simple trees look, on the same page. Resume from [Simple trees and True to rules](2026-12-24-forest-bloom-art-concepts-session.md). This work is now on `main` (`9dd37a4`).
+
+The owner looked at the three looks and said "ok, let them be like current". Keep all three as built. The owner picked no winner, and did not take up the mix Claude proposed (Yggdrasil trees on Terra Nil dirt). Do not build the mix unless asked. Ask which look to continue with, or follow the owner's next question.
 
 **See it.** Open [grove-land.html](../docs/explorations/forest-bloom-word-game/grove-land.html) or the private artifact https://claude.ai/artifact/8ozJ22yJqigi9KsKSLKnTN (slug `3f3f7e0b-3aea-41f8-ab9b-6686c80d4c6d`, version `1797907465-2f69` at session end). Use the switch at the top.
 

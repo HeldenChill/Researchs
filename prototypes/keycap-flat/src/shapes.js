@@ -33,9 +33,9 @@ const fmt=n=>Math.round(n*10)/10;
 const point=([x,y])=>fmt(x)+','+fmt(y);
 const path=(pts,c,stroke='none',w=0)=>'<path d="M'+pts.map(point).join('L')+'Z" fill="'+c+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linejoin="round"/>';
 const line=(pts,c,w)=>'<path d="M'+pts.map(point).join('L')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>';
-function mix(a,b,t){
+export function mix(a,b,t){
   const v=[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t));
-  return 'rgb('+v.join(',')+')';
+  return '#'+v.map(n=>n.toString(16).padStart(2,'0')).join('');
 }
 // Convex projected silhouette between two cross sections.
 function hull(points){
@@ -132,6 +132,32 @@ export function view(yaw,pitch,outline='Original'){
     }
     return out;
   }
+  // A body made of several rounded boxes, painted level by level so they read as one solid.
+  // Each part is [x0, z0, x1, z1, narrower by], measured between cell centers.
+  function mass(parts,levels,fills,rim,width=4){
+    const slab=([x0,z0,x1,z1,slim=0],[h,w,r])=>{
+      const a=(w-slim)/2,q=Math.min(r,a),pts=[];
+      for(let j=0;j<4;j++)for(let i=0;i<=8;i++){
+        const right=j===0||j===3,front=j<2,angle=(j+i/8)*Math.PI/2;
+        pts.push(project((right?x1+a-q:x0-a+q)+Math.cos(angle)*q,(front?z1+a-q:z0-a+q)+Math.sin(angle)*q,h));
+      }
+      return pts;
+    };
+    let edge='',fill='';
+    for(let i=1;i<levels.length;i++)for(const p of parts){
+      const pts=hull([...slab(p,levels[i-1]),...slab(p,levels[i])]);
+      if(rim)edge+=path(pts,rim,rim,width);
+      fill+=path(pts,fills[i-1]);
+    }
+    for(const p of parts)fill+=path(slab(p,levels.at(-1)),fills.at(-1));
+    return edge+fill;
+  }
+  const stroke=(pts,color,width)=>line(pts.map(p=>project(...p)),color,width);
+  // Flat artwork placed on a level surface.
+  const lay=(art,x,z,h,size)=>{
+    const k=size/100,[a,b]=project(x,z,h);
+    return '<g class="keyArt" transform="matrix('+[c*k,s*depth*k,-s*k,c*depth*k,a,b].join(' ')+')">'+art+'</g>';
+  };
   function socket(){
     const base=ring(0,49,11),lid=ring(8,43,9);
     const cross=[[-5,-14],[5,-14],[5,-5],[14,-5],[14,5],[5,5],[5,14],[-5,14],[-5,5],[-14,5],[-14,-5],[-5,-5]];
@@ -155,7 +181,7 @@ export function view(yaw,pitch,outline='Original'){
     const contour=hull(shapes[index][2].flatMap(level=>ring(...level)));
     return path(contour,'none','#fffdf6',7)+path(contour,'none',ink,3.6);
   }
-  return {project,cap,socket,board,capFocus,up,depth,well:path(ring(0,94,18),'#eae6f8'),
+  return {project,mass,stroke,lay,plane:'matrix('+[c,s*depth,-s,c*depth,0,0].join(' ')+')',cap,socket,board,capFocus,up,depth,well:path(ring(0,94,18),'#eae6f8'),
     switchLight:path(ring(0,94,18),'var(--glow)','var(--glow)',9)+path(ring(0,92,18),'none','white',3),
     shadow:path(ring(0,88,17),'#bcb3d8'),focus:classic?path(ring(0,97,16),'none',ink,4):
       path(ring(0,98,18),'none','#6954cf',3)};

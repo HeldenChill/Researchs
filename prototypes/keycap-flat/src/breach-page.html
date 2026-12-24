@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forest on a slab</title>
+<meta name="claude:search" content="Playable pixel art study for Forest_Bloom, a tree-planting board game, in the spirit of Into the Breach. Small clusters of trees fill the tiles of an isometric 6 by 6 stone slab. Eleven kinds of trees and their hybrids grow, breed, age and die. They are planted from a hand of cards and paid for with seeds. Every card plays its own rule on a tiny board.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Jersey+15&display=swap">
+<style>
+:root{color-scheme:dark;--night:#16181d;--panel:#0b0d11;--line:#5c6a72;--moss:#4f6a66;--tab:#35524c;--ink:#e4ebe2;--soft:#a3afab;--gold:#ffd23e}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;height:100dvh;display:grid;grid-template:"play side" minmax(0,1fr) "bar bar" auto/minmax(0,1fr) 322px;background:var(--night);color:var(--ink);font:400 22px/1.15 "Jersey 15","Courier New",monospace;overflow:hidden}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+button,select{font:inherit;color:inherit;cursor:pointer;border-radius:0;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+p{margin:0}
+img{image-rendering:pixelated;display:block}
+#play{grid-area:play;position:relative;overflow:hidden;display:grid;place-items:center}
+#stage{display:block;image-rendering:pixelated;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#stage:focus-visible{outline:0}
+/* A frame of two lines, used by everything one reads: plates and the big card. */
+.frame,#plates p{background:var(--panel);border:2px solid var(--moss);box-shadow:inset 0 0 0 2px var(--panel),inset 0 0 0 3px #27343a}
+#turn{position:absolute;left:20px;right:12px;top:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;pointer-events:none}#turn>*{pointer-events:auto}
+#turn>button,#try>*,#set select,#deck button{background:var(--panel);border:2px solid var(--line)}
+#turn>button{padding:6px 16px 8px}
+#year{font-size:32px;border-color:var(--ink)!important}
+#turn>button:hover:not(:disabled),#try button:hover:not(:disabled),#deck button:hover{background:var(--ink);color:var(--panel)}
+#turn>button:active:not(:disabled){transform:translateY(2px)}
+#turn>button:disabled,#again:disabled{color:var(--line);cursor:default}
+#sound[aria-pressed=false]{text-decoration:line-through;opacity:.6}
+#plates{display:flex;gap:8px;margin-left:8px}
+#plates p{display:grid;align-content:center;padding:2px 14px 4px;color:var(--soft);font-size:18px;line-height:1}
+#plates b{font-size:28px;font-weight:400;color:var(--ink);line-height:.9}
+#total{display:inline-block;color:var(--gold)!important;transform-origin:0 60%}
+#side{grid-area:side;display:flex;flex-direction:column;gap:8px;padding:18px 20px 12px 0;min-height:0}
+#try,#set{display:flex;gap:6px}
+#try>*,#set select,#deck button{padding:4px 8px 6px}
+#set select{padding-right:0}#deck button{padding:4px 7px 6px}#look,#mix,#kin{flex:1;border-color:var(--gold)!important}
+#deck{display:flex}#deck button+button{border-left:0}#deck button[aria-pressed=true]{background:var(--tab);color:var(--ink);border-color:var(--moss)}
+#say{color:var(--soft)}
+#story{list-style:none;margin:0;padding:8px 12px 10px;background:var(--panel);border:2px solid var(--line);display:grid;gap:3px;flex:0 1000 auto;min-height:0;overflow-y:auto;scrollbar-width:thin}
+#story:empty{display:none}
+#story li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:start;line-height:1.05}
+#story li:has(img[hidden]){grid-template-columns:minmax(0,1fr) auto}
+#story b{font-weight:400;color:var(--gold)}
+#story .sum{border-top:2px solid var(--line);padding-top:4px;margin-bottom:3px}
+#story .total{color:var(--gold);font-size:26px}
+#story .death{color:#ffb0a4}
+/* In a low window the demo gives way, never the words. */
+#card{flex:0 1 auto;min-height:0;padding:0 10px 10px;display:grid;grid-template-rows:auto minmax(90px,auto);gap:5px;pointer-events:none}
+#name{justify-self:start;margin:-2px 0 0 -12px;padding:5px 26px 6px 14px;background:var(--tab);clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%);font-size:28px;line-height:1}
+#demo{width:100%;height:100%;min-height:0;object-fit:contain;image-rendering:pixelated}
+#parts{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+#parts span{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:end;gap:0 2px;padding:5px 2px 3px;background:#141a1e;border:1px solid #27343a}
+#parts .new{border-color:#fff}
+#parts img{width:22px;height:22px}#parts .who{width:26px;height:28px}
+#parts small{grid-column:1/-1;justify-self:center;font-size:17px;line-height:1;color:var(--soft)}
+#when{color:var(--soft)}
+#act{display:flex;gap:8px;align-items:center;color:var(--gold)}
+#act:has(#sign[hidden]){display:none}
+#mark{flex:none}
+/* The rule above the card under the pointer. */
+#card.tip{position:fixed;left:var(--x);right:auto;bottom:var(--y);width:300px;max-height:calc(100dvh - var(--y) - 10px);translate:-50%;z-index:8;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(90px,auto);background:#26353a;border:0;box-shadow:0 -4px 0 #1c1a26,0 4px 0 #1c1a26,-4px 0 0 #1c1a26,4px 0 0 #1c1a26;filter:drop-shadow(6px 6px 0 #0406088c);padding:6px 8px 8px;gap:6px;animation:tip .14s steps(4)}
+@keyframes tip{from{opacity:0;transform:translateY(10px)}}
+.tip #name{justify-self:center;margin:0;padding:0;background:none;clip-path:none}.tip #demo{grid-row:auto;width:100%;height:100%}
+.tip #does{background:#efe6d0;color:#1c1a26;box-shadow:inset 0 -4px 0 #d2c6ab;padding:5px 9px 9px;display:block!important}.tip #when{font-size:19px;text-align:center}
+#trees,#bar{grid-area:bar;height:158px;background:var(--panel);border-top:2px solid var(--moss);scrollbar-width:thin;scrollbar-color:var(--line) var(--panel)}
+#trees{display:flex;gap:4px;justify-content:safe center;align-items:center;overflow-x:auto;padding:8px 12px 10px}
+#trees button{flex:none;background:none;border:2px solid transparent;padding:0 0 4px;color:var(--soft)}
+#trees button:hover{border-color:var(--line);color:var(--ink)}
+#trees button[aria-pressed=true]{border-color:var(--gold);color:var(--ink);background:#1e222a}
+/* One hand in the middle. Everything on it is counted in pixels of the trees: --px is how large one of them is. */
+body{--px:2px}#bar{position:relative;z-index:2;--glint:none}
+#row{position:absolute;left:0;right:0;bottom:0;height:320px;padding:0 12px 14px;display:flex;align-items:flex-end;justify-content:safe center;overflow-x:auto;overflow-y:hidden;pointer-events:none;scrollbar-width:none}
+#row>div{display:contents}#hand.wait{visibility:hidden}
+#pile{flex:none;width:calc(76*var(--px));margin:0 calc(-26*var(--px)) 0 calc(-50*var(--px));rotate:-7deg;pointer-events:auto}
+.card{--edge:#1c1a26;flex:none;position:relative;width:calc(66*var(--px));height:calc(92*var(--px));margin-bottom:calc(var(--up)*7*var(--px));rotate:var(--rot);perspective:700px;pointer-events:auto;animation:bob 3.4s steps(8) var(--d) infinite}
+@keyframes bob{50%{translate:0 calc(-2*var(--px))}}
+.card:hover{z-index:5;--lift:calc(-8*var(--px))}.card.picked{z-index:4;--lift:calc(-17*var(--px))}.card.pays{--lift:calc(7*var(--px))}
+.card>button:first-child{position:absolute;inset:0;padding:0;border:0;background:none;color:var(--edge);filter:drop-shadow(calc(2*var(--px)) calc(3*var(--px)) 0 #0406088c);transform:translateY(var(--lift,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .16s cubic-bezier(.2,1.6,.4,1)}
+.card.picked>button:first-child{--g:var(--px);filter:drop-shadow(var(--g) 0 0 var(--gold)) drop-shadow(calc(-1*var(--g)) 0 0 var(--gold)) drop-shadow(0 var(--g) 0 var(--gold)) drop-shadow(0 calc(-1*var(--g)) 0 var(--gold)) drop-shadow(calc(2*var(--px)) calc(5*var(--px)) 0 #0406088c)}
+.face{pointer-events:none;position:absolute;left:calc(-6*var(--px));bottom:calc(-5*var(--px));width:calc(78*var(--px));max-width:none}
+.card b{position:absolute;left:0;right:0;top:calc(57*var(--px));text-align:center;font-weight:400;font-size:calc(15*var(--px));line-height:calc(15*var(--px))}
+.card b.two{top:calc(57*var(--px));padding:0 calc(5*var(--px));font:400 calc(10*var(--px))/calc(8*var(--px)) "Jersey 10","Jersey 15",monospace}
+.two i{display:block;font-style:normal;text-align:left}.two i+i{text-align:right}
+[data-way="2"] .bred b{color:#fff3d6}
+[data-way="0"] .bred>button:first-child::before{content:"";position:absolute;inset:calc(-25*var(--px)) calc(4*var(--px)) 100%}
+[data-way="0"] .bred .pip{top:calc(-37*var(--px))}
+.card kbd{position:absolute;right:calc(6*var(--px));top:calc(3*var(--px));font:400 calc(10*var(--px))/calc(9*var(--px)) "Jersey 10","Jersey 15",monospace;color:#7d745e}
+.card>button:first-child::after{content:"";position:absolute;inset:0;background:var(--glint) calc(var(--gx,0)*var(--px)) 0/100% 100% no-repeat;image-rendering:pixelated;clip-path:inset(calc(2*var(--px)));opacity:0}
+.card:hover>button:first-child::after{opacity:1}
+.card .pip{display:none;position:absolute;left:50%;top:calc(-9*var(--px));width:calc(9*var(--px));height:auto;margin-left:calc(-4*var(--px));z-index:1;animation:bob .7s steps(4) infinite}.card.pays .pip{display:block}
+.zz{display:none;position:absolute;left:calc(26*var(--px));top:calc(26*var(--px));width:calc(14*var(--px));pointer-events:none}.sleeps .zz{display:block}.sleeps .face{filter:brightness(.5) saturate(.6)}
+.coming{visibility:hidden}
+/* The pin keeps a bred card from being spent. It shows up when it matters. */
+.pin{position:absolute;left:calc(-4*var(--px));top:calc(17*var(--px));width:calc(16*var(--px));height:calc(16*var(--px));padding:0;border:0;background:none;display:grid;place-items:center;opacity:0;transform:translateY(var(--lift,0px))}
+.pin img{width:calc(8*var(--px));filter:grayscale(1) brightness(1.3)}
+.card:hover .pin,.card.pays .pin,.card.kept .pin,.card.picked .pin,.pin:focus-visible{opacity:1}.kept .pin img,.pin:hover img{filter:none}
+#cost{display:grid;align-content:center;gap:2px;padding:2px 14px 4px;background:var(--panel);border:2px solid var(--gold);color:var(--soft);font-size:18px;line-height:1}
+#cost b{color:var(--gold)}#cost i{display:flex;flex-wrap:wrap;gap:3px}
+.pip{width:18px;height:20px}
+.flying{position:fixed;z-index:9;margin:0;top:0;rotate:none;animation:none;pointer-events:none;transform:translate(-50%,-50%);filter:drop-shadow(0 14px 0 #0006)}
+.held{transform:translate(-50%,-60%) rotate(-6deg)}
+img.flying{width:100px}.held{cursor:grabbing}.card>button:first-child{cursor:grab;touch-action:pan-x}
+/* Without room for a column at the side, everything lies over the free corners of the board. */
+@media (max-width:1119px){
+ body{grid-template:"play" minmax(0,1fr) "bar" auto/minmax(0,1fr)}
+ #side{grid-area:play;z-index:1;position:relative;padding:84px 12px 10px;pointer-events:none}
+ #try,#set,#deck{pointer-events:auto;max-width:330px}#say{max-width:330px;min-height:0;width:fit-content;background:var(--night);box-shadow:0 0 0 4px var(--night)}
+ #story{position:absolute;right:12px;bottom:10px;width:260px}
+ #story li:not(.total):nth-last-child(n+4){display:none}
+ #story .total{border-top:0;padding-top:0}
+ #side:has(#card:not([hidden])) #story{display:none}
+ #card{position:absolute;right:12px;bottom:10px;width:264px;margin-bottom:44px;grid-template-columns:150px minmax(0,1fr);gap:4px 10px;padding:0 10px 8px;line-height:1.05}
+ #name{grid-column:1/-1;font-size:24px}
+ #card{grid-template-rows:none}#demo{width:150px;height:auto;grid-row:2/7;align-self:start}
+ #card.cell #does{display:none}
+ #parts img{width:22px}#parts .who{width:20px;height:22px}#parts small{font-size:14px}#parts span{padding:3px 0 2px}
+}
+@media (max-width:760px){
+ #turn{left:12px;top:10px;gap:6px}#turn>button{padding:6px 10px 8px}#year{font-size:24px}
+ #plates{margin-left:0;gap:6px}#plates p{display:flex;gap:6px;align-items:baseline;padding:4px 10px 5px}#plates b{font-size:24px}#plates span span,#cost span{display:none}
+ #side{padding-top:104px;gap:6px}
+ #trees{height:132px}#card{width:min(420px,calc(100% - 24px))}#story{left:12px;right:auto}
+ body{--px:1.3333px}#bar{height:150px}#pile{display:none}#row{padding-bottom:9px}
+}
+@media (max-height:699px) and (min-width:761px){
+ #trees,#bar{height:128px}#trees img{width:75px;height:63px}
+ #row{padding-bottom:8px}.card{margin-bottom:calc(var(--up)*4*var(--px))}
+ #side{padding-top:12px;gap:6px;font-size:20px}#card{gap:3px}#name{font-size:24px}
+}
+@media (min-width:761px) and (max-width:1119px){#deck{position:absolute;right:12px;top:84px}#card:not(.tip) #demo{display:none}#card:not(.tip) #parts{grid-column:1/-1}#card:not(.tip) p{grid-column:1/-1}
+ #card:not(.tip),#story{left:12px;right:auto;bottom:112px;width:230px;margin:0}#story li:not(.total):nth-last-child(n+3){display:none}}
+@media (prefers-reduced-motion:reduce){.card,#card.tip{animation:none}.card>button:first-child{transition:none}}
+</style>
+</head>
+<body>
+<main id="play">
+ <h1>Forest on a slab</h1>
+ <canvas id="stage" tabindex="0" role="application" aria-label="Land of 6 by 6 cells. Arrow keys move, Enter plants the chosen tree."></canvas>
+ <div id="turn"><button id="year">Next year</button><button id="undo" disabled>Undo</button><button id="sound" aria-pressed="true">Sound</button>
+  <div id="plates"><p>Year <b id="age">1</b></p><p>Score <b id="total">0</b></p><p><span>Best<span> move</span></span> <b id="best">0</b></p><div id="cost" aria-live="polite"></div></div></div>
+</main>
+<aside id="side" aria-label="Card and settings">
+ <p id="try"><select id="look" aria-label="How the score is shown" title="How the score is shown. Keys 1 to 9"></select><button id="again">Show example</button><button id="rate" title="Speed" aria-label="Speed">1×</button></p>
+ <div id="set"><select id="mix" aria-label="How a hybrid looks" title="How a hybrid looks"></select><select id="kin" aria-label="How a bred card looks" title="How a bred card looks"></select></div>
+ <div id="deck" role="group" aria-label="What can be planted"><button>Cards</button><button>All trees</button></div>
+ <p id="say" aria-live="polite">Pick a card below, then point at a cell to see what it would change.</p>
+ <section id="card" class="frame" hidden aria-label="Chosen card or cell"><p id="name"></p><canvas id="demo" aria-hidden="true"></canvas><div id="parts"></div><p id="does"></p><p id="act"><img id="mark" alt="" width="22" height="22"><span id="sign"></span></p><p id="when"></p></section>
+ <ol id="story" aria-label="What happened"></ol>
+</aside>
+<div id="bar"><div id="row"><img id="pile" alt="Face-down pile. Three cards are dealt from it every year." title="Three random cards every year"><div id="hand"></div><div id="store"></div></div></div>
+<div id="trees" role="group" aria-label="Tree to plant" hidden></div>
+<!--APP-->
+</body>
+</html>

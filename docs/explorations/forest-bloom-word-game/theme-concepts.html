@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Forest Bloom new themes</title>
+<meta name="claude:search" content="Eight new themes for a grid game about chain reactions and breeding, none of them trees: night apartment, bug drawer, microbe lab, tide pool, fireworks crate, record wall, candle wall and clockwork. Each is drawn on the same 6 by 6 board with eleven pieces, a hybrid, ages and ground, and can play a chain. A theme or style comparison board.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Figtree:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fbf4e6;color:#231f2b;font:16px/1.5 Figtree,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px)}h2{font-size:clamp(30px,3.6vw,44px)}
+h3{font-size:15px;font-weight:700;margin:22px 0 8px}
+p{margin:.5em 0;max-width:62ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.top{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;margin-bottom:24px}
+.minis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.minis a{color:inherit;text-decoration:none;font-weight:700;display:block}
+.minis svg{display:block;width:100%;border-radius:10px;margin-bottom:6px}
+.minis a:hover span{text-decoration:underline}
+.grey .minis svg{filter:grayscale(1)}
+@media(max-width:760px){.minis{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(min-width:861px){.two>:first-child{position:sticky;top:20px}}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.board{display:block;width:100%;border-radius:14px}
+button{font:700 16px Figtree,"Segoe UI",sans-serif;min-height:44px;padding:0 20px;border-radius:22px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #f0a020;outline-offset:3px}
+button[aria-pressed=true]{background:#231f2b;color:#fbf4e6}
+.play{margin-top:14px}
+.cells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 10px}
+figure{margin:0;font-size:14px;line-height:1.25;text-align:center;font-weight:700}
+figure em{display:block;font-style:normal;font-weight:400;font-size:13px}
+figure svg{display:block;width:100%;border-radius:8px;margin-bottom:5px}
+.row{display:flex;gap:10px;align-items:start}.row figure{width:15.2%}
+.row i{font:700 24px Fraunces,serif;align-self:center;margin-bottom:20px}
+@media(max-width:480px){.cells{grid-template-columns:repeat(4,minmax(0,1fr))}.row figure{width:22%}}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:22px 0 0}
+dt{font-weight:700}dd{margin:0}
+.lit{opacity:0;pointer-events:none}
+.go .lit{animation:lit .85s ease-out var(--d) both}
+@keyframes lit{0%{opacity:0}25%{opacity:1}60%{opacity:1}100%{opacity:0}}
+.go .hop{animation:hop .5s ease-out var(--d) both}
+@keyframes hop{0%,100%{transform:scale(1)}35%{transform:scale(1.13)}}
+.go .spin{animation:spin 1.1s ease-out var(--d) both}
+@keyframes spin{to{transform:rotate(calc(360deg*var(--s,1)))}}
+@media(prefers-reduced-motion:reduce){.go .hop,.go .spin{animation:none}}
+small{font-size:14px}
+</style></head><body>
+
+<div class="band" id="all"><div class="in">
+<div class="top"><div><h1>Eight worlds that are not a forest</h1>
+<p>Same rules, same 36 cells. Each world was picked because it already does most of what our game does: wake a neighbor, breed, grow old, die and leave something behind.</p></div>
+<button id="grey" aria-pressed="false">Test in grey</button></div>
+<div class="minis" id="minis"></div></div></div>
+<div id="bands"></div>
+<div class="band"><div class="in"><small>Sketches for choosing a direction, not final art. Positions, ages and ground are sample data. Similar games come from one web search per theme in December 2026, so more may exist.</small></div></div>
+
+<script>{
+const TAU=Math.PI*2,{sin,cos,abs,floor,pow}=Math,I='#231f2b';
+const n1=v=>+(+v).toFixed(1);
+const rnd=s=>{const x=sin(s*127.1+311.7)*43758.5453;return x-floor(x)};
+const pts=a=>'M'+a.map(p=>n1(p[0])+' '+n1(p[1])).join('L')+'Z';
+const polar=(f,n=72)=>pts(Array.from({length:n},(_,i)=>{const a=i/n*TAU,r=f(a);return[r*cos(a),r*sin(a)]}));
+const star=(n,R,r)=>pts(Array.from({length:n*2},(_,i)=>{const q=i%2?r:R,a=i*Math.PI/n-TAU/4;return[q*cos(a),q*sin(a)]}));
+const O=(w=3)=>`stroke="${I}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const path=(d,f,o='')=>`<path d="${d}" fill="${f}" ${o}/>`;
+const line=(d,c,w,o='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`;
+const tube=(d,c,w,k=6)=>line(d,I,w+k)+line(d,c,w);
+const circ=(x,y,r,f,o='')=>`<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r)}" fill="${f}" ${o}/>`;
+const ell=(x,y,a,b,f,o='',rot=0)=>`<ellipse transform="translate(${n1(x)} ${n1(y)}) rotate(${rot})" rx="${n1(a)}" ry="${n1(b)}" fill="${f}" ${o}/>`;
+const rect=(x,y,w,h,f,o='')=>`<rect x="${n1(x)}" y="${n1(y)}" width="${n1(w)}" height="${n1(h)}" fill="${f}" ${o}/>`;
+const g=(t,s)=>`<g transform="${t}">${s}</g>`;
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const mir=s=>s+g('scale(-1 1)',s);
+const turn=(n,f,o=0)=>rep(n,i=>g(`rotate(${n1(o+i*360/n)})`,typeof f=='function'?f(i):f));
+const tile=(f,r=0)=>rect(-50,-50,100,100,f,`rx="${r}"`);
+const glow=(o='')=>rect(-50,-50,100,100,'url(#sun)',o);
+const eyes=(x,y,r=2.6)=>circ(-x,y,r,I)+circ(x,y,r,I);
+const note=g('translate(33 -31)',line('M-4 10V-8L8-12V6','#fff',4)+circ(-8,10,5,'#fff')+circ(4,6,5,'#fff'));
+
+const KEYS=[...'OBALRWFYDEH'];
+const JOB={O:'steady points',B:'boosts others',A:'wakes others',L:'makes a child',R:'clears the dead',W:'speeds others',F:'removes one',Y:'slow, big points',D:'feeds ground',E:'wakes on a loss',H:'pays when woken'};
+const MAP=['OO.RYY','OLB.YD','.LBA.D','W.XAF.','WE.FFH','.ER.+H'];
+const SOIL=['011222','001122','011112','210000','221001','222100'];
+const AGE= ['320213','312032','021302','203210','320213','021302'];
+const SZ=[.55,.8,1,1];
+
+/* ---------- 1 night apartment ---------- */
+const head=(sk,hat='',y=-6)=>circ(0,y,14,sk,O(2.6))+eyes(5,y,2)+line(`M-4 ${y+6}Q0 ${y+9} 4 ${y+6}`,I,2)+hat;
+const bust=c=>path('M-26 40C-26 14-14 8 0 8C14 8 26 14 26 40Z',c,O(2.6));
+const APT={
+ O:['#ffb347',bust('#fff')+head('#f1c39a',path('M-14-14C-26-16-21-33-10-30C-6-38 6-38 10-30C21-33 26-16 14-14Z','#fff',O(2.6)))+path('M-9 10L0 17L9 10Z','#e2412f'),''],
+ B:['#8b6fd0',path('M-17 14C-22-28 22-28 17 14Z','#2b1a24')+bust('#2f2a4a')+head('#e9b48c',path('M-15-6C-14-26 14-26 15-6C6-16-6-16-15-6Z','#2b1a24')),g('translate(14 14) rotate(-50)',ell(0,0,8,11,'#c4622d',O(2.4))+rect(-2,-26,4,18,I))+line('M-10 6L32 22','#fff3d6',2.6)],
+ A:['#ff7fa8',bust('#38b6c9')+head('#c98a5e',path('M-10-17L0-37L10-17Z','#ffd23c',O(2.6))+line('M-5-24H5','#e2412f',3))+[[-26,-22],[24,-26],[-22,0],[26,-4],[-30,14]].map((p,i)=>rect(p[0],p[1],5,5,['#fff','#ffe45c','#7af0d0'][i%3])).join(''),''],
+ L:['#ffc7d4',g('translate(-13 6) scale(.82)',bust('#e2412f')+head('#f1c39a',path('M-15-4C-16-26 16-26 15-4C6-14-6-14-15-4Z','#7a3b1f',O(2.6))))+g('translate(14 6) scale(.82)',bust('#3f74c8')+head('#8f5a3a',path('M-14-8C-14-24 14-24 14-8Z',I)))+path('M0-20C-5-30-17-24-10-14L0-5L10-14C17-24 5-30 0-20Z','#e2214f',O(2.2)),''],
+ R:['#8fd6bd',bust('#ffd25e')+head('#a96f48',path('M-15-8C-16-28 16-28 15-8Q0-16-15-8Z','#e2412f',O(2.6))),line('M24 34V-26',I,6)+line('M24 34V-26','#d9a05a',3)+path('M15-24H33L36-38H12Z','#f2c04a',O(2.4))],
+ W:['#f7e05a',bust('#6a4bb0')+circ(0,-6,14,'#f1c39a',O(2.6))+path('M-15-8L-18-26L-9-19L-4-32L2-20L11-31L12-18L19-22L15-8Q0-18-15-8Z','#d9582b',O(2.6))+circ(-6,-5,5.4,'#fff',O(2))+circ(6,-5,5.4,'#fff',O(2))+eyes(6,-5,1.8)+line('M-3 4H3',I,2.2),g('translate(20 18)',rect(-9,-7,16,15,'#fff',O(2.4)+' rx="2"')+line('M7-3C13-3 13 5 7 5',I,2.6)+line('M-5-12C-8-16-2-18-5-23M2-12C-1-16 5-18 2-23','#fff',2.6))],
+ F:['#4f9c63',bust('#2c2836')+head('#f0b9a0',rect(-11,-38,22,20,I)+rect(-18,-20,36,4.5,I)+rect(-11,-25,22,4,'#e2412f')+path('M0-1C-5-5-13 0-12 4C-7 4-3 3 0 1C3 3 7 4 12 4C13 0 5-5 0-1Z',I)),g('translate(24 16)',circ(0,-6,6,'none','stroke="#ffd23c" stroke-width="4"')+line('M0 0V16M0 10H6M0 16H6','#ffd23c',4))],
+ Y:['#8a5a3c',rep(7,i=>rect(-34+i*10,-37,8,15+3*(i%3),['#d9b45a','#7fb0a0','#c4583a'][i%3]))+bust('#4b6a4f')+head('#f3cdb0',path('M-14-4C-14 22 14 22 14-4Q8 3 0 2Q-8 3-14-4Z','#fff',O(2.4))),path('M-20 24L0 29L20 24V40H-20Z','#fff8e2',O(2.4))+line('M0 29V40',I,2)],
+ D:['#7fb8e6',bust('#e2412f')+head('#d9a077',path('M-15-9C-15-26 15-26 15-9H22V-5H-15Z','#2f66b0',O(2.6))),g('translate(-22 14) rotate(-20)',line('M0 20V-4',I,9)+line('M0 20V-4','#cfd6dc',5)+path('M-8-4V-14L-3-9H3L8-14V-4L3 1H-3Z','#cfd6dc',O(2.4)))],
+ E:['#4a4d8c',path('M-20 36V-8C-20-34 20-34 20-8V36L12 28L4 36L-4 28L-12 36Z','#f4f6ff',O(2.6))+circ(-7,-8,3.6,I)+circ(7,-8,3.6,I)+ell(0,4,3.6,5,I),''],
+ H:['#ffd25e',path('M-22 40C-22 16 22 16 22 40Z','#a9673a',O(2.6))+ell(0,0,18,17,'#c98148',O(2.6))+mir(path('M12-14C22-22 32-6 24 10C17 10 14-2 12-14Z','#7a4526',O(2.6)))+ell(0,7,9,7,'#f7e2c4')+circ(0,3,3.6,I)+eyes(8,-4,2.8)+path('M-3 11H3V17Q0 20-3 17Z','#ff6a7a'),'']};
+const facade=s=>tile(['#77727f','#a9523c','#c98f45'][s])+(s?rep(5,y=>line(`M-50 ${-40+y*20}H50`,s==2?'#a56f2f':'#8a3f2d',1.6)+rep(3,x=>line(`M${-34+x*34+(y%2)*16} ${-40+y*20}V${Math.min(49,-20+y*20)}`,s==2?'#a56f2f':'#8a3f2d',1.6))):line('M-50-30L-38-22L-42-10M49 20L42 28L46 44','#4f4b58',2.4));
+const sill=s=>rect(-42,28,84,8,s==2?'#fff2d2':'#d9d2c6','rx="2"')+(s==2?rect(-34,24,68,8,'#7a3b1f','rx="2"')+rep(6,i=>circ(-28+i*11.2,22,5,i%2?'#ff6f9a':'#5fae4a')):'');
+const pane=(f,inner)=>rect(-38,-40,76,70,'#fff2d2','rx="5"')+`<g clip-path="url(#win)">${rect(-34,-36,68,64,f)}${inner}</g>`;
+const apartment={id:'apartment',name:'Night apartment',bg:'#1c2350',ink:'#fff1cf',frame:'#131838',
+ idea:'The board is the front of a building and each cell is one window. You place residents, not trees. A chain is noise: the violin wakes the dog, the dog wakes the ghost.',
+ names:['Cook','Violinist','Party host','Couple','Cleaner','Coffee lover','Landlord','Old reader','Plumber','Ghost','Dog'],lab:['Child','Adult','Old','Moved out','Poor wall','Rich wall'],
+ rows:[['Chain','Gossip and noise pass from window to window.'],['Breeding','Neighbors have a child who gets one parent’s face and the other’s habit.'],['Ground','The wall: cracked, brick, or gold with flowers.'],['Weak','Eleven people need careful drawing. Clearing out old residents could feel sad.'],['Similar','Grandma Left Me A Building (2026) puts tenants together too, but as a management game.']],
+ piece(k,{stage=2,soil=1,mate}){const a=APT[k],b=mate&&APT[mate];return facade(soil)+pane((b||a)[0],`<g class="hop"><g transform="translate(0 ${n1(30-30*SZ[stage])}) scale(${SZ[stage]})">${a[1]}${b?mir(line('M4-21L10-32','#d9582b',5))+b[2]:a[2]}${stage==3?mir(circ(6,-6,6,'#fff','fill-opacity=".35" '+O(2.2)))+line('M-1-6H1',I,2.2):''}</g></g>`)+sill(soil)+`<g class="lit">${rect(-38,-40,76,70,'none','stroke="#ffe45c" stroke-width="7" rx="5"')}${note}</g>`},
+ dead:s=>facade(s)+pane('#161a36','')+line('M-36-30L36 20M36-30L-36 20',I,15)+line('M-36-30L36 20M36-30L-36 20','#a9784a',10)+sill(0),
+ empty:s=>facade(s)+pane('#2a3266',path('M-34 4L6-36H22L-34 20Z','#fff','opacity=".12"'))+sill(s)};
+
+/* ---------- 2 bug drawer ---------- */
+const legs=mir(line('M6-6L24-16L30-8M7 4L27 4L33 13M6 12L22 24L24 35',I,2.8));
+const ant=(c=I)=>mir(line('M3-28C6-38 14-40 18-38',c,2.4));
+const BUG={
+ O:[mir(ell(20,-13,20,9,'#bfe3f2',O(2.2),-22)+ell(17,2,14,7,'#dff2fa',O(2.2),14)),ant()+circ(0,-25,8.5,I)+circ(0,-10,11.5,'#d98a1f',O(2.4))+ell(0,16,14,21,'#ffcf33',O(2.6))+line('M-12 8H12M-13 18H13M-9 28H9',I,5)],
+ B:['',circ(0,27,23,'#fff36b','opacity=".55"')+legs+ant()+circ(0,-28,7,I)+path('M0-14C16-14 16 8 11 20H-11C-16 8-16-14 0-14Z','#43304f',O(2.6))+path('M-11 20H11C11 40-11 40-11 20Z','#f6f03c',O(2.6))+ell(0,-17,13,8,'#e2552f',O(2.6))+line('M0-9V20',I,2)],
+ A:['',mir(tube('M7 6L30-14L36 28','#a8662f',5,4)+line('M4-32C10-46 26-44 36-36',I,2.2))+legs+ell(0,6,11,30,'#d9974a',O(2.6))+line('M0-14V34M-7 6L7 16M-7 16L7 6','#8a4f22',2)+circ(0,-27,10,'#b8752f',O(2.6))+eyes(5,-31,2.6)],
+ L:[mir(path('M4-6C10-48 50-46 44-14C42 2 18 4 4 0Z','#ff7a3c',O(2.6))+path('M4 2C24 2 40 14 31 32C22 46 6 28 4 8Z','#ffbd4d',O(2.6))+circ(31,-22,6.5,'#fff')+circ(22,20,5,'#e2412f')),mir(line('M2-18C5-34 12-38 17-38',I,2.4))+ell(0,4,4.6,21,I)],
+ R:['',legs+mir(line('M4-34L14-42','#e8792b',5))+circ(0,-30,8,I)+ell(0,-18,15,9,'#3a3440',O(2.6))+ell(0,12,20,26,I)+path('M-19 2L-10-4L0 3L10-4L19 2V11L10 5L0 12L-10 5L-19 11Z','#ff7a2b')+path('M-17 22L-8 17L0 23L8 17L17 22L13 30L6 26L0 31L-6 26L-13 30Z','#ff7a2b')],
+ W:[mir(ell(25,-16,23,6.5,'#8fe0e6',O(2.2),-10)+ell(24,0,21,6.5,'#b9f0f0',O(2.2),10)),rect(-4.5,-8,9,50,'#1f9aa0',O(2.4)+' rx="4"')+line('M-4 8H4M-4 18H4M-4 28H4',I,2)+ell(0,-12,8.5,11,'#17757a',O(2.4))+mir(circ(5,-28,6.5,'#e2412f',O(2.4)))],
+ F:['',mir(tube('M6-10L25-20L15-41','#8fd14f',5,4)+line('M5 14L26 22L30 36M5 6L28 6L36 16',I,2.8))+path('M0-16C12-4 14 22 0 44C-14 22-12-4 0-16Z','#6fbf3a',O(2.6))+line('M0-8V36','#3f7a1f',2)+path('M-14-34H14L0-18Z','#8fd14f',O(2.6))+mir(circ(11,-32,4.6,'#fff36b',O(2.2)))],
+ Y:['',legs+mir(tube('M7-26C26-30 24-46 8-47M20-34L12-36','#9a4a22',5,4))+ell(0,14,21,25,'#7a3018',O(2.6))+line('M0-8V38',I,2.4)+path('M-19-8C-20-22 20-22 19-8Q0-2-19-8Z','#5a2010',O(2.6))+rect(-11,-30,22,11,'#5a2010',O(2.6)+' rx="4"')+path('M-14 6C-14-2-8-4-5-4L-8 26C-12 22-14 14-14 6Z','#fff','opacity=".2"')],
+ D:['',legs+circ(0,-25,19,'#a97a45',O(2.6))+[[-7,-31],[6,-20],[-4,-18],[8,-33]].map(p=>circ(...p,2.6,'#7a532a')).join('')+ell(0,16,20,22,'#2f5fa8',O(2.6))+line('M0 2V37M-10 4V34M10 4V34','#16325f',2)+path('M-15 2C-14-10 14-10 15 2Q0 7-15 2Z','#1f4583',O(2.6))],
+ E:[mir(path('M3-14L45-6C48 14 30 30 3 22Z','#b9a7cf',O(2.6))+circ(27,6,7.5,'#ffe3a0',O(2.2))+circ(27,6,3.4,I)+line('M8-8L40 0','#8a76a6',2)),mir(line('M3-24C8-34 14-38 20-40M8-31L14-29M11-35L18-33',I,2.2))+ell(0,4,7.5,21,'#f2e8d6',O(2.4))+line('M-6 4H6M-6 11H6M-5 18H5','#a893b8',2.4)+circ(0,-20,7,'#f2e8d6',O(2.4))],
+ H:['',legs+path('M-13-20C-13-38 13-38 13-20Z',I)+mir(circ(6,-28,2.4,'#fff'))+circ(0,8,27,'#ea3829',O(2.6))+line('M0-19V35',I,2.8)+mir(circ(12,-3,5.4,I)+circ(16,14,5.4,I)+circ(8,26,4.4,I))]};
+const VEL=['#d8bd84','#9a5b36','#24503f'];
+const card=s=>tile(VEL[s])+rect(-43,-41,86,86,'#000','opacity=".22" rx="3"')+rect(-43,-43,86,86,'#fbf4e0','rx="3"')+rect(-39,-39,78,78,'none',`stroke="${VEL[s]}" stroke-width="1.6"`);
+const bugs={id:'bugs',name:'Bug drawer',bg:'#4a2a1a',ink:'#fbeccb',frame:'#2f190e',
+ idea:'A collector’s drawer. Real bugs already have our jobs: burying beetles bury dead animals, a mantis eats its neighbor, dung beetles feed the ground, and a firefly lights up the rest.',
+ names:['Bee','Firefly','Cricket','Butterfly','Burying beetle','Dragonfly','Mantis','Stag beetle','Dung beetle','Moth','Ladybug'],lab:['Young','Adult','Faded','Remains','Straw','Velvet'],
+ rows:[['Chain','A chirp or a flash sets off the next bug.'],['Breeding','A hybrid has one parent’s body and the other’s wings and eyes.'],['Ground','The lining of the tray: straw, cork, or green velvet.'],['Weak','Some players dislike insects. Real drawers hold dead bugs, so ours must twitch and buzz.'],['Similar','Beetle Uprising (2020) breeds beetles in real-time battles. No placement game found.']],
+ piece(k,{stage=2,soil=1,mate}){const b=BUG[k];return card(soil)+`<g class="hop"><g transform="scale(${SZ[stage]*.88})" opacity="${stage==3?.5:1}">${mate?BUG[mate][0]:b[0]}${b[1]}${mate?mir(circ(6,-28,6.5,'#e2412f',O(2.4))):''}</g></g><g class="lit">${rect(-43,-43,86,86,'none','stroke="#ffb81c" stroke-width="7" rx="3"')}${mir(line('M34-34L40-40M36-26H43M26-36V-43','#e2412f',4))}</g>`},
+ dead:s=>card(s)+ell(-10,4,18,7,'#c9bfa8','stroke="#8f866f" stroke-width="2"',-30)+line('M8-14L22-22L28-12M12 16L24 24','#8f866f',2.6)+circ(6,18,3,'#8f866f')+circ(-18,22,2,'#8f866f'),
+ empty:s=>tile(VEL[s])+rect(-43,-43,86,86,'#000','opacity=".12" rx="3"')};
+
+/* ---------- 3 microbe lab ---------- */
+const cil=(rx,ry,c,n=22)=>rep(n,i=>{const a=i*TAU/n;return line(`M${n1(rx*cos(a))} ${n1(ry*sin(a))}L${n1((rx+7)*cos(a+.12))} ${n1((ry+7)*sin(a+.12))}`,c,2.4)});
+const MIC={
+ O:[(c,e)=>[[0,0],[17,-6],[8,17],[-13,13],[-17,-7],[1,-20]].map(p=>g(`translate(${p[0]} ${p[1]})`,(e?cil(10,10,I,10):'')+circ(0,0,11,c,O(2.6))+circ(-2,-2,4.4,'#fff','opacity=".55"'))).join(''),'#4fb54a'],
+ B:[c=>circ(0,0,35,'#fffbb0','opacity=".75"')+[[-9,-11,30],[12,-1,75],[-6,16,-20]].map(p=>g(`translate(${p[0]} ${p[1]}) rotate(${p[2]})`,rect(-17,-7.5,34,15,c,O(2.6)+' rx="7.5"')+rect(-10,-4,12,4,'#fff','rx="2" opacity=".7"'))).join(''),'#ffd21f'],
+ A:[c=>turn(11,line('M0-18V-30',I,3)+circ(0,-32,4.6,c,O(2.2)))+circ(0,0,20,c,O(2.6))+circ(-6,-6,5,'#fff','opacity=".5"')+circ(6,5,3,I,'opacity=".4"'),'#ff8a2b'],
+ L:[c=>circ(24,-24,7,c,O(2.6))+circ(13,-11,13,c,O(2.6))+circ(-7,9,22,c,O(2.6))+circ(-10,10,8,'#fff',O(2))+circ(14,-12,4,'#fff',O(2)),'#ffb3cf'],
+ R:[c=>turn(13,i=>line('M0 0C6-10-6-18 0-29',I,2.6)+circ(0,-31+(i%3)*4,4.4,c,O(2)))+circ(0,0,9,c,O(2.6)),'#8fa7b5'],
+ W:[c=>g('rotate(-35)',cil(30,14,I,26)+ell(0,0,30,14,c,O(2.6))+ell(-8,0,8,5,'#fff','opacity=".6"')+circ(14,1,3.4,I)),'#3f9ff0'],
+ F:[c=>mir(line('M3 14L16 4L24 32M3 16L10 22L12 36',I,3.4))+rect(-4,-6,8,24,'#d9c2f2',O(2.6))+line('M-4 1H4M-4 7H4M-4 13H4',I,1.8)+rect(-8,15,16,5,c,O(2.4))+path('M0-38L17-28V-12L0-3L-17-12V-28Z',c,O(2.8))+path('M0-38L0-20L17-12M0-20L-17-12','none',O(1.8)),'#9a55d9'],
+ Y:[c=>[[-20,13],[-7,17],[7,17],[20,13]].map(p=>ell(p[0],p[1],6.5,9,c,O(2.6))).join('')+ell(0,0,33,18,c,O(2.6))+line('M-12-16C-8-6-8 6-12 16M4-18C8-6 8 6 4 18',I,2)+circ(29,-1,11,c,O(2.6))+circ(38,1,5,'#fff',O(2.2))+circ(29,-5,2.6,I),'#7fc2b8'],
+ D:[c=>tube('M0 30V4L-20-20M0 4L20-22',c,12,5)+tube('M-26 22L-22 10',c,9,5)+tube('M27 18L21 6',c,9,5)+circ(0,4,3.6,'#fff'),'#ff6f91'],
+ E:[c=>path(polar(a=>25+9*sin(3*a+1)+5*sin(5*a)),c,'fill-opacity=".85" '+O(2.6))+circ(5,3,9,'#fff',O(2.2))+circ(5,3,3.6,I)+[[-14,-4],[-7,12],[12,-14]].map(p=>circ(...p,3.4,'#fff','opacity=".7"')).join(''),'#e0489e'],
+ H:[c=>tube('M-32 20C-30-6-20-6-16 8S-4 22 0 2S12-20 16-4S28 6 32-20',c,8,5),'#19b5a5']};
+const AG=['#f7edd2','#f3b04c','#c93a4b'];
+const dish=s=>tile('#d6efe8')+circ(2,4,46,'#0b4a4a','opacity=".25"')+circ(0,0,46,'#fff')+circ(0,0,46,'none','stroke="#6fb3b0" stroke-width="2"')+circ(0,0,41,AG[s])+line('M-33-14A36 36 0 0 1-14-33','#fff',4,'opacity=".7"');
+const lab={id:'lab',name:'Microbe lab',bg:'#0b5d5d',ink:'#e9fff6',frame:'#a7d8d0',
+ idea:'Thirty-six petri dishes on a lab bench. This is the closest match: splitting, eating a neighbor, cleaning up the dead and living off the ground are things microbes really do.',
+ names:['Algae','Glow germ','Spore','Yeast','Mold','Swimmer','Phage','Water bear','Root germ','Amoeba','Spiral'],lab:['Young','Adult','Old','Remains','Plain jelly','Blood jelly'],
+ rows:[['Chain','An infection jumps from dish to dish.'],['Breeding','Two microbes swap parts: algae cells with a swimmer’s hairs and color.'],['Ground','The jelly: plain, amber, or blood red, as in real labs.'],['Weak','Germs can feel cold or gross, so colors must stay candy-bright.'],['Similar','Petrix is a petri dish action game. No placement game found.']],
+ piece(k,{stage=2,soil=1,mate}){const m=MIC[k];return dish(soil)+`<g class="hop"><g transform="scale(${SZ[stage]*.92})">${stage==3?circ(0,0,41,'none','stroke="#231f2b" stroke-width="2" stroke-dasharray="3 6" opacity=".6"'):''}<g opacity="${stage==3?.6:1}">${m[0](mate?MIC[mate][1]:m[1],mate)}</g></g></g><g class="lit">${circ(0,0,43,'none','stroke="#fff94d" stroke-width="7"')}${glow('opacity=".6"')}</g>`},
+ dead:s=>dish(s)+circ(0,0,24,'#fff','opacity=".5"')+[[-9,-5,20],[8,3,-40],[-2,13,75],[11,-11,10]].map(p=>g(`translate(${p[0]} ${p[1]}) rotate(${p[2]})`,line('M-7 0Q0-6 7 0','#6b6470',3.4))).join(''),empty:dish};
+
+/* ---------- 4 tide pool ---------- */
+const TP={
+ O:[(c,s)=>path('M0 32C-34 30-46 2-36-16C-26-36 26-36 36-16C46 2 34 30 0 32Z',c,O(3.4))+line('M0 30L-24-20M0 30L-9-29M0 30L9-29M0 30L24-20',s?'#fff':I,s?7:2,s?'':'opacity=".45"')+path('M-20 22C-10 8 10 8 20 22C10 32-10 32-20 22Z','#e0567f',O(2.8))+circ(0,23,6,'#fffaf2'),'#c79be0'],
+ B:[c=>tube('M0 40V-30M0 24L-20 8V-18M0 14L20-2V-26M-20-2L-34-12M20-8L34-14',c,8,6)+[[0,-30],[-20,-18],[20,-26],[-34,-12],[34,-14]].map(p=>circ(...p,3,'#fff')).join(''),'#ff5a4f'],
+ A:[c=>line('M-14-22C-30-40-8-44 6-40M-12-20C-34-26-34-38-26-44',I,2.4)+tube('M26 26C6 40-22 26-20 0C-19-14-6-20 6-16',c,19,6)+line('M-29 6L-12 4M-24 21L-10 12M-9 32L-1 18M10 33L10 20','#fff',2.6)+path('M20 16L40 14L36 26L42 36L22 34Z',c,O(3))+circ(0,-17,3.4,I)+path('M8-20C16-36 38-34 38-18C38-8 24-6 22-14L30-20L14-10Z','#ffb23c',O(3)),'#ff8f5e'],
+ L:[c=>[-20,-10,0,10,20].map((x,i)=>line(`M${x} 2C${x-6} 14 ${x+6} 22 ${x} ${36-abs(x)/3}`,i%2?'#fff':c,5)).join('')+path('M-32 4C-34-46 34-46 32 4Q24-4 16 4Q8-4 0 4Q-8-4-16 4Q-24-4-32 4Z',c,O(3.4))+circ(-12,-20,5,'#fff','opacity=".7"')+eyes(8,-10,3),'#ff9ad0'],
+ R:[c=>mir(line('M20 10L36 6M20 17L36 20M17 23L30 33',I,4)+tube('M18-2L31-13',c,5,5)+path('M24-16C18-36 34-44 41-31L32-27L43-22C42-10 30-8 24-16Z',c,O(3)))+ell(0,11,25,18,c,O(3.4))+mir(line('M8-6V-14',I,3)+circ(8,-17,5,'#fff',O(2.6))+circ(8,-17,2,I))+line('M-7 16Q0 21 7 16',I,2.8),'#e8392e'],
+ W:[c=>path('M22 0L42-20Q38 0 42 20Z',c,O(3.2))+path('M-8-20Q6-38 18-16Z',c,O(3))+ell(-4,0,33,23,c,O(3.4))+line('M-14-19Q-7 0-14 19','#fff',8)+line('M12-17Q18 0 12 17','#fff',7)+circ(-25,-5,5,'#fff',O(2.4))+circ(-26,-5,2.2,I)+line('M-33 8Q-28 11-24 8',I,2.4),'#ff8b1f'],
+ F:[c=>turn(8,tube('M0-10C10-20-8-30 4-42',c,7,5),22)+circ(0,0,19,c,O(3.4))+mir(circ(7,-3,5,'#fff',O(2.2))+circ(7,-3,2.2,I))+line('M-4 8Q0 11 4 8',I,2.6),'#8a4fd0'],
+ Y:[c=>mir(ell(27,-18,15,8,'#a9dc6a',O(3),-35)+ell(23,24,10,7,'#a9dc6a',O(3),40))+ell(0,-34,9,11,'#a9dc6a',O(3))+eyes(4,-38,2)+ell(0,4,27,29,c,O(3.4))+path('M0-12L13-4V11L0 19L-13 11V-4Z','#7fc64a',O(2.4))+line('M0-12V-24M13-4L23-10M13 11L23 18M0 19V32M-13 11L-23 18M-13-4L-23-10',I,2.4),'#3f9a45'],
+ D:[c=>[[-20,-20],[0,-42],[20,-28]].map(p=>tube(`M${p[0]} 40C${p[0]-14} 24 ${p[0]+12} 10 ${p[0]} ${(p[1]+14)}Q${p[0]-5} ${p[1]+6} ${p[0]+2} ${p[1]}`,c,8,6)).join(''),'#35a853'],
+ E:[c=>turn(14,tube('M0-10V-34',c,6,5)+circ(0,-36,3.4,'#fff'))+turn(8,tube('M0-6V-20','#ff9ae0',5,4),12)+circ(0,0,9,'#ffe45c',O(2.6)),'#d9389a'],
+ H:[c=>path(star(16,44,32),c,O(3.2))+circ(0,0,30,c)+path('M-24 12A28 28 0 0 0 24 12Q0 4-24 12Z','#fff')+mir(circ(12,-7,7.5,'#fff',O(2.6))+circ(12,-7,3.2,I))+ell(0,9,6,4.4,'#ff7a6a',O(2.4)),'#ffd52e']};
+const PO=['#f8dfa0','#6fd3c6','#0f6f95'];
+const pool=s=>tile(PO[s])+(s?line('M-40-36Q-32-42-24-36T-8-36M12 42Q20 36 28 42T44 42','#fff',3,'opacity=".45"'):rep(9,i=>circ(-44+88*rnd(i*2.1),-44+88*rnd(i*5.3),2,'#c99a4a','opacity=".6"')));
+const tide={id:'tide',name:'Tide pool',bg:'#0c8f98',ink:'#fffbe6',frame:'#f4c273',
+ idea:'Rock pools at low tide, each with one sea animal. Shapes could not be more different: claws, spikes, arms, shells. The pufferfish fits by nature: it does nothing until someone disturbs it.',
+ names:['Oyster','Coral','Snap shrimp','Jellyfish','Crab','Clownfish','Octopus','Turtle','Seaweed','Anemone','Pufferfish'],lab:['Young','Adult','Old','Bones','Dry sand','Deep pool'],
+ rows:[['Chain','The shrimp snaps, the puffer pops, ripples cross the pools.'],['Breeding','A hybrid has one parent’s body and the other’s skin.'],['Ground','Water: dry sand, shallow, or deep blue.'],['Weak','Sea animals are popular in casual games, so the drawing style has to carry it.'],['Similar','Loopquarium (announced 2026) is an aquarium roguelite built on cards, not on a grid.']],
+ piece(k,{stage=2,soil=1,mate}){const m=TP[k];return pool(soil)+`<g class="hop"><g transform="scale(${SZ[stage]*.98})">${m[0](mate?TP[mate][1]:m[1],mate)}${stage==3?[[-18,14],[14,20],[18,-8]].map(p=>circ(...p,4.4,'#e9e2d0',O(2))+circ(...p,1.4,I)).join(''):''}</g></g><g class="lit">${circ(0,0,44,'none','stroke="#fff" stroke-width="6"')}${circ(0,0,34,'none','stroke="#fff" stroke-width="3" opacity=".7"')}</g>`},
+ dead:s=>pool(s)+tube('M-18 0H26','#fff',4,4)+[-6,4,14].map(x=>tube(`M${x}-12V12`,'#fff',4,4)).join('')+path('M26 0L38-12V12Z','#fff',O(2.6))+circ(-24,0,11,'#fff',O(2.8))+line('M-28-3L-22 3M-22-3L-28 3',I,2.6),empty:pool};
+
+/* ---------- 5 fireworks ---------- */
+const st4='M0-8L2-2L8 0L2 2L0 8L-2 2L-8 0L-2-2Z';
+const BU={
+ O:c=>[[8,6],[17,12],[27,18]].map(([r,n],j)=>turn(n,circ(0,-r,2.7,j==1?'#fff':c),j*9)).join(''),
+ B:c=>turn(14,i=>line('M0 0V-20',c,2.6)+circ(0,-26,3.2,i%2?'#fff':c))+circ(0,0,6,'#fff'),
+ A:c=>line('M-24 24L10-10',c,7)+line('M-26 12L6-10M-12 26L10-6',c,2.6,'stroke-dasharray="5 6"')+g('translate(14 -14)',path(star(8,13,6),'#fff')),
+ L:c=>turn(4,line('M0 0V-13',c,3.4)+g('translate(0 -19)',line('M-6-6L6 6M6-6L-6 6',c,3.4)+circ(0,0,2.6,'#fff')),45),
+ R:c=>[-20,-12,-4,4,12,20].map(x=>line(`M0 27C${x*.4} -20 ${x} -30 ${x*1.25} ${-10+abs(x)*.5}`,c,2.8)).join('')+rep(8,i=>circ(-20+i*5.8,-24+11*rnd(i),1.9,'#fff')),
+ W:c=>turn(6,line('M0-4C12-6 14-20 4-28',c,4.4)+circ(3,-28,2.8,'#fff'))+circ(0,0,4.6,'#fff'),
+ F:c=>path(star(10,30,13),c)+path(star(10,18,8),'#fff'),
+ Y:c=>[-24,-16,-8,0,8,16,24].map(x=>line(`M0-20C${x*.7}-30 ${x} -14 ${x} ${24-abs(x)*.4}`,c,2.4)+circ(x,26-abs(x)*.4,2,'#fff')).join(''),
+ D:c=>[-24,-12,0,12,24].map((x,i)=>line(`M${x*.25} 26L${x} ${-14-4*(2-abs(i-2))}`,c,3.4)+g(`translate(${x} ${-18-4*(2-abs(i-2))}) scale(.75)`,path(st4,'#fff'))).join('')+line('M-22 27H22',c,4),
+ E:c=>rep(7,i=>g(`rotate(${i*51+10}) translate(0 -17) rotate(20)`,line('M-3 8C5 4-5-2 3-8',c,3.4)+circ(3,-9,2,'#fff'))),
+ H:c=>rep(13,i=>{const r=6.6*Math.sqrt(i+.4),a=i*2.4;return g(`translate(${n1(r*cos(a))} ${n1(r*sin(a))}) scale(${i%3?.62:.95})`,path(st4,i%2?'#fff':c))})};
+const FC={O:'#ff5a5a',B:'#ffd23c',A:'#7de3ff',L:'#ff8fe0',R:'#9dffb0',W:'#5cf0c8',F:'#ffb020',Y:'#ffc95c',D:'#ff7a3c',E:'#8fa8ff',H:'#fff27a'};
+const PA={O:'#d8322f',B:'#f2b51f',A:'#2f8fd0',L:'#e063b0',R:'#4fa860',W:'#1f9f8a',F:'#f4efe4',Y:'#8a5a2a',D:'#e8702a',E:'#4a56c0',H:'#c9c23a'};
+const LI=['#565072','#a8322f','#d9a42c'];
+const straw=s=>tile(LI[s])+(s==2?rep(16,i=>path(st4,'#fff','opacity=".35" transform="translate('+n1(-42+84*rnd(i*1.7))+' '+n1(-42+84*rnd(i*3.9))+') scale(.5)"')):s?rep(5,i=>line(`M${-50+i*25} -50V50`,'#7f1f22',2)):'');
+const fire={id:'fireworks',name:'Fireworks crate',bg:'#11112f',ink:'#fff0cf',frame:'#5b2a1c',
+ idea:'A crate of paper fireworks, seen from above. Each label shows how it will burst. The Japanese word for fireworks is written with the signs for flower and fire, so the name Bloom can stay.',
+ names:['Peony','Dahlia','Comet','Crossette','Fountain','Pinwheel','Big bang','Willow','Mine','Fish','Crackle'],lab:['Small','Full','Short fuse','Burnt','Grey paper','Gold foil'],
+ rows:[['Chain','The fuse. No other theme explains a chain reaction faster.'],['Breeding','Mix two powders: one burst outside, the other inside.'],['Ground','The crate lining: grey paper, red paper, or gold foil.'],['Weak','A firework burns once, while our pieces fire many times. Life would become “bursts left”.'],['Similar','One fireworks workshop game is planned for 2027. Bomb puzzles are common.']],
+ piece(k,{stage=2,soil=1,mate}){const s=[.62,.82,1,1][stage],b=BU[k](FC[k])+(mate?circ(0,0,15,'#141334')+g('scale(.5)',BU[mate](FC[mate])):'');
+  return straw(soil)+circ(2,5,42*s,'#000','opacity=".3"')+`<g class="hop"><g transform="scale(${s})">${circ(0,0,42,PA[k])}${turn(12,path('M0-42L5-31H-5Z','#fff','opacity=".28"'))}${circ(0,0,42,'url(#puff)')}${circ(0,0,32,'#141334','stroke="#fff3d6" stroke-width="2.4"')}${g('scale(.94)',b)}${stage==3?line('M30-30L36-36','#d9c49a',4)+circ(37,-37,6,'#ff5a1f')+circ(37,-37,3,'#fff27a'):line('M28-32C34-44 42-34 45-46','#fff3d6',3.4)}</g></g><g class="lit">${circ(0,0,54,'#0c0c26','opacity=".82"')}${g('scale(1.75)',b)}</g>`},
+ dead:s=>straw(s)+path(star(13,40,25),'#17141c')+circ(0,0,17,'#3a3440')+line('M-4-6C-14-18 6-24-4-40','#b9b4c4',4,'opacity=".7"')+rect(16,14,12,8,'#d8322f','transform="rotate(20)"')+rect(-34,18,10,7,'#fff3d6'),
+ empty:s=>straw(s)+circ(0,0,36,'#000','opacity=".18"')};
+
+/* ---------- 6 record wall ---------- */
+const sqr=(n,r)=>a=>r/pow(pow(abs(cos(a)),n)+pow(abs(sin(a)),n),1/n);
+const RE={ /* vinyl, label, outline, label drawing */
+ O:['#e0522a','#fff0d0',a=>43,turn(10,path('M0-18L3.4-8H-3.4Z','#e0522a'))+circ(0,0,7,'#ffb52e')],
+ B:['#6a35a8','#ffd23c',a=>43,circ(0,0,15,I)+circ(0,0,10,'#ffd23c')+circ(0,0,6,I)],
+ A:['#ff3d8b',I,a=>36+8*abs(((a*14/TAU)%1)*2-1),path('M3-16L-9 3H-1L-4 16L9-3H1Z','#ffe45c')],
+ L:['#c3cde2','#ff6fb0',a=>43,path(star(4,17,6),'#fff')],
+ R:['#86cfe8','#ffffff',a=>39+4*abs(sin(3.5*a)),line('M-12-4Q-6-10 0-4T12-4M-12 5Q-6-1 0 5T12 5','#4aa3c4',3.4)],
+ W:['#17b86c',I,sqr(6,39),rect(-13,-13,11,11,'#7dffb8')+rect(2,-13,11,11,'#17b86c')+rect(-13,2,11,11,'#17b86c')+rect(2,2,11,11,'#7dffb8')],
+ F:['#3a3642','#d8202f',a=>35+10*((a*16/TAU)%1),path(star(5,17,6.6),I)],
+ Y:['#f6ead0','#b98a2e',a=>41+3*sin(12*a),line('M2 14C-12 14-12-2 0-4C10-5 10 9 1 8M1 14C-2-2 8-8 3-16C-4-14 0 2 3 15','#fff8e2',2.8)],
+ D:['#a0693a','#e7d8a8',sqr(3.4,41),path('M0 16C-14 8-12-8 0-16C12-8 14 8 0 16Z','#4f9a3f')+line('M0 14V-10','#e7d8a8',2)],
+ E:['#2a53ad','#0f1f4a',a=>43,path('M4-15A15 15 0 1 0 14 7A12 12 0 0 1 4-15Z','#ffe9a0')],
+ H:['#ffd02e','#ff4f79',a=>37+6*cos(5*a+Math.PI/2),path('M0-6C-5-16-17-9-11 1L0 13L11 1C17-9 5-16 0-6Z','#fff')]};
+const SL=['#cdb994','#5b9a98','#232a52'];
+const sleeve=s=>tile(SL[s])+rect(-47,-47,94,94,'none',`stroke="${['#a98f63','#3d7674','#e9c14d'][s]}" stroke-width="${s==2?3:2}"`);
+const disc=(k,n,m)=>{const r=RE[k],v=polar(r[2],k=='A'||k=='F'?112:72);let o=path(v,r[0],O(2.8));if(k=='L')o+=[24,31,38].map(q=>circ(0,0,q,'none','stroke="#fff" stroke-width="5" stroke-dasharray="5 4"')).join('');
+ for(let i=0;i<n;i++)o+=circ(0,0,23+i*(14/n),'none',`stroke="${I}" stroke-width="1.3" opacity=".42"`);
+ o+=path('M0 0L-14-37A40 40 0 0 1 8-39ZM0 0L14 37A40 40 0 0 1-8 39Z','#fff','opacity=".26"');
+ return o+(m?g('scale(.62)',path(polar(RE[m][2]),RE[m][0],O(3.6)))+g('scale(.86)',circ(0,0,19,RE[m][1])+RE[m][3]):circ(0,0,20,r[1],O(2.2))+r[3])+circ(0,0,2.6,'#fff',O(1.4))};
+const records={id:'records',name:'Record wall',bg:'#f5b82e',ink:'#231f2b',frame:'#4a2c1e',
+ idea:'A wall of records, one style of music per piece. A hybrid is a remix. When a chain runs, records spin and each one adds its sound, so your board plays its own song.',
+ names:['Soul','Bass','Punk','Disco','Ambient','Techno','Metal','Classical','Folk','Blues','Pop'],lab:['New','Played','Worn','Broken','Cardboard','Gold edge'],
+ rows:[['Chain','Sound. Every combo is a short tune, which no other theme gives us.'],['Breeding','Remix: one record’s vinyl with the other’s center and beat.'],['Ground','The sleeve: cardboard, printed, or gold edged.'],['Weak','All circles, so shaped records have to do the work. Needs real music production.'],['Similar','Rogue Tempo (coming) builds an orchestra from cards, without a grid.']],
+ piece(k,{stage=2,soil=1,mate}){return sleeve(soil)+circ(2,4,42*SZ[stage],'#000','opacity=".28"')+`<g class="hop"><g class="spin"><g transform="scale(${SZ[stage]})">${disc(k,[2,3,5,8][stage],mate)}${stage==3?line('M-34-8L-24-2L-30 8M22 26L30 18','#fff',2.4,'opacity=".85"'):''}</g></g></g><g class="lit">${g('translate(-2 2)',note)}${rect(-47,-47,94,94,'none','stroke="#fff" stroke-width="6"')}</g>`},
+ dead:s=>sleeve(s)+g('translate(-6 -4) rotate(-12)',path('M-2-38A38 38 0 0 0-2 38L6 14L-6 0L4-14Z','#55505e',O(2.8)))+g('translate(9 7) rotate(10)',path('M2-38A38 38 0 0 1 2 38L10 14L-2 0L8-14Z','#55505e',O(2.8))),
+ empty:s=>sleeve(s)+circ(0,0,38,'#000','opacity=".1"')+circ(0,0,4,'#000','opacity=".22"')};
+
+/* ---------- 7 candle wall ---------- */
+const flame=(x,y,s=1,c='#ff9a2e',i='#fff3b0')=>g(`translate(${n1(x)} ${n1(y)}) scale(${s})`,path('M0 2C-9-2-9-13 0-26C9-13 9-2 0 2Z',c)+path('M0 0C-4-2-4-8 0-15C4-8 4-2 0 0Z',i));
+const wax=(x,h,w,c,o='')=>rect(x-w/2,40-h,w,h,c,O(2.6)+' rx="4"')+rect(x-w/2+3,43-h,4,h-8,'#fff','opacity=".35" rx="2"')+o;
+const HT=[50,42,30,13];
+const spark=(x,y,c='#fff27a')=>g(`translate(${x} ${y})`,turn(10,i=>line('M0-3V'+(i%2?-17:-11),c,2.6))+circ(0,0,4,'#fff'));
+const CA={
+ O:h=>wax(0,h,28,'#fff0d2',path(`M-14 ${42-h}h28v6q-4 8-7 0q-4 12-8 0q-4 5-7 0q-3 6-6 0z`,'#fffaf0'))+flame(0,38-h),
+ B:h=>path('M-14-24L0-38L14-24Z','#4b5a78',O(2.6))+rect(-19,-24,38,58,'#ffe9a0','fill-opacity=".45" '+O(3))+rect(-10,34-h*.55,20,h*.55,'#fff0d2',O(2.2))+flame(0,33-h*.55,.8,'#ffd23c')+rect(-23,33,46,8,'#4b5a78',O(2.6)),
+ A:h=>line(`M-12 40L${n1(-12+h*.42)} ${40-h}`,I,10)+line(`M-12 40L${n1(-12+h*.42)} ${40-h}`,'#e2b373',6)+ell(-12+h*.42,40-h,6,8,'#d8322f',O(2.4),20)+flame(-11+h*.44,36-h,.95,'#ff5a2b'),
+ L:h=>wax(-12,h,14,'#ff9ab8')+wax(12,h*.82,14,'#ffd0dc')+flame(-12,38-h,.75,'#ff6f9a')+flame(12,38-h*.82,.75,'#ff6f9a')+tube('M-12 36Q0 46 12 36','#e2214f',4,3),
+ R:h=>[-11,0,11].map(x=>line(`M${x*.5} 30L${x} ${34-h}`,'#c98a5a',3)+circ(x,34-h,2.8,'#ff5a1f')).join('')+line(`M0 ${28-h}C-10 ${20-h} 10 ${14-h} 0 ${4-h}`,'#cfe0e8',3.4,'opacity=".8"')+path('M-24 26H24C22 42-22 42-24 26Z','#3f9a9a',O(2.8)),
+ W:h=>line(`M0 40V${40-h}`,'#c9d0d8',3.4)+spark(0,40-h),
+ F:h=>wax(0,h,24,'#3a3346',path(`M-12 ${42-h}h24v5q-4 9-8 0q-3 14-7 0q-4 6-9 0z`,'#d8202f'))+flame(0,38-h,1,'#b05cff','#f3dcff'),
+ Y:h=>wax(0,h*.92,46,'#ffc02e',rep(3,r=>rep(4,i=>path('M0-5L4.4-2.5V2.5L0 5L-4.4 2.5V-2.5Z','none',`stroke="#c47f10" stroke-width="1.8" transform="translate(${-15+i*10+(r%2)*5-2} ${n1(38-h*.92+9+r*9)})"`))).split('/>').slice(0,h>24?12:h>12?4:0).map(x=>x+'/>').join(''))+flame(-11,38-h*.92,.7)+flame(0,38-h*.92,.95)+flame(11,38-h*.92,.7),
+ D:h=>path('M-30 14C-22 4 14 4 24 12L38 4L34 20C26 36-14 38-24 30C-40 32-42 12-30 14Z','#d9622f',O(2.8))+circ(-31,21,4.4,'#1d0f18')+ell(-2,8,9,4,'#8a3416',O(2.2))+line('M-14 21H16','#ffd9a0',3)+flame(37,4,.8+h*.004),
+ E:h=>wax(0,h*.45+34,14,'#fff0d2')+path('M-22 14C-24-8 24-8 22 14C22 22 16 24 14 28V38H-14V28C-16 24-22 22-22 14Z','#f1ead8',O(2.8))+mir(ell(9,14,5.4,6.4,I))+path('M0 21L-3 27H3Z',I)+line('M-5 32V38M0 32V38M5 32V38',I,2)+flame(0,4-h*.45,.85,'#7de3ff','#fff'),
+ H:h=>rect(-20,-4,40,44,'#bff0dc','fill-opacity=".55" '+O(3)+' rx="6"')+rect(-17,37-h*.6,34,h*.6,'#4fcf9a','rx="3"')+rect(-11,16,22,12,'#fff',O(2))+flame(0,35-h*.6,.8)};
+const NI=['#7d7078','#a0503a','#d29a2c'];
+const niche=s=>tile(NI[s])+(s==2?rep(14,i=>rect(-49+(i%7)*14.4,i<7?-49:-35,12,12,'#fff',`opacity="${n1(.08+.25*rnd(i))}"`)):rep(3,i=>line(`M-50 ${-34+i*34}H50`,'#000',1.6,'opacity=".25"')))+path('M-37 45V-8C-37-32-20-46 0-46C20-46 37-32 37-8V45Z','#24121c')+rect(-41,41,82,8,s==2?'#ffe2a0':'#d9c5b0','rx="2"');
+const candles={id:'candles',name:'Candle wall',bg:'#30121f',ink:'#ffe7c4',frame:'#1d0a13',
+ idea:'A shrine wall with one light per niche. Life is easy to see: the candle gets shorter every season until only wax is left. You always know who dies next.',
+ names:['Pillar','Lantern','Match','Twin candle','Incense','Sparkler','Black candle','Beeswax','Oil lamp','Skull','Jar'],lab:['New','Burning','Low','Melted','Stone','Gold'],
+ rows:[['Chain','A flame jumps to the next wick.'],['Breeding','Two waxes melt together: one parent’s body, the other’s fire.'],['Ground','The niche: grey stone, red brick, or gold mosaic.'],['Weak','Dark and quiet. Small shapes, so the flames must do the talking.'],['Similar','Flicker is a tile puzzle about lighting candles. Hot Wax (coming) drops candles like blocks.']],
+ piece(k,{stage=2,soil=1,mate,box}){const h=HT[box?[0,0,1,3][stage]:stage];return niche(soil)+`<g clip-path="url(#nic)">${circ(0,2,42,'#ff8a2b','opacity=".22"')}${circ(0,0,27,'#ffb84d','opacity=".2"')}</g><g class="hop">${mate?wax(0,h,28,'#fff0d2',[8,18,28].filter(y=>y<h-4).map(y=>line(`M-13 ${40-y}L13 ${34-y}`,'#5cc8f0',4)).join(''))+spark(0,34-h):CA[k](h)}</g><g class="lit" clip-path="url(#nic)">${glow()}${glow()}</g>`},
+ dead:s=>niche(s)+path('M-28 41C-30 32-14 34-10 28C-4 22 8 24 12 30C16 35 30 32 28 41Z','#e2d3bd',O(2.6))+line('M2 24C-8 12 12 4 0-14','#a899a4',4,'opacity=".8"'),empty:niche};
+
+/* ---------- 8 clockwork ---------- */
+const gear=(n,R=48)=>pts(Array.from({length:n*4},(_,i)=>{const r=i%4<2?R:R-8,a=(i+.5+(i%4==0?.25:i%4==1?-.25:0))*TAU/(n*4);return[r*cos(a),r*sin(a)]}));
+const CL={
+ O:['#e6ae3c','#8a5a14',turn(6,path('M0-6L7-24H-7Z','#5a3a10'))+circ(0,0,7,'#fff0c8',O(2.4))],
+ B:['#c94b32','#ffe0b0',circ(0,0,24,'none','stroke="#c94b32" stroke-width="7"')+turn(3,line('M0 0V-22','#c94b32',7))+circ(0,0,8,'#ffd23c',O(2.4))],
+ A:['#b8c2cc','#35506a',mir(ell(13,-9,10,8,'none','stroke="#ffd23c" stroke-width="6"',0))+line('M0-9V24','#ffd23c',7)+line('M0 16H9M0 23H9','#ffd23c',5)],
+ L:['#c98a4a','#7fc6a0',path('M-20 24V-4L0-22L20-4V24Z','#8a4a24',O(2.6))+circ(0,8,11,'#2a1810')+path('M-8 14C-10-2 8-4 9 6L18 9L9 13C6 20-4 20-8 14Z','#ffd23c',O(2.4))+circ(3,5,1.9,I)],
+ R:['#9aa6b0','#f3e6c8',line('M-13-18V4A13 13 0 0 0 13 4V-18',I,15)+line('M-13-18V4A13 13 0 0 0 13 4V-18','#e2322e',10)+line('M-13-18V-13M13-18V-13','#fff',10)],
+ W:['#3fa08c','#fff0d0',line('M0 0C6-6 12 4 3 9C-8 14-16 0-8-10C2-20 22-12 20 6C18 24-8 28-19 14',I,8)+line('M0 0C6-6 12 4 3 9C-8 14-16 0-8-10C2-20 22-12 20 6C18 24-8 28-19 14','#3fc0a4',4.4)],
+ F:['#6b6470','#ffcf5c',g('rotate(35)',rect(-3.6,-14,7.2,40,'#9a5a2e',O(2.6))+rect(-17,-24,34,15,'#55505e',O(2.8)+' rx="3"'))],
+ Y:['#8a4f2a','#fffaf0',circ(0,-4,21,'#fffaf0',O(2.8))+rep(12,i=>g(`translate(0 -4) rotate(${i*30})`,line('M0-17V-14',I,2.4)))+line('M0-4V-16M0-4L9 2',I,3.4)+line('M0 17V25','#e6ae3c',4)+circ(0,26,5,'#e6ae3c',O(2.2))],
+ D:['#c8772e','#cfe6d0',path('M-18 24V6C-18-4-10-6-8-10H4C6-6 14-4 14 6V24Z','#2f8f5a',O(2.8))+line('M10-2L26-22',I,7)+line('M10-2L26-22','#9ad9b0',3.4)+path('M-8 16C-8 10-2 4-2 4C-2 4 4 10 4 16C4 22-8 22-8 16Z','#ffd23c')],
+ E:['#d9d2c2','#e2412f',mir(circ(13,-17,7.5,'#ffd23c',O(2.4))+line('M10 16L16 24',I,4))+circ(0,2,18,'#fff',O(2.8))+line('M0 2V-9M0 2L7 6',I,3.4)],
+ H:['#e0c25a','#4a3f8c',path('M-19 14C-13 8-14-18 0-20C14-18 13 8 19 14Z','#ffd23c',O(2.8))+circ(0,18,5,'#e2412f',O(2.4))+circ(0,-22,3.4,'#ffd23c',O(2))]};
+const PL=['#7d4329','#83929c','#dcb04a'];
+const plate=s=>tile(PL[s])+rect(-47,-47,94,94,'none','stroke="#000" stroke-width="2" opacity=".22"')+mir(circ(42,-42,3.4,'#000','opacity=".35"')+circ(42,42,3.4,'#000','opacity=".35"'))+(s?'':rep(6,i=>circ(-40+80*rnd(i*2.3),-40+80*rnd(i*4.1),6*rnd(i)+3,'#a85a30','opacity=".7"')));
+const clock={id:'clock',name:'Clockwork',bg:'#1d5a54',ink:'#ffedc4',frame:'#2f2018',
+ idea:'The board is one machine. Every piece sits on a gear, and gears in neighboring cells touch, so when one turns the next must turn too. The chain needs no explanation.',
+ names:['Gear','Flywheel','Winding key','Cuckoo','Magnet','Spring','Hammer','Pendulum','Oil can','Alarm','Bell'],lab:['Small','Full','Rusty','Broken','Rust plate','Brass plate'],
+ rows:[['Chain','Teeth push teeth. Neighbors turn in opposite directions, like real gears.'],['Breeding','Weak spot: machines do not have children. It would become “build from two parts”.'],['Ground','The plate: rust, steel, or polished brass.'],['Weak','Similar round outlines. Steampunk has been used a lot.'],['Similar','Clockwork Cleanup is a grid auto-battler. Geargrid is a match-3 game.']],
+ piece(k,{stage=2,soil=1,mate,s=1}){const c=CL[k],z=[.6,.82,1,1][stage];return plate(soil)+`<g transform="scale(${z})">${g('translate(2 4)',path(gear(12),'#000','opacity=".3"'))}<g class="spin" style="--s:${s}">${g(`rotate(${s<0?15:0})`,path(gear(12),c[0],O(2.6))+turn(6,circ(0,-35,3,'#000','opacity=".35"')))}</g>${circ(0,0,30,mate?CL[mate][1]:c[1],O(2.8))}<g class="hop">${mate?turn(6,path('M0-17L6-28H-6Z','#8a5a14'))+g('scale(.72)',CL[mate][2]):c[2]}</g>${stage==3?[[-24,-26,9],[27,22,8],[18,-33,6],[-32,16,6]].map(p=>circ(...p,'#a0481f','opacity=".85"')).join(''):''}</g><g class="lit">${circ(0,0,31,'none','stroke="#fff27a" stroke-width="7"')}</g>`},
+ dead:s=>plate(s)+`<g clip-path="url(#brk)">${path(gear(12),'#6b5145',O(2.6))}${circ(0,0,18,'#4a352c',O(2.6))}</g>`+line('M20-46L4-14L14 2L-4 20L4 46',I,3)+circ(30,24,5,'#6b5145',O(2.2))+circ(34,-10,3.4,'#6b5145',O(2)),
+ empty:s=>plate(s)+circ(0,0,8,'#000','opacity=".4"')+circ(0,0,36,'none','stroke="#000" stroke-width="2" stroke-dasharray="4 7" opacity=".3"')};
+
+/* ---------- page ---------- */
+const ALL=[apartment,bugs,lab,tide,fire,records,candles,clock];
+const boardOf=c=>`<rect x="-20" y="-20" width="640" height="640" rx="12" fill="${c.frame}"/>`+MAP.map((r,y)=>[...r].map((k,x)=>{const s=+SOIL[y][x],o={soil:s,stage:+AGE[y][x],s:(x+y)%2?-1:1},d=Math.hypot(x-2,y-3);
+ return `<g transform="translate(${50+x*100} ${50+y*100})" style="--d:${n1(d*.22)}s">${k=='.'?c.empty(s):k=='+'?c.dead(s):k=='X'?c.piece('O',{...o,stage:2,mate:'W'}):c.piece(k,o)}</g>`}).join('')).join('');
+const one=(s,l,j='')=>`<figure><svg viewBox="-50 -50 100 100" role="img" aria-label="${l}">${s}</svg>${l}${j?`<em>${j}</em>`:''}</figure>`;
+const defs=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="win"><rect x="-34" y="-36" width="68" height="64"/></clipPath><clipPath id="nic"><path d="M-37 41V-8C-37-32-20-46 0-46C20-46 37-32 37-8V41Z"/></clipPath><clipPath id="brk"><path d="M20-52L4-14L14 2L-4 20L4 52H-52V-52Z"/></clipPath>
+<radialGradient id="puff"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient>
+<radialGradient id="sun"><stop offset="0" stop-color="#fffbe0" stop-opacity=".95"/><stop offset=".55" stop-color="#ffd23c" stop-opacity=".5"/><stop offset="1" stop-color="#ffd23c" stop-opacity="0"/></radialGradient></defs></svg>`;
+document.body.insertAdjacentHTML('afterbegin',defs);
+const V='viewBox="-20 -20 640 640"',B={box:1};
+document.getElementById('bands').innerHTML=ALL.map(c=>`<section class="band" id="${c.id}" style="background:${c.bg};color:${c.ink}"><div class="in two">
+<div><svg class="board" ${V} role="img" aria-label="${c.name}, full board"><g id="b-${c.id}">${boardOf(c)}</g></svg><button class="play" data-b="${c.id}">Play chain</button></div>
+<div><h2>${c.name}</h2><p>${c.idea}</p>
+<h3>Eleven pieces and their jobs</h3><div class="cells">${KEYS.map((k,i)=>one(c.piece(k,B),c.names[i],JOB[k])).join('')}</div>
+<h3>Breeding</h3><div class="row">${one(c.piece('O',B),c.names[0])}<i>+</i>${one(c.piece('W',B),c.names[5])}<i>=</i>${one(c.piece('O',{...B,mate:'W'}),'Child')}</div>
+<h3>One life, then empty ground from poor to rich</h3><div class="cells">${[0,2,3].map((s,i)=>one(c.piece('O',{...B,stage:s}),c.lab[i])).join('')}${one(c.dead(1),c.lab[3])}${one(c.empty(0),c.lab[4])}${one(c.empty(2),c.lab[5])}</div>
+<dl>${c.rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div></div></section>`).join('');
+document.getElementById('minis').innerHTML=ALL.map(c=>`<a href="#${c.id}"><svg ${V} aria-hidden="true"><use href="#b-${c.id}"/></svg><span>${c.name}</span></a>`).join('');
+document.querySelectorAll('.play').forEach(b=>b.addEventListener('click',()=>{const s=b.previousElementSibling;s.classList.remove('go');s.getBoundingClientRect();s.classList.add('go')}));
+const gb=document.getElementById('grey');gb.addEventListener('click',()=>{const on=document.body.classList.toggle('grey');gb.setAttribute('aria-pressed',on)});
+}</script></body></html>

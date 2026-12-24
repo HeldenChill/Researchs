@@ -3,6 +3,7 @@ import {trees,icon,decoration} from './marks.js';
 import {abilityDemo} from './abilities.js';
 import {gameplayDemo} from './gameplay.js';
 import {figureDemo} from './figures.js';
+import {livingDemo} from './living.js';
 
 const $=id=>document.getElementById(id),stage=$('stage');
 const board=[
@@ -22,9 +23,10 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const placed=k=>k.color||(full?k.extra:0);
 const pressed=(b,value)=>b.setAttribute('aria-pressed',String(value));
 const prompt='Or tap any colored key to start a ripple.';
-let lab=false,abilities=false,gameplay=false;
+let lab=false,abilities=false,gameplay=false,living=false;
 const game=gameplayDemo({stage,reduced,thock});
 const artisan=figureDemo();
+const life=livingDemo({stage,reduced,thock});
 const parents=[1,2],settings={finish:'Raised',layout:'Pair',outline:'Soft'};
 let active=0,plainOutline='Original';
 const edge=()=>lab?settings.outline:plainOutline;
@@ -98,6 +100,7 @@ function mode(){
   lab=location.hash==='#hybrids';
   abilities=location.hash==='#abilities';
   gameplay=location.hash==='#gameplay';
+  living=location.hash==='#living';life.stop();
   const figures=location.hash==='#figures';
   $('flatView').hidden=figures;$('figureView').hidden=!figures;
   document.querySelector('.tools').hidden=figures;
@@ -105,16 +108,18 @@ function mode(){
   artisan.show(figures);
   document.body.classList.toggle('gameMode',gameplay);
   $('gamePanel').hidden=$('gameHud').hidden=!gameplay;
-  $('fill').hidden=gameplay;
+  $('livePanel').hidden=!living;
+  $('livingMode').setAttribute('aria-current',living?'page':'false');
+  $('fill').hidden=gameplay||living;
   $('gameMode').setAttribute('aria-current',gameplay?'page':'false');
   demo.reset();
   selected=-1;
   document.body.classList.toggle('abilityMode',abilities);
   $('abilityPanel').hidden=!abilities;
-  $('outlineRow').hidden=$('play').hidden=$('feedback').hidden=abilities||gameplay;
-  $('original').hidden=$('faces').hidden=lab||abilities||gameplay;
+  $('outlineRow').hidden=$('play').hidden=$('feedback').hidden=abilities||gameplay||living;
+  $('original').hidden=$('faces').hidden=lab||abilities||gameplay||living;
   $('lab').hidden=!lab;
-  $('plainMode').setAttribute('aria-current',lab||abilities||gameplay||figures?'false':'page');
+  $('plainMode').setAttribute('aria-current',lab||abilities||gameplay||living||figures?'false':'page');
   $('hybridMode').setAttribute('aria-current',lab?'page':'false');
   $('abilityMode').setAttribute('aria-current',abilities?'page':'false');
   updateThumbnails();
@@ -171,11 +176,15 @@ let projection;
 const position=k=>projection.project(k.x,k.z);
 function render(){
   stopChain();
-  const decoratedBoard=lab||abilities||gameplay;
+  const decoratedBoard=lab||abilities||gameplay||living;
   projection=view(yaw,pitch,decoratedBoard?settings.outline:plainOutline);
   const v=projection,diag=Math.abs(Math.cos(yaw))+Math.abs(Math.sin(yaw));
   const scale=Math.min(764/(642*diag),674/(642*diag*v.depth+95*v.up));
   const cells=keys.map(k=>({...k,p:position(k)})).sort((a,b)=>a.p[1]-b.p[1]);
+  if(living){
+    life.sync({v,scale,keys});
+    return;
+  }
   if(gameplay){
     game.sync({v,style,cells,scale,decorated});
     return;
@@ -207,6 +216,7 @@ function render(){
 function highlight(i){
   if(gameplay)return;
   selected=i;
+  if(living)return life.highlight(i);
   const mark=$('mark');
   if(abilities&&i<0)i=demo.inspected;
   mark.style.display=i<0?'none':'';
@@ -243,6 +253,7 @@ stage.addEventListener('pointermove',e=>{
 });
 function activate(i){
   if(gameplay)return game.play();
+  if(living)return life.tap(i);
   if(!abilities)return chain(i);
   demo.inspect(i);highlight(i);
   thock(0);

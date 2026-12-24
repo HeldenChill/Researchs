@@ -20,7 +20,7 @@ function cues(step){
   if(step.kind==='return'||step.kind==='score')return (step.earn??step.links).map((_,i)=>[landing(step,i),step.kind]);
   return [[impact[step.kind],step.kind]];
 }
-function damage(blight){
+export function damage(blight){
   const shade=blight?'#a476de':'#9893a7';
   return '<path d="M-24 -12L-10 -21H19L25 -14V11L16 19H-17L-24 12Z" fill="'+shade+'" stroke="'+ink+'" stroke-width="3"/>'+
     '<path d="M-7 -20L0 -8L-8 0L5 6L2 18" fill="none" stroke="'+ink+'" stroke-width="5" stroke-linejoin="round"/>'+

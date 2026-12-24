@@ -3,10 +3,16 @@
 import {
   WebGLRenderer,Scene,PerspectiveCamera,DirectionalLight,HemisphereLight,Mesh,InstancedMesh,MeshLambertMaterial,MeshBasicMaterial,
   CanvasTexture,SRGBColorSpace,Color,Vector2,Vector3,Matrix4,Quaternion,Raycaster,Plane,PlaneGeometry,BufferGeometry,Float32BufferAttribute,
-  LatheGeometry,CylinderGeometry,IcosahedronGeometry,ConeGeometry,PCFShadowMap,Group,
-  Shape,ShapeGeometry,MeshToonMaterial,ShaderMaterial,DataTexture,RedFormat,NearestFilter,BackSide,DoubleSide
+  LatheGeometry,CylinderGeometry,CircleGeometry,ExtrudeGeometry,BoxGeometry,IcosahedronGeometry,ConeGeometry,PCFShadowMap,Group,
+  Shape,ShapeGeometry,MeshToonMaterial,ShaderMaterial,DataTexture,RedFormat,NearestFilter,BackSide,DoubleSide,CatmullRomCurve3,TubeGeometry
 } from 'three';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import {machines,machine,motion,DECK} from './machines.js';
+import {simpleTree,crownColor,stump} from './simple-trees.js';
+import {tags,tagColor,doing,touching,reachOf} from './true-rules.js';
+import {plant,year as liveYear} from './scoring.js';
+import {timeline,frame as numbers} from './score-play.js';
+import {defs} from './score-fx.js';
 
 const $=id=>document.getElementById(id),N=6,TAU=Math.PI*2;
 const random=seed=>()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -55,7 +61,25 @@ const styles={
   ygg:{seasons:ygg,young:3,size:[.5,.14],reach:[.33,.05],grass:[4,9],span:6.9,depth:2.5,view:[.42,.62],fov:30,look:-.62,
     leaf:c=>new Color(c).lerp(new Color('#a9b56a'),season.i?.08:.22),say:'Yggdrasil: ink lines, lumpy crowns, a floating rock island.'}
 };
+// Machines stand on the Yggdrasil island: same ink, dirt and camera, but a machine instead of a grove.
+styles.mech={...styles.ygg,span:6.1,say:'Tap a machine to run it. Pick one below, then tap a free cell to build it.',
+  mech:{name:i=>machines[i][0],color:i=>machines[i][1],build:i=>machine(i,metal),deep:'#46343c',mix:.62,pipe:'#dd9b3a',one:'machine',runs:'runs',built:'built'}};
+// Simple trees: the same board, but each piece is a tree made of a few clean solids.
+styles.simple={...styles.mech,life:true,say:'Press Next year to watch them live. Tap a tree to wake it, or a free cell to plant.',
+  mech:{name:i=>species[i][0],color:i=>turnLeaf(i),build:(i,paintOf=i,old)=>simpleTree(i,metal,turnLeaf(paintOf,old),old,strict()&&tags[paintOf].length>1&&turnLeaf(9,old)),deep:'#4b3a2e',mix:.6,pipe:'#8a5f3f',one:'tree',runs:'wakes',built:'planted'}};
+// Yew and Alder stay green in autumn, so that dark conifers still stand out.
+const turnLeaf=(i,old)=>{const c=tint((strict()?tagColor:crownColor)(i),['#fff','#d8772e','#93a9a8','#5a4a9a'][season.i],[0,(strict()?tags[i].includes('conifer'):i===7||i===8)?.08:.42,.35,.25][season.i]);return css(old?c.lerp(new Color('#a89c8a'),.55):c)};
 let look='dorf',style=styles.dorf,season=dorf.summer;
+// Board fixes from docs/explorations/forest-bloom-word-game/board-harmony.html, each on its own switch.
+const fix={dirt:true,grid:true,size:true,rules:true};
+// True to rules, in Simple trees only: a picture may show only what a rule says. No shared beds, no size for company, reach on tap.
+const strict=()=>!!style.life&&fix.rules,foot=()=>style.mech&&!strict()?DECK:0;
+// Joined dirt: the three levels sit close in brightness and differ by hue, so trees stay the strongest contrast.
+function soils(){
+  if(!fix.dirt)return season.soil;
+  const mid=(look==='terra'?.42:.6)-(season.i===3?.1:0)+(season.i===2?.1:0),o={};
+  return season.soil.map((c,l)=>{tint(tint(c,season.grass[l],[.05,.7,.95][l]),['','#5f8f35','#3f968c'][season.i]||c,l===2&&(season.i===1||season.i===2)?.5:0).getHSL(o,SRGBColorSpace);return css(new Color().setHSL(o.h,o.s*.8,o.l+(mid+[.13,0,-.14][l]-o.l)*.85,SRGBColorSpace))});
+}
 
 function paint(geo,color,shape){
   const g=geo.index?geo.toNonIndexed():geo,a=g.attributes.position,n=g.attributes.normal,out=new Float32Array(a.count*3);
@@ -69,6 +93,8 @@ function paint(geo,color,shape){
       c.copy(deep).lerp(base,clamp(h*1.75+(look==='ygg'?.45:0))).lerp(light,clamp((h-.55)*1.5));
       if(season.i===2)c.lerp(snow,.92*clamp((n.getY(i)-.12)*2.2)*clamp((h-.25)*3));
     }
+    // A light cover on flat tops only, so that colors still tell machines apart.
+    if((shape==='metal'||shape==='deck')&&season.i===2)c.lerp(snow,(shape==='deck'?.3:.8)*clamp((n.getY(i)-.8)*8));
     out.set([c.r,c.g,c.b],i*3);
   }
   g.setAttribute('color',new Float32BufferAttribute(out,3));
@@ -187,6 +213,14 @@ function treeGeometry(i){
   return[mergeGeometries([...crowns,...woodwork,...bits]),look==='ygg'?mergeGeometries([...crowns,...woodwork]):null];
 }
 const css=c=>'#'+c.getHexString();
+// Same shape with one shared normal per corner, so its ink outline stays closed.
+function closed(g){
+  const a=g.attributes.position,n=g.attributes.normal,sum={},key=i=>[a.getX(i),a.getY(i),a.getZ(i)].map(v=>v.toFixed(3)).join();
+  for(let i=0;i<a.count;i++)(sum[key(i)]??=new Vector3()).add(V0.fromBufferAttribute(n,i));
+  for(let i=0;i<a.count;i++){V0.copy(sum[key(i)]).normalize();n.setXYZ(i,V0.x,V0.y,V0.z)}
+  return g;
+}
+const metal=(g,color)=>paint(g,color,'metal');
 
 // ---------- ground, painted once per change ----------
 const PX=300,EDGE=.6,SIZE=(N+EDGE*2)*PX;
@@ -209,10 +243,54 @@ function outline(x,z){
   return [...side(x,z,x+1,z),...side(x+1,z,x+1,z+1),...side(x+1,z+1,x,z+1),...side(x,z+1,x,z)];
 }
 const trace=(c,pts)=>{c.beginPath();pts.forEach(([x,z],i)=>c[i?'lineTo':'moveTo']((x+EDGE)*PX,(z+EDGE)*PX));c.closePath()};
-function paintSoil(){({dorf:fields,terra:steps,ygg:washes})[look]()}
+function paintSoil(){({dorf:fix.dirt?joined:fields,terra:steps,ygg:fix.dirt?joined:washes})[look]()}
+// How much of each dirt level reaches a point: every cell is blurred a little, so equal neighbors melt together.
+const side1=v=>1/(1+Math.exp(-v*11)),reach=v=>Array.from({length:N},(_,c)=>(c?side1(v-c):1)-(c<N-1?side1(v-c-1):0));
+function share(x,z){
+  const a=reach(x+.06*Math.sin(z*2.3+1.1)+.035*Math.sin(z*5.3+x*1.7)),b=reach(z+.06*Math.sin(x*2.1+.4)+.035*Math.sin(x*4.9-z*1.9)),f=[0,0,0];
+  for(let i=0;i<36;i++)f[ground[i]]+=a[i%N]*b[Math.floor(i/N)];
+  return f;
+}
+const levelOf=(x,z)=>{const f=share(x,z);return f.indexOf(Math.max(...f))};
+// Masks for dry and rich dirt, each with a slightly wider one for its shore. Made again only when Alder has changed the dirt.
+let masks;
+function regions(){
+  if(masks)return masks;
+  const R=720,sheets=[0,1,2,3].map(()=>new ImageData(R,R));
+  for(let j=0;j<R;j++)for(let i=0;i<R;i++){
+    const f=share(i/R*(N+EDGE*2)-EDGE,j/R*(N+EDGE*2)-EDGE),k=(j*R+i)*4+3;
+    [0,2].forEach((l,n)=>{const d=f[l]-Math.max(...f.filter((_,m)=>m!==l));sheets[n*2].data[k]=255*clamp(d*12+.5);sheets[n*2+1].data[k]=255*clamp((d+.26)*8+.5)});
+  }
+  return masks=sheets.map(s=>{const c=Object.assign(document.createElement('canvas'),{width:R,height:R});c.getContext('2d').putImageData(s,0,0);return c});
+}
+function joined(){
+  const soil=soils(),layer=document.createElement('canvas');layer.width=layer.height=SIZE;const w=layer.getContext('2d'),[dry,dryShore,rich,richShore]=regions();
+  under.globalAlpha=1;under.clearRect(0,0,SIZE,SIZE);
+  const cut=(mask,alpha)=>{w.globalAlpha=1;w.globalCompositeOperation='destination-in';w.drawImage(mask,0,0,SIZE,SIZE);w.globalCompositeOperation='source-over';under.globalAlpha=alpha;under.drawImage(layer,0,0);under.globalAlpha=1};
+  for(const [level,mask,shore] of [[1],[0,dry,dryShore],[2,rich,richShore]]){
+    const c=soil[level],q=random(level*37+5);
+    if(shore){w.fillStyle=css(tint(c,look==='ygg'?'#4a3130':'#fff3d6',look==='ygg'?.35:.4));w.fillRect(0,0,SIZE,SIZE);cut(shore,.5)}
+    w.globalAlpha=1;w.fillStyle=c;w.fillRect(0,0,SIZE,SIZE);
+    // A few patches wider than a cell, then strokes that all flow one way, across cell borders.
+    for(let k=0;k<26;k++){w.globalAlpha=.1+q()*.12;w.fillStyle=css(tint(c,q()<.5?season.grass[level]:'#fff0cc',.4));w.beginPath();w.ellipse(q()*SIZE,q()*SIZE,(.5+q()*.9)*PX,(.25+q()*.4)*PX,.5+q()*.4,0,TAU);w.fill()}
+    w.lineCap='round';
+    for(let k=0;k<1500;k++){
+      const x=q()*SIZE,y=q()*SIZE,a=.55+.45*Math.sin(x/SIZE*4+y/SIZE*3),l=(.08+q()*.24)*PX;
+      w.globalAlpha=.05+q()*.1;w.lineWidth=2+q()*8;w.strokeStyle=css(tint(c,q()<.55?'#fff1cc':'#3a2a20',.5));w.beginPath();w.moveTo(x,y);w.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);w.stroke();
+    }
+    if(look==='ygg'){
+      w.strokeStyle='#2b1d26';
+      for(let k=0;k<[26,60,110][level];k++){const x=q()*SIZE,y=q()*SIZE,n=2+Math.floor(q()*3);w.globalAlpha=.22+q()*.2;for(let j=0;j<n;j++){w.lineWidth=1.6+q()*1.4;w.beginPath();w.moveTo(x+j*8,y+q()*5);w.lineTo(x+j*8+6,y-8-q()*9);w.stroke()}}
+    }
+    if(mask)cut(mask,1);else{under.globalAlpha=1;under.drawImage(layer,0,0)}
+    w.clearRect(0,0,SIZE,SIZE);
+  }
+}
 // Terra Nil: small square tiles; borders between dirt levels are stepped, never straight.
 function steps(){
+  const soil=soils(),calmer=fix.dirt?.45:1;
   const K=8,T=PX/K,q=random(21),M=EDGE*K,levelAt=(a,b)=>{
+    if(fix.dirt)return levelOf((a+.5)/K,(b+.5)/K);
     const f=v=>Math.max(0,Math.min(N-1,Math.floor(v/K))),push=(v,w)=>Math.round((random(Math.floor(v/2)*37+Math.floor(w/K+.5)*911+7)()-.5)*2.6);
     return ground[at(f(a+push(b,a)),f(b+push(a,b)))];
   };
@@ -220,20 +298,20 @@ function steps(){
   const map=(a,b)=>[(a+M)*T,(b+M)*T];
   for(let b=-5;b<N*K+5;b++)for(let a=-5;a<N*K+5;a++){
     const level=levelAt(a,b),[x,y]=map(a,b);
-    under.fillStyle=css(tint(season.soil[level],q()<.5?'#1d120e':season.grass[level],q()*(level===2?.3:.16)));under.fillRect(x,y,T+1,T+1);
+    under.fillStyle=css(tint(soil[level],q()<.5?'#1d120e':season.grass[level],q()*(level===2?.3:.16)*calmer));under.fillRect(x,y,T+1,T+1);
     // Shaded step where a greener tile meets a poorer one.
-    if(levelAt(a,b-1)>level){under.fillStyle='rgba(20,10,8,.42)';under.fillRect(x,y,T+1,9)}
-    if(levelAt(a-1,b)>level){under.fillStyle='rgba(20,10,8,.3)';under.fillRect(x,y,7,T+1)}
-    for(let k=0;k<(level===2?26:level?13:9);k++){
+    if(levelAt(a,b-1)>level){under.fillStyle=`rgba(20,10,8,${.42*calmer})`;under.fillRect(x,y,T+1,9)}
+    if(levelAt(a-1,b)>level){under.fillStyle=`rgba(20,10,8,${.3*calmer})`;under.fillRect(x,y,7,T+1)}
+    for(let k=0;k<(level===2?26:level?13:9)*calmer;k++){
       const px=x+q()*T,py=y+q()*T;
-      under.globalAlpha=.25+q()*.4;
+      under.globalAlpha=(.25+q()*.4)*calmer;
       if(level===2||(level&&q()<.35)){under.strokeStyle=css(tint(season.grass[level],q()<.5?season.floor:'#e6f58a',.1+q()*.35));under.lineWidth=2;under.beginPath();under.moveTo(px,py);under.lineTo(px+q()*5-2.5,py-5-q()*8);under.stroke()}
-      else{under.fillStyle=css(tint(season.soil[level],q()<.6?'#1c1210':'#c9a98a',.35));under.fillRect(px,py,2+q()*7,2+q()*4)}
+      else{under.fillStyle=css(tint(soil[level],q()<.6?'#1c1210':'#c9a98a',.35));under.fillRect(px,py,2+q()*7,2+q()*4)}
     }
     under.globalAlpha=1;
   }
   // Dead ground is cracked.
-  for(let i=0;i<36;i++)if(!ground[i])for(let k=0;k<7;k++){
+  for(let i=0;i<36;i++)if(!ground[i]&&!fix.dirt)for(let k=0;k<7;k++){
     let px=(i%N+q()+EDGE)*PX,py=(Math.floor(i/N)+q()+EDGE)*PX,a=q()*TAU;under.strokeStyle='rgba(18,10,10,.6)';under.lineWidth=3;under.beginPath();under.moveTo(px,py);
     for(let j=0;j<4;j++){a+=(q()-.5)*1.8;px+=Math.cos(a)*24;py+=Math.sin(a)*24;under.lineTo(px,py)}under.stroke();
   }
@@ -296,7 +374,17 @@ function fields(){
   }
 }
 const cells=Array(N*N).fill(null); // species index per cell
+// Life of each tree, shown in Simple trees only: m = the parent that gave the color, age in years. A dead tree leaves {dead:true}.
+// Ages and births are sample rules for judging the art, not game rules.
+const life=Array(N*N).fill(null),GROW=[.5,.78,1,1],stageNames=['sprout','young','grown','old'];
+const stageOf=l=>l.age<1?0:l.age<2?1:l.age<6?2:3;
+// Living trees join by color, so a child stays in the grove of the parent that gave its color. Everything else joins by kind.
+// True to rules: no rule joins equal trees, so nothing joins.
+const same=(i,j)=>!strict()&&j>=0&&cells[j]!==null&&(style.life?life[i].m===life[j].m:cells[i]===cells[j]);
+// In the rules a dead tree keeps its cell until something clears it.
+const blocked=i=>strict()&&!!life[i]?.dead;
 let dense=true;
+const bed=Object.assign(document.createElement('canvas'),{width:SIZE,height:SIZE});
 function paintFloor(){
   pen.clearRect(0,0,SIZE,SIZE);pen.drawImage(base,0,0);
   const floor={dorf:.33,terra:.46,ygg:.3}[look],fade=look==='ygg'?.55:1;
@@ -308,7 +396,19 @@ function paintFloor(){
     }
     pen.globalAlpha=1;
   };
-  cells.forEach((s,i)=>{
+  if(fix.dirt){
+    // Solid shapes first, then the whole sheet once: overlaps never darken, so a joined grove has one bed.
+    const w=bed.getContext('2d'),dot=(x,z,r)=>{w.beginPath();w.arc((x+EDGE)*PX,(z+EDGE)*PX,r*PX,0,TAU);w.fill()};
+    w.clearRect(0,0,SIZE,SIZE);w.fillStyle=css(tint(season.floor,soils()[1],.3));
+    cells.forEach((s,i)=>{
+      if(s===null)return;
+      const x=i%N,z=Math.floor(i/N),mate=(a,b)=>same(i,at(x+a,z+b));
+      dot(x+.5,z+.5,strict()?.27:dense?.41:.22);if(!dense)return;
+      for(const [a,b] of [[1,0],[0,1]])if(mate(a,b))for(const u of [.33,.5,.67])dot(x+.5+a*u,z+.5+b*u,.37);
+      if(mate(1,0)&&mate(0,1)&&mate(1,1))dot(x+1,z+1,.3);
+    });
+    pen.filter='blur(9px)';pen.globalAlpha=look==='ygg'?.42:.55;pen.drawImage(bed,0,0);pen.filter='none';pen.globalAlpha=1;
+  }else cells.forEach((s,i)=>{
     if(s===null)return;
     const x=i%N,z=Math.floor(i/N);
     spot(x+.5,z+.5,dense?floor:.2,i+5);
@@ -388,10 +488,7 @@ function buildLand(){
       }
     const pile=mergeGeometries(stones),m=add(pile,toonLeaf);m.castShadow=m.receiveShadow=true;{
       // Outline from smooth directions so corners stay closed.
-      const h=pile.clone(),a=h.attributes.position,n=h.attributes.normal,sum={};
-      for(let i=0;i<a.count;i++){const k=[a.getX(i),a.getY(i),a.getZ(i)].map(v=>v.toFixed(3)).join();(sum[k]??=new Vector3()).add(V0.fromBufferAttribute(n,i))}
-      for(let i=0;i<a.count;i++){const v=sum[[a.getX(i),a.getY(i),a.getZ(i)].map(v=>v.toFixed(3)).join()];V0.copy(v).normalize();n.setXYZ(i,V0.x,V0.y,V0.z)}
-      add(h,heavyInk);
+      add(closed(pile.clone()),heavyInk);
     }
     // Flat clouds drift below and behind.
     const puffs=[];
@@ -447,6 +544,60 @@ const leafSmooth=leaf,leafCards=new MeshLambertMaterial({vertexColors:true}),too
 const leafOf={dorf:leafSmooth,terra:leafCards,ygg:toonLeaf};
 const woods=species.map((_,i)=>{const m=new InstancedMesh(new BufferGeometry(),leaf,MAX);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;m.count=0;land.add(m);return m});
 const inks=woods.map(w=>{const m=new InstancedMesh(new BufferGeometry(),inkMaterial,1);m.instanceMatrix=w.instanceMatrix;m.frustumCulled=false;m.count=0;m.visible=false;land.add(m);return m});
+// Machines only: the moving part of each kind, its ink, and the decks under them.
+// One mesh per moving part in use: a child has its own mix of shape and color, and old trees are faded and thin.
+const parts=new Map(),inked=list=>mergeGeometries(list.map(g=>closed(g.clone())));
+function pairOf(list,most){
+  const mesh=new InstancedMesh(mergeGeometries(list),toonLeaf,most),ink=new InstancedMesh(inked(list),inkMaterial,1);
+  ink.instanceMatrix=mesh.instanceMatrix;mesh.castShadow=mesh.receiveShadow=true;mesh.frustumCulled=ink.frustumCulled=false;mesh.count=ink.count=0;
+  land.add(mesh,ink);return {mesh,ink,n:0};
+}
+const drop1=e=>{land.remove(e.mesh,e.ink);e.mesh.geometry.dispose();e.ink.geometry.dispose();e.mesh.dispose()};
+function partOf(s,m=s,old=false){
+  const key=s+','+m+','+old;
+  if(!parts.has(key))parts.set(key,pairOf((m===s&&!old?kit[s]:style.mech.build(s,m,old)).move,36));
+  return parts.get(key);
+}
+let stumps=null;
+const deck=new Mesh(new BufferGeometry(),toonLeaf),deckInk=new Mesh(deck.geometry,inkMaterial);deckInk.position.y=-.005;deck.castShadow=deck.receiveShadow=true;land.add(deck,deckInk);
+let kit=[],whole=[];
+function buildMachines(){
+  whole.forEach(g=>g.dispose());whole=[];kit=[];
+  deck.visible=deckInk.visible=!!style.mech;
+  parts.forEach(drop1);parts.clear();if(stumps)drop1(stumps);stumps=style.life?pairOf(stump(metal),36):null;
+  if(style.mech)species.forEach((_,i)=>{
+    const k=kit[i]=style.mech.build(i);
+    for(const o of [woods[i],inks[i]])o.geometry.dispose();
+    woods[i].geometry=mergeGeometries(k.still);inks[i].geometry=inked(k.still);inks[i].visible=true;
+    whole[i]=wholeOf(k);
+  });
+}
+const wholeOf=k=>mergeGeometries([...k.still,...k.move.map(g=>g.clone().translate(...k.pivot))]);
+const picture=i=>whole[i]||woods[i].geometry;
+const titleOf=i=>style.mech?style.mech.name(i):species[i][0];
+const nameAt=i=>titleOf(cells[i])+(style.life&&life[i].m!==cells[i]?' × '+titleOf(life[i].m):'');
+// Equal neighbors share one deck and a pipe, so they read as one bigger machine.
+function buildDeck(){
+  const list=[],R=.37,r=.13,plate=new Shape();
+  plate.moveTo(-R+r,-R);plate.lineTo(R-r,-R);plate.absarc(R-r,-R+r,r,-TAU/4,0);plate.lineTo(R,R-r);plate.absarc(R-r,R-r,r,0,TAU/4);
+  plate.lineTo(-R+r,R);plate.absarc(-R+r,R-r,r,TAU/4,TAU/2);plate.lineTo(-R,-R+r);plate.absarc(-R+r,-R+r,r,TAU/2,TAU*.75);
+  cells.forEach((s,i)=>{
+    if(s===null)return;
+    const [x,z]=spot(i),cx=i%N,cz=Math.floor(i/N),mate=(a,b)=>same(i,at(cx+a,cz+b)),hue=style.life?life[i].m:s;
+    const color=css(tint(style.mech.color(hue),style.mech.deep,style.mech.mix)),floor=foot(),slab=(w,d,px,pz)=>list.push(paint(new BoxGeometry(w,DECK,d).translate(px,DECK/2,pz),color,'deck'));
+    if(floor)list.push(paint(new ExtrudeGeometry(plate,{depth:DECK,bevelEnabled:false,curveSegments:5}).rotateX(-Math.PI/2).translate(x,0,z),color,'deck'));
+    for(const [a,b] of [[1,0],[0,1]])if(mate(a,b)){
+      slab(a||R*2,b||R*2,x+a*.5,z+b*.5);
+      list.push(paint(new CylinderGeometry(.05,.05,1,10).rotateZ(a*Math.PI/2).rotateX(b*Math.PI/2).translate(x+a*.5,DECK+.045,z+b*.5),style.mech.pipe,'deck'));
+    }
+    if(mate(1,0)&&mate(0,1)&&mate(1,1))slab(.4,.4,x+.5,z+.5);
+    // An old tree loses leaves onto the floor around it.
+    if(style.life&&stageOf(life[i])===3)for(let k=0,q=random(i+3);k<8;k++){
+      const a=(k+q()*.6)/8*TAU,d=.25+q()*.08;list.push(paint(new CylinderGeometry(.036,.036,.014,7).translate(x+Math.cos(a)*d,floor+.007,z+Math.sin(a)*d),turnLeaf(hue),'deck'));
+    }
+  });
+  deck.geometry.dispose();deck.geometry=deckInk.geometry=list.length?mergeGeometries(list):new BufferGeometry();
+}
 // Grass blades say how good the dirt is: none, some, many with flowers.
 const blade=()=>mergeGeometries([[-.022,.32],[.004,-.1],[.026,-.42]].map(([x,r],i)=>new ConeGeometry(.0095,.07+i%2*.025,3).translate(0,.035,0).rotateZ(r).translate(x,0,0)));
 const grass=[1,2].map(()=>{const m=new InstancedMesh(blade(),new MeshLambertMaterial(),36*62);m.receiveShadow=true;m.frustumCulled=false;land.add(m);return m});
@@ -461,59 +612,106 @@ const frame=new BufferGeometry();{
 }
 const white=o=>new MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:o,depthWrite:false,side:2});
 const free=new InstancedMesh(frame,white(.36),36);free.frustumCulled=false;land.add(free);
+const freeDot=new InstancedMesh(new CircleGeometry(.05,20).rotateX(-Math.PI/2),white(.7),36);freeDot.frustumCulled=false;land.add(freeDot);
 const cursor=new Mesh(new PlaneGeometry(.92,.92).rotateX(-Math.PI/2),white(.6));cursor.position.y=.012;cursor.visible=false;land.add(cursor);
 const ghost=new Mesh(new BufferGeometry(),new MeshLambertMaterial({vertexColors:true,transparent:true,opacity:.62}));ghost.visible=false;land.add(ghost);
 
+// True to rules: white = the picked tree, gold = cells it changes, thin frame = cells it reaches without effect, roots = what Aspen joins.
+const gold=new InstancedMesh(new PlaneGeometry(.94,.94).rotateX(-Math.PI/2),new MeshBasicMaterial({color:'#ffd23f',transparent:true,opacity:.85,depthWrite:false}),36);
+const thin=new InstancedMesh(frame,white(.85),36);for(const m of [gold,thin]){m.frustumCulled=false;m.count=0;land.add(m)}
+const roots=new Mesh(new BufferGeometry(),toonLeaf),rootInk=new Mesh(roots.geometry,inkMaterial);roots.castShadow=roots.receiveShadow=true;land.add(roots,rootInk);
+const here=new Mesh(cursor.geometry,white(.75));here.position.y=.012;land.add(here);
+let picked=-1,pointed=-1;
+const board=()=>cells.map((s,i)=>s===null?life[i]?.dead?life[i]:null:{s,m:life[i].m,age:life[i].age,wait:life[i].wait});
+function mark(){
+  const on=strict(),b=on?board():[],from=[pointed,picked].find(i=>on&&i>=0&&cells[i]===2);
+  const {covered=[],hit=[]}=on&&picked>=0&&cells[picked]!==null?reachOf(b,picked):{},put=(mesh,list,y)=>{
+    list.forEach((i,k)=>{const [x,z]=spot(i);mesh.setMatrixAt(k,new Matrix4().makeTranslation(x,y,z))});mesh.count=list.length;mesh.instanceMatrix.needsUpdate=true;
+  };
+  put(gold,hit,.01);put(thin,picked>=0&&cells[picked]!==2?covered:[],.014);
+  here.visible=on&&picked>=0;if(here.visible){const [x,z]=spot(picked);here.position.x=x;here.position.z=z}
+  const lines=from===undefined?null:reachOf(b,from);
+  roots.geometry.dispose();
+  roots.geometry=rootInk.geometry=lines?.edges.length?mergeGeometries(lines.edges.map(([a,c])=>{
+    const [x,z]=spot(a),[u,w]=spot(c),q=random(a*37+c),side=(q()-.5)*.36,thick=Math.max(.022,.062-.009*lines.depth.get(c));
+    const path=new CatmullRomCurve3([new Vector3(x,.02,z),new Vector3(x+(u-x)*.35-(w-z)*side,.035,z+(w-z)*.35+(u-x)*side),new Vector3(x+(u-x)*.7+(w-z)*side*.6,.03,z+(w-z)*.7-(u-x)*side*.6),new Vector3(u,.02,w)]);
+    return paint(new TubeGeometry(path,14,thick,7),'#c98a4b','deck');
+  })):new BufferGeometry();
+  roots.visible=rootInk.visible=!!lines?.edges.length;
+  stage.dataset.hit=hit.join();stage.dataset.roots=lines?lines.edges.length:0;
+}
+
 // ---------- groves ----------
 const spot=i=>[i%N-N/2+.5,Math.floor(i/N)-N/2+.5];
-const born=Array(36).fill(-1e9),hop=Array(36).fill(-1e9);
+const born=Array(36).fill(-1e9),hop=Array(36).fill(-1e9),ran=Array(36).fill(-1e9),was=Array(36).fill(1);let aged=-1e9;
 let plants=[];
 function layout(){
   plants=[];
   cells.forEach((s,i)=>{
     if(s===null)return;
     const [x,z]=spot(i),q=random(i*131+s*17+1),cx=i%N,cz=Math.floor(i/N);
-    const add=(px,pz,size,delay)=>plants.push({s,i,x:px,z:pz,size,delay,turn:q()*TAU,shade:.86+q()*.24});
-    add(x,z,dense?1:1.22,0);
+    const add=(px,pz,size,delay)=>plants.push({s,i,x:px,z:pz,size,delay,turn:style.mech?0:q()*TAU,shade:style.mech?1:.86+q()*.24});
+    const mates=[[1,0],[-1,0],[0,1],[0,-1]].filter(([a,b])=>same(i,at(cx+a,cz+b))).length,grow=fix.size?[.8,1,1.16,1.26,1.32][mates]:1;
+    if(style.mech)return add(x,z,(fix.size?[1.04,1.12,1.16,1.19,1.22][mates]:1.12)*(style.life?GROW[stageOf(life[i])]:1),0);
+    add(x,z,(dense?1:1.22)*grow,0);
     if(!dense)return;
-    const n=style.young,turn=q()*TAU,[r0,r1]=style.reach,[s0,s1]=style.size;
+    const n=fix.size&&!mates?Math.max(3,Math.ceil(style.young*.6)):style.young,turn=q()*TAU,[r0,r1]=style.reach,[s0,s1]=style.size;
     for(let k=0;k<n;k++){const a=turn+k/n*TAU+(q()-.5)*.35,r=r0+(look==='terra'&&k%2?r1:q()*r1);add(x+Math.cos(a)*r,z+Math.sin(a)*r,s0+q()*s1,90+k*(245/n))}
+    // Four equal cells in a square: fill the hole in the middle.
+    if(fix.size&&[[1,0],[0,1],[1,1]].every(([a,b])=>{const j=at(cx+a,cz+b);return j>=0&&cells[j]===s}))for(const [a,b] of look==='terra'?[[0,0],[.16,.1],[-.14,.13],[.05,-.17]]:[[0,0]])add(x+.5+a,z+.5+b,s0+s1*1.6,300);
     // Same tree next door: young trees fill the border, so the groves join.
     for(const [dx,dz] of [[1,0],[0,1]]){
       const j=at(cx+dx,cz+dz);
       if(j>=0&&cells[j]===s)for(const u of look==='terra'?[-.36,-.18,0,.18,.36]:look==='ygg'?[0]:[-.2,0,.2])add(x+dx*.5+dz*u+(q()-.5)*.07,z+dz*.5+dx*u+(q()-.5)*.07,s0+.02+q()*s1,300);
     }
   });
+  if(style.mech)buildDeck();
+  if(stumps){
+    let k=0;life.forEach((l,i)=>{if(l?.dead){const [x,z]=spot(i);stumps.mesh.setColorAt(k,C.set(strict()&&l.blight?'#9a4fd6':'#ffffff'));stumps.mesh.setMatrixAt(k++,new Matrix4().makeTranslation(x,0,z))}});
+    stumps.mesh.count=stumps.ink.count=k;stumps.mesh.instanceMatrix.needsUpdate=true;if(k)stumps.mesh.instanceColor.needsUpdate=true;
+  }
   let n=0;const m=new Matrix4();
-  cells.forEach((s,i)=>{if(s===null){const [x,z]=spot(i);free.setMatrixAt(n++,m.makeTranslation(x,.008,z))}});
-  free.count=n;free.instanceMatrix.needsUpdate=true;
+  cells.forEach((s,i)=>{if(s===null&&!blocked(i)){const [x,z]=spot(i);m.makeTranslation(x,.008,z);free.setMatrixAt(n,m);freeDot.setMatrixAt(n++,m)}});
+  for(const o of [free,freeDot]){o.count=n;o.instanceMatrix.needsUpdate=true}
+  free.visible=!fix.grid;freeDot.visible=fix.grid;
   $('left').textContent=n;
 }
-const M=new Matrix4(),Q=new Quaternion(),UP=new Vector3(0,1,0),V=new Vector3(),S=new Vector3(),C=new Color();
+const L=new Matrix4(),M=new Matrix4(),Q=new Quaternion(),UP=new Vector3(0,1,0),V=new Vector3(),S=new Vector3(),C=new Color();
+const FRONT=new Vector3(0,0,1),RUN=1500;
 const spring=t=>t<=0?0:t>=1?1:1-Math.exp(-6*t)*Math.cos(t*11)*(1-t);
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 function place(now){
-  const count=species.map(()=>0);let moving=false;
+  const count=species.map(()=>0);let moving=false;for(const e of parts.values())e.n=0;
   for(const p of plants){
     let t=(now-born[p.i]-p.delay)/620,k=calm.matches?1:spring(t);if(t<1)moving=true;
+    if(style.life&&now-aged<700&&!calm.matches){const to=GROW[stageOf(life[p.i])];moving=true;k*=(was[p.i]+(to-was[p.i])*spring((now-aged)/700))/to}
     const h=(now-hop[p.i]-p.delay*.5)/520;let y=1;
     if(h<1&&!calm.matches){moving=true;if(h>0)y=1-.2*Math.sin(h*9)*(1-h)**2}
     const n=count[p.s]++,mesh=woods[p.s];
-    M.compose(V.set(p.x,0,p.z),Q.setFromAxisAngle(UP,p.turn),S.set(p.size*k*(2-y),p.size*k*y,p.size*k*(2-y)));
+    M.compose(V.set(p.x,foot(),p.z),Q.setFromAxisAngle(UP,p.turn),S.set(p.size*k*(2-y),p.size*k*y,p.size*k*(2-y)));
     mesh.setMatrixAt(n,M);mesh.setColorAt(n,C.setScalar(p.shade));
+    if(style.mech){
+      const u=(now-ran[p.i])/RUN,{pivot,how}=kit[p.s];if(u<1)moving=true;
+      const l=style.life&&life[p.i],old=!!l&&stageOf(l)===3,e=partOf(p.s,l?l.m:p.s,old);
+      const [axis,angle,up,big]=motion(how,calm.matches?0:clamp(u));
+      L.compose(V.set(pivot[0],pivot[1]+up,pivot[2]),Q.setFromAxisAngle(axis==='y'?UP:FRONT,angle),S.setScalar(big));
+      e.mesh.setMatrixAt(e.n,M.multiply(L));e.mesh.setColorAt(e.n++,C.setScalar(u>0&&u<1?1+.5*(1-u):1));
+    }
   }
   woods.forEach((m,i)=>{m.count=inks[i].count=count[i];m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true});
+  for(const {mesh,ink,n} of parts.values()){mesh.count=ink.count=n;mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true}
   return moving;
 }
 function meadow(){
-  const n=[0,0];let f=0;
+  const n=[0,0],soil=soils();let f=0;
   for(let i=0;i<36;i++){
     const level=ground[i],q=random(i*733+9),[x,z]=spot(i);
-    if(!level)continue;
+    if(!level||foot()&&cells[i]!==null)continue; // decks cover the grass
     for(let k=0;k<style.grass[level-1];k++){
       const px=x+(q()-.5)*.92,pz=z+(q()-.5)*.92,s=.75+q()*.6;
+      if(fix.dirt&&levelOf(px+N/2,pz+N/2)!==level)continue;
       M.compose(V.set(px,0,pz),Q.setFromAxisAngle(UP,q()*TAU),S.setScalar(s));
-      const mesh=grass[level-1],j=n[level-1]++;mesh.setMatrixAt(j,M);mesh.setColorAt(j,C.set(season.grass[level]).lerp(new Color('#fff3b0'),q()*.35));
+      const mesh=grass[level-1],j=n[level-1]++;mesh.setMatrixAt(j,M);mesh.setColorAt(j,C.set(season.grass[level]).lerp(new Color('#fff3b0'),q()*.35).lerp(new Color(soil[level]),fix.dirt?.35:0));
       if(level===2&&k<(look==='terra'?8:4)){M.makeTranslation(px+.02,.075*s,pz);petals.setMatrixAt(f++,M)}
     }
   }
@@ -526,7 +724,7 @@ const stage=$('stage'),header=document.querySelector('header'),footer=document.q
 let home=[...style.view,1],[yaw,pitch,zoom]=home,renderer,queued=false,dirty=true;
 function aim(){
   const w=stage.clientWidth,full=stage.clientHeight,above=header.offsetHeight,below=footer.offsetHeight,h=full-above-below;camera.aspect=w/h;
-  const half=Math.tan(camera.fov*Math.PI/360),wide=(look==='ygg'&&pitch>1.5?7.9:style.span)*(Math.abs(Math.cos(yaw))+Math.abs(Math.sin(yaw)))/2;
+  const half=Math.tan(camera.fov*Math.PI/360),wide=(look==='ygg'&&pitch>1.5?7.9:style.mech&&camera.aspect<1.25?7.1:style.span)*(Math.abs(Math.cos(yaw))+Math.abs(Math.sin(yaw)))/2;
   const need=Math.max(wide/(half*camera.aspect)+wide*.3*Math.cos(pitch),(wide*Math.sin(pitch)+(style.depth*.5+.3)*Math.cos(pitch))/half+wide*.1*Math.cos(pitch))*1.02/zoom;
   camera.position.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)).multiplyScalar(need);
   camera.near=Math.max(.5,need-14);camera.far=need+30;camera.up.set(0,1,0);if(pitch>1.5)camera.up.set(-Math.sin(yaw),0,-Math.cos(yaw));
@@ -543,7 +741,8 @@ function draw(now){
   if(stage.width!==Math.floor(w*r)||stage.height!==Math.floor(h*r)){renderer.setPixelRatio(r);renderer.setSize(w,h,false)}
   renderer.shadowMap.needsUpdate=true;
   renderer.render(scene,camera);
-  if(moving)request();
+  if(show)drawShow(now);
+  if(moving||show)request();
 }
 let live=true;
 function request(){if(renderer&&!queued){queued=true;requestAnimationFrame(draw)}}
@@ -551,61 +750,195 @@ function request(){if(renderer&&!queued){queued=true;requestAnimationFrame(draw)
 // ---------- page ----------
 const levels=['dry','good','rich'],say=t=>{$('say').textContent=t};
 let chosen=0;const past=[];
+const dirt=i=>levels[ground[i]]+' dirt'+(strict()?', ×'+(1+fed[i]/4):'');
 $('trees').innerHTML=species.map(([n],i)=>'<button data-tree="'+i+'" aria-pressed="false"><img alt="" width="72" height="72"><span>'+n+'</span></button>').join('');
 const buttons=[...$('trees').children];
 function choose(i){
   chosen=i;buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
-  ghost.geometry=woods[i].geometry;request();
+  ghost.geometry=picture(i);lifeStrip();request();
 }
 buttons.forEach((b,i)=>{b.onclick=()=>choose(i)});
-function refresh(){layout();paintFloor();dirty=true;$('undo').disabled=!past.length;request()}
+function refresh(){picked=-1;mark();layout();if(style.mech)meadow();paintFloor();dirty=true;$('undo').disabled=!past.length;request()}
 function touch(i){
+  finish();
+  if(blocked(i))return say(life[i].blight?'A blighted stump blocks this cell. Next year it kills touching trees that share a tag, then it is gone.':'A dead tree blocks this cell until next year. Rowan clears it sooner, for points.');
   if(cells[i]===null){
-    cells[i]=chosen;past.push(i);born[i]=true;
-    const x=i%N,z=Math.floor(i/N),friends=[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>at(x+a,z+b)).filter(j=>j>=0&&cells[j]===chosen);
+    remember(titleOf(chosen)+' removed.');
+    const run=strict()?plant(board(),fed,i,chosen,past.length):null;
+    cells[i]=chosen;life[i]={m:chosen,age:0};was[i]=GROW[0];born[i]=true;
+    if(run)return planted(i,run);
+    const x=i%N,z=Math.floor(i/N),friends=[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>at(x+a,z+b)).filter(j=>same(i,j));
     friends.forEach(j=>{hop[j]=true});
-    say(species[chosen][0]+' planted on '+levels[ground[i]]+' dirt'+(friends.length?'. It joins the grove next door.':'.'));
+    say(titleOf(chosen)+' '+(style.mech?.built||'planted')+' on '+levels[ground[i]]+' dirt'+(friends.length?'. It joins the '+(style.mech?.one||'grove')+' next door.':'.'));
     refresh();hover(-1);
-  }else{hop[i]=true;dirty=true;say(species[cells[i]][0]+' on '+levels[ground[i]]+' dirt.');request()}
+  }else if(strict())reveal(i);
+  else if(style.mech)start1(i);
+  else{hop[i]=true;dirty=true;say(species[cells[i]][0]+' on '+levels[ground[i]]+' dirt.');request()}
 }
-$('undo').onclick=()=>{const i=past.pop();if(i===undefined)return;say(species[cells[i]][0]+' removed.');cells[i]=null;refresh()};
+// True to rules: a tap shows what this one tree changes, and only those trees answer.
+function reveal(i){
+  const {hit,depth}=reachOf(board(),i),now=performance.now(),rooted=cells[i]===2;
+  picked=i;ran[i]=hop[i]=now;hit.forEach(j=>{if(cells[j]!==null)ran[j]=hop[j]=now+(rooted?depth.get(j)*160:220)});
+  mark();dirty=true;say(nameAt(i)+' '+doing[cells[i]]+'. Now: '+(hit.length||'none')+'. It stands on '+dirt(i)+'.');request();
+}
+// ---------- scoring, True to rules only ----------
+// The simulator plays an action at once. The page then shows it step by step, and each step's board becomes real when its points land.
+let score=0,show=null;
+const fed=[...ground]; // dirt as the simulator counts it: each 1 adds 0.25 to the multiplier. ground = the same, 0 to 2, for the picture
+const pops=$('pops'),amount=v=>Math.round(v).toLocaleString('en-US');
+function setScore(v){score=v;$('total').textContent=amount(v)}
+function setDirt(next){
+  const old=ground.join();next.forEach((v,i)=>{fed[i]=v;ground[i]=Math.min(2,v)});
+  if(ground.join()!==old){masks=null;paintSoil()}
+}
+function commit({board:next,soil,gained}){
+  next.forEach((c,i)=>{
+    was[i]=life[i]&&!life[i].dead?GROW[stageOf(life[i])]:1;
+    cells[i]=c&&!c.dead?c.s:null;life[i]=c&&(c.dead?c:{m:c.m,age:c.age,wait:c.wait});
+  });
+  setDirt(soil);setScore(score+gained);refresh();
+}
+function play(steps,done){show={steps:[...steps],done,at:performance.now(),lead:380};wake();if(calm.matches||!renderer)finish()}
+// Starts the first step that is left: its trees move when their wave comes.
+function wake(){
+  const {fires}=show.steps[0];show.times=timeline(fires,show.lead);
+  for(const f of fires)ran[f.i]=hop[f.i]=show.at+show.times.out[f.wave];
+  dirty=true;request();
+}
+function next(){
+  aged=performance.now();commit(show.steps.shift());
+  if(show.steps.length){show.at=aged;show.lead=500;return wake()}
+  const {done}=show;show=null;pops.innerHTML='';done();
+}
+const finish=()=>{while(show)next()};
+function drawShow(now){
+  const t=now-show.at;if(t>=show.times.end)return next();
+  const w=stage.clientWidth,h=stage.clientHeight,to=$('total').getBoundingClientRect();
+  const point=i=>{const [x,z]=spot(i);V.set(x,.62,z).project(camera);return[(V.x+1)/2*w,(1-V.y)/2*h]};
+  const [a]=point(14),[b]=point(15),wide=Math.hypot(b-a,point(15)[1]-point(14)[1]);
+  pops.innerHTML='<defs>'+defs+'</defs>'+numbers(show.steps[0].fires,show.times,t,point,[to.left+to.width/2,to.top+to.height/2],Math.max(.5,Math.min(1.15,wide/92)));
+}
+const count=(n,one)=>n+' '+one+(n===1?'':'s');
+function planted(i,{steps,gained,born:pairs}){
+  const name=titleOf(chosen),{fires}=steps[0],aspen=fires.find(f=>!f.wave)?.i;
+  refresh();hover(-1);
+  if(aspen!==undefined){picked=aspen;mark()}
+  say(name+' planted.'+(fires.length?' Aspen wakes.':''));
+  play(steps,()=>{
+    if(aspen!==undefined&&cells[aspen]===2){picked=aspen;mark()}
+    say(name+' planted'+(fires.length?'. Aspen wakes '+count(fires.length-1,'tree')+(gained?': +'+amount(gained)+'.':', but none of them scores.')+(pairs.length?' '+count(pairs.length,'pair')+' bred.':''):' on '+dirt(i)+'. No Aspen next to it, so nothing wakes and it scores nothing yet.'));
+  });
+}
+function scoredYear(){
+  const run=liveYear(board(),fed,past.length),before=cells.filter(s=>s!==null).length;
+  picked=-1;mark();say('One year later.');
+  play(run.steps,()=>{
+    const gone=before-cells.filter(s=>s!==null).length,used=new Set(run.born.flat()),now=performance.now();let bred=run.born.length;
+    // Any two touching trees that are old enough breed, each tree once. The child is a card for the player, not a tree on the board.
+    const ready=i=>cells[i]!==null&&stageOf(life[i])>1&&!used.has(i);
+    cells.forEach((_,i)=>{const j=ready(i)?touching(i).find(ready):undefined;if(j!==undefined){bred++;for(const k of [i,j]){used.add(k);ran[k]=hop[k]=now}}});
+    dirty=true;request();
+    say('One year later. '+(run.gained?'+'+amount(run.gained)+'. ':'No points. ')+(gone?count(gone,'tree')+' died. ':'')+(bred?count(bred,'pair')+' bred. Children go to your store, not onto the board.':'No pair bred.'));
+  });
+}
+// A tap runs the whole joined machine, then every machine that touches it, wave by wave.
+function start1(first){
+  const near=i=>[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>at(i%N+a,Math.floor(i/N)+b)).filter(j=>j>=0&&cells[j]!==null);
+  const seen=new Set(),group=i=>{const g=[i];seen.add(i);for(const a of g)for(const b of near(a))if(!seen.has(b)&&same(a,b)){seen.add(b);g.push(b)}return g};
+  let wave=[group(first)],waves=0,count=0;
+  for(;wave.length;waves++){
+    const next=[];
+    for(const g of wave){count+=style.life?g.length:1;for(const i of g)ran[i]=hop[i]=performance.now()+waves*220}
+    for(const g of wave)for(const i of g)for(const j of near(i))if(!seen.has(j))next.push(group(j));
+    wave=next;
+  }
+  dirty=true;say(nameAt(first)+' '+style.mech.runs+'. '+(count>1?count-1+' more '+style.mech.one+(count>2?'s wake':' wakes')+' in '+(waves-1)+(waves>2?' waves.':' wave.'):'Nothing touches it.'));request();
+}
+const remember=note=>past.push({note,cells:[...cells],life:life.map(l=>l&&{...l}),fed:[...fed],score});
+$('undo').onclick=()=>{finish();const p=past.pop();if(!p)return;say(p.note);setDirt(p.fed);setScore(p.score);Object.assign(cells,p.cells);Object.assign(life,p.life);aged=-1e9;ran.fill(-1e9);hop.fill(-1e9);refresh()};
+// One year: everyone ages, the oldest die, and each color with two grown neighbors has one child,
+// or more if fewer than three are born in all.
+// It stands beside the parent that gave its color. Beside the other parent it could never touch that color on a square grid,
+// and with free choice a single color takes over the board.
+function year(){
+  finish();remember('Went back one year.');
+  if(strict())return scoredYear();
+  const now=performance.now(),near=i=>[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>at(i%N+a,Math.floor(i/N)+b)).filter(j=>j>=0);
+  const names=[],homes=[],had=new Set();let gone=0;aged=now;
+  life.forEach((l,i)=>{
+    if(!l)return;
+    if(l.dead){life[i]=null;return}
+    was[i]=GROW[stageOf(l)];
+    if(++l.age>7){cells[i]=null;life[i]={dead:true};gone++}
+  });
+  const grown=i=>cells[i]!==null&&stageOf(life[i])===2;
+  for(let i=0;i<36;i++)if(grown(i))for(const j of near(i))if(grown(j))for(const h of near(j))if(cells[h]===null&&!life[h])homes.push([h,i,j]);
+  for(let k=homes.length-1;k>0;k--){const q=Math.floor(Math.random()*(k+1));[homes[k],homes[q]]=[homes[q],homes[k]]}
+  // First round: one child per color. Second round: more, until three are born.
+  for(const more of [false,true])for(const [h,i,j] of homes){
+    const m=life[j].m;if(cells[h]!==null||(more?names.length>2:had.has(m)))continue;
+    had.add(m);cells[h]=cells[i];life[h]={m,age:0};was[h]=GROW[0];born[h]=now+450;ran[i]=ran[j]=hop[i]=hop[j]=now;names.push(nameAt(h));
+  }
+  refresh();say('One year later.'+(gone?' '+gone+(gone>1?' trees died.':' tree died.'):'')+(names.length?' Born: '+names.slice(0,3).join(', ')+(names.length>3?' and '+(names.length-3)+' more':'')+'.':''));
+}
+$('year').onclick=year;
 function hover(i,strong){
-  cursor.visible=i>=0&&(strong||cells[i]===null);ghost.visible=i>=0&&cells[i]===null;
-  if(i>=0){const [x,z]=spot(i);cursor.position.set(x,.012,z);ghost.position.set(x,0,z)}
+  cursor.visible=i>=0&&(strong||cells[i]===null&&!blocked(i));ghost.visible=i>=0&&cells[i]===null&&!blocked(i);
+  if(i!==pointed){pointed=i;mark()}
+  if(i>=0){const [x,z]=spot(i);cursor.position.set(x,.012,z);ghost.position.set(x,foot(),z)}
   request();
 }
 function setSeason(name){
+  finish();
   seasonName=name;season=style.seasons[name];
   document.querySelectorAll('[data-season]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.season===name)));
-  document.body.dataset.style=look;document.body.dataset.time=name;document.body.style.background=season.sky;
+  document.body.dataset.style=look;document.body.dataset.time=name;document.body.dataset.strict=strict();document.body.style.background=season.sky;
   sun.color.set(season.sun);hemi.groundColor.set(season.i===3?'#5a4a80':'#8d7f86');hemi.intensity=(season.i===3?1.65:1.9)*(look==='ygg'?.85:1);
+  sun.position.set(-5,8,style.mech?3.4:-2.4); // machines face the camera, so light their fronts
   drop.visible=look==='dorf';if(drop.visible)drop.material.color.set(tint(season.sky,'#3a1c38',.75));
   woods.forEach((m,i)=>{
     const [tree,line]=treeGeometry(i);m.geometry.dispose();m.geometry=tree;m.material=leafOf[look];
     inks[i].visible=!!line;if(line){inks[i].geometry.dispose();inks[i].geometry=line}
   });
-  ghost.geometry=woods[chosen].geometry;
-  paintSoil();paintEarth();buildLand();meadow();refresh();portraits();
+  buildMachines();ghost.geometry=picture(chosen);
+  paintSoil();paintEarth();buildLand();meadow();refresh();portraits();lifeStrip();
 }
 let seasonName='summer';
 function setStyle(name){
-  look=name;style=styles[name];home=[...style.view,1];camera.fov=style.fov;
+  finish();
+  style=styles[name];look=style.mech?'ygg':name;document.body.dataset.machines=!!style.mech;document.body.dataset.life=!!style.life;home=[...style.view,1];camera.fov=style.fov;
   document.querySelectorAll('[data-style-name]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.styleName===name)));
   if(pitch<1.5)[yaw,pitch,zoom]=home;
-  setSeason(seasonName);say(style.say);
+  setSeason(seasonName);say(strict()?document.querySelector('[data-fix=rules]').title:style.say);
 }
 document.querySelectorAll('[data-style-name]').forEach(b=>{b.onclick=()=>setStyle(b.dataset.styleName)});
 // Small pictures for the picker, drawn with the same trees and light.
-function portraits(){
+function studio(use){
   const s=new Scene(),cam=new PerspectiveCamera(18,1,.1,20);cam.position.set(0,1.5,3.1);cam.lookAt(0,.45,0);
   s.add(new HemisphereLight('#ffffff','#8d7f86',2),Object.assign(new DirectionalLight(season.sun,2.4)));s.children[1].position.set(-4,7,3);
   if(look==='ygg'){cam.position.set(0,1.75,3.75);cam.lookAt(0,.53,0)}
   const m=new Mesh(undefined,leafOf[look]),line=new Mesh(undefined,inkMaterial);s.add(m,line);line.visible=look==='ygg';
   renderer.setPixelRatio(1);renderer.setSize(144,144,false);
-  buttons.forEach((b,i)=>{m.geometry=woods[i].geometry;line.geometry=inks[i].geometry;renderer.render(s,cam);b.querySelector('img').src=stage.toDataURL()});
+  use((tree,ink,size=1)=>{m.geometry=tree;line.geometry=ink;m.scale.setScalar(size);line.scale.setScalar(size);renderer.render(s,cam);return stage.toDataURL()});
   stage.width=0; // forces the main view to restore its size
 }
+const portraits=()=>studio(shot=>buttons.forEach((b,i)=>{b.querySelector('img').src=shot(picture(i),style.mech?closed(whole[i].clone()):inks[i].geometry);b.lastElementChild.textContent=titleOf(i)}));
+// The whole life of the chosen tree, beside the board.
+function lifeStrip(){
+  if(!style.life||!renderer)return;
+  const build=style.mech.build;let mate=(chosen+3)%11;while(strict()&&tags[mate][0]===tags[chosen][0])mate=(mate+1)%11;
+  studio(shot=>{$('life').innerHTML=[['Sprout',whole[chosen],GROW[0]],['Young',whole[chosen],GROW[1]],['Grown',whole[chosen],1],['Old',wholeOf(build(chosen,chosen,true)),1],['Stump',mergeGeometries(stump(metal)),1],['Child with '+titleOf(mate),wholeOf(build(chosen,mate)),1]]
+    .map(([name,g,size])=>'<figure><img alt="" src="'+shot(g,closed(g.clone()),size)+'"><figcaption>'+name+'</figcaption></figure>').join('')});
+  request();
+}
 document.querySelectorAll('[data-season]').forEach(b=>{b.onclick=()=>setSeason(b.dataset.season)});
+document.querySelectorAll('[data-fix]').forEach(b=>{b.onclick=()=>{
+  finish();const k=b.dataset.fix;fix[k]=!fix[k];b.setAttribute('aria-pressed',String(fix[k]));
+  if(k==='dirt'){paintSoil();meadow()}
+  if(k==='rules')setSeason(seasonName);
+  refresh();say(k==='rules'&&!fix[k]?style.say:b.title+(fix[k]?'':' Off now.'));
+}});
+$('squint').onclick=()=>$('squint').setAttribute('aria-pressed',String(stage.classList.toggle('squint')));
 document.querySelectorAll('[data-dense]').forEach(b=>{b.onclick=()=>{
   dense=b.dataset.dense==='1';document.querySelectorAll('[data-dense]').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));refresh();
 }});
@@ -654,14 +987,17 @@ stage.addEventListener('blur',()=>hover(-1));
 stage.addEventListener('keydown',e=>{
   const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
   if(m){e.preventDefault();const j=at(focus%N+m[0],Math.floor(focus/N)+m[1]);if(j>=0)focus=j;hover(focus,true);
-    say((cells[focus]===null?'Empty, ':species[cells[focus]][0]+', ')+levels[ground[focus]]+' dirt.')}
+    say((cells[focus]===null?style.life&&life[focus]?'Stump, ':'Empty, ':nameAt(focus)+', '+(style.life?stageNames[stageOf(life[focus])]+', ':''))+dirt(focus)+'.')}
   else if(e.key==='Enter'||e.key===' '){e.preventDefault();touch(focus)}
 });
 
 'aa.ehh aad.hh .dd..i bb.g.. bfjgg. .c.kk.'.split(' ').join('').split('').forEach((c,i)=>{cells[i]=c==='.'?null:c.charCodeAt(0)-97});
+// Start with every stage on the board: ages 0 to 7, x is a stump. Two trees are children.
+'34.345 203x35 .34..1 66.3.. 73241. .4.33.'.split(' ').join('').split('').forEach((c,i)=>{life[i]=c==='.'?null:c==='x'?{dead:true}:{m:cells[i],age:+c}});
+life[25].m=2;life[26].m=6;
 try{
   renderer=new WebGLRenderer({canvas:stage,antialias:true,alpha:true,preserveDrawingBuffer:true});
   renderer.setClearColor(0,0);renderer.shadowMap.enabled=true;renderer.shadowMap.type=PCFShadowMap;renderer.shadowMap.autoUpdate=false;
-  setSeason('summer');choose(3);
+  setStyle('simple');choose(3);
 }catch(error){console.error(error);$('error').hidden=false}
-new ResizeObserver(request).observe(stage);
+const sizes=new ResizeObserver(request);for(const e of [stage,header,footer])sizes.observe(e);

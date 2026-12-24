@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Keypop! · Forest_Bloom keycap grid</title>
-<meta name="claude:search" content="Interactive keycap art study for a tree-themed board game called Keypop. Compare picture wraps, small sculpted creature figures and both together on 3D artisan keycaps, then rotate a crowded 6 by 6 board. Other tabs show cartoon keycap profiles, hybrid marks, ability views and combo scoring animations.">
+<meta name="claude:search" content="Interactive keycap art study for a tree-themed board game called Keypop. Compare picture wraps, small sculpted creature figures and both together on 3D artisan keycaps, then rotate a crowded 6 by 6 board. Other tabs show cartoon keycap profiles, hybrid marks, ability views, combo scoring, and living keycaps that join, age and breed.">
 <style>
 :root{--ink:#312945;--accent:#ffda56;--paper:#fffdf6;--lav:#e6e2ff;--line:2.5px solid var(--ink)}
 *{box-sizing:border-box}
@@ -228,6 +228,23 @@ kbd{font:700 13px "Segoe UI",sans-serif;border:1.5px solid var(--ink);box-shadow
 @media(max-width:380px){#cases button{font-size:11px}#transport{gap:6px}#transport #runGame{font-size:16px}#transport button{padding:0 6px}#ramp{width:34%}}
 @media(max-width:415px),(min-width:851px) and (max-width:958px){#wallet span{display:none}#charge b{display:none}#charge i{width:12px}}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
+#livePanel h1{font-size:clamp(28px,2.6vw,40px)}
+#bodies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+#bodies button{flex-direction:column;height:auto;padding:5px 2px 7px;gap:0;font-size:15px}
+#bodies svg{width:min(76px,70%)}
+#bodySay,#liveSay{font-size:14px;color:#574f69;margin:10px 0 0;min-height:1.4em}
+#livePanel .row{margin:9px 0}
+#life{display:flex;align-items:end;gap:4px;background:var(--lav);border-radius:18px;padding:10px 8px;margin:12px 0}
+#life figure{flex:1;margin:0;text-align:center;font-size:13px}#life figure:nth-child(3){flex:1.75}
+#life svg{width:100%;height:clamp(44px,4.4vw,62px)}
+#plants{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 6px;margin-bottom:14px}
+#plants button{font-size:12px;padding:3px 0;flex-direction:column;gap:0;line-height:1.2;border:2px solid #d7d2e3;border-radius:11px;box-shadow:0 2px #d7d2e3;height:50px;background:#fff}
+#plants svg{height:25px;width:25px;margin-bottom:2px}
+#plants [aria-pressed=true]{border-color:var(--ink);box-shadow:0 2px var(--ink);background:#fff1b6}
+#liveGo{display:flex;gap:10px}#liveGo .play{flex:1;height:50px;font-size:19px}#liveGo #fresh{height:50px}
+#stage [id^=piece]{transform-box:fill-box;transform-origin:50% 100%}
+.halo{display:none}.on>.halo{display:inline}
+@media(max-width:480px){#plants button{font-size:11px;letter-spacing:-.04em}#life figure{font-size:11px}}
 #figureView{position:relative;align-items:stretch;gap:clamp(18px,2.6vw,44px);padding:0 0 32px}
 #figureCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .compare{flex:1.2;min-width:0;display:flex;flex-direction:column}
@@ -262,7 +279,7 @@ kbd{font:700 13px "Segoe UI",sans-serif;border:1.5px solid var(--ink);box-shadow
  <path d="M7 23Q7 12 16 12H42Q51 12 52 20L56 39Q57 48 47 48H13Q3 48 4 39Z" fill="#f59536"/>
  <rect x="7" y="9" width="44" height="30" rx="10" fill="#ffda56"/>
  <path d="M20 21V25M37 21V25M25 28Q29 32 33 28M54 10L59 5M58 17L65 16" fill="none"/></g></svg>Keypop!</div>
- <nav class="modes" aria-label="Demo"><a href="#keycaps" id="plainMode">Keycaps</a><a href="#hybrids" id="hybridMode">Hybrids</a><a href="#abilities" id="abilityMode">Abilities</a><a href="#gameplay" id="gameMode">Gameplay</a><a href="#figures" id="figureMode">Figures</a></nav>
+ <nav class="modes" aria-label="Demo"><a href="#keycaps" id="plainMode">Keycaps</a><a href="#hybrids" id="hybridMode">Hybrids</a><a href="#abilities" id="abilityMode">Abilities</a><a href="#gameplay" id="gameMode">Gameplay</a><a href="#figures" id="figureMode">Figures</a><a href="#living" id="livingMode">Living</a></nav>
  <div class="tools">
  <button id="fill" aria-label="Full board" title="Full board" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z"/></svg><span>Full board</span></button>
  <button id="faces" aria-label="Faces" title="Faces" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M8.5 9V10M15.5 9V10M8 14Q12 19 16 14"/></svg><span>Faces</span></button>
@@ -340,6 +357,17 @@ kbd{font:700 13px "Segoe UI",sans-serif;border:1.5px solid var(--ink);box-shadow
    </div>
    <div class="row">Speed<div class="seg" id="rate" role="group" aria-label="Playback speed"><button>0.5×</button><button aria-pressed="true">1×</button><button>2×</button></div></div>
    <label class="row">Acceleration<input id="ramp" type="range" min="0" max="3" value="1" step="1"><output id="rampValue" for="ramp">Low</output></label>
+  </div>
+  <div id="livePanel" hidden>
+   <h1>Living keycaps</h1>
+   <div id="bodies" role="group" aria-label="Body"></div>
+   <p id="bodySay"></p>
+   <div class="row">Same neighbors<div class="seg" id="joinSeg" role="group" aria-label="Same neighbors"><button>Join</button><button>Apart</button></div></div>
+   <div class="row">Dirt<div class="seg" id="dirtSeg" role="group" aria-label="Dirt"><button>Joined</button><button>Off</button></div></div>
+   <div id="life"></div>
+   <div id="plants" role="group" aria-label="Tree to plant"></div>
+   <div id="liveGo"><button class="play" id="season">Next season</button><button id="fresh">Reset</button></div>
+   <p id="liveSay" aria-live="polite">Pick a tree, then tap an empty switch. Tap any piece to press it.</p>
   </div>
   <div class="row" id="outlineRow">Outline<div class="seg" id="outline" role="group" aria-label="Outline style"></div></div>
   <button class="play" id="play"><svg class="ico" viewBox="0 0 24 24"><path d="M14 2L4 14H11L10 22L20 10H13Z" fill="#fffdf6"/></svg>Start chain</button>

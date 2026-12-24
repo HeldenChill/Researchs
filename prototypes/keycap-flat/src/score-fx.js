@@ -9,7 +9,7 @@ const mint='#62ffde',gold='#ffdc42',coral='#ff5376',cream='#fffdf2';
 
 // Cut-corner, forward leaning numerals. Each outline is a single compound
 // path so adjacent glyphs have one continuous outer shadow at any scale.
-const glyphs={
+export const glyphs={
  '0':['5 0 15 0 20 5 20 23 15 28 5 28 0 23 0 5','8 6 12 6 13 7 13 21 12 22 8 22 7 21 7 7'],
  '1':['2 5 10 0 15 0 15 22 20 22 20 28 1 28 1 22 8 22 8 9 2 12'],
  '2':['0 5 5 0 15 0 20 5 20 13 7 21 7 22 20 22 20 28 0 28 0 18 13 10 13 7 12 6 8 6 7 7 7 10 0 10'],

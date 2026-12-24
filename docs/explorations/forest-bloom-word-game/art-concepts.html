@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Forest Bloom art concepts</title>
+<meta name="claude:search" content="Eight art concepts for a grid game about trees, drawn on the same 6 by 6 board: pressed leaves, tree rings, quilt blocks, glass window, night pond, rune stones, forest spirits and painted tiles. Compare whole boards, single cells, hybrids, ages and dirt, and play a chain reaction on each. A style board or look comparison.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f3efe4;color:#22251f;font:16px/1.5 Figtree,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px)}h2{font-size:clamp(30px,3.6vw,44px)}
+h3{font-size:15px;font-weight:700;margin:22px 0 8px}
+p{margin:.5em 0;max-width:62ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.top{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;margin-bottom:24px}
+.minis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.minis a{color:inherit;text-decoration:none;font-weight:700;display:block}
+.minis svg{display:block;width:100%;border-radius:10px;margin-bottom:6px}
+.minis a:hover span{text-decoration:underline}
+.grey .minis svg{filter:grayscale(1)}
+@media(max-width:760px){.minis{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.board{display:block;width:100%;border-radius:14px}
+@media(min-width:861px){.two>:first-child{position:sticky;top:20px}}
+button{font:700 16px Figtree,"Segoe UI",sans-serif;min-height:44px;padding:0 20px;border-radius:22px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #f0a020;outline-offset:3px}
+button[aria-pressed=true]{background:#22251f;color:#f3efe4}
+.play{margin-top:14px}
+.cells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.cells figure,.row figure{margin:0;font-size:14px;text-align:center}
+.cells svg,.row svg{display:block;width:100%;border-radius:8px;margin-bottom:3px}
+.row{display:flex;gap:10px;align-items:start}.row figure{width:15.2%}
+.row i{font:700 24px Fraunces,serif;align-self:center;margin-bottom:20px}
+@media(max-width:480px){.cells{grid-template-columns:repeat(4,minmax(0,1fr))}.row figure{width:22%}}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:20px 0 0}
+dt{font-weight:700}dd{margin:0}
+.lit{opacity:0;pointer-events:none}
+.go .lit{animation:lit .75s ease-out var(--d) both}
+@keyframes lit{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+.go .hop{animation:hop .5s ease-out var(--d) both}
+@keyframes hop{0%,100%{transform:scale(1)}35%{transform:scale(1.13)}}
+@media(prefers-reduced-motion:reduce){.go .hop{animation:none}}
+small{font-size:14px}
+</style></head><body>
+
+<div class="band" id="all"><div class="in">
+<div class="top"><div><h1>Eight looks for one board</h1>
+<p>Same forest, same 36 cells, drawn eight ways. Everything is seen from the front or from above, so no tree hides its neighbor or its dirt.</p></div>
+<button id="grey" aria-pressed="false">Test in grey</button></div>
+<div class="minis" id="minis"></div></div></div>
+<div id="bands"></div>
+<div class="band"><div class="in"><small>Sketches for choosing a direction, not final art. Tree positions, ages, dirt and reach are sample data.</small></div></div>
+
+<script>{
+const TAU=Math.PI*2,{sin,cos,abs,floor,min,max,pow,PI}=Math;
+const n1=v=>+v.toFixed(1);
+const rnd=s=>{const x=sin(s*127.1+311.7)*43758.5453;return x-floor(x)};
+const pts=(a,z=1)=>'M'+a.map(p=>n1(p[0])+' '+n1(p[1])).join('L')+(z?'Z':'');
+const polar=(f,n=72)=>pts(Array.from({length:n},(_,i)=>{const a=i/n*TAU,r=f(a);return[r*cos(a),r*sin(a)]}));
+const path=(d,fill,o='')=>`<path d="${d}" fill="${fill}" ${o}/>`;
+const line=(d,c,w,o='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`;
+const circ=(x,y,r,f,o='')=>`<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r)}" fill="${f}" ${o}/>`;
+const rect=(x,y,w,h,f,o='')=>`<rect x="${n1(x)}" y="${n1(y)}" width="${n1(w)}" height="${n1(h)}" fill="${f}" ${o}/>`;
+const g=(t,s)=>`<g transform="${t}">${s}</g>`;
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const tile=(f,r=0)=>rect(-50,-50,100,100,f,`rx="${r}"`);
+
+const TREES=['oak','birch','aspen','linden','rowan','willow','fig','yew','alder','elder','hawthorn'];
+const NAME=t=>t[0].toUpperCase()+t.slice(1);
+const K={O:'oak',B:'birch',A:'aspen',L:'linden',R:'rowan',W:'willow',F:'fig',Y:'yew',D:'alder',E:'elder',H:'hawthorn'};
+const MAP=['OO.RYY','OLB.YD','.LBA.D','W.XAF.','WE.FFH','.ER.+H'];
+const SOIL=['011222','001122','011112','210000','221001','222100'];
+const AGE= ['320213','312032','021302','203210','320213','021302'];
+
+/* ---------- leaf shapes, shared by Pressed leaves and Painted tiles ---------- */
+const blade=(L,W,pk,o={})=>{const N=o.n||48,s=[[],[]];for(let i=0;i<=N;i++){const t=i/N,e=t<pk?pow(sin(PI/2*t/pk),o.a||.8):pow(cos(PI/2*(t-pk)/(1-pk)),o.b||1);let w=W*e;
+ if(o.lobe)w*=.56+.44*abs(sin(PI*o.lobe*t+.35));if(o.teeth)w*=.9+.18*((t*o.teeth)%1);if(o.wave)w*=1+.045*sin(TAU*o.wave*t);
+ const y=L/2-L*t;s[0].push([-w,y]);s[1].unshift([w,y])}return pts([...s[0],...s[1]])};
+const veins=(L,W,n)=>{let d=`M0 ${L/2+7}L0 ${-L*.42}`;for(let i=1;i<=n;i++){const y=L/2-L*(i/(n+1.6)),w=W*.68*sin(PI*pow(i/(n+1.6),.8));d+=`M0 ${n1(y)}L${n1(-w)} ${n1(y-w*.55)}M0 ${n1(y)}L${n1(w)} ${n1(y-w*.55)}`}return d};
+const LEAF={
+ oak:{d:blade(82,34,.6,{lobe:4,n:90}),v:veins(82,30,5)},
+ birch:{d:blade(78,34,.27,{teeth:12,n:96,b:1.15}),v:veins(78,30,6)},
+ aspen:{d:blade(70,37,.46,{wave:7,n:90,a:.55,b:.55}),v:veins(68,34,4)},
+ linden:{d:'M0 24C-5 38-20 38-29 30C-42 18-40-2-28-16C-18-27-6-32 0-44C6-32 18-27 28-16C40-2 42 18 29 30C20 38 5 38 0 24Z',v:'M0 42L0-32M0 20L-26 14M0 20L26 14M0 6L-24-6M0 6L24-6M0-8L-14-19M0-8L14-19'},
+ rowan:{many:[[0,-16,0,27,5.6],...[0,1,2,3].flatMap(i=>[[-1,28-i*14,-62,34-i*2,5.6],[1,28-i*14,62,34-i*2,5.6]])],v:'M0 44L0-26',dots:[[-9,36],[0,40],[9,36],[-4,30],[5,30]],dc:'#e8402c'},
+ willow:{many:[-58,-29,0,29,58].map(a=>[0,38,a,78-abs(a)*.48,6.6]),v:'M0 46L0 34'},
+ fig:{d:blade(84,34,.5,{a:.6,b:.62}),v:veins(84,36,7),dots:[[-24,33],[24,33]],dr:9,dc:'#4b2352'},
+ yew:{many:[[0,-26,0,20,2.6],...Array.from({length:8},(_,i)=>i).flatMap(i=>[[0,36-i*8.6,-58,36-i*1.7,2.5],[0,36-i*8.6,58,36-i*1.7,2.5]])],v:'M0 46L0-30',dots:[[-15,20],[13,2]],dr:6,dc:'#e5413a'},
+ alder:{d:'M0 38C-14 34-38 16-38-10C-38-32-14-42 0-31C14-42 38-32 38-10C38 16 14 34 0 38Z',v:veins(70,40,5)},
+ elder:{many:[[0,6,0,46,11],[-3,10,-62,44,11],[3,10,62,44,11],[-3,14,-122,38,10],[3,14,122,38,10]],v:'M0 44L0 0',dots:Array.from({length:9},(_,i)=>i?[12*cos(i*.785),8+12*sin(i*.785)]:[0,8]),dr:4.6,dc:'#fff7dc'},
+ hawthorn:{d:'M0 38L-7 22L-24 28L-22 14L-40 8L-28-2L-36-20L-18-18L-15-38L0-28L15-38L18-18L36-20L28-2L40 8L22 14L24 28L7 22Z',v:'M0 46L0-22M0 20L-26 8M0 20L26 8M0 0L-25-13M0 0L25-13'}};
+for(const k in LEAF){const l=LEAF[k];if(l.many){const L=l.many;l.parts=L.map(m=>`<path transform="translate(${m[0]} ${m[1]}) rotate(${m[2]}) translate(0 ${-m[3]/2})" d="${blade(m[3],m[4],.45,{n:14})}"/>`).join('')}else l.parts=`<path d="${l.d}"/>`}
+const shape=(t,f,o='')=>`<g fill="${f}" ${o}>${LEAF[t].parts}</g>`;
+const dots=(t,o='')=>(LEAF[t].dots||[]).map(p=>circ(p[0],p[1],LEAF[t].dr||5.2,LEAF[t].dc,o)).join('');
+
+/* ---------- concept 1 pressed leaves ---------- */
+const PC={oak:'#4d8b46',birch:'#e3bd2c',aspen:'#ef8f2a',linden:'#9cc24a',rowan:'#c9502f',willow:'#5fa79a',fig:'#7c4a8c',yew:'#1f5140',alder:'#3f74a8',elder:'#d9839b',hawthorn:'#9c2347'};
+const PS=['#f0e2c2','#d3a56f','#7d5238'];
+const leaves={id:'leaves',name:'Pressed leaves',bg:'#f7edd6',ink:'#3a2a1c',frame:'#e8d7b0',
+ idea:'One cut-paper leaf per cell, pressed on its dirt. Whole trees all look like a ball on a stick. Leaves do not: people already use them to tell trees apart.',
+ good:'Every tree has a truly different outline.',risk:'Dark leaves sink into rich dirt, so they need a pale edge. Calm and quiet: the chain needs extra motion to feel exciting.',
+ tree:(t,{stage=2,soil=1,mate}={})=>{const c=PC[mate||t],s=[.52,.8,1,1][stage],dk=PS[soil];
+  return tile(PS[soil])+rect(-46,-46,92,92,'#fff','opacity=".12" rx="3"')+`<g class="hop">`+g(`rotate(${t=='fig'?0:-14}) scale(${s})`,g('translate(3 4)',shape(t,'#2a1508','opacity=".28"'))+shape(t,c)+`<g clip-path="url(#rh)">${shape(t,'#fff','opacity=".17"')}</g>`+line(LEAF[t].v,'#fff',2,'opacity=".55"')+dots(mate||t)+
+  (stage==3?[[-12,-8,5],[14,10,6],[8,-20,3.6],[-10,18,3.4]].map(h=>circ(...h,dk)+circ(h[0],h[1],h[2],'none','stroke="#6b3f1c" stroke-width="2"')).join(''):''))+`</g><g class="lit">${rect(-47,-47,94,94,'none','stroke="#ffd23c" stroke-width="7"')}</g>`},
+ dead:s=>tile(PS[s])+g('rotate(-14)',line(LEAF.birch.v,'#fff7e6',2.4)+line(LEAF.birch.d,'#fff7e6',1.6,'stroke-dasharray="5 4"')),
+ empty:s=>tile(PS[s])+rect(-46,-46,92,92,'#fff','opacity=".12" rx="3"')};
+
+/* ---------- concept 2 tree rings ---------- */
+const sq=(n,r=45)=>a=>r/pow(pow(abs(cos(a)),n)+pow(abs(sin(a)),n),1/n);
+const W={
+ oak:{b:'#5a4028',s:'#e4c28c',h:'#a9713a',l:'#8b5a2c',f:a=>sq(3.4,43)(a)*(1+.035*sin(9*a)),ray:'#f3dcae'},
+ birch:{b:'#fbf8f0',s:'#f6e3b8',h:'#ecc983',l:'#cfa35e',f:sq(2.2,45),dash:1},
+ aspen:{b:'#a9b58a',s:'#fbf3d6',h:'#f3e2a4',l:'#d9c375',f:a=>sq(2.6,43)(a)*(1+.05*sin(4*a+.8))},
+ linden:{b:'#8b8f62',s:'#dfe0a0',h:'#b7c266',l:'#8f9c45',f:a=>42*(1+.13*sin(3*a-PI/2))},
+ rowan:{b:'#6d3d35',s:'#eba487',h:'#c04c33',l:'#8e3324',f:a=>sq(2.8,43)(a)*(1+.05*sin(5*a))},
+ willow:{b:'#67705a',s:'#cfe0cf',h:'#7fb3a4',l:'#4f8a7c',f:a=>42*(1+.1*sin(2*a+.6))+2*sin(7*a)},
+ fig:{b:'#4b3350',s:'#c9a3c4',h:'#8d5b93',l:'#5e3a66',multi:1,f:a=>45},
+ yew:{b:'#5a231c',s:'#f6dd9b',h:'#d9581f',l:'#a03a12',f:a=>39*(1+.17*abs(sin(3*a)))},
+ alder:{b:'#2f3338',s:'#f3a55a',h:'#e2722b',l:'#b14d14',f:sq(4.4,42)},
+ elder:{b:'#958a6e',s:'#f1ebb8',h:'#fffef2',l:'#bfb673',f:a=>43*(1+.05*sin(6*a)),pith:1},
+ hawthorn:{b:'#4a2638',s:'#f0bcc3',h:'#b83a5e',l:'#8c2445',f:a=>32+14*pow(abs(cos(2.5*a)),1.6)}};
+const RS=['#c9ac72','#7c8a45','#33502f'];
+const ringSlice=(t,n,m)=>{const w=W[t],h=W[m||t],P=(k,q)=>polar(a=>w.f(a)*k*(1+.012*sin(5*a+q*2)),60);
+ let o=path(polar(w.f),w.b)+path(P(.88,0),w.s);if(w.dash)o+=line(polar(a=>w.f(a)*.95),'#40352c',3.5,'stroke-dasharray="7 15"');
+ if(w.multi&&!m)return path(polar(a=>45),w.b)+rep(8,i=>{const a=i*TAU/8,x=30*cos(a),y=30*sin(a);return circ(x,y,14.5,w.s,`stroke="${w.b}" stroke-width="3"`)+rep(min(3,n),j=>circ(x,y,10-j*3.4,j==2?w.h:'none',`stroke="${w.l}" stroke-width="1.6"`))})+circ(0,0,15,'#20132a');
+ o+=path(polar(a=>h.f(a)*(m?.52:.5)),h.h);
+ for(let i=1;i<n;i++)o+=line(P(.88*pow(i/n,.85),i),i/n<.55?h.l:w.l,1.7,'opacity=".8"');
+ if(w.ray)o+=rep(9,i=>{const a=i*TAU/9+.2;return line(`M${n1(14*cos(a))} ${n1(14*sin(a))}L${n1(33*cos(a))} ${n1(33*sin(a))}`,w.ray,1.6)});
+ if(h.pith)o+=circ(0,0,11,'#fffef2',`stroke="${h.l}" stroke-width="2"`);else o+=circ(0,0,2.6,h.l);
+ return o};
+const moss=s=>tile(RS[s])+rep(s*7+4,i=>circ(-46+92*rnd(i+s*9),-46+92*rnd(i*3.3+s),s?2.6:1.6,s?'#ffffff':'#7d5f2c','opacity=".16"'));
+const rings={id:'rings',name:'Tree rings',bg:'#2f3d27',ink:'#f6ecd2',frame:'#26321f',
+ idea:'Look down on sawn trunks set in moss. A trunk is already a flat shape that fills a square, and it already counts time: one ring for each season lived.',
+ good:'Age is drawn, not written. A hybrid carries one parent’s heart inside the other’s wood.',risk:'All wood, so colors must stay stronger than real wood. Sawn trunks can feel like a dead forest.',
+ tree:(t,{stage=2,soil=1,mate}={})=>{const n=[2,4,7,10][stage],s=[.5,.76,1,1.04][stage];return moss(soil)+g('translate(2 4)',path(polar(a=>W[t].f(a)*s),'#0c1407','opacity=".35"'))+`<g class="hop">${g(`scale(${s})`,ringSlice(t,n,mate))}</g><g class="lit">${[16,28,40].map(r=>circ(0,0,r*s,'none','stroke="#ffe45c" stroke-width="5"')).join('')}</g>`},
+ dead:s=>moss(s)+path(polar(sq(3,42)),'#77766e')+path(polar(sq(3,36)),'#a5a398')+[12,22,30].map(r=>line(polar(sq(3,r)),'#7d7b72',1.6)).join('')+line('M2 0L18-12L40-16M0 2L-10 18L-8 40M-2-2L-22-20','#3a3932',4)+circ(-24,20,7,'#e58a3a')+circ(-14,27,5,'#e58a3a'),
+ empty:moss};
+
+/* ---------- concept 3 quilt ---------- */
+const QC={oak:['#4a8a3c','#a9cf5f'],birch:['#efc02f','#fff3c4'],aspen:['#f28a2e','#ffd08a'],linden:['#8fbf3f','#e3f0a2'],rowan:['#d94630','#ffb199'],willow:['#2f9a92','#a6ddd2'],fig:['#7b3f98','#d3a6e0'],yew:['#17594a','#5fae8c'],alder:['#2f66b0','#a9cdf2'],elder:['#ef8fb0','#fff6ef'],hawthorn:['#b01f50','#f59ab4']};
+const QS=['#f6ead0','#d9b283','#87593f'];
+const T=(x,y,w,h,k)=>{const a=[x,y],b=[x+w,y],c=[x+w,y+h],d=[x,y+h];return pts({'◣':[a,d,c],'◢':[b,c,d],'◤':[a,b,d],'◥':[a,b,c]}[k])};
+const cellsQ=(rows,s)=>rows.map((r,y)=>[...r].map((k,x)=>{const X=-50+x*s,Y=-50+y*s;const two=k=='2';return k=='.'?'':k=='1'||two?[rect(X,Y,s+.3,s+.3,two?'@2':'@1')]:path(T(X,Y,s,s,k),'@1')}).join('')).join('');
+const QB={
+ oak:cellsQ(['◣◣.','11◣','.1◣'],100/3)+line('M-46 46L-14 14','@2',9),
+ birch:rep(4,i=>path(pts([[-50,-25+i*25],[-25,-50+i*25],[0,-25+i*25]]),i%2?'@2':'@1')+path(pts([[0,-25+i*25],[25,-50+i*25],[50,-25+i*25]]),i%2?'@1':'@2')),
+ aspen:path(pts([[0,0],[-50,-50],[0,-50]]),'@1')+path(pts([[0,0],[50,-50],[50,0]]),'@1')+path(pts([[0,0],[50,50],[0,50]]),'@1')+path(pts([[0,0],[-50,50],[-50,0]]),'@1')+path(pts([[0,0],[0,-50],[50,-50]]),'@2')+path(pts([[0,0],[50,0],[50,50]]),'@2')+path(pts([[0,0],[0,50],[-50,50]]),'@2')+path(pts([[0,0],[-50,0],[-50,-50]]),'@2'),
+ linden:cellsQ(['◢◣◢◣','1111','◥11◤','.◥◤.'],25)+path(pts([[0,-18],[14,-4],[0,10],[-14,-4]]),'@2'),
+ rowan:rep(9,i=>{const x=-33.3+(i%3)*33.3,y=-33.3+floor(i/3)*33.3;return i%2?rect(x-16.7,y-16.7,33.4,33.4,'@2'):circ(x,y,14,'@1')}),
+ willow:rep(5,i=>{const x=-50+i*20,h=[62,84,70,90,58][i];return path(pts([[x+1,-50],[x+19,-50],[x+19,-50+h-10],[x+10,-50+h],[x+1,-50+h-10]]),i%2?'@2':'@1')}),
+ fig:[[-50,-50,100,17,1],[33,-33,17,83,2],[-50,33,83,17,1],[-50,-33,17,66,2],[-33,-33,66,15,1],[18,-18,15,51,2],[-33,18,51,15,1],[-33,-18,15,36,2]].map(r=>rect(r[0],r[1],r[2],r[3],'@'+r[4])).join('')+rect(-18,-18,36,36,'#ffd23c'),
+ yew:[[-46,24],[-20,33],[6,42]].map(([y,w])=>path(pts([[0,y],[w,y+30],[-w,y+30]]),'@1')+path(pts([[0,y],[w*.36,y+30],[-w*.36,y+30]]),'@2')).join('')+rect(-7,36,14,14,'#8a4b2a'),
+ alder:path(pts([[0,-50],[50,0],[0,50],[-50,0]]),'@1')+rect(-25,-25,50,50,'@2')+path(pts([[0,-25],[25,0],[0,25],[-25,0]]),'@1')+rect(-8,-8,16,16,'@2'),
+ elder:rep(8,i=>g(`rotate(${i*45})`,path('M0-8L13-30L0-48L-13-30Z',i%2?'@2':'@1','stroke="#c65f86" stroke-width="1"')))+circ(0,0,11,'#ffd23c'),
+ hawthorn:rect(-25,-25,50,50,'@1')+rep(4,i=>g(`rotate(${i*90})`,path(pts([[-25,-25],[-25,-50],[0,-25]]),'@1')+path(pts([[25,-25],[25,-50],[0,-25]]),'@1')))+path(pts([[0,-16],[16,0],[0,16],[-16,0]]),'@2')};
+const PR={oak:'dot',birch:'str',aspen:'chk',linden:'dot',rowan:'chk',willow:'str',fig:'dot',yew:'chk',alder:'str',elder:'dot',hawthorn:'chk'};
+const quiltTop=(c='#fff')=>rect(-46.5,-46.5,93,93,'none',`stroke="${c}" stroke-width="1.8" stroke-dasharray="6 4" opacity=".85" rx="4"`)+rect(-50,-50,100,100,'url(#puff)')+rect(-50,-50,100,100,'none','stroke="#2b1d18" stroke-opacity=".35" stroke-width="2"');
+const quilt={id:'quilt',name:'Quilt blocks',bg:'#a93a32',ink:'#fff4e2',frame:'#7f2723',
+ idea:'Each tree is one sewn block made of simple triangles. Old quilts already have Pine Tree, Oak Leaf and Maple Leaf blocks, made to look good alone and to form a bigger pattern side by side.',
+ good:'The board gets more beautiful as it fills. Hybrids mix one parent’s pattern with the other’s cloth.',risk:'Trees become patterns that players must learn, and in grey some blocks blend with empty cloth. The board game Calico already owns cozy quilts with cats.',
+ tree:(t,{stage=2,soil=1,mate}={})=>{const c=QC[mate||t],s=[.42,.72,1,1][stage],b=QB[t].replaceAll('@1',c[0]).replaceAll('@2',c[1]);
+  return tile(QS[soil])+`<g class="hop"><g transform="scale(${s})">${b}<g opacity=".3">${rect(-50,-50,100,100,`url(#${PR[mate||t]})`)}</g></g>${stage==3?g('translate(20 20) rotate(12)',rect(-14,-14,28,28,'#e9dcc2')+rect(-14,-14,28,28,'none','stroke="#3a2a1c" stroke-width="2.4" stroke-dasharray="5 4"')):''}</g>`+quiltTop()+`<g class="lit">${rect(-50,-50,100,100,'#fff','opacity=".45"')}${rect(-46,-46,92,92,'none','stroke="#ffe45c" stroke-width="7"')}</g>`},
+ dead:s=>tile('#a8a39b')+rect(-50,-50,100,100,'url(#str)','opacity=".35"')+line('M-22-22L22 22M22-22L-22 22','#4e4a45',5,'stroke-dasharray="9 6"')+quiltTop(),
+ empty:s=>tile(QS[s])+line('M-50 0L0-50M-50 50L50-50M0 50L50 0M-50 0L0 50M-50-50L50 50M0-50L50 0','#fff',1.6,'stroke-dasharray="5 5" opacity=".55"')+quiltTop()};
+
+/* ---------- concept 4 glass ---------- */
+const GC={oak:'#3fa34d',birch:'#f5d742',aspen:'#ff9d2e',linden:'#a8d84a',rowan:'#ef5236',willow:'#2fc1ae',fig:'#9a55c9',yew:'#0f7a5c',alder:'#3f7ff0',elder:'#ffd9e6',hawthorn:'#e0296b'};
+const GR={
+ oak:'M-10 18C-30 24-44 10-38-6C-44-24-26-36-14-32C-6-46 14-44 18-32C34-36 44-20 38-6C44 10 30 24 10 18Z',
+ birch:'M0-46C16-36 21-14 19 4C17 18 9 24 0 24C-9 24-17 18-19 4C-21-14-16-36 0-46Z',
+ aspen:'M0-44A17 17 0 0 1 16-20A17 17 0 1 1 0 14A17 17 0 1 1-16-20A17 17 0 0 1 0-44Z',
+ linden:'M0 24C-16 16-40 4-38-18C-36-36-12-40 0-24C12-40 36-36 38-18C40 4 16 16 0 24Z',
+ rowan:'M0-40A31 31 0 1 1-.1-40Z',willow:'M-42 26L-42-8C-42-32-22-42 0-42C22-42 42-32 42-8L42 26L30 14L20 28L10 14L0 28L-10 14L-20 28L-30 14Z',
+ fig:'M-44-6C-40-30-20-38 0-28C20-38 40-30 44-6C32 6 20 0 14 10C8 4-8 4-14 10C-20 0-32 6-44-6Z',
+ yew:'M0-46L18-22L10-22L28 0L18 0L38 24L-38 24L-18 0L-28 0L-10-22L-18-22Z',
+ alder:'M0-44L30-22L30 14L0 24L-30 14L-30-22Z',
+ elder:'M0-40C10-44 20-38 22-30C34-30 42-18 38-8C44 4 34 16 24 14C16 24-16 24-24 14C-34 16-44 4-38-8C-42-18-34-30-22-30C-20-38-10-44 0-40Z',
+ hawthorn:'M0-46L9-27L28-36L25-15L44-8L26 3L32 22L10 15L0 26L-10 15L-32 22L-26 3L-44-8L-25-15L-28-36L-9-27Z'};
+const GI={oak:'M-10 18L-6-10L-38-6M-6-10L-14-32M-6-10L18-32M-6-10L38-6M-6-10L10 18',birch:'M0-46L0 24M-19 0L0-12L19 0',aspen:'M0-10L-16-20M0-10L16-20M0-10L0 14',linden:'M0-24L0 24M-38-14L0 4L38-14',rowan:'M0-40L0 22M-31-9L31-9',willow:'M-21-37L-20 28M0-42L0 28M21-37L20 28',fig:'M0-28L-14 10M0-28L14 10M-44-6L-14-14M44-6L14-14',yew:'M0-46L0 24M-10-22L10-22M-18 0L18 0',alder:'M0-44L0 24M-30-22L30 14M30-22L-30 14',elder:'M-24 14L0-8L24 14M0-8L0-40M0-8L-38-8M0-8L38-8',hawthorn:'M0-6L0-46M0-6L44-8M0-6L32 22M0-6L-32 22M0-6L-44-8M0-6L28-36M0-6L-28-36'};
+const GS=['#e9b04a','#a5652f','#2f5d3a'];const SKY=['#27408f','#3a66b8','#5d93d6','#93bfe6','#f2c4a6','#f3a26b'];
+const lead=(d,w=3.6)=>line(d,'#17141c',w);
+const glass={id:'glass',name:'Glass window',bg:'#221c2b',ink:'#f7e9cf',frame:'#17141c',
+ idea:'Each cell is a stained-glass pane. The sky color follows the row, so 36 small panes also build one large sunrise. A chain is light passing through.',
+ good:'Strongest payoff: dark panes light up one after another. The trees still look like trees.',risk:'Busy when full. The dirt is only a strip at the bottom. A 2026 puzzle game, The Artisan of Glimmith, uses stained glass too.',
+ tree:(t,{stage=2,soil=1,mate,row=2}={})=>{const s=[.45,.75,1,1][stage],c=GC[mate||t],sk=SKY[row];
+  return paneBg(sk,soil)+`<g transform="translate(0 ${n1(38-38*s)}) scale(${s})">${rect(-6,12,12,30,t=='birch'||t=='aspen'?'#fff6e0':'#7a4526','stroke="#17141c" stroke-width="3.6"')}${path(GR[t],c)}<g clip-path="url(#rh)">${path(GR[t],'#fff','opacity=".2"')}</g>${lead(GI[t],2.6)}${lead(GR[t],4)}${(mate||t)=='rowan'?[[-14,-22],[12,-18],[-10,4],[14,6],[1,-9]].map(p=>circ(...p,5.5,'#ffd23c','stroke="#17141c" stroke-width="2.4"')).join(''):''}${(mate||t)=='elder'?[[-18,-16],[16,-18],[0,2],[-24,4],[24,4]].map(p=>circ(...p,5.5,'#fff','stroke="#17141c" stroke-width="2.4"')).join(''):''}</g>${stage==3?rect(-50,-50,100,100,'#5a3510','opacity=".3"'):''}${rect(-50,-50,100,100,'#120d1c','opacity=".16"')}<g class="lit">${rect(-50,-50,100,100,'url(#sun)')}</g>`+lead('M-50-50H50V50H-50Z',5)},
+ dead:(s,row=5)=>paneBg('#8d8a92',s)+lead('M-6 40L-4 6L-26-20M-4 6L20-26M10-12L30-14',7)+line('M-50-20L-10-34L20-6L50-30','#e8e6ee',1.6)+lead('M-50-50H50V50H-50Z',5),
+ empty:(s,row=2)=>paneBg(SKY[row],s)+rect(-50,-50,100,100,'#120d1c','opacity=".16"')+lead('M-50-50H50V50H-50Z',5)};
+const paneBg=(sk,s)=>tile(sk)+path(pts([[-50,-50],[0,-50],[-50,4]]),'#fff','opacity=".16"')+path(pts([[50,-50],[50,-6],[0,-50]]),'#fff','opacity=".07"')+path(pts([[-50,34],[-50,4],[0,24]]),'#000','opacity=".1"')+path('M-50 32C-20 20 20 24 50 34V50H-50Z',GS[s])+lead('M-50 32C-20 20 20 24 50 34M-50 4L0-50M50-6L0-50M-50 4L-22 26M50-6L28 28',2.6);
+
+/* ---------- concept 5 night pond ---------- */
+const petals=(n,r0,L,w,c,o='',rot=0)=>rep(n,i=>`<path transform="rotate(${n1(rot+i*360/n)}) translate(0 ${-r0-L/2})" d="${blade(L,w,.55,{n:14})}" fill="${c}" ${o}/>`);
+const NC={oak:'#8fe06a',birch:'#fff3b8',aspen:'#ffc247',linden:'#d6f56a',rowan:'#ff7a4d',willow:'#4ff0d2',fig:'#c58bff',yew:'#36c98a',alder:'#6db2ff',elder:'#ffe3f0',hawthorn:'#ff5c9d'};
+const NP={oak:c=>petals(6,4,36,16,c)+petals(6,2,24,10,'#fff','opacity=".35"',30),birch:c=>petals(5,3,39,9,c)+petals(5,2,24,5,'#fff','opacity=".6"',36),aspen:c=>rep(4,i=>g(`rotate(${45+i*90})`,circ(0,-22,17,c)+circ(0,-22,9,'#fff','opacity=".35"'))),
+ linden:c=>rep(3,i=>g(`rotate(${i*120}) translate(0 -21) scale(.52)`,path(LEAF.linden.d,c)+path(LEAF.linden.d,'#fff','opacity=".25" transform="scale(.55)"'))),rowan:c=>rep(8,i=>circ(29*cos(i*TAU/8),29*sin(i*TAU/8),10.5,c)+circ(29*cos(i*TAU/8)-3,29*sin(i*TAU/8)-3,3.4,'#fff','opacity=".6"'))+circ(0,0,12,c),
+ willow:c=>rep(12,i=>g(`rotate(${i*30})`,line('M0-6C10-16-8-28 3-42',c,4.2)+circ(3,-42,3.2,'#fff'))),fig:c=>rep(6,i=>g(`rotate(${i*60})`,line('M0-6C18-10 26-26 12-42',c,7))),yew:c=>petals(9,0,43,8,c)+petals(9,0,28,6,'#c8ffe0','opacity=".75"',20),
+ alder:c=>[42,29,16].map((r,i)=>path(pts(Array.from({length:6},(_,k)=>[r*cos(k*TAU/6),r*sin(k*TAU/6)])),i==1?'#1c4f8f':c)).join(''),
+ elder:c=>rep(34,i=>{const r=6.8*Math.sqrt(i+.5),a=i*2.4;return circ(r*cos(a),r*sin(a),3.6,i%4?c:'#ff9cc4')}),hawthorn:c=>path(pts(Array.from({length:20},(_,i)=>{const r=i%2?20:44;return[r*cos(i*TAU/20),r*sin(i*TAU/20)]})),c)+path(pts(Array.from({length:20},(_,i)=>{const r=i%2?10:24;return[r*cos(i*TAU/20),r*sin(i*TAU/20)]})),'#fff','opacity=".5"')};
+const water=s=>tile('#0b3450')+(s?line(polar(a=>47),'#59f0c8',s==2?3:1.4,`opacity="${s==2?.9:.5}"`):'')+(s==2?circ(0,0,46,'#1c7a72','opacity=".55"'):'')+rect(-50,-50,100,100,'none','stroke="#0a2a44" stroke-width="2"');
+const pond={id:'pond',name:'Night pond',bg:'#06213a',ink:'#dffcf2',frame:'#59f0c8',
+ idea:'Glowing plants float on dark water, seen from above. It keeps what you liked in Ember Tide: night blue, a mint shoreline and warm light. The board becomes a small map of lights.',
+ good:'Glow separates tree from ground at any size. A chain is lights waking across the water.',risk:'Reads as flowers more than trees. Dirt has to become water, shown by the mint ring.',
+ tree:(t,{stage=2,soil=1,mate}={})=>{const s=[.45,.75,1,1][stage],c=NC[t];return water(soil)+g(`scale(${s})`,`<ellipse rx="50" ry="50" fill="${c}" opacity=".13"/>`)+`<g class="hop"><g transform="scale(${s*.96})">${path('M0 0L34 30A45 45 0 1 1 42 17Z','#0f5a4c')}<g opacity="${stage==3?.55:1}">${NP[t](c)}</g>${mate?circ(0,0,25,'#0b3450')+g('scale(.56)',NP[mate](NC[mate])):circ(0,0,6,'#fffbe0')}</g></g><g class="lit">${rect(-50,-50,100,100,'url(#sun)')}</g>`},
+ dead:s=>water(s)+path('M0 0L34 30A45 45 0 1 1 42 17Z','#33434c')+line('M0 0L-30-18M0 0L-8 38M0 0L10-38M0 0L-34 14','#5b6d76',3),empty:water};
+
+/* ---------- concept 6 rune stones ---------- */
+const OG={birch:['r',1],rowan:['r',2],alder:['r',3],willow:['r',4],hawthorn:['l',1],oak:['l',2],elder:['x',5],aspen:['s',4],yew:['s',5],fig:['x',1],linden:['x',3]};
+const RC={oak:'#8fe06a',birch:'#ffe36b',aspen:'#ffb03a',linden:'#cdf06a',rowan:'#ff6f4a',willow:'#4fe0cc',fig:'#c58bff',yew:'#39d08d',alder:'#6db2ff',elder:'#ffc4dc',hawthorn:'#ff5c9d'};
+const TAG=t=>t=='yew'||t=='hawthorn'?'c':['linden','rowan','elder'].includes(t)?'f':'b';
+const ST={b:a=>sq(4.2,43)(a)*(1+.02*sin(3*a+1)),f:a=>40*(1+.1*cos(6*a)),c:null};
+const stone=k=>k=='c'?'M-10-44Q0-50 10-44L43 30Q46 43 34 44L-34 44Q-46 43-43 30Z':polar(ST[k]);
+const marks=(t,c,y0=-32,y1=34,w=6)=>{const[k,n]=OG[t],st=(y1-y0)/(n+1);let d='';for(let i=1;i<=n;i++){const y=y0+st*i;d+=k=='r'?`M0 ${n1(y)}H24`:k=='l'?`M0 ${n1(y)}H-24`:k=='x'?`M-20 ${n1(y+7)}L20 ${n1(y-7)}`:`M-12 ${n1(y)}H12`}return line(d,'#1b1d22',w+3.5,'opacity=".55"')+line(d,c,w)};
+const ES=['#b3935c','#77602f','#3d5a2c'];
+const runes={id:'runes',name:'Rune stones',bg:'#3b4a35',ink:'#f1f2df',frame:'#2c3827',
+ idea:'Ogham is an old Irish alphabet whose letters were given tree names in medieval books. Nine of our eleven trees have a letter: this is a forest you can spell. A hybrid is two letters on one stem.',
+ good:'Best fit with the idea of trees made of words. Stone outline shows the family: broadleaf, flowering or conifer.',risk:'Hardest to learn: birch, rowan and alder differ only by one, two or three cuts. Linden and Fig have no letter, so theirs are borrowed.',
+ tree:(t,{stage=2,soil=1,mate}={})=>{const s=[.55,.8,1,1][stage],d=stone(TAG(t));return tile(ES[soil])+rep(7,i=>circ(-46+92*rnd(i*2.1+soil),-46+92*rnd(i*5.3+soil),2.4,'#fff','opacity=".14"'))+`<g class="hop"><g transform="scale(${s})">${g('translate(2 5)',path(d,'#10160c','opacity=".45"'))}${path(d,'#6d747c')}<g transform="translate(0 -2.5) scale(.93)">${path(d,'#a3abb0')}${path(d,'url(#puff)')}</g>${line('M0-36V38','#1b1d22',7.5,'opacity=".55"')}${line('M0-36V38','#f4f3e6',4)}${mate?marks(t,RC[t],-38,3,5.5)+marks(mate,RC[mate],1,40,5.5):marks(t,RC[t])}${stage==3?circ(-30,28,11,'#5f8a3c')+circ(-20,36,8,'#6f9c45')+circ(29,-30,8,'#5f8a3c'):''}</g></g><g class="lit">${line('M0-36V38','#fffbd0',9)}${circ(0,0,46,'url(#sun)')}</g>`},
+ dead:s=>tile(ES[s])+path('M-40-34Q-38-42-28-42L2-42L-8-10L4 8L-8 42L-34 42Q-42 40-42 30Z','#71767a')+path('M14-42L32-42Q42-40 42-30L42 32Q40 42 30 42L4 42L16 10L4-10Z','#60656a'),
+ empty:s=>tile(ES[s])+rep(9,i=>circ(-44+88*rnd(i*2.1+s),-44+88*rnd(i*5.3+s),2.8,'#fff','opacity=".16"'))};
+
+/* ---------- concept 7 spirits ---------- */
+const SC={oak:'#6fb04a',birch:'#fff8e8',aspen:'#ffb52e',linden:'#b9dc58',rowan:'#f4673f',willow:'#49bfae',fig:'#9b62c4',yew:'#1f7a5c',alder:'#4b8be0',elder:'#ffd3e0',hawthorn:'#d93a72'};
+const O='stroke="#2b2230" stroke-width="3.6" stroke-linejoin="round"';
+const SH={ /* hat or hair */
+ oak:path('M-34-14C-36-40 36-40 34-14Q0-24-34-14Z','#a8683a',O)+line('M0-34V-46','#2b2230',6)+line('M-18-30L-12-20M0-32V-20M18-30L12-20','#6e3f1f',2.6),
+ birch:[-26,0,26].map(a=>g(`translate(0 -24) rotate(${a})`,path('M0 4C-9-4-8-16 0-24C8-16 9-4 0 4Z','#f2c62f',O))).join(''),
+ aspen:g('translate(0 -26)',line('M0 6V-6','#2b2230',4)+circ(0,-12,10,'#fff2b8',O)),
+ linden:[[-14,-32],[0,-38],[14,-32]].map(p=>circ(...p,8,'#fff6c9',O)).join('')+[[-14,-32],[0,-38],[14,-32]].map(p=>circ(...p,2.6,'#e0a020')).join(''),
+ rowan:[[-20,-28],[20,-28],[-10,-38],[10,-38],[0,-28]].map(p=>circ(...p,9,'#ffce3a',O)).join(''),
+ willow:path('M-42 20C-46-50 46-50 42 20L32 4L26 14L18-2L8 8L0-4L-8 8L-18-2L-26 14L-32 4Z','#a6e6d6',O),
+ fig:line('M-34 24C-10 34-40-8-10-18C12-26 0-40 22-42','#2b2230',11)+line('M-34 24C-10 34-40-8-10-18C12-26 0-40 22-42','#d9b04a',5),
+ yew:circ(-20,-14,5.5,'#ff5a4a',O)+circ(20,-14,5.5,'#ff5a4a',O)+circ(0,-32,5.5,'#ff5a4a',O),
+ alder:[-18,18].map(x=>`<ellipse cx="${x}" cy="-34" rx="9" ry="12" fill="#7a4f33" ${O}/>`+line(`M${x-7}-36H${x+7}M${x-7}-30H${x+7}`,'#2b2230',2)).join(''),
+ elder:path('M-44-12C-40-48 40-48 44-12Q33-22 22-12Q11-22 0-12Q-11-22-22-12Q-33-22-44-12Z','#fff',O)+[[-24,-26],[0,-34],[24,-26]].map(p=>circ(...p,3.4,'#ff8fb4')).join(''),
+ hawthorn:path('M-22-26L-26-46L-8-32L0-48L8-32L26-46L22-26Z','#ffe05a',O)};
+const SB={oak:polar(sq(3.4,37)),birch:polar(a=>sq(2.6,33)(a)*(1+.12*abs(sin(a)))),aspen:polar(a=>37),linden:'M0 42C-20 34-42 14-38-10C-34-32-10-34 0-20C10-34 34-32 38-10C42 14 20 34 0 42Z',rowan:polar(a=>36*(1+.04*sin(8*a))),willow:polar(sq(2.6,38)),fig:'M0-34C22-26 42 4 34 24C26 44-26 44-34 24C-42 4-22-26 0-34Z',yew:'M0-46L20-20L15-20L33 8L26 8L42 40L-42 40L-26 8L-33 8L-15-20L-20-20Z',alder:polar(sq(6,36)),elder:polar(a=>35),hawthorn:polar(a=>31+9*pow(abs(cos(4*a)),1.4),96)};
+const face=(t,st)=>{const e='#2b2230',y={yew:14,willow:16,oak:8,linden:4,fig:12}[t]??6;
+ const eyes=st==3?line(`M-19 ${y}Q-13 ${y+6}-7 ${y}M7 ${y}Q13 ${y+6} 19 ${y}`,e,3.6):circ(-13,y,4.6,e)+circ(13,y,4.6,e)+circ(-11.5,y-1.6,1.5,'#fff')+circ(14.5,y-1.6,1.5,'#fff');
+ const m={oak:`M-9 ${y+12}Q0 ${y+20} 9 ${y+12}`,hawthorn:`M-7 ${y+15}Q0 ${y+9} 7 ${y+15}`,fig:`M-10 ${y+12}Q4 ${y+20} 12 ${y+9}`,yew:`M-5 ${y+13}H5`,willow:`M-5 ${y+13}Q0 ${y+16} 5 ${y+13}`}[t]||`M-6 ${y+11}Q0 ${y+18} 6 ${y+11}`;
+ return eyes+line(m,e,3.4)+circ(-24,y+9,4.6,'#ff6a6a','opacity=".45"')+circ(24,y+9,4.6,'#ff6a6a','opacity=".45"')+(t=='hawthorn'?line(`M-20 ${y-10}L-7 ${y-5}M20 ${y-10}L7 ${y-5}`,e,3.4):'')+(t=='birch'?line('M-27-10H-17M20-4H28M-28 24H-20M16 28H25',e,3):'')+(st==3?path(`M-12 ${y+17}Q0 ${y+10} 12 ${y+17}Q8 ${y+34} 0 ${y+36}Q-8 ${y+34}-12 ${y+17}Z`,'#fff',O):'')};
+const FS=['#f3dfae','#c98d56','#6d4334'];
+const spirits={id:'spirits',name:'Forest spirits',bg:'#ffcf5c',ink:'#2b2230',frame:'#e9a93a',
+ idea:'Each tree is a small forest spirit whose head fills the cell. We read faces faster than anything else, and a face can show a state: awake, old, asleep.',
+ good:'Easiest to love and remember. A child wears one parent’s head and the other’s hat. A chain is a crowd that starts to sing.',risk:'Turns the mood to cute and casual. Many games use round faces, so ours must keep strong hats and outlines.',
+ tree:(t,{stage=2,soil=1,mate}={})=>{const s=[.55,.8,1,1][stage];return tile(FS[soil],10)+rect(-50,-50,100,100,'none','stroke="#2b2230" stroke-opacity=".18" stroke-width="2"')+`<ellipse cy="${n1(42*s)}" rx="${n1(34*s)}" ry="${n1(6*s)}" fill="#2b2230" opacity=".25"/><g class="hop"><g transform="translate(0 2) scale(${s})">${path(SB[t],SC[t],O)}<g clip-path="url(#rh)">${path(SB[t],'#000','opacity=".07"')}</g>${(mate||t)=='willow'?face(t,stage)+SH.willow:SH[mate||t]+face(t,stage)}</g></g><g class="lit">${rect(-47,-47,94,94,'none','stroke="#fff" stroke-width="7" rx="9"')}${g('translate(34 -30)',line('M-4 10V-8L8-12V6','#fff',4)+circ(-8,10,5,'#fff')+circ(4,6,5,'#fff'))}</g>`},
+ dead:s=>tile(FS[s],10)+path(polar(sq(3,33)),'#b9b4bd',O)+line('M-18 0L-8 10M-8 0L-18 10M8 0L18 10M18 0L8 10M-7 22H7','#2b2230',3.6),
+ empty:s=>tile(FS[s],10)+rect(-50,-50,100,100,'none','stroke="#2b2230" stroke-opacity=".18" stroke-width="2"')+`<ellipse cy="8" rx="17" ry="7" fill="#2b2230" opacity=".22"/>`};
+
+/* ---------- concept 8 painted tiles ---------- */
+const reach={oak:'q',birch:'q',aspen:'x',linden:'+',rowan:'+',willow:'q',fig:'+',yew:'+',alder:'+',elder:'x',hawthorn:'x'};
+const TC={b:'#1d4fb0',f:'#d9822b',c:'#1f7a4d'};
+const arms=(k,c,w)=>{const s=[0,90,180,270].map(a=>g(`rotate(${a})`,line('M0-10V-50',c,w)+line('M0-34C-8-34-12-40-9-45M0-34C8-34 12-40 9-45',c,w*.6))).join(''),x=[45,135,225,315].map(a=>g(`rotate(${a})`,line('M0-10V-71',c,w)+circ(0,-54,w*.9,c))).join('');return k=='+'?s:k=='x'?x:s+x};
+const CS=['#e6bd8b','#c4713f','#7a3d28'];
+const tiles={id:'tiles',name:'Painted tiles',bg:'#dfeaf5',ink:'#12295c',frame:'#b9cde4',
+ idea:'Glazed floor tiles, as in Portugal. A tree is a white tile. Its branches leave through the sides or corners it can reach and meet the next tile, so you see who touches whom. Bare clay is empty dirt.',
+ good:'The only concept that shows reach and chains as real lines on the board. Very clear tree against empty.',risk:'Few colors, so trees look alike from far away. Dirt under a planted tile shows only as a clay border.',
+ tree:(t,{stage=2,soil=1,mate}={})=>{const c=TC[TAG(t)],c2=TC[TAG(mate||t)],s=[.24,.34,.43,.43][stage],r=reach[mate||t];
+  return tile(CS[soil])+rect(-46,-46,92,92,stage==3?'#e9e0c6':'#fbf9f2','rx="3"')+`<g clip-path="url(#cell)">${arms(r,c2,4.4)}</g><g class="hop">${circ(0,0,[20,28,36,36][stage],stage==3?'#e9e0c6':'#fbf9f2')}${rep(4,i=>g(`rotate(${45*(r=='x'?0:1)+i*90}) translate(0 ${n1(-46*s)}) scale(${s})`,shape(t,c)+line(LEAF[t].v,'#fbf9f2',3.4)))}${rep(4,i=>g(`rotate(${45*(r=='x'?1:0)+i*90})`,circ(0,-46*s,46*s*.2,'#f2b632')))}${circ(0,0,46*s*.3,mate?c2:'#f2b632','stroke="#fbf9f2" stroke-width="2"')}</g>${stage==3?line('M-46 18L-22 10L-10 30L6 46','#8a7c5c',1.8):''}<g class="lit" clip-path="url(#cell)">${arms(r,'#ffc21a',9)}${circ(0,0,16,'#ffc21a')}</g>`},
+ dead:s=>tile(CS[s])+path(pts([[-46,-46],[10,-46],[-4,-8],[-30,2],[-46,30]]),'#d8d4c8')+path(pts([[18,-46],[46,-46],[46,10],[20,0],[6,-10]]),'#cbc7ba')+path(pts([[46,20],[46,46],[-20,46],[-6,14],[16,8]]),'#d8d4c8'),
+ empty:s=>tile(CS[s])+rect(-46,-46,92,92,'#fff','opacity=".13" rx="3"')};
+
+/* ---------- page ---------- */
+const ALL=[leaves,rings,quilt,glass,pond,runes,spirits,tiles];
+const HX=2,HY=3;
+const boardOf=c=>`<rect x="-20" y="-20" width="640" height="640" rx="${c.id=='pond'?26:12}" fill="${c.frame}"/>${c.id=='pond'?'<rect x="-14" y="-14" width="628" height="628" rx="20" fill="#0b3450"/>':''}`+MAP.map((r,y)=>[...r].map((k,x)=>{const s=+SOIL[y][x],st=+AGE[y][x],d=Math.hypot(x-HX,y-HY);
+ const inr=k=='.'?c.empty(s,y):k=='+'?c.dead(s,y):k=='X'?c.tree('oak',{soil:s,stage:2,mate:'willow',row:y}):c.tree(K[k],{soil:s,stage:st,row:y});
+ return `<g transform="translate(${50+x*100} ${50+y*100})" style="--d:${n1(d*.22)}s">${inr}</g>`}).join('')).join('');
+const one=(s,label)=>`<figure><svg viewBox="-50 -50 100 100" role="img" aria-label="${label}">${s}</svg>${label}</figure>`;
+const defs=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="rh"><rect x="0" y="-60" width="60" height="120"/></clipPath><clipPath id="cell"><rect x="-50" y="-50" width="100" height="100"/></clipPath>
+<radialGradient id="puff"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></radialGradient>
+<radialGradient id="sun"><stop offset="0" stop-color="#fffbe0" stop-opacity=".95"/><stop offset=".55" stop-color="#ffe45c" stop-opacity=".5"/><stop offset="1" stop-color="#ffe45c" stop-opacity="0"/></radialGradient>
+<pattern id="dot" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.8" fill="#fff"/></pattern><pattern id="str" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.6" height="8" fill="#fff"/></pattern><pattern id="chk" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 0h6v12h-6zM0 0h12v6H0z" fill="#fff" opacity=".6"/></pattern></defs></svg>`;
+document.body.insertAdjacentHTML('afterbegin',defs);
+const V='viewBox="-20 -20 640 640"';
+document.getElementById('bands').innerHTML=ALL.map(c=>`<section class="band" id="${c.id}" style="background:${c.bg};color:${c.ink}"><div class="in two">
+<div><svg class="board" ${V} role="img" aria-label="${c.name}, full board"><g id="b-${c.id}">${boardOf(c)}</g></svg><button class="play" data-b="${c.id}">Play chain</button></div>
+<div><h2>${c.name}</h2><p>${c.idea}</p>
+<h3>Eleven trees</h3><div class="cells">${TREES.map(t=>one(c.tree(t,{row:2}),NAME(t))).join('')}</div>
+<h3>Breeding</h3><div class="row">${one(c.tree('oak',{row:2}),'Oak')}<i>+</i>${one(c.tree('willow',{row:2}),'Willow')}<i>=</i>${one(c.tree('oak',{mate:'willow',row:2}),'Child')}</div>
+<h3>Life of a birch, then empty dirt from dry to rich</h3><div class="cells">${[0,2,3].map((s,i)=>one(c.tree('birch',{stage:s,row:2}),['Young','Grown','Old'][i])).join('')}${one(c.dead(1,2),'Dead')}${one(c.empty(0,2),'Dry')}${one(c.empty(2,2),'Rich')}</div>
+<dl><dt>Strong</dt><dd>${c.good}</dd><dt>Weak</dt><dd>${c.risk}</dd></dl></div></div></section>`).join('');
+document.getElementById('minis').innerHTML=ALL.map(c=>`<a href="#${c.id}"><svg ${V} aria-hidden="true"><use href="#b-${c.id}"/></svg><span>${c.name}</span></a>`).join('');
+document.querySelectorAll('.play').forEach(b=>b.addEventListener('click',()=>{const s=b.previousElementSibling;s.classList.remove('go');s.getBoundingClientRect();s.classList.add('go')}));
+const gb=document.getElementById('grey');gb.addEventListener('click',()=>{const on=document.body.classList.toggle('grey');gb.setAttribute('aria-pressed',on)});
+}</script></body></html>

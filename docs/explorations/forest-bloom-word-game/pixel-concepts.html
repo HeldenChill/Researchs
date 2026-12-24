@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Forest Bloom pixel themes</title>
+<meta name="claude:search" content="Eight pixel art themes for a grid game about chain reactions and breeding: farm yard, tide pool, fireworks, dusk apartment, bug drawer, one-bit microbes, Game Boy dungeon and potion shelf. Each uses its own limited palette and 16 by 16 sprites on the same 6 by 6 board, with an animated chain. A pixel art style comparison board.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Figtree:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#ffecd6;color:#181425;font:16px/1.5 Figtree,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Jersey 15","Courier New",monospace;font-weight:400;line-height:1;margin:0}
+h1{font-size:clamp(40px,5.4vw,64px)}h2{font-size:clamp(38px,4.4vw,56px)}
+h3{font-size:15px;font-weight:700;margin:20px 0 8px}
+p{margin:.5em 0;max-width:62ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(3vw,16px)}
+.in{max-width:1264px;margin:auto}
+.top{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;margin-bottom:24px}
+canvas{display:block;image-rendering:pixelated}
+.minis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 12px}
+.minis a{color:inherit;text-decoration:none;font-weight:700;display:block}
+.minis a:hover span{text-decoration:underline}
+.minis canvas{margin-bottom:6px}
+.grey .minis canvas{filter:grayscale(1)}
+@media(max-width:760px){.minis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(min-width:1240px){.two{grid-template-columns:608px minmax(0,1fr)}}
+@media(min-width:861px){.two>:first-child{position:sticky;top:20px}}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+button{font:700 16px Figtree,"Segoe UI",sans-serif;min-height:44px;padding:0 20px;border:3px solid currentColor;background:none;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #0099db;outline-offset:3px}
+button[aria-pressed=true]{background:#181425;color:#ffecd6}
+.play{margin-top:14px}
+.cells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 8px}
+figure{margin:0;font-size:14px;line-height:1.25;text-align:center;font-weight:700}
+figure em{display:block;font-style:normal;font-weight:400;font-size:13px}
+figure canvas{margin:0 auto 5px}
+.row{display:flex;gap:10px;align-items:start}.row figure{width:15.4%}
+.row i{font:700 26px "Jersey 15",monospace;align-self:center;margin-bottom:20px}
+@media(max-width:480px){.cells{grid-template-columns:repeat(4,minmax(0,1fr))}.row figure{width:22%}}
+.pal{display:flex;border:2px solid;margin:12px 0 0;max-width:420px}.pal b{flex:1;height:18px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:20px 0 0}
+dt{font-weight:700}dd{margin:0}
+small{font-size:14px}
+</style></head><body>
+
+<div class="band" id="all"><div class="in">
+<div class="top"><div><h1>Eight pixel worlds, eight pixel styles</h1>
+<p>Same rules, same 36 cells. Every piece is a 16 by 16 sprite, and every world uses one small, fixed set of colors. Small dots under a piece show how many seasons it has left.</p></div>
+<button id="grey" aria-pressed="false">Test in grey</button></div>
+<div class="minis" id="minis"></div></div></div>
+<div id="bands"></div>
+<div class="band"><div class="in"><small>Sketches for choosing a direction, not final art. Positions, ages, ground and point numbers are sample data. Palettes are public ones listed on Lospec, except the black and white pair. Similar games come from one web search per theme in December 2026, so more may exist.</small></div></div>
+
+<script>{
+const C=24,B=152,KEYS=[...'OBALRWFYDEH'];
+const JOB={O:'steady points',B:'boosts others',A:'wakes others',L:'makes a child',R:'clears the dead',W:'speeds others',F:'removes one',Y:'slow, big points',D:'feeds ground',E:'wakes on a loss',H:'pays when woken'};
+const PTS={O:10,B:2,A:3,L:4,R:20,W:2,F:30,Y:45,D:1,E:3,H:5};
+const MAP=['OO.RYY','OLB.YD','.LBA.D','W.XAF.','WE.FFH','.ER.+H'];
+const SOIL=['011222','001122','011112','210000','221001','222100'];
+const AGE= ['320213','312032','021302','203210','320213','021302'];
+const rnd=s=>{const x=Math.sin(s*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const S=t=>t.trim().split(/\s+/);
+
+/* Rows are 7 wide (mirrored) or 14 wide. Letters are colors. The engine adds outline, light from above and shade below. */
+const DATA=[
+{id:'farm',name:'Farm yard',style:'16-bit farm, Endesga 32 palette',bg:'#193c3e',ink:'#fff6dc',frame:'#3e2731',out:'#181425',flash:'#ffffff',
+ pal:'be4a2f d77643 ead4aa e4a672 b86f50 733e39 3e2731 a22633 e43b44 f77622 feae34 fee761 63c74d 3e8948 265c42 193c3e 124e89 0099db 2ce8f5 ffffff c0cbdc 8b9bb4 5a6988 3a4466 262b44 181425 ff0044 68386c b55088 f6757a e8b796 c28569',
+ idea:'Each cell is a small pen. Nobody needs a rule book: a rooster wakes others, rabbits breed, a fox takes a neighbor, a crow cleans up the dead, a pig feeds the ground.',
+ names:['Cow','Bee','Rooster','Rabbit','Crow','Sheepdog','Fox','Old horse','Pig','Owl','Sheep'],lab:['Dry dirt','Grass','Flowers'],
+ rows:[['Strong','The jobs explain themselves faster than in any other theme. Ground is real ground again.'],['Weak','Farm games are everywhere, so it is the hardest to make look new.'],['Similar','Project Space Farm is a pixel roguelike with neighbor bonuses, still in development.']],
+ L:{k:'181425 181425 181425',w:'c0cbdc ffffff ffffff',n:'733e39 b86f50 c28569',p:'b55088 f6757a e8b796',y:'f77622 feae34 fee761',r:'a22633 e43b44 f6757a',g:'265c42 3e8948 63c74d',o:'be4a2f f77622 feae34',h:'5a6988 8b9bb4 c0cbdc',d:'181425 3a4466 5a6988',c:'0099db 2ce8f5 ffffff',t:'b86f50 e4a672 ead4aa'},
+ P:{
+ O:['w','n',`.y..........y. yy..........yy .yaaaaabbbbby. .aaaaaabbbbbb. paaaaaabbbbbbp paakaaaabbkbbp .aakaaaaabka.. .aaaaaaaaaaaa. .aaaaaaaaaaaa. ..pppppppppp.. .pppkppppkppp. .pppppppppppp. ..ppppkkpppp.. ...pppppppp...`],
+ B:['y','d',`...k... ....k.. ..aaaaa .aaaaaa .aakaaa caakaaa ccaaaaa ccbbbbb .caaaaa ..bbbbb ..aaaaa ...bbbb ....aaa .....bb`],
+ A:['w','y',`....rr. ...rrrr ...rrrr ..aaaaa ..aaaaa .aakaaa .aakabb .aaaabb .aaaaar aaaaarr aaaaaar taaaaaa ttaaaaa ..aaaaa`],
+ L:['t','p',`..aa... ..ab... ..ab... ..ab... ..aa... .aaaaaa aaaaaaa aaakaaa aaakaaa abaaaab aaaaaak .aaaaaw ..aaaaw ...aaaa`],
+ R:['d','y',`....... ....aaa ...aaaa ..aaaaa ..awwaa ..awkaa ..aabbb .aaaabb .aaaaab haaaaaa hhaaaaa hh.aaaa ....aaa ....b..`],
+ W:['w','h',`.bb.... bbbb... bbbbbaa bbbbbaa bbbbbaa bbbkbaa .bbkbaa .bbbbaa .bbaaaa ..aaaak ..aaakk ...aaak ...aarr ....arr`],
+ F:['o','w',`a...... aa..... ada.... aaaaaaa aaaaaaa aaaaaaa aakkaaa aaakaaa baaaaaa bbbaaaa .bbbbaa ..bbbbk ...bbbk .....bb`],
+ Y:['n','d',`..a.... ..aa..b ..aaabb ..aaabb ..aaaab ..akaaw ..akaaw ..aaaaw ...aaaw ...aaaw ...tttt ..ttktt ..ttttt ...ttkk`],
+ D:['p','r',`aa..... aaa.... .aaaaaa aaaaaaa aaaaaaa aakaaaa aakaaaa aaaabbb aaabbbb aaabkbb aaabkbb .aaabbb ..aaaaa ...aaaa`],
+ E:['n','t',`a...... aa..aaa aaaaaaa aawwwaa awwwwwa awkkwwa awkkwwy awwwwwy aawwwaa aabbbbb aababab aabbbbb .aababa ..yy...`],
+ H:['d','w',`...bbbb .bbbbbb bbbbbbb bbbaaaa bbaaaaa aaaaaaa aawkaaa .awkaaa ..aaaaa .baaaaa bbbaaka bbbbaaa .bbbbbb ...bbbb`]},
+ X:['w','h',`.yy........yy. .yyy......yyy. bbbaaaaabbbbbb bbbaaaaabbbbbb bbbaaaaabbbbbb bb.akaaabbk.bb bb.akaaaabk.bb bb.aaaaaaaa.bb ....aaaaaa.... ..pppppppppp.. ..pppkppkppp.. ..pppppppppp.. ...ppprrpp.... ......rr......`],
+ dead:['w','h',`....aaa ...aaaa ..aaaaa ..akkaa ..akkak ..aaaak ...aaaa ....aka ....aka ....... .aa..aa aaaaaaa .aa..aa .......`],
+ ground(p,s,n){p(0,0,C,C,['#e4a672','#3e8948','#265c42'][s]);p(0,C-1,C,1,['#c28569','#265c42','#193c3e'][s]);p(C-1,0,1,C,['#c28569','#265c42','#193c3e'][s]);
+  for(let i=0;i<7;i++){const x=1+rnd(n+i)*20|0,y=1+rnd(n*3+i*7)*20|0;if(s==0)p(x,y,2,1,'#b86f50');else{p(x,y,1,2,s==1?'#63c74d':'#3e8948');p(x+1,y+1,1,1,s==1?'#63c74d':'#3e8948')}}
+  if(s==2)for(let i=0;i<4;i++){const x=[1,20,2,20][i],y=[2,4,18,19][i];p(x,y+1,3,1,i%2?'#f6757a':'#fee761');p(x+1,y,1,3,i%2?'#f6757a':'#fee761');p(x+1,y+1,1,1,'#ffffff')}}},
+
+{id:'tide',name:'Tide pool',style:'Bright handheld look, Sweetie 16 palette',bg:'#257179',ink:'#f4f4f4',frame:'#ef7d57',out:'#1a1c2c',flash:'#f4f4f4',
+ pal:'1a1c2c 5d275d b13e53 ef7d57 ffcd75 a7f070 38b764 257179 29366f 3b5dc9 41a6f6 73eff7 f4f4f4 94b0c2 566c86 333c57',
+ idea:'The rock pools again, now with 16 colors for the whole game. The water moves. Claws, shells and arms keep their shape even this small.',
+ names:['Oyster','Coral','Snap shrimp','Jellyfish','Crab','Clownfish','Octopus','Turtle','Seaweed','Anemone','Pufferfish'],lab:['Dry sand','Shallow','Deep pool'],
+ rows:[['Strong','Best mix of clear shapes and bright color. Moving water makes the board feel alive.'],['Weak','Sea animals are common in casual games.'],['Similar','Loopquarium (announced 2026) is an aquarium roguelite.']],
+ L:{k:'1a1c2c 1a1c2c 1a1c2c',w:'94b0c2 f4f4f4 f4f4f4',r:'5d275d b13e53 ef7d57',o:'b13e53 ef7d57 ffcd75',y:'ef7d57 ffcd75 f4f4f4',g:'257179 38b764 a7f070',l:'38b764 a7f070 f4f4f4',v:'29366f 5d275d b13e53',b:'29366f 3b5dc9 41a6f6',c:'3b5dc9 41a6f6 73eff7',h:'566c86 94b0c2 f4f4f4',q:'333c57 566c86 94b0c2'},
+ P:{
+ O:['h','q',`....... ...aaaa .aabaab aabaaab aabaaba abaaaba abaabaa aaaaaaa .rrrrrr rrrrrww .rrrrww .aaaaaa ..aaaaa .......`],
+ B:['o','w',`..b......b.... ..a...b..a..b. b.a...a..a..a. a.aa..a.aa..a. a..a..a.a...a. aa.aa.aaa..aa. .a..a.aa..aa.. .aaaaaaa.aa... ...aaaaaaa.... .....aaaa..... .....aaa...... .....aaa...... ....aaaaa..... ...aaaaaaa....`],
+ A:['y','r',`.........bb... ..k.....bbbb.. ...k...bbb.bb. ....aaabb.bbb. ..aaaaaaab.... .aaaoaakaa.... .aaoaaaaaa.... aaoaa......... aaaaa......... aoaaa.....bb.. .aaaoa...bbbb. .aaoaaoaaabb.. ..aaaoaaaoabb. ....aaaaa..bb.`],
+ L:['c','w',`...aaaa ..aaaaa .aaaaaa .abaaaa aabaaaa aaaakaa aaaakaa aaaaaaa a.aa.aa .a..b.a .a..b.a ..a.b.. .a...b. .a..b..`],
+ R:['r','w',`.aa.a.. aaa.aa. aaa..a. aaaaaa. .aaaa.. ..aa.b. ..a..k. ..aaaaa .aaaaaa aaaaaaa .aaaaaa a.aaaaa .a.a.a. a.a.a..`],
+ W:['o','w',`.............. ......aaa..... ....aaaaaa.... ..aaabbaaa..a. .aaaabbaaab.aa aakaabbaaabaaa aakaabbaaabaa. aaaaabbaaabaa. kaaaabbaaabaaa .aaaabbaaab.aa ..aaabbaaa..a. ....aaaaa..... .....aaa...... ..............`],
+ F:['b','c',`...aaaa ..aaaaa .aaaaaa .aaaaaa .aaaaaa .aawkaa .aawkaa ..aaaaa ...aaaa .aaaaaa aa.aaba a.aab.a a.a.a.a .aa.aa.`],
+ Y:['g','l',`.....bb .....bk .....bb bb.aaaa bbaaaaa .baabba ..abaab ..abaab ..aabba ..aaaaa bbaaaaa bb.aaaa ....aaa ......b`],
+ D:['g','l',`..a........... ..aa...aa..... ...a...ab..a.. ...ab..a...aa. ..aa..aa....a. ..a...a....ab. .aa...ab...a.. .b.....a...aa. .aa....aa...a. ..aa...ba..ab. ...a..aa...a.. ..aa..a...aa.. ..a...aa..a... .qqq.qqqqqqq..`],
+ E:['w','r',`.b...b. .a.b.a. .a.a.a. ..aa.aa b.a.aa. .a.aaaa .aaaaaa ..aaaaa ..aaaaa ..bbbbb ..aaaaa ..aaaaa .aaaaaa .aaaaaa`],
+ H:['y','w',`...a..a ..a.aaa a..aaaa .aaaaaa .aaaaaa aaabbaa .aabkaa .aabbaa aaaaaar .bbbbrr .bbbbbb a.bbbbb ..a.bbb .....a.`]},
+ X:['o','w',null],
+ dead:['w','w',`.............. .............. .............. ...........a.. .aaa.a.a..aa.. aaaaaa.a.aa... akaaaaaaaaa... aaaaaa.a.aa... .aaa.a.a..aa.. ...........a.. .............. .............. .............. ..............`],
+ ground(p,s,n,f){p(0,0,C,C,['#ffcd75','#41a6f6','#29366f'][s]);
+  if(!s)for(let i=0;i<8;i++)p(1+rnd(n+i)*21|0,1+rnd(n*3+i*7)*21|0,1+i%2,1,'#ef7d57');
+  else{const w=s==1?'#73eff7':'#3b5dc9';for(let i=0;i<4;i++){const x=(rnd(n+i)*16|0)+(f+i)%2*2,y=2+i*5+(rnd(n+i*5)*3|0);p(x,y,3,1,w);p(x+3,y+1,2,1,w)}}}},
+
+{id:'fireworks',name:'Fireworks',style:'Neon arcade, PICO-8 palette',bg:'#000000',ink:'#fff1e8',frame:'#7e2553',out:'#000000',flash:'#fff1e8',boom:1,still:1,
+ pal:'000000 1d2b53 7e2553 008751 ab5236 5f574f c2c3c7 fff1e8 ff004d ffa300 ffec27 00e436 29adff 83769c ff77a8 ffccaa',
+ idea:'A crate with one firework per box. In pixels I dropped the paper balls and gave each firework its own body: rocket, box, cone, pinwheel, bomb. Shapes now do the work.',
+ names:['Paper ball','Star box','Rocket','Twin crackers','Fountain','Pinwheel','Big bomb','Tall mortar','Smoke pot','Cracker string','Candy popper'],lab:['Old crate','Wood crate','Gold crate'],
+ rows:[['Strong','Strongest chain. Bursts of square sparks look right in pixels.'],['Weak','A firework burns once, while our pieces fire many times.'],['Similar','One fireworks workshop game is planned for 2027.']],
+ L:{k:'000000 000000 000000',w:'c2c3c7 fff1e8 fff1e8',r:'7e2553 ff004d ff77a8',y:'ffa300 ffec27 fff1e8',o:'ab5236 ffa300 ffec27',g:'008751 00e436 00e436',c:'83769c 29adff fff1e8',v:'7e2553 83769c c2c3c7',n:'5f574f ab5236 ffccaa',p:'ff004d ff77a8 ffccaa',d:'5f574f 5f574f 83769c',h:'5f574f 83769c c2c3c7'},
+ P:{
+ O:['p','w',`......y ......n ......n ...aaaa ..aaaaa .abbbbb .aaaaaa bbbbbbb aaaaaaa bbbbbbb .aaaaaa .abbbbb ..aaaaa ...aaaa`],
+ B:['c','y',`.r.r.r. .r.r.r. .r.r.r. .rrrrrr aaaaaaa aaaaaaa aaaaaab aaabbbb aaaabbb aaaabbb aaaabba aaaaaaa wwwwwww aaaaaaa`],
+ A:['r','w',`......a .....aa ....aaa ....aaa ...bbbb ...bbcc ...bbcc ...bbbb ...bbbb ..aabbb .aaabbb aaa.aaa a....yy ......o`],
+ L:['o','w',`......y ......n ....nn. ...n... ..n.... .aaaa.. .bbbb.. .aaaa.. .aaaa.. .bbbb.. .aaaa.. .aaaa.. .bbbb.. .aaaa..`],
+ R:['g','w',`...y..y .y..y.. ...y..w y....yy ..y.y.w .....yw .....aa .....bb ....aaa ....bbb ...aaaa ...bbbb ..aaaaa .aaaaaa`],
+ W:['c','y',`.....aa....... ....aaaa...... ....aaab...bb. .....aab.bbbb. ......abbbbbb. .aaa..rrbbb... aaaaabrrr..... .....rrrbaaaaa ...bbbrr..aaa. .bbbbbba...... .bbbb.baa..... .bb...baaa.... ......aaaa.... .......aa.....`],
+ F:['d','w',`.........yo... ........y.y... .......n...... ......n....... .....aaaa..... ...aaaaaaaa... ..aaabbaaaaa.. ..aabbaaaaaa.. ..aabaaaaaaa.. ..aaaaaaaaaa.. ..aaaaaaaaaa.. ...aaaaaaaa... ....aaaaaa.... ..............`],
+ Y:['v','y',`....www ...aaaa ...aaaa ...bbbb ...aaaa ...aaaa ...bbbb ...aaaa ...aaaa ...bbbb ...aaaa ..nnnnn .nnnnnn nnnnnnn`],
+ D:['n','y',`...gg.. ..gggg. ...ggg. ....ggg .....gg ..aaaaa .aaaaaa .bbbbbb aaaaaaa aaaaaaa aaaaaaa .aaaaaa .aaaaaa ..aaaaa`],
+ E:['r','y',`......y ......n .aaa..n aaaab.n .aaaabn ...aabn .aaa..n aaaab.n .aaaabn ...aabn .aaa..n aaaab.n .aaaabn ...aabn`],
+ H:['y','r',`....... aa..... aaa.... .aaa... ..abbbb ..bbbbb ..bbwbb ..bwbbb ..bbbbb ..abbbb .aaa... aaa.... aa..... .......`]},
+ X:['c','y',null],
+ dead:['h','d',`....a.. .....a. ....a.. .....a. ....... ..b..bb .bbb.bb ..bbbbb .bbbbbb bbbobbb ..bbbbb .bb.bbb .b..b.b .......`],
+ ground(p,s,n){const c=['#5f574f','#ab5236','#ffa300'][s],d=['#83769c','#ffccaa','#ffec27'][s];p(0,0,C,C,c);p(0,0,C,1,d);p(2,2,20,20,'#1d2b53');p(2,2,20,1,'#000000');for(let i=0;i<4;i++)p(3+rnd(n+i)*16|0,4+rnd(n*3+i*7)*16|0,2,1,c)}},
+
+{id:'apartment',name:'Dusk apartment',style:'Eight colors only, SLSO8 palette',bg:'#0d2b45',ink:'#ffecd6',frame:'#203c56',out:'#0d2b45',flash:'#ffecd6',window:1,
+ pal:'0d2b45 203c56 544e68 8d697a d08159 ffaa5e ffd4a3 ffecd6',
+ idea:'The building front, painted with just eight sunset colors. With so few colors the whole board becomes one picture: warm rooms in a cold evening.',
+ names:['Cook','Violinist','Party host','Couple','Cleaner','Coffee lover','Landlord','Old reader','Plumber','Ghost','Dog'],lab:['Cracked wall','Brick','Flower box'],
+ rows:[['Strong','Best mood of the eight. The palette alone makes it recognizable.'],['Weak','People differ by hat and hair only, because skin, clothes and walls share the same few colors.'],['Similar','Grandma Left Me A Building (2026) is a tenant management game, not a combo game.']],
+ L:{k:'0d2b45 0d2b45 0d2b45',d:'0d2b45 203c56 544e68',v:'203c56 544e68 8d697a',m:'544e68 8d697a d08159',o:'8d697a d08159 ffaa5e',y:'d08159 ffaa5e ffd4a3',s:'ffaa5e ffd4a3 ffecd6',w:'ffd4a3 ffecd6 ffecd6'},
+ room:{O:'#ffaa5e',B:'#8d697a',A:'#d08159',L:'#544e68',R:'#8d697a',W:'#ffaa5e',F:'#d08159',Y:'#544e68',D:'#8d697a',E:'#203c56',H:'#544e68',X:'#ffaa5e'},
+ P:{
+ O:['w','o',`...aaaa ..aaaaa ..aaaaa ...aaaa ...mmmm ...ssss ...skss ...ssss ...sssk ....sss ..aaaaa .aaabbb .aaaabb .aaaaaa`],
+ B:['v','o',`....kkkkk..... ...kkkkkkk.... ...kkssskk.... ..kkkskskk.... ..kksssskk.... ..kk.sssbb.... ..kkkssbbbb... ...aaabbbbwwww ..aaaaabbw.... .aaaaaawaaa... .aaaaawaaaa... .aaaaaaaaaa... .aaaaaaaaaa... .aaaaaaaaaa...`],
+ A:['m','w',`......b .....yy .....oo ....yyy ....ooo ...ssss ...skss ...ssss ...sskk ....sss ..aaaaa .aaaaba .aabaaa .aaaaaa`],
+ L:['o','y',`.....y..y..... ....yyyyyy.... .....yyyy..... ......yy...... ..kkkk..mmmm.. .kkkkkkmmmmmm. .kssskkmsssmm. .skskskskskss. .sssss.sssss.. ..sss...sss... .aaaaaadddddd. aaaaaaaddddddd aaaaaaaddddddd aaaaaaaddddddd`],
+ R:['y','d',`...oooo.....w. ..oooooo....w. ..oooooo....w. ..osssso....w. ..skssks....w. ..ssssss....w. ...skks.....w. ...ssss....sw. .aaaaaaaassss. aaaaaaaaaass.. aaaaaaaa..yyy. aaaaaaaa.yyyyy aaaaaaaa.y.y.y aaaaaaaa......`],
+ W:['m','w',`..k.kk.k...... ..kkkkkk..w... .kkkkkkkk..w.. ..ssssss..w... ..bbssbb...... ..bkskbk.bbbb. ..ssssss.bbbbb ...skks..bbbbb ...ssss..bbbb. .aaaaaaa.ss... aaaaaaaaass... aaaaaaaaa..... aaaaaaaa...... aaaaaaaa......`],
+ F:['d','y',`...aaaa ...aaaa ...aaaa ...bbbb .aaaaaa ...ssss ...skss ...ssss ..kkkks ...kkkk ....sss .aaaawb .aaaaaw .aaaaaa`],
+ Y:['m','y',`....sss ...ssss ...ssss ..wkwss ...ssss ..wwsss ..wwwww ..wwwkk ...wwww ....www .aaawww .bbbbbw .bwwwbw .bbbbbw`],
+ D:['v','y',`...aaaaa...... ..aaaaaaa..... ..aaaaaaaaa... ...ssssss..... ...skssks..w.w ...ssssss..www ...sskks....w. ....ssss....w. ..bbabbabb..w. .bbbabbabbb.s. bbbaaaaabbbss. bbbaaaaabbbs.. bb.aaaaa.b.... bb.aaaaa......`],
+ E:['w','v',`....aaa ..aaaaa .aaaaaa .aaaaaa .aakkaa .aakkaa .aaaaaa .aaaaak .aaaaak aaaaaaa aaaaaaa .aaaaaa .aaaaaa .a.aa.a`],
+ H:['o','m',`....... ...aaaa ..aaaaa .baaaaa bbaaaaa bbakaaa bbakaaa bbaasss .bssskk ..ssskk ..ssssk ...sskk ...ssyy ..aaaaa`]},
+ X:['w','y',`..aaaaaa..k... .aaaaaaaak..w. .aaaaaaaa..w.. ..kkakkakk..w. .kkkkkkkkk.... ..ssssss.aaaa. ..aassaa.aaaaa ..akskak.aaaaa ..ssssss.aaaa. ...skks..ss... .aaaoaaaass... aaaaoaaaa..... aaaaaaaa...... aaaaaaaa......`],
+ ground(p,s,n){p(0,0,C,C,['#203c56','#544e68','#8d697a'][s]);const m=['#0d2b45','#203c56','#544e68'][s];if(s)for(let y=0;y<4;y++){p(0,y*6+5,C,1,m);for(let x=0;x<3;x++)p((x*8+(y%2)*4)%C,y*6,1,5,m)}else{p(1,1,1,4,m);p(2,4,1,3,m);p(21,17,1,4,m);p(20,20,1,3,m)}},
+ frameBox(p,s,room){p(3,1,18,19,'#ffd4a3');p(4,2,16,17,room);p(2,19,20,2,s==2?'#d08159':'#8d697a');if(s==2)for(let i=0;i<6;i++){p(3+i*3,18,2,2,i%2?'#ffaa5e':'#ffecd6')}}},
+
+{id:'bugs',name:'Bug drawer',style:'Faded museum print, Vinik24 palette',bg:'#433455',ink:'#e6ead9',frame:'#000000',out:'#000000',flash:'#c5ccb8',
+ pal:'000000 6f6776 9a9a97 c5ccb8 8b5580 c38890 a593a5 666092 9a4f50 c28d75 7ca1c0 416aa3 8d6268 be955c 68aca9 387080 6e6962 93a167 6eaa78 557064 9d9f7f 7e9e99 5d6872 433455',
+ idea:'Insects on cards, printed in soft old colors. Bugs are symmetrical and seen from above, which is what small sprites do best.',
+ names:['Bee','Firefly','Cricket','Butterfly','Burying beetle','Dragonfly','Mantis','Stag beetle','Dung beetle','Moth','Ladybug'],lab:['Straw','Cork','Velvet'],
+ rows:[['Strong','Most natural fit for 16 by 16. New hybrids are cheap: swap wings and colors.'],['Weak','Soft colors look calm, not exciting. Some players dislike insects.'],['Similar','Beetle Uprising (2020) breeds beetles in real-time battles.']],
+ L:{k:'000000 000000 000000',d:'000000 433455 666092',y:'8d6268 be955c c5ccb8',n:'433455 8d6268 c28d75',r:'433455 9a4f50 c28d75',c:'387080 7ca1c0 c5ccb8',t:'387080 68aca9 7ca1c0',g:'557064 6eaa78 93a167',o:'9a4f50 c28d75 c38890',b:'433455 416aa3 7ca1c0',v:'433455 8b5580 c38890',w:'9a9a97 c5ccb8 c5ccb8',h:'6f6776 9a9a97 c5ccb8'},
+ P:{
+ O:['y','c',`...k... ....k.. .....kk .....kk bb..nnn bbbbnnn .bbbnnn ..bbaaa .bb.kkk .bb.aaa ....kkk ....aaa .....kk ......k`],
+ B:['d','y',`....k.. .....k. .....kk ....rrr ...rrrr k.kaaaa .kkaaaa ...aaaa k.kaaaa .kkaaaa ...aaaa ....bbb ...bbbb ....bbb`],
+ A:['n','o',`..k.... ...k... ....k.. .....aa .....aa .k..aaa b.k.aaa b..kaaa bb..aaa .b..aaa .bb.aaa ..bbaaa .b..aaa b....aa`],
+ L:['o','r',`.....k. aaa...k aaaaa.k awwaaak aaaaaak aaaaabk .aaaabk ..bbbbk .bbbbbk bbwwbbk bbbbb.k .bbb..k ..b.... .......`],
+ R:['d','o',`...b... ....k.. .....kk ....kkk ...aaaa k.aaaaa .kaaaaa ..bbbaa ..aabbb k.aaaaa .kaaaaa ..bbbbb ..aabaa ...aaaa`],
+ W:['t','c',`....rr. ....rrr .....aa bbbbbaa .bbbbaa .....aa .bbbbaa bbbbbaa .....aa ......a ......k ......a ......a ......k`],
+ F:['g','y',`.a..... aa..aaa a..baaa a...aaa aa...aa .aaa..a ...aaaa ......a .k..aaa ..k.aaa ...kaaa ..k.aaa .k...aa ......a`],
+ Y:['r','n',`..b.... .b..... .b.b... .bb.... ..bb... ...bbbb ..bbbbb k.aaaaa .kaaaaa ..aaaaa k.aaaaa .kaaaaa ...aaaa ....aaa`],
+ D:['b','n',`...bbbb ..bbbbb ..bbbbb ..bbbbb ...bbbb ..k.aaa ...kaaa k.aaaaa .kaaaaa ..aaaaa k.aaaaa .kaaaaa ...aaaa ....aaa`],
+ E:['v','y',`...k... ....k.. .....hh a....hh aaaaahh aaaaahh aabbahh .abkahh .aaaahh ..aaahh ...a.hh .....hh ......h .......`],
+ H:['r','w',`....k.. ...kkkk ...bkkk ..aaaak .aaaaak kakkaak .akkaak .aaaaak kaaaaak .aakkak ..akkak k.aaaak ...aaaa .......`]},
+ X:['y','c',`....rr. ....rrr .....kk bbbbbnn .bbbbnn .....nn .bbbbnn bbbbbaa ....kkk ....aaa ....kkk ....aaa .....kk ......k`],
+ dead:['h','h',`.............. .............. ......aaa..... ....aaaaa..... ...aaaaa...k.. ..aaaaa...k... ..aaa....k.... .........k.... ...kk......... ....k....kk... .....k...k.... .............. .............. ..............`],
+ ground(p,s,n,f,e){const c=['#be955c','#8d6268','#387080'][s],d=['#c5ccb8','#c28d75','#68aca9'][s];p(0,0,C,C,c);p(0,0,C,1,d);for(let i=0;i<6;i++)p(1+rnd(n+i)*21|0,1+rnd(n*3+i*7)*21|0,s==2?1:2,1,s==2?d:['#8d6268','#433455'][s]);if(!e){p(2,2,20,20,'#000000');p(2,2,20,19,'#c5ccb8');p(2,20,20,1,'#9a9a97')}}},
+
+{id:'microbes',name:'One-bit microbes',style:'Two colors only, like a Playdate',bg:'#1b1b1f',ink:'#f3f0e6',frame:'#f3f0e6',out:'#1b1b1f',flash:'#f3f0e6',spark:['#f3f0e6'],
+ pal:'1b1b1f f3f0e6',
+ idea:'Petri dishes in black and white, as seen through a microscope. The ground is shown by dots: none, some, or full. This is the boldest look here and the cheapest to draw.',
+ names:['Algae','Glow germ','Spore','Yeast','Mold','Swimmer','Phage','Water bear','Root germ','Amoeba','Spiral'],lab:['Empty dish','Some food','Rich food'],
+ rows:[['Strong','Furthest from the full color pixel look of Combolands. Passes the grey test by definition.'],['Weak','No color to carry combos, so motion, numbers and sound must do more. Hybrids need new shapes, not new colors.'],['Similar','Petrix is a petri dish action game. No placement game found.']],
+ L:{k:'1b1b1f 1b1b1f 1b1b1f',w:'f3f0e6 f3f0e6 f3f0e6'},
+ P:{
+ O:['w','w',`.....wwww..... ....wwwwww.... ....wwkkww.... ....wwwwww.... .wwwkwwwwkwww. wwwwwkkkkwwwww wwkkwwkkwwkkww wwwwwkkkkwwwww .wwwkwwwwkwww. ....wwwwww.... ....wwkkww.... ....wwwwww.... .....wwww..... ..............`],
+ B:['w','w',`......w w.....w .w..... ....www ...wwww ...wkww .w.wkww ww.wwww ...wwww ....www .w..... w.....w ......w .......`],
+ A:['w','w',`......w .w....w ..w.www ...wwww ..wwwww ..wwkkw wwwwkkw wwwwwww ..wwwww ..wwwww ...wwww ..w.www .w....w ......w`],
+ L:['w','w',`.........www.. ........wwkww. ........wwwww. ...wwww..www.. ..wwwwwwkk.... .wwwwwwwwk.... wwwkkwwwww.... wwkkkkwwww.... wwkkkkwwww.... wwwkkwwwww.... .wwwwwwwww.... ..wwwwwww..... ...wwwww...... ..............`],
+ R:['w','w',`w..w..w .w.w..w ..w.w.w w..w.ww .w..www ..wwwww wwwwwkk ..wwwkk .ww.www w..w.ww ..w.w.w .w..w.w w..w..w ...w...`],
+ W:['w','w',`........w.w.w. .......w.w.w.. ......wwwwww.w ..w..wwwwwwww. .w.wwwwwwkwwww ..wwwwwwkkkww. w.wwwwwwwkwwww .wwwkwwwwwwww. w.wkkkwwwwww.w .wwwkwwwwww.w. w.wwwwwww.w... .w.wwwww.w.... ..w.w.w.w..... .w.w.w........`],
+ F:['w','w',`......w .....ww ....www ...wwkw ...wkww ...wkww ...wwkw ....www .....ww .....kw .....ww ..w..ww .w.w.ww w...w.w`],
+ Y:['w','w',`.............. .............. ....wwwwww.... ..wwwwwwwwww.. .wwwkwwkwwwww. .wwwkwwkwwwwww wwwwkwwkwwwkww wwwwkwwkwwwwww wwwwkwwkwwwwwk .wwwwwwwwwwww. .www.www.www.. .ww..ww..ww... .w...w...w.... ..............`],
+ D:['w','w',`ww..... wwww... .wwww.. ..wwww. ...wwww ....www .....ww .....ww w....ww ww...ww .ww..ww ..w..ww .....ww ......w`],
+ E:['w','w',`..ww.......... .wwww....ww... .wwwww..wwww.. ..wwwwwwwwww.. ...wwwwwwwww.. ...wwkkkwwww.. ..wwkkwkkwwwww wwwwkwwkkwwwww wwwwkkkkwwwww. .wwwwkkkwww... ...wwwwwwwww.. ...wwww.wwwww. ....ww...wwww. ..........ww..`],
+ H:['w','w',`.............. .www........w. wwwww......www ww.ww......www ww.www....wwww ....ww....ww.. ....ww....ww.. ....ww....ww.. ....www..www.. .....wwwwww... ......wwww.... .............. .............. ..............`]},
+ X:['w','w',`..w..w..w..w.. ...wwwwwwww... .wwwwkkkkwwww. ..wwwkwwkwww.. .wwwwkkkkwwww. wwwwwwwwwwwwww wkkkwwwwwwkkkw wkwkwwwwwwkwkw wkkkwwwwwwkkkw wwwwwwwwwwwwww .wwwwkkkkwwww. ..wwwkwwkwww.. ...wwkkkkww... ..w..w..w..w..`],
+ dead:['w','w',`.............. ...w....w..... ....w......w.. ......ww...... ..ww.......w.. ...w..w....... .........ww... ..w.......w... .....ww....... ...w......w... .......w...... ....w......... .............. ..............`],
+ ground(p,s,n,f,e){p(0,0,C,C,'#1b1b1f');for(let y=0;y<23;y++)for(let x=0;x<C;x++){const d=(x-11.5)**2+(y-11)**2,w='#f3f0e6';if(d<=128&&d>=106)p(x,y,1,1,w);else if(d<106&&(e||d>72)&&s&&(s==2?(x+y)%2==0:x%3==0&&(y+(x/3|0)%2*2)%4==0))p(x,y,1,1,w)}}},
+
+{id:'dungeon',name:'Pocket dungeon',style:'Four greens, like a Game Boy',bg:'#081820',ink:'#e0f8d0',frame:'#346856',out:'#081820',flash:'#e0f8d0',spark:['#e0f8d0','#88c070'],
+ pal:'081820 346856 88c070 e0f8d0',
+ idea:'You run the dungeon and breed the monsters. A mimic eats its neighbor, a rat clears the bones, a ghost wakes when someone dies. Four shades of green, nothing else.',
+ names:['Slime','Wisp','Bat','Egg nest','Rat','Imp','Mimic','Dragon','Mushroom','Ghost','Golem'],lab:['Cracked floor','Tiles','Royal floor'],
+ rows:[['Strong','Players already know monster breeding from other games. Funny faces survive in four shades.'],['Weak','Dungeons are the most used theme in roguelikes. Four greens can tire the eye, so it may work better as an unlockable look.'],['Similar','The Monster Breeder mixes both parents. Ultra Dungeon uses the Game Boy look. Neither listing mentions placing pieces on a grid.']],
+ L:{k:'081820 081820 081820',d:'081820 346856 88c070',l:'346856 88c070 e0f8d0',w:'88c070 e0f8d0 e0f8d0'},
+ P:{
+ O:['l','w',`....... ....... ......a .....aa ....aaa ..aaaaa .aabaaa .abaaaa aaakkaa aaakkaa aaaaaaa aaaaaak aaaaaaa .aaaaaa`],
+ B:['w','l',`......a .....aa ...a.aa ...aaaa ..aaaaa .aaaaaa .aabaaa .abkkaa .abkkaa .abbbbb .aabbkk ..abbba ...aaaa .......`],
+ A:['d','w',`....... ....a.. a...aa. aa..aaa aaaaaaa aaabkaa aaabbaa aaaaaaa aa.aaab a..aaaa ....aaa ....... ....... .......`],
+ L:['w','d',`....aaa ...aaaa ..aaaaa ..aalaa .aaaaaa .aaaaaa .alaaaa .aaaaal lbaaaaa blbaaaa blbbblb blblbbl .blbbbl ..bbbbb`],
+ R:['l','w',`.aa.... abba... abba... abbaaaa .aaaaaa ..akkaa ..akkaa ..aaaaa k.aaaaa .kkaaaa k..aaak ...aaak ....abb .....bb`],
+ W:['d','w',`a...... aa..... .aa.... .aaaaaa aaaaaaa aabbaaa aabkaaa aaaaaaa abbbbbb aabkbkb .aaaaaa ..aaaaa ...a.a. .......`],
+ F:['d','w',`....... .aaaaaa aaaaaaa aalllll aaaaaaa bkbkbkb kkkkkkk kkbbkkk bkbkbkb aaaaaaa aaaalll aaaallk aaaaaaa .aaaaaa`],
+ Y:['d','w',`...b... ...bb.. ....bb. a..aaaa aa.aaaa aaaabka aaaabba .aaaaaa ..aaaaa ..aalll ...lkll ...lbkb ....lll .......`],
+ D:['d','w',`...aaaa ..aaaaa .aabbaa .aabbaa aaaaaab aaaaaaa abbaaaa aaaaaaa ...bbbb ...bkbb ...bkbb ...bbbb ....bbb .......`],
+ E:['w','l',`....aaa ..aaaaa .aaaaaa .aaaaaa .aakkaa .aakkaa .aaaaaa .aaaaak .aaaakk aaaaaaa aaaaaaa .aaaaaa .aa.aaa .a...a.`],
+ H:['l','w',`..aaaaa ..aaaaa ..akkaa ..aaaaa aaaakkk aaaaaaa aaa.aaa aa..aaa aa..aaa aaa.aaa .aa.aaa ....aa. ...aaa. .......`]},
+ X:['l','w',`d...... dd..... .dd..aa .dddaaa ..aaaaa ..aaaaa .aabbaa .aabkaa aaaaaaa aaaaaaa abbbbbb aabkbkb aaaaaaa .aaaaaa`],
+ dead:['w','l',`....aaa ...aaaa ..aaaaa ..akkaa ..akkak ..aaaak ...aaaa ....aka ....aka ....... .aa..aa aaaaaaa .aa..aa .......`],
+ ground(p,s,n){const a='#346856',b='#88c070',w='#e0f8d0';if(!s){p(0,0,C,C,b);p(0,C-1,C,1,a);p(C-1,0,1,C,a);p(3,3,1,3,a);p(4,5,2,1,a);p(18,17,1,4,a);p(16,17,2,1,a);p(20,6,2,1,a)}
+  else if(s==1){p(0,0,C,C,b);p(0,11,C,1,a);p(0,23,C,1,a);p(11,0,1,11,a);p(5,12,1,11,a);p(17,12,1,11,a);p(0,0,11,1,w);p(12,0,12,1,w)}
+  else{p(0,0,C,C,w);p(1,1,22,22,b);p(2,2,20,20,w);for(const[x,y]of[[2,2],[19,2],[2,19],[19,19]]){p(x+1,y,1,3,a);p(x,y+1,3,1,a)}}}},
+
+{id:'potions',name:'Potion shelf',style:'Jewel colors, Resurrect 64 palette',bg:'#45293f',ink:'#fdf1e0',frame:'#2e222f',out:'#2e222f',flash:'#ffffff',still:1,
+ pal:'2e222f 3e3546 625565 966c6c ab947a 694f62 7f708a 9babb2 c7dcd0 ffffff 6e2727 b33831 ea4f36 f57d4a ae2334 e83b3b fb6b1d f79617 f9c22b 9e4539 cd683d e6904e 676633 a2a947 d5e04b fbff86 165a4c 239063 1ebc73 91db69 0b5e65 0eaf9b 30e1b9 323353 484a77 4d65b4 4d9be6 8fd3ff 6b3e75 905ea9 eaaded a24b6f ed8099 831c5d c32454',
+ idea:'A witch’s cabinet with one bottle per cell. Breeding becomes mixing: pour two potions together and you see both colors in one flask. Nobody has to accept that bottles have babies.',
+ names:['Red brew','Sun bottle','Thunder flask','Love potion','Acid','Haste glass','Poison','Old wine','Plant food','Soul jar','Boom crystal'],lab:['Dusty shelf','Wood shelf','Gold shelf'],
+ rows:[['Strong','Hybrids explain themselves and cost little to draw. Color, shape and light do all the work.'],['Weak','Bottles have no faces, so less charm. Potions do not age or die by nature: they would go stale and crack.'],['Similar','Gridbound is a pixel puzzle about placing alchemy pieces on a grid, but a relaxed one. Alchemancer is a pixel potion card game.']],
+ L:{k:'2e222f 2e222f 2e222f',n:'9e4539 cd683d e6904e',c:'7f708a c7dcd0 ffffff',e:'323353 484a77 4d65b4',w:'c7dcd0 ffffff ffffff',r:'ae2334 e83b3b ed8099',y:'f79617 f9c22b fbff86',g:'239063 1ebc73 91db69',l:'a2a947 d5e04b fbff86',p:'a24b6f ed8099 eaaded',b:'4d65b4 4d9be6 8fd3ff',v:'6b3e75 905ea9 eaaded',t:'0b5e65 0eaf9b 30e1b9',m:'45293f 831c5d c32454',o:'ea4f36 fb6b1d f79617'},
+ P:{
+ O:['r','w',`.....nn .....nn .....ce .....ce ....cee ..cceee .ceeeee .caaaaa cabaaaa cabaaaa caaaaaa .caaaaa ..caaaa ...cccc`],
+ B:['y','w',`.....nn .....ce .....ce ......a .....aa aaaaaaa .aabaaa ..aaaaa ...aaaa ..aaaaa ..aaaaa .aaa.aa .aa.... .......`],
+ A:['b','y',`.....nnnn..... .....ceec..... .....ceec..... .....ceec..... .....ceec..... ....ceebec.... ....caabac.... ...caabbaac... ...cabbbbac... ..caaabbaaac.. ..caaabaaaac.. .caaaabaaaaac. .caaaaaaaaaac. ..cccccccccc..`],
+ L:['p','w',`.....nn .aaa.ce aaaaace abaaaaa abaaaaa aaaaaaa aaaaaaa .aaaaaa .aaaaaa ..aaaaa ...aaaa ....aaa .....aa ......a`],
+ R:['l','w',`....nnn ....nnn ....cee .ccccee .ceeeee .ceeeee .caaaaa .caabaa .caaaaa .caaaab .cabaaa .caaaaa .caaaaa .cccccc`],
+ W:['t','w',`..nnnnn ...cccc ...ceee ...caaa ...caaa ....caa .....ca .....ca ....cea ...ceea ...ceba ...caaa ...cccc ..nnnnn`],
+ F:['g','w',`.....nn .....cc ...bbbb ..bbbbb .bbbbbb .bbaabb .baaaab .bbaabb .bbbbbk ..bbbbb ...bkbk ...bkbk ...bbbb .......`],
+ Y:['m','w',`.....nn .....nn .....aa .....aa ....aaa ...aaaa ...aaaa ...bbbb ...byyy ...byyy ...bbbb ...aaaa ...aaaa ...aaaa`],
+ D:['g','w',`....g.. ..g.gg. ..gggg. ....ggg ......g ...cccc ..ceeee ..caaaa ..caaaa ..cbbbb ..cbgbb ..caaaa ..caaaa ...cccc`],
+ E:['v','w',`...nnnn ...nnnn ..ccccc .caaaaa .caabbb .cabbbb .cabkbb .cabkbb .cabbbb .cabbbb .cabbbb .caabab .caaaaa ..ccccc`],
+ H:['o','y',`......b ......n .....ce .....aa ....aaa ...aaaa ..aabaa .aabbaa aabbaaa .aabaaa ..aaaaa ...aaaa ....aaa .....aa`]},
+ X:['r','t',`.....nn .....nn .....ce .....ce ....cee ..cceee .ceeeee .caaaaa cawaaaa caaaaaa cbbbbbb .cbbbbb ..cbbbb ...cccc`],
+ dead:['c','v',`.............. .............. .............. .............. .............. .a............ .aa.......a... .aaa.....aa... ..aa....aaa... ..aaa..aaa..a. .aaaaaaaaa.aa. bbbbbbbbbbbbbb .bbbbbbbbbbbb. ...bbbbbb.....`],
+ ground(p,s,n){const w=['#625565','#7a3045','#4c3e24'][s],d=['#3e3546','#6e2727','#2e222f'][s],h=['#7f708a','#cd683d','#f9c22b'][s],m=['#694f62','#9e4539','#f79617'][s];p(0,0,C,C,w);for(let i=0;i<3;i++)p(i*8,0,1,19,d);p(0,0,C,2,d);if(!s){p(0,2,4,1,h);p(1,3,1,3,h);p(3,3,1,1,h);p(2,4,1,1,h)}if(s==2){p(2,4,1,1,h);p(20,7,1,1,h);p(6,3,1,1,h)}p(0,19,C,2,h);p(0,21,C,3,m);p(0,23,C,1,d)}}
+];
+
+/* ---------- engine ---------- */
+const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const cache={};
+function sprite(t,key,mode){
+ const id=t.id+key+mode;if(cache[id])return cache[id];
+ let[a,b,txt]=key=='X'?t.X:key=='+'?t.dead:t.P[key];if(!txt)txt=t.P.O[2];
+ const rows=S(txt).map(r=>r.length==7?r+[...r].reverse().join(''):r);
+ if(rows.length!=14||rows.some(r=>r.length!=14))console.log('BAD SPRITE',t.id,key,rows.length,rows.map(r=>r.length).join());
+ const at=(x,y)=>(rows[y]||'')[x]||'.',c=canvas(16,16),q=c.getContext('2d');
+ for(let y=-1;y<15;y++)for(let x=-1;x<15;x++){let ch=at(x,y),col;
+  if(ch=='.'){if([[0,1],[0,-1],[1,0],[-1,0]].some(([i,j])=>{const m=at(x+i,y+j);return m!='.'&&m!='k'}))col=t.out}
+  else if(mode=='flash')col=t.flash;
+  else{const l=ch=='a'?a:ch=='b'?b:ch;const R=(t.L[l]||(console.log('BAD LETTER',t.id,key,ch),t.L.k)).split(' ');
+   col='#'+R[mode=='old'?0:at(x,y-1)=='.'?2:at(x,y+1)=='.'||at(x+1,y)=='.'?0:1]}
+  if(col){q.fillStyle=col;q.fillRect(x+1,y+1,1,1)}}
+ return cache[id]=c}
+const painter=(q,ox,oy)=>(x,y,w,h,c)=>{q.fillStyle=c;q.fillRect(ox+x,oy+y,w,h)};
+function cell(q,ox,oy,t,key,o){ /* o: soil stage n f dy flash */
+ const p=painter(q,ox,oy),empty=key=='.';t.ground(p,o.soil,o.n,o.f||0,empty);
+ if(t.window){t.frameBox(p,o.soil,empty||key=='+'?'#0d2b45':t.room[key]);
+  if(empty){p(6,4,1,5,'#203c56');p(7,3,1,4,'#203c56');p(8,3,1,2,'#203c56')}
+  if(key=='+'){for(let i=0;i<16;i++){p(4+i,3+(i*.9|0),1,3,'#8d697a');p(19-i,3+(i*.9|0),1,3,'#d08159')}return}}
+ if(empty)return;
+ const s=sprite(t,key,o.flash?'flash':o.stage==3?'old':'day');q.save();
+ if(t.window){q.beginPath();q.rect(ox+4,oy+2,16,17);q.clip()}
+ q.drawImage(s,ox+4,oy+3+(o.dy||0));q.restore();
+ if(t.window&&o.soil==2)t.frameBox((x,y,w,h,c)=>{if(y>17)p(x,y,w,h,c)},2,'');
+ if(key!='+'){const n=4-o.stage;p(5,20,13,4,t.out);for(let i=0;i<4;i++)if(i<n)p(6+i*3,21,2,2,n==1?t.warn||t.flash:t.flash)}
+}
+const DIG={'+':'000010111010000',0:'111101101101111',1:'010110010010111',2:'111001111100111',3:'111001011001111',4:'101101111001001',5:'111100111001111'};
+const text=(q,x,y,s,c,o)=>[...s].forEach((h,i)=>{for(const[dx,dy,col]of[[1,0,o],[-1,0,o],[0,1,o],[0,-1,o],[0,0,c]])for(let k=0;k<15;k++)if(DIG[h][k]=='1'){q.fillStyle=col;q.fillRect(x+i*4+k%3+dx,y+(k/3|0)+dy,1,1)}});
+const CELLS=MAP.flatMap((r,y)=>[...r].map((k,x)=>({k,x,y,soil:+SOIL[y][x],stage:k=='X'?0:+AGE[y][x],n:x+y*6+1,d:Math.hypot(x-2,y-3)*.24})));
+const END=CELLS.reduce((m,c)=>Math.max(m,c.d),0)+1.1;
+function board(t,q,f,time){
+ q.fillStyle=t.frame;q.fillRect(0,0,B,B);
+ for(const c of CELLS){const u=time==null||c.k=='.'||c.k=='+'?-1:time-c.d;
+  const idle=t.still?0:(f+c.x+c.y)%2&&c.k!='+'?1:0;
+  cell(q,4+c.x*C,4+c.y*C,t,c.k,{...c,f,flash:u>=0&&u<.12,dy:u>=0&&u<.36?-Math.round(4*Math.sin(Math.PI*u/.36)):idle})}
+ if(time==null)return;
+ const cols=t.spark||t.pal.split(' ').map(h=>'#'+h).filter(h=>{const v=parseInt(h.slice(1),16);return Math.max(v>>16,(v>>8)&255,v&255)>235});
+ for(const c of CELLS){if(c.k=='.'||c.k=='+')continue;const u=time-c.d,X=16+c.x*C,Y=15+c.y*C;
+  if(u>=0&&u<.55){const n=t.boom?16:8,R=t.boom?26:17;for(let ring=0;ring<(t.boom?2:1);ring++)for(let i=0;i<n;i++){const a=i/n*Math.PI*2+ring*.2,r=5+(R-ring*9)*Math.sqrt(u/.55);q.fillStyle=cols[(i+ring+c.n)%cols.length];const z=u<.35?2:1;q.fillRect(X+r*Math.cos(a)|0,Y+r*Math.sin(a)|0,z,z)}}
+ }
+ for(const c of CELLS){if(c.k=='.'||c.k=='+')continue;const u=time-c.d;
+  if(u>=.1&&u<.95){const s=''+(c.k=='X'?12:PTS[c.k]);text(q,16+c.x*C-s.length*2,Math.max(3,8+c.y*C-Math.round(u*9)),s,t.flash,t.out)}}
+}
+
+/* ---------- page ---------- */
+const fig=(i,k,s,g,l,j='')=>`<figure><canvas width="24" height="24" data-t="${i}" data-k="${k}" data-s="${s}" data-g="${g}" role="img" aria-label="${l}"></canvas>${l}${j?`<em>${j}</em>`:''}</figure>`;
+document.getElementById('bands').innerHTML=DATA.map((t,i)=>`<section class="band" id="${t.id}" style="background:${t.bg};color:${t.ink}"><div class="in two">
+<div><canvas class="board" width="${B}" height="${B}" data-b="${i}" role="img" aria-label="${t.name}, full board"></canvas><button class="play" data-p="${i}">Play chain</button></div>
+<div><h2>${t.name}</h2><p>${t.idea}</p><p><strong>${t.style}</strong></p><div class="pal" aria-hidden="true">${t.pal.split(' ').map(h=>`<b style="background:#${h}"></b>`).join('')}</div>
+<h3>Eleven pieces and their jobs</h3><div class="cells">${KEYS.map((k,j)=>fig(i,k,1,1,t.names[j],JOB[k])).join('')}</div>
+<h3>Breeding</h3><div class="row">${fig(i,'O',1,1,t.names[0])}<i>+</i>${fig(i,'W',1,1,t.names[5])}<i>=</i>${fig(i,'X',0,1,'Child')}</div>
+<h3>Life, then ground from poor to rich</h3><div class="cells">${fig(i,'O',0,1,'New')}${fig(i,'O',3,1,'Last season')}${fig(i,'+',0,1,'Dead')}${[0,1,2].map(g=>fig(i,'.',0,g,t.lab[g])).join('')}</div>
+<dl>${t.rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div></div></section>`).join('');
+document.getElementById('minis').innerHTML=DATA.map((t,i)=>`<a href="#${t.id}"><canvas width="${B}" height="${B}" data-b="${i}" aria-hidden="true"></canvas><span>${t.name}</span></a>`).join('');
+document.querySelectorAll('canvas[data-t]').forEach((c,i)=>cell(c.getContext('2d'),0,0,DATA[c.dataset.t],c.dataset.k,{soil:+c.dataset.g,stage:+c.dataset.s,n:i%7+1}));
+const boards=[...document.querySelectorAll('canvas[data-b]')].map(c=>({q:c.getContext('2d'),t:DATA[c.dataset.b],big:c.classList.contains('board'),start:null}));
+const fit=()=>{const r=devicePixelRatio||1;document.querySelectorAll('canvas').forEach(c=>{const k=Math.max(1,Math.floor(c.parentElement.clientWidth*r/c.width+.01));c.style.width=c.width*k/r+'px'})};
+fit();addEventListener('resize',fit);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let tick=0;const draw=()=>{for(const b of boards){const time=b.start==null?null:(performance.now()-b.start)/1000;if(time>END)b.start=null;if(b.start!=null||tick%7==0)board(b.t,b.q,calm?0:(tick/7|0)%2,b.start==null?null:time)}tick++};
+draw();setInterval(draw,75);
+document.querySelectorAll('.play').forEach(b=>b.addEventListener('click',()=>{boards.find(x=>x.big&&x.t==DATA[b.dataset.p]).start=performance.now()}));
+const gb=document.getElementById('grey');gb.addEventListener('click',()=>{const on=document.body.classList.toggle('grey');gb.setAttribute('aria-pressed',on)});
+if(location.hash.startsWith('#frame-')){const s=+location.hash.slice(7)/1000;for(const b of boards)board(b.t,b.q,0,s);tick=1e9;boards.length=0}
+}</script></body></html>

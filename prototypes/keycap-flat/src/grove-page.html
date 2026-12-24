@@ -4,33 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Groves on painted dirt</title>
-<meta name="claude:search" content="Playable art study for Forest_Bloom, a tree-planting board game, drawn in three looks inspired by Dorfromantik, Terra Nil and Roots of Yggdrasil. Eleven natural trees grow as small groves on a painted 6 by 6 land with dry, good and rich dirt. Plant trees, join groves of the same tree, compare one tree with a full grove, and switch between summer, autumn, winter and dusk.">
+<meta name="claude:search" content="Playable art study for Forest_Bloom, a tree-planting board game, drawn in three looks inspired by Dorfromantik, Terra Nil and Roots of Yggdrasil, plus two simpler looks on the Yggdrasil island: small machines, and trees made of a few clean solids. Eleven natural trees grow as small groves on a painted 6 by 6 land with dry, good and rich dirt. Plant trees, join groves of the same tree, compare one tree with a full grove, and switch between summer, autumn, winter and dusk. Three switches compare the first board with a calmer one: joined dirt, hidden grid and big groves. Squint blurs the view.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;800&display=swap">
 <style>
 :root{color-scheme:light;--ink:#3d2a33;--chip:#ffffff8c;--hover:#ffffff80;--on:#fff;--onink:#3d2a33;--edge:transparent}
 body[data-style=terra]{--ink:#f2f5ee;--chip:#0f1826cc;--hover:#ffffff22;--on:#d9622b;--onink:#fff}
 body[data-style=ygg]{--ink:#2a1a22;--chip:#f6e3b8;--hover:#ffffff88;--on:#e8872f;--onink:#22120f;--edge:#22161f}
-body[data-style=ygg][data-time=dusk] :is(h1,.talk,#trees button[aria-pressed=false]){color:#fff3da}
+body[data-strict=true] h1{margin-right:0}
+body[data-style=ygg][data-time=dusk] :is(h1,#score,.talk,#trees button[aria-pressed=false]){color:#fff3da}
 body[data-style=ygg][data-time=dusk] #trees button[aria-pressed=false]:hover{background:#2a1a2299}
 *{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
+[hidden],body[data-machines=true] #amount{display:none!important}
 body{margin:0;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#f0c4bd;color:var(--ink);font:500 17px/1.3 "Alegreya Sans","Segoe UI",sans-serif;overflow:hidden}
 #stage{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-6px}
 #stage:active{cursor:grabbing}
+#stage.squint{filter:blur(13px)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 header,footer{position:relative;z-index:1;pointer-events:none}
 header>*,footer>*{pointer-events:auto}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:16px 24px 0}
 h1{font-size:28px;font-weight:800;line-height:1;margin:0 auto 0 0}
+#score{margin:0 auto 0 12px;width:178px;white-space:nowrap;font-weight:800;font-size:20px}#total{display:inline-block;min-width:2ch;font-size:34px;line-height:1;vertical-align:-3px;font-variant-numeric:tabular-nums}
+#pops{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:hidden;--light:#ffb03a;--deep:#a34410}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-.set{display:flex;background:var(--chip);border-radius:12px;padding:3px;box-shadow:0 0 0 2px var(--edge)}
+.set{display:flex;flex-wrap:wrap;gap:2px;background:var(--chip);border-radius:12px;padding:3px;box-shadow:0 0 0 2px var(--edge)}
 .set button{min-height:38px;padding:0 13px;border-radius:9px}
 .set button:hover{background:var(--hover)}
 .set button[aria-pressed=true]{background:var(--on);color:var(--onink);font-weight:800}
 .set button:disabled{opacity:.45;cursor:default}
 footer{grid-row:3;padding:0 24px 14px;display:grid;gap:6px}
 .talk{display:flex;justify-content:space-between;gap:16px;pointer-events:none}
-.talk p{margin:0}
+.talk{align-items:center}.talk p{margin:0}.talk p:first-child{flex:1}
+#year{pointer-events:auto;min-height:44px;padding:0 20px;border-radius:12px;background:var(--on);color:var(--onink);font-weight:800;box-shadow:0 0 0 2px var(--edge),0 4px 0 1px var(--edge)}
+#year:hover{filter:brightness(1.08)}#year:active{transform:translateY(3px);box-shadow:0 0 0 2px var(--edge),0 1px 0 1px var(--edge)}
+#life{position:fixed;left:24px;top:calc(50% - 10px);transform:translateY(-50%);z-index:1;pointer-events:none;background:var(--chip);border-radius:16px;box-shadow:0 0 0 2px var(--edge);padding:8px 6px;width:92px}
+#life figure{margin:0;text-align:center;font-size:15px;line-height:1.05}#life img{display:block;width:58px;height:58px;margin:0 auto -1px}#life figure+figure{margin-top:5px}
+body:not([data-life=true]) :is(#life,#year,#rules),body[data-strict=true] [data-fix=size],body:not([data-strict=true]) :is(#score,#pops){display:none}
+@media(max-width:900px),(max-height:740px){#life{display:none}}
 #trees{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;max-width:1080px;width:100%;margin:auto}
 #trees button{display:grid;justify-items:center;padding:2px 0 5px;border-radius:14px;line-height:1.1}
 #trees img{width:62px;height:62px}
@@ -38,26 +48,32 @@ footer{grid-row:3;padding:0 24px 14px;display:grid;gap:6px}
 #trees button[aria-pressed=true]{background:var(--chip);box-shadow:inset 0 0 0 3px var(--on);font-weight:800}
 #error{position:fixed;inset:40% 20px auto;text-align:center;font-weight:800}
 @media(max-width:900px){
- header{padding:12px 14px 0;gap:8px}h1{width:100%;font-size:24px}
+ header{padding:12px 14px 0;gap:8px}h1{width:100%;font-size:24px}body[data-strict=true] h1{width:auto}#score{width:auto;margin:0 0 0 auto}#total{font-size:28px;vertical-align:-2px}
  .set button{padding:0 10px;min-height:40px}
- footer{padding:0 0 10px}.talk{padding:0 14px}
+ footer{padding:0 0 10px}.talk{padding:0 14px;gap:10px}#year{padding:0 14px;white-space:nowrap}
  #trees{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78px;overflow-x:auto;padding:3px 14px}
 }
+@media(max-width:420px){.set button{padding:0 7px;font-size:15px;white-space:nowrap}}
 </style>
 </head>
 <body>
-<canvas id="stage" tabindex="0" role="application" aria-label="Land of 6 by 6 cells. Arrow keys move, Enter plants the chosen tree."></canvas>
+<canvas id="stage" tabindex="0" role="application" aria-label="Land of 6 by 6 cells. Arrow keys move, Enter places the chosen piece."></canvas>
 <header>
  <h1>Groves on painted dirt</h1>
- <div class="set" role="group" aria-label="Look"><button data-style-name="dorf" aria-pressed="true">Dorfromantik</button><button data-style-name="terra" aria-pressed="false">Terra Nil</button><button data-style-name="ygg" aria-pressed="false">Yggdrasil</button></div>
+ <p id="score">Score <b id="total">0</b></p>
+ <div class="set" role="group" aria-label="Look"><button data-style-name="dorf" aria-pressed="true">Dorfromantik</button><button data-style-name="terra" aria-pressed="false">Terra Nil</button><button data-style-name="ygg" aria-pressed="false">Yggdrasil</button><button data-style-name="mech" aria-pressed="false">Machines</button><button data-style-name="simple" aria-pressed="false">Simple trees</button></div>
+ <div class="set" id="rules"><button data-fix="rules" aria-pressed="true" title="Color shows the tag: green broadleaf, dark conifer, pink flowering. Size shows age. Tap a tree to see what it changes. Plant next to Aspen to score at once, or press Next year.">True to rules</button></div>
  <div class="set" role="group" aria-label="Season"><button data-season="summer" aria-pressed="true">Summer</button><button data-season="autumn" aria-pressed="false">Autumn</button><button data-season="winter" aria-pressed="false">Winter</button><button data-season="dusk" aria-pressed="false">Dusk</button></div>
- <div class="set" role="group" aria-label="Trees in each cell"><button data-dense="1" aria-pressed="true">Grove</button><button data-dense="0" aria-pressed="false">One tree</button></div>
- <div class="set"><button id="above" aria-pressed="false">From above</button><button id="undo" disabled>Undo</button></div>
+ <div class="set" id="amount" role="group" aria-label="Trees in each cell"><button data-dense="1" aria-pressed="true">Grove</button><button data-dense="0" aria-pressed="false">One tree</button></div>
+ <div class="set" role="group" aria-label="Board fixes"><button data-fix="dirt" aria-pressed="true" title="Equal dirt joins into one calm region.">Joined dirt</button><button data-fix="grid" aria-pressed="true" title="Free cells show a dot, not a box.">Hidden grid</button><button data-fix="size" aria-pressed="true" title="Joined pieces grow bigger, lone ones stay small.">Big groves</button></div>
+ <div class="set"><button id="squint" aria-pressed="false">Squint</button><button id="above" aria-pressed="false">From above</button><button id="undo" disabled>Undo</button></div>
 </header>
+<svg id="pops" aria-hidden="true"></svg>
 <p id="error" hidden>The 3D view could not start. Turn on hardware acceleration in this browser, then reload.</p>
+<div id="life" role="group" aria-label="Life of the chosen tree"></div>
 <footer>
- <div class="talk"><p id="say" aria-live="polite">Pick a tree, then tap a white frame to plant it. Drag to turn.</p><p><b id="left"></b> free cells</p></div>
- <div id="trees" role="group" aria-label="Tree to plant"></div>
+ <div class="talk"><p id="say" aria-live="polite">Pick a tree, then tap a free cell to plant it. Drag to turn.</p><p><b id="left"></b> free cells</p><button id="year">Next year</button></div>
+ <div id="trees" role="group" aria-label="Piece to place"></div>
 </footer>
 <!--APP-->
 </body>

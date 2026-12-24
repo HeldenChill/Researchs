@@ -1,8 +1,8 @@
 # Playbook: Phân Rã Một Game Bất Kỳ Thành Không Gian Logic Chuẩn Tắc
 
-> **Phiên bản:** v3.47, 2026-12-23 (gộp nhánh Lonely Coast với nhánh mỹ thuật Forest_Bloom. Hai nhánh cùng dùng số v3.46; giữ nguyên cả hai mục. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo).
-> **Bản trước:** v3.46, 2026-12-22 (mục 4, [tìm hướng mỹ thuật bằng game tham khảo và so nhiều phong cách trên cùng một bàn](#grove-2026-12-22). Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.46, 2026-12-23 (mục 4, [Lonely Coast: sinh thế giới 3D, ánh sáng và khoảng cách giữa "đúng" và "đẹp"](#lonely-coast-2026-12-23). Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo).
-> **Lịch sử:** v3.45, 2026-12-22 (mục 4, [Keypop và cách đọc chuỗi điểm](#keypop-2026-12-22). Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.44, 2026-12-21 (mục 4, dựng Genre Poker và làm cảm giác chơi kiểu Balatro, nghiên cứu cách game gốc tạo cảm giác trước khi đoán, rung damped, số pixel, giải thích tay bài ngay trên bàn, kiểm hoạt ảnh trong trình duyệt thật. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.43, 2026-12-21 (gộp nhánh Forest_Bloom dead paths với nhánh nghiên cứu sản phẩm game. Hai nhánh cùng dùng số v3.38 và v3.39; mục Forest_Bloom dead paths mang ngày 2026-12-20. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.42, 2026-12-21 (mục 4, thiết kế game học từ nội dung nghiên cứu: Genre Poker, chọn vòng lặp lõi cho chủ dự án chưa quen thể loại, kiểm thiết kế bằng dữ liệu thật, gọi tay bài như cược thay cho câu hỏi. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.41, 2026-12-21 (mục 4, chọn game tiêu biểu có luật viết sẵn, quét phủ cặp thể loại, chọn game hợp nhất cho cặp hiếm, đối chiếu nguồn ngoài, lấp video theo loại, lỗi tràn chữ trên lá bài và lỗi khi thêm dữ liệu hàng loạt. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.40, 2026-12-21 (mục 4, hoàn thiện trang thể loại của nghiên cứu sản phẩm game: 12 thể loại, game tiêu biểu và game lai đều có nghiên cứu, từ khóa thêm theo từng game, gom tab theo khái niệm cha, tìm và kiểm video hàng loạt. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.39, 2026-12-21 (mục 4, hướng mỹ thuật bàn phím cơ cho Forest_Bloom: bảng chọn phong cách 3D, shader cel kiểu Flat Kit tự viết, nắp phím là cây, lỗi chập mặt phẳng, kiểm hình bằng ảnh chụp không đầu. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.38, 2026-12-21 (mục 4, nghiên cứu sản phẩm game từ thể loại: trang nghiên cứu dạng bộ bài, cảm giác tham chiếu Balatro, bộ từ khóa lớn dần theo nguồn, video tham chiếu đã kiểm, kiểm thử trang tĩnh không đầu và các lỗi thao tác tệp. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.37, 2026-12-20 (mục 4, đánh giá một cơ chế theo hai mục tiêu, chi phí cơ hội, lợi ích đến muộn và giới hạn của bằng chứng trong Forest_Bloom. Giữ nguyên 13 bước và các cổng kiểm định). v3.36, 2026-12-20 (mục 4, năm lượt mô phỏng ngôn ngữ đất của Forest_Bloom: kiểm luật bằng ô đối xứng, hiệu ứng trần, mức nhiễu của quyết định, tách người nhận khỏi cách chia, rò rỉ tương lai trong bot, chi phí phức tạp của luật. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.35, 2026-12-19 (mục 4, đối chiếu tranh ý tưởng với cảnh chơi, lưới, hình thái cây lai và phản hồi thẩm mỹ của Forest_Bloom). v3.34, 2026-12-19 (mục 4, dựng công thức điểm D vào phòng thử và động cơ, chế độ tính điểm theo cấu hình, bot đuổi điểm, phản hồi chơi thử về sóng và hoạt ảnh, đọc kết quả mô phỏng cho Forest_Bloom. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.33, 2026-12-19 (mục 4, tính điểm cho chuỗi phản ứng phân nhánh: hệ số nhân cục bộ hay gom chung, sóng đồng thời, hai cây cùng đánh thức một cây, điểm chảy ngược, tham chiếu Balatro và Combolands cho Forest_Bloom. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.32, 2026-12-18 (mục 4, phạm vi kết luận khi tìm kiếm thất bại, kết nối qua trạng thái bền và kiểm tra lựa chọn từ đầu ván). v3.31, 2026-12-18 (mục 4, kiểm toán thước đo quyết định và câu hỏi người chơi có nhận ra lúc nào một lá đáng chơi cho Forest_Bloom; sửa vài kết luận của v3.30. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.30, 2026-12-18 (mục 4, nghiên cứu Strangler Fig theo cặp và phép đo quyết định bằng số ngẫu nhiên chung cho Forest_Bloom. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.29, 2026-12-18 (L22, P5–P7, mục 4). v3.28, 2026-12-18 (mục 4, sinh cây ứng viên từ bộ từ, so bộ cây có kiểm soát nhiễu, phân tích phụ thuộc, cô lập nhân quả và mục tiêu đa chiều cho Forest_Bloom. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.27, 2026-12-18 (mục 4, so tầm với Aspen và Elder bằng tìm kiếm bản dựng có chủ đích cho Forest_Bloom. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.26, 2026-12-17 (mục 4, luật tính điểm combo gom chung, thước đo điểm × độ hiếm, phòng thử combo sống cho Forest_Bloom. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.25, 2026-12-17 (mục 4, dựng bộ từ 23 từ có kiểm tra nghiêm, câu thế giới và người chơi thành dữ liệu, dọn và thiết kế lại trang giải thích, hình dạng tầm với và luật L13 cho Forest_Bloom. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.24, 2026-12-17 (mục 4, kinh tế nhiều lần đặt, năm bot, nút thối gỗ chết và tuổi thọ, phân tích hạt tốt nhất, ngữ pháp câu có kiểu cho bộ từ Forest_Bloom. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.23, 2026-12-17 (mục 4, dựng từ phản ứng, động cơ đợt, nhiều bot, rà soát ý tưởng thứ hai Forest_Bloom). v3.22, 2026-12-17 (mục 4, chi phí đặt cây, nguồn nhận, khám phá giống và kiểm thử giao diện Forest_Bloom. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.21, 2026-12-17 (mục 4, chuỗi phản ứng và đất trong Forest_Bloom, quyền thay đổi trạng thái, quan sát và thử nghiệm đối chứng. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.20, 2026-12-17 (thêm bài học sinh sản theo luật bàn cờ Forest_Bloom, FBG-14, vào mục 4: đọc genome để biết ai thật sự vào được bể gen, số cặp tăng theo bình phương nên cần giới hạn tốc độ, hỏi điều kiện cứng bảo vệ khỏi cái gì, kiểm thuật ngữ trước khi dùng, từ đặc biệt thành ép buộc có giá, chế độ đặt con lên bàn vượt giới hạn mỗi cây, dự đoán vỡ phép thử phải kiểm, đổi giá trị tại chỗ cần bản sao riêng, ít hạt thì ghi là hướng, trang giải thích mở bằng vấn đề. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.19, 2026-12-17 (thêm bài học trò chơi chữ Forest_Bloom vào mục 4: hỏi hướng trước khi ánh xạ ca này sang ca khác, bộ từ bắt đầu rỗng và được kiếm từ ý định cây, ván chơi tay trên giấy làm phép thử vàng cho bộ mô phỏng, đo đường cong tự nhiên trước khi đặt mục tiêu, tác tử phải nhìn xa hơn độ trễ của hậu quả, điểm dừng tự nhiên thay giới hạn nhân tạo, phát lại một hạt trước khi kể nguyên nhân, dòng giống khép kín, luật hạ tầng có thể lấn át cơ chế đang thử, thử nhiều chế độ sau công tắc cấu hình. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.18, 2026-12-16 (thêm bài học giai đoạn rút gọn Combolands, giấy và mã, vào mục 4: lượt chạy mẫu tìm lỗi cũ, viết lại hàng trước, rủi ro trên giấy hiện ra đúng chỗ, tên sự kiện là thể hiện, gộp sự kiện thì kiểm người nghe cũ, tầm cơ sở đội lốt trong needs, đối chiếu số đếm bằng ra/vào, đọc chặt quy tắc bỏ. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.17, 2026-12-16 (thêm bài học giai đoạn rút gọn Pass 3 Combolands vào mục 4: đọc định nghĩa từ cơ sở trước khi xếp nhóm, gộp thật khác đổi tên, chuyển nhóm khi nguồn đọc khác, tách nguồn đếm và nguồn giá trị, gộp không được chọn lại ngẫu nhiên, bằng chứng giữ hành vi bằng lượt chạy mẫu cố định, bản đồ dùng từ bằng regex chỉ xấp xỉ, kiểm nhánh trước khi chạy kế hoạch. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.16, 2026-12-16 (thêm bài học phiên trang giải thích Pass 3 Combolands vào mục 4: trang giải thích lấy dữ liệu từ mã, mỗi động từ một màu, giữ màu gốc khi làm nổi bật, màu loại từ không trùng màu động từ, Do là lõi hành động nhưng không phải trục cơ sở, kiểm hình động bằng ảnh chụp không đầu, hỏi lại khi yêu cầu định dạng mơ hồ. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.15, 2026-12-15 (thêm bài học Pass 3 Combolands lô 3 đến 5 vào mục 4: vòng lặp tag do bị động cấp, phép thử qua trước vì luật cũ đã đúng, đếm lại trước khi ghi số, vật không có ô cần cấu trúc riêng, kiểm ngẫu nhiên 5 hàng với nguồn; và khối bài học quy trình chạy kế hoạch theo lô có cổng: thứ tự dựng từ, sổ ruling, phép thử ngẫu nhiên, hàng giả cho phép thử, hoàn thiện bộ thông dịch khác từ mới, sửa bằng script, tệp bộ nhớ sạch. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.14, 2026-12-15 (thêm bài học Pass 3 Combolands, phủ cơ sở toàn game, vào mục 4: validator qua chưa phải chương trình chạy, phép thử mẫu phải thất bại trước, giá trị dự kiến tự đặt phải kiểm bằng vết chạy, giữ hình dạng sự kiện cũ, hàng giữ lại và hàng phụ thuộc, loại do game tạo, cách đọc nguồn khi không rõ, đề xuất theo lô kèm phương án thay thế, đường kết thúc dòng làm hỏng neo. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.13, 2026-12-15 (thêm bài học phiên rà soát bộ mô phỏng Combolands và thiết kế Pass 3 vào mục 4: rà mã trước khi chạy lại lượt quét chậm, giới hạn chỉ đếm lần chạy có điểm không phải giới hạn, chẩn đoán bằng một tuần phát lại, tiến độ theo đơn vị nhỏ, nhắc lại hai câu hỏi khi chủ dự án mất dấu, "tốt nhất" phải được định nghĩa trước, tìm cơ sở cho cả game rồi rút gọn, kiểm mã quyết định. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.12, 2026-12-15 (thêm bài học Pass 2 Combolands, bộ mô phỏng lát cắt chuỗi, vào mục 4: giải thích thước đo bằng ví dụ số, dự đoán làm thước đo đạt tự động, cận ghi trước không thể vi phạm, đọc mục quy tắc chung của nguồn, thử công thức với mọi số cho trước, tác tử tham lam không thấy dòng ngẫu nhiên thật, bộ từ chạy được thì lộ thêm hình dạng, chi phí chạy quét và tiến độ. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.11, 2026-12-15 (thêm bài học phiên giảng tích chập, thảo luận tuyến tính và bộ primitive Combolands vào mục 4. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.10, 2026-12-14 (thêm bài học ca Combolands, kiểm toán game có sẵn từ nguồn thứ cấp, vào mục 4: sổ khác biệt nguồn, giới hạn kích hoạt, thứ tự ngẫu nhiên trong lớp ưu tiên, sơn là hành động sửa dữ liệu luật, kiểm toán lớp biến sandbox thành game, bản xem HTML. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.9, 2026-12-10 (bổ sung bài học về bối cảnh cho người học mới, giá trị của khái niệm, nối ví dụ, phát theo yêu cầu và kiểm tra vận dụng vào mục 4). v3.8, 2026-12-10 (thêm bài học từ sổ học DSP vào mục 4). v3.7, 2026-12-10 (v3.6 + bài học ca không phải game đầu tiên, tri thức DSP, vào mục 4: hỏi mục đích, tri thức trước lớp người học sau, phép thử phủ chương, dẫn xuất và định lý, đọc PDF. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.6, 2026-11-28 (v3.5 + bài học phiên con mồi Sandworm, màn dài và bão theo pha vào mục 4: kế hoạch cho Gemini, thứ tự trong một tick, thân dạng chuỗi, dùng chung vật lý cho mọi thực thể. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.5, 2026-11-27 (v3.4 + mục 2D "chỉnh luật điều khiển trên bản chơi được" và bài học demo Driver Sandworm vào mục 4. Mục 2D cũng là **thực hành từ một ca**; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.4, 2026-11-26 (v3.3 + mục 2C "từ không gian logic sang việc phát triển" và bài học dựng rung 0, rung 1 Sandworm vào mục 4. Mục 2C là **thực hành từ một ca**, không phải nguyên tắc lý thuyết; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.3, 2026-11-26 (v3.2 + bài học ca Co-op Sandworm Survival vào mục 4; quy trình 13 bước **không đổi**, không thêm nguyên tắc, cổng hay thước đo; lõi hiện là `v0.3.1-draft`). v3.2, 2026-11-13 (v3.1 + bài học ca mẫu lát cắt Forest_Bloom vào mục 4; quy trình 13 bước **chưa đổi**, chờ duyệt [đề xuất v0.4](../plans/design/2026-11-12-logical-space-v0.4-prune-proposal.md)). v3.1, 2026-11-03 (v3.0 + bài học cuối phiên: mục 2B, mẹo Bước 0, bài học tích lũy). Khớp với lý thuyết lõi `2026-11-03-logical-space-v0.3-draft`. Nhánh Forest_Bloom dead paths: v3.39, 2026-12-20 (mục 4, đo giá trị từng nước trong chuỗi, kiểm đối chứng, cây chết sớm, thời điểm và bằng chứng sau đính chính trong Forest_Bloom. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.38, 2026-12-20 (mục 4, phân biệt nhánh kết thúc và nhánh vô ích, kiểm tra quan hệ nhân quả, đối chứng và chi phí thử nghiệm trong Forest_Bloom. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo).
+> **Phiên bản:** v3.52, 2026-12-24 (mục 4, [thẻ bài pixel trong một tay bài](#pixel-hand-2026-12-24). Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo).
+> **Bản trước:** v3.51, 2026-12-24 (mục 4, [thẻ bài, vòng đời và cây lai trên bàn pixel](#cards-life-2026-12-24). Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo).
+> **Lịch sử:** v3.50, 2026-12-24 (mục 4, [để người chơi nhìn ra điểm, không phải đọc](#seen-not-read-2026-12-24). Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.49, 2026-12-24 (mục 4, [sửa cả bàn trước, rồi để mỗi dấu hiệu nói đúng một luật](#one-meaning-2026-12-24). Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.48, 2026-12-24 (mục 4, [tìm chủ đề và phong cách khi người duyệt chưa thích hướng nào](#art-concepts-2026-12-24). Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.47, 2026-12-23 (gộp nhánh Lonely Coast với nhánh mỹ thuật Forest_Bloom. Hai nhánh cùng dùng số v3.46; giữ nguyên cả hai mục. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.46, 2026-12-22 (mục 4, [tìm hướng mỹ thuật bằng game tham khảo và so nhiều phong cách trên cùng một bàn](#grove-2026-12-22). Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.46, 2026-12-23 (mục 4, [Lonely Coast: sinh thế giới 3D, ánh sáng và khoảng cách giữa "đúng" và "đẹp"](#lonely-coast-2026-12-23). Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.45, 2026-12-22 (mục 4, [Keypop và cách đọc chuỗi điểm](#keypop-2026-12-22). Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.44, 2026-12-21 (mục 4, dựng Genre Poker và làm cảm giác chơi kiểu Balatro, nghiên cứu cách game gốc tạo cảm giác trước khi đoán, rung damped, số pixel, giải thích tay bài ngay trên bàn, kiểm hoạt ảnh trong trình duyệt thật. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.43, 2026-12-21 (gộp nhánh Forest_Bloom dead paths với nhánh nghiên cứu sản phẩm game. Hai nhánh cùng dùng số v3.38 và v3.39; mục Forest_Bloom dead paths mang ngày 2026-12-20. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.42, 2026-12-21 (mục 4, thiết kế game học từ nội dung nghiên cứu: Genre Poker, chọn vòng lặp lõi cho chủ dự án chưa quen thể loại, kiểm thiết kế bằng dữ liệu thật, gọi tay bài như cược thay cho câu hỏi. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.41, 2026-12-21 (mục 4, chọn game tiêu biểu có luật viết sẵn, quét phủ cặp thể loại, chọn game hợp nhất cho cặp hiếm, đối chiếu nguồn ngoài, lấp video theo loại, lỗi tràn chữ trên lá bài và lỗi khi thêm dữ liệu hàng loạt. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.40, 2026-12-21 (mục 4, hoàn thiện trang thể loại của nghiên cứu sản phẩm game: 12 thể loại, game tiêu biểu và game lai đều có nghiên cứu, từ khóa thêm theo từng game, gom tab theo khái niệm cha, tìm và kiểm video hàng loạt. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.39, 2026-12-21 (mục 4, hướng mỹ thuật bàn phím cơ cho Forest_Bloom: bảng chọn phong cách 3D, shader cel kiểu Flat Kit tự viết, nắp phím là cây, lỗi chập mặt phẳng, kiểm hình bằng ảnh chụp không đầu. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.38, 2026-12-21 (mục 4, nghiên cứu sản phẩm game từ thể loại: trang nghiên cứu dạng bộ bài, cảm giác tham chiếu Balatro, bộ từ khóa lớn dần theo nguồn, video tham chiếu đã kiểm, kiểm thử trang tĩnh không đầu và các lỗi thao tác tệp. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.37, 2026-12-20 (mục 4, đánh giá một cơ chế theo hai mục tiêu, chi phí cơ hội, lợi ích đến muộn và giới hạn của bằng chứng trong Forest_Bloom. Giữ nguyên 13 bước và các cổng kiểm định). v3.36, 2026-12-20 (mục 4, năm lượt mô phỏng ngôn ngữ đất của Forest_Bloom: kiểm luật bằng ô đối xứng, hiệu ứng trần, mức nhiễu của quyết định, tách người nhận khỏi cách chia, rò rỉ tương lai trong bot, chi phí phức tạp của luật. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.35, 2026-12-19 (mục 4, đối chiếu tranh ý tưởng với cảnh chơi, lưới, hình thái cây lai và phản hồi thẩm mỹ của Forest_Bloom). v3.34, 2026-12-19 (mục 4, dựng công thức điểm D vào phòng thử và động cơ, chế độ tính điểm theo cấu hình, bot đuổi điểm, phản hồi chơi thử về sóng và hoạt ảnh, đọc kết quả mô phỏng cho Forest_Bloom. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.33, 2026-12-19 (mục 4, tính điểm cho chuỗi phản ứng phân nhánh: hệ số nhân cục bộ hay gom chung, sóng đồng thời, hai cây cùng đánh thức một cây, điểm chảy ngược, tham chiếu Balatro và Combolands cho Forest_Bloom. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.32, 2026-12-18 (mục 4, phạm vi kết luận khi tìm kiếm thất bại, kết nối qua trạng thái bền và kiểm tra lựa chọn từ đầu ván). v3.31, 2026-12-18 (mục 4, kiểm toán thước đo quyết định và câu hỏi người chơi có nhận ra lúc nào một lá đáng chơi cho Forest_Bloom; sửa vài kết luận của v3.30. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.30, 2026-12-18 (mục 4, nghiên cứu Strangler Fig theo cặp và phép đo quyết định bằng số ngẫu nhiên chung cho Forest_Bloom. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.29, 2026-12-18 (L22, P5–P7, mục 4). v3.28, 2026-12-18 (mục 4, sinh cây ứng viên từ bộ từ, so bộ cây có kiểm soát nhiễu, phân tích phụ thuộc, cô lập nhân quả và mục tiêu đa chiều cho Forest_Bloom. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.27, 2026-12-18 (mục 4, so tầm với Aspen và Elder bằng tìm kiếm bản dựng có chủ đích cho Forest_Bloom. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.26, 2026-12-17 (mục 4, luật tính điểm combo gom chung, thước đo điểm × độ hiếm, phòng thử combo sống cho Forest_Bloom. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.25, 2026-12-17 (mục 4, dựng bộ từ 23 từ có kiểm tra nghiêm, câu thế giới và người chơi thành dữ liệu, dọn và thiết kế lại trang giải thích, hình dạng tầm với và luật L13 cho Forest_Bloom. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.24, 2026-12-17 (mục 4, kinh tế nhiều lần đặt, năm bot, nút thối gỗ chết và tuổi thọ, phân tích hạt tốt nhất, ngữ pháp câu có kiểu cho bộ từ Forest_Bloom. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.23, 2026-12-17 (mục 4, dựng từ phản ứng, động cơ đợt, nhiều bot, rà soát ý tưởng thứ hai Forest_Bloom). v3.22, 2026-12-17 (mục 4, chi phí đặt cây, nguồn nhận, khám phá giống và kiểm thử giao diện Forest_Bloom. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.21, 2026-12-17 (mục 4, chuỗi phản ứng và đất trong Forest_Bloom, quyền thay đổi trạng thái, quan sát và thử nghiệm đối chứng. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.20, 2026-12-17 (thêm bài học sinh sản theo luật bàn cờ Forest_Bloom, FBG-14, vào mục 4: đọc genome để biết ai thật sự vào được bể gen, số cặp tăng theo bình phương nên cần giới hạn tốc độ, hỏi điều kiện cứng bảo vệ khỏi cái gì, kiểm thuật ngữ trước khi dùng, từ đặc biệt thành ép buộc có giá, chế độ đặt con lên bàn vượt giới hạn mỗi cây, dự đoán vỡ phép thử phải kiểm, đổi giá trị tại chỗ cần bản sao riêng, ít hạt thì ghi là hướng, trang giải thích mở bằng vấn đề. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.19, 2026-12-17 (thêm bài học trò chơi chữ Forest_Bloom vào mục 4: hỏi hướng trước khi ánh xạ ca này sang ca khác, bộ từ bắt đầu rỗng và được kiếm từ ý định cây, ván chơi tay trên giấy làm phép thử vàng cho bộ mô phỏng, đo đường cong tự nhiên trước khi đặt mục tiêu, tác tử phải nhìn xa hơn độ trễ của hậu quả, điểm dừng tự nhiên thay giới hạn nhân tạo, phát lại một hạt trước khi kể nguyên nhân, dòng giống khép kín, luật hạ tầng có thể lấn át cơ chế đang thử, thử nhiều chế độ sau công tắc cấu hình. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.18, 2026-12-16 (thêm bài học giai đoạn rút gọn Combolands, giấy và mã, vào mục 4: lượt chạy mẫu tìm lỗi cũ, viết lại hàng trước, rủi ro trên giấy hiện ra đúng chỗ, tên sự kiện là thể hiện, gộp sự kiện thì kiểm người nghe cũ, tầm cơ sở đội lốt trong needs, đối chiếu số đếm bằng ra/vào, đọc chặt quy tắc bỏ. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.17, 2026-12-16 (thêm bài học giai đoạn rút gọn Pass 3 Combolands vào mục 4: đọc định nghĩa từ cơ sở trước khi xếp nhóm, gộp thật khác đổi tên, chuyển nhóm khi nguồn đọc khác, tách nguồn đếm và nguồn giá trị, gộp không được chọn lại ngẫu nhiên, bằng chứng giữ hành vi bằng lượt chạy mẫu cố định, bản đồ dùng từ bằng regex chỉ xấp xỉ, kiểm nhánh trước khi chạy kế hoạch. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.16, 2026-12-16 (thêm bài học phiên trang giải thích Pass 3 Combolands vào mục 4: trang giải thích lấy dữ liệu từ mã, mỗi động từ một màu, giữ màu gốc khi làm nổi bật, màu loại từ không trùng màu động từ, Do là lõi hành động nhưng không phải trục cơ sở, kiểm hình động bằng ảnh chụp không đầu, hỏi lại khi yêu cầu định dạng mơ hồ. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.15, 2026-12-15 (thêm bài học Pass 3 Combolands lô 3 đến 5 vào mục 4: vòng lặp tag do bị động cấp, phép thử qua trước vì luật cũ đã đúng, đếm lại trước khi ghi số, vật không có ô cần cấu trúc riêng, kiểm ngẫu nhiên 5 hàng với nguồn; và khối bài học quy trình chạy kế hoạch theo lô có cổng: thứ tự dựng từ, sổ ruling, phép thử ngẫu nhiên, hàng giả cho phép thử, hoàn thiện bộ thông dịch khác từ mới, sửa bằng script, tệp bộ nhớ sạch. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.14, 2026-12-15 (thêm bài học Pass 3 Combolands, phủ cơ sở toàn game, vào mục 4: validator qua chưa phải chương trình chạy, phép thử mẫu phải thất bại trước, giá trị dự kiến tự đặt phải kiểm bằng vết chạy, giữ hình dạng sự kiện cũ, hàng giữ lại và hàng phụ thuộc, loại do game tạo, cách đọc nguồn khi không rõ, đề xuất theo lô kèm phương án thay thế, đường kết thúc dòng làm hỏng neo. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.13, 2026-12-15 (thêm bài học phiên rà soát bộ mô phỏng Combolands và thiết kế Pass 3 vào mục 4: rà mã trước khi chạy lại lượt quét chậm, giới hạn chỉ đếm lần chạy có điểm không phải giới hạn, chẩn đoán bằng một tuần phát lại, tiến độ theo đơn vị nhỏ, nhắc lại hai câu hỏi khi chủ dự án mất dấu, "tốt nhất" phải được định nghĩa trước, tìm cơ sở cho cả game rồi rút gọn, kiểm mã quyết định. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.12, 2026-12-15 (thêm bài học Pass 2 Combolands, bộ mô phỏng lát cắt chuỗi, vào mục 4: giải thích thước đo bằng ví dụ số, dự đoán làm thước đo đạt tự động, cận ghi trước không thể vi phạm, đọc mục quy tắc chung của nguồn, thử công thức với mọi số cho trước, tác tử tham lam không thấy dòng ngẫu nhiên thật, bộ từ chạy được thì lộ thêm hình dạng, chi phí chạy quét và tiến độ. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.11, 2026-12-15 (thêm bài học phiên giảng tích chập, thảo luận tuyến tính và bộ primitive Combolands vào mục 4. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.10, 2026-12-14 (thêm bài học ca Combolands, kiểm toán game có sẵn từ nguồn thứ cấp, vào mục 4: sổ khác biệt nguồn, giới hạn kích hoạt, thứ tự ngẫu nhiên trong lớp ưu tiên, sơn là hành động sửa dữ liệu luật, kiểm toán lớp biến sandbox thành game, bản xem HTML. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.9, 2026-12-10 (bổ sung bài học về bối cảnh cho người học mới, giá trị của khái niệm, nối ví dụ, phát theo yêu cầu và kiểm tra vận dụng vào mục 4). v3.8, 2026-12-10 (thêm bài học từ sổ học DSP vào mục 4). v3.7, 2026-12-10 (v3.6 + bài học ca không phải game đầu tiên, tri thức DSP, vào mục 4: hỏi mục đích, tri thức trước lớp người học sau, phép thử phủ chương, dẫn xuất và định lý, đọc PDF. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.6, 2026-11-28 (v3.5 + bài học phiên con mồi Sandworm, màn dài và bão theo pha vào mục 4: kế hoạch cho Gemini, thứ tự trong một tick, thân dạng chuỗi, dùng chung vật lý cho mọi thực thể. Chỉ thêm bài học; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.5, 2026-11-27 (v3.4 + mục 2D "chỉnh luật điều khiển trên bản chơi được" và bài học demo Driver Sandworm vào mục 4. Mục 2D cũng là **thực hành từ một ca**; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.4, 2026-11-26 (v3.3 + mục 2C "từ không gian logic sang việc phát triển" và bài học dựng rung 0, rung 1 Sandworm vào mục 4. Mục 2C là **thực hành từ một ca**, không phải nguyên tắc lý thuyết; 13 bước, nguyên tắc, cổng và thước đo **không đổi**). v3.3, 2026-11-26 (v3.2 + bài học ca Co-op Sandworm Survival vào mục 4; quy trình 13 bước **không đổi**, không thêm nguyên tắc, cổng hay thước đo; lõi hiện là `v0.3.1-draft`). v3.2, 2026-11-13 (v3.1 + bài học ca mẫu lát cắt Forest_Bloom vào mục 4; quy trình 13 bước **chưa đổi**, chờ duyệt [đề xuất v0.4](../plans/design/2026-11-12-logical-space-v0.4-prune-proposal.md)). v3.1, 2026-11-03 (v3.0 + bài học cuối phiên: mục 2B, mẹo Bước 0, bài học tích lũy). Khớp với lý thuyết lõi `2026-11-03-logical-space-v0.3-draft`. Nhánh Forest_Bloom dead paths: v3.39, 2026-12-20 (mục 4, đo giá trị từng nước trong chuỗi, kiểm đối chứng, cây chết sớm, thời điểm và bằng chứng sau đính chính trong Forest_Bloom. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo). v3.38, 2026-12-20 (mục 4, phân biệt nhánh kết thúc và nhánh vô ích, kiểm tra quan hệ nhân quả, đối chứng và chi phí thử nghiệm trong Forest_Bloom. Giữ nguyên 13 bước, nguyên tắc, cổng và thước đo).
 > **AG-12:** Đã gỡ đóng băng ngày 2026-11-20. Lõi v0.3.2-draft, AG-18 / L22.
 > **Phạm vi:** Playbook cấp Base Theory (Universal Playbook áp dụng cho mọi game).
 > **Lý thuyết lõi:** [Logical-Space-Base-Theory.md](../../docs/theory/Logical-Space-Base-Theory.md) — định nghĩa, nguyên tắc L1–L22, thang basis (mục 4.1), danh mục I1–I7 và M1–M6, cổng P0–P7.
@@ -1605,6 +1605,343 @@ Ca đầu tiên đặt mục tiêu là một **cảm giác khi nhìn và đi b�
 - **Đo tốc độ khung hình khi không có việc khác chạy cùng lúc.** Ảnh chụp và phép thử có thể chạy song song, phép đo hiệu năng thì không.
 - **Ghi việc chưa quan sát là PENDING.** Xoay chuột và chuyến đi mười phút không được đánh dấu xong thay chủ dự án.
 - **"Để vậy, nghiên cứu sau" là quyết định dừng.** Giữ nguyên bản hiện tại, ghi lời chủ dự án đúng nguyên văn, tách phỏng đoán của trợ lý khỏi phản hồi thật, không chỉnh thêm.
+
+<a id="art-concepts-2026-12-24"></a>
+
+### Forest_Bloom — tìm chủ đề và phong cách khi người duyệt chưa thích hướng nào (v3.48, 2026-12-24)
+
+Tiếp ca so ba phong cách. Chủ dự án nói vẫn không thích hình ảnh hiện tại, cả kiểu vẽ lẫn hình khối, "từ cây đến nắp phím". Phiên này vẽ ba lượt, mỗi lượt tám ý tưởng: cây dạng phẳng, chủ đề bất kỳ, rồi pixel art. **Chưa có ý tưởng nào được chọn và chưa có lời chê hay khen cho từng ý tưởng.** Các bài học dưới đây rút từ cách làm, không chứng minh hướng nào đẹp. [Bộ nhớ phiên](../../memory/2026-12-24-forest-bloom-art-concepts-session.md).
+
+```mermaid
+flowchart LR
+  A[Lời chê chung] --> B[Tìm vì sao hình không hợp ô]
+  B --> C[Hỏi ràng buộc nào được bỏ]
+  C --> D[Lọc chủ đề theo luật chơi]
+  D --> E[Tìm game trùng ý]
+  E --> F[Vẽ trên cùng một bàn]
+  F --> G[Xem ảnh rồi mới viết nhận xét]
+  G --> H[Hỏi từng ý tưởng]
+  H -->|có một hướng gần đúng| I[Giữ chủ đề, thử vài phong cách]
+```
+
+**Trước khi vẽ**
+
+- **Hỏi ràng buộc nào được bỏ.** Lượt đầu tự hiểu quân cờ vẫn phải là cây. Ngay sau đó chủ dự án nói "không cần là cây, là gì cũng được". Một câu hỏi "chủ đề có phải giữ không?" có thể đã đỡ được một lượt tám bản vẽ. Khi cả một nhóm hình bị chê, hãy nghi ngờ chủ đề, không chỉ kiểu vẽ.
+- **Đổi lời chê thành luật kiểm được.** Cây đứng trên bàn nghiêng thì che ô bên cạnh và che đất. Nắp phím vừa ô nhưng không nói gì về sống, già hay sinh sản. Từ đó có hai luật: quân cờ lấp đầy ô khi nhìn thẳng hoặc nhìn từ trên, và chủ đề phải tự có những việc luật chơi làm. Đây là cách đọc của trợ lý, chủ dự án chưa xác nhận.
+- **Chấm chủ đề bằng bảng luật.** Mỗi chủ đề phải trả lời: chuỗi phản ứng là gì, con lai trông ra sao, già đi thế nào, chết để lại gì, đất là gì. Ô nào phải giải thích gượng thì ghi thành điểm yếu: máy móc không sinh con, chai thuốc không già, pháo chỉ nổ một lần. Chủ đề hợp luật giúp người chơi đoán đúng nhiệm vụ trước khi đọc chữ, ví dụ gà trống đánh thức, cáo bắt hàng xóm.
+- **Tìm game trùng ý trước khi vẽ.** Bài hoa, hộp đồ ăn và vũ trụ bị loại vì đã có vài game rất gần. Ghi rõ số lần tìm: một lần tìm cho mỗi chủ đề không đủ để nói "chưa ai làm".
+
+**So sánh để người khác chọn được**
+
+- **Chủ đề và phong cách là hai trục, mỗi lần chỉ đổi một.** Lượt hai và ba cho mỗi chủ đề một phong cách riêng. Cách đó cho thấy nhiều khả năng, nhưng khi bị chê thì không biết do chủ đề, bảng màu hay nét vẽ. Sau lượt mở rộng đầu tiên, giữ một chủ đề và thử ba hoặc bốn phong cách, hoặc ngược lại.
+- **Lấy phản hồi từng ý tưởng trước lượt kế tiếp.** Ba lượt cho ra 24 ý tưởng mà vẫn chưa biết ý nào gần đúng. Hỏi hai câu ngắn: "một hoặc hai cái nào gần nhất?" và "cái nào chắc chắn bỏ, vì sao?". Một câu trả lời "bỏ" cũng thu hẹp được hướng đi.
+- **Người duyệt nói "đủ rồi" là dừng, chưa phải duyệt.** Ghi đúng lời, không suy ra ý thích, không tự vẽ tiếp bản pha đã đề nghị.
+- **Mỗi ý tưởng cần đủ hai cỡ nhìn.** Một quân ở cỡ lớn, cả bàn 36 ô, và bàn thu nhỏ đặt cạnh các bàn khác. Cư dân trong cửa sổ trông rất rõ khi to, nhưng giống nhau khi nhỏ.
+
+**Vẽ xong rồi mới viết nhận xét**
+
+- **Ảnh chụp bác bỏ lời mình viết sẵn.** Trang lượt một ghi lá cây "đọc được cả khi xám". Bản xám cho thấy lá tối chìm vào đất giàu. Viết phần điểm mạnh, điểm yếu sau khi xem ảnh màu, ảnh xám, một khung giữa chuỗi và bề ngang điện thoại.
+- **Đóng băng một khung giữa chuỗi.** Cho trang nhận mốc thời gian qua địa chỉ, ví dụ `#frame-560`, rồi chụp. Nhờ vậy thấy được nháy trắng làm quân biến mất trên nền sáng, điều ảnh tĩnh không cho thấy. Cách sửa: giữ viền tối khi nháy.
+- **Nền trang không được trùng màu mẫu đất.** Hai mẫu đất biến mất vì trang dùng đúng màu đó.
+- **Phông chữ kiểu pixel cũng phải đọc thử.** Chữ F của phông đầu tiên trông như P, nên "Farm" thành "Parm".
+
+**Pixel art 16×16 viết bằng mã**
+
+- **Viết quân cờ bằng chữ, để máy lo viền và khối.** Mỗi quân có 14 hàng; hình đối xứng chỉ cần viết 7 cột. Mỗi chữ cái là một chất liệu có ba màu: tối, vừa, sáng. Mã tự thêm viền, sáng ở mép trên, tối ở mép dưới. Quân sắp hết đời chỉ dùng màu tối. Con lai đổi chất liệu hoặc ghép bộ phận.
+- **Kiểm dữ liệu ngay khi vẽ.** Báo lỗi khi sai số hàng, sai bề ngang hoặc dùng chữ chưa khai báo. So mọi mã màu với bảng màu gốc bằng một đoạn mã ngắn.
+- **Bóng dáng quyết định nhận ra con gì.** Cua trông như mèo vì hai càng nhỏ nằm đúng chỗ hai tai. Sửa bằng càng to có khe hở và mắt trên cuống. Chuột trông như hươu vì tai nhọn; tai tròn thì đúng. Đổi hình trước, đổi màu sau.
+- **Bỏ chủ đề cần chi tiết mảnh.** Đĩa nhạc, nến và đồng hồ đẹp ở dạng nét nhưng mất dấu hiệu riêng ở 16 điểm ảnh.
+- **Bảng màu giới hạn tạo tính riêng rẻ nhất, nhưng có giá.** Tám màu làm cả bàn thành một bức tranh và cũng làm người, áo và tường lẫn vào nhau. Hai màu thì mức đất phải chuyển sang mật độ chấm và con lai phải đổi hình.
+- **Phóng theo số nguyên.** Tính bội số từ bề ngang khung và mật độ màn hình, tắt làm mượt ảnh. Phóng lẻ làm điểm ảnh to nhỏ không đều.
+- **Tuổi thọ cần dấu đếm được.** Hàng chấm dưới quân cho biết còn mấy mùa. Màu tối chỉ báo mùa cuối.
+
+<a id="one-meaning-2026-12-24"></a>
+
+### Forest_Bloom — sửa cả bàn trước, rồi để mỗi dấu hiệu nói đúng một luật (v3.49, 2026-12-24)
+
+Nửa sau của cùng phiên. Chủ dự án xem lại 24 ý tưởng và nói tất cả đều được; cái khó chịu nằm ở "big picture", khi nhiều quân đứng cạnh nhau. Bản **Simple trees** trên đảo Yggdrasil được duyệt. Bản **True to rules** đã dựng, **chưa có phản hồi**. [Bộ nhớ phiên](../../memory/2026-12-24-forest-bloom-art-concepts-session.md), [bản dựng](../../docs/explorations/forest-bloom-word-game/grove-land.html).
+
+| Bản thử | Phản hồi | Điều rút ra |
+|---|---|---|
+| Đất nối liền, ẩn lưới, cụm cây lớn | "much better, right way" | Lỗi nằm ở phần chung của cả bàn, không ở phong cách |
+| Nắp phím sống | "still not good" | Người duyệt thích hình đơn giản, không phải bản thân nắp phím |
+| Máy móc trên đảo Yggdrasil | "still tree shape, but more simple" | Đúng độ đơn giản, sai chủ đề |
+| Cây đơn giản | Duyệt | Giữ thế giới đang được thích, chỉ thay quân cờ |
+| Cây nối nhau theo màu | Duyệt, rồi chính chủ dự án thấy sai với thiết kế | Đẹp nhưng hứa một luật không tồn tại |
+| Đúng luật | Chưa có | Hỏi đầu tiên ở phiên sau |
+
+Thứ tự nên làm ở ca sau. Bước soi luật đứng **trước** khi dựng; phiên này làm sau nên phải gỡ ra.
+
+```mermaid
+flowchart LR
+  A[Cả bàn trông không ổn] --> B[Nheo mắt nhìn cả bàn]
+  B --> C[Sửa đất và lưới]
+  C --> D[Một hình đơn giản mỗi ô]
+  D --> E[Liệt kê dấu hiệu và điều người chơi sẽ tin]
+  E --> F{Có luật nào nói vậy không}
+  F -->|có| G[Giữ và lấy dữ liệu từ luật]
+  F -->|không| H[Bỏ hoặc đổi dấu hiệu]
+  G --> I[Xem cả bàn sau nhiều lượt]
+  H --> I
+```
+
+**Chẩn đoán cả bàn**
+
+- **Mọi phong cách đều "chưa ổn" thì tìm thứ chúng dùng chung.** 24 ý tưởng khác nhau về nét vẽ nhưng chung một bàn mẫu: quân nào cũng nằm một mình trong ô, quân nào cũng nổi bật như nhau, đất đổi màu theo từng ô nhỏ, không có hình nào lớn hơn một ô. Vẽ thêm phong cách không chạm tới lỗi này.
+- **Nheo mắt là phép thử rẻ nhất.** Làm mờ cả bàn. Nếu chỉ còn một lớp đốm đều nhau thì mắt không có chỗ bám. Cho người duyệt một nút để tự thử.
+- **Mỗi cách sửa một công tắc, tắt hết phải về đúng bản cũ.** Người duyệt tự thấy cách nào có tác dụng, và người dựng biết chắc mình không làm hỏng bản cũ.
+- **Đất là nền.** Ba mức đất gần nhau về độ sáng, khác nhau về sắc, ranh giới tan vào nhau. Độ tương phản mạnh nhất để dành cho quân cờ.
+
+**Một hình đơn giản cho mỗi ô**
+
+- **Khi người duyệt nói "tôi thích kiểu X", tách X ra trước khi dựng.** "Keycap" gồm hình khối, chất liệu, chủ đề và cảm giác bấm. Thử lại cả gói thì bị từ chối; lấy riêng độ đơn giản đặt vào thế giới họ đã thích thì được duyệt.
+- **Luật hình khối đã dùng được:** mọi phần quay quanh một trục đứng, bóng dáng là bóng cây thật, nhìn thấy thân, một màu chính, một bộ phận chuyển động.
+- **Hình đơn giản rất dễ bị đọc thành thứ khác.** Vòm có chấm nhạt thành cây nấm. Hai cành trụ bằng nhau thành bù nhìn. Tán nhọn có chấm thành cây thông Noel. Chỉ ảnh chụp ở đúng cỡ chơi mới lộ ra. Cách sửa thường là đổi cấu trúc: cành so le, hai mảng màu thay cho chấm.
+- **Tuổi già cần đổi hình.** Màu phai mất tác dụng vào mùa thu và mùa đông vì mùa cũng đổi màu. Hai thông tin không dùng chung một kênh.
+
+**Mỗi dấu hiệu một nghĩa**
+
+- **Trước khi thêm dấu hiệu, viết ba cột: hình, điều người chơi sẽ tin, luật nào nói vậy.** Cột cuối trống thì dấu hiệu đang hứa sai. Bốn lời hứa sai đã lọt vào bản được khen đẹp:
+
+| Hình | Người chơi tin | Luật thật |
+|---|---|---|
+| Cây cùng màu chung một nền | Cùng màu đứng cạnh thì có thưởng | Không có |
+| Rễ gỗ nối cây cùng màu | Chỉ những cây này nối nhau | `roots` nối mọi cây chạm nhau |
+| Cây đứng cụm thì to hơn | Đứng cụm thì mạnh hơn | Không có |
+| Chạm một cây, cả vùng thức dậy | Cây nào cũng làm vậy | Chỉ Aspen |
+
+- **Nối liền là dấu hiệu mạnh nhất trên bàn, để dành cho luật quan trọng nhất về quan hệ.** Trang trí vẫn được phép khi nó không trông giống một quan hệ giữa hai quân: mây, viền đảo, sắc độ nhẹ trong cùng một họ màu.
+- **Dấu hiệu đúng với gần như mọi quân thì không nói gì.** Trên bàn đầy, hầu hết cây đều chạm nhau. Rễ chỉ hiện khi trỏ vào Aspen; tầm với chỉ hiện khi chạm vào cây.
+- **Đừng thêm luật để cứu hình đẹp.** Có thể làm "cùng loại đứng cạnh" thành luật thật, nhưng đó là quyết định thiết kế của chủ dự án, không phải hệ quả của một bản vẽ.
+- **Lấy luật từ mã mô phỏng, không chép tay.** Bản dựng đọc thẳng dữ liệu cây và hàm tầm với, rồi so với hàm chọn mục tiêu của bộ mô phỏng trên 60 bàn ngẫu nhiên. Chỗ cố ý khác thì ghi rõ một dòng (Yew hình chữ thập).
+- **Vẽ theo luật làm lộ dữ liệu lạ.** Tô màu theo nhãn cho thấy Hawthorn mang nhãn cây lá kim, còn Alder nhãn lá rộng lại có dáng cây lá kim. Đây là câu hỏi cho chủ dự án, không tự sửa.
+- **Nói rõ cái giá.** Bàn đúng luật yên hơn nhưng phần lớn là màu xanh (7 trên 11 cây lá rộng) và mất các cụm lớn. Vẻ đẹp chuyển sang lúc chạm vào cây.
+
+**Vòng đời và luật mẫu**
+
+- **Xem bàn sau 3, 10, 20 và 30 lượt, không chỉ bàn đầu.** Năm thứ nhất trông tốt; năm hai mươi thành bàn cờ hai màu xen kẽ.
+- **Kiểm hình học của luật đặt con.** Trên lưới vuông bốn hướng, con đặt cạnh cha không bao giờ chạm mẹ, vì hai ô kề nhau thuộc hai màu bàn cờ. Con mang màu của mẹ nên luôn đứng lẻ. Mô phỏng 300 ván của luật mẫu cho 16 trên 22 cây đứng một mình; đặt cạnh cây cho màu thì còn 1 hoặc 2.
+- **Thử luật bằng một đoạn mã nhỏ trước khi đưa vào trang.** Chép luật ra, chạy vài trăm ván trong dưới một giây, so nhiều phương án. Ý tưởng nghe hợp lý "màu hiếm được sinh trước" làm rừng chết trong khoảng nửa số ván.
+- **Luật mẫu cũng phải soi với luật thật.** Cả phần tối ưu trên giải một vấn đề game thật không có: luật hiện tại đưa con vào kho của người chơi, không mọc ra bàn. Đọc luật sinh sản trước thì đã không cần làm.
+
+**Kiểm hình bằng máy**
+
+- **So ảnh có dung sai.** Hai lần vẽ giống hệt nhau vẫn lệch một điểm ảnh, một nấc màu, do card đồ họa làm tròn. Đếm số điểm lệch quá 3 trên 255, đòi bằng 0.
+- **Đổi một phong cách thì so mọi phong cách cũ với bản trước.** Giữ bản dựng cũ làm mốc.
+- **"Hoàn tác phải trả lại đúng ảnh cũ" là phép kiểm rất lợi.** Nó bắt được ánh sáng còn chạy sau khi hoàn tác. Khi truy nguyên nhân thì lộ thêm một lỗi khác: khung nhìn đầu tiên tính trước khi phông chữ tải xong nên đảo nhỏ hơn.
+- **Kiểm tra đỏ có thể do đường đi của kiểm tra.** Nhiều lần ô được chọn đã có cây hoặc số đếm viết sai, còn trang thì đúng. Xem ảnh trước khi sửa mã.
+- **Chia bài kiểm thành các phần độc lập, chạy song song trên trình duyệt có card đồ họa.** Cho trang ghi kết quả vào thuộc tính dữ liệu, ví dụ các ô đang sáng, để kiểm bằng số thay vì đoán từ ảnh.
+
+**Làm việc với chủ dự án**
+
+- **Nêu một ý kiến, kèm điểm yếu của chính bản mình.** Ba quyết định trong phiên được chốt bằng một câu ngắn vì mỗi lần đều có đề xuất rõ và điểm yếu đã ghi sẵn. Điểm yếu nêu ra hôm nay thường là việc của lượt sau.
+- **Câu ngắn, khó hiểu: nói cách mình hiểu rồi đi kiểm.** "Like together is a feature" được đọc là "đứng cạnh nhau là một luật". Đối chiếu tài liệu luật trước khi trả lời thì câu trả lời có căn cứ, và lỗi của mình cũng lộ ra.
+- **"Đẹp hơn" là duyệt cảm giác, chưa duyệt ý nghĩa.** Hai câu hỏi khác nhau: "nhìn có thích không?" và "nhìn hình, anh nghĩ luật là gì?". Hỏi cả hai.
+
+<a id="seen-not-read-2026-12-24"></a>
+
+### Forest_Bloom — để người chơi nhìn ra điểm, không phải đọc (v3.50, 2026-12-24)
+
+Phần cuối của cùng ngày. Bản **đúng luật** của mục trước được chơi thử, và chủ dự án không hiểu gì. Phiên này chuyển sang bàn pixel kiểu Into the Breach, rồi dựng tám cách trình diễn điểm không dùng chữ. **Chưa chọn cách nào.** Các bài học dưới đây dựa trên lời của một người duyệt, chưa phải bằng chứng cho cổng P7. [Bộ nhớ phiên](../../memory/2026-12-24-forest-bloom-art-concepts-session.md), [bản dựng](../../docs/explorations/forest-bloom-word-game/breach-trees.html).
+
+| Bản thử | Phản hồi | Điều rút ra |
+|---|---|---|
+| Đúng luật, có tính điểm thật | "Our word working correctly, but user cannot understand" | Đúng luật chưa có nghĩa là đọc được |
+| Bàn pixel, trỏ vào ô nào thì thấy điều sẽ xảy ra | "ohh, it good" | Cho thấy hệ quả ngay trên ô, trước khi bấm |
+| Điểm đếm dần theo từng loại cây | "not good, get feeling from keyboard" | Trình tự đúng nhưng chậm và phẳng |
+| Cảm giác bàn phím, kèm danh sách chữ bên trái | "text left side clear it, but i do not like we need to using text" | Chữ đang gánh việc của hình |
+| Tám cách trình diễn trong một danh sách chọn | Chưa chọn | Hỏi đầu tiên ở phiên sau |
+| Sửa lỗi hình của Rising tiles | "ok, good" | Duyệt phần sửa, chưa phải chọn |
+
+```mermaid
+flowchart LR
+  A[Không hiểu điểm từ đâu ra] --> B[Che hết chữ rồi xem lại]
+  B --> C[Tìm bước bị thiếu trong hình]
+  C --> D[Viết chuỗi việc từ vật đếm được]
+  D --> E[Một đồng hồ chung]
+  E --> F[Nhiều cách vẽ, cùng một nước đi]
+  F --> G[Người duyệt đổi qua lại nhiều lần]
+  G --> H[Giữ hai hoặc ba cách]
+```
+
+**Tìm vì sao không đọc được**
+
+- **Che chữ là phép thử đầu tiên.** Tắt bảng bên, nhãn và câu giải thích rồi xem lại. Phần nào không còn hiểu được là phần hình chưa nói. Lời giải thích đúng làm người dựng tưởng rằng hình đã rõ.
+- **Đo một nước đi thật thay vì đoán.** Nước Birch được 1.353 điểm hiện 12 con số trong 2,5 giây. Hệ số nhân 2,5 tạo ra 812 điểm nhưng chỉ hiện 0,3 giây và không chỉ vào nguyên nhân nào. Không có tổng đang chạy. Bốn thứ cần đo: bao nhiêu số hiện cùng lúc, khoản lớn nhất hiện bao lâu, hệ số có chỉ vào nguyên nhân không, có tổng đang chạy không.
+- **Kể từ vật đếm được, không kể từ kết quả.** Mọi cây ghi điểm đều làm cùng một việc: đếm một thứ trên bàn, mỗi thứ được số điểm cố định. Bản cũ bắt đầu ở "Oak được 40" nên bỏ mất bước giải thích quan trọng nhất. Chuỗi đủ: đếm, đất và Birch làm lớn lên, giao cho cây đã đánh thức mình, nhân, trả.
+- **Mỗi khoản đến từ một chỗ nhìn thấy được.** Hàng xóm được đếm thì nảy lên và gửi một mảnh. Birch nhân điểm thì sáng lên đúng lúc điểm tăng. Con số tự lớn mà không có vật gì cử động thì người xem coi là phép thuật.
+- **Các số hiện ra phải cộng đúng bằng tổng hiện ra.** Làm tròn từng khoản riêng sẽ lệch. Cắt các khoản từ tổng đang chạy.
+
+**So nhiều cách trình diễn**
+
+- **Tách ba lớp: dữ liệu, đồng hồ, cách vẽ.** Dữ liệu nói cây nào đếm gì. Đồng hồ nói việc nào xảy ra lúc nào. Cách vẽ chỉ gồm hai hàm: vẽ thứ cây đang giữ, và vẽ điểm đang bay. Nhờ vậy tám cách dùng chung một chuỗi, thêm cách mới là thêm một mục.
+- **Người duyệt cần thử nhiều lần thì cho họ đồ để thử.** Danh sách chọn, phím 1 đến 9, nút phát lại, nút tốc độ. Đổi cách là phát lại đúng nước vừa đi. Khi chưa có nước nào thì phát một nước mẫu có đủ mọi bước.
+- **Giữ bản cũ làm mục cuối danh sách.** Có mốc để so, và không mất phần đã đúng.
+- **Khác nhau ở phép ẩn dụ, không chỉ ở hiệu ứng.** Đống hạt, độ cao, đường nối, ánh đèn, dòng chảy, kích cỡ, đàn chim, khối màu là tám cách khác nhau để nói "nhiều hay ít". Đổi màu tia sáng thì vẫn là một cách.
+- **Ghi rõ chỗ phép ẩn dụ nói sai tỉ lệ.** Cây gom điểm lớn gấp nhiều lần cây thường nên cần thang riêng. Vì vậy không so được cột cao của nó với các ô thấp.
+- **Mọi cách phải kết thúc ở cùng bàn và cùng điểm.** Đây là phép kiểm rẻ nhất để chắc rằng phần vẽ không đụng vào luật.
+
+**Cảm giác là lớp riêng**
+
+- **"Not good" kèm tên một bản cũ là chỉ dẫn rất rõ.** Mở bản đó, liệt kê từng khoảnh khắc tạo cảm giác: phím lún, số đập xuống, lần sau nhanh và cao hơn lần trước, hai số nhập lại, tổng bay về ô điểm. Chuyển từng món sang và giữ nguyên trình tự, con số, luật.
+- **Dùng lại âm thanh và chuyển động đã được duyệt.** Nghĩ ra cảm giác mới nghĩa là phải xin duyệt lại từ đầu.
+- **Tính tổng thời gian sau khi thêm lực.** Bản đầu của tám cách dài 10 đến 14 giây. Rút nhịp giữa các nhóm về khoảng 9 giây, rồi thêm nút tốc độ và chạm để bỏ qua.
+
+**Vẽ khối trên bàn nghiêng**
+
+- **Khối nâng lên cần hai mặt khác độ sáng và chân đúng hình ô.** Ghép khối từ hình ô có sẵn viền dưới làm chân khối tràn sang ô bên. Vẽ riêng mặt trên và hai mặt bên, dùng cùng chất đất với mép đảo.
+- **Mọi thứ thuộc về ô phải hỏi độ cao của ô ở từng khung hình.** Biểu tượng, vòng sáng, tia sáng, con số, điểm bắt đầu của phần trả thưởng. Lưu vị trí lúc bắt đầu thì chúng dính vào mặt bên của khối khi khối lớn lên.
+- **Đi xuống cũng cần thời gian.** Xóa dữ liệu ngay khi giá trị về 0 làm khối biến mất trong một khung. Cho độ cao chạy về 0 rồi mới bỏ.
+- **Vật cao che đúng nguyên nhân đứng sau nó.** Hạ trần chiều cao, và cho khối trong suốt trong lúc cây phía sau góp điểm. Chỉ làm vậy với cây thật sự đứng sau.
+- **Xếp chồng hình nhỏ thì vẽ sao cho nét nhận dạng còn lộ.** Đống hạt sồi trông như trái tim vì hàng trên che mũ của hàng dưới. Đổi thứ tự vẽ là đủ.
+- **Con số cần chỗ dành riêng.** Tính cả lúc số phóng to, tránh nút bấm, nằm trên lớp hạt bay.
+
+**Kiểm chuyển động**
+
+- **Tờ ảnh thu nhỏ bỏ sót lỗi mà người duyệt thấy ngay.** Trợ lý đã xem tờ ảnh của Rising tiles và cho là ổn. Chủ dự án báo lỗi ngay ở lượt xem kế tiếp. Ảnh cắt sát vật đang chuyển động ở tốc độ một nửa cho thấy năm lỗi. Với mỗi cách trình diễn, xem cận cảnh theo bốn câu: hình khối có đúng không, vật đi kèm có dính đúng chỗ không, lúc hiện và lúc mất có liền không, có che nguyên nhân không.
+- **Kiểm hoạt ảnh bằng đồng hồ tự bước.** Thay đồng hồ và hàm xin khung hình của trang bằng bản của bài kiểm, mỗi bước 16 ms. 800 khung chạy trong khoảng 2 giây và lần nào cũng cho cùng kết quả. Đo theo giờ thật khi tám trình duyệt chạy song song chỉ được 21 khung, không đủ để thấy một cú nhảy.
+- **Đổi đồng hồ của trang thì công cụ điều khiển trình duyệt cũng có thể đứng.** Hàm chờ của Puppeteer mặc định hỏi theo khung hình. Cho nó hỏi theo thời gian.
+- **Chạy bài kiểm mới trên bản cũ trước.** Bản cũ phải trượt, bản mới phải đạt. Rising tiles: tỉ lệ khung có chân khối nằm trong ô từ 0% lên 76%, cú rơi lớn nhất trong một khung từ 85 xuống 12 điểm ảnh. Phần chưa đạt 100% được chấp nhận vì tia và hạt bay qua chỗ đo; ngưỡng đặt ở 70%.
+- **Chỗ đo phải chịu được rung và tối màn hình.** Lần đo đầu mất dấu viền vàng khi bàn rung nên báo một cú rơi không có thật. Đọc ra chuỗi số trước khi tin một con số lớn.
+- **Sau khi sửa bằng mã, chạy lại đủ.** Trong phiên này một chú thích chèn giữa dòng đã nuốt mất phần mã phía sau, và một đoạn mã sửa file chỉ in ra mà chưa ghi. Bài kiểm bắt được lỗi thứ nhất. Lỗi thứ hai làm mất ba lần chạy vì đã tin là file đã đổi.
+
+**Làm việc với chủ dự án**
+
+- **"Có lỗi hình, sửa giúp" mà không nói lỗi nào:** tự tìm hết, sửa hết, rồi trả lời bằng bảng trước và sau. Kết thúc bằng cách báo lỗi dễ nhất: đặt tốc độ ½×, nói khoảnh khắc hoặc gửi ảnh.
+- **Tin nhắn không khớp với việc đang làm có thể là gửi nhầm.** Lần này một yêu cầu về đạn và pháo được rút lại ngay bằng "i miss write". Dừng, giữ nguyên bản đang có.
+- **Hỏi "có đúng luật không" thì trả lời có hay không trước,** rồi liệt kê chỗ bản thử khác bản thật và lý do.
+- **Duyệt trên giấy chưa phải duyệt cảm giác.** Kế hoạch đếm điểm được duyệt bằng một câu, rồi bị chê sau khi chơi. Với chuyển động, dựng bản nhỏ để chơi sớm hơn là viết kế hoạch kỹ hơn.
+
+<a id="cards-life-2026-12-24"></a>
+
+### Forest_Bloom — thẻ bài, vòng đời và cây lai trên bàn pixel (v3.51, 2026-12-24)
+
+Lượt cuối của cùng ngày. Chủ dự án giữ nguyên chín cách trình diễn điểm ("let it be like that now"), rồi yêu cầu học Into the Breach để làm thẻ bài, điểm, cảm giác chơi, các chuyển động còn thiếu và hình cho cây lai. Cả bốn phần đã dựng. **Lúc viết mục này chủ dự án chưa nhận xét bản dựng** (phần thẻ bài sau đó bị chê và được [làm lại](#pixel-hand-2026-12-24)), nên các bài học dưới đây là về cách làm, chưa phải bằng chứng là người chơi hiểu. [Bộ nhớ phiên](../../memory/2026-12-24-forest-bloom-art-concepts-session.md#cards-life-and-hybrids), [thiết kế](../plans/design/2026-12-24-pixel-board-cards-life-hybrids.md), [bản dựng](../../docs/explorations/forest-bloom-word-game/breach-trees.html).
+
+```mermaid
+flowchart LR
+  L[Luật trong bộ mô phỏng] --> T[Hàm tầm với dùng chung]
+  T --> P[Xem trước trên bàn]
+  T --> D[Cảnh nhỏ trên thẻ]
+  T --> K[Kiểm mọi thẻ không cần trang]
+  D --> S[Tờ ảnh đủ mọi loại]
+  K --> S
+  S --> N[Người duyệt chơi thử]
+```
+
+**Học từ game tham khảo**
+
+- **Lấy quy tắc, không lấy hình.** Lập bảng hai cột: game đó làm gì và vì sao, mình dùng thế nào. Từ Into the Breach lấy ba thứ: lời giải thích là một cảnh nhỏ biết chạy, khung có thẻ tên cắt góc, giá trả bằng các ô đếm được. Màu và chất liệu vẫn là rêu và vỏ cây của mình.
+- **Ghi rõ đã xem gì.** Lần này chỉ xem bài viết và ảnh chụp, chưa xem game chuyển động. Nhận xét về nhịp của game đó vì vậy chưa có cơ sở.
+
+**Thẻ bài tự diễn luật**
+
+- **Dựng cảnh trên thẻ từ chính hàm tính tầm với.** Cảnh vẽ tay sẽ sai khi luật đổi, và cây lai có quá nhiều tổ hợp để vẽ tay. Một hàm nhận luật và trả về bàn nhỏ thì phủ được 11 loài và 200 cây lai, và kiểm được mà không cần mở trang.
+- **Cảnh dựng được chưa có nghĩa là dấu hiệu đúng.** Bài kiểm báo đạt, nhưng tờ ảnh xếp đủ mọi loài theo bảy thời điểm cho thấy Aspen mang sai dấu bắt đầu. Nguyên nhân là tên điều kiện trong bảng dấu khác tên trong bộ mô phỏng. Sau đó thêm phép kiểm: mọi điều kiện có trong bộ luật đều phải có dấu riêng.
+- **Cho thấy giá trước khi trả.** Hạt sắp mất được đánh dấu ngay khi chọn thẻ. Thiếu thì nói thiếu mấy hạt và không đổi gì trên bàn.
+
+**Vẽ cây lai**
+
+- **Đếm xem luật truyền lại mấy phần trước khi thiết kế hình.** Bản thiết kế nói ba phần: khi nào, ở đâu, làm gì. Mã của bộ mô phỏng truyền bốn, thêm "với ai". Đọc mã trước thì không phải sửa bố cục.
+- **Thông tin mới cần một kênh hình còn trống.** Màu đã nói họ cây, kích cỡ đã nói tuổi. Cây lai dùng vị trí trong cụm: mỗi chỗ đứng là một phần của luật. Bàn chỉ gợi, thẻ nói đủ.
+- **Duyệt hết không gian lai để tìm tổ hợp rỗng.** 65 trong 1.307 con lai, khoảng 5%, không bao giờ làm được gì, ví dụ "đánh thức cây đã chết". Đây là phát hiện về luật, không phải lỗi hình. Thẻ nói thẳng điều đó, luật giữ nguyên, câu hỏi chuyển cho chủ dự án. Bộ từ nào cho ghép tự do cũng nên có phép đếm này.
+
+**Vòng đời**
+
+- **Mỗi nguyên nhân chết có chuyển động riêng.** Già thì vụn ra, bị Fig siết thì có dây leo, bệnh thì thối. Nếu mọi cái chết giống nhau, người chơi phải đọc chữ mới biết vì sao.
+- **Đổi hình ở điểm thấp nhất của cú nhún.** Cây thu xuống, đổi sang hình lớn hơn, rồi bật lên. Đổi lúc đang đứng yên thì thấy một cú nhảy.
+- **Hiệu ứng không được che chủ thể.** Dây leo đầu tiên phủ kín cây đang bị siết. Dây mảnh hơn và uốn quanh thân thì thấy cả hai.
+- **Viết mỗi chuyển động thành hàm của thời gian từ 0 đến 1.** Tua, bỏ qua, chạy chậm, chụp ở 25, 50, 75% đều dùng chung hàm đó.
+- **Trạng thái đổi trước, hình bay chỉ là trang trí.** Hạt giống vào kho ngay trong dữ liệu, hình bay đến sau. Vì vậy bỏ qua, hoàn tác hay phát lại giữa chừng không làm mất hạt và không sinh hạt hai lần.
+
+**Bố cục**
+
+- **Quyết trước phần nào nhường chỗ.** Khi thẻ lớn và danh sách điểm cùng mở, danh sách ép thẻ và cắt mất chữ. Thứ tự đã chọn: danh sách cuộn, cảnh nhỏ co lại, chữ của luật không bao giờ bị cắt.
+- **Hình pixel phóng theo số nguyên nên bố cục có bậc nhảy.** Thanh dưới cao thêm một chút làm bàn nhỏ còn một nửa ở cửa sổ cao khoảng 650 điểm ảnh. Kiểm riêng cửa sổ thấp.
+- **Kiểm cả khoảng rộng ở giữa.** Bản máy tính và bản điện thoại đều đạt, còn khoảng 760 đến 1.119 điểm ảnh có chữ đè lên cây. Mỗi điểm chuyển bố cục cần một ảnh ở ngay hai bên nó, với thẻ mở và với danh sách mở.
+
+**Kiểm thử**
+
+- **Đặt ngưỡng bằng số đo của bản cũ.** Ngưỡng đoán ban đầu để cả bản chưa có chuyển động cũng đạt. In số của bản cũ, đặt ngưỡng cao hơn nó, rồi chạy lại trên cả hai bản.
+
+  | Số khung hình có chuyển động | Bản cũ | Ngưỡng | Bản mới |
+  |---|---|---|---|
+  | Bị siết | 94 / 90 | 100 | 126 / 118 |
+  | Chết già | 24 | 35 | 63 |
+  | Lớn lên, cây ít nhất | 1 | 40 | 83 |
+  | Gốc cây biến mất | 7 | 20 | 70 |
+
+- **Neo khung đo vào trạng thái của trang, không vào thời gian đoán sẵn.** Đổi bố cục làm bài kiểm sinh sản trượt dù chuyển động vẫn đúng. Bắt đầu đo từ lúc ô điểm đạt giá trị cuối thì bài kiểm hết phụ thuộc bố cục. Sửa cách đo xong phải đo lại bản cũ, vì ngưỡng cũ có thể không còn nghĩa.
+- **Lấy kết quả mong đợi từ bộ mô phỏng.** Tính tay cho một lần đặt cạnh Aspen bị sai, vì Aspen đánh thức ba Linden và chúng sinh thêm hạt. Khi bài kiểm và trang khác nhau, hỏi bộ mô phỏng trước khi sửa bên nào.
+- **Kiểm đúng bản vừa dựng.** Bài kiểm của trang đảo báo đạt trong khi nó mở file dựng từ trước lần sửa mã dùng chung. Mọi bài kiểm trang nên nhận địa chỉ trang từ bên ngoài, và báo cáo phải ghi đã kiểm bản nào.
+- **Mỗi khung nhìn một trình duyệt.** Hai thẻ trong cùng một trình duyệt làm thẻ nền không vẽ, và lệnh chờ đứng mãi. Đặt thời hạn cho từng lệnh để biết ngay chỗ đứng.
+- **Kéo thả xong phải thử lại bằng bàn phím và bằng bấm.** Cờ "vừa kéo" còn sót lại đã nuốt lần chọn thẻ kế tiếp.
+
+**Làm việc theo kế hoạch**
+
+- **Không đánh dấu xong hàng loạt.** Trợ lý đã đánh dấu cả 24 bước bằng một lệnh thay thế. Đọc lại từng bước thì ba điều chưa có bằng chứng: thẻ ném đi có im khi tắt tiếng, nước mẫu có miễn phí, hạt chưa đến tuổi có bị từ chối. Thêm bài kiểm cho cả ba, và một kỳ vọng trong đó hóa ra viết sai. Với mỗi ô, chỉ ra được dòng kiểm hoặc ảnh đã xem thì mới đánh dấu.
+- **"Cứ để như vậy" nghĩa là giữ, không phải chọn.** Ghi là chưa chọn, giữ mọi phương án, và không hỏi lại ở đầu phiên sau.
+- **Câu xin duyệt nêu cả thiết kế lẫn việc dựng thì một chữ "approve" đủ cho cả hai.** Viết câu hỏi rõ phạm vi giúp đi thẳng đến bản chơi được.
+- **"Đủ rồi" ở cuối phiên không phải lời khen hay chê.** Ghi đúng như vậy, và để việc đầu tiên của phiên sau là cho chủ dự án chơi thử.
+
+<a id="pixel-hand-2026-12-24"></a>
+
+### Forest_Bloom — thẻ bài pixel trong một tay bài (v3.52, 2026-12-24)
+
+Hai lượt làm lại thẻ bài sau mục trước, theo lời chủ dự án. Lượt một bị chê, lượt hai được dựng lại từ đầu. **Lượt hai mới nhận một chữ "ok" đi kèm yêu cầu ghi bộ nhớ, chưa phải lời chọn.** Các bài học dựa trên lời của một người duyệt, chưa phải bằng chứng cho cổng P7. [Bộ nhớ phiên](../../memory/2026-12-24-forest-bloom-art-concepts-session.md#pixel-cards-in-one-hand), [bản dựng](../../docs/explorations/forest-bloom-word-game/breach-trees.html).
+
+| Bản thử | Phản hồi | Điều rút ra |
+|---|---|---|
+| Thẻ giấy mượt kiểu Balatro, hạt giống ở khung riêng, giấy cầu vồng cho cây lai | "make it pixel art too, and center all card", "now it Ui is terrible" | Một màn hình có hai chất liệu. Cầu vồng không nói lên điều gì |
+| Thẻ vẽ bằng pixel, một tay bài ở giữa, chia từ xấp úp, cha mẹ hiện trên thẻ | "ok, update memory" | Chưa chọn cách nào cho thẻ lai |
+
+```mermaid
+flowchart LR
+  R[Game tham khảo] --> F[Cảm giác: quạt, nghiêng, nâng]
+  B[Bàn đang có] --> M[Chất liệu: lưới pixel, màu, viền]
+  F --> C[Thẻ bài]
+  M --> C
+  D[Dữ liệu trong luật] --> O[Hình nói nguồn gốc]
+  O --> C
+  C --> V[Nhiều cách, một danh sách chọn]
+```
+
+**Mượn từ bản tham khảo**
+
+- **Tách cảm giác khỏi chất liệu.** Quạt bài, nhấp nhô, nghiêng theo con trỏ, nâng cao khi chọn là cảm giác, mang sang được. Giấy mượt, góc bo, bóng mờ là chất liệu, phải theo bàn đang có. Lượt một chép cả hai từ trang mẫu nên thẻ trông như dán từ game khác vào.
+- **Khi phong cách mới gặp phong cách đã được khen, hỏi bên nào nhường.** Mặc định: thứ mới theo thứ đã được khen. Lượt một kết thúc bằng câu hỏi có nên đổi nền và bảng bên theo thẻ không. Câu trả lời là chiều ngược lại.
+- **Biến "pixel art" thành điều đo được.** Cùng cỡ pixel với bàn, không có điểm nửa trong suốt, không bo góc, không nhòe. Bài kiểm đọc từng điểm ảnh của mặt thẻ. Phần chưa đạt phải ghi ra: thẻ nghiêng trong quạt và cỡ 1,33 trên điện thoại làm pixel lệch khỏi lưới.
+- **Vẽ tờ đủ mặt trước khi nối vào trang.** 11 loài và ba cách cho thẻ lai trên một ảnh cho thấy ngay lá quá nhỏ và cách nào tự nói được nghĩa.
+
+**Nguồn gốc của một thứ**
+
+- **Hình phải nói nó từ đâu đến, không chỉ nói nó đặc biệt.** Cầu vồng chỉ nói "hiếm". Xấp bài úp có dấu hỏi nói "rút ngẫu nhiên", nhất là khi thẻ trượt ra từ đó. Hai cây cha mẹ và trái tim nói "được sinh ra".
+- **Cùng một hành động thì đứng cùng một chỗ.** Thẻ rút và thẻ lai đều để trồng, nên cùng cỡ và cùng một hàng. Khác biệt nằm trên mặt thẻ, không nằm ở cái khung thứ hai.
+- **Gộp hai nhóm thì tìm chỗ mới cho thứ từng đứng giữa.** Giá trồng chuyển lên cạnh điểm, nơi đã có các con số khác.
+- **Với mỗi điều hình khẳng định, chỉ ra trường dữ liệu chứng minh nó.** Dải cha mẹ ban đầu được đoán từ luật của thẻ và sai ở 31 trong 196 lần sinh. Mọi bài kiểm vẫn đạt, vì không bài nào hỏi hình có đúng sự thật không. Bộ mô phỏng vốn đã ghi cha mẹ thật, chỉ cần mang theo đến thẻ.
+- **Hình mới có thể làm một quyết định cũ hết đúng.** Trước đó đã chọn không lưu cha mẹ và ghi "chưa thấy cái giá nào". Khi hình bắt đầu nói về cha mẹ thì giá đó xuất hiện. Đọc lại các quyết định đã ghi mỗi khi thêm một loại thông tin lên hình.
+
+**Bố cục và thao tác**
+
+- **Thẻ nhô khỏi thanh dưới thì kiểm nó che gì.** Ba lần che đã gặp: chữ ở bảng bên, danh sách điểm ở cửa sổ 800, và hàng nút mới thêm đè lên một ô của bàn. Phép kiểm: không khung chữ nào giao với thẻ, và tâm mọi ô đều bấm được, ở từng cỡ cửa sổ.
+- **Xem cả lúc đông.** Năm thẻ đầu game rất đẹp. Đến năm thứ ba tay bài có khoảng 13 thẻ. Thứ còn lộ ra khi thẻ chồng nhau là góc trái, nên đặt dấu quan trọng nhất ở đó.
+- **Vùng bấm bằng vùng nhìn thấy.** Viền trong suốt của ảnh đã chặn lần bấm vào thẻ bên cạnh.
+- **Vùng nhận con trỏ đứng yên, hình bên trong mới di chuyển.** Nếu cả thẻ nâng lên thì con trỏ rơi ra ngoài và thẻ nhấp nháy.
+- **Vật rời khỏi khung chứa sẽ mất các giá trị đặt trên khung đó.** Thẻ đang bay bị mất tên vì cỡ pixel được đặt ở thanh dưới. Dải ảnh chụp cú ném cho thấy lỗi này. Đặt giá trị dùng chung ở gốc của trang.
+
+**Kiểm thử**
+
+- **Tải quá nhiều thì bài kiểm báo lỗi giả, nhưng phải chứng minh là giả.** Một bài mở 11 trình duyệt. Chạy cùng hai bài khác, trang không kịp mở và các phép đo theo thời gian trượt. Cách làm: lưu nhật ký, đọc đúng dòng trượt, chạy riêng, rồi giảm tải trong chính bài kiểm bằng hai đợt. Sau đó đạt bốn lần liên tiếp.
+- **Lỗi chưa rõ nguyên nhân thì ghi là chưa rõ.** Phép kiểm tên trên thẻ bay trượt một lần ở khung điện thoại khi máy đang nặng, rồi không gặp lại. Ghi cả con số đo vào thông báo lỗi để lần sau có bằng chứng.
+- **Lệnh không in gì không phải là đạt.** Một vòng lặp chạy ba lần im lặng vì công cụ đo giờ không có trên máy, nên bài kiểm chưa hề chạy. Luôn in mã thoát.
+- **Trượt vì sập khác với trượt vì sai.** Bài kiểm mới chạy trên trang cũ dừng ở lỗi thiếu phần tử. Điều đó chỉ cho biết trang cũ có cấu trúc khác, chưa chứng minh từng yêu cầu. Yêu cầu nào quan trọng thì viết riêng và xem nó trượt bằng đúng câu của nó.
+- **Đổi mã dùng chung thì chạy lại cả trang khác đang dùng nó,** trên một bản dựng tạm nếu chưa muốn thay trang đã giao.
+
+**Làm việc với chủ dự án**
+
+- **"Terrible" kèm ba yêu cầu cụ thể là một bản đặc tả.** Dựng ngay, không hỏi lại. Chỗ có chữ "try other way" thì làm vài cách trong một danh sách chọn và nói rõ mình nghiêng về cách nào.
+- **Khi chưa có gì được lưu vào git, chép bản cũ ra một thư mục trước mỗi lượt làm lại.** Nhờ đó so được trước và sau, và quay lại được. Thư mục tạm của phiên có thể bị xóa, nên cuối phiên chuyển bản chép vào dự án.
+- **Viết lại một mục ghi nhớ thì so với bản cũ trước khi lưu.** Khi thay mục thẻ bài, hai điều còn đúng đã bị bỏ mất và phải thêm lại.
 
 ## 5. Mẫu Đầu Ra
 
