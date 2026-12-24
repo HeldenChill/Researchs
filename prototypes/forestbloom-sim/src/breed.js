@@ -110,7 +110,7 @@ function breedMerged(a, b, rng, cfg) {
   if (!grouped(cfg)) throw new Error("breedRule 'merge' needs presetSet 'groups'");
   const [body, other] = rng.next() < 0.5 ? [a, b] : [b, a];
   const gen = Math.max(a.lineage?.gen ?? 0, b.lineage?.gen ?? 0) + 1;
-  let child = driftStats(mergeTrees(body, other), body, other, rng, cfg.mergeMax);
+  let child = driftStats(mergeTrees(body, other, cfg.recipes), body, other, rng, cfg.mergeMax);
   if (rng.next() < cfg.mutationChance) {
     const changed = mutate(child, rng, cfg);
     if (everyAbilityActs(changed.rules[0]) && reachFits(changed.rules[0], cfg.mergeMax)) child = changed;

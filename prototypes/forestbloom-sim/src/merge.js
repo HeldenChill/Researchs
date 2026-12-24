@@ -25,15 +25,21 @@ export function abilitiesOf(rule) {
   return rule.do.filter((d, i) => !(i > wake && d.to === 'lifespan'));
 }
 
+const forDead = (rule) => !!rule.filter?.tags?.includes('deadwood');
+// Recipe 1 (design 2026-12-25-forest-bloom-recipe-clear-and-wake, L20): in a body that clears the dead, waking takes the living around it.
+export const clearsAndWakes = (rule) => forDead(rule) && has(rule.do, 'clear') && has(rule.do, 'wake');
+
 // Can this ability ever do something in this rule? Years in a rule that wakes on a timer would only repeat the price.
-export function fits(d, rule) {
-  const name = abilityOf(d);
+// recipes: abilities that may join a clearing body, though they do nothing to the dead.
+export function fits(d, rule, recipes = []) {
+  const name = abilityOf(d), clear = rule.do.find((x) => abilityOf(x) === 'clear');
+  if (recipes.includes(name) && forDead(rule) && clear) return canAct({ ...rule, do: [clear] });
   if ((name === 'boost') !== !!rule.when.always) return false;
-  if (name === 'clear' && !rule.filter?.tags?.includes('deadwood')) return false; // it would kill the living
+  if (name === 'clear' && !forDead(rule)) return false; // it would kill the living
   if (name === 'life' && timedWake(rule)) return false;
   return canAct({ ...rule, do: [d] });
 }
-export const everyAbilityActs = (rule) => abilitiesOf(rule).every((d) => fits(d, { ...rule, do: [d] }));
+export const everyAbilityActs = (rule) => abilitiesOf(rule).every((d) => (clearsAndWakes(rule) ? fits(d, rule, ['wake']) : fits(d, { ...rule, do: [d] })));
 
 const byAge = (d) => typeof d.amount === 'object';
 // The other parent's ability starts small, points stay fixed or from age.
@@ -45,13 +51,13 @@ function starting(step) {
   return d;
 }
 // The body with the other parent's ability in it. No luck in here.
-export function mergeTrees(body, other) {
+export function mergeTrees(body, other, recipes) {
   const tree = { tags: [], lifespan: body.lifespan, rules: [structuredClone(body.rules[0])] }, rule = tree.rules[0];
   const mine = abilitiesOf(rule), theirs = abilitiesOf(other.rules[0]);
   let abilities = mine;
   if (mine.length < SLOTS || !mine.some((d) => has(theirs, abilityOf(d)))) {
     const keep = mine.slice(0, SLOTS - 1), room = { ...rule, do: keep };
-    const joins = theirs.find((d) => !has(mine, abilityOf(d)) && fits(d, room));
+    const joins = theirs.find((d) => !has(mine, abilityOf(d)) && fits(d, room, recipes));
     if (joins) abilities = [...keep, starting(joins)];
   }
   rule.do = [...abilities];
