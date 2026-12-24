@@ -25,13 +25,13 @@ export function tile(g,i,lv,x0,y0){
   }
 }
 // The slab's two front sides: a grass edge, then layers of earth and stone.
-function earth(lv,run,right,y,hang){ // colour of a cut through the soil, y below the grass
+export function earth(lv,run,right,y,hang){ // colour of a cut through the soil, y below the grass
   const [base,dark]=LAND[lv],d=y+Math.round(Math.sin(run*.11+(right?9:0))*1.4),seam=d===11||d===19||d>30&&d%8===3;
   const c=y<=hang?(y===hang?dark:base):seam?'#2a2323':d<11?'#6a5344':d<19?'#544741':'#413b3d';
   return y<=hang?c:mix(c,right?'#0c0f16':'#c9a98c',right?.42:.06+(((run>>2)*7+d*3)%11===0?.16:0));
 }
 // The two sides of a raised tile: h deep, and the foot keeps the shape of the cell.
-const DEEP=100,walls=LAND.map((_,lv)=>{const c=canvas(W,DEEP),g=c.getContext('2d'),rnd=random(lv+5);for(let x=0;x<W;x++){const hang=2+Math.floor(rnd()*3);for(let y=0;y<DEEP;y++){g.fillStyle=earth(lv,x,x>=32,y+1,hang);g.fillRect(x,y,1,1)}}return c});
+export const DEEP=100,walls=LAND.map((_,lv)=>{const c=canvas(W,DEEP),g=c.getContext('2d'),rnd=random(lv+5);for(let x=0;x<W;x++){const hang=2+Math.floor(rnd()*3);for(let y=0;y<DEEP;y++){g.fillStyle=earth(lv,x,x>=32,y+1,hang);g.fillRect(x,y,1,1)}}return c});
 export const wall=(g,lv,x,y,h)=>{for(let k=0;k<16;k++)for(const a of [2*k,W-2-2*k])g.drawImage(walls[lv],a,0,2,h,x+a,y+16+k,2,h)};
 export function sides(g,i,lv,x0,y0){
   const cx=i%N,cy=Math.floor(i/N),rnd=random(i*31+3);

@@ -109,6 +109,7 @@ export const coat=(s,m,old)=>{
 };
 export const stageOf=age=>age<1?0:age<2?1:age<LIFE-2?2:3;
 export const stageNames=['sprout','young','grown','old'];
+export const STUMPS=[['#33251f','#5a4233','#7d6047','#c9ab80'],['#2b1236','#54215f','#8a3a94','#cf74cf']]; // plain, blighted
 // ---------- hybrids ----------
 // Three ways to show a mixed rule. Color is always the family, size is always age.
 export const hybridLooks=['Mixed cluster','Graft','Rule badges'];
@@ -127,16 +128,17 @@ function graft(b,rnd,low,high,m,z,old){
 }
 function hybridOf(c,st){
   const size=[.42,.7,1,.95][st],old=st===3,o=origins(c),fresh=c.g.fresh;
-  if(hybrid===0)return placesOf(c).map(({part,s,x,y,k},i)=>({x,y,k:i,img:sprite(['h',s,c.m,st,part,fresh===part||fresh==='tags'&&part==='does'].join(),(b,rnd)=>{draw[s](b,Math.max(.36,k*size),coat(s,c.m,old),rnd);if(fresh===part||fresh==='tags'&&part==='does')glint(b)})}));
+  // what = the same tree in words, for the 3D board.
+  if(hybrid===0)return placesOf(c).map(({part,s,x,y,k},i)=>({x,y,k:i,what:{s,m:c.m,k:Math.max(.36,k*size),old,glint:fresh===part||fresh==='tags'&&part==='does'},img:sprite(['h',s,c.m,st,part,fresh===part||fresh==='tags'&&part==='does'].join(),(b,rnd)=>{draw[s](b,Math.max(.36,k*size),coat(s,c.m,old),rnd);if(fresh===part||fresh==='tags'&&part==='does')glint(b)})}));
   const all=stands[c.s],n=[Math.min(2,all.length-1),Math.ceil(all.length*.6),all.length,all.length][st],low=o.when;
-  return all.slice(0,n).map(([x,y,k],i)=>({x,y,k:i,img:sprite(['g',c.s,low,c.m,st,i,!!fresh].join(),(b,rnd)=>{graft(b,rnd,low,c.s,c.m,Math.max(.4,k*size),old);if(fresh&&!i)glint(b)})}));
+  return all.slice(0,n).map(([x,y,k],i)=>({x,y,k:i,what:{s:c.s,low,m:c.m,k:Math.max(.4,k*size),old,glint:!!fresh&&!i},img:sprite(['g',c.s,low,c.m,st,i,!!fresh].join(),(b,rnd)=>{graft(b,rnd,low,c.s,c.m,Math.max(.4,k*size),old);if(fresh&&!i)glint(b)})}));
 }
 export function clusterOf(c){
   if(hybrid<2&&!c.dead&&mixed(c)&&(hybrid===0||c.g.when!==c.s))return hybridOf(c,stageOf(c.age)).sort((a,b)=>a.y-b.y);
-  if(c.dead)return [[-9,1],[8,3],[1,-5]].map(([x,y],k)=>({x,y,k,img:sprite(c.blight?'blight':'stump',b=>stump(b,1,c.blight?['#2b1236','#54215f','#8a3a94','#cf74cf']:['#33251f','#5a4233','#7d6047','#c9ab80']))}));
+  if(c.dead)return [[-9,1],[8,3],[1,-5]].map(([x,y],k)=>({x,y,k,what:{stump:true,blight:!!c.blight},img:sprite(c.blight?'blight':'stump',b=>stump(b,1,c.blight?STUMPS[1]:STUMPS[0]))}));
   const st=stageOf(c.age),all=stands[c.s],n=[Math.min(2,all.length-1),Math.ceil(all.length*.6),all.length,all.length][st],size=[.42,.7,1,.95][st];
   return all.slice(0,n).map(([x,y,k],i)=>{
     const z=Math.max(.36,k*size),dry=st===3&&i%2===0;
-    return {x,y,k:i,img:sprite([c.s,c.m,st,i].join(),(b,rnd)=>(dry?bare:draw[c.s])(b,z,coat(c.s,c.m,st===3),rnd))};
+    return {x,y,k:i,what:{s:c.s,m:c.m,k:z,old:st===3,dry},img:sprite([c.s,c.m,st,i].join(),(b,rnd)=>(dry?bare:draw[c.s])(b,z,coat(c.s,c.m,st===3),rnd))};
   }).sort((a,b)=>a.y-b.y);
 }

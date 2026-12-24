@@ -22,9 +22,10 @@ export function leaves(g,[x,y],u,colors,n=9,high=26){
 
 // ---------- dying ----------
 // Old age: the tree turns gray and crumbles from the top. Its dust falls to its foot.
-export function crumble(g,img,x,y,u,seed){
+// body = false leaves only dust, vines and sparks: the 3D board draws the tree itself.
+export function crumble(g,img,x,y,u,seed,body=true){
   const first=topOf(img),cut=Math.min(FY,Math.round(first+(FY-first)*easeInQuad(between(u,.18,.92)))),rnd=random(seed*31+5),gray=tinted(img,'#8f8674',u<.1?.3:.65),sway=u<.3?Math.round(Math.sin(u*60)):0;
-  if(cut<FY)g.drawImage(gray,0,cut,SW,SH-cut,Math.round(x-FX)+sway,Math.round(y-FY)+cut,SW,SH-cut);
+  if(body&&cut<FY)g.drawImage(gray,0,cut,SW,SH-cut,Math.round(x-FX)+sway,Math.round(y-FY)+cut,SW,SH-cut);
   for(let j=0;j<16;j++){
     const k=j/16,at=.18+.74*Math.sqrt(k),v=(u-at)*3.2,side=rnd()*2-1,wide=rnd()*7;if(v<=0)continue;
     const fall=Math.min((FY-first)*(1-k),46*v*v),down=fall>=(FY-first)*(1-k);
@@ -32,33 +33,33 @@ export function crumble(g,img,x,y,u,seed){
   }
 }
 // Killed by a tree: vines climb it, squeeze it, it breaks in two.
-export function strangle(g,img,x,y,u,seed){
+export function strangle(g,img,x,y,u,seed,body=true){
   const first=topOf(img),high=FY-first,side=seed%2?1:-1,climb=between(u,.22,.6),q=easeInOutCubic(between(u,.38,.7)),off=between(u,.7,1);
   if(off<=0){
-    const shake=u>.38?Math.round(Math.sin(u*150)*1.4):0,sx=1-.42*q,sy=1+.14*q;stand(g,img,x+shake,y,sx,sy);
+    const shake=u>.38?Math.round(Math.sin(u*150)*1.4):0,sx=1-.42*q,sy=1+.14*q;if(body)stand(g,img,x+shake,y,sx,sy);
     // Two vines wind around it. The half that runs behind the tree is not drawn.
     for(const s of [0,Math.PI])for(let r=0;r<high*sy*climb;r+=.5){const a=r*.34+s,wide=(1.5+high*.27*Math.sin(Math.min(1,r/high/sy+.08)*Math.PI))*sx;if(Math.cos(a)<-.15)continue;const px=x+shake+Math.sin(a)*wide,py=y-r;dot(g,'#5a1f14',px,py+1,2);dot(g,'#e0703c',px,py,2,1)}
     return;
   }
   const half=Math.round(first+high*.5),fly=easeOutCubic(off);
-  if(off<.75){
+  if(body&&off<.75){
     g.drawImage(img,0,0,SW,half,Math.round(x-FX+side*20*fly),Math.round(y-FY-15*Math.sin(Math.PI*Math.min(1,off*1.3))+22*off*off),SW,half);
     const low=Math.round((SH-half)*(1-off/.75));if(low>0)g.drawImage(img,0,SH-low,SW,low,Math.round(x-FX),Math.round(y-FY+SH-low),SW,low);
   }
   for(let j=0;j<9;j++){const a=j*2.4,far=6+22*fly*(.6+j%3*.25);if(off<.9)speck(g,['#fffdf2','#c2562f','#86634a'][j%3],x+Math.sin(a)*far,y-high*.4+Math.cos(a)*far*.6+26*off*off,off<.5?2:1)}
 }
 // Blight: purple climbs from the ground, then the tree sags and melts.
-export function rot(g,img,x,y,u,seed){
+export function rot(g,img,x,y,u,seed,body=true){
   const first=topOf(img),sick=tinted(img,'#8a3a94',.72),line=FY-(FY-first)*easeOutCubic(between(u,.02,.45)),k=easeInQuad(between(u,.35,1)),sy=1-.86*k,sx=1+.4*k,soft=2.4*between(u,.25,.6);
-  for(let r=first;r<SH;r+=2){const img2=r>=line?sick:img,o=Math.sin(r*.45+u*16+seed)*soft*(FY-r)/(FY-first);g.drawImage(img2,0,r,SW,2,Math.round(x-FX*sx+o),Math.round(y-(FY-r)*sy),Math.round(SW*sx),Math.max(1,Math.ceil(2*sy)))}
+  for(let r=first;body&&r<SH;r+=2){const img2=r>=line?sick:img,o=Math.sin(r*.45+u*16+seed)*soft*(FY-r)/(FY-first);g.drawImage(img2,0,r,SW,2,Math.round(x-FX*sx+o),Math.round(y-(FY-r)*sy),Math.round(SW*sx),Math.max(1,Math.ceil(2*sy)))}
   for(let j=0;j<6;j++){const v=clamp((u-.15-j*.1)*2);if(v>0&&v<1)speck(g,j%2?'#cf74cf':'#e9a8ea',x+Math.sin(j*2.1+seed)*9,y-4-20*v,v<.6?2:1)}
 }
 export const dies={age:crumble,kill:strangle,blight:rot};
 // A stump goes: its roots pull in, it sinks, the ground closes.
-export function sink(g,img,x,y,u){
+export function sink(g,img,x,y,u,body=true){
   const d=Math.round(12*easeInQuad(between(u,.25,1))),long=15*(1-easeInOutCubic(between(u,0,.7)));
   for(const [ink,w] of [[OUT,3],[ROOT,1]])for(const [a,b] of [[-1,.35],[1,.4],[-.5,-.45],[.7,-.4]])for(let r=4;r<4+long;r++)dot(g,ink,x+a*r+Math.sin(r*.8+a*4),y-1+b*r,w);
-  if(d<12)g.drawImage(img,0,0,SW,FY+1-d,Math.round(x-FX)+(u<.5?Math.round(Math.sin(u*55)):0),Math.round(y-FY)+d,SW,FY+1-d);
+  if(body&&d<12)g.drawImage(img,0,0,SW,FY+1-d,Math.round(x-FX)+(u<.5?Math.round(Math.sin(u*55)):0),Math.round(y-FY)+d,SW,FY+1-d);
   for(let j=0;j<6;j++){const v=clamp((u-.4)*1.8);if(v>0&&v<1)dot(g,['#b9a184','#7d6a54'][j%2],x+(j-2.5)*(2+3*v),y-1-7*Math.sin(v*Math.PI)*(j%3+1)/3,2)}
 }
 

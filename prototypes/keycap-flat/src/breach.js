@@ -3,11 +3,12 @@
 import {ruleOf,doing,reachOf} from './true-rules.js';
 import {plant,year} from './scoring.js';
 import {story,flow} from './tally.js';
-import {kinds,canvas,mix,stageOf,stageNames,clusterOf,hybrid,hybridLooks,setHybrid} from './pixel-trees.js';
+import {kinds,canvas,mix,stageOf,stageNames,clusterOf,tinted,hybrid,hybridLooks,setHybrid} from './pixel-trees.js';
+import {view} from './view.js';
 import {mixed,partner,sentence} from './genes.js';
 import * as hand from './hand.js';
 import {portrait,mini,parts,goldSeed,noSeed,demo,demoSize,idle,STILL,fly} from './cards.js';
-import {N,W,H,CLIFF,LAND,left,top,span,tile,wall,sides,edge} from './land.js';
+import {N,W,H,CLIFF,LAND,left as flatLeft,top as flatTop,span,tile,wall,sides,edge} from './land.js';
 import {icon,marks,signOf,badges} from './icons.js';
 import {face,pile as backs,glint,ways,pin,asleep} from './faces.js';
 import {looks} from './score-looks.js';
@@ -34,12 +35,14 @@ const past=[],born=Array(36).fill(-1e9),none=()=>Array(36).fill(null),calm=match
 const stage=$('stage'),pen=stage.getContext('2d');
 let scale=2,ox=0,oy=0,land=null,rims=null,keys=[],tops=[];
 const level=i=>Math.min(2,soil[i]);
+// Where a cell stands. The 3D page turns the board, so it gives its own places.
+const left=i=>view?view.left(i):flatLeft(i),top=i=>view?view.top(i):flatTop(i);
 function fit(){
   const box=$('play').getBoundingClientRect(),r=devicePixelRatio||1,w=box.width*r,h=box.height*r;
   scale=Math.max(1,Math.floor(Math.min(w/(N*W+6),h/(N*H+CLIFF+TALL+4))));
   stage.width=Math.ceil(w/scale);stage.height=Math.ceil(h/scale);
   stage.style.width=stage.width*scale/r+'px';stage.style.height=stage.height*scale/r+'px';
-  ox=Math.floor(stage.width/2)-W/2;oy=Math.floor((stage.height-(N*H+CLIFF+TALL))/2)+TALL;request();
+  ox=Math.floor(stage.width/2)-W/2;oy=Math.floor((stage.height-(N*H+CLIFF+TALL))/2)+TALL;view?.fit(stage.width,stage.height,ox,oy,request);request();
 }
 function paintLand(){
   const x=(N-1)*W/2,sheet=()=>canvas(N*W,N*H+CLIFF);land=sheet();rims=sheet();
@@ -100,6 +103,15 @@ function drawKeys(g,now){
   }
   g.drawImage(rims,ox-(N-1)*W/2,oy);
 }
+// The same presses on the 3D board: the tiles move themselves.
+function pressTiles(now){
+  for(let i=0;i<36;i++){
+    if(lift(i,now))continue;const d=press(i,now);if(d)view.press(i,d);
+    const s=struck[i],t=s?(now-s.at)/STRIKE:1;if(t>=0&&t<1)view.mark(i,s.color,s.color+Math.round(150*(1-t)).toString(16).padStart(2,'0'));
+  }
+}
+// A highlight on one tile. The 3D board paints it on the tile itself.
+const frame=(i,color,fill,dy=0)=>view?view.mark(i,color,fill):edge(pen,ox+left(i),oy+top(i)+dy,color,fill);
 function plan(){ // which cells the pointed tree, or the tree about to be planted, would change
   const i=pointed>=0?pointed:locked;if(i<0)return null;
   if(board[i]&&!board[i].dead)return {i,c:board[i],...reachOf(board,i)};
@@ -110,56 +122,83 @@ function paint(){
   const now=tick=clock();queued=false;if(busy)play(now); // first: it may change the board and the land
   const g=pen,see=busy?null:plan();let moving=!!busy;
   if(!land)paintLand();
-  g.imageSmoothingEnabled=false;g.fillStyle='#16181d';g.fillRect(0,0,stage.width,stage.height);
-  g.fillStyle='#0b0c10';for(let r=0;r<N*32;r++){const half=r<N*16?r*2+4:(N*32-r)*2;g.fillRect(ox+W/2-half,oy+r+CLIFF+8,half*2,1)}
+  // Spotlight darkens all but the cells this moment is about. The 3D board does that itself.
+  const lit=busy?.lit&&looks[look].each?busy.lit:null,after=[]; // after = drawn over the 3D trees
+  g.imageSmoothingEnabled=false;
+  if(view){view.begin(board.map((_,i)=>level(i)),lit);g.clearRect(0,0,stage.width,stage.height)} // the land goes under all of this at the end
+  else{
+    g.fillStyle='#16181d';g.fillRect(0,0,stage.width,stage.height);
+    g.fillStyle='#0b0c10';for(let r=0;r<N*32;r++){const half=r<N*16?r*2+4:(N*32-r)*2;g.fillRect(ox+W/2-half,oy+r+CLIFF+8,half*2,1)}
+  }
   // Board and numbers shake as one, the buttons stay still.
   const q=quake?(now-quake.at)/340:1,sway=q>=0&&q<1?Math.sin(q*24)*(1-q)**3*quake.force:0;g.save();g.translate(Math.round(sway*.5),Math.round(sway));
-  g.drawImage(land,ox-(N-1)*W/2,oy);drawKeys(g,now);
+  if(view)pressTiles(now);else{g.drawImage(land,ox-(N-1)*W/2,oy);drawKeys(g,now)}
   if(see){
-    for(const j of see.covered)if(!see.hit.includes(j))edge(g,ox+left(j),oy+top(j),'#ffffff2e');
-    for(const j of see.hit)edge(g,ox+left(j),oy+top(j),'#ffd23e','#ffd23e40');
-    edge(g,ox+left(see.i),oy+top(see.i),'#ffffff','#ffffff24');
+    for(const j of see.covered)if(!see.hit.includes(j))frame(j,'#ffffff2e');
+    for(const j of see.hit)frame(j,'#ffd23e','#ffd23e40');
+    frame(see.i,'#ffffff','#ffffff24');
   }
   drawRoots(g,now,see);if(busy?.piles)drawGround(g,now);
-  if(busy?.sum?.i!==undefined)edge(g,ox+left(busy.sum.i),oy+top(busy.sum.i)+press(busy.sum.i,now),'#ffffff','#ffffff24');
+  if(view&&lit){ // what lies on the ground goes dark with the rest, and leaves the lit tiles
+    g.globalCompositeOperation='destination-out';for(const i of lit)g.drawImage(keys[i],0,0,W,31,ox+left(i),oy+top(i)+press(i,now),W,31);
+    g.globalCompositeOperation='source-atop';g.fillStyle='#0b0d11b0';g.fillRect(-20,-20,stage.width+40,stage.height+40);g.globalCompositeOperation='source-over';
+  }
+  if(busy?.sum?.i!==undefined)frame(busy.sum.i,'#ffffff','#ffffff24',press(busy.sum.i,now));
+  if(view&&lit)for(const i of lit){const f=busy.focus.includes(i);frame(i,f?'#ffffff':'#ffd23e',f?'':'#ffd23e30')}
   const order=[...board.keys()].sort((a,b)=>top(a)-top(b)||a-b);
   // A small tree under the pointer shows through the taller ones in front of it.
-  const small=see&&(c=>!c||c.dead||stageOf(c.age)<2)(board[see.i]),front=small?[1,N,N+1].filter(d=>d===N||see.i%N<N-1).map(d=>see.i+d):[];
+  const small=see&&(c=>!c||c.dead||stageOf(c.age)<2)(board[see.i]),front=small?[...board.keys()].filter(j=>top(j)>top(see.i)&&top(j)-top(see.i)<=H&&Math.abs(left(j)-left(see.i))<W):[];
+  const solid=view&&!view.flat,off=(x,y)=>view?view.turn(x,y):[x,y]; // where a tree stands in its cell, also on a turned board
   const trees=i=>{
     const c=board[i]||(see?.i===i?see.ghost:null),d=dying[i],du=during(d,DIE[d?.how],now),out=during(gone[i],SINK,now);if(!c&&out>=1)return;
-    const b=lean[i],bu=during(b,LEAN,now),bend=bu>0&&bu<1?Math.sin(Math.PI*easeOutCubic(bu)):0,x=ox+left(i)+W/2+(bend?Math.round(bend*b.to[0]):0),dy=shift(i,now),y=oy+top(i)+H/2+dy+(bend?Math.round(bend*b.to[1]):0),s=size(i,now),q=Math.sqrt(s);
+    const b=lean[i],bu=during(b,LEAN,now),bend=bu>0&&bu<1?Math.sin(Math.PI*easeOutCubic(bu)):0,bx=bend?Math.round(bend*b.to[0]):0,by=bend?Math.round(bend*b.to[1]):0,x=ox+left(i)+W/2+bx,dy=shift(i,now),y=oy+top(i)+H/2+dy+by,s=size(i,now),q=Math.sqrt(s);
     if(lift(i,now))column(g,i,-dy,now);if(bend)moving=true;
-    const shade=(t,w)=>{g.fillStyle='#0000004d';g.fillRect(x+t.x-w+2,y+t.y-1,w*2,3);g.fillRect(x+t.x-w+4,y+t.y-2,w*2-4,5)};
+    const ink=img=>view&&lit&&!lit.has(i)?tinted(img,'#0b0d11',.69):img; // a flat sprite out of the spotlight, on the 3D board
+    const shade=(t,w)=>{if(view)return view.shadow(i,{x:t.x,y:t.y,bx,by,up:-dy},w);g.fillStyle='#0000004d';g.fillRect(x+t.x-w+2,y+t.y-1,w*2,3);g.fillRect(x+t.x-w+4,y+t.y-2,w*2-4,5)};
+    const spot=t=>({x:t.x,y:t.y,bx,by,up:-dy});
     if(du<1){ // the old trees fall first, then the stumps show
-      moving=true;for(const t of clusterOf(d.was)){const late=d.how==='age'?clamp(du*1.25-.12*t.k):clamp(du);if(late<.7)shade(t,7);if(late<1)dies[d.how](g,t.img,x+t.x,y+t.y,late,i+t.k)}
+      moving=true;for(const t of clusterOf(d.was)){
+        const late=d.how==='age'?clamp(du*1.25-.12*t.k):clamp(du);if(late<.7)shade(t,7);if(late>=1)continue;
+        const [tx,ty]=off(t.x,t.y),seed=i+t.k;
+        if(solid){view.dying(i,t.what,d.how,late,seed,spot(t));after.push(()=>dies[d.how](g,t.img,x+tx,y+ty,late,seed,false))}
+        else dies[d.how](g,ink(t.img),x+tx,y+ty,late,seed);
+      }
       if(du<STUMP[d.how])return;
     }
-    if(!c){moving=true;for(const t of clusterOf(gone[i].was))sink(g,t.img,x+t.x,y+t.y,clamp(out));return}
+    if(!c){moving=true;for(const t of clusterOf(gone[i].was)){
+      const [tx,ty]=off(t.x,t.y),u=clamp(out);
+      if(solid){view.sinking(i,t.what,u,spot(t));after.push(()=>sink(g,t.img,x+tx,y+ty,u,false))}else sink(g,ink(t.img),x+tx,y+ty,u);
+    }return}
     // Growing: the old trees duck, the new ones shoot up. A tree that gets old only loses its leaves.
     const w=grew[i],gu=during(w,GROW,now),fades=!c.dead&&stageOf(c.age)===3,was=gu<1?clusterOf(w.was):null,cluster=was&&gu<(fades?.5:DUCK)?was:clusterOf(c),fresh=c.at?now-c.at-DROP:1e9,ghost=!board[i];
     if(gu<1||fresh<400)moving=true;if(fresh<0)return;
-    for(const t of cluster){
+    // On a turned board the trees of a cell stand in another order.
+    for(const t of view?[...cluster].sort((a,b)=>off(a.x,a.y)[1]-off(b.x,b.y)[1]):cluster){
       const since=now-born[i]-t.k*70;if(since<0){moving=true;continue}
       if(since<260)moving=true;
       const [sx,sy]=gu>=0&&gu<1&&!fades?t.k<was.length?spring(gu):rise((gu-DUCK)/(1-DUCK)-t.k*.06):fresh<400?rise(fresh/280-t.k*.16):[1,1-.07*bend];
       // The trees lag a little behind their key.
       const up=jump(since,240,5)+Math.round(Math.max(0,-press(i,now))*(.5+t.k%3*.25)),sway=gu>=0&&gu<1&&fades?Math.round(Math.sin(gu*30)):0;
       shade(t,c.dead?5:Math.max(4,[4,6,9,8][stageOf(c.age)]));
-      g.globalAlpha=ghost?.8:front.includes(i)?.3:1;stand(g,t.img,x+t.x*q+sway,y+t.y*q-up,s*sx,s*sy);g.globalAlpha=1;
+      const alpha=ghost?.8:front.includes(i)?.3:1;
+      if(solid)view.tree(i,t.what,{x:t.x*q,y:t.y*q,bx,by,up:up-dy,sway,sx:s*sx,sy:s*sy,alpha});
+      else{const [tx,ty]=off(t.x*q,t.y*q);g.globalAlpha=alpha;stand(g,ink(t.img),x+tx+sway,y+ty-up,s*sx,s*sy);g.globalAlpha=1}
     }
   };
   order.forEach(trees);
+  if(view){view.render(g);for(const f of after)f()}
   if(hybrid===2)for(const i of order){const c=board[i]||(see?.i===i?see.ghost:null);if(c&&!c.dead&&!(during(dying[i],DIE[dying[i]?.how],now)<1))badges(g,c,ox+left(i)+W/2,oy+top(i)+H/2+2+shift(i,now))}
   // Spotlight: everything goes dark, then the cells this moment is about are drawn again.
-  if(busy?.lit&&looks[look].each){
+  if(!view&&lit){
     g.fillStyle='#0b0d11b0';g.fillRect(-20,-20,stage.width+40,stage.height+40);
-    for(const i of order)if(busy.lit.has(i)){g.drawImage(keys[i],0,0,W,31,ox+left(i),oy+top(i)+press(i,now),W,31);edge(g,ox+left(i),oy+top(i)+press(i,now),busy.focus.includes(i)?'#ffffff':'#ffd23e',busy.focus.includes(i)?'':'#ffd23e30');trees(i)}
+    for(const i of order)if(lit.has(i)){g.drawImage(keys[i],0,0,W,31,ox+left(i),oy+top(i)+press(i,now),W,31);edge(g,ox+left(i),oy+top(i)+press(i,now),busy.focus.includes(i)?'#ffffff':'#ffd23e',busy.focus.includes(i)?'':'#ffd23e30');trees(i)}
   }
   if(see?.c)for(const j of see.hit)icon(g,signOf(ruleOf(see.c)),ox+left(j)+W/2,oy+top(j)+H/2+5);
   for(let k=fx.length-1;k>=0;k--)if(now-fx[k].at>=fx[k].len)fx.splice(k,1);
   const pictures=under=>{for(const f of fx)if(f.under===under&&now>=f.at)f.draw(g,(now-f.at)/f.len)};
   pictures(true);if(busy?.piles)drawPiles(g,now);if(busy)drawSum(g,now);pictures(false);
   g.restore();
+  if(view){g.globalCompositeOperation='destination-over';g.fillStyle=lit?'#0e1015':'#16181d';g.fillRect(0,0,stage.width,stage.height);g.globalCompositeOperation='source-over'}
   if(moving||busy||fx.length||q<1||held>=0||struck.some(s=>s&&now-s.at<STRIKE))request();
 }
 function request(){if(!queued){queued=true;requestAnimationFrame(paint)}}
@@ -437,6 +476,10 @@ const size=(i,now)=>!busy?.piles||!looks[look].giant?1:1+height(i,now)*(isHub(i)
 const glass=(i,h,now)=>{const f=busy.from,u=f?(now-f.at)/340:1;return u<1&&f.cells.some(j=>top(j)<top(i)&&Math.abs(left(j)-left(i))<W&&top(i)-top(j)<h+H)?1-.6*Math.sin(Math.PI*u):1};
 function column(g,i,h,now){
   const x=ox+left(i),y=oy+top(i)-h,s=struck[i],t=s?(now-s.at)/STRIKE:1;
+  if(view?.columns()){
+    view.column(i,h,glass(i,h,now));if(t>=0&&t<1)view.mark(i,'',s.color+Math.round(150*(1-t)).toString(16).padStart(2,'0'));
+    return view.mark(i,'#ffd23e','#ffd23e38');
+  }
   g.globalAlpha=glass(i,h,now);if(h>0)wall(g,level(i),x,y,h);g.drawImage(tops[i],x,y);g.globalAlpha=1;
   if(t>=0&&t<1)edge(g,x,y,'',s.color+Math.round(150*(1-t)).toString(16).padStart(2,'0'));edge(g,x,y,'#ffd23e','#ffd23e38');
 }
@@ -518,7 +561,7 @@ function tell(c,now,quiet,{play,knock,show,jolt}){
 }
 function drawGround(g,now){
   for(const [a,b] of busy.edges||[])strike(g,middle(a),middle(b),1,'#a8743a');
-  for(const i of busy.focus||[])if(i>=0&&!lift(i,now))edge(g,ox+left(i),oy+top(i)+press(i,now),'#ffffff','#ffffff1c');
+  for(const i of busy.focus||[])if(i>=0&&!lift(i,now))frame(i,'#ffffff','#ffffff1c',press(i,now));
   if(looks[look].under)for(const i of busy.piles.keys())looks[look].under(g,held4(i,now));
 }
 const held4=(i,now)=>{const p=busy.piles.get(i),[x,y]=middle(i);return {i,x,y:y+shift(i,now),v:amount(i,now),pop:1-easeOutCubic(Math.max(0,Math.min(1,(now-p.at)/240))),now,hub:isHub(i),done:p.done,segs:p.segs,leaf:busy.leaf,peak:busy.peak,size:size(i,now),clear}};
@@ -624,7 +667,8 @@ for(const type of ['pointerup','pointercancel'])addEventListener(type,e=>{
 });
 $('sound').onclick=()=>{sound=!sound;$('sound').setAttribute('aria-pressed',String(sound));if(sound)thock(0);else audio.quiet()};
 function cellAt(e){
-  const box=stage.getBoundingClientRect(),k=stage.width/box.width,x=(e.clientX-box.left)*k-ox-W/2,y=(e.clientY-box.top)*k-oy;
+  const box=stage.getBoundingClientRect(),k=stage.width/box.width;if(view)return view.cellAt((e.clientX-box.left)*k,(e.clientY-box.top)*k);
+  const x=(e.clientX-box.left)*k-ox-W/2,y=(e.clientY-box.top)*k-oy;
   const a=Math.floor((x/32+y/16)/2),b=Math.floor((y/16-x/32)/2);return a>=0&&b>=0&&a<N&&b<N?b*N+a:-1;
 }
 const point=i=>{if(i!==pointed){pointed=i;update()}};
