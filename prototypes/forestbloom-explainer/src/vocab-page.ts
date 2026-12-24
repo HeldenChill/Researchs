@@ -55,7 +55,7 @@ export function sentenceTiles(s: any): string {
   for (const x of reachTxts(s.reach)) t.push(tile(x, 'var(--select)'));
   if (s.kind) t.push(tile(s.kind, 'var(--select)'));
   if (s.filter) t.push(tile('tags ' + s.filter.tags.join(', '), 'var(--select)'));
-  if (s.select) t.push(tile(`pick ${s.select.pick} by ${s.select.by}`, 'var(--select)'));
+  if (s.select) t.push(tile(s.select.onePer ? `one per ${s.select.onePer}` : `pick ${s.select.pick} by ${s.select.by}`, 'var(--select)'));
   if (s.then) {
     t.push(tile('then', 'transparent', 'then'));
     for (const x of reachTxts(s.then.reach)) t.push(tile(x, 'var(--select)'));
@@ -77,7 +77,7 @@ const USES: Record<string, (s: any) => boolean> = {
   'FBW-6': (s) => 'every' in s.when, 'FBW-7': (s) => s.when.always, 'FBW-18': (s) => 'on' in s.when,
   'FBW-19': (s) => !!s.condition, 'FBW-8': (s) => 'range' in s.reach, 'FBW-9': (s) => s.reach.roots,
   'FBW-20': (s) => !!s.reach.in, 'FBW-21': (s) => s.reach.event, 'FBW-22': (s) => !!s.kind,
-  'FBW-10': (s) => !!s.filter, 'FBW-11': (s) => !!s.select,
+  'FBW-10': (s) => !!s.filter, 'FBW-11': (s) => !!s.select?.pick, 'FBW-25': (s) => !!s.select?.onePer,
   'FBW-1': step((d) => d.verb === 'add'), 'FBW-2': step((d) => d.verb === 'boost'), 'FBW-3': step((d) => d.verb === 'change'),
   'FBW-13': step((d) => d.op === 'remove'), 'FBW-12': step((d) => d.op === 'create child'), 'FBW-23': step((d) => d.op === 'create copy'),
   'FBW-4': step((d) => d.verb === 'activate'), 'FBW-5': step((d) => d.verb === 'modify'), 'FBW-14': step((d) => d.what === 'timer'),
