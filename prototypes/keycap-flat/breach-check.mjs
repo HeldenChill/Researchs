@@ -12,7 +12,7 @@ const browsers=[];
 const open=async (view,motion='reduce')=>{
   const browser=await puppeteer.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,protocolTimeout:15000});browsers.push(browser);
   const p=await browser.newPage(),errors=[];p.setDefaultTimeout(10000);p.on('pageerror',e=>errors.push(e.message));
-  await p.emulateMediaFeatures([{name:'prefers-reduced-motion',value:motion}]);await p.setViewport(view);await p.goto(url);
+  await p.emulateMediaFeatures([{name:'prefers-reduced-motion',value:motion}]);await p.setViewport(view);await p.goto(url);if(process.env.VIEW)await p.select('#view',process.env.VIEW);
   const text=id=>p.$eval('#'+id,e=>e.hidden?'':e.textContent),settle=()=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,60))));
   // Middle of cell i on screen. Same numbers as fit() in breach.js.
   const at=i=>p.evaluate(i=>{const s=document.getElementById('stage'),b=s.getBoundingClientRect(),k=b.width/s.width,x=i%6,y=Math.floor(i/6);
@@ -94,8 +94,8 @@ const looks=async (keys,years)=>{
 const rising=async()=>{
   const {p,errors}=await open({width:1280,height:760},'no-preference');
   await p.evaluateOnNewDocument(()=>{let t=1000,q=[];performance.now=()=>t;window.requestAnimationFrame=f=>q.push(f);window.step=()=>{t+=16;const r=q;q=[];for(const f of r)f(t)};
-    const make=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k){return make.call(this,k,{willReadFrequently:true})}});
-  await p.reload();await p.waitForFunction(()=>document.getElementById('stage').width>300,{polling:50});
+    const make=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k,a){return make.call(this,k,k==='2d'?{willReadFrequently:true}:a)}});
+  await p.reload();await p.waitForFunction(()=>document.getElementById('stage').width>300,{polling:50});if(process.env.VIEW)await p.select('#view',process.env.VIEW);
   await p.evaluate(()=>{
     for(let k=0;k<5;k++)step();
     const s=document.getElementById('stage'),g=s.getContext('2d'),x=Math.floor(s.width/2)-32-4*32,y=Math.floor((s.height-252)/2)+34+6*16;

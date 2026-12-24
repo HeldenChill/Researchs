@@ -4,7 +4,8 @@ import {ruleOf,doing,reachOf} from './true-rules.js';
 import {plant,year} from './scoring.js';
 import {story,flow} from './tally.js';
 import {kinds,canvas,mix,stageOf,stageNames,clusterOf,tinted,hybrid,hybridLooks,setHybrid} from './pixel-trees.js';
-import {view} from './view.js';
+import {view,useView} from './view.js';
+import {view3d} from './board3d.js';
 import {mixed,partner,sentence} from './genes.js';
 import * as hand from './hand.js';
 import {portrait,mini,parts,goldSeed,noSeed,demo,demoSize,idle,STILL,fly} from './cards.js';
@@ -48,7 +49,7 @@ function paintLand(){
   const x=(N-1)*W/2,sheet=()=>canvas(N*W,N*H+CLIFF);land=sheet();rims=sheet();
   const g=land.getContext('2d'),e=rims.getContext('2d');
   for(let i=0;i<36;i++){
-    sides(e,i,level(i),x+left(i),top(i));tile(g,i,level(i),x+left(i),top(i));
+    sides(e,i,level(i),x+flatLeft(i),flatTop(i));tile(g,i,level(i),x+flatLeft(i),flatTop(i)); // this sheet is only ever drawn on the flat board
     // The same tile as a loose key, with a side that shows when it jumps.
     const face=tops[i]=canvas(W,31);tile(face.getContext('2d'),i,level(i),0,0);
     const k=keys[i]=canvas(W,H+6),q=k.getContext('2d');q.fillStyle=mix(LAND[level(i)][3],'#0c0f16',.35);
@@ -148,7 +149,7 @@ function paint(){
   const order=[...board.keys()].sort((a,b)=>top(a)-top(b)||a-b);
   // A small tree under the pointer shows through the taller ones in front of it.
   const small=see&&(c=>!c||c.dead||stageOf(c.age)<2)(board[see.i]),front=small?[...board.keys()].filter(j=>top(j)>top(see.i)&&top(j)-top(see.i)<=H&&Math.abs(left(j)-left(see.i))<W):[];
-  const solid=view&&!view.flat,off=(x,y)=>view?view.turn(x,y):[x,y]; // where a tree stands in its cell, also on a turned board
+  const solid=view&&!view.sprites,off=(x,y)=>view?view.turn(x,y):[x,y]; // where a tree stands in its cell, also on a turned board
   const trees=i=>{
     const c=board[i]||(see?.i===i?see.ghost:null),d=dying[i],du=during(d,DIE[d?.how],now),out=during(gone[i],SINK,now);if(!c&&out>=1)return;
     const b=lean[i],bu=during(b,LEAN,now),bend=bu>0&&bu<1?Math.sin(Math.PI*easeOutCubic(bu)):0,bx=bend?Math.round(bend*b.to[0]):0,by=bend?Math.round(bend*b.to[1]):0,x=ox+left(i)+W/2+bx,dy=shift(i,now),y=oy+top(i)+H/2+dy+by,s=size(i,now),q=Math.sqrt(s);
@@ -643,6 +644,14 @@ document.addEventListener('keydown',e=>{
 $('mix').innerHTML=hybridLooks.map((l,i)=>'<option value="'+i+'">'+l+'</option>').join('');
 $('kin').innerHTML=ways.map((n,k)=>'<option value="'+k+'">'+n+'</option>').join('');$('kin').onchange=e=>{way=+e.target.value;$('row').dataset.way=way;thock(5);update()};
 $('mix').onchange=e=>{setHybrid(+e.target.value);thock(4);update()};
+// ---------- the view: the flat board, or the same board in 3D ----------
+const showView=name=>{
+  const three=name!=='flat';if(three)view3d.start();
+  const told=!!busy;skip();
+  view3d.sprites=name==='3d-sprites';if(three)view3d.enter();else view3d.leave();
+  useView(three?view3d:null);$('view').value=name;fit();if(three&&!told)say('Drag the board to turn it.');
+};
+$('view').onchange=e=>{thock(3);showView(e.target.value)};
 [...$('deck').children].forEach((b,k)=>{b.onclick=()=>{cards=!k;hover=null;locked=-1;thock(k);update()}});
 // A card is picked with a click, or thrown onto the board: drag it there and let go.
 let drag=null,dragged=false;const cardAt=e=>e.target.closest?.('[data-id]');

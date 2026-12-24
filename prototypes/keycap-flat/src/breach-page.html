@@ -22,10 +22,10 @@ img{image-rendering:pixelated;display:block}
 /* A frame of two lines, used by everything one reads: plates and the big card. */
 .frame,#plates p{background:var(--panel);border:2px solid var(--moss);box-shadow:inset 0 0 0 2px var(--panel),inset 0 0 0 3px #27343a}
 #turn{position:absolute;left:20px;right:12px;top:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;pointer-events:none}#turn>*{pointer-events:auto}
-#turn>button,#try>*,#set select,#deck button{background:var(--panel);border:2px solid var(--line)}
+#turn>button,#try>*,#set select,#deck button,#sight>*{background:var(--panel);border:2px solid var(--line)}
 #turn>button{padding:6px 16px 8px}
 #year{font-size:32px;border-color:var(--ink)!important}
-#turn>button:hover:not(:disabled),#try button:hover:not(:disabled),#deck button:hover{background:var(--ink);color:var(--panel)}
+#turn>button:hover:not(:disabled),#try button:hover:not(:disabled),#deck button:hover,#sight button:hover{background:var(--ink);color:var(--panel)}
 #turn>button:active:not(:disabled){transform:translateY(2px)}
 #turn>button:disabled,#again:disabled{color:var(--line);cursor:default}
 #sound[aria-pressed=false]{text-decoration:line-through;opacity:.6}
@@ -34,9 +34,10 @@ img{image-rendering:pixelated;display:block}
 #plates b{font-size:28px;font-weight:400;color:var(--ink);line-height:.9}
 #total{display:inline-block;color:var(--gold)!important;transform-origin:0 60%}
 #side{grid-area:side;display:flex;flex-direction:column;gap:8px;padding:18px 20px 12px 0;min-height:0}
-#try,#set{display:flex;gap:6px}
-#try>*,#set select,#deck button{padding:4px 8px 6px}
+#try,#set,#pick,#sight{display:flex;gap:6px}
+#try>*,#set select,#deck button,#sight>*{padding:4px 8px 6px}
 #set select{padding-right:0}#deck button{padding:4px 7px 6px}#look,#mix,#kin{flex:1;border-color:var(--gold)!important}
+#view{border-color:var(--gold)!important}
 #deck{display:flex}#deck button+button{border-left:0}#deck button[aria-pressed=true]{background:var(--tab);color:var(--ink);border-color:var(--moss)}
 #say{color:var(--soft)}
 #story{list-style:none;margin:0;padding:8px 12px 10px;background:var(--panel);border:2px solid var(--line);display:grid;gap:3px;flex:0 1000 auto;min-height:0;overflow-y:auto;scrollbar-width:thin}
@@ -107,7 +108,7 @@ img.flying{width:100px}.held{cursor:grabbing}.card>button:first-child{cursor:gra
 @media (max-width:1119px){
  body{grid-template:"play" minmax(0,1fr) "bar" auto/minmax(0,1fr)}
  #side{grid-area:play;z-index:1;position:relative;padding:84px 12px 10px;pointer-events:none}
- #try,#set,#deck{pointer-events:auto;max-width:330px}#say{max-width:330px;min-height:0;width:fit-content;background:var(--night);box-shadow:0 0 0 4px var(--night)}
+ #try,#set,#pick{pointer-events:auto;max-width:330px}#say{max-width:330px;min-height:0;width:fit-content;background:var(--night);box-shadow:0 0 0 4px var(--night)}
  #story{position:absolute;right:12px;bottom:10px;width:260px}
  #story li:not(.total):nth-last-child(n+4){display:none}
  #story .total{border-top:0;padding-top:0}
@@ -130,7 +131,7 @@ img.flying{width:100px}.held{cursor:grabbing}.card>button:first-child{cursor:gra
  #row{padding-bottom:8px}.card{margin-bottom:calc(var(--up)*4*var(--px))}
  #side{padding-top:12px;gap:6px;font-size:20px}#card{gap:3px}#name{font-size:24px}
 }
-@media (min-width:761px) and (max-width:1119px){#deck{position:absolute;right:12px;top:84px}#card:not(.tip) #demo{display:none}#card:not(.tip) #parts{grid-column:1/-1}#card:not(.tip) p{grid-column:1/-1}
+@media (min-width:761px) and (max-width:1119px){#pick{position:absolute;right:12px;top:84px}#card:not(.tip) #demo{display:none}#card:not(.tip) #parts{grid-column:1/-1}#card:not(.tip) p{grid-column:1/-1}
  #card:not(.tip),#story{left:12px;right:auto;bottom:112px;width:230px;margin:0}#story li:not(.total):nth-last-child(n+3){display:none}}
 @media (prefers-reduced-motion:reduce){.card,#card.tip{animation:none}.card>button:first-child{transition:none}}
 </style>
@@ -145,7 +146,8 @@ img.flying{width:100px}.held{cursor:grabbing}.card>button:first-child{cursor:gra
 <aside id="side" aria-label="Card and settings">
  <p id="try"><select id="look" aria-label="How the score is shown" title="How the score is shown. Keys 1 to 9"></select><button id="again">Show example</button><button id="rate" title="Speed" aria-label="Speed">1×</button></p>
  <div id="set"><select id="mix" aria-label="How a hybrid looks" title="How a hybrid looks"></select><select id="kin" aria-label="How a bred card looks" title="How a bred card looks"></select></div>
- <div id="deck" role="group" aria-label="What can be planted"><button>Cards</button><button>All trees</button></div>
+ <div id="pick"><div id="deck" role="group" aria-label="What can be planted"><button>Cards</button><button>All trees</button></div>
+  <div id="sight"><select id="view" autocomplete="off" aria-label="How the board is drawn" title="How the board is drawn"><option value="flat">Flat</option><option value="3d">3D</option><option value="3d-sprites">3D flat</option></select><button id="spin-home" title="First view (R)" aria-label="First view (R)" hidden>↺</button></div></div>
  <p id="say" aria-live="polite">Pick a card below, then point at a cell to see what it would change.</p>
  <section id="card" class="frame" hidden aria-label="Chosen card or cell"><p id="name"></p><canvas id="demo" aria-hidden="true"></canvas><div id="parts"></div><p id="does"></p><p id="act"><img id="mark" alt="" width="22" height="22"><span id="sign"></span></p><p id="when"></p></section>
  <ol id="story" aria-label="What happened"></ol>

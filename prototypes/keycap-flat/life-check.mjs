@@ -12,8 +12,8 @@ try{
   const p=await browser.newPage(),errors=[];p.setDefaultTimeout(5000);p.on('pageerror',e=>{errors.push(e.message);console.log('page error:',e.message)});
   await p.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'no-preference'}]);await p.setViewport({width:1280,height:760});
   await p.evaluateOnNewDocument(()=>{let t=1000,q=[];performance.now=()=>t;window.requestAnimationFrame=f=>q.push(f);window.step=()=>{t+=16;const r=q;q=[];for(const f of r)f(t)};
-    const make=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k){return make.call(this,k,{willReadFrequently:true})}});
-  await p.goto(url);await p.waitForFunction(()=>document.getElementById('stage').width>300,{polling:50});
+    const make=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k,a){return make.call(this,k,k==='2d'?{willReadFrequently:true}:a)}});
+  await p.goto(url);await p.waitForFunction(()=>document.getElementById('stage').width>300,{polling:50});if(process.env.VIEW)await p.select('#view',process.env.VIEW);
   await p.evaluate(()=>{
     for(let k=0;k<5;k++)step();
     const s=document.getElementById('stage'),g=s.getContext('2d'),ox=Math.floor(s.width/2)-32,oy=Math.floor((s.height-252)/2)+34;

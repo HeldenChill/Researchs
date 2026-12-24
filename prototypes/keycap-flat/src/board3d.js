@@ -2,7 +2,6 @@
 // stands on screen, and draws the land and the trees with three.js on the stage's own pixel grid.
 // At the first view (yaw 45, pitch 30) the land lines up with the flat art pixel for pixel.
 import * as THREE from 'three';
-import {useView} from './view.js';
 import {N,CLIFF,LAND,tile,earth,walls,DEEP} from './land.js';
 import {canvas,mix,random} from './pixel-trees.js';
 import {between,easeInQuad,easeOutCubic,easeInOutCubic} from './pixel-fx.js';
@@ -155,8 +154,7 @@ const forest=pool(trees,()=>{const m=new THREE.Mesh(undefined,shader(TREEVERT,TR
 let count=0;
 
 // ---------- renderer ----------
-const gl=document.createElement('canvas'),renderer=new THREE.WebGLRenderer({canvas:gl,alpha:true,antialias:false,premultipliedAlpha:true});
-renderer.autoClear=false;renderer.outputColorSpace=THREE.LinearSRGBColorSpace;renderer.setClearColor(0x000000,0);
+let gl=null,renderer=null; // made by start(), when 3D is first chosen
 const back=document.createElement('canvas'),backPen=back.getContext('2d'),depthOnly=new THREE.MeshBasicMaterial({colorWrite:false,side:THREE.DoubleSide});
 const post=shader('varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',POST,{map:{value:null},depth:{value:null},texel:{value:new THREE.Vector2()}},{depthTest:false,depthWrite:false}),
   screen=new THREE.Scene(),flatCamera=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
@@ -172,7 +170,7 @@ function layer(){
   renderer.setRenderTarget(null);renderer.clear();renderer.render(screen,flatCamera);
 }
 const rgba=h=>[1,3,5,7].map(k=>k<h.length?parseInt(h.slice(k,k+2),16)/255:1);
-function draw(g,flat){
+function draw(g,sprites){
   cells.forEach(c=>{
     const t=-c.press*UP,front=(c.x+c.y)*FRONT,{top,sides}=c.ground;top.position.y=t+front;
     for(const s of sides){s.position.y=t;s.scale.y=CLIFFH+t;s.material.uniforms.high.value=CLIFF-c.press}
@@ -185,7 +183,7 @@ function draw(g,flat){
   renderer.setRenderTarget(null);renderer.clear();renderer.render(land,camera);
   backPen.clearRect(0,0,back.width,back.height);backPen.drawImage(gl,0,0);
   // Flat sprites are already on the stage, so raised tiles go behind them.
-  g.globalCompositeOperation=flat?'destination-over':'source-over';
+  g.globalCompositeOperation=sprites?'destination-over':'source-over';
   for(const m of used)m.visible=m.userData.alpha>=1;
   layer();g.drawImage(gl,0,0);
   // See-through trees get a pass of their own, so that their dark line is faint too.
@@ -200,8 +198,20 @@ function draw(g,flat){
 }
 
 // ---------- what breach.js asks ----------
-const board={
-  flat:false,
+export const view3d={
+  sprites:false, // the flat trees on the 3D board
+  start(){
+    if(!renderer){
+      gl=document.createElement('canvas');renderer=new THREE.WebGLRenderer({canvas:gl,alpha:true,antialias:false,premultipliedAlpha:true});
+      renderer.autoClear=false;renderer.outputColorSpace=THREE.LinearSRGBColorSpace;renderer.setClearColor(0x000000,0);
+    }
+    return true;
+  },
+  enter(){on=true;$('spin-home').hidden=false;stage.style.touchAction='none'},
+  leave(){
+    on=false;pull=null;turned=false;if(glide){[yaw,pitch]=glide.to;glide=null}
+    $('spin-home').hidden=true;stage.style.touchAction='';
+  },
   fit(w,h,ox,oy,again){
     size={w,h,ox,oy};request=again;renderer.setSize(w,h,false);back.width=w;back.height=h;
     target?.dispose();target=new THREE.WebGLRenderTarget(w,h,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,depthTexture:new THREE.DepthTexture(w,h)});
@@ -220,7 +230,7 @@ const board={
     const c=cells[i];if(color)c.frame.value.set(...rgba(color));
     if(fill){const [r,g,b,a]=rgba(fill),o=c.fill.value,all=a+o.w*(1-a)||1,mixed=(n,m)=>(n*a+m*o.w*(1-a))/all;o.set(mixed(r,o.x),mixed(g,o.y),mixed(b,o.z),all)}
   },
-  columns(){return !this.flat||!still()},
+  columns(){return !this.sprites||!still()},
   column(i,h,alpha){cells[i].lift=h;cells[i].glass.value=alpha},
   // The two dark patches under a tree, as on the flat board. up = height of its tile.
   shadow(i,{x,y,bx=0,by=0,up=0},w){
@@ -249,30 +259,19 @@ const board={
     }else{const k=easeInQuad(between(u,.35,1));this.tree(i,what,{...p,sx:1+.4*k,sy:1-.86*k,sick:height*easeOutCubic(between(u,.02,.45)),wobble:[2.4*between(u,.25,.6),u*16+seed,height]})}
   },
   sinking(i,what,u,p){const d=Math.round(12*easeInQuad(between(u,.25,1)));if(d<12)this.tree(i,what,{...p,up:(p.up||0)-d,sway:u<.5?Math.round(Math.sin(u*55)):0})},
-  render(g){draw(g,this.flat)},
+  render(g){draw(g,this.sprites)},
   cellAt(x,y){
     const ray=new THREE.Vector3(x/size.w*2-1,1-y/size.h*2,-1).unproject(camera),dir=camera.getWorldDirection(new THREE.Vector3());
     ray.addScaledVector(dir,-ray.y/dir.y);const a=Math.floor(ray.x),b=Math.floor(ray.z);return a>=0&&b>=0&&a<N&&b<N?b*N+a:-1;
   }
 };
-useView(board);
 
 // ---------- turning the board ----------
 const stage=$('stage'),aimed=()=>glide?glide.to:[yaw,pitch],spin=d=>{const [y,p]=aimed();go(y+d,p)},reset=()=>{
   const y=aimed()[0];go(YAW+Math.round((y-YAW)/360)*360,PITCH); // the short way home
 };
-// One row in the side panel: what the trees are made of, and the turn buttons.
-const look='background:var(--panel);border:2px solid var(--line);padding:4px 10px 6px';
-const button=(label,title,fn)=>{const b=document.createElement('button');b.textContent=label;b.title=title;b.setAttribute('aria-label',title);b.style.cssText=look;b.onclick=fn;return b};
-const modes=document.createElement('select'),row=document.createElement('div');
-modes.id='trees-mode';modes.setAttribute('aria-label','How trees are drawn');modes.innerHTML='<option value="0">3D trees</option><option value="1">Flat sprites</option>';
-modes.style.cssText=look+';flex:1;border-color:var(--gold)';modes.onchange=()=>{board.flat=modes.value==='1';request()};
-row.style.cssText='display:flex;gap:6px;pointer-events:auto;max-width:330px';
-row.append(modes,button('⟲','Turn left (Z)',()=>spin(-90)),button('⟳','Turn right (X)',()=>spin(90)),button('Reset','First view (R)',reset));
-$('try').after(row);
-let pull=null,turned=false;
-stage.style.touchAction='none';
-stage.addEventListener('pointerdown',e=>{turned=false;if(!e.button)pull={x:e.clientX,y:e.clientY,yaw,pitch,on:false}});
+let on=false,pull=null,turned=false; // on = the 3D board is the one shown
+stage.addEventListener('pointerdown',e=>{turned=false;if(on&&!e.button)pull={x:e.clientX,y:e.clientY,yaw,pitch,on:false}});
 addEventListener('pointermove',e=>{
   if(!pull)return;const dx=e.clientX-pull.x,dy=e.clientY-pull.y;if(!pull.on&&Math.hypot(dx,dy)<8)return;
   pull.on=true;e.stopImmediatePropagation();glide=null;yaw=pull.yaw-dx*.45;pitch=Math.max(14,Math.min(55,pull.pitch+dy*.35));request();
@@ -280,8 +279,7 @@ addEventListener('pointermove',e=>{
 for(const type of ['pointerup','pointercancel'])addEventListener(type,()=>{turned=!!pull?.on;pull=null},true);
 addEventListener('click',e=>{if(turned&&e.target===stage){e.stopImmediatePropagation();turned=false}},true); // a turn is not a planting
 document.addEventListener('keydown',e=>{
-  if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.target.tagName==='SELECT')return;
+  if(!on||e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.target.tagName==='SELECT'&&e.target.id!=='view')return;
   const k=e.key.toLowerCase();if(k==='z')spin(-90);else if(k==='x')spin(90);else if(k==='r')reset();
 });
-document.title='Forest on a slab · 3D';
-$('say').textContent+=' Drag the board to turn it.';
+$('spin-home').onclick=reset;
