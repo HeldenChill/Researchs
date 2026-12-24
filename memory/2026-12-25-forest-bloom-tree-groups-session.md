@@ -32,17 +32,18 @@
 - **No tree hears a birth,** so Linden wakes nobody.
 - Alder multiplies (score × 0.10 without it), Aspen wakes (× 0.18).
 
-**Tested, 56 games, owner said yes** ([results](../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#two-changes-tested)). The set is unchanged, both are switches in `balance.mjs`:
+**Tested, 56 games, owner said yes** ([results](../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#two-changes-tested)). 
 
 - Fig picks the oldest: **failed**, score × 0.86, long chains down. Its victims are 1.7 years old on average, so there is no old neighbor to pick.
-- Cypress hears a birth: score × 1.11, 13% more chains of 3+ steps, its own points 3.8% to 10.7%. Missed the written score rule narrowly. Owner decides.
+- Cypress hears a birth (**owner: yes, in the set now**): score × 1.11, 13% more chains of 3+ steps, its own points 3.8% to 10.7%. Missed the written score rule narrowly.
 
-**Chains and breeding** ([proposal, not approved](../.cursor/plans/design/2026-12-25-forest-bloom-chains-and-breeding.md)):
+**Chains and breeding** ([design](../.cursor/plans/design/2026-12-25-forest-bloom-chains-and-breeding.md)):
 
 - A planting chain cannot pass 4 steps: Aspen wakes the whole connected forest at step 2, so later waking finds nobody. Only trees that turn one event into another lengthen it.
-- **Flaw in the code, not repaired:** the year Linden charges is taken from the parent's genes, so lines are born with ever shorter, even negative, life.
+- **Flaw, repaired:** the year Linden charges was taken from the parent's genes, so lines were born with ever shorter, even negative, life. The tree now carries it itself (`worn`). Old evidence belongs to commit `adb39a4`.
 - Bred numbers never grow. 43% of possible mixes copy a parent.
-- Proposed: different groups, older gives the job and younger the rest. Same group, one number one step better.
+- **Breeding rule tested, 80 games, failed, stays off** (`breedRule: 'age'`): different groups, older gives the job and younger the rest. Same group, one number one step better. Numbers grow, runaway games stop, chains of 3+ halve. Bots do not choose pairs, so planning is not measured.
+- **Fig's kill, open:** the owner wants a new mechanism in place of poison. [Seven ideas](../.cursor/plans/design/2026-12-25-forest-bloom-fig-kill-ideas.md), Claude recommends strangling slowly, then feeding the soil. In the new set poison takes 0.26 trees per kill and no longer reaches Fig. On the pixel page (old trees) it does.
 - Farmer and scorer never plant bred seeds. Use network and saver to test breeding.
 
 ## Next

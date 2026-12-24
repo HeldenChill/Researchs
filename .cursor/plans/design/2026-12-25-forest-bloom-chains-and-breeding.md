@@ -1,6 +1,6 @@
 # Forest_Bloom: more than one chain, and what breeding hands down
 
-**Status:** proposal, 2026-12-25. Nothing here is approved or built, except the two tested switches in `balance.mjs`.
+**Status:** 2026-12-25. Owner approved the life repair and Cypress on birth: both are in the set. The breeding rule was built as a switch and **failed its test** ([results](../../../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#life-repaired-breeding-rule-tested)): numbers grow and runaway games stop, but chains of 3+ steps halve. It stays off. Fig: see [kill ideas](2026-12-25-forest-bloom-fig-kill-ideas.md).
 **Asked by the owner:** "try to think about the only 1 chain can exist, current breed method, and how breed inherit stat, trait".
 **Evidence:** [report](../../../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#two-changes-tested), `breeding.mjs`, `probe-chains.mjs`, `changes.mjs`. CPU: [budget](../../../memory/2026-12-20-forest-bloom-dead-paths-pass-1-opus-handoff.md#cpu-protection-comes-first).
 
@@ -84,7 +84,7 @@ It keeps earlier decisions: when and does are inherited apart, whom stays one bl
 
 **Not known yet:** whether same-group growth makes the economy explode, and what "one step better" means for points from age (3 and 10 are not in a list).
 
-## 5. Order, one at a time
+## 5. Order, one at a time (steps 1 to 3 done)
 
 1. Repair the inherited life. It changes every game that plants bred seeds, so old network and saver numbers stop being comparable.
 2. Cypress hears a birth (tested, see the report).

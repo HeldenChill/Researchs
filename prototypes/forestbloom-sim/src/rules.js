@@ -2,7 +2,7 @@
 import { rootsOf } from './board.js';
 import { covers, reachCells } from './reach.js';
 import { killTree } from './season.js';
-import { breed } from './breed.js';
+import { breedTrees } from './breed.js';
 import { startCooldown } from './boardbreed.js';
 import { isV1, soilMult } from './soil.js';
 
@@ -94,7 +94,7 @@ export function fire(state, tree, i, queue) {
       } else if (step.verb === 'change' && step.op === 'create child') {
         // FBG-14: forced breed ignores readiness; both lose 1 lifespan and start cooldown.
         if (target && target.alive && tree.alive) {
-          state.born.push({ child: breed(tree.genome, target.genome, state.rng, state.cfg), parent: tree, partner: target });
+          state.born.push({ child: breedTrees(state, tree, target), parent: tree, partner: target });
           for (const t of [tree, target]) { t.worn = (t.worn ?? 0) + 1; startCooldown(t); }
         }
       }

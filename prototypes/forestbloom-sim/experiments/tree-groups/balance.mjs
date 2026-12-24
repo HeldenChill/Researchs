@@ -34,8 +34,8 @@ const CHANGES = {
 };
 
 // A silent tree, or every tree of a silent group, stays in the draw but its rule never fires.
-export function newGame({ set, seed, silent, change }) {
-  const s = makeState(seed, { ...CFG, presetSet: set });
+export function newGame({ set, seed, silent, change, breedRule }) {
+  const s = makeState(seed, { ...CFG, presetSet: set, ...(breedRule && { breedRule }) });
   if (set === 'reaction') s.pool.find((g) => g.name === 'Yew').rules[0].reach = { range: 2, shape: 'cross' }; // as agreed 2026-12-17
   if (change) { const [name, edit] = CHANGES[change], g = s.pool.find((p) => p.name === name); g.rules = g.rules.map(edit); }
   for (const g of s.pool) if (silent && (g.name === silent || g.tags[0] === silent)) for (const r of g.rules) r.when = { on: 'never' };

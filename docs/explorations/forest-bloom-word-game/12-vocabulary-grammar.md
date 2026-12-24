@@ -75,7 +75,7 @@ Status: kept (as in 02, 06, 09), widened (same word, more values), new.
 | FBW-5 | modify | DO | changes a setting of the target; needs a setting below | Willow: modify timer −1 | kept |
 | FBW-14 | timer | DO setting of modify | target's `every N` changes by AMOUNT, minimum 1 | Willow: modify timer −1 | kept |
 | FBW-24 | tags | DO setting of modify | target gains tags (values or `mine`) | W3: modify tags blight + mine | new |
-| FBW-15 | read V × k | AMOUNT | amount is value V times k; for a dead tree the value is the years it lived | Fig: add read age × 10; Cypress: add read years lived × 3 | widened |
+| FBW-15 | read V × k | AMOUNT | amount is value V times k; for a dead tree the value is the years it lived | Fig: add read age × 10; Cypress: add read age × 3; a bred tree that counts dead trees: add read years lived × 3 | widened |
 | FBW-17 | to C | TO | the counter or place that receives the step | Alder: add 1 to soil | widened |
 
 Merged out: FBW-16 `mature M` = `reaches age M`. Now values: `neighbor planted` (event `planted`), `deadwood` (kind `snags`).
@@ -126,7 +126,7 @@ Design: `.cursor/plans/design/2026-12-25-forest-bloom-tree-groups.md`. The simul
 | Broadleaf | Maple | tree, every 2, —, range 1, trees, —, one per group, add 30 |
 | Conifer | Yew | tree, every 1, —, range 2 cross, trees, —, all, add read age × 3 |
 | Conifer | Sequoia | tree, every 2, —, range 0, trees, —, all, add read age × 10 |
-| Conifer | Cypress | tree, on death, —, range 1, snags, —, all, add read years lived × 3 |
+| Conifer | Cypress | tree, on birth, —, range 1, trees, —, all, add read age × 3 |
 | Flowering | Linden | tree, every 2, —, range 1, trees, —, pick 1 by oldest, create child to store |
 | Flowering | Rowan | tree, on death, —, range 1, snags, —, all, remove; add 20 |
 | Flowering | Strangler Fig | tree, every 2, —, range 1, trees, tags broadleaf or conifer, pick 1 by random, remove; add read age × 10 |

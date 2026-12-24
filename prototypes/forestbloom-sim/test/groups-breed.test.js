@@ -142,3 +142,31 @@ for (const chainMode of ['waves', 'queue']) test(`a forced birth shortens both p
   assert.equal(s.born.length, 4);
   for (const { child } of s.born) assert.ok([8, 12].includes(child.lifespan), `life ${child.lifespan}`);
 });
+
+// Breeding rule 'age' (owner 2026-12-25, a switch): the older tree gives its job and its body, the younger gives when, whom and reach.
+// Two trees of one group: the older one's whole rule, one number one step better.
+const AGE = { ...CFG, breedRule: 'age' }, kid = (older, younger, cfg = AGE) => breed(G(older), G(younger), makeRng(1), cfg);
+test('age rule, two groups: no luck, job and body from the older, the rest from the younger', () => {
+  const c = kid('Linden', 'Elder');
+  assert.deepEqual(c.rules[0], { when: { on: 'remove' }, reach: { range: 1 }, do: [{ verb: 'change', op: 'create child' }] });
+  assert.deepEqual([c.lifespan, c.breedAge, c.breedCooldown, c.tags], [G('Linden').lifespan, G('Linden').breedAge, G('Linden').breedCooldown, ['flowering']]);
+  assert.deepEqual(kid('Elder', 'Linden').rules[0], { when: { every: 2 }, reach: { range: 1 }, pick: 1, do: [{ verb: 'activate' }] });
+  for (const a of KINDS) for (const b of KINDS) assert.deepEqual(breed(a, b, makeRng(1), AGE), breed(a, b, makeRng(99), AGE));
+});
+test('age rule, two groups: a part that cannot work is still repaired', () => {
+  assert.deepEqual(kid('Birch', 'Oak').rules[0].when, { always: true });
+  assert.deepEqual(kid('Aspen', 'Sequoia').rules[0], G('Aspen').rules[0]); // waking only itself is useless, L15
+});
+test('age rule, one group: points first, then a shorter wait, then a longer life, then nothing', () => {
+  const grown = (n, times) => { let g = G(n); for (let i = 0; i < times; i++) g = breed(g, G(n), makeRng(1), AGE); const r = g.rules[0], d = r.do.find((x) => x.verb === 'add' || x.verb === 'boost'); return [typeof d?.amount === 'object' ? d.amount.times : d?.amount, r.when.every, g.lifespan]; };
+  assert.deepEqual([0, 1, 2, 3].map((i) => grown('Oak', i)), [[20, 2, 12], [30, 2, 12], [30, 1, 12], [30, 1, 12]]);
+  assert.deepEqual([0, 1, 2, 3].map((i) => grown('Yew', i)), [[3, 1, 12], [5, 1, 12], [10, 1, 12], [10, 1, 12]]);
+  assert.deepEqual([0, 1, 2].map((i) => grown('Birch', i)), [[0.5, undefined, 4], [1, undefined, 4], [1, undefined, 6]]);
+  assert.deepEqual([0, 1, 2].map((i) => grown('Linden', i)), [[undefined, 2, 8], [undefined, 1, 8], [undefined, 1, 10]]);
+  assert.deepEqual(kid('Maple', 'Oak').rules[0], { ...G('Maple').rules[0], when: { every: 1 } }); // Maple is already at 30
+});
+test('age rule: on the board the older tree comes first, equal age the one planted first', () => {
+  const child = (ageA, ageB) => { const s = makeState(1, AGE); placeTree(s, structuredClone(G('Linden')), 1, 1, { age: ageA, countdown: [9] }); placeTree(s, structuredClone(G('Elder')), 2, 1, { age: ageB, countdown: [9] }); s.answered = new Set(); runWaves(s, [{ tree: s.trees[0], i: 0 }]); return s.born[0].child.tags[0]; };
+  assert.deepEqual([child(5, 2), child(2, 5), child(3, 3)], ['flowering', 'pioneer', 'flowering']); // Linden acts, its partner may be the older one
+});
+test('the switch is off by default', () => assert.deepEqual(breed(G('Linden'), G('Elder'), makeRng(3), CFG), breed(G('Linden'), G('Elder'), makeRng(3), { ...CFG, breedRule: 'coins' })));

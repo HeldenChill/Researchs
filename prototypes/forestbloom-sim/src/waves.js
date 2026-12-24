@@ -3,7 +3,7 @@ import { rootsOf } from './board.js';
 import { covers } from './reach.js';
 import { selectTargets, multiplier } from './rules.js';
 import { killTree } from './season.js';
-import { breed } from './breed.js';
+import { breedTrees } from './breed.js';
 import { startCooldown } from './boardbreed.js';
 import { isV1, isSoilStep, applySoil, chargeRun } from './soil.js';
 import { distribute } from './distribution.js';
@@ -157,7 +157,7 @@ export function runWaves(state, seeds) {
       } else if (step.op === 'create child') {
         if (tree.alive) {
           const target = cell.tree;
-          state.born.push({ child: breed(tree.genome, target.genome, state.rng, cfg), parent: tree, partner: target });
+          state.born.push({ child: breedTrees(state, tree, target), parent: tree, partner: target });
           for (const t of [tree, target]) { t.worn = (t.worn ?? 0) + 1; startCooldown(t); }
           emit(state, 'birth', tree, target, cell, entry.origin, entry);
         }

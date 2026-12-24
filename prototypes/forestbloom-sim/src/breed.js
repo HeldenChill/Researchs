@@ -83,17 +83,39 @@ export function mutate(genome, rng, cfg = {}) {
   return g;
 }
 
+// cfg.breedRule 'age' (owner 2026-12-25, a switch), two trees of one group: one number one step better.
+// Points first, then a shorter wait, then a longer life. First values, to be tested.
+const GROW = { add: [10, 20, 30], times: [3, 5, 10], boost: [0.5, 1], every: [4, 3, 2, 1] };
+function grow(g) {
+  const r = g.rules[0], next = (list, v) => (list.includes(v) ? list[list.indexOf(v) + 1] : undefined);
+  for (const d of r.do) {
+    const aged = d.verb === 'add' && typeof d.amount === 'object', up = aged ? next(GROW.times, d.amount.times) : next(GROW[d.verb] ?? [], d.amount);
+    if (up !== undefined) { if (aged) d.amount.times = up; else d.amount = up; return; }
+  }
+  const sooner = next(GROW.every, r.when.every);
+  if (sooner) r.when.every = sooner;
+  else g.lifespan = next(MUTATION_LISTS.lifespan, g.lifespan) ?? g.lifespan;
+}
+
+// Two trees on the board. The age rule needs the older one first, equal age the one planted first.
+export function breedTrees(state, t, partner) {
+  const swap = state.cfg.breedRule === 'age' && (partner.age > t.age || (partner.age === t.age && partner.order < t.order));
+  return swap ? breed(partner.genome, t.genome, state.rng, state.cfg) : breed(t.genome, partner.genome, state.rng, state.cfg);
+}
+
+// Default: each part from one parent by a coin. Age rule: job and body from a, the older; when, whom and reach from b.
 export function breed(a, b, rng, cfg) {
-  const coin = () => (rng.next() < 0.5 ? a : b);
+  const byAge = cfg.breedRule === 'age', kin = byAge && a.tags[0] === b.tags[0];
+  const coin = () => (byAge ? a : rng.next() < 0.5 ? a : b), rest = () => (!byAge ? coin() : kin ? a : b);
   const ra = a.rules[0], rb = b.rules[0];
   const ruleOf = (p) => (p === a ? ra : rb);
   const doP = coin();
-  const sel = ruleOf(coin());
-  let when = structuredClone(ruleOf(coin()).when);
+  const sel = ruleOf(rest());
+  let when = structuredClone(ruleOf(rest()).when);
   const doSteps = structuredClone(ruleOf(doP).do);
   const needsAlways = ['boost', 'modify'].includes(doSteps[0].verb);
   if (needsAlways !== !!when.always) when = structuredClone(ruleOf(doP).when); // repair
-  let rule = { when, reach: structuredClone(ruleOf(coin()).reach) };
+  let rule = { when, reach: structuredClone(ruleOf(rest()).reach) };
   if (sel.filter) rule.filter = structuredClone(sel.filter);
   if (sel.pick !== undefined) rule.pick = sel.pick;
   if (sel.by) rule.by = sel.by; // the chooser belongs to the pick
@@ -107,6 +129,7 @@ export function breed(a, b, rng, cfg) {
   if (doP.legacy !== undefined) child.legacy = doP.legacy; // soil v1: no extra RNG draw
   if (doP.sacrifice !== undefined) child.sacrifice = structuredClone(doP.sacrifice);
   child.breedCooldown = coin().breedCooldown ?? 3;
+  if (kin) grow(child);
   if (rng.next() < cfg.mutationChance) {
     const changed = mutate(child, rng, cfg);
     if (!own || canAct(changed.rules[0])) child = changed; // L15 holds after a mutation too

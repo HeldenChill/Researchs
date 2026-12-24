@@ -72,7 +72,7 @@ Rowan and Fig also earn points, but their first step removes something. So they 
 | Broadleaf | **Maple** | every 2 years | next to it | **one tree per group** | scores 30 each |
 | Conifer | Yew | every year | cross, 2 cells | each tree | scores **3 per year of its age** |
 | Conifer | **Sequoia** | every 2 years | itself | itself | scores 10 per year of its own age |
-| Conifer | **Cypress** | when a tree dies next to it | next to it | each dead tree | scores 3 per year that tree lived |
+| Conifer | **Cypress** | when a birth happens next to it (until 2026-12-25: when a tree dies) | next to it | each living tree | scores 3 per year of its age |
 | Flowering | Linden | every 2 years | next to it | oldest tree | makes a child |
 | Flowering | Rowan | when a tree dies next to it | next to it | each dead tree | clears it, scores 20 |
 | Flowering | Fig | every 2 years | next to it | **one Broadleaf or Conifer** | kills it, scores 10 per year of its age |
@@ -91,7 +91,7 @@ Lives: Maple 10 years, Sequoia and Cypress 12, all others as now. New trees can 
 - **Yew** gave 15 per tree once it was 4 years old. Now 15 is what a 5-year-old neighbor gives. The extra age condition goes.
 - **Maple** rewards mixing colors. The answer is visible: count the colors around it.
 - **Sequoia** rewards waiting, and is the best victim for a Fig.
-- **Cypress and Rowan want opposite things.** Cypress earns from dead trees left standing, Rowan clears them. A dead tree still blocks its cell, so keeping it costs something.
+- **Cypress and Rowan listen to opposite things** since 2026-12-25: Cypress to births, Rowan to deaths. Before, both waited for a death.
 - In the older idea list "Cypress" was a working name for a tree that extends lives. This design reuses the name.
 
 ### Who looks for whom
@@ -113,7 +113,7 @@ The other trees take any tree, or dead trees.
 |---|---|---|
 | **`one per group`** (FBW-25) | new word, slot SELECT: keeps one target from each group, the oldest | Maple |
 | `pioneer` | new value of `tags T` | group |
-| `years lived` | new value of `read V`, for dead trees | Cypress |
+| `years lived` | new value of `read V`, for dead trees | Bred trees only, since Cypress hears a birth |
 
 `one per group` passes the entry test: no mix of the 23 words can count different groups. The two experimental soil words stay outside the count.
 

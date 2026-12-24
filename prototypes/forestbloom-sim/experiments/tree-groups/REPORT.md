@@ -170,6 +170,30 @@ A chain started by planting cannot pass 4 steps with these 14 trees. Aspen wakes
 
 Farmer and scorer never plant a bred seed, so nothing above measures bred trees. Findings on breeding and a proposal: [chains and breeding](../../../../.cursor/plans/design/2026-12-25-forest-bloom-chains-and-breeding.md).
 
+## Life repaired, breeding rule tested
+
+Owner: yes. In the set now: **Cypress hears a birth**, and **children get the full life**. A parent still pays one year for a forced birth, but its line no longer inherits the loss. All games above were played before these two changes, at commit `adb39a4`.
+
+The breeding rule (two groups: the older gives job and body, the younger when, whom and reach. One group: one number one step better) is a switch, `breedRule: 'age'`, off by default. 80 games, network and saver, the only quick bots that plant bred seeds. Pass rules were written in `breed-rule.mjs` before the first game.
+
+| | Network: coins | Network: age rule | Saver: coins | Saver: age rule | Pass |
+|---|---|---|---|---|---|
+| Score, age rule against coins | 1 | × 0.99 (0.55 to 1.80) | 1 | × 0.93 (0.61 to 1.44) | **No** |
+| Chains of 3+ steps | 105 | 58 | 73 | 28 | **No** |
+| Base points per act, generation 3 and later | 20.1 | 20.8 | 19.9 | 50.1 | Yes |
+| Games ended by the CPU limit | 4 of 20 | 0 of 20 | 0 | 0 | Yes |
+| Births per game, median of all 20 | 74 | 57 | 102 | 44 | |
+
+Network compares the 16 seeds where both games ended normally.
+
+- **It fails two of four rules, so it stays off.** Predicted: all of the first three hold. Wrong for score and chains.
+- What works: numbers grow, and the runaway games stop.
+- What does not: bred trees wake far fewer others. The cause is not isolated. Counted over all pairs, only slightly fewer children can wake a whole forest (3.3% against 4.3%) or answer an event with an event (15.4% against 17.3%).
+- **These bots never choose who stands beside whom.** The point of the rule, a child the player can plan, is not measured.
+- **Side effect of the life repair:** more network games run away with the coin rule, 4 of 20 now, 1 of 20 before.
+
+What Fig's poison takes, and ideas for a new kill: [Fig kill ideas](../../../../.cursor/plans/design/2026-12-25-forest-bloom-fig-kill-ideas.md).
+
 ## What this run cannot show
 
 - Bots are not players. Only the owner playing shows fun and readability.
@@ -186,3 +210,5 @@ Farmer and scorer never plant a bred seed, so nothing above measures bred trees.
 - Points per tree are `base × mult`, where `mult` is a fire's own boost times the sum of the `mult` of the trees that woke it. The plan's `base × own` missed the chain and gave 43% of Vitality in a check game. A test holds the sum to Vitality.
 - Commands: `node balance.mjs <part>`, `node balance.mjs report`, `node connect.mjs` (replays), `node connect-report.mjs`, `node probe-deaths.mjs` (Fig's kills, plantings alive). The replays: no overrun, highest second 594 ms. Move `evidence/` away before a run with new numbers.
 - Two changes: 56 new games and 28 replays, no overrun, highest second 610 ms. The full simulator suite after the engine change was **stopped by the CPU guard**: one test used 6.4 s of CPU without a pause, then a second overrun of 703 ms. 195 of 203 passed, the 8 stopped ones are all in `vocab.test.js`. That file passed on the same code just before, in a run of its own with three others (52 of 52). The suite was not run again.
+- Breeding rule: 80 games, one overrun (750 ms in a second), none after. The full suite then ran in five parts, one after another: 211 of 211. `same seed, same result` in `run.test.js` cannot pause and used a full processor for about 10 seconds, as before.
+- One check of old against new engine ran without the CPU limiter and ended out of memory: a bred tree's name lists all its ancestors and doubles with each generation. `balance.mjs` shortens the names, the engine itself does not.
