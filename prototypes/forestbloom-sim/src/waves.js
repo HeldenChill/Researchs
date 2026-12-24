@@ -19,6 +19,7 @@ export function emit(state, type, source, affected, cell, origin = 'auto', by = 
 }
 
 const awake = (t) => t.alive && !t.asleep;
+const oldest = (cells) => cells.filter((c) => c.tree).sort((a, b) => b.tree.age - a.tree.age || a.tree.order - b.tree.order)[0];
 const mature = (t, r) => !(r.when.mature > t.age);
 
 // Does listener's rule reach cover the event cell? Roots (owner 2026-12-19): hears only beside itself, acts on the whole network.
@@ -129,7 +130,9 @@ export function runWaves(state, seeds) {
       for (const step of rule.do) if (step.verb === 'transfer' && step.distribution && isV1(state)) {
         planned.push({ tree, step, cell: state.cells.get(entry.cell), destinations: targets, entry });
       }
+      const mate = cfg.breedRule === 'merge' && rule.do.some((d) => d.op === 'create child') ? oldest(targets) : undefined; // L18
       for (const cell of targets) for (const step of rule.do) {
+        if (mate && step.op === 'create child' && cell !== mate) continue;
         if (step.verb === 'transfer' && step.distribution && isV1(state)) continue;
         if (step.verb === 'boost' || step.verb === 'modify' || step === price) continue; // auras: read by multiplier and effectiveN
         planned.push({ tree, step, cell, entry, lockedId: cell.tree?.id ?? null, snag: cell.snag,

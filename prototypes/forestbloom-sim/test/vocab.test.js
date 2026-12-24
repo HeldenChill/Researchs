@@ -57,6 +57,11 @@ test('design section 5 spot checks', () => {
   assert.deepEqual(by('Yew').condition, [{ of: 'self', counter: 'age', reaches: 4 }]);
   assert.equal(by('Alder').kind, 'cells');
 });
+test('only a tree that gives nothing but soil looks at cells', () => {
+  const kind = (...steps) => ruleToSentence({ when: { every: 2 }, reach: { range: 1 }, do: steps }).kind;
+  const soil = { verb: 'add', amount: 1, to: 'soil' }, points = { verb: 'add', amount: 20 };
+  assert.deepEqual([kind(soil), kind(points, soil), kind(soil, points)], ['cells', 'trees', 'trees']);
+});
 test('translator does not mutate input', () => {
   const g = structuredClone(REACTION_PRESETS);
   for (const x of g) genomeToSentences(x);
@@ -73,10 +78,10 @@ test('every bred child validates', () => {
 });
 
 // Task 4: world and player sentences as data
-test('14 world, 3 player, 16 laws, all valid', () => {
+test('14 world, 3 player, 18 laws, all valid', () => {
   assert.deepEqual(WORLD_SENTENCES.map((s) => s.id), Array.from({ length: 14 }, (_, i) => `W${i + 1}`));
   assert.deepEqual(PLAYER_SENTENCES.map((s) => s.id), ['P1', 'P2', 'P3']);
-  assert.deepEqual(LAWS.map((l) => l.id), Array.from({ length: 16 }, (_, i) => `L${i + 1}`));
+  assert.deepEqual(LAWS.map((l) => l.id), Array.from({ length: 18 }, (_, i) => `L${i + 1}`));
   for (const s of [...WORLD_SENTENCES, ...PLAYER_SENTENCES]) assert.deepEqual(validateSentence(s).errors, [], s.id);
 });
 test('only W4 uses then', () => {

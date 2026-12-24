@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { pace } from '../paced.mjs';
 import { breed, mutate } from '../src/breed.js';
 import { groupOf, canAct } from '../src/groups.js';
+import { abilitiesOf, mergeTrees } from '../src/merge.js';
 import { GROUP_PRESETS as KINDS } from '../src/presets.js';
 import { genomeToSentences, validateSentence } from '../src/vocab.js';
 import { makeState, placeTree } from '../src/board.js';
@@ -175,3 +176,13 @@ test('age rule: on the board the older tree comes first, equal age the one plant
   assert.deepEqual([child(5, 2), child(2, 5), child(3, 3)], ['flowering', 'pioneer', 'flowering']); // Linden acts, its partner may be the older one
 });
 test('the switch is off by default', () => assert.deepEqual(breed(G('Linden'), G('Elder'), makeRng(3), CFG), breed(G('Linden'), G('Elder'), makeRng(3), { ...CFG, breedRule: 'coins' })));
+
+// Merged breeding, more in merge.test.js. Here because acts() plays a rule on real boards.
+test('merged children: every ability changes something on a real board', async () => {
+  const dead = [];
+  for (const a of KINDS) for (const b of KINDS) {
+    const rule = mergeTrees(a, b).rules[0];
+    for (const step of abilitiesOf(rule)) { await pace(); if (!acts({ ...rule, do: [step] })) dead.push(`${a.name} x ${b.name}: ${J(step)}`); }
+  }
+  assert.deepEqual(dead, []);
+});

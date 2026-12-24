@@ -8,6 +8,8 @@ import { genomeToSentences, validateSentence } from '../src/vocab.js';
 import { breed } from '../src/breed.js';
 import { makeRng } from '../src/rng.js';
 import { CONFIG } from '../src/config.js';
+import { makeState, placeTree } from '../src/board.js';
+import { runWaves, emit } from '../src/waves.js';
 import { pace } from '../paced.mjs';
 
 const J = JSON.stringify;
@@ -124,4 +126,37 @@ test('deep lines stay sound', async () => {
 });
 test('only for the group set', () => {
   assert.throws(() => breed(G('Oak'), G('Aspen'), makeRng(1), { ...CFG, presetSet: 'classic' }), /breedRule/);
+});
+
+// On the board. First tree: the merged one. List entry: genome, x, y, age.
+const board = (list, cfg = CFG) => {
+  const s = makeState(1, { ...cfg, boardSize: 6 });
+  for (const [g, x, y, a = 0] of list) placeTree(s, { name: 'merged', breedAge: 6, breedCooldown: 3, ...structuredClone(g) }, x, y, { age: a, countdown: [9] });
+  s.answered = new Set();
+  return s;
+};
+const timer = (s) => { runWaves(s, [{ tree: s.trees[0], i: 0 }]); return s; };
+const planting = (s, at) => { const t = s.trees.find((x) => `${x.x},${x.y}` === at); emit(s, 'neighbor planted', t, null, t); runWaves(s, []); return s; };
+const partners = (s) => s.born.map((b) => b.partner.genome.name);
+test('a birth takes one partner, the oldest', () => {
+  const list = [[M('Yew', 'Linden'), 2, 2, 4], [G('Oak'), 3, 2, 5], [G('Maple'), 1, 2, 7]], coins = { ...CFG, breedRule: undefined };
+  assert.deepEqual(partners(timer(board(list))), ['Maple']);
+  assert.deepEqual(partners(timer(board(list, coins))).sort(), ['Maple', 'Oak']);
+});
+test('a birth, equal age: the one planted first', () => {
+  assert.deepEqual(partners(timer(board([[M('Yew', 'Linden'), 2, 2, 4], [G('Oak'), 3, 2, 5], [G('Maple'), 1, 2, 5]]))), ['Oak']);
+});
+test('a birth limits only the birth: points still count every tree', () => {
+  const s = timer(board([[M('Yew', 'Linden'), 2, 2, 4], [G('Oak'), 3, 2, 5], [G('Maple'), 1, 2, 7]]));
+  assert.equal(s.chainLog[0].base, (5 + 7) * 3);
+});
+test('one planting beside a network: one birth', () => {
+  const s = planting(board([[M('Aspen', 'Linden'), 1, 1, 4], [G('Oak'), 2, 1, 5], [G('Maple'), 3, 1, 7], [G('Yew'), 4, 1, 6], [G('Birch'), 1, 2, 0]]), '1,2');
+  assert.deepEqual(partners(s), ['Maple']);
+});
+test('waking on a timer costs a year, waking after an event is free', () => {
+  const paid = timer(board([[M('Oak', 'Aspen'), 2, 2, 4], [G('Alder'), 3, 2, 3]]));
+  assert.deepEqual([paid.chainLog.map((e) => e.name), paid.trees[1].worn], [['merged', 'Alder'], 1]);
+  const free = planting(board([[M('Aspen', 'Oak'), 2, 2, 4], [G('Alder'), 3, 2, 3], [G('Birch'), 1, 2, 0]]), '1,2');
+  assert.deepEqual([free.chainLog.map((e) => e.name), free.trees[1].worn], [['merged', 'Alder'], undefined]);
 });

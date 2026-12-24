@@ -206,7 +206,7 @@ export function ruleToSentence(rule) {
   const tags = r.filter?.tags;
   const steps = r.do ?? [];
   if (tags?.includes('deadwood')) s.kind = 'snags';
-  else if (r.kind === 'cells' || steps.some((d) => d.to === 'soil')) s.kind = 'cells';
+  else if (r.kind === 'cells' || (steps.length && steps.every((d) => d.to === 'soil'))) s.kind = 'cells';
   else s.kind = 'trees';
   const kept = tags?.filter((t) => t !== 'deadwood');
   if (kept?.length) s.filter = { tags: kept };
@@ -309,4 +309,7 @@ export const LAWS = [
   ['L14', "The group follows the job: it is read from the first step of a tree's sentence, never inherited on its own, never mutated."],
   ['L15', 'Every child can act: a mix whose job, its first step, can never change anything becomes the whole sentence of the parent that gave the job.'],
   ['L16', 'Waking for a price: a tree woken by a sentence that also takes years acts first and pays after. No act, no price.'],
+  // A switch under test, not in the set (design 2026-12-25-forest-bloom-merging-abilities).
+  ['L17', 'Merged breeding (switch breedRule merge): one coin picks the body, which gives when, where, whom, life and its abilities. Shared abilities grow one step. Another ability joins at starting size if it can act, two at most. If neither happens, the main ability grows.'],
+  ['L18', 'With merged breeding, a birth takes one partner, the oldest target, and waking on a timer costs each woken tree one year after it acted, or the years the tree takes anyway.'],
 ].map(([id, text]) => ({ id, text }));

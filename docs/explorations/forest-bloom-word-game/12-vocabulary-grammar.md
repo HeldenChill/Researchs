@@ -185,8 +185,12 @@ Design: `.cursor/plans/design/2026-12-25-forest-bloom-tree-groups.md`. The simul
 | L14 | The group follows the job: it is read from the first step of a tree's sentence, never inherited on its own, never mutated. |
 | L15 | Every child can act: a mix whose job, its first step, can never change anything becomes the whole sentence of the parent that gave the job. |
 | L16 | Waking for a price: a tree woken by a sentence that also takes years acts first and pays after. No act, no price. |
+| L17 | Merged breeding (switch breedRule merge): one coin picks the body, which gives when, where, whom, life and its abilities. Shared abilities grow one step. Another ability joins at starting size if it can act, two at most. If neither happens, the main ability grows. |
+| L18 | With merged breeding, a birth takes one partner, the oldest target, and waking on a timer costs each woken tree one year after it acted, or the years the tree takes anyway. |
 
 L14 and L15 hold for the group set only. In the older sets a child draws its tags from one parent, as in L10.
+
+**L17 and L18 are under test, not part of the set** ([design](../../../.cursor/plans/design/2026-12-25-forest-bloom-merging-abilities.md)). While the switch `breedRule: 'merge'` is on, L17 stands in place of L10 and L15.
 
 ## 6. Discussion board
 
