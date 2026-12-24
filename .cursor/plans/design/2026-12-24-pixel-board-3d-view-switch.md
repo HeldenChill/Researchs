@@ -1,6 +1,6 @@
 # Pixel board: Flat and 3D view switch
 
-Date: 2026-12-24. Status: **draft, waiting for owner review.**
+Date: 2026-12-24. Status: **built and merged to main 2026-12-25.** Owner: "3D is good. Keep it".
 
 ## Why
 

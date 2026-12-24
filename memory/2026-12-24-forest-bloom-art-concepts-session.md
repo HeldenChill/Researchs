@@ -61,6 +61,11 @@ Do not draw a new theme or style round, and do not continue Living keycaps, unle
 | 27 | "i want each tree in hand is a card, and have balatro style like this http://127.0.0.1:8771/" (the Game Product page) | Hand and seeds rebuilt as [Balatro style cards](#pixel-cards-in-one-hand). |
 | 28 | "make it pixel art too, and center all card (even the card be breed). Try other way to showing that what card randomfrom pool, what card is hybrid, now it Ui is terrible" | [Pixel cards in one hand](#pixel-cards-in-one-hand), three ways to show a bred card. |
 | 29 | "ok, update memory with this all session's content. Update playbook to absord all experience we gain in this session too" | Stopped here. The question which way reads best for bred cards was not answered. |
+| 30 | "try to build a 3D version of this demo" | Throwaway 3D page. No verdict then. |
+| 31 | Asked for a plan, picked "view switch", started it, then "stop" and "We will continue in other new session" | [Flat and 3D view switch](#flat-and-3d-view-switch), Tasks 1 and 2 built. |
+| 32 | "continue" with the plan (new session, 2026-12-24 to 25) | Tasks 3 and 4 done, all planned checks passed. |
+| 33 | "yeah, 3D is good. Keep it, and merge it into main for me" | **3D stays, as a choice next to Flat.** Merged, branch deleted. |
+| 34 | "update memory with this all session's content. Update playbook to absord all experience we gain in this session too. We will continue in other new session" | Stopped here. Claude's question whether to push `main` was not answered. |
 
 ## Flat and 3D view switch
 
@@ -78,6 +83,13 @@ Do not draw a new theme or style round, and do not continue Living keycaps, unle
 **On the page now:** one dropdown, Flat / 3D / 3D flat, in the row of Cards and All trees, and a ↺ button in 3D. Drag, `Z`, `X` and `R` turn the board. Claude looked at 3D at 1280, 800 and 390 px wide: no new row and no cell newly covered. The page grew to about 670 KB. The owner on the switch: "3D is good".
 
 **Decided 2026-12-25:** 3D stays, as a choice next to Flat. Making it the default or replacing Flat was not discussed.
+
+**Open from this session**
+
+- Push `main` to `origin`: asked, not answered. Do not push without a yes.
+- The CPU budget was written for simulation runs. Browser checks follow it as "one at a time", but a single one passes 70 % at moments. Nothing pauses it. Ask the owner only if heat comes up.
+- Optional: the ↺ fault under "Useful" below. Write a check that fails first.
+- The scratch folder `.superpowers/sdd/2026-12-24-pixel-board-3d-view-switch/` (outside git) is no longer needed, except `gate.sh`, which runs page checks in a chosen view, one at a time. Claude left it, because the owner was not asked about deleting it.
 
 **Useful**
 
@@ -416,4 +428,4 @@ About one web search per theme, so the list is not complete. Check store pages b
 - **Scoring feel:** Keypop Gameplay demo, styles 1, 3, 6, 8.
 - Older handoffs say the grove and dead-path work is uncommitted. Both are on `main` (`9dd37a4`, `e2f0570`).
 
-Related: [grove looks](2026-12-22-forest-bloom-grove-art-session.md) · [Keypop](2026-12-22-forest-bloom-keypop-session.md) · [design and simulation](2026-12-20-forest-bloom-dead-paths-session.md) · Playbook v3.52: [one hand of pixel cards](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#pixel-hand-2026-12-24), [cards, life and hybrids](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#cards-life-2026-12-24), [points you can see](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#seen-not-read-2026-12-24), [finding a theme](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#art-concepts-2026-12-24), [whole board and one meaning per visual](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#one-meaning-2026-12-24). For any simulation work follow the [CPU budget](2026-12-20-forest-bloom-dead-paths-pass-1-opus-handoff.md#cpu-protection-comes-first).
+Related: [grove looks](2026-12-22-forest-bloom-grove-art-session.md) · [Keypop](2026-12-22-forest-bloom-keypop-session.md) · [design and simulation](2026-12-20-forest-bloom-dead-paths-session.md) · Playbook v3.53: [a second view beside the flat board](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#view-switch-2026-12-25), [one hand of pixel cards](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#pixel-hand-2026-12-24), [cards, life and hybrids](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#cards-life-2026-12-24), [points you can see](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#seen-not-read-2026-12-24), [finding a theme](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#art-concepts-2026-12-24), [whole board and one meaning per visual](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#one-meaning-2026-12-24). For any simulation work follow the [CPU budget](2026-12-20-forest-bloom-dead-paths-pass-1-opus-handoff.md#cpu-protection-comes-first).
