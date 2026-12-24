@@ -132,18 +132,19 @@ test('roll: the floor, even when every roll goes down', () => {
   assert.deepEqual(line(G('Birch'), LOW), [[{ verb: 'boost', amount: 0.5 }], { range: 1 }, 4]);
   assert.deepEqual(line(G('Strangler Fig'), LOW)[0], [years(1), age(3)]);
 });
-test('roll: 1 in 10 down, 1 in 10 up, 2 in 10 up when both parents have the ability', () => {
-  const rng = makeRng(5), n = 4000, share = (body, other, read, start) => {
-    const seen = Array.from({ length: n }, () => read(driftStats(mergeTrees(body, other), body, other, rng)));
+test('roll: 1 in 10 down, 1 in 10 up, 2 in 10 up when both parents have the ability', async () => {
+  const rng = makeRng(5), n = 4000, share = async (body, other, read, start) => {
+    const seen = [];
+    for (let i = 0; i < n; i++) { seen.push(read(driftStats(mergeTrees(body, other), body, other, rng))); await pace(); }
     return [seen.filter((x) => x < start).length / n, seen.filter((x) => x > start).length / n];
   };
   const near = (got, want) => got.forEach((x, i) => assert.ok(Math.abs(x - want[i]) < 0.025, `${got} against ${want}`));
   const points = (t) => t.rules[0].do.find((d) => abilityOf(d) === 'points').amount, reach = (t) => t.rules[0].reach.range;
-  near(share(G('Oak'), G('Aspen'), points, 20), [0.1, 0.1]);
-  near(share(G('Oak'), G('Hawthorn'), points, 20), [0.1, 0.2]);
-  near(share(G('Elder'), G('Oak'), (t) => t.lifespan, 10), [0.1, 0.1]);
-  near(share(G('Elder'), G('Oak'), reach, 1), [0, 0.1]);
-  near(share(G('Elder'), G('Aspen'), reach, 1), [0, 0.2]); // waking has no number, its reach is its size
+  near(await share(G('Oak'), G('Aspen'), points, 20), [0.1, 0.1]);
+  near(await share(G('Oak'), G('Hawthorn'), points, 20), [0.1, 0.2]);
+  near(await share(G('Elder'), G('Oak'), (t) => t.lifespan, 10), [0.1, 0.1]);
+  near(await share(G('Elder'), G('Oak'), reach, 1), [0, 0.1]);
+  near(await share(G('Elder'), G('Aspen'), reach, 1), [0, 0.2]); // waking has no number, its reach is its size
 });
 test('the price is not an ability', () => {
   const names = (g) => abilitiesOf(g.rules[0]).map(abilityOf);

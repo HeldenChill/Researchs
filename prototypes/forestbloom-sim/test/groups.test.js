@@ -12,6 +12,7 @@ import { makeRng } from '../src/rng.js';
 import { CONFIG } from '../src/config.js';
 import { runEconomyGame, ECONOMY_CFG } from '../src/economy-run.js';
 import { BOTS } from '../src/bots.js';
+import { pace } from '../paced.mjs';
 
 const G = (n) => structuredClone(GROUP_PRESETS.find((p) => p.name === n)), WALNUT = G('Walnut');
 
@@ -51,10 +52,11 @@ test('the set is a choice', () => {
 // Results of the old set. New numbers 2026-12-25: children no longer inherit the year a parent paid for a forced birth.
 // Before: farmer 150054.4140625, 92, 0 and network 12947.5, 103, 50. The farmer plants no bred seed: only its luck shifts, because
 // a mutation of life 7 (not in the word list) drew no number. With mutation off, old and new farmer games are equal (seeds 1 to 3).
-test('old set games are unchanged', () => {
+test('old set games are unchanged', async () => {
   const cfg = { ...ECONOMY_CFG, scoring: 'd', snagRot: 2, boardSize: 8 };
   const r = (bot) => { const x = runEconomyGame(1, cfg, BOTS[bot]); return [x.finalVitality, x.births, x.hybridsPlanted]; };
   assert.deepEqual(r('farmer'), [199380.33203125, 111, 0]);
+  await pace(); // two whole games in one go are over the CPU budget
   assert.deepEqual(r('network'), [13828.75, 141, 66]);
 });
 
