@@ -4,9 +4,12 @@
 
 ## Start here: breeding
 
-The second session of the day closed at `abaea59` with Fig's new kill and Walnut in the set. Breeding is next (owner: "we will fix breed later"). Nothing about it is designed or approved yet.
+The second session of the day closed at `abaea59` with Fig's new kill and Walnut in the set. Breeding is next (owner: "we will fix breed later"). **The [design](../.cursor/plans/design/2026-12-25-forest-bloom-merging-abilities.md) is approved, the [plan for step A](../.cursor/plans/implement/2026-12-25-forest-bloom-merging-abilities.md) is written. Nothing is built.**
 
-**The question the owner has not answered:** when the player breeds two trees, what should they feel or be trying to get? A planning tool, a surprise, or a way to make stronger trees lead to different rules. Ask this first, then lay out approaches.
+**What the owner wants from breeding**
+- Players discover both intended and surprising combinations themselves (2026-12-17, [seed energy note](2026-12-17-forest-bloom-seed-energy.md)). An earlier version of this file called this unanswered. It was not.
+- Over many generations: first the numbers grow, second the abilities of both parents merge into a new one. So DOES is broken into seven abilities.
+- Picked: two slots per tree first (approach A), then a few special pairs as recipes (approach C). A recipe must not cost a new word lightly.
 
 **How it works today** (details in the [design, sections 2 and 3](../.cursor/plans/design/2026-12-25-forest-bloom-chains-and-breeding.md)): at year end two touching trees past their breeding age breed, and Linden forces a birth when it acts. Does, when, whom, reach, life and breeding age each come from one parent by a hidden coin. The child goes to the seed store.
 
@@ -17,7 +20,7 @@ The second session of the day closed at `abaea59` with Fig's new kill and Walnut
 | The player cannot foresee the child | Against the owner's rule that the picture must explain |
 
 **Ideas so far**
-- Show two possible children, the player picks one. From Claude, told to the owner, not discussed.
+- Show two possible children, the player picks one. **Rejected by the owner:** twenty births would mean twenty choices.
 - Older gives the job, younger the rest. Tested and failed (table below), switch `breedRule: 'age'`.
 
 **Know before testing**
