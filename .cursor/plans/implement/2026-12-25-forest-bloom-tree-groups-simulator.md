@@ -324,7 +324,7 @@ The explainer page shows words and laws from `vocab.js`, but it is not rebuilt h
 
 A **silent** tree keeps its body, group and place in the draw, but its rule never fires (`when: { on: 'never' }`). So the hands stay the same and only the rule is missing. Farmer and scorer plant no hybrids, so silent rules do not spread.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 - `counts`: job numbers per part as in the table, 544 in all, all keys different.
 - `silent`: with Sequoia silent, Sequoia makes 0 points in a farmer game, and the first hand equals the first hand of the full game with that seed.
@@ -334,7 +334,7 @@ A **silent** tree keeps its body, group and place in the draw, but its rule neve
 
 Run: `node --test --test-isolation=none --import ../../paced.mjs balance.test.mjs` from `experiments/tree-groups/`. Expected: FAIL, module not found.
 
-- [ ] **Step 2: Implement.** `await pacer.tick()` before the bot, after the bot and after `endSeason` of each season. Clear `chainLog` and `log` every season, and shorten hybrid names over 40 letters, as `playGame` in `experiments/tree-generation/roster.mjs` does. A game over 15 s of processor time is stopped, saved as `stopped: true` and listed in the report. One line is appended per finished game. Each part ends by printing the pacer report.
+- [x] **Step 2: Implement.** `await pacer.tick()` before the bot, after the bot and after `endSeason` of each season. Clear `chainLog` and `log` every season, and shorten hybrid names over 40 letters, as `playGame` in `experiments/tree-generation/roster.mjs` does. A game over 15 s of processor time is stopped, saved as `stopped: true` and listed in the report. One line is appended per finished game. Each part ends by printing the pacer report.
 
 `report` prints Markdown: per set and bot the median, lowest and highest Vitality and the three kinds with the largest share; per silent tree or group the median of silent / full by seed, and in how many seeds silent was better. Warnings, from design section 9:
 
@@ -346,9 +346,9 @@ Run: `node --test --test-isolation=none --import ../../paced.mjs balance.test.mj
 | Group always harms | silent is better in every seed |
 | Rowan against Cypress is one-sided | one is better silent in 18 or more of 20 seeds, the other in 2 or fewer |
 
-- [ ] **Step 3: Run the tests again.** Expected: PASS.
+- [x] **Step 3: Run the tests again.** Expected: PASS.
 
-- [ ] **Step 4: Commit** `feat(forestbloom-sim): balance script for the group set`
+- [x] **Step 4: Commit** `feat(forestbloom-sim): balance script for the group set`
 
 ---
 
