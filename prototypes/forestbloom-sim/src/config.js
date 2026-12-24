@@ -11,8 +11,8 @@ export const CONFIG = {
   seasonMode: 'single', energyYield: 1,
   // Snag rot: seasons a snag lasts before it clears by itself. Infinity = off.
   snagRot: Infinity,
-  // What a kill by a tree leaves: poison when the victim was young. Soil per year it lived is `killSoil`: 1 in the group set, else 0 (W14, src/season.js).
-  killPoison: true,
+  // What a kill by a tree leaves (src/season.js), by set unless given here:
+  //   killPoison: poison when the victim was young. Old sets yes, group set no (W3, W4). killSoil: soil per year it lived. Old sets 0, group set 1 (W14).
   // Lifespan scale (owner pick C, 2026-12-17): a tree lives genome lifespan x lifeScale seasons.
   lifeScale: 1,
   // Soil Language v1 (design 2026-12-19): scalar = one uncapped number per cell, v1 = src/soil.js. v1 needs waves and scoring d.

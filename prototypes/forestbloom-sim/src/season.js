@@ -16,10 +16,10 @@ export function takeYears(state, tree, years) {
 // Group set only: a dead tree remembers the years it lived (Cypress).
 const lived = (state, tree) => (grouped(state.cfg) ? { lived: tree.age } : {});
 
-// age: normal snag. removed: old (age >= lifespan - oldAgeMargin) gives a normal snag, young a blight snag.
+// age: normal snag. removed: old (age >= lifespan - oldAgeMargin) gives a normal snag, young a blight snag. The group set has no blight.
 export function killTree(state, tree, cause) {
   const old = tree.age >= lifeOf(state, tree) - state.cfg.oldAgeMargin;
-  const blight = cause === 'removed' && !old && state.cfg.killPoison !== false;
+  const blight = cause === 'removed' && !old && (state.cfg.killPoison ?? !grouped(state.cfg));
   const cell = state.cells.get(key(tree.x, tree.y));
   depositDeath(state, tree, lifeOf(state, tree), old, cause);
   if (cause === 'removed') cell.soil += tree.age * (state.cfg.killSoil ?? (grouped(state.cfg) ? 1 : 0)); // W14

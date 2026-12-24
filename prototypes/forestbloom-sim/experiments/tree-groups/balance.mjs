@@ -10,7 +10,7 @@ import { startSeason, endSeason } from '../../src/economy.js';
 import { ECONOMY_CFG } from '../../src/economy-run.js';
 import { BOTS } from '../../src/bots.js';
 import { GROUPS } from '../../src/groups.js';
-import { GROUP_PRESETS, WALNUT } from '../../src/presets.js';
+import { GROUP_PRESETS, REACTION_PRESETS, WALNUT } from '../../src/presets.js';
 import { makePacer } from '../dead-paths/pass-1/pacer.mjs';
 
 const CFG = { ...ECONOMY_CFG, scoring: 'd', snagRot: 2, boardSize: 8, lifeScale: 1 };
@@ -28,10 +28,12 @@ export const PARTS = {
 };
 export const keyOf = (j) => [j.set, j.bot, j.seed, j.silent ?? ''].join('|');
 
-// Switches for tests, not in the set: [tree, its rule, world rules]. walnut: a 15th tree, and no old poison. walnut-for-willow: the same in Willow's slot, 14 trees. All others are other kills for Fig. The set has two years per act and soil.
+// Switches for tests, not in the set: [tree, its rule, world rules]. All were played before Walnut took Willow's place, so all put Willow back.
+//   willow: the set before Walnut, with the old poison. walnut: the same with Walnut as a 15th tree, no poison. The others are other kills for Fig:
 //   fig-fast: the kill until 2026-12-25, at once, with poison. fig-oldest: the same on the oldest tree. fig-clean: the same without poison.
 //   fig-strangle: one year per act, no soil. fig-strangle-feed: one year per act, with soil.
-const FIG = 'Strangler Fig', noSoil = { killSoil: 0 };
+const FIG = 'Strangler Fig', WILLOW = { ...REACTION_PRESETS.find((p) => p.name === 'Willow'), tags: ['pioneer'] };
+const poison = { killPoison: true }, noSoil = { ...poison, killSoil: 0 };
 const fast = (by) => ({ by: _, ...r }) => ({ ...r, ...(by && { by }), do: [{ verb: 'change', op: 'remove' }, r.do[1]] });
 const oneYear = (r) => ({ ...r, do: [{ verb: 'add', amount: -1, to: 'lifespan' }, r.do[1]] });
 const CHANGES = {
@@ -39,17 +41,17 @@ const CHANGES = {
   'fig-oldest': [FIG, fast('oldest'), noSoil],
   'fig-clean': [FIG, fast(), { ...noSoil, killPoison: false }],
   'fig-strangle': [FIG, oneYear, noSoil],
-  'fig-strangle-feed': [FIG, oneYear],
+  'fig-strangle-feed': [FIG, oneYear, poison],
+  willow: ['Willow', (r) => r, poison],
   walnut: ['Walnut', (r) => r, { killPoison: false }],
-  'walnut-for-willow': ['Walnut', (r) => r, { killPoison: false }],
 };
 
 // A silent tree, or every tree of a silent group, stays in the draw but its rule never fires.
 export function newGame({ set, seed, silent, change, breedRule }) {
   const s = makeState(seed, { ...CFG, presetSet: set, ...(breedRule && { breedRule }), ...CHANGES[change]?.[2] });
   if (set === 'reaction') s.pool.find((g) => g.name === 'Yew').rules[0].reach = { range: 2, shape: 'cross' }; // as agreed 2026-12-17
+  if (CHANGES[change]) s.pool[s.pool.findIndex((g) => g.name === 'Walnut')] = structuredClone(WILLOW);
   if (change === 'walnut') s.pool.push(structuredClone(WALNUT));
-  if (change === 'walnut-for-willow') s.pool[s.pool.findIndex((g) => g.name === 'Willow')] = structuredClone(WALNUT);
   if (change) { const [name, edit] = CHANGES[change], g = s.pool.find((p) => p.name === name); g.rules = g.rules.map(edit); }
   for (const g of s.pool) if (silent && (g.name === silent || g.tags[0] === silent)) for (const r of g.rules) r.when = { on: 'never' };
   return s;

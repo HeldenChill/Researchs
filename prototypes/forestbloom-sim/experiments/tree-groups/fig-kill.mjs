@@ -16,7 +16,7 @@
 //   feed2:    feed, but each act takes two years (owner said yes, 2026-12-25, after the five parts above). Same three rules.
 // The question: does a faster kill bring back the long chains? Predictions, before its first game: passes 1 and 3. Kills 60 to 75% of
 //   today (feed 48%), victims about 5 years old, chains of 4+ steps 40 to 55% of today, so rule 2 fails again. Score 0.6 to 0.9 of feed.
-// feed2 is in the set since then (owner). "today" means the kill before it, the switch fig-fast. All 168 games can still be played again.
+// feed2 was the set until Walnut took Willow's place the same day, now the switch willow. "today" means the kill before it, the switch fig-fast. All 168 games can still be played again.
 import os from 'node:os';
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { PARTS, playJob } from './balance.mjs';
@@ -24,7 +24,7 @@ import { newTally, readLog } from './connect.mjs';
 import { makePacer } from '../dead-paths/pass-1/pacer.mjs';
 
 const FILE = new URL('./evidence/fig-kill.jsonl', import.meta.url), FIG = 'Strangler Fig', id = (r) => `${r.kill}|${r.bot}|${r.seed}`;
-const KILLS = { today: { change: 'fig-fast' }, silent: { silent: FIG, change: 'fig-fast' }, clean: { change: 'fig-clean' }, strangle: { change: 'fig-strangle' }, feed: { change: 'fig-strangle-feed' }, feed2: {} };
+const KILLS = { today: { change: 'fig-fast' }, silent: { silent: FIG, change: 'fig-fast' }, clean: { change: 'fig-clean' }, strangle: { change: 'fig-strangle' }, feed: { change: 'fig-strangle-feed' }, feed2: { change: 'willow' } };
 const read = () => (existsSync(FILE) ? readFileSync(FILE, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
 const jobs = (kill) => [...PARTS['bots-new'].filter((j) => j.bot === 'farmer'), ...PARTS['scorer-new']].map((j) => ({ ...j, ...KILLS[kill], kill }));
 

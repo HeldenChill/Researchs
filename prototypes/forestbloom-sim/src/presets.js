@@ -69,8 +69,12 @@ const GROUP_RULES = {
   Sequoia: { when: { every: 2 }, reach: { range: 0 }, do: add(age(10)) },
   Cypress: { when: { on: 'birth' }, reach: { range: 1 }, do: add(age(3)) }, // heard a death until 2026-12-25
 };
+// Walnut stands in Willow's place since 2026-12-25 (design 2026-12-25-forest-bloom-poison-hurry).
+// It wakes its neighbours, each pays a year after it acted (L16, src/waves.js).
+export const WALNUT = { name: 'Walnut', tags: ['pioneer'], lifespan: 8, breedAge: 4, breedCooldown: 3,
+  rules: [{ when: { every: 1 }, reach: { range: 1 }, do: [{ verb: 'activate' }, { verb: 'add', amount: -1, to: 'lifespan' }] }] };
 export const GROUP_PRESETS = [
-  ...REACTION_PRESETS,
+  ...REACTION_PRESETS.map((p) => (p.name === 'Willow' ? WALNUT : p)),
   { name: 'Maple', lifespan: 10, breedAge: 5, breedCooldown: 3 },
   { name: 'Sequoia', lifespan: 12, breedAge: 6, breedCooldown: 3 },
   { name: 'Cypress', lifespan: 12, breedAge: 6, breedCooldown: 3 },
@@ -78,6 +82,3 @@ export const GROUP_PRESETS = [
   const rules = structuredClone(GROUP_RULES[p.name] ? [GROUP_RULES[p.name]] : p.rules);
   return { ...p, tags: [groupOf(rules[0])], rules };
 });
-// A switch, not in the set (design 2026-12-25-forest-bloom-poison-hurry): wakes its neighbours, each pays a year after it acted (L16, src/waves.js).
-export const WALNUT = { name: 'Walnut', tags: ['pioneer'], lifespan: 8, breedAge: 4, breedCooldown: 3,
-  rules: [{ when: { every: 1 }, reach: { range: 1 }, do: [{ verb: 'activate' }, { verb: 'add', amount: -1, to: 'lifespan' }] }] };

@@ -73,20 +73,20 @@ test('every bred child validates', () => {
 });
 
 // Task 4: world and player sentences as data
-test('14 world, 3 player, 15 laws, all valid', () => {
+test('14 world, 3 player, 16 laws, all valid', () => {
   assert.deepEqual(WORLD_SENTENCES.map((s) => s.id), Array.from({ length: 14 }, (_, i) => `W${i + 1}`));
   assert.deepEqual(PLAYER_SENTENCES.map((s) => s.id), ['P1', 'P2', 'P3']);
-  assert.equal(LAWS.length, 15);
+  assert.deepEqual(LAWS.map((l) => l.id), Array.from({ length: 16 }, (_, i) => `L${i + 1}`));
   for (const s of [...WORLD_SENTENCES, ...PLAYER_SENTENCES]) assert.deepEqual(validateSentence(s).errors, [], s.id);
 });
 test('only W4 uses then', () => {
   assert.deepEqual(WORLD_SENTENCES.filter((s) => s.then).map((s) => s.id), ['W4']);
 });
-test('only W7 and Fig of the group set take years of life', () => {
+test('only W7, and Walnut and Fig of the group set, take years of life', () => {
   const trees = [...REACTION_PRESETS.map((g) => [g, 'old']), ...GROUP_PRESETS.map((g) => [g, 'group'])].flatMap(([g, set]) => genomeToSentences(g).map((s) => ({ ...s, id: `${set} ${g.name}` })));
   const all = [...WORLD_SENTENCES, ...PLAYER_SENTENCES, ...trees];
   const hits = all.filter((s) => s.do.some((d) => d.to === 'lifespan')).map((s) => s.id);
-  assert.deepEqual(hits, ['W7', 'group Strangler Fig']);
+  assert.deepEqual(hits, ['W7', 'group Walnut', 'group Strangler Fig']);
 });
 test('every sentence names the code it replaces', () => {
   for (const s of [...WORLD_SENTENCES, ...PLAYER_SENTENCES]) assert.match(s.replaces, /src\/\w+\.js/, s.id);
@@ -126,8 +126,7 @@ test('shape limits', () => {
   assert.equal(s({ parts: [{ range: 1 }, { range: 1 }, { range: 1 }, { range: 1 }] }), false);
   assert.equal(s({ roots: true, shape: 'cross' }), false);
 });
-test('15 laws, L13 joins reach parts', () => {
-  assert.equal(LAWS.length, 15);
+test('L13 joins reach parts', () => {
   assert.equal(LAWS[12].text, 'The parts of a reach add up; a cell counts once.');
 });
 test('shaped bred children validate', () => {

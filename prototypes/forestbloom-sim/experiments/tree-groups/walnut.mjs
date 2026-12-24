@@ -13,6 +13,7 @@
 //   3 passes for farmer and scorer. The network part is the risk: "every year" can reach Linden's job.
 // Known flaw of the silent network games: children can inherit "never" from the silent Walnut, so that side is a little too weak.
 //
+// swap is in the set since then (owner), so it needs no switch. "Today" is the set before it, the switch willow.
 // swap (owner said yes after the four parts above failed rule 1). The other side is part feed2 of fig-kill.mjs: today's 14 trees, same seeds,
 // same hands until the first bred child differs. Same four rules, "silent" read as "today". No network games in this part.
 // Predictions, before its first game: no thinning, so chains of 4+ come close to today's 55, 45 to 65. A coin flip for rule 1, because
@@ -26,7 +27,7 @@ import { makePacer } from '../dead-paths/pass-1/pacer.mjs';
 const FILE = new URL('./evidence/walnut.jsonl', import.meta.url), NAME = 'Walnut', id = (r) => `${r.side}|${r.bot}|${r.seed}`;
 const seeds = (bot, n) => Array.from({ length: n }, (_, i) => ({ set: 'groups', bot, seed: i + 1, change: 'walnut' }));
 const main = [...seeds('farmer', 20), ...seeds('scorer', 8)], net = seeds('network', 8), silent = (jobs) => jobs.map((j) => ({ ...j, silent: NAME }));
-const PARTS = { on: main, silent: silent(main), 'net-on': net, 'net-silent': silent(net), swap: main.map((j) => ({ ...j, change: 'walnut-for-willow' })) };
+const PARTS = { on: main, silent: silent(main), 'net-on': net, 'net-silent': silent(net), swap: main.map((j) => ({ ...j, change: undefined })) };
 const read = () => (existsSync(FILE) ? readFileSync(FILE, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
 const bump = (o, k, x = 1) => { o[k] = (o[k] ?? 0) + x; };
 

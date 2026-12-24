@@ -74,8 +74,8 @@ const mixes = (() => {
 })();
 
 test('canAct agrees with the board on every mix', async () => {
-  assert.equal(mixes.length, 1820); // 9 jobs x 7 whens x 4 reaches x 7 whoms, and 2 always-on jobs x 28
-  assert.equal(mixes.filter((r) => !canAct(r)).length, 486); // Fig cannot take years from a dead tree: 7 whens x 2 reaches more than when it removed
+  assert.equal(mixes.length, 1988); // 10 jobs x 7 whens x 4 reaches x 7 whoms, and 1 always-on job x 28
+  assert.equal(mixes.filter((r) => !canAct(r)).length, 546); // Walnut's job as Aspen's: 49 mixes reach only itself, 21 look for dead trees
   const wrong = [];
   for (const r of mixes) { await pace(); if (canAct(r) !== acts(r)) wrong.push(J(r)); }
   assert.deepEqual(wrong, []);

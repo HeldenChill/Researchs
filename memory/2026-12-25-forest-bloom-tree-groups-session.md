@@ -4,7 +4,7 @@
 
 ## Open, waiting for the owner
 
-1. **Poison.** The owner wanted a new effect and picked "hurry": Walnut wakes its neighbors, each pays a year. As a 15th tree it failed. **In Willow's place it passes** (see the table), recommended. Asked: put it in the set, Willow out? The old poison would end with it. Until then bred killers still leave the old poison, rare: 3 trees in 6 network games.
+1. **Breeding is next** (owner: "we will fix breed later"). How it works and what is wrong: [design, sections 2 and 3](../.cursor/plans/design/2026-12-25-forest-bloom-chains-and-breeding.md). First idea from Claude, told but not discussed: show two possible children, the player picks one.
 2. **Branch: keep as is** (owner, 2026-12-25). No merge, no push. Pushing `main` is an older open question.
 
 Do none of these without a yes.
@@ -16,7 +16,7 @@ Do none of these without a yes.
 - Picked direction A, group = job. Approved the [design](../.cursor/plans/design/2026-12-25-forest-bloom-tree-groups.md), the [plan](../.cursor/plans/implement/2026-12-25-forest-bloom-tree-groups-simulator.md) and 544 games. After the CPU stop: "yes, add the limits and play the remaining games".
 - **"affect of a tree is not only from point, but from it connecting ability too".** Rate every tree by both.
 - Yes to testing Fig picking the oldest and Cypress hearing a birth, one at a time.
-- **Breeding will be fixed later** (owner). First idea from Claude, not discussed: show two possible children, the player picks one.
+- **Poison is a tool, not a punishment:** Walnut in Willow's place, old poison ended. Breeding gets fixed later.
 - Yes to repairing the inherited life, putting the new Cypress in the set, and testing the breeding rule.
 - **Fig's poison is too much, find a new mechanism.** The owner's own ideas: kill and absorb, kill and do something with the soil.
 - **Fig strangles, two years per act, and the dead host feeds the soil.** Approved with the 58% of long chains known.
@@ -28,10 +28,10 @@ Do none of these without a yes.
 | Broadleaf | points, fixed number | Oak, Hawthorn, Maple (new) |
 | Conifer | points from age | Yew, Sequoia (new), Cypress (new) |
 | Flowering | birth and death | Linden, Rowan, Strangler Fig |
-| Pioneer (new) | helps others | Birch, Aspen, Willow, Alder, Elder |
+| Pioneer (new) | helps others | Birch, Aspen, Walnut (new, in Willow's place), Alder, Elder |
 
-- 14 trees, 24 of up to 30 words. New word: `one per group` (FBW-25). New game laws in [doc 12](../docs/explorations/forest-bloom-word-game/12-vocabulary-grammar.md): L14, the group follows the job, and L15, every child can act. These are not the L-numbers of the base theory.
-- **Changed after the first 544 games:** Cypress scores its living neighbors when a **birth** happens beside it. It waited for a death before, and then added neither points nor links (score × 0.97 without it, 0.90 to 1.05). **Children get the full life.** **Fig strangles:** holds the oldest Broadleaf or Conifer, each act takes 2 years of its life and scores its age × 10. The last years kill it inside the chain, without poison, and the ground gets 1 soil per year it lived (world law W14). The dead tree blocks the cell through the next year, unless Rowan clears it.
+- 14 trees, 21 words. The vocabulary has 24 of up to 30, three serve only the older sets. New word: `one per group` (FBW-25). New game laws in [doc 12](../docs/explorations/forest-bloom-word-game/12-vocabulary-grammar.md): L14, the group follows the job, and L15, every child can act. These are not the L-numbers of the base theory.
+- **Changed after the first 544 games:** Cypress scores its living neighbors when a **birth** happens beside it. It waited for a death before, and then added neither points nor links (score × 0.97 without it, 0.90 to 1.05). **Children get the full life.** **Fig strangles:** holds the oldest Broadleaf or Conifer, each act takes 2 years of its life and scores its age × 10. The last years kill it inside the chain, without poison, and the ground gets 1 soil per year it lived (world law W14). The dead tree blocks the cell through the next year, unless Rowan clears it. **Walnut:** wakes its neighbors every year, each acts and then pays 1 year (law L16). It works at year end; in the player's own chain Aspen has woken them already, so nobody pays. **No poison:** every killed tree leaves a clean dead tree.
 - Simulator: `presetSet: 'groups'`. The older sets keep their trees. Only the life repair changed their numbers.
 
 ## What was found
@@ -76,7 +76,7 @@ flowchart LR
 | **The same, and the dead host feeds the soil** | 28 | **× 4.57** (3.00 to 6.98), same chains. The soil alone adds × 1.36 | Switch `fig-strangle-feed` |
 | **The same, two years per act** | 28 | × 3.06 (1.94 to 4.85), chains of 4+ at **58%**, chains of 3+ at 104%, victims 5.5 years old | **In the set** |
 | Walnut, a 15th tree: every year wakes its neighbors, each pays a year after it acted (L16) | 72 | Against a silent Walnut: score × 1.24 (0.56 to 2.73), chains of 4+ 27 against 33. Today's 14 trees: 55 | Failed, switch `walnut` |
-| Walnut in Willow's place | 28 | Score × 1.11 (0.64 to 1.93), chains of 4+ 60 against 55 (within luck), chains of 5+ in 8 games against 1, carries 28% | Passes, switch `walnut-for-willow` |
+| Walnut in Willow's place | 28 | Score × 1.11 (0.64 to 1.93), chains of 4+ 60 against 55 (within luck), chains of 5+ in 8 games against 1, carries 28% | **In the set**, the set before is switch `willow` |
 
 **Fig's poison:** in the new set it takes 0.26 extra trees per kill and cannot reach Fig. 96% of the kills hit a tree with more than 2 years left, so the fast kill of young trees was the bigger loss. On the **pixel page** the old trees play, and there poison can kill Fig, as the owner saw. [Seven ideas and the results](../.cursor/plans/design/2026-12-25-forest-bloom-fig-kill-ideas.md).
 
@@ -94,17 +94,16 @@ flowchart LR
 
 Games before the Cypress and life changes belong to commit `adb39a4`. Check it out to replay them. `fig-kill.mjs` has the newest baseline.
 
-Strangling in the engine: a step `add −2 to lifespan`, with `pick 1 by oldest`. No new word. `killSoil` is 1 in the group set and 0 elsewhere, `killPoison` switches poison off. L15 now says "a mix whose job, its first step, can never change anything": Fig's job on dead trees could still score with its second step.
+Strangling in the engine: a step `add −2 to lifespan`, with `pick 1 by oldest`. No new word. `killSoil` is 1 in the group set and 0 elsewhere, `killPoison` is off in the group set and on elsewhere. The price of a Walnut wake travels as `toll` on the wake event (`waves.js`). L15 now says "a mix whose job, its first step, can never change anything": Fig's job on dead trees could still score with its second step.
 
 The probes, `breeding.mjs` and `connect.mjs` count every act of Fig as a kill or expect the fast kill. Play them again at commit `ea0723c` or older.
 
 ## Next
 
-1. The open answer on poison above.
-2. Breeding, after poison.
-3. A plan for the pixel page: fourth color, signs, three new tree drawings (design section 7), and the new trees and kill.
-4. Check the 29 older tree ideas against the 24 words. Six words are free.
-5. More event-to-event trees, if the owner wants longer chains.
+1. Breeding, see above.
+2. A plan for the pixel page: fourth color, signs, three new tree drawings (design section 7), and the new trees and kill.
+3. Check the 29 older tree ideas against the 24 words. Six words are free.
+4. More event-to-event trees, if the owner wants longer chains.
 
 Small things left:
 - The explainer page still says "23 words". The sentence checker accepts "one per group by random".

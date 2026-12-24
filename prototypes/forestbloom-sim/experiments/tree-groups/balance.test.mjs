@@ -32,7 +32,7 @@ test('silent: the tree stays in the draw and scores nothing', async () => {
   assert.equal((await playJob(job({ silent: 'Sequoia' }), pacer)).made.Sequoia ?? 0, 0);
 });
 test('silent: auras stop too, and a group name silences the whole group', () => {
-  const s = newGame(job({ silent: 'pioneer' })), get = (n) => structuredClone(s.pool.find((g) => g.name === n));
+  const s = newGame(job({ silent: 'pioneer', change: 'willow' })), get = (n) => structuredClone(s.pool.find((g) => g.name === n));
   const oak = placeTree(s, get('Oak'), 2, 2);
   placeTree(s, get('Birch'), 1, 2); placeTree(s, get('Willow'), 3, 2);
   assert.equal(multiplier(s, oak), 1);
@@ -97,9 +97,9 @@ test('a stopped game is listed and not compared', () => {
   assert.match(summary(rows), /Stopped.*Elder/);
 });
 
-test('changes: one tree differs from the set, nothing else', () => {
+test('kills of Fig: one tree differs from the set with Willow, nothing else', () => {
   const rules = (change) => Object.fromEntries(newGame({ set: 'groups', seed: 1, change }).pool.map((g) => [g.name, [g.tags, g.rules]]));
-  const now = rules(), differs = (c) => { const r = rules(c); return Object.keys(now).filter((n) => JSON.stringify(now[n]) !== JSON.stringify(r[n])); };
+  const now = rules('willow'), differs = (c) => { const r = rules(c); return Object.keys(now).filter((n) => JSON.stringify(now[n]) !== JSON.stringify(r[n])); };
   for (const c of ['fig-fast', 'fig-oldest', 'fig-clean', 'fig-strangle', 'fig-strangle-feed']) assert.deepEqual(differs(c), ['Strangler Fig'], c);
   assert.throws(() => newGame({ set: 'groups', seed: 1, change: 'typo' }));
 });
@@ -119,17 +119,13 @@ test('Fig in the set and its older kills: years taken, points, soil, poison', ()
   assert.deepEqual(hostYear('fig-strangle', 11), [false, 1, [1], [110], 0, 0]);
   assert.deepEqual(hostYear('fig-strangle-feed', 11), [false, 1, [1], [110], 11, 0]);
 });
-test('switch walnut: one tree more, no old poison, and it can be silent', () => {
-  const pool = (j) => newGame(job(j)).pool, w = pool({ change: 'walnut' });
-  assert.deepEqual([pool({}).length, w.length, w.at(-1).name, w.at(-1).rules[0].when], [14, 15, 'Walnut', { every: 1 }]);
-  assert.deepEqual(w.slice(0, 14), pool({}));
-  assert.deepEqual([newGame(job({ change: 'walnut' })).cfg.killPoison, newGame(job()).cfg.killPoison], [false, true]);
-  assert.deepEqual(pool({ change: 'walnut', silent: 'Walnut' }).at(-1).rules[0].when, { on: 'never' });
-});
-test("switch walnut-for-willow: Walnut stands in Willow's slot, so a seed draws the same hands", () => {
-  const now = newGame(job()).pool, swap = newGame(job({ change: 'walnut-for-willow' })), names = (pool) => pool.map((g) => g.name);
-  assert.deepEqual(names(swap.pool), names(now).map((n) => (n === 'Willow' ? 'Walnut' : n)));
-  assert.deepEqual([swap.pool.length, swap.cfg.killPoison], [14, false]);
+test("switches from before Walnut: Willow stands in its slot, old poison on, and a seed draws the same hands", () => {
+  const names = (pool) => pool.map((g) => g.name), now = newGame(job()), old = newGame(job({ change: 'willow' })), both = newGame(job({ change: 'walnut' }));
+  assert.deepEqual([now.pool.length, names(now.pool).includes('Willow'), now.cfg.killPoison], [14, false, undefined]);
+  assert.deepEqual(names(old.pool), names(now.pool).map((n) => (n === 'Walnut' ? 'Willow' : n)));
+  assert.deepEqual([old.cfg.killPoison, old.pool.find((g) => g.name === 'Willow').tags], [true, ['pioneer']]);
+  assert.deepEqual([both.pool.length, both.pool.at(-1).name, both.cfg.killPoison], [15, 'Walnut', false]);
+  assert.deepEqual(newGame(job({ change: 'walnut', silent: 'Walnut' })).pool.at(-1).rules[0].when, { on: 'never' });
   const hand = (change) => { const s = newGame(job({ change })); startSeason(s); startSeason(s); startSeason(s); return names(s.hand); };
-  assert.deepEqual(hand('walnut-for-willow').map((n) => (n === 'Walnut' ? 'Willow' : n)), hand());
+  assert.deepEqual(hand('willow').map((n) => (n === 'Willow' ? 'Walnut' : n)), hand());
 });

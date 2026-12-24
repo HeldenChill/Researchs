@@ -78,7 +78,7 @@ Rowan and Fig also earn points, but their first step removes something. So they 
 | Flowering | Fig | every 2 years | next to it | **the oldest Broadleaf or Conifer** | takes 2 years of its life, scores 10 per year of its age. The last years kill it, and the ground gets 1 soil per year it lived (until 2026-12-25: killed a random one at once) |
 | Pioneer | Birch | always | next to it | each tree | boosts by 0.5 |
 | Pioneer | Aspen | when a tree is planted next to it | roots | each tree | wakes it |
-| Pioneer | Willow | always | next to it | each tree | makes its timer 1 year shorter |
+| Pioneer | **Walnut** (in Willow's place since 2026-12-25) | every year | next to it | each tree | wakes it. It acts, then pays 1 year of its life |
 | Pioneer | Alder | every 2 years | next to it | cells | feeds soil by 1 |
 | Pioneer | Elder | when something next to it is removed | next to it | each tree | wakes it |
 
@@ -124,7 +124,7 @@ The owner allows up to 30 words, so 6 stay free. Next step after this design: ch
 - **L14, new. The group follows the job.** A tree's group is read from its first "does" step. It is not inherited on its own and cannot mutate. Every tree has exactly one group, so Linden loses `broadleaf`.
 - **L15, new. Every child can act.** If a mix can never do anything, the child takes the whole rule of the parent that gave its job. Examples: Rowan's "dead trees" with "wake", or Sequoia's "itself" with "boost". A child that would breed with itself or kill itself counts as unable to act.
 - **L10, changed.** The separate coin flip for the group is gone.
-- **Blight** keeps its rule and spreads between touching trees of one group. Groups are smaller now, so mixed planting is safer.
+- **Blight** is gone from this set since 2026-12-25 (owner). Every killed tree leaves a clean dead tree. [Poison as a tool](2026-12-25-forest-bloom-poison-hurry.md) took its place.
 
 L15 answers an open question from 2026-12-24: 65 of 1,307 mixed children (about 5%) could never act. Claude proposes that none should.
 

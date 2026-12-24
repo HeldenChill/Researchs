@@ -117,7 +117,9 @@ Linden's lifespan cost is not in its sentence: W7 charges it (O2).
 
 ### Trees, group set (2026-12-25)
 
-Design: `.cursor/plans/design/2026-12-25-forest-bloom-tree-groups.md`. The simulator plays it with `presetSet: 'groups'`. Numbers are first values. Strangler Fig strangles since 2026-12-25: before, it killed a random neighbor at once. A tree with no year left dies inside the chain (W2 does not wait for year end), and a tree killed this way always counts as old, so W3 leaves it clean.
+Design: `.cursor/plans/design/2026-12-25-forest-bloom-tree-groups.md`. The simulator plays it with `presetSet: 'groups'`. Numbers are first values. Strangler Fig strangles since 2026-12-25: before, it killed a random neighbor at once. A tree with no year left dies inside the chain (W2 does not wait for year end), and it leaves a clean dead tree.
+
+**Walnut stands in Willow's place** since 2026-12-25, and the old poison ends: W3 and W4 do not run in the group set. So the group set needs 21 of the 24 words. `modify`, `timer` and `tags` as a step stay for the older sets.
 
 | Group | Tree | Sentence |
 |---|---|---|
@@ -132,7 +134,7 @@ Design: `.cursor/plans/design/2026-12-25-forest-bloom-tree-groups.md`. The simul
 | Flowering | Strangler Fig | tree, every 2, —, range 1, trees, tags broadleaf or conifer, pick 1 by oldest, add −2 to lifespan; add read age × 10 |
 | Pioneer | Birch | tree, always, —, range 1, trees, —, all, boost 0.5 |
 | Pioneer | Aspen | tree, on planted, —, roots, trees, —, all, activate |
-| Pioneer | Willow | tree, always, —, range 1, trees, —, all, modify timer −1 |
+| Pioneer | Walnut | tree, every 1, —, range 1, trees, —, all, activate; add −1 to lifespan (L16: each woken tree acts first, then pays) |
 | Pioneer | Alder | tree, every 2, —, range 1, cells, —, all, add 1 to soil |
 | Pioneer | Elder | tree, on remove, —, range 1, trees, —, all, activate |
 
@@ -142,8 +144,8 @@ Design: `.cursor/plans/design/2026-12-25-forest-bloom-tree-groups.md`. The simul
 |---|---|
 | W1 | world, every 1, —, in board, trees, —, all, add 1 to age |
 | W2 | world, every 1, target reaches age read lifespan × lifeScale, in board, trees, —, all, remove |
-| W3 | world, on death, target not reaches age read lifespan − 2, event, snags, —, all, modify tags blight + mine |
-| W4 | world, every 1, —, in board, snags, tags blight, all, then range 1, trees, tags mine: remove; modify tags blight + mine |
+| W3 | world, on death, target not reaches age read lifespan − 2, event, snags, —, all, modify tags blight + mine (older sets only) |
+| W4 | world, every 1, —, in board, snags, tags blight, all, then range 1, trees, tags mine: remove; modify tags blight + mine (older sets only) |
 | W5 | world, always, —, in board, trees, —, all, boost read soil × soilBonus |
 | W6 | world, every 1, self reaches age breedAge and cooldown not reaches 1, in board, trees, —, pick 1 by oldest, create child to store; add breedCooldown to cooldown |
 | W7 | world, on birth, —, event, trees, —, all, add −1 to lifespan; add breedCooldown to cooldown (births from a tree sentence only) |
@@ -182,6 +184,7 @@ Design: `.cursor/plans/design/2026-12-25-forest-bloom-tree-groups.md`. The simul
 | L13 | The parts of a reach add up; a cell counts once. |
 | L14 | The group follows the job: it is read from the first step of a tree's sentence, never inherited on its own, never mutated. |
 | L15 | Every child can act: a mix whose job, its first step, can never change anything becomes the whole sentence of the parent that gave the job. |
+| L16 | Waking for a price: a tree woken by a sentence that also takes years acts first and pays after. No act, no price. |
 
 L14 and L15 hold for the group set only. In the older sets a child draws its tags from one parent, as in L10.
 

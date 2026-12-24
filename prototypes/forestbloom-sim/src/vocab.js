@@ -242,11 +242,11 @@ export const WORLD_SENTENCES = [
     ...ALL_TREES, do: [{ verb: 'change', op: 'remove' }], replaces: 'lifespan death in ageAndBlight, src/season.js' },
   { id: 'W3', actor: 'world', when: { on: 'death' }, condition: [{ of: 'target', counter: 'age', reaches: r('target.lifespan', { plus: -2 }), not: true }],
     reach: { event: true }, kind: 'snags', do: [{ verb: 'modify', what: 'tags', amount: ['blight', 'mine'] }],
-    replaces: 'clean or blight snag in killTree, src/season.js' },
+    replaces: 'clean or blight snag in killTree, src/season.js (not in the group set)' },
   { id: 'W4', actor: 'world', when: { every: 1 }, reach: { in: ['board'] }, kind: 'snags', filter: { tags: ['blight'] },
     then: { reach: { range: 1 }, kind: 'trees', filter: { tags: ['mine'] } },
     do: [{ verb: 'change', op: 'remove' }, { verb: 'modify', what: 'tags', amount: ['blight', 'mine'] }],
-    replaces: 'blight spread in ageAndBlight, src/season.js (O1 two-reach form)' },
+    replaces: 'blight spread in ageAndBlight, src/season.js (O1 two-reach form, not in the group set)' },
   { id: 'W5', actor: 'world', when: { always: true }, ...ALL_TREES, do: [{ verb: 'boost', amount: r('cell.soil', { times: 'soilBonus' }) }],
     replaces: 'soil term in multiplier, src/rules.js' },
   { id: 'W6', actor: 'world', when: { every: 1 },
@@ -308,4 +308,5 @@ export const LAWS = [
   // Group set only (design 2026-12-25-forest-bloom-tree-groups).
   ['L14', "The group follows the job: it is read from the first step of a tree's sentence, never inherited on its own, never mutated."],
   ['L15', 'Every child can act: a mix whose job, its first step, can never change anything becomes the whole sentence of the parent that gave the job.'],
+  ['L16', 'Waking for a price: a tree woken by a sentence that also takes years acts first and pays after. No act, no price.'],
 ].map(([id, text]) => ({ id, text }));
