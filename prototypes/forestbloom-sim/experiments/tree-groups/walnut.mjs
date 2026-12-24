@@ -1,5 +1,6 @@
 // Walnut, poison as a tool (owner approved, 2026-12-25). Design: .cursor/plans/design/2026-12-25-forest-bloom-poison-hurry.md
 //   node walnut.mjs <part>   parts: on, silent (farmer 20 seeds, scorer 8), net-on, net-silent (network 8, the only bot here that plants bred trees)
+//                              swap (farmer 20, scorer 8): Walnut in Willow's slot, against the saved games of today's set
 //   node walnut.mjs report   One part at a time.
 // Both sides draw from the same 15 trees. Silent: Walnut stands there, its rule never fires.
 //
@@ -11,6 +12,11 @@
 // Predictions: 1 passes, 1.3 to 2 times the long chains, the new ones at year end. 2 passes, score x 1.0 to 1.6. 4 passes, Maple stays largest.
 //   3 passes for farmer and scorer. The network part is the risk: "every year" can reach Linden's job.
 // Known flaw of the silent network games: children can inherit "never" from the silent Walnut, so that side is a little too weak.
+//
+// swap (owner said yes after the four parts above failed rule 1). The other side is part feed2 of fig-kill.mjs: today's 14 trees, same seeds,
+// same hands until the first bred child differs. Same four rules, "silent" read as "today". No network games in this part.
+// Predictions, before its first game: no thinning, so chains of 4+ come close to today's 55, 45 to 65. A coin flip for rule 1, because
+//   Walnut still uses up the trees Elder would wake. Score x 1.0 to 1.6. Rules 3 and 4 pass.
 import os from 'node:os';
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { playJob } from './balance.mjs';
@@ -20,14 +26,14 @@ import { makePacer } from '../dead-paths/pass-1/pacer.mjs';
 const FILE = new URL('./evidence/walnut.jsonl', import.meta.url), NAME = 'Walnut', id = (r) => `${r.side}|${r.bot}|${r.seed}`;
 const seeds = (bot, n) => Array.from({ length: n }, (_, i) => ({ set: 'groups', bot, seed: i + 1, change: 'walnut' }));
 const main = [...seeds('farmer', 20), ...seeds('scorer', 8)], net = seeds('network', 8), silent = (jobs) => jobs.map((j) => ({ ...j, silent: NAME }));
-const PARTS = { on: main, silent: silent(main), 'net-on': net, 'net-silent': silent(net) };
+const PARTS = { on: main, silent: silent(main), 'net-on': net, 'net-silent': silent(net), swap: main.map((j) => ({ ...j, change: 'walnut-for-willow' })) };
 const read = () => (existsSync(FILE) ? readFileSync(FILE, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
 const bump = (o, k, x = 1) => { o[k] = (o[k] ?? 0) + x; };
 
 async function play(part, pacer) {
   const done = new Set(read().map(id));
   for (const job of PARTS[part]) {
-    const j = { ...job, side: job.silent ? 'silent' : 'on' };
+    const j = { ...job, side: job.silent ? 'silent' : part === 'swap' ? 'swap' : 'on' };
     if (done.has(id(j))) continue;
     const t = newTally(), end = newTally(), w = { acts: 0, paid: 0, died: 0, heard: 0, payers: {} }, alive = {}; let stats, years = 0, kills = 0;
     const r = await playJob(j, pacer, (s) => {
@@ -50,17 +56,20 @@ const T95 = { 20: 2.093, 8: 2.365 };
 function half(xs) { const m = mean(xs); return [m, (T95[xs.length] ?? NaN) * Math.sqrt(sum(xs, (x) => (x - m) ** 2) / (xs.length - 1) / xs.length)]; }
 function report() {
   const rows = read(), out = [`Games ${rows.length}, ended by the CPU limit: ${rows.filter((r) => r.stopped).map(id).join(', ') || 0}`];
-  for (const bot of ['farmer', 'scorer', 'network']) {
-    const get = (side) => rows.filter((r) => r.side === side && r.bot === bot).sort((a, b) => a.seed - b.seed), off = get('silent'), on = get('on');
+  const none = { acts: 0, paid: 0, died: 0, heard: 0, payers: {} }, figFile = new URL('./evidence/fig-kill.jsonl', import.meta.url);
+  const now = readFileSync(figFile, 'utf8').trim().split('\n').map((l) => JSON.parse(l)).filter((r) => r.kill === 'feed2')
+    .map((r) => ({ ...r, side: 'today', walnut: none, kills: r.fig.kills, poison: r.blight, hybrids: 0, endChains: {} })); // chains at year end were not saved there
+  for (const [bot, was, is] of [['farmer', 'today', 'swap'], ['scorer', 'today', 'swap'], ['farmer', 'silent', 'on'], ['scorer', 'silent', 'on'], ['network', 'silent', 'on']]) {
+    const get = (side) => [...rows, ...now].filter((r) => r.side === side && r.bot === bot).sort((a, b) => a.seed - b.seed), off = get(was), on = get(is);
     if (!on.length || on.length !== off.length) continue;
-    const row = (label, f) => out.push(`| ${label} | ${f(off)} | ${f(on)} |`), of = (f) => (g) => `${sum(g, f)} (${Math.round(100 * sum(g, f) / sum(off, f))}%)`;
+    const row = (label, f) => out.push(`| ${label} | ${f(off)} | ${f(on)} |`), of = (f) => (g) => `${sum(g, f)}${sum(off, f) ? ` (${Math.round(100 * sum(g, f) / sum(off, f))}%)` : ''}`;
     const ok = on.map((r, i) => [r, off[i]]).filter(([a, b]) => !a.stopped && !b.stopped);
     const [m, h] = half(ok.map(([a, b]) => Math.log(a.vitality / b.vitality))), [d, e] = half(ok.map(([a, b]) => longer('chains', 4)(a) - longer('chains', 4)(b)));
-    out.push('', `**${bot}**, ${on.length} seeds`, '', '| | silent | on |', '|---|---|---|');
-    out.push(`| score on / silent, ${ok.length} pairs | 1 | × ${Math.exp(m).toFixed(2)} (${Math.exp(m - h).toFixed(2)} to ${Math.exp(m + h).toFixed(2)}), higher in ${ok.filter(([a, b]) => a.vitality > b.vitality).length} |`);
+    out.push('', `**${bot}**, ${on.length} seeds`, '', `| | ${was} | ${is} |`, '|---|---|---|');
+    out.push(`| score against ${was}, ${ok.length} pairs | 1 | × ${Math.exp(m).toFixed(2)} (${Math.exp(m - h).toFixed(2)} to ${Math.exp(m + h).toFixed(2)}), higher in ${ok.filter(([a, b]) => a.vitality > b.vitality).length} |`);
     out.push(`| chains of 4+ per game, difference | | ${d.toFixed(2)} (${(d - e).toFixed(2)} to ${(d + e).toFixed(2)}), more in ${ok.filter(([a, b]) => longer('chains', 4)(a) > longer('chains', 4)(b)).length}, fewer in ${ok.filter(([a, b]) => longer('chains', 4)(a) < longer('chains', 4)(b)).length} |`);
     for (const n of [3, 4, 5, 6]) row(`chains of ${n}+ steps`, of(longer('chains', n)));
-    row('of these 4+, at year end', of(longer('endChains', 4)));
+    row('of these 4+, at year end', (g) => (g[0].side === 'today' ? 'not saved' : sum(g, longer('endChains', 4))));
     const kinds = [...new Set(rows.flatMap((r) => Object.keys(r.kinds)))], share = (g, k, key = 'points') => mean(g.map((r) => (r.kinds[k]?.[key] ?? 0) / r.vitality));
     const top = (key) => (g) => kinds.map((k) => [k, share(g, k, key)]).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, s]) => `${k} ${Math.round(100 * s)}%`).join(', ');
     row('own points, largest', top('points')); row('points carried, largest', top('carried')); row('Walnut carried', (g) => `${Math.round(100 * share(g, NAME, 'carried'))}%`);

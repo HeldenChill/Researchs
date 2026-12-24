@@ -4,7 +4,7 @@
 
 **Answer:** no tree rules the clustered forest any more. **Strangler Fig costs its owner most of the score, but it is also the bridge to every chain of four steps or more. Cypress adds neither points nor links.** The numbers were not changed. The owner decides.
 
-> **Newest:** [Walnut, poison as a tool](#walnut-poison-as-a-tool-tested). It failed: no more long chains, and a 15th tree thins out the trees that make them.
+> **Newest:** [Walnut in Willow's place](#walnut-in-willows-place). Score and chains of 4+ steps as today, chains of 5+ steps in 8 of 20 games instead of 1. It passes, the owner decides. [As a 15th tree](#walnut-poison-as-a-tool-tested) it failed.
 >
 > **In the set since 2026-12-25 (owner):** [two years per act](#two-years-per-act), and the dead host feeds the soil. "Today" below means the kill before it, now the switch `fig-fast`. Faster strangling keeps the score repaired and brings back about twice as many chains of 4+ steps as the slow one, but still only 58% of today.
 >
@@ -289,6 +289,33 @@ Owner: change what poison does. Picked: it makes touching trees act an extra tim
 - The scorer (8 seeds, a hint) shows no gain: score × 0.82 (0.27 to 2.49), chains of 4+ 4 against 5.
 - The bots put Walnut anywhere. A player who puts it beside an old tree gets more. That was not measured.
 
+### Walnut in Willow's place
+
+Owner: yes to 28 more games. Same Walnut, in Willow's slot, so the set stays at 14 and a seed draws the same hands until the first bred child differs. Against the saved games of today's set. Same four rules, predictions written before the first game. Switch `walnut-for-willow`.
+
+| Farmer, 20 seeds | Today | Walnut for Willow |
+|---|---|---|
+| Score against today | 1 | × 1.11 (0.64 to 1.93), higher in 8 |
+| Chains of 3+ steps | 424 | 419 |
+| **Chains of 4+ steps** | 55 | **60**, difference per game 0.25 (0.91 fewer to 1.41 more) |
+| **Chains of 5+ steps** | 1 | **11**, in 8 games instead of 1 |
+| Chains of 6 steps | 0 | 2 |
+| Points carried | Willow 0%, Aspen 63% | Walnut 28%, Aspen 46% |
+| Fig's kills, births | 477, 2229 | 370, 1923 |
+
+| Pass rule | Result |
+|---|---|
+| More chains of 4+ steps than today | **Yes as written, but not proven:** 60 against 55 is within luck |
+| Score not clearly lower | Yes, no clear change |
+| Score at most × 3, no game ended | Yes. Network was not played in this part |
+| No tree over half of the points | Yes, Cypress 20% |
+
+- **What it adds is length and connection, not points.** 0.50 more chains of 5+ per game (0.11 to 0.89 more). This was not one of the written rules. 38 of the 60 chains of 4+ happen at year end, without a planting.
+- **Willow never wakes anybody,** so it carries nothing. Walnut is the second connector after Aspen.
+- **Price:** fewer kills by Fig (78%), fewer births (86%), because trees that pay live shorter.
+- The scorer (8 seeds, a hint) points the same way: score × 1.35 (0.35 to 5.30), chains of 4+ 10 against 8.
+- Predictions: all inside the written ranges.
+
 ## What this run cannot show
 
 - Bots are not players. Only the owner playing shows fun and readability.
@@ -311,3 +338,4 @@ Owner: change what poison does. Picked: it makes touching trees act an extra tim
 - Two years per act: 28 games, no overrun, highest second 610 ms, 0.47 of one processor. Only `balance.test.mjs` was run (12 of 12), because the simulator itself did not change.
 - The new rule in the set: full suite in five parts, 219 of 219, and 15 of 15 in this folder. One overrun of 720 ms when three test files ran together, and the known one in `run.test.js`. The 19 replays: no overrun, highest second 625 ms.
 - Walnut: 72 games in four parts, one overrun of 734 ms in the silent network games, none after. Full suite in serial parts: 225 of 225, and 16 of 16 in this folder. The 19 replays gave the saved scores again.
+- Walnut in Willow's place: 28 games, no overrun, highest second 594 ms. Only `balance.test.mjs` was run (14 of 14), because the simulator itself did not change.

@@ -4,7 +4,7 @@
 
 ## Open, waiting for the owner
 
-1. **Poison.** The owner wanted a new effect and picked "hurry": Walnut wakes its neighbors, each pays a year. Tested, failed (see the table). Asked: test Walnut **in Willow's place** (28 games)? If that fails too, end poison in the group set. Until then bred killers still leave the old poison, rare: 3 trees in 6 network games.
+1. **Poison.** The owner wanted a new effect and picked "hurry": Walnut wakes its neighbors, each pays a year. As a 15th tree it failed. **In Willow's place it passes** (see the table), recommended. Asked: put it in the set, Willow out? The old poison would end with it. Until then bred killers still leave the old poison, rare: 3 trees in 6 network games.
 2. **Branch: keep as is** (owner, 2026-12-25). No merge, no push. Pushing `main` is an older open question.
 
 Do none of these without a yes.
@@ -76,6 +76,7 @@ flowchart LR
 | **The same, and the dead host feeds the soil** | 28 | **× 4.57** (3.00 to 6.98), same chains. The soil alone adds × 1.36 | Switch `fig-strangle-feed` |
 | **The same, two years per act** | 28 | × 3.06 (1.94 to 4.85), chains of 4+ at **58%**, chains of 3+ at 104%, victims 5.5 years old | **In the set** |
 | Walnut, a 15th tree: every year wakes its neighbors, each pays a year after it acted (L16) | 72 | Against a silent Walnut: score × 1.24 (0.56 to 2.73), chains of 4+ 27 against 33. Today's 14 trees: 55 | Failed, switch `walnut` |
+| Walnut in Willow's place | 28 | Score × 1.11 (0.64 to 1.93), chains of 4+ 60 against 55 (within luck), chains of 5+ in 8 games against 1, carries 28% | Passes, switch `walnut-for-willow` |
 
 **Fig's poison:** in the new set it takes 0.26 extra trees per kill and cannot reach Fig. 96% of the kills hit a tree with more than 2 years left, so the fast kill of young trees was the bigger loss. On the **pixel page** the old trees play, and there poison can kill Fig, as the owner saw. [Seven ideas and the results](../.cursor/plans/design/2026-12-25-forest-bloom-fig-kill-ideas.md).
 

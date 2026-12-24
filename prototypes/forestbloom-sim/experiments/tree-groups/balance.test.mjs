@@ -126,3 +126,10 @@ test('switch walnut: one tree more, no old poison, and it can be silent', () => 
   assert.deepEqual([newGame(job({ change: 'walnut' })).cfg.killPoison, newGame(job()).cfg.killPoison], [false, true]);
   assert.deepEqual(pool({ change: 'walnut', silent: 'Walnut' }).at(-1).rules[0].when, { on: 'never' });
 });
+test("switch walnut-for-willow: Walnut stands in Willow's slot, so a seed draws the same hands", () => {
+  const now = newGame(job()).pool, swap = newGame(job({ change: 'walnut-for-willow' })), names = (pool) => pool.map((g) => g.name);
+  assert.deepEqual(names(swap.pool), names(now).map((n) => (n === 'Willow' ? 'Walnut' : n)));
+  assert.deepEqual([swap.pool.length, swap.cfg.killPoison], [14, false]);
+  const hand = (change) => { const s = newGame(job({ change })); startSeason(s); startSeason(s); startSeason(s); return names(s.hand); };
+  assert.deepEqual(hand('walnut-for-willow').map((n) => (n === 'Walnut' ? 'Willow' : n)), hand());
+});
