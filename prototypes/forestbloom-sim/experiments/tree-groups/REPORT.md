@@ -310,7 +310,7 @@ Owner: yes to 28 more games. Same Walnut, in Willow's slot, so the set stays at 
 | Score at most × 3, no game ended | Yes. Network was not played in this part |
 | No tree over half of the points | Yes, Cypress 20% |
 
-- **What it adds is length and connection, not points.** 0.50 more chains of 5+ per game (0.11 to 0.89 more). This was not one of the written rules. 38 of the 60 chains of 4+ happen at year end, without a planting.
+- **What it adds is length and connection, not points.** 0.50 more chains of 5+ per game (0.11 to 0.89 more). This was not one of the written rules. 38 of the 60 chains of 4+, and all 11 of 5+, happen at year end, without a planting. A planted chain of plain trees still stops at 4.
 - **Willow never wakes anybody,** so it carries nothing. Walnut is the second connector after Aspen.
 - **Price:** fewer kills by Fig (78%), fewer births (86%), because trees that pay live shorter.
 - The scorer (8 seeds, a hint) points the same way: score × 1.35 (0.35 to 5.30), chains of 4+ 10 against 8.
