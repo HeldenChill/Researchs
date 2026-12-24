@@ -129,3 +129,10 @@ test("switches from before Walnut: Willow stands in its slot, old poison on, and
   const hand = (change) => { const s = newGame(job({ change })); startSeason(s); startSeason(s); startSeason(s); return names(s.hand); };
   assert.deepEqual(hand('willow').map((n) => (n === 'Willow' ? 'Walnut' : n)), hand());
 });
+// A change behind a switch must not move the games played without it.
+test('saved games replay to the same score', async () => {
+  const rows = readFileSync(new URL('./evidence/walnut.jsonl', import.meta.url), 'utf8').trim().split('\n').map((l) => JSON.parse(l))
+    .filter((r) => r.side === 'swap' && r.bot === 'farmer' && r.seed <= 5);
+  assert.equal(rows.length, 5);
+  for (const r of rows) assert.equal((await playJob(job({ seed: r.seed }), pacer)).vitality, r.vitality, `seed ${r.seed}`);
+});

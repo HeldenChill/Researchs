@@ -1,5 +1,6 @@
 // Breeding (04 section 3): each part from one parent, repair, mutation by one step in a list.
 import { grouped, groupOf, canAct } from './groups.js';
+import { mergeTrees, everyAbilityActs } from './merge.js';
 
 export const MUTATION_LISTS = {
   tags: ['broadleaf', 'conifer', 'flowering'],
@@ -103,8 +104,25 @@ export function breedTrees(state, t, partner) {
   return swap ? breed(partner.genome, t.genome, state.rng, state.cfg) : breed(t.genome, partner.genome, state.rng, state.cfg);
 }
 
+// cfg.breedRule 'merge' (owner 2026-12-25, a switch): one coin picks whose body, src/merge.js does the rest.
+const kindOfName = (name) => name.split(' x ')[0];
+function breedMerged(a, b, rng, cfg) {
+  if (!grouped(cfg)) throw new Error("breedRule 'merge' needs presetSet 'groups'");
+  const [body, other] = rng.next() < 0.5 ? [a, b] : [b, a];
+  const gen = Math.max(a.lineage?.gen ?? 0, b.lineage?.gen ?? 0) + 1;
+  let child = mergeTrees(body, other);
+  if (rng.next() < cfg.mutationChance) {
+    const changed = mutate(child, rng, cfg);
+    if (everyAbilityActs(changed.rules[0])) child = changed;
+  }
+  // Breeding age and rest are no parts of their own: they follow life, also after a mutation of it.
+  return { name: `${kindOfName(body.name)} x ${kindOfName(other.name)} g${gen}`, ...child,
+    breedAge: Math.max(1, Math.round(child.lifespan / 2)), breedCooldown: 3, lineage: { parents: [a.name, b.name], gen } };
+}
+
 // Default: each part from one parent by a coin. Age rule: job and body from a, the older; when, whom and reach from b.
 export function breed(a, b, rng, cfg) {
+  if (cfg.breedRule === 'merge') return breedMerged(a, b, rng, cfg);
   const byAge = cfg.breedRule === 'age', kin = byAge && a.tags[0] === b.tags[0];
   const coin = () => (byAge ? a : rng.next() < 0.5 ? a : b), rest = () => (!byAge ? coin() : kin ? a : b);
   const ra = a.rules[0], rb = b.rules[0];

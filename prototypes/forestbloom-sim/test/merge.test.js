@@ -5,6 +5,10 @@ import assert from 'node:assert/strict';
 import { abilityOf, abilitiesOf, everyAbilityActs, mergeTrees } from '../src/merge.js';
 import { GROUP_PRESETS as KINDS } from '../src/presets.js';
 import { genomeToSentences, validateSentence } from '../src/vocab.js';
+import { breed } from '../src/breed.js';
+import { makeRng } from '../src/rng.js';
+import { CONFIG } from '../src/config.js';
+import { pace } from '../paced.mjs';
 
 const J = JSON.stringify;
 const G = (n) => KINDS.find((p) => p.name === n), M = (a, b) => mergeTrees(G(a), G(b));
@@ -78,4 +82,46 @@ test('parents are not changed', () => {
   const before = J(KINDS);
   for (const [a, b] of pairs) { const c = mergeTrees(a, b); mergeTrees(c, c); }
   assert.equal(J(KINDS), before);
+});
+
+// The switch in breed.js: one coin for the body, then the mutation as before.
+const CFG = { ...CONFIG, presetSet: 'groups', chainMode: 'waves', scoring: 'd', breedRule: 'merge', mutationChance: 0 };
+test('one coin: each parent is the body about half the time', () => {
+  const gene = ({ rules, tags, lifespan }) => J([rules, tags, lifespan]), count = {};
+  for (let seed = 0; seed < 200; seed++) { const k = gene(breed(G('Oak'), G('Aspen'), makeRng(seed), CFG)); count[k] = (count[k] ?? 0) + 1; }
+  assert.deepEqual(Object.keys(count).sort(), [gene(M('Oak', 'Aspen')), gene(M('Aspen', 'Oak'))].sort());
+  for (const n of Object.values(count)) assert.ok(n >= 70 && n <= 130, `${n} of 200`);
+});
+test('breeding age follows life', () => {
+  const child = Array.from({ length: 20 }, (_, i) => breed(G('Aspen'), G('Elder'), makeRng(i), CFG)).find((c) => c.rules[0].reach.roots);
+  assert.deepEqual([child.lifespan, child.breedAge, child.breedCooldown], [10, 5, 3]);
+});
+test('names stay short', () => {
+  let c = G('Oak');
+  for (let gen = 1; gen <= 12; gen++) {
+    const parents = [c.name, 'Strangler Fig'];
+    c = breed(c, G('Strangler Fig'), makeRng(gen), CFG);
+    assert.match(c.name, /^[A-Z][A-Za-z ]* x [A-Z][A-Za-z ]* g\d+$/);
+    assert.ok(c.name.length <= 40, c.name);
+    assert.ok(c.name.endsWith(` g${gen}`), c.name);
+    assert.deepEqual(c.lineage, { parents, gen });
+  }
+});
+test('deep lines stay sound', async () => {
+  const rng = makeRng(7), pool = [...KINDS], cfg = { ...CFG, mutationChance: 1 };
+  let deepest = 0;
+  for (let i = 0; i < 4000; i++) {
+    const c = breed(pool[rng.int(pool.length)], pool[rng.int(pool.length)], rng, cfg), r = c.rules[0], text = J(c);
+    assert.ok(abilitiesOf(r).length <= 2 && r.do.length <= 3, text);
+    assert.ok(everyAbilityActs(r), text);
+    assert.deepEqual(validateSentence(genomeToSentences(c)[0]).errors, [], text);
+    assert.equal(c.breedAge * 2, c.lifespan, text);
+    pool[KINDS.length + (i % 400)] = c;
+    deepest = Math.max(deepest, c.lineage.gen);
+    await pace();
+  }
+  assert.ok(deepest > 10, `generation ${deepest}`);
+});
+test('only for the group set', () => {
+  assert.throws(() => breed(G('Oak'), G('Aspen'), makeRng(1), { ...CFG, presetSet: 'classic' }), /breedRule/);
 });
