@@ -69,8 +69,21 @@ const layout=async()=>{
     assert.deepEqual(errors,[]);await close();
   }
 };
+const nowebgl=async()=>{
+  const blind=()=>{const make=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k,a){return /webgl/.test(k)?null:make.call(this,k,a)}};
+  const {p,errors,still,choose,text}=await open({init:blind}),first=await still();
+  await choose('3d');assert.equal(await p.$eval('#view',v=>v.value),'flat');
+  assert.deepEqual(await p.$$eval('#view option',l=>l.map(o=>o.disabled)),[false,true,true]);
+  assert.equal(await text('say'),'This browser cannot draw in 3D.');same(await still(),first,'still flat');assert.deepEqual(errors,[]);
+};
+const lost=async()=>{
+  const {p,errors,at,still,choose,picture}=await open();await choose('3d');const three=await still();
+  await p.evaluate(()=>{window.ext=gls[0].getExtension('WEBGL_lose_context');ext.loseContext()});await rest(200);
+  await p.mouse.move(...await at(7));await rest(150);assert.ok(await still()!==three,'painted without the GPU, the board is gone');
+  await p.evaluate(()=>ext.restoreContext());await rest(500);same(await picture(),three,'the board comes back by itself');assert.deepEqual(errors,[]);
+};
 
-for(const [name,part] of Object.entries({flat,trip,telling,turning,layout})){
+for(const [name,part] of Object.entries({flat,trip,telling,turning,layout,nowebgl,lost})){
   if(process.env.ONLY&&!name.startsWith(process.env.ONLY))continue;
   if(name==='flat'&&!base){console.log('SKIP flat: set BASE to the page before the switch');continue}
   try{await part();console.log('OK  ',name)}catch(e){process.exitCode=1;console.log('FAIL',name,String(e.message).slice(0,300))}finally{await close()}

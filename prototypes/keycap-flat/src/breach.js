@@ -646,7 +646,8 @@ $('kin').innerHTML=ways.map((n,k)=>'<option value="'+k+'">'+n+'</option>').join(
 $('mix').onchange=e=>{setHybrid(+e.target.value);thock(4);update()};
 // ---------- the view: the flat board, or the same board in 3D ----------
 const showView=name=>{
-  const three=name!=='flat';if(three)view3d.start();
+  const three=name!=='flat';
+  if(three&&!view3d.start()){for(const o of $('view').options)o.disabled=o.value!=='flat';$('view').value='flat';return say('This browser cannot draw in 3D.')}
   const told=!!busy;skip();
   view3d.sprites=name==='3d-sprites';if(three)view3d.enter();else view3d.leave();
   useView(three?view3d:null);$('view').value=name;fit();if(three&&!told)say('Drag the board to turn it.');

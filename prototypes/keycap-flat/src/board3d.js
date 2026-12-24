@@ -154,7 +154,7 @@ const forest=pool(trees,()=>{const m=new THREE.Mesh(undefined,shader(TREEVERT,TR
 let count=0;
 
 // ---------- renderer ----------
-let gl=null,renderer=null; // made by start(), when 3D is first chosen
+let gl=null,renderer=null; // made by start(), when 3D is first chosen. false = this browser cannot
 const back=document.createElement('canvas'),backPen=back.getContext('2d'),depthOnly=new THREE.MeshBasicMaterial({colorWrite:false,side:THREE.DoubleSide});
 const post=shader('varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',POST,{map:{value:null},depth:{value:null},texel:{value:new THREE.Vector2()}},{depthTest:false,depthWrite:false}),
   screen=new THREE.Scene(),flatCamera=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
@@ -201,11 +201,12 @@ function draw(g,sprites){
 export const view3d={
   sprites:false, // the flat trees on the 3D board
   start(){
-    if(!renderer){
+    if(renderer===null)try{
       gl=document.createElement('canvas');renderer=new THREE.WebGLRenderer({canvas:gl,alpha:true,antialias:false,premultipliedAlpha:true});
       renderer.autoClear=false;renderer.outputColorSpace=THREE.LinearSRGBColorSpace;renderer.setClearColor(0x000000,0);
-    }
-    return true;
+      gl.addEventListener('webglcontextrestored',()=>{renderer.setClearColor(0x000000,0);request()}); // three.js has restored itself by now, but clears to solid black
+    }catch{renderer=false}
+    return renderer!==false;
   },
   enter(){on=true;$('spin-home').hidden=false;stage.style.touchAction='none'},
   leave(){
