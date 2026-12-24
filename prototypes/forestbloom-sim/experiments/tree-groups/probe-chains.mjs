@@ -4,7 +4,7 @@ import { placeStep, endSeason } from '../../src/economy.js';
 import { placeTree } from '../../src/board.js';
 import { breed } from '../../src/breed.js';
 
-const game = () => { const s = newGame({ set: 'groups', seed: 1, change: 'cypress-birth' }); s.cfg.mutationChance = 0; return s; };
+const game = () => { const s = newGame({ set: 'groups', seed: 1 }); s.cfg.mutationChance = 0; return s; };
 const kind = (s, n) => structuredClone(s.pool.find((g) => g.name === n));
 // "Older gives what it does, younger gives when, whom and where": coins does 0, rest 1.
 const cross = (s, older, younger) => { const c = [0, 0.9, 0.9, 0.9]; let i = 0; return { ...breed(kind(s, older), kind(s, younger), { next: () => c[i++] ?? 0 }, s.cfg), name: `[${older} x ${younger}]` }; };

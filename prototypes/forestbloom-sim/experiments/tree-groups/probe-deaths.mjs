@@ -1,4 +1,5 @@
 // How do trees die, and who hears it? Same 20 farmer games as bots-new. node probe-deaths.mjs
+// Its games were played at commit adb39a4, before the life repair and before Cypress heard births. To play them again, check out that commit.
 import { PARTS, playJob } from './balance.mjs';
 import { makePacer } from '../dead-paths/pass-1/pacer.mjs';
 const pacer = makePacer(), years = {}, planted = {}, end = {}, fig = { fires: 0, kills: 0, heard: 0 };

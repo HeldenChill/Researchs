@@ -95,7 +95,7 @@ export function fire(state, tree, i, queue) {
         // FBG-14: forced breed ignores readiness; both lose 1 lifespan and start cooldown.
         if (target && target.alive && tree.alive) {
           state.born.push({ child: breed(tree.genome, target.genome, state.rng, state.cfg), parent: tree, partner: target });
-          for (const t of [tree, target]) { t.genome.lifespan -= 1; startCooldown(t); }
+          for (const t of [tree, target]) { t.worn = (t.worn ?? 0) + 1; startCooldown(t); }
         }
       }
     }

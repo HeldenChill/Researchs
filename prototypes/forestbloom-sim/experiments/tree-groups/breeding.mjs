@@ -1,4 +1,5 @@
 // What can breeding build, and what do bred trees do in play? (owner 2026-12-25: one chain, breeding, how stats and traits pass on)
+// Its games were played at commit adb39a4, before the life repair and before Cypress heard births. To play them again, check out that commit.
 //   node breeding.mjs   Part 1 lists every possible child, no game. Part 2 replays 59 played games, no new game, no changed rule.
 import os from 'node:os';
 import { readFileSync } from 'node:fs';

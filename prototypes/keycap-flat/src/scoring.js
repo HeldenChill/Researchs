@@ -77,7 +77,7 @@ export function year(board,soil,seed,{breed=false}={}){
   const game=open(board,soil,seed),{state}=game,timers=tickTimers(state);
   state.answered=new Set();
   const first=run(game,timers);first.births=births(game,true);
-  for(const t of state.trees)t.genome.lifespan=LIFE; // breeding costs no life in the demo
+  for(const t of state.trees){t.genome.lifespan=LIFE;t.worn=0} // breeding costs no life in the demo
   const blights=[...state.cells.values()].filter(c=>c.snag?.blight).map(c=>({x:c.x,y:c.y,tags:c.snag.tags}));
   const dead=ageAndBlight(state),sick=t=>state.cells.get(t.x+','+t.y).snag.blight,tagged=(t,b)=>t.genome.tags.some(g=>g!=='deadwood'&&g!=='blight'&&b.tags.includes(g));
   // A blighted stump takes every touching tree that shares a tag with it. The rest died of age.

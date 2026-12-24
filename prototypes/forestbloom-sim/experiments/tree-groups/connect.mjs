@@ -1,4 +1,5 @@
 // What does a tree connect? Replays games of balance.mjs and reads who woke whom (owner 2026-12-25: a tree's effect is
+// Its games were played at commit adb39a4, before the life repair and before Cypress heard births. To play them again, check out that commit.
 // not only its points, but its connecting ability too). Every replay must give the saved Vitality, else it stops.
 //   node connect.mjs   replays     node connect-report.mjs   prints the tables
 //

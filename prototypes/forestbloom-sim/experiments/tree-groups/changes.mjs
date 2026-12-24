@@ -1,4 +1,5 @@
 // Two changes, one at a time, against the same seeds of today's set (owner said yes, 2026-12-25). 56 new games, 28 replays.
+// Its games were played at commit adb39a4, before the life repair and before Cypress heard births. To play them again, check out that commit.
 //   node changes.mjs   plays what is missing, then prints the tables. One worker, CPU budget as in balance.mjs.
 //
 // Fixed before the first run. "Keep" needs both, on the 20 farmer games (geometric mean per seed, 95% interval):

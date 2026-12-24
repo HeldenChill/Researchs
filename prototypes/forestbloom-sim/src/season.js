@@ -3,8 +3,9 @@ import { key } from './board.js';
 import { depositDeath } from './soil.js';
 import { grouped } from './groups.js';
 
-// Life length in seasons: genome lifespan x cfg.lifeScale (1 = unchanged).
-export const lifeOf = (state, tree) => tree.genome.lifespan * (state.cfg.lifeScale ?? 1);
+// Life length in seasons: genome lifespan x cfg.lifeScale (1 = unchanged). `worn`: years this tree paid for forced births.
+// Kept off the genome, or every later child would inherit the loss (repaired 2026-12-25).
+export const lifeOf = (state, tree) => (tree.genome.lifespan - (tree.worn ?? 0)) * (state.cfg.lifeScale ?? 1);
 
 // Group set only: a dead tree remembers the years it lived (Cypress).
 const lived = (state, tree) => (grouped(state.cfg) ? { lived: tree.age } : {});

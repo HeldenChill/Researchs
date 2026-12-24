@@ -28,10 +28,9 @@ export const PARTS = {
 };
 export const keyOf = (j) => [j.set, j.bot, j.seed, j.silent ?? ''].join('|');
 
-// Changes the owner asked to test one at a time (2026-12-25). Not in the set.
+// Tested 2026-12-25 and failed. The second one, Cypress on birth, is in the set now.
 const CHANGES = {
   'fig-oldest': ['Strangler Fig', (r) => ({ ...r, by: 'oldest' })],
-  'cypress-birth': ['Cypress', ({ filter, ...r }) => ({ ...r, when: { on: 'birth' } })], // age of living neighbours, not of dead ones
 };
 
 // A silent tree, or every tree of a silent group, stays in the draw but its rule never fires.

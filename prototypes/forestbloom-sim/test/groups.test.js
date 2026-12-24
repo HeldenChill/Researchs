@@ -33,7 +33,7 @@ test('new and changed rules', () => {
   assert.deepEqual(G('Maple').rules, [{ when: { every: 2 }, reach: { range: 1 }, pick: 'per group', do: add(30) }]);
   assert.deepEqual(G('Yew').rules, [{ when: { every: 1 }, reach: { range: 2, shape: 'cross' }, do: add(age(3)) }]);
   assert.deepEqual(G('Sequoia').rules, [{ when: { every: 2 }, reach: { range: 0 }, do: add(age(10)) }]);
-  assert.deepEqual(G('Cypress').rules, [{ when: { on: 'death' }, reach: { range: 1 }, filter: { tags: ['deadwood'] }, do: add(age(3)) }]);
+  assert.deepEqual(G('Cypress').rules, [{ when: { on: 'birth' }, reach: { range: 1 }, do: add(age(3)) }]);
   assert.deepEqual(G('Strangler Fig').rules, [{ when: { every: 2 }, reach: { range: 1 }, filter: { tags: ['broadleaf', 'conifer'] }, pick: 1,
     do: [{ verb: 'change', op: 'remove' }, ...add(age(10))] }]);
   assert.deepEqual(['Maple', 'Sequoia', 'Cypress'].map((n) => [G(n).lifespan, G(n).breedAge, G(n).breedCooldown]), [[10, 5, 3], [12, 6, 3], [12, 6, 3]]);
@@ -42,12 +42,14 @@ test('the set is a choice', () => {
   assert.equal(makeState(1, { ...CONFIG, presetSet: 'groups' }).pool.length, 14);
   assert.equal(makeState(1, { ...CONFIG, presetSet: 'reaction' }).pool.length, 11);
 });
-// Results of the untouched code at bed915a.
+// Results of the old set. New numbers 2026-12-25: children no longer inherit the year a parent paid for a forced birth.
+// Before: farmer 150054.4140625, 92, 0 and network 12947.5, 103, 50. The farmer plants no bred seed: only its luck shifts, because
+// a mutation of life 7 (not in the word list) drew no number. With mutation off, old and new farmer games are equal (seeds 1 to 3).
 test('old set games are unchanged', () => {
   const cfg = { ...ECONOMY_CFG, scoring: 'd', snagRot: 2, boardSize: 8 };
   const r = (bot) => { const x = runEconomyGame(1, cfg, BOTS[bot]); return [x.finalVitality, x.births, x.hybridsPlanted]; };
-  assert.deepEqual(r('farmer'), [150054.4140625, 92, 0]);
-  assert.deepEqual(r('network'), [12947.5, 103, 50]);
+  assert.deepEqual(r('farmer'), [199380.33203125, 111, 0]);
+  assert.deepEqual(r('network'), [13828.75, 141, 66]);
 });
 
 // One per group, and the years a dead tree lived. List entry: name, x, y, age, due (fires at this season end).
@@ -77,20 +79,28 @@ test('Sequoia scores its own age', () => assert.equal(year([['Sequoia', 2, 2, 7,
 test('Yew scores the age of trees in its cross', () => {
   assert.equal(year([['Yew', 2, 2, 1, true], ['Oak', 4, 2, 5], ['Oak', 3, 3, 5]]).vitality, 15);
 });
-test('Cypress scores the years a killed tree lived', () => {
-  const s = year([['Strangler Fig', 2, 2, 0, true], ['Sequoia', 3, 2, 6], ['Cypress', 4, 2]]);
-  assert.equal(s.vitality, 78); // Fig 60, Cypress 18
-  assert.equal(snag(s, '3,2').lived, 6);
+// Owner 2026-12-25: Cypress hears a birth. By hand: Aspen hears the planted Birch and wakes Linden, Linden breeds with its
+// oldest neighbour Cypress, Cypress hears it. Its one neighbour Linden is 2 years old, x 3. The new Birch stands beside Aspen, so all that passes through Aspen counts x 1.5.
+test('Aspen, Linden, Cypress: a chain of three without a death', () => {
+  const s = board([['Aspen', 1, 2, 1], ['Linden', 2, 2, 2], ['Cypress', 3, 2, 5]]);
+  assert.equal(placeStep(s, G('Birch'), 0, 2), 9);
+  assert.deepEqual(s.chainLog.map((e) => [e.name, e.wave, e.base]), [['Aspen', 1, 0], ['Linden', 2, 0], ['Cypress', 3, 6]]);
+  assert.equal(s.trees.length, 4);
 });
-test('Cypress still scores when Rowan clears the same tree', () => {
-  const s = year([['Strangler Fig', 2, 2, 0, true], ['Sequoia', 3, 2, 6], ['Cypress', 4, 2], ['Rowan', 3, 3]]);
-  assert.equal(s.vitality, 98); // Fig 60, Cypress 18, Rowan 20
-  assert.equal(snag(s, '3,2'), null);
+test('Cypress hears trees that breed by themselves at year end', () => {
+  const s = year([['Oak', 2, 2, 7], ['Maple', 3, 2, 7], ['Cypress', 3, 3, 0]]);
+  assert.equal(s.vitality, 48); // both are 8 now, (8 + 8) x 3
 });
-test('Cypress scores a tree that died of old age', () => {
-  const s = year([['Oak', 2, 2, 11], ['Cypress', 3, 2]]);
-  assert.equal(s.vitality, 36);
-  assert.equal(snag(s, '2,2').lived, 12);
+test('Cypress no longer hears a death', () => assert.equal(year([['Oak', 2, 2, 11], ['Cypress', 3, 2]]).vitality, 0));
+// A bred tree can still count dead trees: the years they lived.
+const mourner = { name: 'mourner', tags: ['conifer'], lifespan: 12, breedAge: 6, breedCooldown: 3, rules: [{ when: { on: 'death' }, reach: { range: 1 }, filter: { tags: ['deadwood'] }, do: [{ verb: 'add', amount: { read: 'target age', times: 3 } }] }] };
+const withMourner = (list, x, y) => { const s = board(list); placeTree(s, structuredClone(mourner), x, y, { countdown: [9] }); endSeason(s); return s; };
+test('a dead tree counts the years it lived: killed, killed and cleared, old', () => {
+  const killed = [['Strangler Fig', 2, 2, 0, true], ['Sequoia', 3, 2, 6]];
+  const a = withMourner(killed, 4, 2), b = withMourner([...killed, ['Rowan', 3, 3]], 4, 2), c = withMourner([['Oak', 2, 2, 11]], 3, 2);
+  assert.deepEqual([a.vitality, snag(a, '3,2').lived], [78, 6]); // Fig 60, mourner 18
+  assert.deepEqual([b.vitality, snag(b, '3,2')], [98, null]); // and Rowan 20
+  assert.deepEqual([c.vitality, snag(c, '2,2').lived], [36, 12]);
 });
 test('a tree lost to blight remembers its years too', () => {
   const s = board([['Oak', 2, 2, 3]]);

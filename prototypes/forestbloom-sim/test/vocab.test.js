@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { WORDS, validateSentence, genomeToSentences, WORLD_SENTENCES, PLAYER_SENTENCES, LAWS } from '../src/vocab.js';
+import { WORDS, validateSentence, genomeToSentences, ruleToSentence, WORLD_SENTENCES, PLAYER_SENTENCES, LAWS } from '../src/vocab.js';
 import { PRESETS, REACTION_PRESETS, GROUP_PRESETS, HAZEL } from '../src/presets.js';
 import { breed } from '../src/breed.js';
 import { makeRng } from '../src/rng.js';
@@ -149,8 +149,9 @@ test('group set sentences', () => {
   for (const g of GROUP_PRESETS) assert.deepEqual(validateSentence(genomeToSentences(g)[0]).errors, [], g.name);
   assert.deepEqual(by('Maple').select, { onePer: 'group', by: 'oldest' });
   assert.deepEqual(by('Sequoia').reach, { range: 0 });
-  assert.equal(by('Cypress').kind, 'snags');
-  assert.deepEqual(by('Cypress').do[0].amount, { read: 'target.lived', times: 3 });
+  assert.equal(by('Cypress').kind, 'trees');
+  assert.deepEqual(by('Cypress').when, { on: 'birth' });
+  assert.deepEqual(ruleToSentence({ when: { on: 'death' }, reach: { range: 1 }, filter: { tags: ['deadwood'] }, do: [{ verb: 'add', amount: { read: 'target age', times: 3 } }] }).do[0].amount, { read: 'target.lived', times: 3 });
   assert.deepEqual(by('Yew').do[0].amount, { read: 'target.age', times: 3 });
   assert.equal(validateSentence({ ...oak, select: { onePer: 'tree', by: 'oldest' } }).ok, false);
   assert.equal(validateSentence({ ...oak, select: { onePer: 'group', pick: 1, by: 'oldest' } }).ok, false);

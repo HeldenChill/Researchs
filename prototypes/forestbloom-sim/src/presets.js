@@ -66,7 +66,7 @@ const GROUP_RULES = {
     do: [{ verb: 'change', op: 'remove' }, ...add(age(10))] },
   Maple: { when: { every: 2 }, reach: { range: 1 }, pick: 'per group', do: add(30) },
   Sequoia: { when: { every: 2 }, reach: { range: 0 }, do: add(age(10)) },
-  Cypress: { when: { on: 'death' }, reach: { range: 1 }, filter: { tags: ['deadwood'] }, do: add(age(3)) }, // of a dead tree: the years it lived
+  Cypress: { when: { on: 'birth' }, reach: { range: 1 }, do: add(age(3)) }, // heard a death until 2026-12-25
 };
 export const GROUP_PRESETS = [
   ...REACTION_PRESETS,

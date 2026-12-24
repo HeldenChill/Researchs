@@ -158,7 +158,7 @@ export function runWaves(state, seeds) {
         if (tree.alive) {
           const target = cell.tree;
           state.born.push({ child: breed(tree.genome, target.genome, state.rng, cfg), parent: tree, partner: target });
-          for (const t of [tree, target]) { t.genome.lifespan -= 1; startCooldown(t); }
+          for (const t of [tree, target]) { t.worn = (t.worn ?? 0) + 1; startCooldown(t); }
           emit(state, 'birth', tree, target, cell, entry.origin, entry);
         }
       }

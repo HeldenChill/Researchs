@@ -7,7 +7,8 @@ import { groupOf, canAct } from '../src/groups.js';
 import { GROUP_PRESETS as KINDS } from '../src/presets.js';
 import { genomeToSentences, validateSentence } from '../src/vocab.js';
 import { makeState, placeTree } from '../src/board.js';
-import { multiplier, effectiveN } from '../src/rules.js';
+import { multiplier, effectiveN, fire } from '../src/rules.js';
+import { lifeOf } from '../src/season.js';
 import { runWaves, emit } from '../src/waves.js';
 import { makeRng } from '../src/rng.js';
 import { CONFIG } from '../src/config.js';
@@ -72,8 +73,8 @@ const mixes = (() => {
 })();
 
 test('canAct agrees with the board on every mix', async () => {
-  assert.equal(mixes.length, 1568);
-  assert.equal(mixes.filter((r) => !canAct(r)).length, 416);
+  assert.equal(mixes.length, 1820); // 9 jobs x 7 whens x 4 reaches x 7 whoms, and 2 always-on jobs x 28
+  assert.equal(mixes.filter((r) => !canAct(r)).length, 472);
   const wrong = [];
   for (const r of mixes) { await pace(); if (canAct(r) !== acts(r)) wrong.push(J(r)); }
   assert.deepEqual(wrong, []);
@@ -130,4 +131,14 @@ test('the chooser travels with the pick', () => {
   for (const r of kids) assert.equal(r.by, r.pick === 1 ? 'oldest' : undefined);
   assert.deepEqual(genomeToSentences(fig)[0].select, { pick: 1, by: 'oldest' });
   assert.ok(validateSentence(genomeToSentences(fig)[0]).ok);
+});
+
+// Owner 2026-12-25: the year a forced birth costs is paid by the two trees, not by their line.
+for (const chainMode of ['waves', 'queue']) test(`a forced birth shortens both parents, their next child still gets the full life (${chainMode})`, () => {
+  const s = makeState(1, { ...CFG, chainMode }), linden = placeTree(s, structuredClone(G('Linden')), 1, 1), oak = placeTree(s, structuredClone(G('Oak')), 2, 1);
+  const rule = 0, act = () => { if (chainMode === 'waves') { s.answered = new Set(); runWaves(s, [{ tree: linden, i: rule }]); } else fire(s, linden, rule, []); };
+  for (let i = 0; i < 4; i++) act();
+  assert.deepEqual([lifeOf(s, linden), lifeOf(s, oak)], [8 - 4, 12 - 4]);
+  assert.equal(s.born.length, 4);
+  for (const { child } of s.born) assert.ok([8, 12].includes(child.lifespan), `life ${child.lifespan}`);
 });
