@@ -8,7 +8,7 @@ import { pace } from '../../paced.mjs';
 import { startSeason } from '../../src/economy.js';
 import { multiplier, effectiveN } from '../../src/rules.js';
 import { placeTree } from '../../src/board.js';
-import { PARTS, keyOf, newGame, playJob, runPart, warnings, summary } from './balance.mjs';
+import { PARTS, keyOf, newGame, playJob, runPart, pacedStep, warnings, summary } from './balance.mjs';
 
 const pacer = { tick: pace };
 const job = (more = {}) => ({ set: 'groups', bot: 'farmer', seed: 1, ...more });
@@ -45,6 +45,18 @@ test('shares: points per kind add up to Vitality', async () => {
     assert.ok(r.vitality > 0);
     assert.ok(Math.abs(sum - r.vitality) <= 1e-6 * r.vitality, `${bot}: ${sum} of ${r.vitality}`);
   }
+});
+// Fake clock: the guard is never tested by loading the processor.
+test('heavy steps: a full second of rest over 100 ms, the game ends over 350 ms', async () => {
+  const run = async (ms) => {
+    let clock = 0; const did = [];
+    const ended = await pacedStep(() => { clock += ms; did.push('work'); }, { tick: async () => did.push('tick') }, { cpu: () => clock, sleep: async (t) => did.push(t) });
+    return [ended, ...did];
+  };
+  assert.deepEqual(await run(100), [false, 'work', 'tick']);
+  assert.deepEqual(await run(101), [false, 'work', 'tick', 1000]);
+  assert.deepEqual(await run(350), [false, 'work', 'tick', 1000]);
+  assert.deepEqual(await run(351), [true, 'work', 'tick', 1000]);
 });
 test('resume: finished games are kept and not played again', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'balance-')), file = join(dir, 'x.jsonl'), jobs = [job(), job({ seed: 2 })];

@@ -14,7 +14,7 @@ import { GROUP_PRESETS } from '../../src/presets.js';
 import { makePacer } from '../dead-paths/pass-1/pacer.mjs';
 
 const CFG = { ...ECONOMY_CFG, scoring: 'd', snagRot: 2, boardSize: 8, lifeScale: 1 };
-const MAX_CPU_MS = 15000;
+const MAX_CPU_MS = 15000, REST_AFTER_MS = 100, MAX_STEP_MS = 350;
 
 const jobs = (set, bots, seeds, silents = [undefined]) =>
   silents.flatMap((silent) => bots.flatMap((bot) => Array.from({ length: seeds }, (_, i) => ({ set, bot, seed: i + 1, ...(silent && { silent }) }))));
@@ -48,24 +48,34 @@ function addPoints(made, log) {
   }
 }
 const cpuMs = (from) => { const u = process.cpuUsage(from); return (u.user + u.system) / 1000; };
+const rest = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// One step cannot pause inside. After a heavy one, rest a full second, so two never fall into the same second.
+// Returns true when the step was so heavy that the game must end: breeding of hybrids can explode.
+export async function pacedStep(work, pacer, { cpu = cpuMs, sleep = rest } = {}) {
+  const before = cpu();
+  work();
+  const used = cpu() - before;
+  await pacer.tick();
+  if (used > REST_AFTER_MS) await sleep(1000);
+  return used > MAX_STEP_MS;
+}
 
 export async function playJob(job, pacer) {
   const s = newGame(job), made = {}, start = process.cpuUsage();
   let stopped = false;
   for (let i = 0; i < CFG.years * CFG.seasonsPerYear && !stopped; i++) {
-    startSeason(s);
-    await pacer.tick();
-    BOTS[job.bot](s);
-    await pacer.tick();
-    endSeason(s);
-    addPoints(made, s.chainLog);
-    s.chainLog = []; s.log = []; s.stats.bornKinds.clear();
-    // Names of hybrids double in length per generation.
-    for (const { genome: g } of [...s.trees, ...s.store]) if (isHybrid(g.name) && g.name.length > 40) g.name = `hybrid x g${g.lineage?.gen ?? 0}`;
-    await pacer.tick();
-    stopped = cpuMs(start) > MAX_CPU_MS;
+    const heavyPlay = await pacedStep(() => { startSeason(s); BOTS[job.bot](s); }, pacer);
+    const heavyEnd = await pacedStep(() => {
+      endSeason(s);
+      addPoints(made, s.chainLog);
+      s.chainLog = []; s.log = []; s.stats.bornKinds.clear();
+      // Names of hybrids double in length per generation.
+      for (const { genome: g } of [...s.trees, ...s.store]) if (isHybrid(g.name) && g.name.length > 40) g.name = `hybrid x g${g.lineage?.gen ?? 0}`;
+    }, pacer);
+    stopped = heavyPlay || heavyEnd || cpuMs(start) > MAX_CPU_MS;
   }
-  return { ...job, vitality: s.vitality, made, births: s.stats.births, trees: s.trees.length, cpuMs: Math.round(cpuMs(start)), ...(stopped && { stopped }) };
+  return { ...job, vitality: s.vitality, made, seasons: s.season, births: s.stats.births, trees: s.trees.length, cpuMs: Math.round(cpuMs(start)), ...(stopped && { stopped }) };
 }
 
 // Rows of a file; a line cut off by a stop is dropped.
@@ -130,7 +140,7 @@ export function summary(all) {
     '', '| Silent | Bot | Silent / full (median) | Better silent |', '|---|---|---|---|',
     ...silentTable(rows).map((q) => `| ${q.silent} | ${q.bot} | ${q.mid.toFixed(2)} | ${q.better} of ${q.ratios.length} seeds |`),
     '', 'Warnings:', '', ...(flags.length ? flags.map((f) => `- ${f}`) : ['- none']),
-    ...(cut.length ? ['', `Stopped after ${MAX_CPU_MS / 1000} s of processor time, not compared: ${cut.map(keyOf).join(', ')}`] : []),
+    ...(cut.length ? ['', `Stopped (over ${MAX_CPU_MS / 1000} s in all or ${MAX_STEP_MS} ms in one step), not compared: ${cut.map(keyOf).join(', ')}`] : []),
   ].join('\n');
 }
 
