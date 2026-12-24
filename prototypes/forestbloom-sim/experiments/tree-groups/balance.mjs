@@ -28,7 +28,8 @@ export const PARTS = {
 };
 export const keyOf = (j) => [j.set, j.bot, j.seed, j.silent ?? ''].join('|');
 
-// Switches for tests, not in the set: [tree, its rule, world rules]. All were played before Walnut took Willow's place, so all put Willow back.
+// Switches for tests, not in the set: [tree, its rule, world rules]. All were played before Walnut took Willow's place and before
+// breeding merged, so all put Willow and the coins back. The set between the two: breedRule 'coins' without a change.
 //   willow: the set before Walnut, with the old poison. walnut: the same with Walnut as a 15th tree, no poison. The others are other kills for Fig:
 //   fig-fast: the kill until 2026-12-25, at once, with poison. fig-oldest: the same on the oldest tree. fig-clean: the same without poison.
 //   fig-strangle: one year per act, no soil. fig-strangle-feed: one year per act, with soil.
@@ -48,7 +49,7 @@ const CHANGES = {
 
 // A silent tree, or every tree of a silent group, stays in the draw but its rule never fires.
 export function newGame({ set, seed, silent, change, breedRule, mergeMax, bestSeeds, breedCost }) {
-  const s = makeState(seed, { ...CFG, presetSet: set, ...(breedRule && { breedRule }), ...(mergeMax && { mergeMax }), ...(bestSeeds && { bestSeeds }), ...(breedCost && { breedCost }), ...CHANGES[change]?.[2] });
+  const s = makeState(seed, { ...CFG, presetSet: set, ...(change && { breedRule: 'coins' }), ...(breedRule && { breedRule }), ...(mergeMax && { mergeMax }), ...(bestSeeds && { bestSeeds }), ...(breedCost !== undefined && { breedCost }), ...CHANGES[change]?.[2] });
   if (set === 'reaction') s.pool.find((g) => g.name === 'Yew').rules[0].reach = { range: 2, shape: 'cross' }; // as agreed 2026-12-17
   if (CHANGES[change]) s.pool[s.pool.findIndex((g) => g.name === 'Walnut')] = structuredClone(WILLOW);
   if (change === 'walnut') s.pool.push(structuredClone(WALNUT));

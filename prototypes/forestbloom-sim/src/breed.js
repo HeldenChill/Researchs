@@ -1,5 +1,5 @@
 // Breeding (04 section 3): each part from one parent, repair, mutation by one step in a list.
-import { grouped, groupOf, canAct } from './groups.js';
+import { breedRuleOf, grouped, groupOf, canAct } from './groups.js';
 import { driftStats, mergeTrees, everyAbilityActs, reachFits } from './merge.js';
 
 export const MUTATION_LISTS = {
@@ -100,11 +100,11 @@ function grow(g) {
 
 // Two trees on the board. The age rule needs the older one first, equal age the one planted first.
 export function breedTrees(state, t, partner) {
-  const swap = state.cfg.breedRule === 'age' && (partner.age > t.age || (partner.age === t.age && partner.order < t.order));
+  const swap = breedRuleOf(state.cfg) === 'age' && (partner.age > t.age || (partner.age === t.age && partner.order < t.order));
   return swap ? breed(partner.genome, t.genome, state.rng, state.cfg) : breed(t.genome, partner.genome, state.rng, state.cfg);
 }
 
-// cfg.breedRule 'merge' (owner 2026-12-25, a switch): one coin picks whose body, src/merge.js does the rest.
+// 'merge' (owner 2026-12-25, in the group set): one coin picks whose body, src/merge.js does the rest.
 const kindOfName = (name) => name.split(' x ')[0];
 function breedMerged(a, b, rng, cfg) {
   if (!grouped(cfg)) throw new Error("breedRule 'merge' needs presetSet 'groups'");
@@ -120,10 +120,11 @@ function breedMerged(a, b, rng, cfg) {
     breedAge: Math.max(1, Math.round(child.lifespan / 2)), breedCooldown: 3, lineage: { parents: [a.name, b.name], gen } };
 }
 
-// Default: each part from one parent by a coin. Age rule: job and body from a, the older; when, whom and reach from b.
+// 'coins', the rule of the older sets: each part from one parent by a coin. Age rule: job and body from a, the older; when, whom and reach from b.
 export function breed(a, b, rng, cfg) {
-  if (cfg.breedRule === 'merge') return breedMerged(a, b, rng, cfg);
-  const byAge = cfg.breedRule === 'age', kin = byAge && a.tags[0] === b.tags[0];
+  const kind = breedRuleOf(cfg);
+  if (kind === 'merge') return breedMerged(a, b, rng, cfg);
+  const byAge = kind === 'age', kin = byAge && a.tags[0] === b.tags[0];
   const coin = () => (byAge ? a : rng.next() < 0.5 ? a : b), rest = () => (!byAge ? coin() : kin ? a : b);
   const ra = a.rules[0], rb = b.rules[0];
   const ruleOf = (p) => (p === a ? ra : rb);

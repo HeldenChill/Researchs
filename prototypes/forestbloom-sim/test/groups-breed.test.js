@@ -15,7 +15,7 @@ import { makeRng } from '../src/rng.js';
 import { CONFIG } from '../src/config.js';
 
 const J = JSON.stringify;
-const CFG = { ...CONFIG, boardSize: 5, chainMode: 'waves', scoring: 'd', presetSet: 'groups', mutationChance: 0 };
+const CFG = { ...CONFIG, boardSize: 5, chainMode: 'waves', scoring: 'd', presetSet: 'groups', breedRule: 'coins', mutationChance: 0 }; // the inheritance before merging, still a switch
 const G = (n) => KINDS.find((p) => p.name === n);
 
 // Does this rule ever change anything? Plays it on boards full of all kinds and dead trees. Must not use canAct.
@@ -175,7 +175,7 @@ test('age rule: on the board the older tree comes first, equal age the one plant
   const child = (ageA, ageB) => { const s = makeState(1, AGE); placeTree(s, structuredClone(G('Linden')), 1, 1, { age: ageA, countdown: [9] }); placeTree(s, structuredClone(G('Elder')), 2, 1, { age: ageB, countdown: [9] }); s.answered = new Set(); runWaves(s, [{ tree: s.trees[0], i: 0 }]); return s.born[0].child.tags[0]; };
   assert.deepEqual([child(5, 2), child(2, 5), child(3, 3)], ['flowering', 'pioneer', 'flowering']); // Linden acts, its partner may be the older one
 });
-test('the switch is off by default', () => assert.deepEqual(breed(G('Linden'), G('Elder'), makeRng(3), CFG), breed(G('Linden'), G('Elder'), makeRng(3), { ...CFG, breedRule: 'coins' })));
+test('the set merges unless told otherwise', () => assert.deepEqual(breed(G('Linden'), G('Elder'), makeRng(3), { ...CFG, breedRule: undefined }), breed(G('Linden'), G('Elder'), makeRng(3), { ...CFG, breedRule: 'merge' })));
 
 // Merged breeding, more in merge.test.js. Here because acts() plays a rule on real boards.
 test('merged children: every ability changes something on a real board', async () => {

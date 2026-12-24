@@ -1,4 +1,4 @@
-// Switch cfg.breedCost (owner, 2026-12-25): every birth costs both parents a tenth of their whole life, a forced birth too.
+// cfg.breedCost, in the group set (owner, 2026-12-25): every birth costs both parents a tenth of their whole life, a forced birth too.
 // A tree that would die of the cost cannot breed.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -73,8 +73,27 @@ test('two forced births at once: the second one checks again', () => {
   runWaves(t, t.trees.slice(0, 2).map((tree) => ({ tree, i: 0 })));
   assert.deepEqual([pairs(t).length, lives(t)], [1, [9, 10, 10.8]]);
 });
-test('without the switch: a year for a forced birth, nothing at year end, old trees breed', () => {
-  const cfg = { ...CFG, breedCost: undefined }, s = board([[G('Oak'), 1, 1, 11], [G('Yew'), 2, 1, 7]], cfg);
+// The group set merges and pays by itself. breedRule 'coins' gives the game before 2026-12-25 back, breedCost 0 only the price.
+test('the group set merges and pays without any switch', () => {
+  const plain = { ...CONFIG, presetSet: 'groups', chainMode: 'waves', scoring: 'd', mutationChance: 0, boardSize: 6 }, list = [[G('Oak'), 1, 1, 8], [G('Rowan'), 2, 1, 7]];
+  const play = (more) => { const s = board(list, { ...plain, ...more }); boardBreed(s); return [s.born[0].child, lives(s)]; };
+  assert.deepEqual(play(), play({ breedRule: 'merge', breedCost: 0.1 }));
+  assert.deepEqual(play()[1], [10.8, 9]);
+  assert.deepEqual(play({ breedCost: 0 }), [play()[0], [12, 10]]);
+  assert.deepEqual(play({ breedRule: 'coins' })[1], [12, 10]);
+  assert.notDeepEqual(play({ breedRule: 'coins' })[0], play()[0]);
+  assert.deepEqual(play({ breedRule: 'age' })[1], [12, 10]);
+});
+test('the older sets keep their coins and their year', () => {
+  for (const presetSet of ['classic', 'reaction']) {
+    const s = board([[G('Oak'), 1, 1, 11], [G('Yew'), 2, 1, 7]], { ...CONFIG, presetSet, chainMode: 'waves', mutationChance: 0, boardSize: 6 });
+    boardBreed(s);
+    assert.deepEqual([pairs(s), lives(s), s.born[0].child.name], [['Oak + Yew'], [12, 12], 'Oak x Yew g1']);
+    assert.deepEqual(lives(forced([[breeder(), 2, 2, 1], [G('Oak'), 3, 2, 3]], { ...CONFIG, presetSet, chainMode: 'waves', boardSize: 6 })), [9, 11]);
+  }
+});
+test('without the price: a year for a forced birth, nothing at year end, old trees breed', () => {
+  const cfg = { ...CFG, breedCost: 0 }, s = board([[G('Oak'), 1, 1, 11], [G('Yew'), 2, 1, 7]], cfg);
   boardBreed(s);
   assert.deepEqual([pairs(s), lives(s)], [['Oak + Yew'], [12, 12]]);
   assert.deepEqual(lives(forced([[breeder(), 2, 2, 1], [G('Oak'), 3, 2, 3]], cfg)), [9, 11]);

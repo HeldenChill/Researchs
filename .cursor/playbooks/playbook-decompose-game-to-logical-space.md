@@ -2120,6 +2120,7 @@ Tiếp theo v3.56. Chủ dự án chọn làm trần trước, rồi đổi luô
 - **Giá phải trả cắt được vòng lặp.** Cây "nghe thấy sinh thì sinh tiếp" tự nuôi chính nó. Khi mỗi lần sinh lấy đi một phần đời và cây già không được sinh, vòng lặp tự tắt.
 - **Cho bot chơi khôn hơn khi thử luật có lựa chọn.** Bot thường gieo hạt cũ nhất nên gần như không thấy vấn đề. Bot gieo hạt mạnh nhất cho thấy ngay.
 - **Kết quả đẹp phải chơi lại với hạt giống ngẫu nhiên mới.** 20 ván đầu không bùng nổ ván nào, 20 ván sau có một ván gấp 55 lần ván giữa.
+- **Thử luật với cả người chơi không dùng tới nó.** Bot gieo hạt lai được × 1,5 đến × 1,8. Bot chỉ dùng hạt để trả giá thì còn × 0,55, vì cây cha mẹ chết sớm hơn. Chỉ thấy điều này sau khi luật đã được duyệt.
 - **Mở ván cao nhất ra xem trước khi kết luận nguyên nhân.** Ba ván bùng nổ có ba lý do khác nhau: chỉ số quá lớn, vòng lặp sinh, và đất quá giàu.
 
 <a id="merge-and-grow-2026-12-25"></a>

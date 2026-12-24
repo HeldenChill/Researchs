@@ -246,10 +246,18 @@ test('Walnut is a Pioneer, says it with old words, and no child wakes for free',
   assert.deepEqual(validateSentence(ruleToSentence(WALNUT.rules[0])).errors, []);
   let poison = 0;
   for (const other of GROUP_PRESETS) for (let i = 0; i < 40; i++) {
-    const { do: job } = breed(WALNUT, other, makeRng(i), { ...CFG, mutationChance: 1 }).rules[0];
+    const { do: job } = breed(WALNUT, other, makeRng(i), { ...CFG, breedRule: 'coins', mutationChance: 1 }).rules[0];
     if (job[1]?.to !== 'lifespan') continue;
     poison++;
     assert.deepEqual(job, [{ verb: 'activate' }, { verb: 'add', amount: -1, to: 'lifespan' }]);
   }
   assert.ok(poison > 200);
+  let timed = 0; // merged children wake on a timer in Walnut's body and in any other timed one
+  for (const other of GROUP_PRESETS) for (let i = 0; i < 40; i++) {
+    const { when, do: job } = breed(WALNUT, other, makeRng(i), { ...CFG, mutationChance: 1 }).rules[0];
+    if (!when.every || !job.some((d) => d.verb === 'activate')) continue;
+    timed++;
+    assert.ok(job.some((d) => d.to === 'lifespan' && d.amount <= -1), JSON.stringify(job));
+  }
+  assert.ok(timed > 200, `${timed}`);
 });

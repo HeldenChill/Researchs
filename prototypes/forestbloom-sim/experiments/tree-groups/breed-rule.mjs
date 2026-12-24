@@ -1,5 +1,6 @@
 // A breeding rule against today's coins. Bots that plant bred seeds only: network and saver, 20 seeds each.
-//   node breed-rule.mjs age, or merge <free | life | rare | open | picky | cost | cost-picky> [fresh]   plays what is missing of 80 games, then prints. fresh: seeds 21 to 40. One worker, CPU budget as in balance.mjs.
+//   node breed-rule.mjs age, or merge <free | life | rare | open | picky | cost | cost-picky> [fresh | farmer | scorer]   plays what is missing, then prints. fresh: seeds 21 to 40. farmer, scorer: these bots, which
+//   never plant a bred seed (farmer pays with them), 20 and 8 seeds, no verdict. One worker, CPU budget as in balance.mjs.
 //
 // age: with full lives and Cypress on birth in both (owner said yes, 2026-12-25). Played while Willow was in the set: to play it again, check out ea0723c.
 // Fixed before its first run. The rule passes when, for BOTH bots:
@@ -48,6 +49,8 @@
 //   because Linden already took a year for a forced birth, about the same price. So 7 is open for network, 8 fails for network by little, saver passes all.
 // Result: births 142 to 57 and 137 to 125 a game, score x 1.5 for both bots, seeds 21 to 40 x 1.8. Each bot fails at most one rule per 20 seeds, never the same one
 //   twice. One game of 80 is above 10 times the middle one (network, seed 35), and rich soil makes it, not breeding. See REPORT.md.
+// Since then in the group set (owner: "yes"): side cost is the set as it is, side coins the set before. Played after that answer, without a rule to pass:
+//   farmer and scorer, to see whether fewer births hurt a player who only pays with seeds. Prediction: farmer x 0.7 to 1, scorer about 1.
 // What neither can show: these bots never choose who stands beside whom. A tree counts as planted when it is alive at a season's end.
 import os from 'node:os';
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
@@ -61,8 +64,9 @@ const FILES = { age: 'breed-rule', merge: 'merge-rule' };
 const fileOf = (rule) => new URL(`./evidence/${FILES[rule]}.jsonl`, import.meta.url), sideOf = (r) => r.side ?? r.breedRule, id = (r) => `${sideOf(r)}|${r.bot}|${r.seed}`;
 const read = (rule) => (existsSync(fileOf(rule)) ? readFileSync(fileOf(rule), 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
 const OPEN = { range: 3, points: Infinity, times: Infinity, soil: Infinity, boost: Infinity, years: Infinity };
-const SIDES = { rare: {}, open: { mergeMax: OPEN }, picky: { bestSeeds: true }, cost: { breedCost: 0.1 }, 'cost-picky': { breedCost: 0.1, bestSeeds: true } }, OLD = ['free', 'life'], coinsOf = (side) => (side.includes('picky') ? 'coins-picky' : 'coins');
-const jobs = (side, first) => (OLD.includes(side) ? [] : [coinsOf(side), side]).flatMap((k) => PARTS['bots-new'].filter((j) => ['network', 'saver'].includes(j.bot)).map((j) => ({ ...j, seed: j.seed + first, side: k, breedRule: SIDES[k] ? 'merge' : k.replace('-picky', '') })));
+const SIDES = { rare: { breedCost: 0 }, open: { mergeMax: OPEN, breedCost: 0 }, picky: { bestSeeds: true, breedCost: 0 }, cost: {}, 'cost-picky': { bestSeeds: true } }, OLD = ['free', 'life'], coinsOf = (side) => (side.includes('picky') ? 'coins-picky' : 'coins');
+const PLANTERS = ['network', 'saver'];
+const jobs = (side, first, bots) => (OLD.includes(side) ? [] : [coinsOf(side), side]).flatMap((k) => [...PARTS['bots-new'], ...PARTS['scorer-new']].filter((j) => bots.includes(j.bot)).map((j) => ({ ...j, seed: j.seed + first, side: k, breedRule: SIDES[k] ? 'merge' : k.replace('-picky', '') })));
 const slot = (name) => { const g = Number(name.match(/ g(\d+)$/)?.[1] ?? 0); return g === 0 ? 'first' : g < 3 ? 'gen 1 to 2' : 'gen 3+'; };
 
 // What a tree does, without its sizes.
@@ -79,11 +83,11 @@ function readSizes(sizes, g) {
   for (const d of abilitiesOf(rule)) if (abilityOf(d) === 'points') add(d.amount.times ? 'age x' : 'points', d.amount.times ?? d.amount);
 }
 
-async function play(rule, side, first, pacer) {
+async function play(rule, side, first, bots, pacer) {
   const done = new Set(read(rule).map(id));
-  for (const j of jobs(side, first).filter((x) => !done.has(id(x)))) {
+  for (const j of jobs(side, first, bots).filter((x) => !done.has(id(x)))) {
     const t = newTally(), acts = {}, born = { n: 0, kin: 0, life: 0, gen: 0, sizes: {} }, seen = new Set(), planted = {}, standing = new Set(); let stats;
-    const r = await playJob({ ...j, ...SIDES[j.side], ...(j.side === 'coins-picky' && SIDES.picky) }, pacer, (s) => {
+    const r = await playJob({ ...j, ...SIDES[j.side], ...(j.side === 'coins-picky' && { bestSeeds: true }) }, pacer, (s) => {
       stats = s.stats; readLog(t, s.chainLog);
       for (const e of s.chainLog) { const a = (acts[slot(e.name)] ??= { n: 0, base: 0, wakes: 0 }); a.n++; a.base += e.base; for (const w of e.wakers) acts[slot(w.name)].wakes++; }
       for (const { id: k, genome: g } of s.store) if (!seen.has(k)) { seen.add(k); born.n++; born.life += g.lifespan; born.gen = Math.max(born.gen, g.lineage.gen); readSizes(born.sizes, g); }
@@ -129,9 +133,9 @@ export function verdict(rows, bot, side = 'merge') {
   ];
 }
 
-function report(rule, side, first) {
+function report(rule, side, first, bots) {
   const rows = read(rule).filter((r) => (r.seed > 20) === (first > 0)), out = [];
-  for (const bot of ['network', 'saver']) {
+  for (const bot of bots) {
     const { coins, other, ok, c, a, logs } = compare(rows, bot, side), m = mean(logs);
     const half = T95[logs.length] * Math.sqrt(sum(logs, (x) => (x - m) ** 2) / (logs.length - 1) / logs.length);
     out.push('', `**${bot}**, ${ok.size} seeds compared, ended by the limit: coins ${coins.filter((r) => r.stopped).map((r) => r.seed)} ${side} ${other.filter((r) => r.stopped).map((r) => `${r.seed} (year ${Math.ceil(r.seasons / 4)})`)}`);
@@ -140,10 +144,10 @@ function report(rule, side, first) {
     row('median score', (g) => Math.round(median(g.map((r) => r.vitality)))); row('best game / middle game', (g) => highest(g).toFixed(1)); row('chains of 3+', (g) => sum(g, steps(3))); row('chains of 4+', (g) => sum(g, steps(4))); row('chains of 5+', (g) => sum(g, steps(5)));
     row('births per game', (g) => Math.round(mean(g.map((r) => r.births)))); row('plantings per game', (g) => Math.round(mean(g.map((r) => r.placements)))); row('bred trees planted per game', (g) => Math.round(mean(g.map((r) => r.hybrids))));
     row('mean life at birth', (g) => (sum(g, (r) => r.born.life) / sum(g, (r) => r.born.n)).toFixed(1)); row('deepest generation (mean)', (g) => mean(g.map((r) => r.born.gen)).toFixed(1));
-    for (const k of ['first', 'gen 1 to 2', 'gen 3+']) row(`${k}: acts, base points per act, woken per act`, (g) => `${sum(g, (r) => r.acts[k]?.n ?? 0)}, ${perAct(g, k, 'base').toFixed(1)}, ${perAct(g, k, 'wakes').toFixed(2)}`);
+    for (const k of ['first', 'gen 1 to 2', 'gen 3+']) if (a.some((r) => r.acts[k])) row(`${k}: acts, base points per act, woken per act`, (g) => `${sum(g, (r) => r.acts[k]?.n ?? 0)}, ${perAct(g, k, 'base').toFixed(1)}, ${perAct(g, k, 'wakes').toFixed(2)}`);
     row('own points of bred trees (mean share)', (g) => `${Math.round(100 * mean(g.map((r) => (r.kinds.hybrid?.points ?? 0) / r.vitality)))}%`);
-    for (const k of ['gen 1 to 2', 'gen 3 to 5', 'gen 6+']) if (a.some((r) => r.born.sizes)) row(`${k} at birth: life, reach, points, age x, abilities`, (g) => (g.some((r) => !r.born.sizes) ? 'not saved' : ['life', 'reach', 'points', 'age x', 'abilities'].map((s) => { const v = g.map((r) => r.born.sizes[k]?.[s] ?? [0, 0]); return (sum(v, (x) => x[0]) / sum(v, (x) => x[1])).toFixed(1); }).join(', ')));
-    if (rule !== 'merge') continue;
+    for (const k of ['gen 1 to 2', 'gen 3 to 5', 'gen 6+']) if (a.some((r) => r.born.sizes)) row(`${k} at birth: life, reach, points, age x, abilities`, (g) => (g.some((r) => !r.born.sizes) ? 'not saved' : ['life', 'reach', 'points', 'age x', 'abilities'].map((s) => { const v = g.map((r) => r.born.sizes[k]?.[s] ?? [0, 0]); const n = sum(v, (x) => x[1]); return n ? (sum(v, (x) => x[0]) / n).toFixed(1) : 'none'; }).join(', ')));
+    if (rule !== 'merge' || !PLANTERS.includes(bot)) continue;
     row('chains of 3+ per 1,000 acts', (g) => (1000 * sum(g, steps(3)) / sum(g, (r) => sum(Object.values(r.acts), (x) => x.n))).toFixed(1));
     row('most planted sort in one game, middle; games above a third', (g) => `${Math.round(100 * median(g.map(topSort)))}%, ${g.filter((r) => topSort(r) > 1 / 3).length}`);
     row('sorts of bred trees planted', (g) => sorts(g).length);
@@ -154,12 +158,12 @@ function report(rule, side, first) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const [rule, part, seeds] = process.argv.slice(2), side = rule === 'merge' ? part : rule, first = seeds === 'fresh' ? 20 : 0;
+  const [rule, part, seeds] = process.argv.slice(2), side = rule === 'merge' ? part : rule, first = seeds === 'fresh' ? 20 : 0, bots = ['farmer', 'scorer'].includes(seeds) ? [seeds] : PLANTERS;
   if (!FILES[rule] || (rule === 'merge' && !SIDES[side] && !OLD.includes(side))) { console.error(`age, or merge ${[...OLD, ...Object.keys(SIDES)].join(' | ')} [fresh]`); process.exitCode = 1; }
   else {
     os.setPriority(os.constants.priority.PRIORITY_BELOW_NORMAL);
     const pacer = makePacer();
-    try { await play(rule, side, first, pacer); await pacer.finish(); } finally { console.log('CPU', JSON.stringify(pacer.report())); }
-    console.log(report(rule, side, first));
+    try { await play(rule, side, first, bots, pacer); await pacer.finish(); } finally { console.log('CPU', JSON.stringify(pacer.report())); }
+    console.log(report(rule, side, first, bots));
   }
 }

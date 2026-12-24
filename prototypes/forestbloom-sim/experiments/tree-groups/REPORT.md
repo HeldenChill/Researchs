@@ -365,6 +365,8 @@ Breeding rule `merge`: one coin picks the body, shared abilities grow, another a
 
 The owner, 2026-12-25: a ceiling first. Then, on seeing it: breeding must not always make a tree stronger, a number **rarely rises and can fall**. And: **every birth costs both parents 10% of their whole life**, forced births by Linden too, and a tree that would die of it cannot breed.
 
+**In the set since 2026-12-25 (owner: "yes").** `breedRule: 'coins'` plays the set before.
+
 **Growth from breeding is tamed. With both rules, 1 of 80 games is above 10 times the middle game, and that one comes from rich soil, not from breeding.**
 
 | Version | Rule |
@@ -406,6 +408,16 @@ No rule fails twice for the same bot. The score intervals for `cost` reach below
 - **The last runaway game is about soil.** Network, seed 35, year 63: half of 2.5 million points in one year, 9 acts, a chain of 4 steps with ordinary trees (age × 3, +40). Its cells hold up to 45 soil, so a tree there scores × 11.5, and a chain multiplies that at every step. Soil has no ceiling. That is a question of its own, not of breeding.
 - **Half of the first pairs now give a plain copy of the body,** 91 of 182, unless a number rolls. The first version had none. That is the price of "rarely".
 
+**A player who only pays with seeds loses.** Played after the owner's yes. Farmer and scorer never plant a bred seed.
+
+| | Farmer, 20 seeds | Scorer, 8 seeds |
+|---|---|---|
+| `rare`, without the price | × 0.93 (0.61 to 1.41) | not played |
+| **`cost`, the set now** | **× 0.55** (0.27 to 1.14), higher in 4 | × 0.58 (0.13 to 2.54), higher in 3 |
+| Chains of 3+ and 4+, farmer | 419 to 272, 60 to 32 | |
+
+The price does this, not the merging: parents die sooner, so farmer's trees act 17% less often, and there are fewer seeds to pay with (births 96 to 68, plantings 156 to 138). Predicted was × 0.7 to 1. Against that, players who plant bred seeds gain × 1.5 to 1.8. So the price makes planting the children matter, and it costs those who ignore them.
+
 **Predictions.** Right: `rare` × 1.3 to 3, births down with the price, limits needed. Wrong: "all eight pass" for `rare`. "The loop stays, because Linden already took a year": it nearly went, since old trees can no longer breed. `picky` was worse than expected, 78 times against "under 10".
 
 **Know before reading more into it**
@@ -438,4 +450,4 @@ No rule fails twice for the same bot. The score intervals for `cost` reach below
 - Walnut in Willow's place: 28 games, no overrun, highest second 594 ms. Only `balance.test.mjs` was run (14 of 14), because the simulator itself did not change.
 - Walnut in the set: 27 saved games from both sides of every change replayed, all scores the same. Full suite in serial parts: 225 of 225, and 16 of 16 in this folder.
 - Merged abilities: 80 games, no overrun, highest second 656 ms, 0.28 of one processor. All 40 merge games were played again with the same scores. Before playing, the full suite in serial parts: 243 of 243, and 19 of 19 in this folder, with the known overrun of `run.test.js`. Five saved farmer games gave their old scores, so the switch changes nothing while it is off.
-- Rare growth and price: 480 new games, with the 40 of `life`, one worker. **One overrun:** 766 ms in one second, in the coin games of seeds 21 to 40, paused by the guard, none after. Highest second otherwise 687 ms. Sides `free` and `life` belong to the engines of `800c745` and `2a9038f`, the script only prints them. Full suite in serial parts: 259 of 259, and 20 of 20 in this folder, with the known overrun of `run.test.js`. The five saved farmer games gave their old scores.
+- Rare growth and price: 556 new games, with the 40 of `life`, one worker. **One overrun:** 766 ms in one second, in the coin games of seeds 21 to 40, paused by the guard, none after. Highest second otherwise 687 ms. Sides `free` and `life` belong to the engines of `800c745` and `2a9038f`, the script only prints them. Full suite in serial parts: 259 of 259, and 20 of 20 in this folder, with the known overrun of `run.test.js`. The five saved farmer games gave their old scores. In the set: 16 saved games of four sides replayed, all the same, and 28 of 28 coin games of farmer and scorer equal the saved Walnut games. Scorer took 3 minutes at 0.3 of one processor. Full suite after the change of the set: 261 of 261, and 20 of 20 in this folder.

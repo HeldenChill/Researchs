@@ -4,9 +4,9 @@
 
 ## Start here: breeding
 
-**State at the end of the fourth session of the day.** Merged breeding has a ceiling, rare growth and a price. All of it is built and tested, and off by default: `breedRule: 'merge'` and `breedCost: 0.1`. [Design](../.cursor/plans/design/2026-12-25-forest-bloom-merging-abilities.md) (section 3 is current), [report](../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#rare-growth-and-a-price-for-breeding).
+**Merged breeding is in the group set** since the fourth session of the day (owner: "yes"). It has a ceiling, rare growth and a price. `breedRule: 'coins'` plays the set before, the older sets are unchanged. [Design](../.cursor/plans/design/2026-12-25-forest-bloom-merging-abilities.md) (section 3 is current), [report](../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#rare-growth-and-a-price-for-breeding).
 
-**Open question for the owner:** do both switches go into the set? My pick is yes.
+**Tell the owner when breeding comes up again:** the 10% price hurts a player who never plants bred seeds. Farmer × 0.55 (0.27 to 1.14), chains of 4+ steps 60 to 32. Without the price × 0.93. Measured after the yes.
 
 **What the owner decided about breeding**
 - Players discover both intended and surprising combinations themselves (2026-12-17, [seed energy note](2026-12-17-forest-bloom-seed-energy.md)).
@@ -66,7 +66,7 @@ flowchart TD
 - **Poison is a tool, not a punishment.** Asked "can we change the way poison affect?" and picked C of three ideas: touching trees act an extra time and pay a year for it. After two tests: "yes, put Walnut in Willow's place, end old poison". Breeding gets fixed later.
 - Yes to repairing the inherited life, putting the new Cypress in the set, and testing the breeding rule.
 - **Fig's poison is too much, find a new mechanism.** The owner's own ideas: kill and absorb, kill and do something with the soil.
-- **Merged breeding:** approved the design and the plan, and chose to have it built inline. Then: ceiling first, rare growth that can go down, and a price of 10% of life for both parents. Whether it goes into the set is open.
+- **Merged breeding:** approved the design and the plan, and chose to have it built inline. Then: ceiling first, rare growth that can go down, and a price of 10% of life for both parents. **In the set** ("yes").
 - **Fig strangles, two years per act, and the dead host feeds the soil.** Approved with the 58% of long chains known ("good, approve 2 year per act").
 
 ## The set now
@@ -120,7 +120,7 @@ flowchart LR
 | Cypress hears a birth | 28 | Score × 1.11, chains of 3+ at 113%. Missed the written score rule narrowly | **In the set** |
 | Breeding by age: older gives the job, younger when, whom and reach. One group: one number a step better | 80 | Numbers grow and runaway games stop, but chains of 3+ about halve. 2 of 4 rules failed | Failed, switch `breedRule: 'age'` |
 | Breeding that merges abilities, sure growth (network and saver) | 80 | × 7.2 and × 4.9, a few games run away | Replaced |
-| **The same with rare growth, limits and a price for both parents** | 480 with all versions | × 1.5 and × 1.5, fresh seeds × 1.8 and × 1.8, 1 runaway game in 80 | Switches `breedRule: 'merge'` and `breedCost: 0.1`, **waiting for the owner** |
+| **The same with rare growth, limits and a price for both parents** | 480 with all versions | × 1.5 and × 1.5, fresh seeds × 1.8 and × 1.8, 1 runaway game in 80 | **In the set**, the set before is switch `breedRule: 'coins'` |
 | Fig's old kill, at once | | The "today" of the four rows below | Switch `fig-fast` |
 | Fig kills without poison (control) | 28 | × 1.55 (0.90 to 2.66), chains of 4+ at 57% | Switch `fig-clean` |
 | **Fig strangles slowly** | 28 | **× 3.35** (2.26 to 4.97), chains of 4+ at **29%**, victims 7.5 years old, no poison | Switch `fig-strangle` |
@@ -144,11 +144,11 @@ flowchart LR
 | `breed-rule.mjs age`, or `merge <side> [fresh]` | A breeding rule against coins, with a verdict per rule. Sides stand at the top of the file, `cost` is the present one, `fresh` plays seeds 21 to 40. `sortOf` names what a tree does without its sizes |
 | `evidence/` | All games as rows. Finished games are kept by name: move a file away before playing with new numbers |
 
-Games before the Cypress and life changes belong to commit `adb39a4`. Check it out to replay them. **Newest baseline:** the rows with side `swap` in `evidence/walnut.jsonl` are the present set, farmer 20 and scorer 8. For network and saver: the `coins` rows in `evidence/merge-rule.jsonl`, 40 each. The set before Walnut is side `feed2` of `fig-kill.jsonl`, switch `willow`.
+Games before the Cypress and life changes belong to commit `adb39a4`. Check it out to replay them. **Newest baseline:** the rows with side `swap` in `evidence/walnut.jsonl` are the set before merged breeding, farmer 20 and scorer 8. **The present set:** side `cost` in `evidence/merge-rule.jsonl`, network and saver 40 each, farmer 20, scorer 8. Side `coins` there is the set before. The set before Walnut is side `feed2` of `fig-kill.jsonl`, switch `willow`.
 
-After an engine change, replay saved games with `playJob({ set: 'groups', bot, seed, change })` and compare `vitality`. 27 of 27 were the same at `abaea59`.
+After an engine change, replay saved games with `playJob({ set: 'groups', bot, seed, change })` and compare `vitality`. Games from before merged breeding need `breedRule: 'coins'`, a `change` sets it by itself. 27 of 27 were the same at `abaea59`.
 
-Merging: `src/merge.js` (`mergeTrees` without luck, `driftStats` with the rolls and limits), the coin and the name in `src/breed.js`, one partner per birth in `src/waves.js`, the price in `src/season.js` (`mayBreed`, `payBirth`), tests in `test/merge.test.js` and `test/breed-cost.test.js`. Five saved farmer games in `balance.test.mjs` guard that a switch changes nothing while it is off.
+Merging: `src/merge.js` (`mergeTrees` without luck, `driftStats` with the rolls and limits), the coin and the name in `src/breed.js`, one partner per birth in `src/waves.js`, the price in `src/season.js` (`mayBreed`, `payBirth`), what each set does in `src/groups.js` (`breedRuleOf`, `breedCostOf`), tests in `test/merge.test.js` and `test/breed-cost.test.js`. Five saved farmer games in `balance.test.mjs` guard that a switch changes nothing while it is off.
 
 Strangling in the engine: a step `add −2 to lifespan`, with `pick 1 by oldest`. No new word. `killSoil` is 1 in the group set and 0 elsewhere, `killPoison` is off in the group set and on elsewhere. The price of a Walnut wake travels as `toll` on the wake event (`waves.js`). L15 now says "a mix whose job, its first step, can never change anything": Fig's job on dead trees could still score with its second step.
 
@@ -166,10 +166,11 @@ Small things left:
 - The explainer page still says "23 words". The sentence checker accepts "one per group by random".
 - `keycap-flat/src/scoring.js` was adapted to the life repair, but `breach-trees.html` was not rebuilt.
 - The engine writes all ancestors into a bred tree's name, which doubles with each generation. `balance.mjs` shortens names, the engine does not. With `merge` names stay short (`Oak x Aspen g3`).
-- With today's coin breeding, 3 of 20 network games run away and are ended by the limit (4 of 20 before Walnut).
+- With the coin breeding before, 3 of 20 network games run away and are ended by the limit (4 of 20 before Walnut).
 
 ## Reusable lessons
 
+- **Test a rule on players who do not use it.** The price was tested on bots that plant bred seeds and looked good. The farmer, who only pays with seeds, lost almost half.
 - **Play a good result again on fresh seeds.** With the price no game ran away on seeds 1 to 20. On 21 to 40 one did, 55 times the middle game.
 - **A cap on one number is not a ceiling.** Life was stopped at 12, and reach and points went on. List everything that grows before choosing what to stop.
 - **Look into the best game before naming a cause.** Three runaway games had three causes: big numbers, a loop of births, rich soil.

@@ -27,7 +27,7 @@ import { makePacer } from '../dead-paths/pass-1/pacer.mjs';
 const FILE = new URL('./evidence/walnut.jsonl', import.meta.url), NAME = 'Walnut', id = (r) => `${r.side}|${r.bot}|${r.seed}`;
 const seeds = (bot, n) => Array.from({ length: n }, (_, i) => ({ set: 'groups', bot, seed: i + 1, change: 'walnut' }));
 const main = [...seeds('farmer', 20), ...seeds('scorer', 8)], net = seeds('network', 8), silent = (jobs) => jobs.map((j) => ({ ...j, silent: NAME }));
-const PARTS = { on: main, silent: silent(main), 'net-on': net, 'net-silent': silent(net), swap: main.map((j) => ({ ...j, change: undefined })) };
+const PARTS = { on: main, silent: silent(main), 'net-on': net, 'net-silent': silent(net), swap: main.map((j) => ({ ...j, change: undefined, breedRule: 'coins' })) };
 const read = () => (existsSync(FILE) ? readFileSync(FILE, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
 const bump = (o, k, x = 1) => { o[k] = (o[k] ?? 0) + x; };
 

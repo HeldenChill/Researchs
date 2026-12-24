@@ -4,6 +4,9 @@ import { reachParts } from './reach.js';
 
 export const GROUPS = ['broadleaf', 'conifer', 'flowering', 'pioneer'];
 export const grouped = (cfg) => cfg?.presetSet === 'groups';
+// Breeding by set (owner, 2026-12-25): the group set merges and both parents pay a tenth of their life. Other sets, and the rules 'coins' and 'age', do neither.
+export const breedRuleOf = (cfg) => cfg.breedRule ?? (grouped(cfg) ? 'merge' : 'coins');
+export const breedCostOf = (cfg) => cfg.breedCost ?? (breedRuleOf(cfg) === 'merge' ? 0.1 : 0);
 
 export function groupOf(rule) {
   const d = rule.do[0];

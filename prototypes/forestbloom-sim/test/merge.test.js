@@ -1,4 +1,4 @@
-// Merged breeding, switch breedRule 'merge' (design 2026-12-25-forest-bloom-merging-abilities, owner approved):
+// Merged breeding, breedRule 'merge', in the group set (design 2026-12-25-forest-bloom-merging-abilities, owner approved):
 // one coin picks the body, another ability joins at starting size, two at most. Then every number rolls: rarely up, rarely down (owner, 2026-12-25).
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -133,7 +133,7 @@ test('parents are not changed', () => {
   assert.equal(J(KINDS), before);
 });
 
-// The switch in breed.js: one coin for the body, the rolls, then the mutation as before.
+// In breed.js: one coin for the body, the rolls, then the mutation as before.
 const CFG = { ...CONFIG, presetSet: 'groups', chainMode: 'waves', scoring: 'd', breedRule: 'merge', mutationChance: 0 };
 test('one coin: each parent is the body about half the time', () => {
   const gene = ({ tags }) => tags[0], count = {};
@@ -191,7 +191,7 @@ const timer = (s) => { runWaves(s, [{ tree: s.trees[0], i: 0 }]); return s; };
 const planting = (s, at) => { const t = s.trees.find((x) => `${x.x},${x.y}` === at); emit(s, 'neighbor planted', t, null, t); runWaves(s, []); return s; };
 const partners = (s) => s.born.map((b) => b.partner.genome.name);
 test('a birth takes one partner, the oldest', () => {
-  const list = [[M('Yew', 'Linden'), 2, 2, 4], [G('Oak'), 3, 2, 5], [G('Maple'), 1, 2, 7]], coins = { ...CFG, breedRule: undefined };
+  const list = [[M('Yew', 'Linden'), 2, 2, 4], [G('Oak'), 3, 2, 5], [G('Maple'), 1, 2, 7]], coins = { ...CFG, breedRule: 'coins' };
   assert.deepEqual(partners(timer(board(list))), ['Maple']);
   assert.deepEqual(partners(timer(board(list, coins))).sort(), ['Maple', 'Oak']);
 });

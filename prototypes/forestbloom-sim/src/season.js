@@ -1,7 +1,7 @@
 // Season order, death and blight.
 import { key } from './board.js';
 import { depositDeath } from './soil.js';
-import { grouped } from './groups.js';
+import { breedCostOf, grouped } from './groups.js';
 
 // Life length in seasons: genome lifespan x cfg.lifeScale (1 = unchanged). `worn`: years this tree paid for forced births.
 // Kept off the genome, or every later child would inherit the loss (repaired 2026-12-25).
@@ -13,12 +13,12 @@ export function takeYears(state, tree, years) {
   return tree.age >= lifeOf(state, tree);
 }
 
-// cfg.breedCost (owner 2026-12-25, a switch, chainMode waves): the share of its whole life every birth costs a parent. Off: a forced birth costs a year.
+// L19 (owner 2026-12-25, group set, chainMode waves): the share of its whole life every birth costs a parent. Zero: only a forced birth costs, a year.
 // Whole life: as it was planted, not what is left. Rounded to a tenth of a year, so ten times 1.2 is 12.
-const wornAfterBirth = (state, tree) => Math.round(10 * ((tree.worn ?? 0) + tree.genome.lifespan * state.cfg.breedCost)) / 10;
-export const mayBreed = (state, tree) => !state.cfg.breedCost || tree.age < lifeOf(state, { ...tree, worn: wornAfterBirth(state, tree) });
+const wornAfterBirth = (state, tree) => Math.round(10 * ((tree.worn ?? 0) + tree.genome.lifespan * breedCostOf(state.cfg))) / 10;
+export const mayBreed = (state, tree) => !breedCostOf(state.cfg) || tree.age < lifeOf(state, { ...tree, worn: wornAfterBirth(state, tree) });
 export function payBirth(state, tree, forced) {
-  if (state.cfg.breedCost) tree.worn = wornAfterBirth(state, tree);
+  if (breedCostOf(state.cfg)) tree.worn = wornAfterBirth(state, tree);
   else if (forced) tree.worn = (tree.worn ?? 0) + 1;
 }
 

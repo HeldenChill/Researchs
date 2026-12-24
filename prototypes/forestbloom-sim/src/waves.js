@@ -3,6 +3,7 @@ import { rootsOf } from './board.js';
 import { covers } from './reach.js';
 import { selectTargets, multiplier } from './rules.js';
 import { killTree, mayBreed, payBirth, takeYears } from './season.js';
+import { breedRuleOf } from './groups.js';
 import { breedTrees } from './breed.js';
 import { startCooldown } from './boardbreed.js';
 import { isV1, isSoilStep, applySoil, chargeRun } from './soil.js';
@@ -130,7 +131,7 @@ export function runWaves(state, seeds) {
       for (const step of rule.do) if (step.verb === 'transfer' && step.distribution && isV1(state)) {
         planned.push({ tree, step, cell: state.cells.get(entry.cell), destinations: targets, entry });
       }
-      const mate = cfg.breedRule === 'merge' && rule.do.some((d) => d.op === 'create child') ? oldest(targets.filter((c) => c.tree && mayBreed(state, c.tree))) : undefined; // L18, L19
+      const mate = breedRuleOf(cfg) === 'merge' && rule.do.some((d) => d.op === 'create child') ? oldest(targets.filter((c) => c.tree && mayBreed(state, c.tree))) : undefined; // L18, L19
       for (const cell of targets) for (const step of rule.do) {
         if (mate && step.op === 'create child' && cell !== mate) continue;
         if (step.verb === 'transfer' && step.distribution && isV1(state)) continue;

@@ -6,7 +6,9 @@ export const CONFIG = {
   // Breeding experiment (08): hand | graft | sprout | grove | bank. drawMode fresh = 3 new presets each season (option 3).
   // Reaction triggers (2026-12-17 T1 to T9): queue = old engine, waves = snapshot waves.
   chainMode: 'queue', waveCap: 200, presetSet: 'classic',
-  // breedRule, what a child inherits (src/breed.js): unset or 'coins', and two switches of the group set, 'age' and 'merge'. mergeMax: other upper limits for merged numbers (src/merge.js). breedCost: share of its whole life a birth costs each parent, 0.1 (src/season.js). bestSeeds: bots plant the strongest seed (src/bots.js).
+  // Breeding, by set unless given here (src/groups.js): breedRule is 'merge' in the group set (src/merge.js), 'coins' in the others, 'age' is a failed test.
+  //   breedCost, share of its whole life a birth costs each parent: 0.1 with merge, else 0 (src/season.js).
+  // For tests only: mergeMax, other upper limits for merged numbers. bestSeeds: bots plant the strongest seed (src/bots.js).
   breedMode: 'hand', drawMode: 'fresh', graftBonus: 0.5, sproutMature: 2, groveLevels: 3, hazelTimes: 0.2,
   // Multi-placement economy (design 2026-12-17): single = runSeason, multi = src/economy.js. Yield per converted seed.
   seasonMode: 'single', energyYield: 1,

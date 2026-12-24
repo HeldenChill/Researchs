@@ -1,4 +1,4 @@
-// Merged breeding, switch breedRule 'merge' (design 2026-12-25-forest-bloom-merging-abilities). breed.js draws the coin for the body.
+// Merged breeding, breedRule 'merge', in the group set (design 2026-12-25-forest-bloom-merging-abilities). breed.js draws the coin for the body.
 // A tree has up to two abilities, the main one first. Sizes are first values, to be tested.
 import { canAct, groupOf } from './groups.js';
 
