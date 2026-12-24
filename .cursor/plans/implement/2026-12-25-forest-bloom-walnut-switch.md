@@ -51,19 +51,19 @@ flowchart LR
 - `export const WALNUT` in `src/presets.js`, not part of `GROUP_PRESETS`.
 - `newGame({ set: 'groups', change: 'walnut' })`: 15 trees, `cfg.killPoison === false`. `silent: 'Walnut'` works with it.
 
-- [ ] **Step 1:** Tests, one per Review Focus line 1 to 4, plus: a woken neighbor acts and `worn` is 1; Birch and a tree already due keep `worn` undefined; the sentence validates and the group is Pioneer; the switch has 15 trees and the plain set 14.
-- [ ] **Step 2:** Run both files with `npm run test:paced -- <files>`. Expected: the new tests fail because `WALNUT` is missing.
-- [ ] **Step 3:** Implement. In `runWaves`, a rule with an `activate` step does not plan its `lifespan` step; its years go into `emit` as `toll`. `listenersOf` puts `toll` on the fire, the highest one when several wake the tree in one wave. After the apply loop, each fire that acted pays with `takeYears`; when none are left, `killTree(…, 'removed')` and a `death` event with its own entry as waker.
-- [ ] **Step 4:** Run again. Expected: all pass.
-- [ ] **Step 5:** Replay saved Fig games (scratch script). Expected: same scores.
-- [ ] **Step 6:** Commit.
+- [x] **Step 1:** Tests, one per Review Focus line 1 to 4, plus: a woken neighbor acts and `worn` is 1; Birch and a tree already due keep `worn` undefined; the sentence validates and the group is Pioneer; the switch has 15 trees and the plain set 14.
+- [x] **Step 2:** Run both files with `npm run test:paced -- <files>`. Expected: the new tests fail because `WALNUT` is missing.
+- [x] **Step 3:** Implement. In `runWaves`, a rule with an `activate` step does not plan its `lifespan` step; its years go into `emit` as `toll`. `listenersOf` puts `toll` on the fire, the highest one when several wake the tree in one wave. After the apply loop, each fire that acted pays with `takeYears`; when none are left, `killTree(…, 'removed')` and a `death` event with its own entry as waker.
+- [x] **Step 4:** Run again. Expected: all pass.
+- [x] **Step 5:** Replay saved Fig games (scratch script). Expected: same scores.
+- [x] **Step 6:** Commit.
 
 ### Task 2: 72 games and the result
 
 **Files:** Create `experiments/tree-groups/walnut.mjs`, `evidence/walnut.jsonl`. Modify `REPORT.md`, the design, doc 12 (only if it enters the set), session memory, `CLAUDE.md`.
 
-- [ ] **Step 1:** `walnut.mjs` with parts `on`, `silent`, `report`. Farmer 20, scorer 8, network 8 per part. Pass rules of the design section 8 and predictions in its head comment.
-- [ ] **Step 2:** Play `on`, then `silent`. Expected: 36 rows each, no second overrun.
-- [ ] **Step 3:** Report against the four rules, seed by seed, geometric mean with 95% interval.
-- [ ] **Step 4:** Full suite in serial parts. Expected: no failure.
-- [ ] **Step 5:** Record the result, tick this plan, commit. Walnut enters the set only after the owner says so.
+- [x] **Step 1:** `walnut.mjs` with parts `on`, `silent`, `report`. Farmer 20, scorer 8, network 8 per part. Pass rules of the design section 8 and predictions in its head comment.
+- [x] **Step 2:** Play `on`, then `silent`. Expected: 36 rows each, no second overrun.
+- [x] **Step 3:** Report against the four rules, seed by seed, geometric mean with 95% interval.
+- [x] **Step 4:** Full suite in serial parts. Expected: no failure.
+- [x] **Step 5:** Record the result, tick this plan, commit. Walnut enters the set only after the owner says so.

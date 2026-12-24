@@ -4,6 +4,8 @@
 
 **Answer:** no tree rules the clustered forest any more. **Strangler Fig costs its owner most of the score, but it is also the bridge to every chain of four steps or more. Cypress adds neither points nor links.** The numbers were not changed. The owner decides.
 
+> **Newest:** [Walnut, poison as a tool](#walnut-poison-as-a-tool-tested). It failed: no more long chains, and a 15th tree thins out the trees that make them.
+>
 > **In the set since 2026-12-25 (owner):** [two years per act](#two-years-per-act), and the dead host feeds the soil. "Today" below means the kill before it, now the switch `fig-fast`. Faster strangling keeps the score repaired and brings back about twice as many chains of 4+ steps as the slow one, but still only 58% of today.
 >
 > [A new kill for Fig](#a-new-kill-for-fig-tested). Strangling slowly repairs the score and ends the poison, but costs most of the chains of 4+ steps.
@@ -259,6 +261,34 @@ Owner: yes to 28 more games. The same as "slow and feed", but each act takes **t
 - **Check after the change:** 19 saved games, played again with the new set and the old kills as switches, gave exactly the saved scores.
 - Predictions: kills, victim age, score and all three rules came out as predicted. Long chains did a little better than the predicted 40 to 55%.
 
+## Walnut, poison as a tool, tested
+
+Owner: change what poison does. Picked: it makes touching trees act an extra time, for a year of life. [Design](../../../../.cursor/plans/design/2026-12-25-forest-bloom-poison-hurry.md). Walnut wakes its neighbors every year, and each woken tree acts, then pays one year. 72 games, switch `walnut`, rules and predictions written in `walnut.mjs` before the first game. Both sides draw from the same 15 trees. "Silent" is a Walnut that never acts.
+
+| Farmer, 20 seeds | Set today, 14 trees | Walnut silent | Walnut acts |
+|---|---|---|---|
+| Score, acting against silent | | 1 | × 1.24 (0.56 to 2.73) |
+| Chains of 3+ steps | 424 | 259 | 314 |
+| **Chains of 4+ steps** | **55** | 33 | **27** |
+| Chains of 5+ steps | 1 | 0 | 5 |
+| Points carried by Walnut | | 0% | 26% |
+| Extra acts paid for, trees that died paying | | | 1264, 100 |
+
+| Pass rule | Result |
+|---|---|
+| More chains of 4+ steps than silent | **No.** 0.30 fewer per game (1.17 fewer to 0.57 more) |
+| Score not clearly lower | Yes, but the interval is very wide |
+| Score at most × 3, no new runaway games | Yes. Network games ended by the limit: 1, against 3 with a silent Walnut |
+| No tree over half of the points | Yes, Maple 26% |
+
+- **It fails rule 1, so it does not enter the set.** The prediction was 1.3 to 2 times the long chains. That was wrong.
+- **A 15th tree has a price of its own.** A silent Walnut alone takes chains of 4+ from 55 to 33: 1.10 fewer per game (0.04 to 2.16 fewer). The long road needs four certain trees in one place, and each is now drawn less often. With an acting Walnut it is 1.40 fewer than today's set (0.28 to 2.52 fewer).
+- **It uses up the trees Elder would wake.** Elder wakes 116 trees, against 169 with a silent Walnut. The hand-built board had a free tree behind Elder, a real forest rarely has. This fits the numbers, it was not tested alone.
+- **Missed in the design: Willow already does half of this for free.** It makes the timers of its neighbors one year shorter, so a tree that acts every 2 years acts every year. Walnut only adds Hawthorn, the price and the link.
+- It does connect: Walnut carries 26% of the points, second to Aspen with 50%. Chains of 5 steps came from plain trees for the first time in more than one or two games, 5 in 20.
+- The scorer (8 seeds, a hint) shows no gain: score × 0.82 (0.27 to 2.49), chains of 4+ 4 against 5.
+- The bots put Walnut anywhere. A player who puts it beside an old tree gets more. That was not measured.
+
 ## What this run cannot show
 
 - Bots are not players. Only the owner playing shows fun and readability.
@@ -280,3 +310,4 @@ Owner: yes to 28 more games. The same as "slow and feed", but each act takes **t
 - New kill for Fig: 140 games in five parts, no overrun, highest second 641 ms. Full suite in five parts: 218 of 218. The long test in `run.test.js` now rests after each move, so it uses about half a processor. The guard cannot see inside it and still counts one overrun.
 - Two years per act: 28 games, no overrun, highest second 610 ms, 0.47 of one processor. Only `balance.test.mjs` was run (12 of 12), because the simulator itself did not change.
 - The new rule in the set: full suite in five parts, 219 of 219, and 15 of 15 in this folder. One overrun of 720 ms when three test files ran together, and the known one in `run.test.js`. The 19 replays: no overrun, highest second 625 ms.
+- Walnut: 72 games in four parts, one overrun of 734 ms in the silent network games, none after. Full suite in serial parts: 225 of 225, and 16 of 16 in this folder. The 19 replays gave the saved scores again.
