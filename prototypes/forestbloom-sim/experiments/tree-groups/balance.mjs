@@ -48,8 +48,9 @@ const CHANGES = {
 };
 
 // A silent tree, or every tree of a silent group, stays in the draw but its rule never fires.
-export function newGame({ set, seed, silent, change, breedRule, mergeMax, bestSeeds, breedCost }) {
-  const s = makeState(seed, { ...CFG, presetSet: set, ...(change && { breedRule: 'coins' }), ...(breedRule && { breedRule }), ...(mergeMax && { mergeMax }), ...(bestSeeds && { bestSeeds }), ...(breedCost !== undefined && { breedCost }), ...CHANGES[change]?.[2] });
+export function newGame({ set, seed, silent, change, breedRule, mergeMax, bestSeeds, breedCost, recipes, rowanWakes }) {
+  const s = makeState(seed, { ...CFG, presetSet: set, ...(change && { breedRule: 'coins' }), ...(breedRule && { breedRule }), ...(mergeMax && { mergeMax }), ...(bestSeeds && { bestSeeds }), ...(breedCost !== undefined && { breedCost }), ...(recipes && { recipes }), ...CHANGES[change]?.[2] });
+  if (rowanWakes) s.pool.find((g) => g.name === 'Rowan').rules[0].do = [{ verb: 'change', op: 'remove' }, { verb: 'activate' }]; // stress test of recipe 1
   if (set === 'reaction') s.pool.find((g) => g.name === 'Yew').rules[0].reach = { range: 2, shape: 'cross' }; // as agreed 2026-12-17
   if (CHANGES[change]) s.pool[s.pool.findIndex((g) => g.name === 'Walnut')] = structuredClone(WILLOW);
   if (change === 'walnut') s.pool.push(structuredClone(WALNUT));

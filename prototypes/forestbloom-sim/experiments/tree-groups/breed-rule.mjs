@@ -65,7 +65,7 @@ const fileOf = (rule) => new URL(`./evidence/${FILES[rule]}.jsonl`, import.meta.
 const read = (rule) => (existsSync(fileOf(rule)) ? readFileSync(fileOf(rule), 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
 const OPEN = { range: 3, points: Infinity, times: Infinity, soil: Infinity, boost: Infinity, years: Infinity };
 const SIDES = { rare: { breedCost: 0 }, open: { mergeMax: OPEN, breedCost: 0 }, picky: { bestSeeds: true, breedCost: 0 }, cost: {}, 'cost-picky': { bestSeeds: true } }, OLD = ['free', 'life'], coinsOf = (side) => (side.includes('picky') ? 'coins-picky' : 'coins');
-const PLANTERS = ['network', 'saver'];
+export const PLANTERS = ['network', 'saver'];
 const jobs = (side, first, bots) => (OLD.includes(side) ? [] : [coinsOf(side), side]).flatMap((k) => [...PARTS['bots-new'], ...PARTS['scorer-new']].filter((j) => bots.includes(j.bot)).map((j) => ({ ...j, seed: j.seed + first, side: k, breedRule: SIDES[k] ? 'merge' : k.replace('-picky', '') })));
 const slot = (name) => { const g = Number(name.match(/ g(\d+)$/)?.[1] ?? 0); return g === 0 ? 'first' : g < 3 ? 'gen 1 to 2' : 'gen 3+'; };
 
@@ -83,25 +83,39 @@ function readSizes(sizes, g) {
   for (const d of abilitiesOf(rule)) if (abilityOf(d) === 'points') add(d.amount.times ? 'age x' : 'points', d.amount.times ?? d.amount);
 }
 
+// One game, and what the tests on breeding read from it.
+export async function readGame(job, pacer) {
+  const t = newTally(), acts = {}, born = { n: 0, kin: 0, life: 0, gen: 0, sizes: {} }, seen = new Set(), planted = {}, standing = new Set(); let stats;
+  const raised = { acts: 0, called: 0, acted: 0, carried: 0 }; // L20: trees that cleared and woke, whom they called, who acted on it, Vitality that passed through
+  const r = await playJob(job, pacer, (s) => {
+    stats = s.stats; readLog(t, s.chainLog);
+    const mult = new Map();
+    for (const e of s.chainLog) {
+      const a = (acts[slot(e.name)] ??= { n: 0, base: 0, wakes: 0 }); a.n++; a.base += e.base; for (const w of e.wakers) acts[slot(w.name)].wakes++;
+      mult.set(e, e.own * (e.wakers.length ? e.wakers.reduce((x, w) => x + mult.get(w), 0) : 1));
+      if (e.raised !== undefined) { raised.acts++; raised.called += e.raised; raised.carried += (e.absorbed ?? 0) * mult.get(e); }
+      if (e.event === 'activate' && e.wakers.some((w) => w.raised)) raised.acted++;
+    }
+    for (const { id: k, genome: g } of s.store) if (!seen.has(k)) { seen.add(k); born.n++; born.life += g.lifespan; born.gen = Math.max(born.gen, g.lineage.gen); readSizes(born.sizes, g); }
+    for (const { id: k, genome: g } of s.trees) if (g.lineage && !standing.has(k)) { standing.add(k); const sort = sortOf(g.rules[0]); planted[sort] = (planted[sort] ?? 0) + 1; }
+  });
+  return { vitality: r.vitality, stopped: r.stopped, seasons: r.seasons, births: r.births, placements: stats.placements, hybrids: stats.hybridsPlanted, trees: r.trees, acts, born, planted, ...(raised.acts && { raised }), ...t };
+}
+
 async function play(rule, side, first, bots, pacer) {
   const done = new Set(read(rule).map(id));
   for (const j of jobs(side, first, bots).filter((x) => !done.has(id(x)))) {
-    const t = newTally(), acts = {}, born = { n: 0, kin: 0, life: 0, gen: 0, sizes: {} }, seen = new Set(), planted = {}, standing = new Set(); let stats;
-    const r = await playJob({ ...j, ...SIDES[j.side], ...(j.side === 'coins-picky' && { bestSeeds: true }) }, pacer, (s) => {
-      stats = s.stats; readLog(t, s.chainLog);
-      for (const e of s.chainLog) { const a = (acts[slot(e.name)] ??= { n: 0, base: 0, wakes: 0 }); a.n++; a.base += e.base; for (const w of e.wakers) acts[slot(w.name)].wakes++; }
-      for (const { id: k, genome: g } of s.store) if (!seen.has(k)) { seen.add(k); born.n++; born.life += g.lifespan; born.gen = Math.max(born.gen, g.lineage.gen); readSizes(born.sizes, g); }
-      for (const { id: k, genome: g } of s.trees) if (g.lineage && !standing.has(k)) { standing.add(k); const sort = sortOf(g.rules[0]); planted[sort] = (planted[sort] ?? 0) + 1; }
-    });
-    appendFileSync(fileOf(rule), `${JSON.stringify({ ...j, vitality: r.vitality, stopped: r.stopped, seasons: r.seasons, births: r.births, placements: stats.placements, hybrids: stats.hybridsPlanted, trees: r.trees, acts, born, planted, ...t })}\n`);
+    const row = await readGame({ ...j, ...SIDES[j.side], ...(j.side === 'coins-picky' && { bestSeeds: true }) }, pacer);
+    appendFileSync(fileOf(rule), `${JSON.stringify({ ...j, ...row })}\n`);
   }
 }
 
-const sum = (a, f) => a.reduce((x, r) => x + f(r), 0), mean = (a) => sum(a, (x) => x) / a.length, steps = (n) => (r) => sum(Object.entries(r.chains), ([k, v]) => (Number(k) >= n ? v : 0));
+export const sum = (a, f) => a.reduce((x, r) => x + f(r), 0), mean = (a) => sum(a, (x) => x) / a.length;
+export const steps = (n) => (r) => sum(Object.entries(r.chains), ([k, v]) => (Number(k) >= n ? v : 0));
 const T95 = [0, 0, 12.71, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228, 2.201, 2.179, 2.160, 2.145, 2.131, 2.120, 2.110, 2.101, 2.093];
 const perAct = (g, k, f) => sum(g, (r) => r.acts[k]?.[f] ?? 0) / sum(g, (r) => r.acts[k]?.n ?? 0);
-const median = (xs) => { const v = [...xs].sort((x, y) => x - y); return (v[(v.length - 1) >> 1] + v[v.length >> 1]) / 2; };
-const ended = (g) => g.filter((r) => r.stopped).length;
+export const median = (xs) => { const v = [...xs].sort((x, y) => x - y); return (v[(v.length - 1) >> 1] + v[v.length >> 1]) / 2; };
+export const ended = (g) => g.filter((r) => r.stopped).length;
 
 // c and a: the games of coins and of the rule on the seeds where both ended normally. logs: score against coins, one per seed.
 function compare(rows, bot, side) {
@@ -116,7 +130,7 @@ function sorts(games) {
   const total = sum(Object.values(n), (x) => x);
   return Object.entries(n).map(([k, v]) => [k, v / total]).sort((x, y) => y[1] - x[1]);
 }
-const topSort = (r) => sorts([r])[0]?.[1] ?? 0, highest = (g) => Math.max(...g.map((r) => r.vitality)) / median(g.map((r) => r.vitality));
+export const topSort = (r) => sorts([r])[0]?.[1] ?? 0, highest = (g) => Math.max(...g.map((r) => r.vitality)) / median(g.map((r) => r.vitality));
 export function verdict(rows, bot, side = 'merge') {
   const { coins, other, c, a, logs } = compare(rows, bot, side);
   const best = highest(a), one = median(other.map(topSort));
