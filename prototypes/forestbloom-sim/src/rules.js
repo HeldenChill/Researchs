@@ -1,7 +1,7 @@
 // Rule pieces: timers, multiplier, targets, fire.
 import { rootsOf } from './board.js';
 import { covers, reachCells } from './reach.js';
-import { killTree, takeYears } from './season.js';
+import { killTree, mayBreed, takeYears } from './season.js';
 import { breedTrees } from './breed.js';
 import { startCooldown } from './boardbreed.js';
 import { isV1, soilMult } from './soil.js';
@@ -55,9 +55,9 @@ export function selectTargets(state, tree, rule) {
   }
   const forced = rule.do.some((d) => d.verb === 'change' && d.op === 'create child');
   if (forced && typeof rule.pick === 'number') {
-    // FBG-14 forced breed: oldest neighbours first, ties by lower order.
+    // FBG-14 forced breed: oldest neighbours first, ties by lower order. L19: those too old to breed come last.
     // TG-6: only living trees can be bred; a deadwood filter leaves snag cells, which have no tree.
-    out = out.filter((c) => c.tree).sort((a, b) => b.tree.age - a.tree.age || a.tree.order - b.tree.order).slice(0, rule.pick);
+    out = out.filter((c) => c.tree).sort((a, b) => mayBreed(state, b.tree) - mayBreed(state, a.tree) || b.tree.age - a.tree.age || a.tree.order - b.tree.order).slice(0, rule.pick);
   } else if (typeof rule.pick === 'number' && rule.by === 'oldest') { // a dead tree counts the years it lived
     const age = (c) => c.tree?.age ?? c.snag?.lived ?? 0;
     out = [...out].sort((a, b) => age(b) - age(a) || (a.tree?.order ?? 0) - (b.tree?.order ?? 0)).slice(0, rule.pick);

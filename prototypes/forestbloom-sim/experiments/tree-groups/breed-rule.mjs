@@ -1,5 +1,5 @@
 // A breeding rule against today's coins. Bots that plant bred seeds only: network and saver, 20 seeds each.
-//   node breed-rule.mjs age, or merge <free | life | rare | open | picky> [fresh]   plays what is missing of 80 games, then prints. fresh: seeds 21 to 40. One worker, CPU budget as in balance.mjs.
+//   node breed-rule.mjs age, or merge <free | life | rare | open | picky | cost | cost-picky> [fresh]   plays what is missing of 80 games, then prints. fresh: seeds 21 to 40. One worker, CPU budget as in balance.mjs.
 //
 // age: with full lives and Cypress on birth in both (owner said yes, 2026-12-25). Played while Willow was in the set: to play it again, check out ea0723c.
 // Fixed before its first run. The rule passes when, for BOTH bots:
@@ -38,6 +38,14 @@
 // The same eight rules, fixed before the first game. Rule 3 (growth) is kept as it was, but rare growth may fail it with right, so read it with the owner's words.
 // Predictions: rare x 1.3 to 3 for both bots and all eight pass. open the same or a little more, best game under 20 times. picky is the hard one:
 //   x 2 to 4, best game under 10 times, the most planted sort above a third in one game.
+// Result: limits are needed (open x 4.1, best game 31 times the middle one, network). rare: saver passes all eight, network fails 7 (17.7 times) and 8 (35%).
+//   Seeds 21 to 40: x 1.5 and x 2.3, network fails 8 (35%), saver 7 (11.6 times). picky: network x 4.5 and 78 times, but its coin games run away too, 22 times.
+//   What carries the runaway games is a loop: Cypress with Linden's ability, "when a birth happens beside it: points and breed", hears the births of its own kind.
+//
+// merge, fourth run. The owner: each birth costs both parents 10% of their whole life, forced births too, and a tree that would die of it cannot breed.
+//   cost: rare with this price     cost-picky: the same with the strongest seed planted. Both against the coin games as before, which do not pay it.
+// The same eight rules, fixed before the first game. Predictions: births per game fall by 10 to 30%, score x 0.7 to 0.95 of rare. The loop gets weaker but stays,
+//   because Linden already took a year for a forced birth, about the same price. So 7 is open for network, 8 fails for network by little, saver passes all.
 // What neither can show: these bots never choose who stands beside whom. A tree counts as planted when it is alive at a season's end.
 import os from 'node:os';
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
@@ -51,7 +59,7 @@ const FILES = { age: 'breed-rule', merge: 'merge-rule' };
 const fileOf = (rule) => new URL(`./evidence/${FILES[rule]}.jsonl`, import.meta.url), sideOf = (r) => r.side ?? r.breedRule, id = (r) => `${sideOf(r)}|${r.bot}|${r.seed}`;
 const read = (rule) => (existsSync(fileOf(rule)) ? readFileSync(fileOf(rule), 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
 const OPEN = { range: 3, points: Infinity, times: Infinity, soil: Infinity, boost: Infinity, years: Infinity };
-const SIDES = { rare: {}, open: { mergeMax: OPEN }, picky: { bestSeeds: true } }, OLD = ['free', 'life'], coinsOf = (side) => (side === 'picky' ? 'coins-picky' : 'coins');
+const SIDES = { rare: {}, open: { mergeMax: OPEN }, picky: { bestSeeds: true }, cost: { breedCost: 0.1 }, 'cost-picky': { breedCost: 0.1, bestSeeds: true } }, OLD = ['free', 'life'], coinsOf = (side) => (side.includes('picky') ? 'coins-picky' : 'coins');
 const jobs = (side, first) => (OLD.includes(side) ? [] : [coinsOf(side), side]).flatMap((k) => PARTS['bots-new'].filter((j) => ['network', 'saver'].includes(j.bot)).map((j) => ({ ...j, seed: j.seed + first, side: k, breedRule: SIDES[k] ? 'merge' : k.replace('-picky', '') })));
 const slot = (name) => { const g = Number(name.match(/ g(\d+)$/)?.[1] ?? 0); return g === 0 ? 'first' : g < 3 ? 'gen 1 to 2' : 'gen 3+'; };
 

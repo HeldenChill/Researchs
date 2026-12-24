@@ -13,6 +13,15 @@ export function takeYears(state, tree, years) {
   return tree.age >= lifeOf(state, tree);
 }
 
+// cfg.breedCost (owner 2026-12-25, a switch, chainMode waves): the share of its whole life every birth costs a parent. Off: a forced birth costs a year.
+// Whole life: as it was planted, not what is left. Rounded to a tenth of a year, so ten times 1.2 is 12.
+const wornAfterBirth = (state, tree) => Math.round(10 * ((tree.worn ?? 0) + tree.genome.lifespan * state.cfg.breedCost)) / 10;
+export const mayBreed = (state, tree) => !state.cfg.breedCost || tree.age < lifeOf(state, { ...tree, worn: wornAfterBirth(state, tree) });
+export function payBirth(state, tree, forced) {
+  if (state.cfg.breedCost) tree.worn = wornAfterBirth(state, tree);
+  else if (forced) tree.worn = (tree.worn ?? 0) + 1;
+}
+
 // Group set only: a dead tree remembers the years it lived (Cypress).
 const lived = (state, tree) => (grouped(state.cfg) ? { lived: tree.age } : {});
 

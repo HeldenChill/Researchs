@@ -312,4 +312,5 @@ export const LAWS = [
   // A switch under test, not in the set (design 2026-12-25-forest-bloom-merging-abilities).
   ['L17', 'Merged breeding (switch breedRule merge): one coin picks the body, which gives when, where, whom, life and its abilities. Another ability joins at starting size if it can act, two at most. Then each number rolls once: 1 in 10 a step up, 1 in 10 a step down, else it stays. An ability both parents have rises twice as often. Life ends at 12 years, reach at 2 cells, ability numbers two steps past the strongest drawn tree.'],
   ['L18', 'With merged breeding, a birth takes one partner, the oldest target, and waking on a timer costs each woken tree one year after it acted, or the years the tree takes anyway.'],
+  ['L19', 'A birth costs both parents a tenth of their whole life, a forced birth too. A tree that would die of it cannot breed. (switch breedCost, in place of the cost in W7)'],
 ].map(([id, text]) => ({ id, text }));

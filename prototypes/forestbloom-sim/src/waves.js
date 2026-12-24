@@ -2,7 +2,7 @@
 import { rootsOf } from './board.js';
 import { covers } from './reach.js';
 import { selectTargets, multiplier } from './rules.js';
-import { killTree, takeYears } from './season.js';
+import { killTree, mayBreed, payBirth, takeYears } from './season.js';
 import { breedTrees } from './breed.js';
 import { startCooldown } from './boardbreed.js';
 import { isV1, isSoilStep, applySoil, chargeRun } from './soil.js';
@@ -130,7 +130,7 @@ export function runWaves(state, seeds) {
       for (const step of rule.do) if (step.verb === 'transfer' && step.distribution && isV1(state)) {
         planned.push({ tree, step, cell: state.cells.get(entry.cell), destinations: targets, entry });
       }
-      const mate = cfg.breedRule === 'merge' && rule.do.some((d) => d.op === 'create child') ? oldest(targets) : undefined; // L18
+      const mate = cfg.breedRule === 'merge' && rule.do.some((d) => d.op === 'create child') ? oldest(targets.filter((c) => c.tree && mayBreed(state, c.tree))) : undefined; // L18, L19
       for (const cell of targets) for (const step of rule.do) {
         if (mate && step.op === 'create child' && cell !== mate) continue;
         if (step.verb === 'transfer' && step.distribution && isV1(state)) continue;
@@ -165,10 +165,11 @@ export function runWaves(state, seeds) {
         if (cell.tree) kill();
         else { const from = cell.snag.fromId ?? null; cell.snag = null; emit(state, 'remove', from, tree, cell, entry.origin, entry); }
       } else if (step.op === 'create child') {
-        if (tree.alive) {
-          const target = cell.tree;
+        const target = cell.tree;
+        if (tree.alive && ![tree, target].every((t) => mayBreed(state, t))) { entry.fizzled.push(`${cell.x},${cell.y}`); fizzles++; state.stats.fizzles++; } // L19
+        else if (tree.alive) {
           state.born.push({ child: breedTrees(state, tree, target), parent: tree, partner: target });
-          for (const t of [tree, target]) { t.worn = (t.worn ?? 0) + 1; startCooldown(t); }
+          for (const t of [tree, target]) { payBirth(state, t, true); startCooldown(t); }
           emit(state, 'birth', tree, target, cell, entry.origin, entry);
         }
       }

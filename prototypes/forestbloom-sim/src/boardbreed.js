@@ -2,8 +2,9 @@
 import { inRange } from './board.js';
 import { breedTrees } from './breed.js';
 import { emit } from './waves.js';
+import { mayBreed, payBirth } from './season.js';
 
-const ready = (t) => t.alive && t.age > t.genome.breedAge && (t.cooldown ?? 0) <= 0;
+const ready = (state, t) => t.alive && t.age > t.genome.breedAge && (t.cooldown ?? 0) <= 0 && mayBreed(state, t);
 
 export function startCooldown(t) { t.cooldown = t.genome.breedCooldown; }
 
@@ -11,10 +12,10 @@ export function startCooldown(t) { t.cooldown = t.genome.breedCooldown; }
 export function boardBreed(state) {
   const pairs = [];
   for (const a of state.trees) {
-    if (!ready(a)) continue;
+    if (!ready(state, a)) continue;
     for (const c of inRange(state, a.x, a.y, 1)) {
       const b = c.tree;
-      if (b && b.id > a.id && ready(b)) pairs.push([a, b]);
+      if (b && b.id > a.id && ready(state, b)) pairs.push([a, b]);
     }
   }
   const lo = ([a, b]) => Math.min(a.order, b.order), hi = ([a, b]) => Math.max(a.order, b.order);
@@ -26,7 +27,7 @@ export function boardBreed(state) {
     used.add(a); used.add(b);
     const [parent, partner] = a.age > b.age || (a.age === b.age && a.order < b.order) ? [a, b] : [b, a];
     state.born.push({ child: breedTrees(state, parent, partner), parent, partner });
-    startCooldown(a); startCooldown(b);
+    for (const t of [a, b]) { payBirth(state, t, false); startCooldown(t); }
     if (state.cfg.chainMode === 'waves') emit(state, 'birth', parent, partner, parent);
     n++;
   }

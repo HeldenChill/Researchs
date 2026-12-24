@@ -187,10 +187,11 @@ Design: `.cursor/plans/design/2026-12-25-forest-bloom-tree-groups.md`. The simul
 | L16 | Waking for a price: a tree woken by a sentence that also takes years acts first and pays after. No act, no price. |
 | L17 | Merged breeding (switch breedRule merge): one coin picks the body, which gives when, where, whom, life and its abilities. Another ability joins at starting size if it can act, two at most. Then each number rolls once: 1 in 10 a step up, 1 in 10 a step down, else it stays. An ability both parents have rises twice as often. Life ends at 12 years, reach at 2 cells, ability numbers two steps past the strongest drawn tree. |
 | L18 | With merged breeding, a birth takes one partner, the oldest target, and waking on a timer costs each woken tree one year after it acted, or the years the tree takes anyway. |
+| L19 | A birth costs both parents a tenth of their whole life, a forced birth too. A tree that would die of it cannot breed. (switch breedCost, in place of the cost in W7) |
 
 L14 and L15 hold for the group set only. In the older sets a child draws its tags from one parent, as in L10.
 
-**L17 and L18 are under test, not part of the set** ([design](../../../.cursor/plans/design/2026-12-25-forest-bloom-merging-abilities.md)). While the switch `breedRule: 'merge'` is on, L17 stands in place of L10 and L15.
+**L17 to L19 are under test, not part of the set** ([design](../../../.cursor/plans/design/2026-12-25-forest-bloom-merging-abilities.md)). While the switch `breedRule: 'merge'` is on, L17 stands in place of L10 and L15.
 
 ## 6. Discussion board
 
