@@ -17,6 +17,16 @@
 //   5. safety:  at most one more game ended by the CPU limit than with coins, all games
 // Predictions: 1 to 4 hold, since a child never loses its body's main ability and sizes only rise. Chains x 1.2 to 2, score x 1.2 to 3.
 //   5 is the danger: waking and points together in Aspen's body.
+//
+// merge, second run: life grows to 12 at most (owner: "ceiling first", 2026-12-25). The first run, without a ceiling, is in evidence/merge-free.jsonl
+// (engine of 800c745). The coin games are the same ones. The five rules above stay, and three are added, fixed before the first game of this run:
+//   6. ceiling: score, geometric mean against coins, at most 3 (the Walnut limit)
+//   7. runaway: the best game at most 10 times the middle game of the same side. Coins: 3.4 and 3.9
+//   8. variety in one game: the share of the most planted sort of bred tree, in the middle game, at most a third. Coins: 22% and 17%
+// The first run fails 6 for both bots, 7 and 8 for network. Its numbers: x 7.2 and x 4.9, 112 and 7.5 times, 38% and 26%.
+// Predictions: network loses its runaway games of the second kind (waking or birth past its limit), score x 3 to 4.5, best game 10 to 40 times.
+//   Saver hardly changes, x 4 to 5, because its mean life was only 11.4. So 6 fails for both, and 7 is open for network: points from age still multiply.
+//   Rule 1 is a danger for network: fewer acts.
 // What neither can show: these bots never choose who stands beside whom. A tree counts as planted when it is alive at a season's end.
 import os from 'node:os';
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
@@ -55,6 +65,7 @@ async function play(rule, pacer) {
 const sum = (a, f) => a.reduce((x, r) => x + f(r), 0), mean = (a) => sum(a, (x) => x) / a.length, steps = (n) => (r) => sum(Object.entries(r.chains), ([k, v]) => (Number(k) >= n ? v : 0));
 const T95 = [0, 0, 12.71, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228, 2.201, 2.179, 2.160, 2.145, 2.131, 2.120, 2.110, 2.101, 2.093];
 const perAct = (g, k, f) => sum(g, (r) => r.acts[k]?.[f] ?? 0) / sum(g, (r) => r.acts[k]?.n ?? 0);
+const median = (xs) => { const v = [...xs].sort((x, y) => x - y); return (v[(v.length - 1) >> 1] + v[v.length >> 1]) / 2; };
 const ended = (g) => g.filter((r) => r.stopped).length;
 
 // c and a: the games of coins and of the rule on the seeds where both ended normally. logs: score against coins, one per seed.
@@ -70,8 +81,10 @@ function sorts(games) {
   const total = sum(Object.values(n), (x) => x);
   return Object.entries(n).map(([k, v]) => [k, v / total]).sort((x, y) => y[1] - x[1]);
 }
+const topSort = (r) => sorts([r])[0]?.[1] ?? 0, highest = (g) => Math.max(...g.map((r) => r.vitality)) / median(g.map((r) => r.vitality));
 export function verdict(rows, bot) {
   const { coins, other, c, a, logs } = compare(rows, bot, 'merge');
+  const best = highest(a), one = median(other.map(topSort));
   const long = [c, a].map((g) => sum(g, steps(3))), score = Math.exp(mean(logs)), old = perAct(a, 'gen 3+', 'base'), drawn = perAct(a, 'first', 'base'), [top] = sorts(other);
   return [
     { name: 'chains', value: `${long[1]} against ${long[0]}`, ok: long[1] >= long[0] },
@@ -79,6 +92,9 @@ export function verdict(rows, bot) {
     { name: 'growth', value: `${old.toFixed(1)} against ${drawn.toFixed(1)}`, ok: old > drawn },
     { name: 'variety', value: `${Math.round(100 * top?.[1])}%: ${top?.[0]}`, ok: top?.[1] <= 1 / 3 },
     { name: 'safety', value: `${ended(other)} against ${ended(coins)}`, ok: ended(other) <= ended(coins) + 1 },
+    { name: 'ceiling', value: `× ${score.toFixed(2)}`, ok: score <= 3 + 1e-9 },
+    { name: 'runaway', value: `best game ${best.toFixed(1)} times the middle one`, ok: best <= 10 },
+    { name: 'variety in one game', value: `${Math.round(100 * one)}% in the middle game`, ok: one <= 1 / 3 },
   ];
 }
 
@@ -89,13 +105,15 @@ function report(rule) {
     const half = T95[logs.length] * Math.sqrt(sum(logs, (x) => (x - m) ** 2) / (logs.length - 1) / logs.length);
     out.push('', `**${bot}**, ${ok.size} seeds compared, ended by the limit: coins ${coins.filter((r) => r.stopped).map((r) => r.seed)} ${rule} ${other.filter((r) => r.stopped).map((r) => `${r.seed} (year ${Math.ceil(r.seasons / 4)})`)}`);
     out.push(`score ${rule} / coins × ${Math.exp(m).toFixed(2)} (${Math.exp(m - half).toFixed(2)} to ${Math.exp(m + half).toFixed(2)}), higher in ${logs.filter((x) => x > 0).length}`, '', `| | coins | ${rule} |`, '|---|---|---|');
-    const row = (label, f) => out.push(`| ${label} | ${f(c)} | ${f(a)} |`), median = (g) => { const v = g.map((r) => r.vitality).sort((x, y) => x - y); return Math.round((v[(v.length - 1) >> 1] + v[v.length >> 1]) / 2); };
-    row('median score', median); row('chains of 3+', (g) => sum(g, steps(3))); row('chains of 4+', (g) => sum(g, steps(4))); row('chains of 5+', (g) => sum(g, steps(5)));
+    const row = (label, f) => out.push(`| ${label} | ${f(c)} | ${f(a)} |`);
+    row('median score', (g) => Math.round(median(g.map((r) => r.vitality)))); row('best game / middle game', (g) => highest(g).toFixed(1)); row('chains of 3+', (g) => sum(g, steps(3))); row('chains of 4+', (g) => sum(g, steps(4))); row('chains of 5+', (g) => sum(g, steps(5)));
     row('births per game', (g) => Math.round(mean(g.map((r) => r.births)))); row('plantings per game', (g) => Math.round(mean(g.map((r) => r.placements)))); row('bred trees planted per game', (g) => Math.round(mean(g.map((r) => r.hybrids))));
     row('mean life at birth', (g) => (sum(g, (r) => r.born.life) / sum(g, (r) => r.born.n)).toFixed(1)); row('deepest generation (mean)', (g) => mean(g.map((r) => r.born.gen)).toFixed(1));
     for (const k of ['first', 'gen 1 to 2', 'gen 3+']) row(`${k}: acts, base points per act, woken per act`, (g) => `${sum(g, (r) => r.acts[k]?.n ?? 0)}, ${perAct(g, k, 'base').toFixed(1)}, ${perAct(g, k, 'wakes').toFixed(2)}`);
     row('own points of bred trees (mean share)', (g) => `${Math.round(100 * mean(g.map((r) => (r.kinds.hybrid?.points ?? 0) / r.vitality)))}%`);
     if (rule !== 'merge') continue;
+    row('chains of 3+ per 1,000 acts', (g) => (1000 * sum(g, steps(3)) / sum(g, (r) => sum(Object.values(r.acts), (x) => x.n))).toFixed(1));
+    row('most planted sort in one game, middle; games above a third', (g) => `${Math.round(100 * median(g.map(topSort)))}%, ${g.filter((r) => topSort(r) > 1 / 3).length}`);
     row('sorts of bred trees planted', (g) => sorts(g).length);
     row('most planted sorts', (g) => sorts(g).slice(0, 3).map(([k, s]) => `${k}: ${Math.round(100 * s)}%`).join('<br>'));
     out.push('', ...verdict(rows, bot).map((v) => `- ${v.name}: ${v.ok ? 'pass' : 'FAIL'}, ${v.value}`));

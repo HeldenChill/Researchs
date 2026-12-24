@@ -75,6 +75,16 @@ test('two generations: both shared abilities grow', () => {
   const { rules: [r], lifespan } = mergeTrees(M('Oak', 'Aspen'), M('Aspen', 'Oak'));
   assert.deepEqual([r.do, r.reach, lifespan], [[pts(30), WAKE, years(1)], { range: 2 }, 12]);
 });
+test('life grows to 12, the longest life of a drawn tree, and stops', () => {
+  const line = (g, n) => Array.from({ length: n }, () => { g = mergeTrees(g, g); return g.lifespan; });
+  assert.deepEqual(line(G('Aspen'), 4), [10, 12, 12, 12]); // by roots, so only life can grow
+  assert.deepEqual(line(M('Oak', 'Aspen'), 4), [12, 12, 12, 12]); // reach 2, reach 3, then nothing
+});
+test('a full life does not stop the other ability', () => {
+  let g = M('Oak', 'Aspen');
+  for (let i = 0; i < 4; i++) g = mergeTrees(g, g);
+  assert.deepEqual([g.rules[0].do, g.rules[0].reach], [[pts(60), WAKE, years(1)], { range: 3 }]);
+});
 test('the price is not an ability', () => {
   const names = (g) => abilitiesOf(g.rules[0]).map(abilityOf);
   assert.deepEqual([G('Walnut'), G('Strangler Fig'), M('Strangler Fig', 'Aspen'), M('Aspen', 'Strangler Fig')].map(names),
@@ -118,6 +128,7 @@ test('deep lines stay sound', async () => {
     assert.ok(everyAbilityActs(r), text);
     assert.deepEqual(validateSentence(genomeToSentences(c)[0]).errors, [], text);
     assert.equal(c.breedAge * 2, c.lifespan, text);
+    assert.ok(c.lifespan <= 12, text);
     pool[KINDS.length + (i % 400)] = c;
     deepest = Math.max(deepest, c.lineage.gen);
     await pace();

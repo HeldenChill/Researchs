@@ -2,7 +2,7 @@
 // A tree has up to two abilities, the main one first. Sizes are first values, to be tested.
 import { canAct, groupOf } from './groups.js';
 
-const SLOTS = 2, MAX_RANGE = 3;
+const SLOTS = 2, MAX_RANGE = 3, MAX_LIFE = 12; // 12: no drawn tree lives longer
 
 export function abilityOf(d) {
   if (d.verb === 'activate') return 'wake';
@@ -39,6 +39,7 @@ function starting(step) {
   return d;
 }
 // One step stronger. Waking, breeding and clearing have no number: they reach one cell farther, else the tree lives longer.
+// With reach and life both full such an ability is full-grown, and the child may equal its parent.
 function grow(tree, d) {
   const name = abilityOf(d), { reach } = tree.rules[0], part = reach.parts?.[0] ?? reach;
   if (name === 'points') { if (byAge(d)) d.amount.times += 2; else d.amount += 10; }
@@ -46,7 +47,7 @@ function grow(tree, d) {
   else if (name === 'boost') d.amount += 0.5;
   else if (name === 'life') d.amount -= 1;
   else if (part.range > 0 && part.range < MAX_RANGE) part.range++;
-  else tree.lifespan += 2;
+  else tree.lifespan = Math.min(MAX_LIFE, tree.lifespan + 2);
 }
 
 export function mergeTrees(body, other) {
