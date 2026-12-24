@@ -1,0 +1,80 @@
+{"set":"reaction","bot":"farmer","seed":1,"vitality":88135.3515625,"made":{"Strangler Fig":1608.75,"Rowan":15350.9375,"Hawthorn":18342.9296875,"Oak":4862.5,"Yew":47970.234375},"births":92,"trees":9,"cpuMs":62}
+{"set":"reaction","bot":"farmer","seed":2,"vitality":658450.05859375,"made":{"Oak":149988.4765625,"Rowan":26886.25,"Hawthorn":435855.64453125,"Strangler Fig":1810,"Yew":43909.6875},"births":103,"trees":11,"cpuMs":62}
+{"set":"reaction","bot":"farmer","seed":3,"vitality":116463.41796875,"made":{"Oak":15155.625,"Strangler Fig":4127.5,"Yew":22515,"Rowan":24320.625,"Hawthorn":50344.66796875},"births":93,"trees":12,"cpuMs":15}
+{"set":"reaction","bot":"farmer","seed":4,"vitality":177706.2109375,"made":{"Oak":6255.625,"Yew":46856.25,"Strangler Fig":12501.25,"Rowan":11846.5625,"Hawthorn":100246.5234375},"births":66,"trees":11,"cpuMs":16}
+{"set":"reaction","bot":"farmer","seed":5,"vitality":97941.5625,"made":{"Yew":61116.5625,"Strangler Fig":1736.875,"Rowan":9801.875,"Oak":14944.0625,"Hawthorn":10342.1875},"births":97,"trees":11,"cpuMs":0}
+{"set":"reaction","bot":"farmer","seed":6,"vitality":85478.125,"made":{"Oak":8551.25,"Hawthorn":37872.5,"Rowan":11165,"Strangler Fig":2443.75,"Yew":25445.625},"births":91,"trees":10,"cpuMs":16}
+{"set":"reaction","bot":"farmer","seed":7,"vitality":87142.96875,"made":{"Oak":2371.25,"Yew":55862.8125,"Rowan":13066.25,"Strangler Fig":2025.625,"Hawthorn":13817.03125},"births":55,"trees":14,"cpuMs":47}
+{"set":"reaction","bot":"farmer","seed":8,"vitality":450628.4375,"made":{"Yew":29342.8125,"Oak":117344.375,"Strangler Fig":983.75,"Rowan":54613.75,"Hawthorn":248343.75},"births":73,"trees":14,"cpuMs":0}
+{"set":"reaction","bot":"farmer","seed":9,"vitality":121246.484375,"made":{"Strangler Fig":8123.75,"Yew":13043.4375,"Hawthorn":55165.234375,"Rowan":42371.5625,"Oak":2542.5},"births":63,"trees":11,"cpuMs":62}
+{"set":"reaction","bot":"farmer","seed":10,"vitality":63360.703125,"made":{"Hawthorn":20419.453125,"Oak":3148.125,"Rowan":9015.625,"Strangler Fig":1503.125,"Yew":29274.375},"births":62,"trees":11,"cpuMs":16}
+{"set":"reaction","bot":"farmer","seed":11,"vitality":42801.875,"made":{"Strangler Fig":1435,"Oak":4299.375,"Rowan":4095,"Yew":29907.1875,"Hawthorn":3065.3125},"births":61,"trees":7,"cpuMs":16}
+{"set":"reaction","bot":"farmer","seed":12,"vitality":116043.75,"made":{"Oak":9155.625,"Hawthorn":10572.5,"Yew":58035.9375,"Strangler Fig":4524.375,"Rowan":33755.3125},"births":58,"trees":9,"cpuMs":0}
+{"set":"reaction","bot":"farmer","seed":13,"vitality":32260,"made":{"Rowan":7963.75,"Oak":2126.25,"Hawthorn":5496.25,"Strangler Fig":927.5,"Yew":15746.25},"births":88,"trees":14,"cpuMs":47}
+{"set":"reaction","bot":"farmer","seed":14,"vitality":370902.5,"made":{"Oak":111382.1875,"Yew":131597.8125,"Hawthorn":102305,"Strangler Fig":6278.125,"Rowan":19339.375},"births":81,"trees":10,"cpuMs":0}
+{"set":"reaction","bot":"farmer","seed":15,"vitality":329975.9375,"made":{"Hawthorn":61658.59375,"Oak":28406.25,"Rowan":182573.125,"Strangler Fig":8260.3125,"Yew":49077.65625},"births":81,"trees":14,"cpuMs":16}
+{"set":"reaction","bot":"farmer","seed":16,"vitality":54943.4375,"made":{"Strangler Fig":5618.125,"Oak":3956.875,"Yew":9004.6875,"Rowan":16406.875,"Hawthorn":19956.875},"births":51,"trees":7,"cpuMs":0}
+{"set":"reaction","bot":"farmer","seed":17,"vitality":241709.3359375,"made":{"Yew":111655.78125,"Strangler Fig":5460,"Rowan":38620,"Oak":12852.5,"Hawthorn":73121.0546875},"births":66,"trees":8,"cpuMs":15}
+{"set":"reaction","bot":"farmer","seed":18,"vitality":51530.3125,"made":{"Strangler Fig":722.5,"Rowan":4695.3125,"Yew":30799.6875,"Oak":4993.125,"Hawthorn":10319.6875},"births":99,"trees":6,"cpuMs":0}
+{"set":"reaction","bot":"farmer","seed":19,"vitality":57532.65625,"made":{"Oak":2173.75,"Yew":27177.890625,"Hawthorn":20348.828125,"Strangler Fig":950,"Rowan":6882.1875},"births":100,"trees":3,"cpuMs":47}
+{"set":"reaction","bot":"farmer","seed":20,"vitality":539719.21875,"made":{"Strangler Fig":10658.4375,"Yew":89899.6875,"Oak":19824.6875,"Hawthorn":276365.625,"Rowan":142970.78125},"births":113,"trees":15,"cpuMs":16}
+{"set":"reaction","bot":"network","seed":1,"vitality":8676.25,"made":{"Hawthorn":417.5,"Rowan":1736.25,"hybrid":650,"Oak":715,"Yew":4950,"Strangler Fig":207.5},"births":103,"trees":5,"cpuMs":30}
+{"set":"reaction","bot":"network","seed":2,"vitality":18531.328125,"made":{"Oak":2808.75,"Rowan":705,"Hawthorn":2121.640625,"hybrid":1835.3125,"Yew":10528.125,"Strangler Fig":532.5},"births":63,"trees":10,"cpuMs":31}
+{"set":"reaction","bot":"network","seed":3,"vitality":7015.625,"made":{"Oak":20,"Strangler Fig":228.75,"Yew":3836.25,"Rowan":1244.375,"Hawthorn":97.5,"hybrid":1588.75},"births":68,"trees":10,"cpuMs":0}
+{"set":"reaction","bot":"network","seed":4,"vitality":18044.6875,"made":{"Oak":986.25,"Yew":5968.125,"Strangler Fig":226.25,"Hawthorn":2087.1875,"Rowan":400,"hybrid":8376.875},"births":144,"trees":2,"cpuMs":31}
+{"set":"reaction","bot":"network","seed":5,"vitality":9536.5625,"made":{"Hawthorn":564.375,"Yew":5384.0625,"Strangler Fig":610,"hybrid":1202.5,"Oak":1204.375,"Rowan":571.25},"births":203,"trees":11,"cpuMs":16}
+{"set":"reaction","bot":"network","seed":6,"vitality":3531.25,"made":{"Oak":1978.75,"Rowan":165,"Hawthorn":22.5,"hybrid":1145,"Strangler Fig":10,"Yew":210},"births":38248,"trees":0,"cpuMs":1704}
+{"set":"reaction","bot":"network","seed":7,"vitality":13759.6875,"made":{"Rowan":609.0625,"hybrid":2013.75,"Yew":8719.6875,"Oak":1091.875,"Hawthorn":674.6875,"Strangler Fig":650.625},"births":79,"trees":8,"cpuMs":15}
+{"set":"reaction","bot":"network","seed":8,"vitality":14046.40625,"made":{"Oak":705.625,"Strangler Fig":355,"Rowan":687.1875,"Yew":7260,"hybrid":4205.15625,"Hawthorn":833.4375},"births":42,"trees":9,"cpuMs":16}
+{"set":"reaction","bot":"network","seed":9,"vitality":3673.75,"made":{"Strangler Fig":162.5,"Yew":1192.5,"Oak":140,"Rowan":860,"Hawthorn":941.25,"hybrid":377.5},"births":41,"trees":10,"cpuMs":16}
+{"set":"reaction","bot":"network","seed":10,"vitality":30888.4375,"made":{"Hawthorn":7236.5625,"Oak":5965,"Rowan":1922.5,"hybrid":1923.125,"Strangler Fig":480,"Yew":13361.25},"births":52,"trees":13,"cpuMs":31}
+{"set":"reaction","bot":"network","seed":11,"vitality":4171.875,"made":{"Strangler Fig":272.5,"Rowan":690,"hybrid":625,"Oak":170,"Hawthorn":160.625,"Yew":2253.75},"births":34,"trees":8,"cpuMs":15}
+{"set":"reaction","bot":"network","seed":12,"vitality":4515,"made":{"Strangler Fig":300,"Oak":535,"Hawthorn":55,"hybrid":520,"Rowan":540,"Yew":2565},"births":61,"trees":7,"cpuMs":0}
+{"set":"reaction","bot":"network","seed":13,"vitality":13325.625,"made":{"Oak":4403.75,"Rowan":300,"hybrid":370,"Strangler Fig":302.5,"Hawthorn":372.5,"Yew":7576.875},"births":50,"trees":8,"cpuMs":16}
+{"set":"reaction","bot":"network","seed":14,"vitality":12761.25,"made":{"Oak":1765,"Yew":9146.25,"Strangler Fig":635,"Rowan":505,"hybrid":710},"births":47,"trees":6,"cpuMs":16}
+{"set":"reaction","bot":"network","seed":15,"vitality":7667.1875,"made":{"Oak":972.5,"Rowan":1135,"Yew":3105,"hybrid":1311.25,"Hawthorn":320.3125,"Strangler Fig":823.125},"births":40,"trees":5,"cpuMs":15}
+{"set":"reaction","bot":"network","seed":16,"vitality":6519.6875,"made":{"Rowan":2130,"Yew":2715.9375,"Hawthorn":190,"hybrid":1046.25,"Strangler Fig":30,"Oak":407.5},"births":45,"trees":5,"cpuMs":16}
+{"set":"reaction","bot":"network","seed":17,"vitality":5683.4375,"made":{"Strangler Fig":202.5,"Oak":1046.25,"Yew":2062.5,"Rowan":687.5,"hybrid":1684.6875},"births":55,"trees":8,"cpuMs":0}
+{"set":"reaction","bot":"network","seed":18,"vitality":2951.875,"made":{"Rowan":60,"Yew":2010,"Strangler Fig":65,"Oak":90,"Hawthorn":95,"hybrid":631.875},"births":64,"trees":10,"cpuMs":16}
+{"set":"reaction","bot":"network","seed":19,"vitality":7726.25,"made":{"Oak":422.5,"Yew":5351.25,"Hawthorn":187.5,"hybrid":1147.5,"Strangler Fig":447.5,"Rowan":170},"births":47,"trees":13,"cpuMs":15}
+{"set":"reaction","bot":"network","seed":20,"vitality":7561.25,"made":{"Strangler Fig":215,"Hawthorn":160,"Oak":3922.5,"hybrid":730,"Yew":2193.75,"Rowan":340},"births":50,"trees":5,"cpuMs":16}
+{"set":"reaction","bot":"spreader","seed":1,"vitality":255,"made":{"Yew":255},"births":0,"trees":7,"cpuMs":0}
+{"set":"reaction","bot":"spreader","seed":2,"vitality":420,"made":{"Yew":420},"births":0,"trees":8,"cpuMs":0}
+{"set":"reaction","bot":"spreader","seed":3,"vitality":735,"made":{"Yew":735},"births":0,"trees":10,"cpuMs":15}
+{"set":"reaction","bot":"spreader","seed":4,"vitality":615,"made":{"Yew":615},"births":0,"trees":7,"cpuMs":0}
+{"set":"reaction","bot":"spreader","seed":5,"vitality":465,"made":{"Yew":465},"births":0,"trees":5,"cpuMs":0}
+{"set":"reaction","bot":"spreader","seed":6,"vitality":210,"made":{"Yew":210},"births":0,"trees":8,"cpuMs":0}
+{"set":"reaction","bot":"spreader","seed":7,"vitality":375,"made":{"Yew":375},"births":0,"trees":8,"cpuMs":16}
+{"set":"reaction","bot":"spreader","seed":8,"vitality":390,"made":{"Yew":390},"births":0,"trees":8,"cpuMs":0}
+{"set":"reaction","bot":"spreader","seed":9,"vitality":660,"made":{"Yew":660},"births":0,"trees":7,"cpuMs":0}
+{"set":"reaction","bot":"spreader","seed":10,"vitality":120,"made":{"Yew":120},"births":0,"trees":6,"cpuMs":0}
+{"set":"reaction","bot":"spreader","seed":11,"vitality":1050,"made":{"Yew":1050},"births":0,"trees":6,"cpuMs":0}
+{"set":"reaction","bot":"spreader","seed":12,"vitality":555,"made":{"Yew":555},"births":0,"trees":9,"cpuMs":16}
+{"set":"reaction","bot":"spreader","seed":13,"vitality":285,"made":{"Yew":285},"births":0,"trees":8,"cpuMs":0}
+{"set":"reaction","bot":"spreader","seed":14,"vitality":945,"made":{"Yew":945},"births":0,"trees":7,"cpuMs":15}
+{"set":"reaction","bot":"spreader","seed":15,"vitality":795,"made":{"Yew":795},"births":0,"trees":5,"cpuMs":15}
+{"set":"reaction","bot":"spreader","seed":16,"vitality":75,"made":{"Yew":75},"births":0,"trees":6,"cpuMs":0}
+{"set":"reaction","bot":"spreader","seed":17,"vitality":1365,"made":{"Yew":1365},"births":0,"trees":7,"cpuMs":0}
+{"set":"reaction","bot":"spreader","seed":18,"vitality":435,"made":{"Yew":435},"births":0,"trees":11,"cpuMs":32}
+{"set":"reaction","bot":"spreader","seed":19,"vitality":780,"made":{"Yew":780},"births":0,"trees":8,"cpuMs":0}
+{"set":"reaction","bot":"spreader","seed":20,"vitality":495,"made":{"Yew":495},"births":0,"trees":7,"cpuMs":16}
+{"set":"reaction","bot":"saver","seed":1,"vitality":9321.875,"made":{"Rowan":522.5,"Strangler Fig":282.5,"hybrid":2438.75,"Yew":5175,"Hawthorn":288.125,"Oak":615},"births":46,"trees":2,"cpuMs":0}
+{"set":"reaction","bot":"saver","seed":2,"vitality":10935,"made":{"Oak":1228.75,"Rowan":1265,"Strangler Fig":390,"hybrid":3033.75,"Yew":5017.5},"births":70,"trees":8,"cpuMs":16}
+{"set":"reaction","bot":"saver","seed":3,"vitality":8127.5,"made":{"Oak":907.5,"Strangler Fig":140,"Yew":3656.25,"hybrid":2797.5,"Rowan":530,"Hawthorn":96.25},"births":168,"trees":9,"cpuMs":31}
+{"set":"reaction","bot":"saver","seed":4,"vitality":10307.5,"made":{"Oak":293.75,"Yew":7625.625,"Strangler Fig":297.5,"hybrid":1650.625,"Rowan":440},"births":67,"trees":6,"cpuMs":31}
+{"set":"reaction","bot":"saver","seed":5,"vitality":7033.75,"made":{"Hawthorn":198.75,"Yew":2527.5,"Oak":1372.5,"hybrid":2420,"Rowan":270,"Strangler Fig":245},"births":116,"trees":8,"cpuMs":31}
+{"set":"reaction","bot":"saver","seed":6,"vitality":9409.375,"made":{"Oak":2484.375,"Rowan":460,"hybrid":1043.75,"Yew":4901.25,"Hawthorn":367.5,"Strangler Fig":152.5},"births":86,"trees":9,"cpuMs":32}
+{"set":"reaction","bot":"saver","seed":7,"vitality":11706.875,"made":{"Rowan":505,"hybrid":3831.875,"Yew":6943.125,"Strangler Fig":67.5,"Hawthorn":87.5,"Oak":271.875},"births":101,"trees":11,"cpuMs":31}
+{"set":"reaction","bot":"saver","seed":8,"vitality":6610,"made":{"Oak":1077.5,"Strangler Fig":30,"Rowan":605,"Yew":3431.25,"hybrid":1446.25,"Hawthorn":20},"births":77,"trees":5,"cpuMs":15}
+{"set":"reaction","bot":"saver","seed":9,"vitality":4167.5,"made":{"Strangler Fig":945,"Yew":270,"hybrid":1900,"Hawthorn":123.75,"Oak":798.75,"Rowan":130},"births":147,"trees":6,"cpuMs":0}
+{"set":"reaction","bot":"saver","seed":10,"vitality":7518.75,"made":{"Hawthorn":76.25,"Strangler Fig":265,"Rowan":145,"Oak":705,"hybrid":3845,"Yew":2482.5},"births":78,"trees":7,"cpuMs":16}
+{"set":"reaction","bot":"saver","seed":11,"vitality":3897.5,"made":{"Strangler Fig":165,"Rowan":1300,"Oak":62.5,"hybrid":690,"Yew":1642.5,"Hawthorn":37.5},"births":40,"trees":10,"cpuMs":0}
+{"set":"reaction","bot":"saver","seed":12,"vitality":13270.625,"made":{"Yew":5141.25,"Strangler Fig":250,"Rowan":960,"hybrid":2675,"Oak":4244.375},"births":131,"trees":2,"cpuMs":16}
+{"set":"reaction","bot":"saver","seed":13,"vitality":6793.75,"made":{"Oak":1152.5,"Rowan":705,"Yew":2996.25,"hybrid":1940},"births":110,"trees":9,"cpuMs":15}
+{"set":"reaction","bot":"saver","seed":14,"vitality":8465.625,"made":{"hybrid":3034.375,"Yew":4278.75,"Hawthorn":380,"Oak":407.5,"Rowan":365},"births":41,"trees":10,"cpuMs":16}
+{"set":"reaction","bot":"saver","seed":15,"vitality":2338.125,"made":{"Oak":97.5,"Rowan":835,"hybrid":401.875,"Hawthorn":184.375,"Strangler Fig":30,"Yew":789.375},"births":78,"trees":9,"cpuMs":16}
+{"set":"reaction","bot":"saver","seed":16,"vitality":4097.5,"made":{"Rowan":140,"Strangler Fig":135,"hybrid":591.25,"Yew":2388.75,"Hawthorn":60,"Oak":782.5},"births":45,"trees":10,"cpuMs":0}
+{"set":"reaction","bot":"saver","seed":17,"vitality":5889.375,"made":{"Oak":858.125,"Yew":3048.75,"Strangler Fig":250.625,"Rowan":635,"hybrid":1096.875},"births":163,"trees":8,"cpuMs":15}
+{"set":"reaction","bot":"saver","seed":18,"vitality":15597.1875,"made":{"Yew":7575.9375,"Rowan":1100,"hybrid":3259.375,"Strangler Fig":82.5,"Oak":3326.875,"Hawthorn":252.5},"births":120,"trees":7,"cpuMs":16}
+{"set":"reaction","bot":"saver","seed":19,"vitality":10502.8125,"made":{"Oak":558.4375,"Yew":3918.75,"hybrid":4353.75,"Rowan":850,"Hawthorn":594.375,"Strangler Fig":227.5},"births":107,"trees":8,"cpuMs":15}
+{"set":"reaction","bot":"saver","seed":20,"vitality":13116.25,"made":{"Hawthorn":425.625,"Strangler Fig":185,"Rowan":830,"Oak":1992.5,"hybrid":7695.625,"Yew":1987.5},"births":45,"trees":8,"cpuMs":0}

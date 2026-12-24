@@ -1,6 +1,6 @@
 # Forest_Bloom · Soil redesign and dead paths · 2026-12-20
 
-**Resume here.** Dead paths Pass 2 is closed. On 2026-12-20 the owner approved the [review recommendation](2026-12-20-forest-bloom-dead-paths-pass-2-review.md). Keep current mechanics, balance and 23 core words. Replanting has situational value. No further simulation or Pass 3 approved.
+**Newer work:** [tree groups, 2026-12-25](2026-12-25-forest-bloom-tree-groups-session.md). Resume there. Dead paths Pass 2 is closed. On 2026-12-20 the owner approved the [review recommendation](2026-12-20-forest-bloom-dead-paths-pass-2-review.md). Keep current mechanics, balance and 23 core words. Replanting has situational value. No further simulation or Pass 3 approved.
 
 **Latest evidence.** Claude appended [Corrections after review](../prototypes/forestbloom-sim/experiments/dead-paths/pass-2/REPORT.md#corrections-after-review-2026-12-20). Codex verified all nine items. Use the [review](2026-12-20-forest-bloom-dead-paths-pass-2-review.md) and appendix over the original report’s headline and open question. [Short results](2026-12-20-forest-bloom-dead-paths-pass-2-results.md) · [Playbook v3.39, section 4](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#4-bài-học-kinh-nghiệm-tích-lũy).
 

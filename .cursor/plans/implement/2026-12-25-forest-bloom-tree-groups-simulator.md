@@ -358,14 +358,14 @@ Run: `node --test --test-isolation=none --import ../../paced.mjs balance.test.mj
 - Create: `experiments/tree-groups/REPORT.md`, `experiments/tree-groups/evidence/*.jsonl`
 - Modify: `memory/2026-12-20-forest-bloom-dead-paths-session.md`, `CLAUDE.md` (one entry), design status line
 
-- [ ] **Step 1: Run the seven parts one by one.** The owner's approval of this plan covers these 544 games and nothing more. After each part check `peak1sMsUpperBound` under 700 and no overrun. A second overrun stops the run: report it, do not restart.
+- [x] **Step 1: Run the seven parts one by one.** The owner's approval of this plan covers these 544 games and nothing more. After each part check `peak1sMsUpperBound` under 700 and no overrun. A second overrun stops the run: report it, do not restart.
 
-- [ ] **Step 2: Write `REPORT.md`.** Tables from `report`, every warning in plain words, what the run cannot show: bots are not players, eight scorer seeds are only a hint, numbers are first guesses. Propose number changes. **Do not apply them.**
+- [x] **Step 2: Write `REPORT.md`.** Tables from `report`, every warning in plain words, what the run cannot show: bots are not players, eight scorer seeds are only a hint, numbers are first guesses. Propose number changes. **Do not apply them.**
 
-- [ ] **Step 3: Whole test set once:** `npm run test:paced -- "test/*.test.js"`. Expected: all pass, about 12 s. One old test, `same seed, same result` in `test/run.test.js`, plays a whole game without a pause and burns about 4.7 s at once, so exactly one overrun is known and expected. Any other overrun is not.
+- [x] **Step 3: Whole test set once:** `npm run test:paced -- "test/*.test.js"`. Expected: all pass, about 12 s. One old test, `same seed, same result` in `test/run.test.js`, plays a whole game without a pause and burns about 4.7 s at once, so exactly one overrun is known and expected. Any other overrun is not.
 
-- [ ] **Step 4: The pixel page's sources still agree with the simulator.** From `prototypes/keycap-flat`, one after the other: `node hand-check.mjs`, `node genes-check.mjs`. Expected: both OK. The page is not rebuilt.
+- [x] **Step 4: The pixel page's sources still agree with the simulator.** From `prototypes/keycap-flat`, one after the other: `node hand-check.mjs`, `node genes-check.mjs`. Expected: both OK. The page is not rebuilt.
 
-- [ ] **Step 5: Update memory.** One new dated session file for this work, linked from `CLAUDE.md` and from the old "Resume here" line.
+- [x] **Step 5: Update memory.** One new dated session file for this work, linked from `CLAUDE.md` and from the old "Resume here" line.
 
-- [ ] **Step 6: Commit** `docs(forest-bloom): balance results for tree groups`, then tell the owner the findings and ask which numbers to change.
+- [x] **Step 6: Commit** `docs(forest-bloom): balance results for tree groups`, then tell the owner the findings and ask which numbers to change.

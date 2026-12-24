@@ -9,7 +9,7 @@ metadata:
 
 **Resume here for Forest_Bloom art.** Open [breach-trees.html](../docs/explorations/forest-bloom-word-game/breach-trees.html) and press 1 to 9.
 
-**Closed for now, 2026-12-25.** Owner: "our visual and theme is resolve, now we go back to word problem". Work returns to the vocabulary. Current work: [tree groups design](../.cursor/plans/design/2026-12-25-forest-bloom-tree-groups.md), direction A (group = job) picked by the owner, approved 2026-12-25. [Simulator plan](../.cursor/plans/implement/2026-12-25-forest-bloom-tree-groups-simulator.md) written, waiting for the owner. The pixel page gets its own plan after the balance run. No single score look, bred card way or hybrid look was named, so all variants stay. Do not raise art questions unless the owner does.
+**Closed for now, 2026-12-25.** Owner: "our visual and theme is resolve, now we go back to word problem". Work returns to the vocabulary. Current work: [tree groups design](../.cursor/plans/design/2026-12-25-forest-bloom-tree-groups.md), direction A (group = job) picked by the owner, approved 2026-12-25. Built and measured the same day: [tree groups session](2026-12-25-forest-bloom-tree-groups-session.md). The pixel page gets its own plan after the owner's answer on the numbers. No single score look, bred card way or hybrid look was named, so all variants stay. Do not raise art questions unless the owner does.
 
 **Newest:** the [Flat and 3D view switch](#flat-and-3d-view-switch), finished 2026-12-25. Owner: "yeah, 3D is good. Keep it, and merge it into main for me". Flat still loads first.
 
