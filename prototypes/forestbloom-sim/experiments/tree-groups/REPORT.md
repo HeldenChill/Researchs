@@ -4,6 +4,8 @@
 
 **Answer:** no tree rules the clustered forest any more. **Strangler Fig costs its owner most of the score, but it is also the bridge to every chain of four steps or more. Cypress adds neither points nor links.** The numbers were not changed. The owner decides.
 
+> **Newest:** [a new kill for Fig](#a-new-kill-for-fig-tested). Strangling slowly repairs the score and ends the poison, but costs most of the chains of 4+ steps.
+>
 > **Later the same day:** [two changes were tested](#two-changes-tested). Fig picking the oldest failed. Cypress hearing a birth helps, close to its pass rule.
 >
 > **Corrected the same day.** The owner: a tree's effect is "not only from point, but from it connecting ability too". The first version ranked trees mostly by points and called Fig only a harm. Read [Points and connections](#points-and-connections) first. It also replaces the medians for silent trees with geometric means, as the playbook asks for an exploding economy.
@@ -192,7 +194,38 @@ Network compares the 16 seeds where both games ended normally.
 - **These bots never choose who stands beside whom.** The point of the rule, a child the player can plan, is not measured.
 - **Side effect of the life repair:** more network games run away with the coin rule, 4 of 20 now, 1 of 20 before.
 
-What Fig's poison takes, and ideas for a new kill: [Fig kill ideas](../../../../.cursor/plans/design/2026-12-25-forest-bloom-fig-kill-ideas.md).
+## A new kill for Fig, tested
+
+Owner: the poison after a kill is too much, find a new mechanism. [Seven ideas](../../../../.cursor/plans/design/2026-12-25-forest-bloom-fig-kill-ideas.md), three tests, 28 games each. All are switches in `balance.mjs`, the set is unchanged. Rules and predictions were written in `fig-kill.mjs` before the first game. The set had changed since the older games, so today and silent Fig were played again: 140 games in all.
+
+- **No poison:** today's kill, clean dead tree. The control.
+- **Slow:** Fig holds the oldest Broadleaf or Conifer. Each act takes one year of its life and scores its age × 10. The last year kills it, inside the chain, without poison.
+- **Slow and feed:** the same, and the ground under the victim gets 1 soil per year it lived.
+
+| Farmer, 20 seeds | Today | No poison | Slow | Slow and feed | Silent Fig |
+|---|---|---|---|---|---|
+| Score against today | 1 | × 1.55 (0.90 to 2.66) | **× 3.35** (2.26 to 4.97) | **× 4.57** (3.00 to 6.98) | × 3.66 (2.26 to 5.94) |
+| Score of a forest without Fig's rule, against this | × 3.66 | × 2.37 (1.32 to 4.26) | × 1.09 (0.63 to 1.89) | × 0.80 (0.47 to 1.37) | |
+| Chains of 3+ steps | 407 | 374 (92%) | 349 (86%) | 349 (86%) | 366 (90%) |
+| **Chains of 4+ steps** | 95 | 54 (57%) | **28 (29%)** | **28 (29%)** | 0 |
+| Kills | 708 | 740 | 339 | 339 | |
+| Mean age of the victim | 1.7 | 2.2 | 7.5 | 7.5 | |
+| Fig's own points / carried | 3% / 23% | 2% / 17% | 14% / 3% | 13% / 4% | |
+| Rowan's own points | 14% | 10% | 3% | 4% | 1% |
+| Broadleaf and Conifer alive per year | 3.4 | 4.4 | 7.5 | 7.5 | 9.7 |
+
+| Pass rule | No poison | Slow | Slow and feed |
+|---|---|---|---|
+| Score clearly above today | No | **Yes** | **Yes** |
+| Chains of 4+ at least 80% of today | No | **No** | **No** |
+| Fig's own points under 50% | Yes | Yes | Yes |
+
+- **Poison was the smaller part.** Without it Fig still costs its owner more than half of the score. The fast kill of young trees is the rest.
+- **The slow kill repairs Fig.** A forest with it scores about as much as one without Fig. Victims are grown trees, and nothing is poisoned.
+- **Feeding the ground adds × 1.36** (1.27 to 1.47), higher in all 20 seeds, with exactly the same plantings, births and chains as the slow kill alone. It is points only, on top of an economy that already explodes.
+- **The price is long chains.** Half the kills, so Rowan hears Fig 169 times instead of 457, and chains of 4+ steps fall to 29%. No change here passes all three rules.
+- The scorer (8 seeds, a hint) points the same way for the slow kills: × 2.39 (0.98 to 5.86) and × 3.34 (1.36 to 8.21). Chains of 4+ fall from 18 to 1.
+- Predictions: the slow kills came out as predicted, also the failure in long chains. The control scored a little more than predicted, within a wide interval.
 
 ## What this run cannot show
 
@@ -212,3 +245,4 @@ What Fig's poison takes, and ideas for a new kill: [Fig kill ideas](../../../../
 - Two changes: 56 new games and 28 replays, no overrun, highest second 610 ms. The full simulator suite after the engine change was **stopped by the CPU guard**: one test used 6.4 s of CPU without a pause, then a second overrun of 703 ms. 195 of 203 passed, the 8 stopped ones are all in `vocab.test.js`. That file passed on the same code just before, in a run of its own with three others (52 of 52). The suite was not run again.
 - Breeding rule: 80 games, one overrun (750 ms in a second), none after. The full suite then ran in five parts, one after another: 211 of 211. `same seed, same result` in `run.test.js` cannot pause and used a full processor for about 10 seconds, as before.
 - One check of old against new engine ran without the CPU limiter and ended out of memory: a bred tree's name lists all its ancestors and doubles with each generation. `balance.mjs` shortens the names, the engine itself does not.
+- New kill for Fig: 140 games in five parts, no overrun, highest second 641 ms. Full suite in five parts: 218 of 218. The long test in `run.test.js` now rests after each move, so it uses about half a processor. The guard cannot see inside it and still counts one overrun.

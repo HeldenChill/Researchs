@@ -52,7 +52,7 @@ export function mutate(genome, rng, cfg = {}) {
   if (typeof r.pick === 'number' || r.pick === 'all') parts.push('pick');
   if (cfg.shapeMutation && !r.reach.roots) parts.push('shape', 'parts'); // off: no new parts, same RNG draws
   r.do.forEach((s, i) => {
-    if (s.verb === 'add' && typeof s.amount === 'number' && s.to !== 'soil' && s.to !== 'potential') parts.push(`add:${i}`);
+    if (s.verb === 'add' && typeof s.amount === 'number' && !['soil', 'potential', 'lifespan'].includes(s.to)) parts.push(`add:${i}`);
     if (s.verb === 'boost') parts.push(`boost:${i}`);
   });
   const part = rng.pick(parts);

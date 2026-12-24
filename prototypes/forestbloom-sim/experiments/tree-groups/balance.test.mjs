@@ -100,6 +100,7 @@ test('a stopped game is listed and not compared', () => {
 test('changes: one tree differs from the set, nothing else', () => {
   const rules = (change) => Object.fromEntries(newGame({ set: 'groups', seed: 1, change }).pool.map((g) => [g.name, [g.tags, g.rules]]));
   const now = rules(), differs = (c) => { const r = rules(c); return Object.keys(now).filter((n) => JSON.stringify(now[n]) !== JSON.stringify(r[n])); };
-  assert.deepEqual(differs('fig-oldest'), ['Strangler Fig']);
+  assert.deepEqual(['fig-oldest', 'fig-clean', 'fig-strangle', 'fig-strangle-feed'].map(differs), [['Strangler Fig'], [], ['Strangler Fig'], ['Strangler Fig']]);
+  assert.deepEqual([undefined, 'fig-clean', 'fig-strangle', 'fig-strangle-feed'].map((change) => { const { cfg } = newGame({ set: 'groups', seed: 1, change }); return [cfg.killPoison, cfg.killSoil]; }), [[true, 0], [false, 0], [true, 0], [true, 1]]);
   assert.throws(() => newGame({ set: 'groups', seed: 1, change: 'typo' }));
 });

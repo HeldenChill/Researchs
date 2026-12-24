@@ -41,7 +41,7 @@ function auraActs(rule, turn) {
 function fireActs(rule, turn, at) {
   const { s, me } = fullBoard(rule, turn);
   for (const t of s.trees) t.asleep = t !== me; // only this tree may act
-  const things = () => J([[...s.cells.values()].map((c) => [c.soil, !!c.tree, !!c.snag]), s.born.length, s.vitality]);
+  const things = () => J([[...s.cells.values()].map((c) => [c.soil, !!c.tree, !!c.snag]), s.born.length, s.vitality, s.trees.map((t) => t.worn ?? 0)]);
   const before = things();
   if (rule.when.every) runWaves(s, [{ tree: me, i: 0 }]);
   else if (rule.when.on === 'activate') { emit(s, 'activate', s.trees[1], me, me); runWaves(s, []); }
@@ -51,7 +51,7 @@ function fireActs(rule, turn, at) {
     emit(s, rule.when.on, src, null, src); runWaves(s, []);
   }
   const mine = s.chainLog.find((e) => e.name === 'me');
-  if (!mine || (rule.do[0].verb === 'change' && J(mine.targets) === '["2,2"]')) return false; // breeding with or killing itself does not count
+  if (!mine || ((rule.do[0].verb === 'change' || rule.do[0].to === 'lifespan') && J(mine.targets) === '["2,2"]')) return false; // breeding with or killing itself does not count
   return things() !== before || (rule.do[0].verb === 'activate' && mine.targets.some((p) => { const t = s.cells.get(p).tree; return t && t !== me && wakeable(t); }));
 }
 function acts(rule) {
@@ -78,6 +78,14 @@ test('canAct agrees with the board on every mix', async () => {
   const wrong = [];
   for (const r of mixes) { await pace(); if (canAct(r) !== acts(r)) wrong.push(J(r)); }
   assert.deepEqual(wrong, []);
+});
+// Fig's slow kill (a switch, 2026-12-25) as a job in every mix.
+test('canAct agrees with the board for a tree that takes years of life', async () => {
+  const job = [{ verb: 'add', amount: -1, to: 'lifespan' }], slow = new Map(mixes.filter((r) => !isAura(r)).map((r) => { const m = { ...r, do: job }; return [J(m), m]; })), wrong = [];
+  for (const r of slow.values()) { await pace(); if (canAct(r) !== acts(r)) wrong.push(J(r)); }
+  assert.deepEqual(wrong, []);
+  const g = { ...structuredClone(G('Strangler Fig')), rules: [{ ...structuredClone(G('Strangler Fig').rules[0]), do: structuredClone(job) }] };
+  for (let i = 0; i < 200; i++) assert.deepEqual(mutate(g, makeRng(i), CFG).rules[0].do, job); // a mutation never turns the loss into a gift
 });
 test('three generations: one group, the right one, and every child can act', async () => {
   const seen = new Map();

@@ -2,7 +2,7 @@
 import { rootsOf } from './board.js';
 import { covers } from './reach.js';
 import { selectTargets, multiplier } from './rules.js';
-import { killTree } from './season.js';
+import { killTree, takeYears } from './season.js';
 import { breedTrees } from './breed.js';
 import { startCooldown } from './boardbreed.js';
 import { isV1, isSoilStep, applySoil, chargeRun } from './soil.js';
@@ -10,7 +10,7 @@ import { distribute } from './distribution.js';
 
 // T5 apply order: helpful first, kill and remove last.
 const RANK = { add: 0, transfer: 0.3, convert: 0.6, boost: 1, modify: 2, activate: 3, 'create child': 4, remove: 5 };
-const rankOf = (step) => (step.verb === 'change' ? RANK[step.op] : RANK[step.verb]);
+const rankOf = (step) => (step.verb === 'change' ? RANK[step.op] : step.to === 'lifespan' ? RANK.remove : RANK[step.verb]);
 const dist = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 
 export function emit(state, type, source, affected, cell, origin = 'auto', by = null) {
@@ -140,11 +140,14 @@ export function runWaves(state, seeds) {
       const { tree, step, cell, entry } = p;
       const valid = p.lockedId !== null ? cell.tree?.id === p.lockedId && cell.tree.alive : cell.snag && cell.snag === p.snag;
       const needsTarget = !isSoilStep(step);
-      const noTree = step.verb === 'change' && step.op === 'create child' && !cell.tree; // bred deadwood SELECT + create child // T4: soil adds need only the cell
+      const noTree = (step.op === 'create child' || step.to === 'lifespan') && !cell.tree; // bred deadwood SELECT + create child // T4: soil adds need only the cell
       if ((needsTarget && !valid) || noTree) { entry.fizzled.push(`${cell.x},${cell.y}`); fizzles++; state.stats.fizzles++; continue; }
+      const kill = () => { const dead = cell.tree; entry.kills = (entry.kills ?? 0) + 1; killTree(state, dead, 'removed'); emit(state, 'death', dead, tree, cell, entry.origin, entry); };
       if (isSoilStep(step)) {
         if (isV1(state)) entry.soil.push(applySoil(state, tree, step, cell, p.amount));
         else if (step.to === 'soil') cell.soil += p.amount; // scalar control: the v1 words do nothing
+      } else if (step.to === 'lifespan') {
+        if (takeYears(state, cell.tree, -step.amount)) kill();
       } else if (step.verb === 'add') {
         entry.gained += p.amount;
         entry.base += isV1(state) ? p.raw : p.amount / entry.own; // v1: own can be 0, so base is never rebuilt by division
@@ -152,7 +155,7 @@ export function runWaves(state, seeds) {
       } else if (step.verb === 'activate') {
         if (cell.tree !== tree) emit(state, 'activate', tree, cell.tree, cell, entry.origin, entry);
       } else if (step.op === 'remove') {
-        if (cell.tree) { const dead = cell.tree; killTree(state, dead, 'removed'); emit(state, 'death', dead, tree, cell, entry.origin, entry); }
+        if (cell.tree) kill();
         else { const from = cell.snag.fromId ?? null; cell.snag = null; emit(state, 'remove', from, tree, cell, entry.origin, entry); }
       } else if (step.op === 'create child') {
         if (tree.alive) {

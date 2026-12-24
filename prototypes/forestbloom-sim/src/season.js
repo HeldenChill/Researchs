@@ -7,15 +7,22 @@ import { grouped } from './groups.js';
 // Kept off the genome, or every later child would inherit the loss (repaired 2026-12-25).
 export const lifeOf = (state, tree) => (tree.genome.lifespan - (tree.worn ?? 0)) * (state.cfg.lifeScale ?? 1);
 
+// Takes years of life from a living tree. True when none are left, so it must die now.
+export function takeYears(state, tree, years) {
+  tree.worn = (tree.worn ?? 0) + years;
+  return tree.age >= lifeOf(state, tree);
+}
+
 // Group set only: a dead tree remembers the years it lived (Cypress).
 const lived = (state, tree) => (grouped(state.cfg) ? { lived: tree.age } : {});
 
 // age: normal snag. removed: old (age >= lifespan - oldAgeMargin) gives a normal snag, young a blight snag.
 export function killTree(state, tree, cause) {
   const old = tree.age >= lifeOf(state, tree) - state.cfg.oldAgeMargin;
-  const blight = cause === 'removed' && !old;
+  const blight = cause === 'removed' && !old && state.cfg.killPoison !== false;
   const cell = state.cells.get(key(tree.x, tree.y));
   depositDeath(state, tree, lifeOf(state, tree), old, cause);
+  if (cause === 'removed') cell.soil += tree.age * (state.cfg.killSoil ?? 0);
   cell.tree = null;
   cell.snag = blight ? { tags: ['deadwood', 'blight', ...tree.genome.tags], blight: true, fromId: tree.id, ...lived(state, tree) } : { tags: ['deadwood'], blight: false, fromId: tree.id, ...lived(state, tree) };
   if (blight) state.stats.blightSnags++;

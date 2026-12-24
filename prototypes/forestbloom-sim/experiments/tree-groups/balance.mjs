@@ -28,14 +28,20 @@ export const PARTS = {
 };
 export const keyOf = (j) => [j.set, j.bot, j.seed, j.silent ?? ''].join('|');
 
-// Tested 2026-12-25 and failed. The second one, Cypress on birth, is in the set now.
+// Switches for tests, not in the set: [tree, its rule, world rules]. fig-oldest failed on 2026-12-25.
+// The other three are new kills for Fig: no poison, strangle slowly, and strangle slowly with the years going into the ground.
+const FIG = 'Strangler Fig', same = (r) => r;
+const strangle = (r) => ({ ...r, by: 'oldest', do: [{ verb: 'add', amount: -1, to: 'lifespan' }, r.do[1]] });
 const CHANGES = {
-  'fig-oldest': ['Strangler Fig', (r) => ({ ...r, by: 'oldest' })],
+  'fig-oldest': [FIG, (r) => ({ ...r, by: 'oldest' })],
+  'fig-clean': [FIG, same, { killPoison: false }],
+  'fig-strangle': [FIG, strangle],
+  'fig-strangle-feed': [FIG, strangle, { killSoil: 1 }],
 };
 
 // A silent tree, or every tree of a silent group, stays in the draw but its rule never fires.
 export function newGame({ set, seed, silent, change, breedRule }) {
-  const s = makeState(seed, { ...CFG, presetSet: set, ...(breedRule && { breedRule }) });
+  const s = makeState(seed, { ...CFG, presetSet: set, ...(breedRule && { breedRule }), ...CHANGES[change]?.[2] });
   if (set === 'reaction') s.pool.find((g) => g.name === 'Yew').rules[0].reach = { range: 2, shape: 'cross' }; // as agreed 2026-12-17
   if (change) { const [name, edit] = CHANGES[change], g = s.pool.find((p) => p.name === name); g.rules = g.rules.map(edit); }
   for (const g of s.pool) if (silent && (g.name === silent || g.tags[0] === silent)) for (const r of g.rules) r.when = { on: 'never' };

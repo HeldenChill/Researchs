@@ -43,7 +43,8 @@
 - **Flaw, repaired:** the year Linden charges was taken from the parent's genes, so lines were born with ever shorter, even negative, life. The tree now carries it itself (`worn`). Old evidence belongs to commit `adb39a4`.
 - Bred numbers never grow. 43% of possible mixes copy a parent.
 - **Breeding rule tested, 80 games, failed, stays off** (`breedRule: 'age'`): different groups, older gives the job and younger the rest. Same group, one number one step better. Numbers grow, runaway games stop, chains of 3+ halve. Bots do not choose pairs, so planning is not measured.
-- **Fig's kill, open:** the owner wants a new mechanism in place of poison. [Seven ideas](../.cursor/plans/design/2026-12-25-forest-bloom-fig-kill-ideas.md), Claude recommends strangling slowly, then feeding the soil. In the new set poison takes 0.26 trees per kill and no longer reaches Fig. On the pixel page (old trees) it does.
+- **Fig's kill, tested as switches, owner decides** ([results](../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#a-new-kill-for-fig-tested), 140 games): no poison × 1.55 (not certain), strangle slowly × 3.35, slowly and feed the soil × 4.57. The slow kills end poison and young victims, but chains of 4+ steps fall to 29%. Next idea: two years per act.
+- **Why a new kill:** the owner wants a new mechanism in place of poison. [Seven ideas](../.cursor/plans/design/2026-12-25-forest-bloom-fig-kill-ideas.md), In the new set poison takes 0.26 trees per kill and no longer reaches Fig. On the pixel page (old trees) it does.
 - Farmer and scorer never plant bred seeds. Use network and saver to test breeding.
 
 ## Next

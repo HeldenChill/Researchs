@@ -1,7 +1,7 @@
 // Rule pieces: timers, multiplier, targets, fire.
 import { rootsOf } from './board.js';
 import { covers, reachCells } from './reach.js';
-import { killTree } from './season.js';
+import { killTree, takeYears } from './season.js';
 import { breedTrees } from './breed.js';
 import { startCooldown } from './boardbreed.js';
 import { isV1, soilMult } from './soil.js';
@@ -81,6 +81,7 @@ export function fire(state, tree, i, queue) {
         const amount = typeof step.amount !== 'object' ? step.amount
           : step.amount.read === 'seeds' ? (state.seeds ?? 0) * step.amount.times : age * step.amount.times;
         if (step.to === 'soil') cell.soil += amount;
+        else if (step.to === 'lifespan') { if (target?.alive && takeYears(state, target, -step.amount)) killTree(state, target, 'removed'); }
         else if (step.to !== 'potential') state.vitality += amount * multiplier(state, tree);
       } else if (step.verb === 'activate') {
         // FBG-13 natural stop: a tree answers each caller once per season.

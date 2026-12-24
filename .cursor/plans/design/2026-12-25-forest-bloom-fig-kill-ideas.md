@@ -1,6 +1,6 @@
 # Forest_Bloom: what should happen when Fig kills?
 
-**Status:** ideas, 2026-12-25. Nothing here is approved or built.
+**Status:** 2026-12-25. Tests 1 to 3 of section 4 are done, as switches. Nothing is in the set. Results in section 5, the owner decides.
 **Asked by the owner:** the poison after a kill reaches 8 cells and even kills Fig itself. Wanted: a new mechanism. Owner's first two: kill and absorb, kill and do something with soil.
 **Evidence:** `experiments/tree-groups/probe-poison.mjs`, 20 farmer games. CPU: [budget](../../../memory/2026-12-20-forest-bloom-dead-paths-pass-1-opus-handoff.md#cpu-protection-comes-first).
 
@@ -56,3 +56,23 @@ Farmer 20 and scorer 8 games each, 28 per step. Judge by score **and** chains of
 2. D.
 3. D with C.
 4. B, if the owner likes the picture.
+
+## 5. Results of 1 to 3
+
+[Full table](../../../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#a-new-kill-for-fig-tested). Farmer, 20 seeds:
+
+| | Score against today | Chains of 4+ steps |
+|---|---|---|
+| No poison | × 1.55, not certain | 57% |
+| D, slow | × 3.35 | 29% |
+| D with C, slow and feed | × 4.57 | 29% |
+
+D does what it should for the forest: grown victims, no poison, Fig no longer costs its owner. It loses the long chains, because it kills half as often.
+
+**Next question: can the slow kill keep the chains?** Ideas, none tested:
+
+| | Idea | Why it may help | Weak point |
+|---|---|---|---|
+| **D2** | Each act takes **two years** | About one number. Kills come sooner, so Rowan and Elder hear more. Between today and D | Loses part of the score gain |
+| **D3** | **Every woken Fig** takes a year from **every** neighbor it can reach, not one | More hosts die, and several can die in one chain | Much harder on the forest |
+| **D + E** | The dead host leaves a **seed** | A birth beside Cypress: the death feeds both roads | Longer? No. More chains of 3, not of 4 |
