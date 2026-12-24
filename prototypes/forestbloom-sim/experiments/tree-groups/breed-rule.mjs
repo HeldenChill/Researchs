@@ -46,6 +46,8 @@
 //   cost: rare with this price     cost-picky: the same with the strongest seed planted. Both against the coin games as before, which do not pay it.
 // The same eight rules, fixed before the first game. Predictions: births per game fall by 10 to 30%, score x 0.7 to 0.95 of rare. The loop gets weaker but stays,
 //   because Linden already took a year for a forced birth, about the same price. So 7 is open for network, 8 fails for network by little, saver passes all.
+// Result: births 142 to 57 and 137 to 125 a game, score x 1.5 for both bots, seeds 21 to 40 x 1.8. Each bot fails at most one rule per 20 seeds, never the same one
+//   twice. One game of 80 is above 10 times the middle one (network, seed 35), and rich soil makes it, not breeding. See REPORT.md.
 // What neither can show: these bots never choose who stands beside whom. A tree counts as planted when it is alive at a season's end.
 import os from 'node:os';
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';

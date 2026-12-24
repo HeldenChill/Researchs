@@ -318,6 +318,8 @@ Owner: yes to 28 more games. Same Walnut, in Willow's slot, so the set stays at 
 
 ## Merged abilities, tested
 
+**This is the first version, where growth was sure. The owner replaced it the next session: [rare growth and a price](#rare-growth-and-a-price-for-breeding).**
+
 Breeding rule `merge`: one coin picks the body, shared abilities grow, another ability joins, two at most ([design](../../../../.cursor/plans/design/2026-12-25-forest-bloom-merging-abilities.md)). It ran against today's coins, with Walnut in the set: network and saver, 20 seeds each, 80 games. The pass rules stood in the [script](breed-rule.mjs) before the first game.
 
 **All five rules pass for both bots. Growth has no ceiling, so the rule is not ready for the set as it is.**
@@ -359,6 +361,58 @@ Breeding rule `merge`: one coin picks the body, shared abilities grow, another a
 
 **What the bots cannot show:** they never choose who stands beside whom, so they say nothing about aiming for a child or being surprised by one.
 
+## Rare growth and a price for breeding
+
+The owner, 2026-12-25: a ceiling first. Then, on seeing it: breeding must not always make a tree stronger, a number **rarely rises and can fall**. And: **every birth costs both parents 10% of their whole life**, forced births by Linden too, and a tree that would die of it cannot breed.
+
+**Growth from breeding is tamed. With both rules, 1 of 80 games is above 10 times the middle game, and that one comes from rich soil, not from breeding.**
+
+| Version | Rule |
+|---|---|
+| `free` | A shared ability always grows one step, no ceiling (section above) |
+| `life` | The same, life at most 12 years |
+| `rare` | Every number of a child rolls once: 1 in 10 a step up, 1 in 10 a step down, 2 in 10 up if both parents have the ability. Limits: life 4 to 12, reach 1 to 2, points 10 to 50, age × 3 to 14, soil 1 to 3, boost 0.5 to 1.5, years taken 1 to 4 |
+| `open` | `rare` where only life has an upper limit |
+| `cost` | `rare`, and every birth costs both parents a tenth of their whole life |
+| `picky`, `cost-picky` | `rare` and `cost` with a bot that plants the strongest seed and pays with the weakest, against coin games played the same way |
+
+Against today's coins, seeds 1 to 20, and in brackets seeds 21 to 40 where played. Network, then saver:
+
+| | Score, geometric mean | Best game / middle game | Births per game | Most planted sort, middle game |
+|---|---|---|---|---|
+| coins | 1 | 3.4 (2.0), 3.9 (3.1) | 1,268, 225 | 22%, 17% |
+| `free` | × 7.2, × 4.9 | 124, 7.5 | 362, 222 | 38%, 26% |
+| `life` | × 6.0, × 4.9 | 167, 10.3 | 215, 205 | 34%, 25% |
+| `open` | × 4.1, × 2.2 | 31, 4.9 | 138, 145 | 34%, 19% |
+| `rare` | × 2.8 (1.5), × 2.1 (2.3) | 17.7 (2.6), 4.9 (11.6) | 142, 137 | 35% (35%), 19% (19%) |
+| **`cost`** | **× 1.5 (1.8), × 1.5 (1.8)** | 4.3 (55), 10.8 (7.7) | 57, 125 | 39% (29%), 23% (19%) |
+| `picky` | × 4.5, × 2.1 | 78, 4.9 | 329, 134 | 47%, 42% |
+| `cost-picky` | × 1.0 (1.6), × 1.2 (1.3) | 4.3 (49), 3.8 (2.8) | 80, 92 | 36% (27%), 28% (28%) |
+
+**Pass rules.** The five of the first run, and three new ones fixed before the first game: score at most × 3, best game at most 10 times the middle one, most planted sort in the middle game at most a third. `free` fails the new ones, so they catch what the old five missed.
+
+| `cost` | Seeds 1 to 20 | Seeds 21 to 40 |
+|---|---|---|
+| Network | 7 of 8. Fails variety in one game, 39% | 7 of 8. Fails runaway, 55 times |
+| Saver | 7 of 8. Fails runaway by little, 10.8 times | 8 of 8 |
+
+No rule fails twice for the same bot. The score intervals for `cost` reach below 1 in three of the four cells, so "more points than coins" is likely, not sure. Chains of 3+ steps are more in all four: 127 against 97, 159 against 111, 160 against 97, 163 against 122.
+
+**What was found**
+- **Life was one of three things that grew without end.** With life at 12, numbers still went to age × 27 and +70, and reach 3 let every waking tree wake the whole forest.
+- **With rolls the numbers stay near those of drawn trees.** With `cost`, at birth in generation 6 and later: life 10 to 11, points 20 to 25, age × 4 to 6. A line gets special by having two abilities, less by size. A player who always plants the strongest seed gets more: points 33 for saver.
+- **The limits are still needed** (`open` against `rare`, network × 4.1 against × 2.8).
+- **The price stops the breeding loop.** Cypress with Linden's ability, "when a birth happens beside it: points and breed", hears the births of its own kind. It carried 69% and 78% of the points in two of the five highest games that were read. With the price, births fall from 142 to 57 (network), and picky network falls from 78 to 4.3 times.
+- **The last runaway game is about soil.** Network, seed 35, year 63: half of 2.5 million points in one year, 9 acts, a chain of 4 steps with ordinary trees (age × 3, +40). Its cells hold up to 45 soil, so a tree there scores × 11.5, and a chain multiplies that at every step. Soil has no ceiling. That is a question of its own, not of breeding.
+- **Half of the first pairs now give a plain copy of the body,** 91 of 182, unless a number rolls. The first version had none. That is the price of "rarely".
+
+**Predictions.** Right: `rare` × 1.3 to 3, births down with the price, limits needed. Wrong: "all eight pass" for `rare`. "The loop stays, because Linden already took a year": it nearly went, since old trees can no longer breed. `picky` was worse than expected, 78 times against "under 10".
+
+**Know before reading more into it**
+- The coin games do not pay the price. They are today's game, not the same game with other inheritance.
+- A tenth of a life is 0.4 to 1.2 years and trees die on whole years. So the first birth takes no year from a tree with 4, 6 or 8 years, and one or two births later it does. Nine births are the most a tree can have.
+- 10% up and down are first values.
+
 ## What this run cannot show
 
 - Bots are not players. Only the owner playing shows fun and readability.
@@ -384,3 +438,4 @@ Breeding rule `merge`: one coin picks the body, shared abilities grow, another a
 - Walnut in Willow's place: 28 games, no overrun, highest second 594 ms. Only `balance.test.mjs` was run (14 of 14), because the simulator itself did not change.
 - Walnut in the set: 27 saved games from both sides of every change replayed, all scores the same. Full suite in serial parts: 225 of 225, and 16 of 16 in this folder.
 - Merged abilities: 80 games, no overrun, highest second 656 ms, 0.28 of one processor. All 40 merge games were played again with the same scores. Before playing, the full suite in serial parts: 243 of 243, and 19 of 19 in this folder, with the known overrun of `run.test.js`. Five saved farmer games gave their old scores, so the switch changes nothing while it is off.
+- Rare growth and price: 480 new games, with the 40 of `life`, one worker. **One overrun:** 766 ms in one second, in the coin games of seeds 21 to 40, paused by the guard, none after. Highest second otherwise 687 ms. Sides `free` and `life` belong to the engines of `800c745` and `2a9038f`, the script only prints them. Full suite in serial parts: 259 of 259, and 20 of 20 in this folder, with the known overrun of `run.test.js`. The five saved farmer games gave their old scores.

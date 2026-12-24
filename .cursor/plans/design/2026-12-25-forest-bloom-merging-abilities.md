@@ -1,6 +1,6 @@
 # Forest_Bloom: breeding merges abilities
 
-**Status:** 2026-12-25. Approved by the owner. **Step A is built and tested as the switch `breedRule: 'merge'`, off by default** ([plan](../implement/2026-12-25-forest-bloom-merging-abilities.md)). All five pass rules hold for both bots, but growth has no ceiling and a few games run away ([report](../../../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#merged-abilities-tested)). Waiting for the owner: into the set or not. Step C is not started.
+**Status:** 2026-12-25. Step A is built as the switches `breedRule: 'merge'` and `breedCost: 0.1`, off by default. **Section 3 was changed by the owner after the first test:** growth is rare and can go down, and every birth costs both parents a tenth of their life. Both are built and tested ([report](../../../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#rare-growth-and-a-price-for-breeding)). Waiting for the owner: into the set or not. Step C is not started. Sections 4 and 7 describe the first version.
 **Asked by the owner:** breeding over many generations should first "increase its stat", second "merge the ability of each parent and create a new ability", so "the DOES need to be more break, to become a new logical skill space". Picked: **approach A, then C** with reasonable abilities, "maybe C can cause a new word, so be careful".
 **Set it changes:** the 14-tree group set only. The older sets and the pixel page stay as they are.
 **Evidence:** every ordered pair of two different trees, 182 children, counted on paper with mutation off. No game was played. The numbers of today's rule come from the real breeding code.
@@ -51,23 +51,26 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-  P["Two trees breed"] --> C["One coin: whose body"]
+  P["Two trees touch"] --> Y{"Would a tenth of its life kill one of them"}
+  Y -->|yes| Z["No birth"]
+  Y -->|no| C["Both pay it. One coin: whose body"]
   C --> B["Child takes that parent's When, Where, Whom, Life and abilities"]
-  B --> S{"Does the other parent share an ability?"}
-  S -->|yes| G["Shared abilities grow one step"]
-  S -->|no| N["Other parent's ability is added at starting size. If none fits, the main ability grows"]
-  G --> F{"Free slot, and a new ability that fits?"}
-  F -->|yes| N
-  F -->|no| E["Done"]
+  B --> F{"Free slot, or nothing shared, and an ability that fits"}
+  F -->|yes| N["Other parent's ability joins at starting size"]
+  F -->|no| E["Every number rolls once"]
   N --> E
+  E --> U["1 in 10 a step up, 1 in 10 a step down, else the same"]
 ```
 
 1. **One coin picks the body.** The child gets that parent's When, Where, Whom, Life and abilities. It also keeps the color, because the first ability gives the group (L14).
-2. **Same ability in both parents: it grows one step.**
-3. **Different ability: the child gets both.** The other parent's main ability comes in at starting size. A tree has **two slots**. If both are full and nothing is shared, the new ability takes the second slot.
-4. **An ability that can never act in this body is not added.** The other parent's second ability is tried. If none fits, the child's main ability grows one step instead.
+2. **Different ability: the child gets both.** The other parent's main ability comes in at starting size. A tree has **two slots**. If both are full and nothing is shared, the new ability takes the second slot.
+3. **An ability that can never act in this body is not added.** The other parent's second ability is tried.
+4. **Then every number rolls once:** life, reach and each ability number. 1 in 10 a step up, 1 in 10 a step down, else it stays. **If both parents have the ability, it rises 2 in 10.** Waking, birth and clearing have no number, so for them this counts for the reach.
+5. **A birth costs both parents a tenth of their whole life,** a forced birth too, in place of the one year Linden took. A tree that would die of it cannot breed, and a forced birth passes over it to the next oldest.
 
-So a pair has **two possible children, both known before breeding**, and no child is only a copy.
+So a pair has **two bodies, both known before breeding**, and sizes are the surprise. Half of the first pairs give a plain copy of the body unless a number rolls.
+
+The owner, 2026-12-25: "when breed, the life span rarely to increase, and it can decrease too, the same with other stat". "Each time breed, parent tree lose 10% of its whole life time (include flower tree, which force to breed), too old tree cannot breed too (when the breed make it die, it cannot breed)." The chances are the builder's first values.
 
 ### What fits
 
@@ -80,16 +83,19 @@ So a pair has **two possible children, both known before breeding**, and no chil
 
 ### Sizes
 
-| Ability | Starting size | One step |
-|---|---|---|
-| Points, fixed | +10 | +10 |
-| Points from age | age × 3 | × 2 more: 3, 5, 7 and 10, 12, 14 |
-| Soil | +1 | +1 |
-| Boost | none, it is never added | +0.5 |
-| Take life | 1 year | 1 year more |
-| Wake, birth, clear | no number | Where reaches one cell farther, up to 3. If it cannot, life grows by 2 years |
+| Number | Starting size | One step | Lowest and highest |
+|---|---|---|---|
+| Life | the body's | 2 years | 4 to 12, as in drawn trees |
+| Reach | the body's | 1 cell | 1 to 2. Roots and "only itself" never change |
+| Points, fixed | +10 | 10 | 10 to 50 |
+| Points from age | age × 3 | × 2 | × 3 to × 14 |
+| Soil | +1 | 1 | 1 to 3 |
+| Boost | none, it is never added | 0.5 | 0.5 to 1.5 |
+| Take life | 1 year | 1 year | 1 to 4 |
 
-Points that are added keep the giver's kind, fixed or from age. If both parents have points, the child keeps the body's kind. A longer reach counts for the whole rule: the tree also hears events from farther away. There is no upper limit on sizes. Time limits them: a child is planted a year after birth and breeds after half its life. **Wrong, as the test showed:** a forced birth ignores the breeding age, and growth itself makes life longer.
+Life and reach end at the best drawn tree, ability numbers two steps past it. A mutation keeps these limits.
+
+Points that are added keep the giver's kind, fixed or from age. If both parents have points, the child keeps the body's kind. A longer reach counts for the whole rule: the tree also hears events from farther away.
 
 ### Two safety laws
 
@@ -103,7 +109,7 @@ Points that are added keep the giver's kind, fixed or from age. If both parents 
 | Oak's body | Every 2 years, touching Pioneers: **+20 and wakes them**, each pays a year. Broadleaf, life 12 |
 | Aspen's body | A tree is planted beside it, all connected trees: **wakes them and +10 each**. Pioneer, life 8 |
 
-These two breed again, with the first as body. Both abilities are shared, so both grow: every 2 years, Pioneers within **2** cells, **+30 and wakes them**.
+These two breed again. Both abilities are shared, so each has 2 in 10 to rise and 1 in 10 to fall: most children stay at +20, some reach 2 cells or +30, some drop to +10.
 
 ## 4. What the count says
 
