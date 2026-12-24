@@ -1,6 +1,6 @@
 # Forest_Bloom · Tree groups that mean something
 
-Status: **approved by the owner on 2026-12-25.** Direction A was picked the same day. Items marked "Claude" are proposals, not owner decisions. Steps 1 to 3 of section 9 are done: [balance report](../../../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md). Number changes wait for the owner.
+Status: **approved by the owner on 2026-12-25.** Direction A was picked the same day. Items marked "Claude" are proposals, not owner decisions. Steps 1 to 3 of section 9 are done: [balance report](../../../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md). Changes made since then, and what is still open: [session memory](../../../memory/2026-12-25-forest-bloom-tree-groups-session.md).
 
 ## 1. Why
 
