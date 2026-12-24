@@ -25,11 +25,14 @@
 ## What the 544 games showed
 
 - No tree rules the clustered forest: largest tree share for the farmer is Maple with 31%, against Yew with 41% in the old set.
-- **Fig harms its owner:** without its rule the farmer scores 2.65 times as much (18 of 20 seeds).
-- **Cypress does almost nothing:** 0.99, 1% of the points.
-- Alder and Aspen carry the forest: without them 11% and 20% of the score is left.
+- **Owner's correction:** a tree's effect is "not only from point, but from it connecting ability too". The saved games were replayed to read who woke whom ([Points and connections](../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#points-and-connections)).
+- **Fig is a key connector with too high a price.** Without it: no chain of 4+ steps, but 3 times the score. It carries 28% of the points and makes 3%.
+- **One road to long chains:** Aspen, Fig, Rowan, Elder. Without Rowan 5% of the chains of 3+ steps are left.
+- **Cypress adds neither points nor links** (score × 0.97, 0.90 to 1.05). Its partner Fig also eats it.
+- **No tree hears a birth,** so Linden wakes nobody.
+- Alder multiplies (score × 0.10 without it), Aspen wakes (× 0.18).
 
-Proposed, not applied: Fig picks the oldest target instead of a random one, Cypress pays years lived × 10. Test cost: 48 games.
+Proposed, not applied, one per test: Fig picks the oldest target instead of a random one, Cypress hears a birth instead of a death. 28 games each.
 
 ## Next
 
@@ -42,5 +45,6 @@ Proposed, not applied: Fig picks the oldest target instead of a random one, Cypr
 - **Run simulator tests with `npm run test:paced -- <files>`** in `prototypes/forestbloom-sim`. It keeps them inside the [CPU budget](2026-12-20-forest-bloom-dead-paths-pass-1-opus-handoff.md#cpu-protection-comes-first). One old test (`same seed, same result`) always gives one overrun.
 - The pacer cannot pause inside one season. Two heavy seasons in a row broke the limit. `pacedStep` in `experiments/tree-groups/balance.mjs` rests a second after a heavy step and ends a game that explodes.
 - Points per tree in Shape D are `base × mult` through the whole chain. `base × own` missed more than half. `addPoints` in the same file does it, with a test.
+- **Judge a tree by points, points carried, and what happens to long chains when its rule is off.** Points alone called the best connector a pure harm. `connect.mjs` does it.
 - Hands, breeding and random picks share one row of random numbers. A silenced tree can change later hands. Read medians, not single seeds.
 - Source files have CRLF line ends. Scripted edits must handle that and fail loudly.

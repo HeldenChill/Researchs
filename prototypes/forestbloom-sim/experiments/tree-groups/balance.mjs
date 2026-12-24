@@ -61,13 +61,14 @@ export async function pacedStep(work, pacer, { cpu = cpuMs, sleep = rest } = {})
   return used > MAX_STEP_MS;
 }
 
-export async function playJob(job, pacer) {
+export async function playJob(job, pacer, seen = () => {}) { // seen(state) reads each season before its log is cleared
   const s = newGame(job), made = {}, start = process.cpuUsage();
   let stopped = false;
   for (let i = 0; i < CFG.years * CFG.seasonsPerYear && !stopped; i++) {
     const heavyPlay = await pacedStep(() => { startSeason(s); BOTS[job.bot](s); }, pacer);
     const heavyEnd = await pacedStep(() => {
       endSeason(s);
+      seen(s);
       addPoints(made, s.chainLog);
       s.chainLog = []; s.log = []; s.stats.bornKinds.clear();
       // Names of hybrids double in length per generation.

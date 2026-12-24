@@ -2,7 +2,9 @@
 
 **Question:** where are the first numbers of the 14-tree set wrong? [Design](../../../../.cursor/plans/design/2026-12-25-forest-bloom-tree-groups.md), [plan](../../../../.cursor/plans/implement/2026-12-25-forest-bloom-tree-groups-simulator.md).
 
-**Answer:** no tree rules the clustered forest any more. **Strangler Fig still harms its owner. Cypress does almost nothing.** The numbers were not changed. The owner decides.
+**Answer:** no tree rules the clustered forest any more. **Strangler Fig costs its owner most of the score, but it is also the bridge to every chain of four steps or more. Cypress adds neither points nor links.** The numbers were not changed. The owner decides.
+
+> **Corrected the same day.** The owner: a tree's effect is "not only from point, but from it connecting ability too". The first version ranked trees mostly by points and called Fig only a harm. Read [Points and connections](#points-and-connections) first. It also replaces the medians for silent trees with geometric means, as the playbook asks for an exploding economy.
 
 ## Setup
 
@@ -55,6 +57,73 @@ Warnings:
 
 Stopped (over 15 s in all or 350 ms in one step), not compared: groups|network|10|
 
+## Points and connections
+
+The same 367 saved games were replayed to read who woke whom. Every replay gave the saved score. No new game, no changed rule. Measures and predictions were written in `connect.mjs` before the first replay.
+
+```mermaid
+flowchart LR
+  P["Player plants"] --> A["Aspen"]
+  A -->|4538| T["Timed trees and Hawthorn"]
+  A -->|1233| F["Strangler Fig"]
+  F -->|482| R["Rowan"]
+  F -->|86| C["Cypress, end"]
+  R -->|441| E["Elder"]
+  E -->|276| T
+  L["Linden gives birth"] --> N["Nobody hears it"]
+```
+
+Numbers on the arrows: how often it happened in 20 farmer games. Aspen's first arrow leaves out Fig, and Elder's arrow includes 36 wakings of Fig.
+
+**Own points:** from the tree itself. **Points carried:** from trees it woke, directly or further down. Paths overlap, so carried shares do not add up to 100%. **Silent:** the same farmer games with its rule off.
+
+| Tree | Can wake | Trees woken per act | Own points | Points carried | Silent: score left (95% interval) | Silent: chains of 3+ steps left | 4+ steps left |
+|---|---|---|---|---|---|---|---|
+| Oak | 0 kinds | 0.00 | 11% | 0% | × 0.91 (0.86 to 0.96) | 95% | 90% |
+| Birch | 0 kinds | 0.00 | 0% | 0% | × 0.96 (0.94 to 0.97) | 100% | 100% |
+| Aspen | 8 kinds | 5.66 | 0% | 57% | × 0.18 (0.12 to 0.28) | 42% | 37% |
+| Linden | 0 kinds | 0.00 | 0% | 0% | × 0.45 (0.29 to 0.70) | 56% | 39% |
+| Rowan | 1 kind | 0.38 | 14% | 20% | × 0.43 (0.22 to 0.87) | 5% | 0% |
+| Willow | 0 kinds | 0.00 | 0% | 0% | × 0.80 (0.49 to 1.30) | 94% | 47% |
+| Strangler Fig | 2 kinds | 0.24 | 3% | 28% | × 3.07 (2.00 to 4.72) | 38% | 0% |
+| Yew | 0 kinds | 0.00 | 12% | 0% | × 0.87 (0.82 to 0.92) | 100% | 100% |
+| Alder | 0 kinds | 0.00 | 0% | 0% | × 0.10 (0.07 to 0.15) | 97% | 97% |
+| Elder | 8 kinds | 0.64 | 0% | 20% | × 0.78 (0.56 to 1.09) | 43% | 0% |
+| Hawthorn | 0 kinds | 0.00 | 9% | 0% | × 0.91 (0.86 to 0.96) | 92% | 95% |
+| Maple | 0 kinds | 0.00 | 30% | 0% | × 0.66 (0.59 to 0.75) | 95% | 91% |
+| Sequoia | 0 kinds | 0.00 | 16% | 0% | × 0.82 (0.76 to 0.88) | 97% | 97% |
+| Cypress | 0 kinds | 0.00 | 4% | 0% | × 0.97 (0.90 to 1.05) | 97% | 98% |
+
+| Bot | Games | Acts per game | Woken by a tree | Biggest chain (mean) | Chains of 1 / 2 / 3 / 4 / 5 steps |
+|---|---|---|---|---|---|
+| farmer | 20 | 699 | 45% | 13.1 | 6198 / 953 / 277 / 101 / 1 |
+| scorer | 8 | 496 | 44% | 9.8 | 1754 / 336 / 66 / 22 / 0 |
+| network | 19 | 361 | 31% | 8.7 | 4083 / 581 / 37 / 6 / 0 |
+| saver | 20 | 324 | 19% | 8.2 | 4749 / 408 / 25 / 2 / 0 |
+| spreader | 20 | 223 | 0% | 1.0 | 4450 / 0 / 0 / 0 / 0 |
+
+Links in the 20 farmer games: Aspen > Strangler Fig 1233, Aspen > Hawthorn 808, Aspen > Alder 805, Aspen > Sequoia 641, Aspen > Maple 641, Aspen > Yew 621, Aspen > Oak 578, Strangler Fig > Rowan 482, Aspen > Linden 444, Rowan > Elder 441, Strangler Fig > Cypress 86, Elder > Hawthorn 76, Elder > Alder 44, Elder > Strangler Fig 36, Elder > Maple 36, Elder > Sequoia 35, Elder > Oak 28, Elder > Linden 21.
+
+### What this changes
+
+| Tree | Points alone said | With connections |
+|---|---|---|
+| **Fig** | A harm, 3% of points | The only tree that leads from Aspen's side to the death side. Carries 28%. Without it: no chain of 4+ steps, but 3 times the score. **A key connector with too high a price** |
+| **Rowan** | Good scorer, 14% | The strongest link for long chains: without it 5% of the chains of 3+ steps are left |
+| **Elder** | Weak | Without it no chain of 4+ steps. Its effect on score is not certain (0.56 to 1.09) |
+| **Aspen** | 0% of points | The hub: carries 57%, wakes 5.7 trees per act |
+| **Linden** | 0% of points | Wakes nobody, because **no tree hears a birth**. It connects through seeds: without it 18% fewer plantings |
+| **Alder** | 0% of points | Wakes nobody. Multiplies what others score |
+| **Cypress** | Almost nothing | Also adds no link. It can only end a chain |
+
+- **There is one road to a long chain:** Aspen, Fig, Rowan, Elder. Lose Fig, Rowan or Elder and chains of 4+ steps are gone.
+- **Fig wastes 42% of its kills.** In 2,354 acts it killed 718 trees. 418 kills were heard by Rowan or Cypress. The other 300 cost a tree and opened nothing.
+- **Cypress is eaten by its own partner.** It waits for Fig's kills, but it is a Conifer, so Fig kills it too. Trees Fig can kill reach 129 to 163 plantings alive at a year end, Rowan 242. That this is the reason for Cypress's few acts (400 against Rowan's 1,163) fits the rules but was not tested alone.
+- **Elder arrives late.** Aspen has usually woken the same neighbors, and each tree acts once per chain. Elder wakes 0.64 trees per act.
+- **Most acts are still alone:** 82% of the farmer's chains have one step, 5% have three or more.
+
+Predictions: all four held (Aspen carries most, Fig opens the long chains, Cypress and Linden wake nobody). For Fig the full answer is wider: Rowan matters even more for chains of three steps.
+
 ## What the warnings mean
 
 | Finding | In plain words |
@@ -66,7 +135,7 @@ Stopped (over 15 s in all or 350 ms in one step), not compared: groups|network|1
 
 Seen in the tables, without a warning rule:
 
-- **Cypress:** silent / full 0.99 and 1% of the farmer's points. Rowan against Cypress is not one-sided by our rule, but only because Cypress hardly matters.
+- **Cypress:** silent / full 0.99, and 1% (median) or 4% (mean) of the farmer's points. Rowan against Cypress is not one-sided by our rule, but only because Cypress hardly matters.
 - **Alder and Aspen carry the forest:** without Alder's soil the farmer keeps 11% of the score, without Aspen 20%. They make no points themselves, so the share column cannot show it.
 - **Birch is a weak helper:** 0.97.
 
@@ -76,23 +145,26 @@ Seen in the tables, without a warning rule:
 - Its victims are now Broadleaf and Conifer, the trees that make the points.
 - A young victim leaves blight, which can take neighbors of the same group. The [study of 2026-12-18](../../../../memory/2026-12-18-forest-bloom-fig-and-decisions-session.md) found this chain in the old set.
 
-Fig makes 3% of the farmer's points. Tripling its pay would not cover a loss of this size.
+Its own points are 3% and it carries 28%. Even so, the forest scores three times as much without it.
 
 ## Proposed changes, not applied
 
-| Change | Why | Test |
-|---|---|---|
-| **Fig: `pick 1 by oldest`** in place of `by random` | Existing words. Old trees pay more and lose fewer remaining years. Close to old age they leave no blight. The simulator needs a small addition for it | farmer 20 + scorer 8 = 28 games |
-| **Cypress: years lived × 10** in place of × 3 | Same factor as Sequoia and Fig | farmer 20 games |
-| Alder, Aspen, Birch, Sequoia: leave | Play the page first. Alder's soil is part of the exploding economy the owner kept | none |
+Judge each change by two numbers: score **and** long chains. One change per test.
 
-The silent games of the changed tree can be reused, so each change needs only new full games.
+| Change | Points | Connections | Test |
+|---|---|---|---|
+| **Fig: `pick 1 by oldest`** in place of `by random` | Old trees pay more, lose fewer remaining years and leave less blight | Keeps the bridge: the same number of kills to hear | 28 games (farmer 20, scorer 8) |
+| **Cypress: `on birth`, living trees, add age × 3** in place of `on death` | About the same kind of pay | **Gives Linden its first listener.** A second road, Aspen, Linden, Cypress, without killing. No longer eaten by its partner. It loses the idea of counting dead trees | 28 games |
+| Cypress: years lived × 10 (first proposal) | More | None. It stays an end that few trees can reach | weaker choice now |
+
+No new word is needed. Fig's change needs a small addition in the simulator.
 
 ## What this run cannot show
 
 - Bots are not players. Only the owner playing shows fun and readability.
 - Eight scorer seeds are a hint, no more.
-- Hands, breeding and Fig's pick share one row of random numbers. A silent rule can change later hands, so one seed is partly luck (Rowan: 0.04 to 9.50). Read the medians.
+- Hands, breeding and Fig's pick share one row of random numbers. A silent rule can change later hands, so one seed is partly luck (Rowan: 0.04 to 9.50). Read the means and intervals.
+- Only the farmer bot has silent games, and it does not plan chains. A player who builds for chains will get more out of Fig, Rowan and Elder. That was not measured.
 - Old and new sets draw different hands from the same seed. Compare their medians, not single seeds.
 - A share counts whose own points grew, after all chain multiplication. Helpers show 0%.
 
@@ -101,4 +173,4 @@ The silent games of the changed tree can be reused, so each change needs only ne
 - CPU: [budget](../../../../memory/2026-12-20-forest-bloom-dead-paths-pass-1-opus-handoff.md#cpu-protection-comes-first), one worker. The first try at `bots-new` was **stopped after 29 games by two overruns** (719 and 798 ms in one second). The owner approved two limits: a full second of rest after a step over 100 ms, and the end of a game after a step over 350 ms. After that: no overrun, highest second 672 ms.
 - One game was ended by the second limit: network, seed 10, new set, 50,794 births by season 72. Breeding of hybrids can still explode, as in the old set (network, seed 6: 38,248 births). That game is not in the medians.
 - Points per tree are `base × mult`, where `mult` is a fire's own boost times the sum of the `mult` of the trees that woke it. The plan's `base × own` missed the chain and gave 43% of Vitality in a check game. A test holds the sum to Vitality.
-- Commands: `node balance.mjs <part>`, `node balance.mjs report`. Move `evidence/` away before a run with new numbers.
+- Commands: `node balance.mjs <part>`, `node balance.mjs report`, `node connect.mjs` (replays), `node connect-report.mjs`, `node probe-deaths.mjs` (Fig's kills, plantings alive). The replays: no overrun, highest second 594 ms. Move `evidence/` away before a run with new numbers.
