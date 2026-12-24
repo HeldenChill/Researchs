@@ -3,10 +3,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { GROUPS, groupOf } from '../src/groups.js';
 import { ruleToSentence, validateSentence } from '../src/vocab.js';
-import { GROUP_PRESETS, REACTION_PRESETS } from '../src/presets.js';
+import { GROUP_PRESETS, REACTION_PRESETS, WALNUT } from '../src/presets.js';
 import { canPlace, makeState, placeTree } from '../src/board.js';
 import { selectTargets } from '../src/rules.js';
 import { placeStep, endSeason } from '../src/economy.js';
+import { breed } from '../src/breed.js';
+import { makeRng } from '../src/rng.js';
 import { CONFIG } from '../src/config.js';
 import { runEconomyGame, ECONOMY_CFG } from '../src/economy-run.js';
 import { BOTS } from '../src/bots.js';
@@ -192,4 +194,55 @@ test('a kill feeds the ground, old age does not, and the old sets do neither', (
   placeTree(old, O('Strangler Fig'), 2, 2, { countdown: [1] }); placeTree(old, O('Oak'), 3, 2, { age: 10, countdown: [9] });
   endSeason(old);
   assert.deepEqual([old.cells.get('3,2').tree, soil(old)], [null, 0]);
+});
+
+// Walnut (design 2026-12-25-forest-bloom-poison-hurry, a switch): wakes its neighbours every year, each pays a year after it acted (L16).
+// List entry as in board, 'Walnut' is always due. Returns the state after one year end.
+const poisoned = (list) => {
+  const s = board(list.filter(([n]) => n !== 'Walnut'));
+  for (const [, x, y] of list.filter(([n]) => n === 'Walnut')) placeTree(s, structuredClone(WALNUT), x, y, { age: 1, countdown: [1] });
+  return s;
+};
+const hurry = (list) => { const s = poisoned(list); endSeason(s); return s; };
+const steps = (s) => s.chainLog.map((e) => [e.name, e.wave, e.toll ?? 0]);
+const worn = (s, name) => s.trees.filter((t) => t.genome.name === name).map((t) => t.worn ?? 0);
+
+test('Walnut: a resting neighbour acts and pays one year, its children keep the full life', () => {
+  const s = hurry([['Walnut', 2, 2], ['Sequoia', 3, 2, 5]]);
+  assert.deepEqual(steps(s), [['Walnut', 1, 0], ['Sequoia', 2, 1]]);
+  assert.deepEqual([s.vitality, worn(s, 'Sequoia'), s.trees[0].genome], [50, [1], G('Sequoia')]);
+});
+test('Walnut: a tree that acts anyway, or cannot be woken, pays nothing', () => {
+  const s = hurry([['Walnut', 2, 2], ['Sequoia', 3, 2, 5, true], ['Birch', 1, 2], ['Rowan', 2, 1], ['Aspen', 2, 3]]);
+  assert.deepEqual(steps(s), [['Sequoia', 1, 0], ['Walnut', 1, 0]]);
+  assert.deepEqual(s.trees.map((t) => t.worn ?? 0), [0, 0, 0, 0, 0]);
+});
+test('Walnut: a tree in its last year acts first, then dies clean, and Rowan hears it', () => {
+  const s = hurry([['Walnut', 2, 2], ['Sequoia', 3, 2, 11], ['Rowan', 4, 2]]);
+  assert.deepEqual(steps(s), [['Walnut', 1, 0], ['Sequoia', 2, 1], ['Rowan', 3, 0]]);
+  assert.deepEqual(s.chainLog.map((e) => [e.base, !!e.died]), [[0, false], [110, true], [20, false]]);
+  assert.deepEqual([s.vitality, names(s), s.stats.blightSnags, s.cells.get('3,2').soil], [130, ['Rowan', 'Walnut'], 0, 11]);
+});
+test('two Walnuts on one tree: it acts once and pays once', () => {
+  const s = hurry([['Walnut', 2, 2], ['Walnut', 4, 2], ['Sequoia', 3, 2, 5]]);
+  assert.deepEqual(steps(s), [['Walnut', 1, 0], ['Walnut', 1, 0], ['Sequoia', 2, 1]]);
+  assert.deepEqual(worn(s, 'Sequoia'), [1]);
+});
+test("Walnut in the player's chain: Aspen woke them already, so nobody pays", () => {
+  const s = poisoned([['Aspen', 1, 2, 3], ['Sequoia', 2, 2, 5], ['Walnut', 2, 1]]);
+  placeStep(s, G('Birch'), 0, 2);
+  assert.deepEqual(steps(s), [['Aspen', 1, 0], ['Walnut', 2, 0], ['Sequoia', 2, 0]]); // one wave, sorted by row
+  assert.deepEqual(s.trees.map((t) => t.worn ?? 0), [0, 0, 0, 0]);
+});
+test('Walnut is a Pioneer, says it with old words, and no child wakes for free', () => {
+  assert.deepEqual([WALNUT.tags, groupOf(WALNUT.rules[0]), GROUP_PRESETS.includes(WALNUT)], [['pioneer'], 'pioneer', false]);
+  assert.deepEqual(validateSentence(ruleToSentence(WALNUT.rules[0])).errors, []);
+  let poison = 0;
+  for (const other of GROUP_PRESETS) for (let i = 0; i < 40; i++) {
+    const { do: job } = breed(WALNUT, other, makeRng(i), { ...CFG, mutationChance: 1 }).rules[0];
+    if (job[1]?.to !== 'lifespan') continue;
+    poison++;
+    assert.deepEqual(job, [{ verb: 'activate' }, { verb: 'add', amount: -1, to: 'lifespan' }]);
+  }
+  assert.ok(poison > 200);
 });

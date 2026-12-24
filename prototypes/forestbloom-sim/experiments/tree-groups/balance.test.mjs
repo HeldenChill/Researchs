@@ -119,3 +119,10 @@ test('Fig in the set and its older kills: years taken, points, soil, poison', ()
   assert.deepEqual(hostYear('fig-strangle', 11), [false, 1, [1], [110], 0, 0]);
   assert.deepEqual(hostYear('fig-strangle-feed', 11), [false, 1, [1], [110], 11, 0]);
 });
+test('switch walnut: one tree more, no old poison, and it can be silent', () => {
+  const pool = (j) => newGame(job(j)).pool, w = pool({ change: 'walnut' });
+  assert.deepEqual([pool({}).length, w.length, w.at(-1).name, w.at(-1).rules[0].when], [14, 15, 'Walnut', { every: 1 }]);
+  assert.deepEqual(w.slice(0, 14), pool({}));
+  assert.deepEqual([newGame(job({ change: 'walnut' })).cfg.killPoison, newGame(job()).cfg.killPoison], [false, true]);
+  assert.deepEqual(pool({ change: 'walnut', silent: 'Walnut' }).at(-1).rules[0].when, { on: 'never' });
+});

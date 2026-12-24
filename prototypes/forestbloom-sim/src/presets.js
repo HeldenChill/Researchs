@@ -78,3 +78,6 @@ export const GROUP_PRESETS = [
   const rules = structuredClone(GROUP_RULES[p.name] ? [GROUP_RULES[p.name]] : p.rules);
   return { ...p, tags: [groupOf(rules[0])], rules };
 });
+// A switch, not in the set (design 2026-12-25-forest-bloom-poison-hurry): wakes its neighbours, each pays a year after it acted (L16, src/waves.js).
+export const WALNUT = { name: 'Walnut', tags: ['pioneer'], lifespan: 8, breedAge: 4, breedCooldown: 3,
+  rules: [{ when: { every: 1 }, reach: { range: 1 }, do: [{ verb: 'activate' }, { verb: 'add', amount: -1, to: 'lifespan' }] }] };

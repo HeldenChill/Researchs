@@ -13,8 +13,9 @@ const RANK = { add: 0, transfer: 0.3, convert: 0.6, boost: 1, modify: 2, activat
 const rankOf = (step) => (step.verb === 'change' ? RANK[step.op] : step.to === 'lifespan' ? RANK.remove : RANK[step.verb]);
 const dist = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 
-export function emit(state, type, source, affected, cell, origin = 'auto', by = null) {
-  state.events.push({ by, origin, type, sourceId: source?.id ?? source ?? null, affectedId: affected?.id ?? affected ?? null, cell: { x: cell.x, y: cell.y } });
+// toll: years a woken tree pays after it has acted (L16).
+export function emit(state, type, source, affected, cell, origin = 'auto', by = null, toll = 0) {
+  state.events.push({ by, origin, toll, type, sourceId: source?.id ?? source ?? null, affectedId: affected?.id ?? affected ?? null, cell: { x: cell.x, y: cell.y } });
 }
 
 const awake = (t) => t.alive && !t.asleep;
@@ -44,10 +45,11 @@ function listenersOf(state, ev) {
       // SF-6: a tree already due this wave counts each extra caller as one more waker.
       const due = once(state) && state.waveDue?.get(t.id);
       if (due && ev.by && !due.wakers.includes(ev.by)) due.wakers.push(ev.by);
+      if (due) due.toll = Math.max(due.toll ?? 0, ev.toll); // woken twice at once: acts once, pays once
       continue;
     }
     state.answered.add(key);
-    for (const i of rules) { const f = { tree: t, i, event: ev.type, origin: ev.origin, wakers: ev.by ? [ev.by] : [] }; out.push(f); state.waveDue?.set(t.id, f); }
+    for (const i of rules) { const f = { tree: t, i, event: ev.type, origin: ev.origin, wakers: ev.by ? [ev.by] : [], toll: ev.toll }; out.push(f); state.waveDue?.set(t.id, f); }
   }
   return out;
 }
@@ -110,7 +112,7 @@ export function runWaves(state, seeds) {
     if (waves >= cfg.waveCap) { state.stats.waveCapHits++; break; }
     waves++;
     // Collect against the unmutated board: this is the wave snapshot.
-    const planned = [];
+    const planned = [], debts = [];
     for (const f of fires) {
       const { tree, i } = f;
       if (!awake(tree)) continue;
@@ -121,15 +123,17 @@ export function runWaves(state, seeds) {
       if (isV1(state)) { entry.cell = `${tree.x},${tree.y}`; entry.soil = []; entry.mcUsed = state.cells.get(entry.cell).mc; }
       state.chainLog.push(entry); run.push(entry);
       tree.fires++;
+      if (f.toll) debts.push({ tree, years: f.toll, entry });
+      const price = rule.do.some((d) => d.verb === 'activate') ? rule.do.find((d) => d.to === 'lifespan') : undefined; // L16: goes with the waking
       // A shared transfer competes for stock once, after deposits and before conversion.
       for (const step of rule.do) if (step.verb === 'transfer' && step.distribution && isV1(state)) {
         planned.push({ tree, step, cell: state.cells.get(entry.cell), destinations: targets, entry });
       }
       for (const cell of targets) for (const step of rule.do) {
         if (step.verb === 'transfer' && step.distribution && isV1(state)) continue;
-        if (step.verb === 'boost' || step.verb === 'modify') continue; // auras: read by multiplier and effectiveN
+        if (step.verb === 'boost' || step.verb === 'modify' || step === price) continue; // auras: read by multiplier and effectiveN
         planned.push({ tree, step, cell, entry, lockedId: cell.tree?.id ?? null, snag: cell.snag,
-          amount: step.verb === 'add' || isSoilStep(step) ? addAmount(state, tree, step, cell) : 0,
+          amount: step.verb === 'add' || isSoilStep(step) ? addAmount(state, tree, step, cell) : 0, toll: step.verb === 'activate' && price ? -price.amount : 0,
           raw: step.verb === 'add' ? rawAmount(state, step, cell) : 0 });
       }
     }
@@ -153,7 +157,7 @@ export function runWaves(state, seeds) {
         entry.base += isV1(state) ? p.raw : p.amount / entry.own; // v1: own can be 0, so base is never rebuilt by division
         if (scoring === 'today') { state.vitality += p.amount; if (entry.origin === 'player') state.stats.gainPlayer += p.amount; else state.stats.gainAuto += p.amount; }
       } else if (step.verb === 'activate') {
-        if (cell.tree !== tree) emit(state, 'activate', tree, cell.tree, cell, entry.origin, entry);
+        if (cell.tree !== tree) emit(state, 'activate', tree, cell.tree, cell, entry.origin, entry, p.toll);
       } else if (step.op === 'remove') {
         if (cell.tree) kill();
         else { const from = cell.snag.fromId ?? null; cell.snag = null; emit(state, 'remove', from, tree, cell, entry.origin, entry); }
@@ -165,6 +169,14 @@ export function runWaves(state, seeds) {
           emit(state, 'birth', tree, target, cell, entry.origin, entry);
         }
       }
+    }
+    // L16: woken trees that acted pay now. Without a year left they die in the chain, and their own act is the cause.
+    for (const { tree, years, entry } of debts) if (tree.alive) {
+      entry.toll = years;
+      if (!takeYears(state, tree, years)) continue;
+      entry.died = true;
+      killTree(state, tree, 'removed');
+      emit(state, 'death', tree, null, tree, entry.origin, entry);
     }
     const events = state.events;
     state.events = [];
