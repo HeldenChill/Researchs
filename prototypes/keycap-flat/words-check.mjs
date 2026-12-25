@@ -8,6 +8,9 @@ import {signsOf,sizesOf,groupOf,drift,sentence} from './src/words.js';
 globalThis.document={createElement:()=>({getContext:()=>({fillRect(){},drawImage(){}}),toDataURL:()=>''})};
 const {ICON,partIcon,signIcon}=await import('./src/icons.js');
 const {kinds,stands,draw,stageOf}=await import('./src/pixel-trees.js');
+const {shade,LAND}=await import('./src/land.js');
+// Shades of the ground by its soil.
+assert.deepEqual([0,.5,1,2,3,4,8,16,31,32,500].map(shade),[0,0,1,2,2,3,4,5,5,6,6]);assert.equal(LAND.length,7);
 
 const kind=name=>KINDS.findIndex(k=>k.name.endsWith(name)),of=name=>pure(kind(name)),J=JSON.stringify;
 const child=(a,b)=>childrenOf(of(a),of(b))[0];

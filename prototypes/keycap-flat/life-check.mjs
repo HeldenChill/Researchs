@@ -1,8 +1,9 @@
 // Checks that trees grow, die, breed and spread roots in motion, from the pixels of the page. The page's clock is stepped 16 ms per picture.
 import puppeteer from '../forestbloom-explainer/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js';
 import assert from 'node:assert/strict';
-import {START,year} from './src/forest.js';
+import {START,KINDS,year} from './src/forest.js';
 import {ROOT,stageOf} from './src/pixel-trees.js';
+const LOSS={strangle:'#e0703c',toll:'#d98ae0',birth:'#ff8fa8'}; // as in life.js
 
 const url=process.env.PAGE||new URL('../../docs/explorations/forest-bloom-word-game/breach-trees.html',import.meta.url).href;
 const alive=c=>c&&!c.dead,paid=r=>r.steps.reduce((a,s)=>a+Math.round(s.gained),0); // the page adds up the rounded steps
@@ -27,6 +28,26 @@ try{
   await p.mouse.move(...await at(31));const out=await roots();await p.mouse.move(3,400);const back=await roots();
   const grows=out.filter((n,k)=>k&&n>out[k-1]).length,falls=back.filter((n,k)=>k&&n<back[k-1]).length;
   assert.ok(out[0]<out[8]&&out[8]<out[39]&&grows>=8,'roots spread step by step: '+out);assert.ok(back[0]>0&&back[39]===0&&falls>=6,'roots pull back: '+back);
+  // Years of life. The strip has a frame of its own color, a lost mark the color of its cause.
+  await p.evaluate(()=>{const s=document.getElementById('stage'),g=s.getContext('2d'),ox=Math.floor(s.width/2)-32,oy=Math.floor((s.height-252)/2)+34,rgb=h=>h.match(/\w\w/g).map(q=>parseInt(q,16));
+    window.tell=(i,colors)=>{const d=g.getImageData(ox+(i%6-Math.floor(i/6))*32+10,oy+(i%6+Math.floor(i/6))*16-14,44,60).data;return colors.map(rgb).map(([a,b,c])=>{let n=0;for(let k=0;k<d.length;k+=4)if(d[k]===a&&d[k+1]===b&&d[k+2]===c)n++;return n})};
+    window.follow=(n,cells,colors)=>Array.from({length:n},()=>{step();return cells.map(i=>tell(i,colors))})});
+  const FRAME='#4f6a66',look=[FRAME,LOSS.strangle,LOSS.toll,LOSS.birth,'#efe6d0'],run=n=>p.evaluate(n=>{for(let k=0;k<n;k++)step()},n),off=async()=>{await p.mouse.move(3,400);await run(60)},picture=()=>p.$eval('#stage',s=>s.toDataURL());
+  const over=()=>p.evaluate(()=>document.getElementById('say').textContent.startsWith('One year later')),play=async cells=>{const seen=[];await p.click('#year');for(;;){seen.push(...await p.evaluate((c,l)=>follow(60,c,l),cells,look));if(await over())break;assert.ok(seen.length<2400,'the year ends')}seen.push(...await p.evaluate((c,l)=>follow(90,c,l),cells,look));return seen};
+  // How often the years left get fewer while the strip stands there.
+  const drops=(seen,c)=>{const n=seen.filter(f=>f[c][0]>0).map(f=>f[c][4]);return n.filter((x,k)=>k&&x<n[k-1]).length};
+  await off();const calm=await picture(),frames=()=>p.evaluate(c=>count(c),FRAME);assert.equal(await frames(),0,'no strip on a forest at rest');
+  await p.mouse.move(...await at(28));await run(20);assert.ok(await p.evaluate(c=>tell(28,[c])[0],FRAME)>0,'the pointed tree shows its years');assert.ok(await p.evaluate(c=>tell(27,[c])[0],FRAME)>0,'and so does the tree that Fig will strangle');await off();assert.equal(await picture(),calm);
+  // First year: the Fig in cell 28 strangles the tree in cell 27, and the Linden in cell 14 pays for two births.
+  const first=year(START.board,START.soil,1).steps.flatMap(s=>s.paid);assert.deepEqual([first.filter(q=>q.why==='strangle').map(q=>[q.i,q.by,q.years]),first.filter(q=>q.i===14).length],[[[27,28,2]],2]);
+  const one=await play([27,14,2]);assert.ok(one.filter(f=>f[0][1]>20).length>=15,'vines hold cell 27');assert.ok(one.filter(f=>f[0][0]>0).length>=30,'with its strip');assert.equal(drops(one,1),2,'cell 14 loses twice');assert.equal(one.at(-1).flat().reduce((a,b)=>a+b),0,'nothing stays behind');
+  await off();const told=await picture();
+  // Skipped in the middle of the losses it ends the same, and Undo brings the first picture back.
+  const at27=one.findIndex(f=>f[0][1]>20);await p.click('#undo');await off();assert.equal(await picture(),calm,'undone');await p.click('#year');await run(at27+4);await p.mouse.click(...await at(9));await off();assert.equal(await picture(),told,'skipped');
+  await p.click('#undo');await p.click('#year');await run(at27+4);await p.click('#undo');await off();assert.equal(await picture(),calm,'undone in the middle');
+  // Walnut in cell 15 wakes the Fig in cell 21: purple on the way, and the year falls off in purple.
+  await p.click('#deck button:nth-child(2)');await p.click('#trees button:nth-child('+(KINDS.findIndex(k=>k.name.endsWith('Walnut'))+1)+')');await p.mouse.click(...await at(15));await off();
+  const two=await play([21]);assert.ok(two.filter(f=>f[0][2]>0).length>=12,'the price of being woken is purple');await p.click('#undo');await p.click('#undo');await p.click('#deck button');await off();assert.equal(await picture(),calm);
   // The third year: a kill, deaths of age and births. Which cells change comes from the simulator. The years before are skipped.
   let {board:start,soil}=START;for(let n=1;n<3;n++){await p.click('#year');({board:start,soil}=year(start,soil,n).steps.at(-1))}
   const before=[1,2].reduce((s,n)=>{const r=year(s.board,s.soil,n);return {...r.steps.at(-1),n:s.n+paid(r)}},{...START,n:0}).n,third=year(start,soil,3),{steps}=third,end=steps.at(-1).board,deaths=steps.flatMap(s=>s.deaths),births=steps.flatMap(s=>s.births);

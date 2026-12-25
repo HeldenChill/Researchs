@@ -8,11 +8,11 @@ import {view,useView} from './view.js';
 import {view3d} from './board3d.js';
 import * as hand from './hand.js';
 import {portrait,mini,parts,goldSeed,noSeed,demo,demoSize,idle,STILL,fly} from './cards.js';
-import {N,W,H,CLIFF,LAND,left as flatLeft,top as flatTop,span,tile,wall,sides,edge} from './land.js';
+import {N,W,H,CLIFF,LAND,shade as shadeOf,left as flatLeft,top as flatTop,span,tile,wall,sides,edge} from './land.js';
 import {icon,marks,badges} from './icons.js';
 import {face,pile as backs,glint,ways,pin,asleep} from './faces.js';
 import {looks} from './score-looks.js';
-import {stand,spring,rise,leaves,DUCK,dies,sink,network,birth,dust} from './life.js';
+import {stand,spring,rise,leaves,DUCK,dies,sink,network,birth,dust,squeezed,vines,strip,drops,LOSS} from './life.js';
 import {number,widthOf,burst,ribbon,strike,slam,plate,arc,between,clamp,easeInQuad,easeOutCubic,easeOutBack} from './pixel-fx.js';
 import {scoreAudio,keySound} from './score-audio.js';
 
@@ -31,7 +31,7 @@ let chosen=0,pointed=-1,locked=-1,busy=null,queued=false,score=0,best=0;
 const past=[],born=Array(36).fill(-1e9),none=()=>Array(36).fill(null),calm=matchMedia('(prefers-reduced-motion: reduce)');
 const stage=$('stage'),pen=stage.getContext('2d');
 let scale=2,ox=0,oy=0,land=null,rims=null,keys=[],tops=[];
-const level=i=>Math.min(2,soil[i]);
+const level=i=>shadeOf(soil[i]);
 // Where a cell stands. The 3D page turns the board, so it gives its own places.
 const left=i=>view?view.left(i):flatLeft(i),top=i=>view?view.top(i):flatTop(i);
 function fit(){
@@ -68,9 +68,10 @@ const hit=(i,at,force=1,color='#ffffff')=>{struck[i]={at,force,color}};
 // ---------- life: what a cell is going through ----------
 //   grew  {at,was}          its trees change size     dying {at,how,was,by}  its trees fall, the stump is already on the board
 //   gone  {at,was}          a stump leaves            lean  {at,to}          a parent bends to its partner
-const GROW=400,DIE={age:700,kill:800,toll:600},STUMP={age:.8,kill:.72,toll:.86},CREEP={kill:'#c2562f',toll:'#a04aa8'},SINK=440,LEAN=560,BIRTH=900,DROP=150;
-let grew=none(),dying=none(),gone=none(),lean=none();const nets=new Map();
-const calmDown=()=>{for(const e of document.querySelectorAll('.flying'))e.remove();grew=none();dying=none();gone=none();lean=none();nets.clear();born.fill(-1e9)};
+//   losing [{at,by,why,years}]  years a tree loses, one after another
+const GROW=400,DIE={age:700,kill:800,toll:600},STUMP={age:.8,kill:.72,toll:.86},CREEP={kill:'#c2562f',toll:'#a04aa8',strangle:'#c2562f'},SINK=440,LEAN=560,BIRTH=900,DROP=150,LOSE=720;
+let grew=none(),dying=none(),gone=none(),lean=none(),losing=none();const nets=new Map();
+const calmDown=()=>{for(const e of document.querySelectorAll('.flying'))e.remove();grew=none();dying=none();gone=none();lean=none();losing=none();nets.clear();born.fill(-1e9)};
 const during=(x,len,now)=>x?(now-x.at)/len:1;
 // Roots spread one tree after the other and pull back from the tips. One net for each tree they start from.
 const SPREAD=80,PULL=45,reached=(n,now)=>Math.min(n.max,(now-n.at)/SPREAD),grown=(n,now)=>n.off===null?reached(n,now):reached(n,n.off)-(now-n.off)/PULL;
@@ -82,9 +83,11 @@ function drawRoots(g,now,see){
     if(web?.i!==i&&n.off===null)n.off=now;const k=grown(n,now);if(n.off!==null&&(k<=0||calm.matches)){nets.delete(i);continue}
     network(g,n.edges,n.depth,k,middle,n.color,n.straight);if(n.off!==null||k<n.max)request();
   }
-  // What kills a tree creeps to it over the ground.
-  for(const [i,d] of dying.entries()){const u=during(d,DIE[d?.how],now);if(u<0||u>=1||!CREEP[d.how])continue;for(const k of d.by)network(g,[[k,i]],new Map([[i,1]]),Math.min(u/.26,(1-u)/.2),middle,CREEP[d.how])}
+  // What kills a tree or takes years from it creeps to it over the ground.
+  for(const [i,d] of dying.entries()){const u=during(d,DIE[d?.how],now);if(u<0||u>=1||!CREEP[d.how])continue;creep(g,d.by,i,u,d.how)}
+  for(const [i,list] of losing.entries())for(const l of list??[]){const u=during(l,LOSE,now);if(u>=0&&u<1&&l.by!==i)creep(g,[l.by],i,u,l.why)}
 }
+const creep=(g,by,i,u,why)=>{for(const k of by)network(g,[[k,i]],new Map([[i,1]]),Math.min(u/.26,(1-u)/.2),middle,CREEP[why])};
 const shake=(at,force)=>{quake={at,force}};
 // fx: short pictures over the board. draw gets its own progress, 0 to 1. under = below the running sum, so digits stay readable.
 const effect=(at,len,draw,under=false)=>fx.push({at,len,draw,under});
@@ -169,6 +172,8 @@ function paint(){
     // Growing: the old trees duck, the new ones shoot up. A tree that gets old only loses its leaves.
     const w=grew[i],gu=during(w,GROW,now),fades=!c.dead&&stageOf(c)===3,was=gu<1?clusterOf(w.was):null,cluster=was&&gu<(fades?.5:DUCK)?was:clusterOf(c),fresh=c.at?now-c.at-DROP:1e9,ghost=!board[i];
     if(gu<1||fresh<400)moving=true;if(fresh<0)return;
+    // Vines around the trees of this cell, while a Fig takes years.
+    const tight=losing[i]?.find(l=>l.why==='strangle'&&now>=l.at&&now<l.at+LOSE),grip=tight?squeezed((now-tight.at)/LOSE):null;
     // On a turned board the trees of a cell stand in another order.
     for(const t of view?[...cluster].sort((a,b)=>off(a.x,a.y)[1]-off(b.x,b.y)[1]):cluster){
       const since=now-born[i]-t.k*70;if(since<0){moving=true;continue}
@@ -178,8 +183,9 @@ function paint(){
       const up=jump(since,240,5)+Math.round(Math.max(0,-press(i,now))*(.5+t.k%3*.25)),sway=gu>=0&&gu<1&&fades?Math.round(Math.sin(gu*30)):0;
       shade(t,c.dead?5:Math.max(4,[4,6,9,8][stageOf(c)]));
       const alpha=ghost?.8:front.includes(i)?.3:1;
-      if(solid)view.tree(i,t.what,{x:t.x*q,y:t.y*q,bx,by,up:up-dy,sway,sx:s*sx,sy:s*sy,alpha});
-      else{const [tx,ty]=off(t.x*q,t.y*q);g.globalAlpha=alpha;stand(g,ink(t.img),x+tx+sway,y+ty-up,s*sx,s*sy);g.globalAlpha=1}
+      const [tx,ty]=off(t.x*q,t.y*q),bend2=sway+(grip?.shake??0),wide=s*sx*(grip?.sx??1),tall=s*sy*(grip?.sy??1),wind=()=>vines(g,t.img,x+tx+sway,y+ty-up,grip);
+      if(solid){view.tree(i,t.what,{x:t.x*q,y:t.y*q,bx,by,up:up-dy,sway:bend2,sx:wide,sy:tall,alpha});if(grip)after.push(wind)}
+      else{g.globalAlpha=alpha;stand(g,ink(t.img),x+tx+bend2,y+ty-up,wide,tall);g.globalAlpha=1;if(grip)wind()}
     }
   };
   order.forEach(trees);
@@ -192,6 +198,10 @@ function paint(){
   }
   // On each cell the signs of what happens there.
   if(see?.c)for(const [j,names] of see.acts){const list=doesOf(see.c.genome).filter(x=>names.includes(x.name));list.forEach((x,k)=>icon(g,x.sign,ox+left(j)+W/2+k*12-(list.length-1)*6,oy+top(j)+H/2+5))}
+  // Years of life: of the pointed tree and those its rule changes. In a turn: of every tree that is losing some.
+  const years=(i,c,losses)=>strip(g,c,ox+left(i)+W/2,oy+top(i)+H-5+shift(i,now),losses);
+  if(see?.c)for(const i of new Set([see.i,...see.hit])){const c=board[i]??see.ghost;if(!c.dead)years(i,c)}
+  for(const [i,list] of losing.entries())if(list&&board[i]&&!board[i].dead&&now>=list[0].at&&now<list.at(-1).at+LOSE+260)years(i,board[i],list.map(l=>({...l,u:(now-l.at)/LOSE})));
   for(let k=fx.length-1;k>=0;k--)if(now-fx[k].at>=fx[k].len)fx.splice(k,1);
   const pictures=under=>{for(const f of fx)if(f.under===under&&now>=f.at)f.draw(g,(now-f.at)/f.len)};
   pictures(true);if(busy?.piles)drawPiles(g,now);if(busy)drawSum(g,now);pictures(false);
@@ -204,7 +214,7 @@ function request(){if(!queued){queued=true;requestAnimationFrame(paint)}}
 // ---------- play ----------
 const title=c=>kinds[c.s].name+(c.gift===null?'':' × '+kinds[c.gift].name),upper=t=>t[0].toUpperCase()+t.slice(1);
 const waits=c=>ruleOf(c).when.every?c.wait:0;
-const dirt=i=>['Dry','Good','Rich'][level(i)]+' dirt'+(soil[i]?', +'+short(soil[i]/4)+'×':'');
+const dirt=i=>(['Dry','Good'][level(i)]??'Rich')+' dirt'+(soil[i]?', +'+short(soil[i]/4)+'×':'');
 function card(){
   // The card under the pointer, the pointed cell, or the card that is about to be planted.
   const over=cards&&hover!==null&&hover!==picked?hand.find(deck,hover):null,see=busy||over?null:plan(),box=$('card'),c=see&&board[see.i],t=over||(see?see.c:!busy&&cards?current():null);
@@ -304,9 +314,16 @@ function cuesOf(steps,first,start){
   const list=[],silent=!listed();let t=start,rank=0,id=0,before=first;
   const add=(at,type,more={})=>list.push({at,type,...more});
   // A child: its parents lean together, the seed pops up and flies home. The next pair starts before the first is done.
-  const breed=list=>{for(const b of list){add(t,'breed',{b});add(t+BIRTH*.42,'seed',{b,rank:rank++%12});add(t+BIRTH,'home',{b,rank:rank%12});t+=360}if(list.length)t+=BIRTH-360};
+  // What a birth costs its parents is told with it. The simulator lists the prices in the order of the births.
+  const breed=(list,prices)=>{for(const b of list){add(t,'breed',{b});add(t+BIRTH*.2,'lose',{why:'birth',items:prices.splice(0,b.back?1:2)});add(t+BIRTH*.42,'seed',{b,rank:rank++%12});add(t+BIRTH,'home',{b,rank:rank%12});t+=360}if(list.length)t+=BIRTH-360};
   steps.forEach((step,n)=>{
-    const own=step.births.filter(b=>b.forced),side=step.births.filter(b=>!b.forced);let fell=false;
+    const own=step.births.filter(b=>b.forced),side=step.births.filter(b=>!b.forced);let fell=false;const prices=step.paid.filter(p=>p.why==='birth');
+    // Years taken by a tree: all that one tree takes together. What kills is told with the death.
+    const takes=why=>{
+      const deadly=p=>step.deaths.some(d=>d.i===p.i&&d.how===(why==='toll'?'toll':'kill')&&d.by[0]===p.by),list=step.paid.filter(p=>p.why===why&&!deadly(p)),by=[...new Set(list.map(p=>p.by))];
+      by.forEach((k,n)=>add(t+n*90,'lose',{why,by:k,items:list.filter(p=>p.by===k)}));if(by.length)t+=LOSE+(by.length-1)*90;
+    };
+    let taken=false;const take=()=>{if(!taken){taken=true;takes('strangle');takes('toll')}};
     const beats=story(step,before).filter(b=>!silent||!['pay','times','close'].includes(b.type)),source=beats.find(b=>b.type==='wake'&&!b.wave)?.cells[0]??0;
     for(const b of beats){
       if(b.type==='wake'){ // a ripple through the keys, away from the first tree
@@ -331,11 +348,11 @@ function cuesOf(steps,first,start){
         if(list.at(-1)?.type==='land')t+=POP+FLY+200;
         add(t,'payout',{n:b.add});add(t+PAY*.2,'boom',{n:b.add});add(t+PAY*.82,'cash',{n:b.add});t+=PAY+60;id++;
       }else{
-        if(!fell){fell=true;breed(own)}
+        take();if(!fell){fell=true;breed(own,prices)}
         add(t,'fall',{b});add(t+DIE[b.how]*STUMP[b.how],'thud',{b});t+={age:560,kill:600,toll:380}[b.how];
       }
     }
-    if(fell)t+=260;else breed(own);breed(side);
+    take();if(fell)t+=260;else breed(own,prices);breed(side,prices);
     t+=steps[n+1]?200:0;add(t,'board',{board:step.board,soil:step.soil});before=step.board;
   });
   return list.sort((a,b)=>a.at-b.at);
@@ -402,13 +419,18 @@ function begin(c,now,quiet){
     if(!quiet)$('total').animate([{transform:'scale(1)'},{transform:'scale(1.6)',offset:.3},{transform:'scale(1)'}],{duration:320,easing:'ease-out'});
   }else if(c.type==='fall'){
     const who=b.cells.length===1?nameAt(b.cells[0]):many(b.cells.length,'tree'),by=b.how==='age'?'':nameAt(b.by[0]),one=(by===who?'another ':'')+who;
-    const text=b.how==='kill'?by+' strangled '+one:b.how==='toll'?by+' woke '+one+' for its last year':who+' died of old age';
+    const text=b.how==='kill'?by+' strangled '+one+' to death':b.how==='toll'?by+' woke '+one+' for its last year':who+' died of old age';
     line('',{kill:'strangle',toll:'hurry',age:'death'}[b.how],text,b.add?'+'+big(b.add):'','death');for(const k of b.by)knock(k,now,b.how==='kill'?1.2:.7,CREEP[b.how]);
     const was=board;board=[...board];
     for(const [k,i] of b.cells.entries()){
       board[i]={dead:true,...tree(was[i]),lived:was[i].age,stood:0};
       if(!quiet&&was[i]&&!was[i].dead)dying[i]={at:now+(b.how==='age'?k*70:0),how:b.how,was:was[i],by:b.by};
     }
+  }else if(c.type==='lose'){
+    const [{i,years}]=c.items,n=c.items.length;if(c.why!=='birth')line('',c.why==='toll'?'hurry':'strangle',nameAt(c.by)+(c.why==='toll'?' woke ':' strangled ')+(n>1?many(n,'tree'):nameAt(i)),'−'+many(+short(years),'year')+(n>1?' each':''),'death');
+    if(quiet)return;
+    for(const p of c.items){(losing[p.i]??=[]).push({at:now,by:p.by,why:c.why,years:p.years});if(c.why!=='birth')knock(p.i,now+LOSE*.3,.6,LOSS[c.why])}
+    if(c.why!=='birth')play(c.why==='toll'?'activate':'attach',1,.6);
   }else if(c.type==='thud'){
     play('death',0,1);jolt(b.how==='kill'?6:3);for(const i of b.cells)knock(i,now,b.how==='kill'?1.3:.8,b.how==='age'?'#c9ab80':CREEP[b.how]);
   }else if(c.type==='breed'){
@@ -420,6 +442,7 @@ function begin(c,now,quiet){
   }else if(c.type==='home'){
     const id=kids.get(b);coming.delete(id);if(!quiet){bar();play('return',c.rank,.6);slot(id)?.animate([{transform:'translateY(-26px) scale(1.15,.8)'},{transform:'translateY(5px) scale(.94,1.06)',offset:.55},{transform:'none'}],{duration:280/rate,easing:'ease-in'})}
   }else if(c.type==='board'){ // the simulator's own board becomes the shown one
+    losing=none();if(!quiet)c.soil.forEach((x,i)=>{if(x>soil[i])effect(now,520,(g,u)=>drops(g,middle(i),u,Math.min(6,2+shadeOf(x))))});
     let any=false;c.board.forEach((x,i)=>{
       const o=board[i];if(x&&(!o||!!o.dead!==!!x.dead))born[i]=quiet?-1e9:now;if(quiet||!o)return;
       // A ripple from the back corner: trees grow, stumps sink.

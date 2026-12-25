@@ -6,7 +6,7 @@ import {placeStep,endSeason} from '../forestbloom-sim/src/economy.js';
 import {makeRng} from '../forestbloom-sim/src/rng.js';
 import {breed} from '../forestbloom-sim/src/breed.js';
 import {mergeTrees,abilitiesOf,abilityOf} from '../forestbloom-sim/src/merge.js';
-import {N,CFG,KINDS,START,pure,cardOf,childrenOf,lifeLeft,plant,year,reachOf,pairs} from './src/forest.js';
+import {N,CFG,KINDS,START,pure,cardOf,childrenOf,lifeLeft,marksOf,plant,year,reachOf,pairs} from './src/forest.js';
 
 const J=JSON.stringify,near=(a,b,note='')=>assert.ok(Math.abs(a-b)<1e-9,note+' '+a+' is not '+b);
 const kind=name=>KINDS.findIndex(k=>k.name.endsWith(name)),empty=()=>Array(36).fill(null),dry=()=>Array(36).fill(0);
@@ -16,6 +16,9 @@ const doing=c=>abilitiesOf(c.genome.rules[0]).map(d=>abilityOf(d)).join();
 const bornOf=r=>r.steps.flatMap(s=>s.births),byOf=r=>bornOf(r).map(b=>b.by);
 
 assert.equal(KINDS.length,14);assert.equal(N,6);
+// Marks of the life strip: whole years left and the part of one more.
+const cell=(life,worn,age)=>({genome:{lifespan:life},worn,age});
+assert.deepEqual([marksOf(cell(8,.8,3)),marksOf(cell(8,0,0)),marksOf(cell(4,1,3)),marksOf(cell(10,1.7000000000000002,3))],[{full:4,part:.2},{full:8,part:0},{full:0,part:0},{full:5,part:.3}]);
 { // Fig takes two years of the oldest host and scores its age.
   const r=year(...at({14:T('Fig'),15:T('Oak',{age:3})}),1),[s]=r.steps;near(r.gained,30);
   assert.deepEqual(s.paid,[{i:15,by:14,years:2,why:'strangle'}]);assert.deepEqual(s.deaths,[]);assert.equal(s.board[15].age,4);assert.equal(s.board[15].worn,2);

@@ -3,6 +3,7 @@
 import {SW,SH,FX,FY,OUT,ROOT,kinds,tinted,topOf,random} from './pixel-trees.js';
 import {easeInQuad,easeOutCubic,easeInOutCubic,easeOutBack,arc,between,clamp} from './pixel-fx.js';
 import {sprite as letters} from './score-looks.js';
+import {marksOf} from './forest.js';
 
 const dot=(g,c,x,y,w,h=w)=>{g.fillStyle=c;g.fillRect(Math.round(x-w/2),Math.round(y-h/2),w,h)};
 const speck=(g,c,x,y,w)=>{dot(g,OUT,x,y,w+2);dot(g,c,x,y,w)};
@@ -31,14 +32,19 @@ export function crumble(g,img,x,y,u,seed,body=true){
     if(!down||v<1.6)dot(g,['#b9ad97','#7d6f5c','#5a4e42'][j%3],x+side*(wide+9*Math.min(1,v)),y-(FY-first)*(1-k)+fall,down?2:3,2);
   }
 }
+// Two vines wind around a tree. The half that runs behind it is not drawn.
+export function vines(g,img,x,y,{climb,sx,sy,shake}){
+  const high=FY-topOf(img);
+  for(const s of [0,Math.PI])for(let r=0;r<high*sy*climb;r+=.5){const a=r*.34+s,wide=(1.5+high*.27*Math.sin(Math.min(1,r/high/sy+.08)*Math.PI))*sx;if(Math.cos(a)<-.15)continue;const px=x+shake+Math.sin(a)*wide,py=y-r;dot(g,'#5a1f14',px,py+1,2);dot(g,'#e0703c',px,py,2,1)}
+}
+// Years are taken: vines climb, press, and let go again.
+export const squeezed=u=>{const q=Math.sin(Math.PI*between(u,.3,.85));return {climb:Math.min(between(u,.05,.4),1-between(u,.72,1)),sx:1-.32*q,sy:1+.1*q,shake:q>0?Math.round(Math.sin(u*120)*q*1.2):0}};
+export function squeeze(g,img,x,y,u){const p=squeezed(u);stand(g,img,x+p.shake,y,p.sx,p.sy);vines(g,img,x,y,p)}
 // Killed by a tree: vines climb it, squeeze it, it breaks in two.
 export function strangle(g,img,x,y,u,seed,body=true){
   const first=topOf(img),high=FY-first,side=seed%2?1:-1,climb=between(u,.22,.6),q=easeInOutCubic(between(u,.38,.7)),off=between(u,.7,1);
   if(off<=0){
-    const shake=u>.38?Math.round(Math.sin(u*150)*1.4):0,sx=1-.42*q,sy=1+.14*q;if(body)stand(g,img,x+shake,y,sx,sy);
-    // Two vines wind around it. The half that runs behind the tree is not drawn.
-    for(const s of [0,Math.PI])for(let r=0;r<high*sy*climb;r+=.5){const a=r*.34+s,wide=(1.5+high*.27*Math.sin(Math.min(1,r/high/sy+.08)*Math.PI))*sx;if(Math.cos(a)<-.15)continue;const px=x+shake+Math.sin(a)*wide,py=y-r;dot(g,'#5a1f14',px,py+1,2);dot(g,'#e0703c',px,py,2,1)}
-    return;
+    const shake=u>.38?Math.round(Math.sin(u*150)*1.4):0,sx=1-.42*q,sy=1+.14*q;if(body)stand(g,img,x+shake,y,sx,sy);vines(g,img,x,y,{climb,sx,sy,shake});return;
   }
   const half=Math.round(first+high*.5),fly=easeOutCubic(off);
   if(body&&off<.75){
@@ -61,6 +67,21 @@ export function sink(g,img,x,y,u,body=true){
   if(body&&d<12)g.drawImage(img,0,0,SW,FY+1-d,Math.round(x-FX)+(u<.5?Math.round(Math.sin(u*55)):0),Math.round(y-FY)+d,SW,FY+1-d);
   for(let j=0;j<6;j++){const v=clamp((u-.4)*1.8);if(v>0&&v<1)dot(g,['#b9a184','#7d6a54'][j%2],x+(j-2.5)*(2+3*v),y-1-7*Math.sin(v*Math.PI)*(j%3+1)/3,2)}
 }
+
+// ---------- years of life ----------
+// One mark for each year left, a shorter one for a part of a year. losses {years, why, u}: marks that come off the end and fall, u from 0 to 1. At first the strip stands there whole.
+// The cause gives the color: vines, being woken, a birth.
+export const LOSS={strangle:'#e0703c',toll:'#d98ae0',birth:'#ff8fa8'};
+export function strip(g,cell,x,y,losses=[]){
+  const now=marksOf(cell),all=Math.min(12,now.full+now.part),w=Math.max(1,Math.ceil(all-1e-9))*3-1,x0=Math.round(x-w/2),y0=Math.round(y);
+  g.fillStyle='#4f6a66';g.fillRect(x0-3,y0-3,w+6,11);g.fillStyle=OUT;g.fillRect(x0-2,y0-2,w+4,9);
+  // A mark stands on the lower edge, as tall as its part of the year.
+  const marks=(from,to,color,dy)=>{for(let k=Math.floor(from+1e-9);k<to-1e-9;k++){const low=Math.round(5*Math.max(0,from-k)),high=Math.max(low+1,Math.round(5*Math.min(1,to-k)));g.fillStyle=color;g.fillRect(x0+3*k,y0+5-high+dy,2,high-low)}};
+  let end=all;for(const {years,why,u} of losses){const from=Math.max(0,end-years);if(u<.15)continue;if(u<1){const dy=Math.round(16*easeInQuad(between(u,.35,1)));if(dy)marks(from,end,OUT,dy+1);marks(from,end,LOSS[why],dy)}end=from}
+  marks(0,end,'#efe6d0',0);
+}
+// Soil gets richer: blue drops sink into the ground.
+export function drops(g,[x,y],u,n){for(let j=0;j<n;j++){const v=clamp(u*1.6-j*.12),a=(j*2-n+1)*5,by=(j%2)*4;if(v<=0||v>=1)continue;if(v<.6)speck(g,'#7fd2ff',x+a,y+by-18*(1-easeInQuad(v/.6)),2);else{const r=Math.round((v-.6)*14);dot(g,'#7fd2ff',x+a-r,y+by,2,1);dot(g,'#7fd2ff',x+a+r,y+by,2,1)}}}
 
 // A thrown card lands: a ring of dust runs over the ground.
 export function dust(g,[x,y],u){for(let j=0;j<14;j++){const a=j*Math.PI/7,r=8+22*easeOutCubic(u);if(u<.6+j%3*.15)dot(g,['#b9a184','#8d7a62','#d8c7a6'][j%3],x+Math.cos(a)*r,y+4+Math.sin(a)*r*.5-5*Math.sin(u*Math.PI),u<.5?3:2)}}

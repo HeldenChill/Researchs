@@ -23,7 +23,7 @@ const open=async (view,motion='reduce')=>{
 };
 // Worked out by hand: both Lindens breed, Cypress in cell 14 counts 67.5 for each of them, Aspen in cell 31 collects everything.
 const TOLD=['1 Cypress +68','Linden 1× +0.25 good dirt +0.5 Birch +0.5 Birch ','68 × 2.25 = 154','1 Cypress +68','Linden 1× +0.25 good dirt ','68 × 1.25 = 85',
-  '2 Maples +233','3 Yews +202','2 Lindens +239','1 Sequoia +105','2 Figs +102','2 Hawthorns +55','Aspen 1× +0.5 rich dirt +0.5 Birch +0.5 Birch ','936 × 2.5 = 2,341','Cypress × Linden: a seed for the store ','Linden × Cypress: a seed for the store '];
+  '2 Maples +233','3 Yews +202','2 Lindens +239','1 Sequoia +105','2 Figs +102','2 Hawthorns +55','Aspen 1× +0.5 rich dirt +0.5 Birch +0.5 Birch ','936 × 2.5 = 2,341','Fig strangled Cypress −2 years','Fig strangled Maple −2 years','Cypress × Linden: a seed for the store ','Linden × Cypress: a seed for the store '];
 const mouse=async()=>{
   const {p,errors,text,settle,at,snap,list,picture}=await open({width:1280,height:760}),first=await picture();await snap('breach-open');
   const go=async i=>{await p.mouse.move(...await at(i));await settle()};
@@ -42,7 +42,7 @@ const mouse=async()=>{
   for(let n=2;n<14;n++){
     const r=year(board,ground,n),points=r.steps.reduce((a,s)=>a+Math.round(s.gained),0),lost=r.steps.flatMap(s=>s.deaths),last=r.steps.at(-1),gone=alive(board)-alive(last.board),many=k=>k+(k===1?' tree':' trees');await p.click('#year');
     assert.equal(await text('say'),'One year later. '+(points?'+'+points.toLocaleString('en-US')+'. ':'No points. ')+(gone?many(gone)+' died.':'No tree died.'),'year '+n);
-    const named=lost.filter(d=>d.how!=='age').length;killed+=named;assert.equal((await list()).filter(l=>/strangled|last year|old age/.test(l)).length,named+r.steps.filter(s=>s.deaths.some(d=>d.how==='age')).length);({board,soil:ground}=last);
+    const named=lost.filter(d=>d.how!=='age').length;killed+=named;assert.equal((await list()).filter(l=>/ to death|last year|old age/.test(l)).length,named+r.steps.filter(s=>s.deaths.some(d=>d.how==='age')).length);({board,soil:ground}=last);
   }
   assert.ok(killed>1);for(let n=0;n<13;n++)await p.click('#undo');
   await p.mouse.move(3,400);await settle();assert.equal(await picture(),first,'13 years and back');

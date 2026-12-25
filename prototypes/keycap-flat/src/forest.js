@@ -33,6 +33,8 @@ export function childrenOf(a,b){
   return JSON.stringify(list[0])===JSON.stringify(list[1])?[list[0]]:list;
 }
 export const lifeLeft=c=>c.genome.lifespan-(c.worn??0)-c.age;
+// Whole years left, and the part of one more.
+export const marksOf=c=>{const left=Math.max(0,Math.round(lifeLeft(c)*10)/10),full=Math.floor(left);return {full,part:Math.round((left-full)*10)/10}};
 
 const place=t=>t.y*N+t.x,cellOf=(state,i)=>state.cells.get(i%N+','+Math.floor(i/N)),at=p=>{const [x,y]=p.split(',').map(Number);return y*N+x};
 const timer=c=>{const {every}=ruleOf(c).when;return every?c.wait??every-c.age%every:0};

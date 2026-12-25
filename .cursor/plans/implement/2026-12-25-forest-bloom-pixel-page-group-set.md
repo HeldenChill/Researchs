@@ -185,10 +185,10 @@ After this task the owner could play, with fewer pictures.
 
 **Interfaces:** `marksOf(cell) -> {full, part}` in `forest.js`: `full` whole years left, `part` 0 to 1. `strip(g, cell, x, y, lost?)` in `life.js`, at most 12 marks, 36 px wide. `squeeze(g, img, x, y, u, seed)` in `life.js`: vines climb, press, let go. `shade(soil) -> 0..6` in `land.js`: 0, 1, 2, 4, 8, 16, 32 and up; `LAND` has 7 entries. New cue `lose {i, by, years, why}`, told after the points of its wave.
 
-- [ ] **Step 1: Failing tests.** `marksOf`: life 8, worn .8, age 3 gives 4 and .2. `shade`: 0, .5, 1, 2, 3, 4, 31, 32, 500 gives 0, 0, 1, 2, 2, 3, 5, 6, 6.
-- [ ] **Step 2:** `life-check`, browser with motion: Fig beside Oak: during the turn cell 15 shows vines and a strip, afterwards neither. Walnut beside Sequoia: purple on the way and one mark less. A tree that pays twice in one turn shows two losses. Skip and undo in the middle: the picture equals the same state reached without motion.
-- [ ] **Step 3:** Write: strip on the pointed cell, on cells its rule hits, and on payers during a turn. Blue drops into the ground of every cell whose soil rose. Flowers from shade 3 up, more with each shade. `press`, `edge`, 3D tile textures take the new shades.
-- [ ] **Step 4:** Build, `life-check`, `view-check`, snapshots of all three views. Look at them. Commit.
+- [x] **Step 1: Failing tests.** `marksOf`: life 8, worn .8, age 3 gives 4 and .2. `shade`: 0, .5, 1, 2, 3, 4, 31, 32, 500 gives 0, 0, 1, 2, 2, 3, 5, 6, 6.
+- [x] **Step 2:** `life-check`, browser with motion: Fig beside Oak: during the turn cell 15 shows vines and a strip, afterwards neither. Walnut beside Sequoia: purple on the way and one mark less. A tree that pays twice in one turn shows two losses. Skip and undo in the middle: the picture equals the same state reached without motion.
+- [x] **Step 3:** Write: strip on the pointed cell, on cells its rule hits, and on payers during a turn. Blue drops into the ground of every cell whose soil rose. Flowers from shade 3 up, more with each shade. `press`, `edge`, 3D tile textures take the new shades.
+- [x] **Step 4:** Build, `life-check`, `view-check`, snapshots of all three views. Look at them. Commit.
 
 ### Task 6: Two abilities
 

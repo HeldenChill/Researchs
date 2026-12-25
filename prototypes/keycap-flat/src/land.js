@@ -2,8 +2,11 @@
 import {canvas,random,mix} from './pixel-trees.js';
 
 export const N=6,W=64,H=32,CLIFF=26; // cells in a row, tile, side of the slab
-export const LAND=[ // dry, good, rich: base, darker, lighter, line
-  ['#7c6d58','#665845','#94846b','#4a3f33'],['#56664e','#46553f','#6a7b5e','#333f30'],['#35523f','#294333','#4a6b4e','#1e3127']];
+export const LAND=[ // base, darker, lighter, line: dry, good, rich, then richer and bluer, blue is the color of soil in the scores
+  ['#7c6d58','#665845','#94846b','#4a3f33'],['#56664e','#46553f','#6a7b5e','#333f30'],['#35523f','#294333','#4a6b4e','#1e3127'],['#2d4f43','#223f36','#436b5a','#193029'],
+  ['#284b49','#1d3a3a','#3f6a66','#152d2d'],['#244650','#193640','#3c6572','#122931'],['#223f58','#172f45','#3b5f7e','#102433']];
+// Shade of a cell: soil 0, 1, 2, 4, 8, 16, 32 and more.
+export const shade=soil=>soil<1?0:Math.min(6,Math.floor(Math.log2(soil))+1);
 export const left=i=>(i%N-Math.floor(i/N))*W/2,top=i=>(i%N+Math.floor(i/N))*H/2; // corner of the tile's box, from the back tile
 export const span=r=>r<16?[30-2*r,34+2*r]:[2*(r-15),W-2*(r-15)]; // 31 rows that fit together without a gap
 export function tile(g,i,lv,x0,y0){
@@ -21,7 +24,8 @@ export function tile(g,i,lv,x0,y0){
   }else if(lv===1){for(let n=0;n<9;n++){const [x,y]=spot();px(n%3?dark:light,x,y,n%2?2:3)}}
   else{ // thick grass
     for(let n=0;n<12;n++){const [x,y]=spot();px(light,x,y-1,1,2);px(light,x+2,y-1,1,2);px(dark,x,y+1,3)}
-    for(let n=0;n<2;n++){const [x,y]=spot();px('#c8c06a',x,y)}
+    if(lv<3)for(let n=0;n<2;n++){const [x,y]=spot();px('#c8c06a',x,y)}
+    for(let n=0;n<4*(lv-2);n++){const [x,y]=spot();px('#7fd2ff',x-1,y,3);px('#7fd2ff',x,y-1,1,3);px('#e4f4ff',x,y)} // small blue flowers
   }
 }
 // The slab's two front sides: a grass edge, then layers of earth and stone.

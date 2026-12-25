@@ -20,7 +20,7 @@ const SEED=['...ab..','..aab..','.aaaab.','aAaaabb','aAaaabb','aaaaabb','.aaabb.
 export const goldSeed=letters(SEED,{a:'#ffd23e',A:'#fffbd0',b:'#b87412'}),noSeed=letters(SEED,{a:'#3a2226',A:'#3a2226',b:'#ff5a4a'});
 
 // ---------- the small board ----------
-const tiles=new Map(),ground=(j,lv)=>{const key=j*3+lv;if(!tiles.has(key)){const c=canvas(W,H);tile(c.getContext('2d'),j,lv,0,0);tiles.set(key,c)}return tiles.get(key)};
+const tiles=new Map(),ground=(j,lv)=>{const key=j*7+lv;if(!tiles.has(key)){const c=canvas(W,H);tile(c.getContext('2d'),j,lv,0,0);tiles.set(key,c)}return tiles.get(key)};
 export const LOOP=3400,STILL=2000; // STILL = the moment that is shown when nothing may move
 const scenes=new WeakMap(),sceneOf=c=>{if(!scenes.has(c))scenes.set(c,scene(c));return scenes.get(c)};
 const wide=sc=>Math.max(1,...sc.covered.map(j=>Math.max(Math.abs(j%N-2),Math.abs(Math.floor(j/N)-2)))); // how many cells it shows on each side
