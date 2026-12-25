@@ -1,5 +1,5 @@
 // Two simple bots play whole runs with the page's own rules, to set the targets of run.js. Run it through capped.ps1.
-//   node run-bot.mjs play 1 60     games without targets, seeds 1 to 60, for all four bots, or only for some: play 1 60 first,learning. Finished games are kept in run-bot.jsonl
+//   node run-bot.mjs play 1 60     games without targets, seeds 1 to 60, for all five bots, or only for some: play 1 60 first,learning. Finished games are kept in run-bot.jsonl
 //   node run-bot.mjs fit 1 60      targets from the games of the two bots that search. Too hard for a beginner in rounds 1 to 3
 //   node run-bot.mjs judge 61 120  the same games against TARGETS
 //   GROUND=twin node run-bot.mjs measure 201 220   the same games with that ground as a gift after round 1 and no ground from the shop. GROUND=none = without. Kept in run-ground.jsonl
@@ -29,15 +29,25 @@ function guess(deck,board,soil,seed,tries,land){
   let best=null;for(let k=0;k<tries;k++){const c=rng.pick(cards),cell=rng.pick(cells),a=plant(board,soil,cell,c,seed,land),n=a.gained+(tries>1?year(last(a).board,last(a).soil,seed+1,land&&{...land,past:last(a).past}).gained:0);if(!best||n>best.n)best={id:c.id,cell,n}}
   return {...best,paid:payWith(deck,best.id)};
 }
+// Children in the next years if nothing more is planted.
+function kidsAhead(board,soil,seed,land,years){let n=0;for(let k=1;k<=years;k++){const r=year(board,soil,seed+k,land);n+=kidsOf(r).length;({board,soil}=last(r));land=land&&{...land,past:last(r).past}}return n}
+// What a child is worth to the bot hub, as a share of the best planting it sees this year, and how many years it looks for them.
+const CHILD=+(process.env.CHILD??1),AHEAD=4;
 // breeder also plays its oldest three seeds that are awake. plain plays only dealt cards, and never a Linden.
-export function choose(deck,board,soil,seed,sort,land){
+// hub = breeder that also counts the children a planting brings or costs. A Linden gives no points, so the other two cannot see what it is for. left = years after this one.
+export function choose(deck,board,soil,seed,sort,land,left=AHEAD){
   if(TRIES[sort])return guess(deck,board,soil,seed,TRIES[sort],land);
   const cells=[...Array(36).keys()].filter(i=>!board[i]).sort((a,b)=>crowd(board,b)-crowd(board,a)||Math.abs(a%6-2.5)+Math.abs(Math.floor(a/6)-2.5)-Math.abs(b%6-2.5)-Math.abs(Math.floor(b/6)-2.5)||a-b).slice(0,6);
-  const cards=[...deck.hand.filter(c=>c&&(sort==='breeder'||c.s!==LINDEN)),...sort==='breeder'?deck.store.filter(c=>!hand.sleeps(deck,c.id)).slice(0,3):[]].filter(c=>payWith(deck,c.id));
-  const without=hand.cost(deck)?year(board,soil,seed+1,land).gained:-1;let best=null;
+  const cards=[...deck.hand.filter(c=>c&&(sort!=='plain'||c.s!==LINDEN)),...sort!=='plain'?deck.store.filter(c=>!hand.sleeps(deck,c.id)).slice(0,3):[]].filter(c=>payWith(deck,c.id));
+  const without=hand.cost(deck)?year(board,soil,seed+1,land).gained:-1,years=Math.min(AHEAD,left),all=[];let best=null;
   for(const c of cards)for(const cell of cells){
     const a=plant(board,soil,cell,c,seed,land),b=year(last(a).board,last(a).soil,seed+1,land&&{...land,past:last(a).past}),n=a.gained+b.gained-without;
-    if(n>(best?.n??0))best={id:c.id,cell,n};
+    if(sort==='hub')all.push({id:c.id,cell,n,kids:kidsAhead(last(a).board,last(a).soil,seed,land&&{...land,past:last(a).past},years)});
+    else if(n>(best?.n??0))best={id:c.id,cell,n};
+  }
+  if(all.length){
+    const worth=CHILD*Math.max(0,...all.map(o=>o.n)),now=kidsAhead(board,soil,seed,land,years);
+    for(const o of all){const n=o.n+worth*(o.kids-now);if(n>(best?.n??0))best={id:o.id,cell:o.cell,n}}
   }
   return best&&{...best,paid:payWith(deck,best.id)};
 }
@@ -77,9 +87,10 @@ export function shopping(s,list=['tree0','tree1','plain','special','rule']){
   return bought;
 }
 // One year: plantings until none gives points, then the year's end. s = {deck,board,soil,land,score}, changed in place. Gives the next step of luck.
-async function turn(s,sort,base,step,rest,told=()=>{}){
+async function turn(s,sort,base,step,rest,told=()=>{},left){
   const take=result=>{const kids=kidsOf(result);({board:s.board,soil:s.soil}=last(result));s.land={...s.land,past:last(result).past};s.score+=shown(result);return kids};
-  for(let pick;(pick=choose(s.deck,s.board,s.soil,base+step,sort,s.land));step++){
+  for(let pick;(pick=choose(s.deck,s.board,s.soil,base+step,sort,s.land,left));step++){
+    pick.s=hand.find(s.deck,pick.id).s;
     const result=plant(s.board,s.soil,pick.cell,hand.find(s.deck,pick.id),base+step,s.land),kids=take(result);s.deck=hand.add(hand.spend(s.deck,pick.id,pick.paid),kids);told(result,kids,pick);if(rest)await nap();
   }
   const result=year(s.board,s.soil,base+step,s.land),kids=take(result);s.deck=hand.turn(s.deck,kids,base+step+s.deck.year*31);told(result,kids);if(rest)await nap();
@@ -91,9 +102,9 @@ export async function game(seed,sort,targets,rest=0,{gift=null,list,turns=TURNS}
   for(;;){
     for(let step=1,t=0,n=turns[s.run.round-1];t<n;t++){
       step=await turn(s,sort,luck(s.run),step,rest,(result,kids,pick)=>{
-        births+=kids.length;if(pick)moves.push({round:s.run.round,turn:t,id:pick.id,paid:pick.paid,cell:pick.cell});
+        births+=kids.length;if(pick)moves.push({round:s.run.round,turn:t,id:pick.id,paid:pick.paid,cell:pick.cell,s:pick.s});
         for(const x of result.steps)if(x.fires.length){chains++;fires+=x.fires.length;longest=Math.max(longest,x.fires.length)}
-      });
+      },turns.slice(s.run.round-1).reduce((a,b)=>a+b)-t-1);
       Object.assign(s,endTurn(s.run,s.deck,s.score,targets,turns));
     }
     totals.push(Math.round(s.score));const {run}=s;
@@ -104,14 +115,14 @@ export async function game(seed,sort,targets,rest=0,{gift=null,list,turns=TURNS}
   }
 }
 
-const FILE=new URL('./run-bot.jsonl',import.meta.url),GIFTS=new URL('./run-ground.jsonl',import.meta.url),SORTS=['breeder','plain'],ALL=[...SORTS,...Object.keys(TRIES)],now=g=>g.pay==='cards'&&g.reward===REWARD&&g.grounds===2&&String(g.turns)===String(TURNS);
+const FILE=new URL('./run-bot.jsonl',import.meta.url),GIFTS=new URL('./run-ground.jsonl',import.meta.url),SORTS=['breeder','plain'],ALL=[...SORTS,'hub',...Object.keys(TRIES)],now=g=>g.pay==='cards'&&g.reward===REWARD&&g.grounds===2&&String(g.turns)===String(TURNS);
 const saved=(file=FILE)=>existsSync(file)?readFileSync(file,'utf8').trim().split('\n').filter(Boolean).map(l=>JSON.parse(l)):[];
 const middle=l=>[...l].sort((a,b)=>a-b)[Math.floor(l.length/2)];
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const [mode,a,b]=process.argv.slice(2),in1=g=>g.seed>=+a&&g.seed<=+b&&now(g);
   if(mode==='play'){
     const done=new Set(saved().filter(now).map(g=>g.sort+g.seed)),t=performance.now();let n=0;
-    for(let s=+a;s<=+b;s++)for(const sort of process.argv[5]?.split(',')??ALL)if(!done.has(sort+s)){const {moves,shops,given,...g}=await game(s,sort,Array(ROUNDS).fill(0),1);appendFileSync(FILE,JSON.stringify({pay:'cards',reward:REWARD,grounds:2,turns:TURNS,...g,plays:moves.length})+'\n');n++}
+    for(let s=+a;s<=+b;s++)for(const sort of process.argv[5]?.split(',')??ALL)if(!done.has(sort+s)){const {moves,shops,given,...g}=await game(s,sort,Array(ROUNDS).fill(0),1);appendFileSync(FILE,JSON.stringify({pay:'cards',reward:REWARD,grounds:2,turns:TURNS,...g,plays:moves.length,lindens:moves.filter(m=>m.s===LINDEN).length})+'\n');n++}
     console.log(n+' games, '+Math.round((performance.now()-t)/1000)+' s');
   }else if(mode==='measure'){
     const gift=process.env.GROUND,done=new Set(saved(GIFTS).filter(g=>g.pay==='cards'&&g.gift===gift).map(g=>g.sort+g.seed)),t=performance.now();let n=0;

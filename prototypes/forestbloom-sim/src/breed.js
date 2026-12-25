@@ -113,11 +113,11 @@ function breedMerged(a, b, rng, cfg) {
   let child = driftStats(mergeTrees(body, other, cfg.recipes ?? ['birth']), body, other, rng, cfg.mergeMax);
   if (rng.next() < cfg.mutationChance) {
     const changed = mutate(child, rng, cfg);
-    if (everyAbilityActs(changed.rules[0]) && reachFits(changed.rules[0], cfg.mergeMax)) child = changed;
+    if (everyAbilityActs(changed.rules[0], cfg.recipes) && reachFits(changed.rules[0], cfg.mergeMax)) child = changed;
   }
   // Breeding age and rest are no parts of their own: they follow life, also after a mutation of it.
   return { name: `${kindOfName(body.name)} x ${kindOfName(other.name)} g${gen}`, ...child,
-    breedAge: Math.max(1, Math.round(child.lifespan / 2)), breedCooldown: BREED_REST, lineage: { parents: [a.name, b.name], gen } };
+    breedAge: Math.max(1, Math.round(child.lifespan / 2)), breedCooldown: cfg.breedRest ?? BREED_REST, lineage: { parents: [a.name, b.name], gen } };
 }
 
 // 'coins', the rule of the older sets: each part from one parent by a coin. Age rule: job and body from a, the older; when, whom and reach from b.

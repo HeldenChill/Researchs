@@ -49,7 +49,10 @@
 - Targets were fitted and read on the same seeds. Seeds 61 to 100 were not played.
 - With the old targets the second bot won 91 of 100 runs.
 - **Old Linden made 20 of the strongest bot's 27 children a run,** because its ability ignored the years of rest.
-- **New Linden: 13 of 340 plantings** of the searching bots (8 games). They look two years ahead and a hub pays later, so this says nothing certain about Linden. Only a person can tell.
+- **New Linden: 13 of 340 plantings** of the searching bots (8 games). **Corrected in the evening of 2026-12-26:** 13 of 340 mixed two bots, and one of them (`plain`) may never plant a Linden. The other one, `breeder`, plants about 4 a run, in all of 25 runs.
+- **New play bot `hub`** (`run-bot.mjs`): breeder that also counts the children of the next 4 years, each worth one full planting. Seeds 26 to 50: 16.4 children a run against 12.4, 4.9 Lindens against 3.9, **score × 0.95 (0.80 to 1.13), so no gain shown.** 13 of 25 runs reach the last target, breeder 14. The weight was chosen on seeds 1 to 20, where 0.25, 0.5 and 1 did not clearly differ. The old bots replay as before.
+- **In the simulator** ([hub games](../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#linden-as-a-hub)): the new breeding rules cost score and long chains against the old ones, today's Linden against one that does nothing shows no clear effect.
+- **Which rule cuts the chains: Linden,** not the plus and not the rest ([8 mixes](../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#which-rule-cuts-the-chains)). Chains of 3+ a game 6.3, with the old Linden back 15.6 (farmer), but births 29 then 63. Long simulator game, not Start run. **A hub that can be woken** (switch `hubWakes`, itself included, grown and rested trees only) [does not pass](../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#a-hub-that-can-be-woken): farmer 6.3 then 7.7, network 2.7 then 3.0. The old chains came from breeding without rest. Not in the game. Owner, same day: the 3×3 includes Linden itself. It already does.
 - With square breeding a 3×3 hub did nothing (1.75 to 1.78 children in 4 years). With the plus it does (1.32 to 1.73). That is why the shape changed with it.
 
 ## Files
@@ -73,6 +76,7 @@ Build the game: `node build.mjs src/breach.js src/breach-page.html ../../docs/ex
 | `run-page-check`, `cards-check`, `words-page-check`, `run-check` | Green. After the line became a heart nothing was run again, only one picture looked at. `run-page-check` ran before the new targets, except the part `won` |
 | `breach-check` | births, fresh, small green. `mouse` corrected but not run again. `moving`, `whole`, looks adapted, not run |
 | `life-check` | **Not adapted, will fail:** old Linden values, and it finds hearts by a color the breeding rim now shares |
+| `experiments/tree-groups` in the simulator | Green since the evening of 2026-12-26, 73 of 73, each file run alone. Games from before merged breeding get the old Linden back (`oldBreeding` in `balance.mjs`), the hub emits no birth (`connect.mjs`). **The saved games in `evidence/` still hold the old Linden:** move them away before playing a stage again, or old and new games mix |
 | `events-check` | 2 of 18 red: its long chain used a Linden that breeds when woken. `event-feedback.html` stays as built |
 
 ## Known

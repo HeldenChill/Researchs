@@ -9,7 +9,8 @@ export const CONFIG = {
   // Breeding, by set unless given here (src/groups.js): breedRule is 'merge' in the group set (src/merge.js), 'coins' in the others, 'age' is a failed test.
   //   breedCost, share of its whole life a birth costs each parent: 0.1 with merge, else 0 (src/season.js).
   //   recipes: abilities that may join a body that clears the dead, 'wake' is recipe 1, 'birth' recipe 2 (src/merge.js). ['birth'] with merge (owner, 2026-12-25), [] for none.
-  // For tests only: mergeMax, other upper limits for merged numbers. bestSeeds: bots plant the strongest seed (src/bots.js).
+  // For tests only: breedShape 'square' and breedRest 3 (src/groups.js), recipe 'timed birth' (src/merge.js): breeding before 2026-12-26.
+  // hubWakes: a woken hub breeds one ready pair of its region at once, with 'only' its region does not breed at the year's end (src/boardbreed.js). mergeMax, other upper limits for merged numbers. bestSeeds: bots plant the strongest seed (src/bots.js).
   breedMode: 'hand', drawMode: 'fresh', graftBonus: 0.5, sproutMature: 2, groveLevels: 3, hazelTimes: 0.2,
   // Multi-placement economy (design 2026-12-17): single = runSeason, multi = src/economy.js. Yield per converted seed.
   seasonMode: 'single', energyYield: 1,

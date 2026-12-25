@@ -649,3 +649,67 @@ Three effects for each event: wake the neighbours, 30 for one tree of each group
 **What this cannot show.** Whether a player sees or likes the answer; no bot picks a place to get one. New numbers are first values. A tree on a birth or a death may raise its own event's count, so shares and counts should be read together.
 
 **How it ran.** 6,040 games, one worker under the CPU cap, none ended by the CPU limit. Stage 1: no pause. Stage 2: the pacer logged one overrun in its first two seconds, 907 ms in one second, and paused once. Highest second of the outer runner 59%. Engine change: `src/waves.js` calls an optional `state.onEvent` observer; no game changes. Tests 332 of 332 (`test/`, `sandbox`, `balance`) and 4 of 4 (`events.test.mjs`). Commands: `node events.mjs 1`, `2`, `report`. Saved games: `evidence/events.jsonl`.
+
+## Linden as a hub
+
+2026-12-26. `node hub.mjs play`, then `node hub.mjs report`. Seeds 1 to 20, no game cut. **old** = games saved before the hub. **silent** = the rules of today with a Linden that does nothing. **hub** = today.
+
+| bot | side | births | plantings | chains of 3+ | chains of 4+ |
+|---|---|---|---|---|---|
+| farmer | old | not saved | 136.7 | 14.2 | 2.1 |
+| farmer | silent | 25.8 | 105.6 | 4.8 | 0.9 |
+| farmer | hub | 29.8 | 109.3 | 6.8 | 0.9 |
+| network | old | not saved | 122.0 | 8.5 | 0.8 |
+| network | silent | 25.1 | 91.3 | 1.9 | 0.2 |
+| network | hub | 24.9 | 92.4 | 3.0 | 0.5 |
+
+| bot | score of hub against | mean ratio, 95% |
+|---|---|---|
+| farmer | old | × 0.36 (0.22 to 0.60) |
+| network | old | × 0.50 (0.29 to 0.85) |
+| farmer | silent | × 0.86 (0.54 to 1.36) |
+| network | silent | × 1.13 (0.88 to 1.45) |
+
+- **The new breeding rules cost these bots half of their score or more, and most chains of 3+.** Old against hub changes three things at once: Linden, the plus shape and 2 years of rest. [Which one cuts the chains](#which-rule-cuts-the-chains): Linden.
+- **Linden alone shows no clear effect on the score.** 20 games are too few to exclude a small one.
+- These bots know nothing about breeding and never aim a Linden. The game sizes differ too: 80 years on 8×8 here, 24 years on 6×6 in a run.
+
+### Which rule cuts the chains
+
+2026-12-26. `node hub-split.mjs play`, then `node hub-split.mjs report`. All 8 mixes of old and new, two bots, seeds 1 to 60, 960 games, none cut. The mix with all three old replays 40 of 40 saved games exactly.
+
+**Linden. The plus shape and the 2 years of rest cost no chains that can be seen.**
+
+| Chains of 3+ per game | farmer | network |
+|---|---|---|
+| Today | 6.3 | 2.7 |
+| Only the old Linden back | **15.6** | **9.6** |
+| Only the square back | 6.8 | 2.6 |
+| Only 3 years of rest back | 6.3 | 2.3 |
+| All three back | 14.3 | 8.7 |
+
+- Old Linden alone gives +9.2 (7.5 to 10.9) for farmer and +6.9 (4.7 to 9.1) for network. It does so in every mix.
+- It is not only more trees: chains of 3+ per 100 plantings go from 5.8 to 11.7 and from 2.9 to 7.4.
+- **The price of the old one:** births from 29 to 63 a game for farmer, from 25 to 148 for network. That is the breeding the owner called too strong.
+- Gone completely: Aspen wakes Linden, Linden's birth wakes Cypress. For network also most wakings between bred trees, 147 then 1 a game.
+- Not measured: how much of the loss comes from Linden as a step in a chain, and how much from fewer bred trees.
+
+### A hub that can be woken
+
+2026-12-26, a switch (`hubWakes`), **not in the set. It does not pass.** Woken, the hub breeds one pair of its 3×3 at once, itself included, only trees that are grown and rested. If there is no such pair it does not act.
+
+- **W:** the region also breeds at the year's end, as today.
+- **V:** pairs that only the hub joins wait until it is woken. Added after W had been seen, same rule for passing.
+
+Pass rule, fixed before the first game of W, for both bots: gain in chains of 3+ with its whole interval above 0, births at most × 1.25, score × 0.8 to × 3. Seeds 1 to 60.
+
+| bot | side | births | score, 95% | chains of 3+ | gain, 95% | passes |
+|---|---|---|---|---|---|---|
+| farmer | W | × 1.04 | × 1.19 (1.00 to 1.43) | 6.3 then 7.5 | +1.1 (0.3 to 2.0) | yes |
+| farmer | V | × 1.00 | × 1.28 (1.09 to 1.49) | 6.3 then 7.7 | +1.4 (0.4 to 2.3) | yes |
+| network | W | × 1.00 | × 1.05 (0.98 to 1.13) | 2.7 then 3.0 | +0.3 (-0.1 to 0.6) | **no** |
+| network | V | × 0.97 | × 1.12 (0.99 to 1.26) | 2.7 then 3.0 | +0.3 (-0.3 to 0.8) | **no** |
+
+- **Why W does so little:** at a year's end every ready pair of the region breeds, so when Linden is woken later hardly anybody is ready. Aspen woke it 0.3 times a game (farmer).
+- **V helps a little more:** Aspen wakes it 1.8 times, Cypress hears it 1.5 times a game. The old Linden was woken by Aspen 21 times.
+- **So the old chains came from breeding without limits.** With rest and age respected, a woken Linden brings back 1.4 of the 9.2 chains lost by farmer.

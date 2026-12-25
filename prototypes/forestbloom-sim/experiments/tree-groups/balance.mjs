@@ -9,7 +9,7 @@ import { makeState } from '../../src/board.js';
 import { startSeason, endSeason } from '../../src/economy.js';
 import { ECONOMY_CFG } from '../../src/economy-run.js';
 import { BOTS } from '../../src/bots.js';
-import { GROUPS } from '../../src/groups.js';
+import { GROUPS, breedRuleOf } from '../../src/groups.js';
 import { GROUP_PRESETS, REACTION_PRESETS, WALNUT } from '../../src/presets.js';
 import { makePacer } from '../dead-paths/pass-1/pacer.mjs';
 
@@ -30,6 +30,7 @@ export const keyOf = (j) => [j.set, j.bot, j.seed, j.silent ?? ''].join('|');
 
 // Switches for tests, not in the set: [tree, its rule, world rules]. All were played before Walnut took Willow's place and before
 // breeding merged, so all put Willow and the coins back. The set between the two: breedRule 'coins' without a change.
+// Games without merging are also older than the hub (2026-12-26): oldBreeding gives them the Linden, the square and the 3 years of rest they were played with.
 //   willow: the set before Walnut, with the old poison. walnut: the same with Walnut as a 15th tree, no poison. The others are other kills for Fig:
 //   fig-fast: the kill until 2026-12-25, at once, with poison. fig-oldest: the same on the oldest tree. fig-clean: the same without poison.
 //   fig-strangle: one year per act, no soil. fig-strangle-feed: one year per act, with soil.
@@ -47,6 +48,14 @@ const CHANGES = {
   walnut: ['Walnut', (r) => r, { killPoison: false }],
 };
 
+function oldBreeding(s) {
+  s.cfg.breedShape = 'square';
+  for (const g of s.pool) {
+    g.breedCooldown = 3;
+    if (g.name === 'Linden') g.rules = structuredClone(REACTION_PRESETS.find((p) => p.name === 'Linden').rules);
+  }
+}
+
 // A silent tree, or every tree of a silent group, stays in the draw but its rule never fires.
 export function newGame({ set, seed, silent, change, breedRule, mergeMax, bestSeeds, breedCost, recipes, rowanWakes, rowanBears }) {
   const s = makeState(seed, { ...CFG, presetSet: set, ...(change && { breedRule: 'coins' }), ...(breedRule && { breedRule }), ...(mergeMax && { mergeMax }), ...(bestSeeds && { bestSeeds }), ...(breedCost !== undefined && { breedCost }), ...(recipes && { recipes }), ...CHANGES[change]?.[2] });
@@ -56,6 +65,7 @@ export function newGame({ set, seed, silent, change, breedRule, mergeMax, bestSe
   if (CHANGES[change]) s.pool[s.pool.findIndex((g) => g.name === 'Walnut')] = structuredClone(WILLOW);
   if (change === 'walnut') s.pool.push(structuredClone(WALNUT));
   if (change) { const [name, edit] = CHANGES[change], g = s.pool.find((p) => p.name === name); g.rules = g.rules.map(edit); }
+  if (breedRuleOf(s.cfg) !== 'merge') oldBreeding(s);
   for (const g of s.pool) if (silent && (g.name === silent || g.tags[0] === silent)) for (const r of g.rules) r.when = { on: 'never' };
   return s;
 }

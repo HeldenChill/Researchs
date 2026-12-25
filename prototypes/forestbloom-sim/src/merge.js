@@ -34,18 +34,21 @@ export const clearsAndBears = (rule) => clears(rule) && has(rule.do, 'birth');
 // Linden since 2026-12-26: birth that holds all the time makes no child itself, it lets the trees in its reach breed with each other (src/boardbreed.js).
 export const isHub = (rule) => !!rule.when.always && has(rule.do, 'birth');
 
+// A switch for tests, among the recipes: birth happens at a moment, as with the Linden before the hub.
+export const TIMED = 'timed birth';
+
 // Can this ability ever do something in this rule? Years in a rule that wakes on a timer would only repeat the price.
 // recipes: abilities that may join a clearing body, though they do nothing to the dead.
 export function fits(d, rule, recipes = []) {
   const name = abilityOf(d), clear = rule.do.find((x) => abilityOf(x) === 'clear');
   if (recipes.includes(name) && forDead(rule) && clear) return canAct({ ...rule, do: [clear] });
-  if (['boost', 'birth'].includes(name) !== !!rule.when.always) return false; // both hold all the time
+  if ((name === 'boost' || (name === 'birth' && !recipes.includes(TIMED))) !== !!rule.when.always) return false; // both hold all the time
   if (name === 'clear' && !forDead(rule)) return false; // it would kill the living
   if (name === 'life' && timedWake(rule)) return false;
   return canAct({ ...rule, do: [d] });
 }
 const RECIPES = ['wake', 'birth'];
-export const everyAbilityActs = (rule) => abilitiesOf(rule).every((d) => (clears(rule) ? fits(d, rule, RECIPES) : fits(d, { ...rule, do: [d] })));
+export const everyAbilityActs = (rule, recipes = []) => abilitiesOf(rule).every((d) => (clears(rule) ? fits(d, rule, RECIPES) : fits(d, { ...rule, do: [d] }, recipes.filter((r) => r === TIMED))));
 
 const byAge = (d) => typeof d.amount === 'object';
 // The other parent's ability starts small, points stay fixed or from age.

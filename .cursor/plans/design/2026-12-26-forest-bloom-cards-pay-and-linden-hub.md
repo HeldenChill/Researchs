@@ -134,7 +134,7 @@ Of all runs this share is still in after each round. Seeds 1 to 60 for the stand
 - A little easier than the aim, because the owner found the first version too hard at the start.
 - Prices stay: at the shops in the middle the breeder holds 4 to 5 cards, the plain one 7.
 - A run gives 13 to 15 children.
-- **The searching bots planted a Linden 13 times in 340 plantings.** Oak 44, Birch 71, Aspen 45, Maple 66, Sequoia 43. They look two years ahead, a hub pays later. So this does not show that Linden is weak, only that these bots cannot judge it.
+- **The searching bots planted a Linden 13 times in 340 plantings.** Oak 44, Birch 71, Aspen 45, Maple 66, Sequoia 43. **Corrected in the evening of 2026-12-26:** 13 of 340 mixed two bots, and one of them (`plain`) may never plant a Linden. The other one, `breeder`, plants about 4 a run, in all of 25 runs.
 
 ## Order of work
 

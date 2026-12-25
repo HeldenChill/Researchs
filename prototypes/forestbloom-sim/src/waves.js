@@ -4,9 +4,9 @@ import { covers, reachCells, reaches } from './reach.js';
 import { selectTargets, multiplier } from './rules.js';
 import { killTree, mayBreed, payBirth, takeYears } from './season.js';
 import { breedRuleOf } from './groups.js';
-import { clearsAndBears, clearsAndWakes } from './merge.js';
+import { clearsAndBears, clearsAndWakes, isHub } from './merge.js';
 import { breedTrees } from './breed.js';
-import { startCooldown } from './boardbreed.js';
+import { hubPair, startCooldown } from './boardbreed.js';
 import { isV1, isSoilStep, applySoil, chargeRun } from './soil.js';
 import { distribute } from './distribution.js';
 import { echoes, groundAt, groundParts, linkOf, standsOn, yearsFor } from './ground.js';
@@ -58,7 +58,7 @@ function listenersOf(state, ev) {
     t.genome.rules.forEach((r, i) => {
       if (!mature(t, r)) return;
       if (ev.type === 'activate') {
-        if (ev.affectedId === t.id && (r.when.every || r.when.on === 'activate')) rules.push(i);
+        if (ev.affectedId === t.id && (r.when.every || r.when.on === 'activate' || (state.cfg.hubWakes && isHub(r) && hubPair(state, t)))) rules.push(i);
       } else if (r.when.on === ev.type && !(ev.type === 'neighbor planted' && ev.sourceId === t.id) && (hears(state, t, r, ev.cell) || (far = hearsFar(state, t, r, ev.cell) ?? echo))) rules.push(i);
     });
     if (!rules.length) continue;
@@ -143,7 +143,8 @@ export function runWaves(state, seeds) {
       const { tree, i } = f;
       if (!awake(tree)) continue;
       const rule = tree.genome.rules[i];
-      const targets = selectTargets(state, tree, rule);
+      const hub = isHub(rule); // only with the switch hubWakes does a hub get here
+      const targets = hub ? [] : selectTargets(state, tree, rule);
       const entry = { season: state.season, wave: waves, listenerId: tree.id, name: tree.genome.name, rule: i, event: f.event, origin: f.origin,
         targets: targets.map((c) => `${c.x},${c.y}`), fizzled: [], gained: 0, base: 0, own: multiplier(state, tree), wakers: f.wakers ?? [] };
       if (isV1(state)) { entry.cell = `${tree.x},${tree.y}`; entry.soil = []; entry.mcUsed = state.cells.get(entry.cell).mc; }
@@ -151,6 +152,7 @@ export function runWaves(state, seeds) {
       state.chainLog.push(entry); run.push(entry);
       tree.fires++;
       if (f.toll) debts.push({ tree, years: f.toll, entry });
+      if (hub) planned.push({ tree, step: rule.do.find((d) => d.op === 'create child'), cell: state.cells.get(`${tree.x},${tree.y}`), entry, hub, lockedId: tree.id });
       const calls = clearsAndWakes(rule);
       if (calls) callers.set(entry, reachCells(state, tree.x, tree.y, rule.reach).map((c) => c.tree).filter((t) => t && t !== tree));
       const bears = clearsAndBears(rule);
@@ -199,6 +201,14 @@ export function runWaves(state, seeds) {
           const living = callers.get(entry);
           if (living) { entry.raised = living.length; for (const t of living) emit(state, 'activate', tree, t, t, entry.origin, entry); callers.delete(entry); } // once, however many it clears
         }
+      } else if (p.hub) {
+        const pair = hubPair(state, tree); // another hub may have taken one of them in this wave
+        if (!pair) { entry.fizzled.push(`${cell.x},${cell.y}`); fizzles++; state.stats.fizzles++; continue; }
+        const [parent, partner] = pair;
+        entry.targets = pair.map((t) => `${t.x},${t.y}`);
+        state.born.push({ child: breedTrees(state, parent, partner), parent, partner });
+        for (const t of pair) { payBirth(state, t, true); startCooldown(t); }
+        emit(state, 'birth', parent, partner, parent, entry.origin, entry);
       } else if (step.op === 'create child') {
         const target = cell.tree;
         if (tree.alive && ![tree, target].every((t) => mayBreed(state, t))) { entry.fizzled.push(`${cell.x},${cell.y}`); fizzles++; state.stats.fizzles++; } // L19

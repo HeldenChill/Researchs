@@ -100,3 +100,39 @@ test('Rowan with it still gives back a dead tree, and is no hub', () => {
   const { rules: [rule] } = mergeTrees(G('Rowan'), G('Linden'), ['birth']);
   assert.ok(clearsAndBears(rule) && !isHub(rule));
 });
+
+// The switch hubWakes, tested only: a woken hub breeds one pair of its region at once, grown and rested trees only, itself included.
+const wake = (list, cfg = { hubWakes: true }) => {
+  const s = board([T('Aspen', 1, 0, 0), ...list], cfg), birch = placeTree(s, G('Birch'), 0, 0);
+  emit(s, 'neighbor planted', birch, birch, birch, 'player');
+  runWaves(s, []);
+  return [parents(s), s.chainLog.map((e) => `${e.wave} ${e.name}`), s];
+};
+const HUB = T('Linden', 2, 1, 0), PAIR = [T('Oak', 1, 2, 7), T('Oak', 3, 2, 7)];
+test('hubWakes: woken, the hub breeds two grown trees of its region, and Cypress hears it', () => {
+  const [pairs, chain, s] = wake([HUB, ...PAIR, T('Cypress', 4, 2, 3)]);
+  assert.deepEqual(pairs, [['1,2', '3,2']]);
+  assert.ok(chain.includes('2 Linden'), chain.join());
+  assert.deepEqual(s.trees.filter((t) => t.genome.name === 'Oak').map((t) => t.cooldown), [2, 2]);
+  boardBreed(s);
+  assert.equal(s.born.length, 1, 'they rest at the end of the year');
+  const near = wake([HUB, T('Oak', 1, 2, 7), T('Oak', 3, 2, 8), T('Cypress', 4, 2, 3)])[1];
+  assert.ok(near.includes('3 Cypress'), 'a birth is heard where the older parent stands');
+});
+test('hubWakes: Linden itself can be one of the two', () => {
+  assert.deepEqual(wake([T('Linden', 2, 1, 5), T('Oak', 3, 2, 7)])[0], [['2,1', '3,2']]);
+});
+test('hubWakes: nobody grown and rested, so the hub does not act', () => {
+  const [pairs, chain] = wake([HUB, T('Oak', 1, 2, 7), T('Oak', 3, 2, 6)]);
+  assert.deepEqual([pairs, chain.some((c) => c.includes('Linden'))], [[], false]);
+});
+test('hubWakes off: as today', () => {
+  const [pairs, chain] = wake([HUB, ...PAIR], {});
+  assert.deepEqual([pairs, chain.some((c) => c.includes('Linden'))], [[], false]);
+});
+test("hubWakes 'only': the region waits for the waking, trees that touch do not", () => {
+  const only = { hubWakes: 'only' };
+  assert.deepEqual(born([HUB, ...PAIR], only), []);
+  assert.deepEqual(born([T('Oak', 2, 2, 7), T('Oak', 3, 2, 7)], only), [['2,2', '3,2']]);
+  assert.deepEqual(wake([HUB, ...PAIR], only)[0], [['1,2', '3,2']]);
+});

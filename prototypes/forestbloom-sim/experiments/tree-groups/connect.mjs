@@ -19,8 +19,8 @@ import { GROUP_PRESETS } from '../../src/presets.js';
 import { makePacer } from '../dead-paths/pass-1/pacer.mjs';
 import { PARTS, keyOf, playJob } from './balance.mjs';
 
-const EMITS = { activate: 'activate', remove: 'death', 'create child': 'birth' }; // removing a dead tree emits 'remove' instead
-export const emitted = ({ filter, do: [d] }) => (d.to === 'lifespan' ? 'death' : filter?.tags.includes('deadwood') && d.op === 'remove' ? 'remove' : EMITS[d.verb === 'change' ? d.op : d.verb]);
+const EMITS = { activate: 'activate', remove: 'death', 'create child': 'birth' }; // removing a dead tree emits 'remove' instead. What always holds never acts, so the hub Linden emits nothing
+export const emitted = ({ when, filter, do: [d] }) => (when.always ? undefined : d.to === 'lifespan' ? 'death' : filter?.tags.includes('deadwood') && d.op === 'remove' ? 'remove' : EMITS[d.verb === 'change' ? d.op : d.verb]);
 export function canWake() {
   const out = {};
   for (const { name, rules: [r] } of GROUP_PRESETS) {

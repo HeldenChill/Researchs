@@ -5,8 +5,8 @@ import { canWake, readLog, newTally } from './connect.mjs';
 
 test('who can wake whom, read from the rules', () => {
   const w = Object.fromEntries(Object.entries(canWake()).filter(([, v]) => v.length));
-  const timed = ['Oak', 'Linden', 'Walnut', 'Strangler Fig', 'Yew', 'Alder', 'Hawthorn', 'Maple', 'Sequoia'];
-  assert.deepEqual(w, { Aspen: timed, Walnut: timed, Rowan: ['Elder'], 'Strangler Fig': ['Rowan'], Linden: ['Cypress'], Elder: timed });
+  const timed = ['Oak', 'Walnut', 'Strangler Fig', 'Yew', 'Alder', 'Hawthorn', 'Maple', 'Sequoia'];
+  assert.deepEqual(w, { Aspen: timed, Walnut: timed, Rowan: ['Elder'], 'Strangler Fig': ['Rowan'], Elder: timed }); // Linden is a hub: it wakes nobody and nobody wakes it. Cypress hears the births at the year's end
 });
 // Aspen (boost 2) wakes Oak (10) and Fig (30). Fig wakes Rowan (20, boost 1.5). A Yew fires alone (5).
 // By hand: Rowan is worth 30, Fig 60, Oak 10, Aspen 2 x 70 = 140. Yew 5.
