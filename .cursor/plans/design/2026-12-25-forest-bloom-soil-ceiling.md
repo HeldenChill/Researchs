@@ -1,6 +1,6 @@
 # Forest_Bloom: does soil need a ceiling?
 
-**Status:** 2026-12-25. Written after the owner's yes to "a short design for a soil ceiling". **Waiting for the owner: A, B or C.** Nothing is built.
+**Status:** 2026-12-25. Written after the owner's yes to "a short design for a soil ceiling". **Decided: A, soil stays without a ceiling (owner, 2026-12-25).** Nothing is built. Whether a rich cell is hard to make for a person is watched while playing the [pixel page](2026-12-25-forest-bloom-pixel-page-group-set.md).
 **Comes from:** two runaway games, 45 soil in a cell (network, seed 35) and 520 in the best year (network, seed 114, stress part), in the [report](../../../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#recipe-2-clear-and-birth).
 
 ## 1. Answer

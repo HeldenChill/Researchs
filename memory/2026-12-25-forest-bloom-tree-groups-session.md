@@ -49,7 +49,7 @@ flowchart TD
 **After that:** step C, two recipes without new words, each with its own plan.
 - **Clear + wake: built, tested, did not pass** (fifth session). [Design](../.cursor/plans/design/2026-12-25-forest-bloom-recipe-clear-and-wake.md), [report](../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#recipe-1-clear-and-wake). Switch `recipes: ['wake']`, off, law L20. Over 80 seeds saver gets +0.95 chains of 3+ a game (0.15 to 1.75), network −0.99 (−2.16 to 0.19) and × 0.70 score on the fresh half. Only 13% (network) and 29% (saver) of the trees it calls can answer. Why network loses is not known.
 - **Clear + birth.** [Design](../.cursor/plans/design/2026-12-25-forest-bloom-recipe-clear-and-birth.md) approved, built and tested. **It passes** ([report](../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#recipe-2-clear-and-birth)): exact seed of the dead tree to the store for a tenth of life, law L21. **In the set (owner: "yes").** `recipes: []` plays the set without it. 200 seeds per bot: score × 1.03 for both, chains +8% (−1 to 16) and −2% (−9 to 5), a brought back tree is planted again in 87% and 67% of the games that have it. No sure gain, because no bot places it on purpose. Clear + wake stays off (owner, 2026-12-25).
-- **Does soil need a ceiling? Waiting for the owner: A, B or C** ([design](../.cursor/plans/design/2026-12-25-forest-bloom-soil-ceiling.md)). My advice: A, none. The owner said on 2026-12-17: no limits, a very rich cell may exist but must be very hard to make, and turned down a cap per cell (CS-3). I had called soil "the open problem" without looking that up. Counted: 0 of 300 games of the set reach 100 soil, the 520 of seed 114 needed a whole line of bred trees waking each other. B, once a year: × 0.82, × 0.86, × 0.55 (network, saver, farmer). C, at most 20: × 0.94, × 0.95, × 0.61. Open: how often a player who aims for it gets one.
+- **Does soil need a ceiling? No (owner chose A, 2026-12-25)** ([design](../.cursor/plans/design/2026-12-25-forest-bloom-soil-ceiling.md)). The owner said on 2026-12-17: no limits, a very rich cell may exist but must be very hard to make, and turned down a cap per cell (CS-3). I had called soil "the open problem" without looking that up. Counted: 0 of 300 games of the set reach 100 soil, the 520 of seed 114 needed a whole line of bred trees waking each other. B, once a year: × 0.82, × 0.86, × 0.55 (network, saver, farmer). C, at most 20: × 0.94, × 0.95, × 0.61. Open: how often a player who aims for it gets one.
 
 **Know before testing**
 - Bots plant the oldest seed. `bestSeeds` (test switch) plants the strongest, as a person would. It found the breeding loop that plain bots mostly missed.
@@ -160,7 +160,7 @@ The probes, `breeding.mjs` and `connect.mjs` count every act of Fig as a kill or
 ## Next
 
 1. Breeding, see [Start here](#start-here-breeding).
-2. A plan for the pixel page: fourth color, signs, three new tree drawings (design section 7), and the new trees and kill.
+2. The pixel page plays the group set: [design](../.cursor/plans/design/2026-12-25-forest-bloom-pixel-page-group-set.md) and [plan](../.cursor/plans/implement/2026-12-25-forest-bloom-pixel-page-group-set.md) written, wait for the owner. Nothing built.
 3. Check the 29 older tree ideas against the 24 words. Six words are free.
 4. More event-to-event trees, if the owner wants longer chains.
 
