@@ -34,15 +34,15 @@
 
 **Interfaces:** Produces `clearsAndBears(rule)`, true for a rule on dead trees with clear and birth. `mergeTrees(body, other, ['birth'])` and `everyAbilityActs(rule)` accept it.
 
-- [ ] **Step 1: Failing tests** in `test/merge.test.js`:
+- [x] **Step 1: Failing tests** in `test/merge.test.js`:
   - `recipe 2: Rowan's body with Linden clears and bears`: `do` is `[CLEAR, BIRTH]`, reach `{ range: 1 }`, filter `deadwood`, tags `['flowering']`, life 10. Its sentence is valid, kind `snags`, and its second step is `{ verb: 'change', op: 'create copy', to: 'store' }`.
   - `recipe 2: only there`: over all 196 pairs, `['birth']` changes exactly `Rowan with Linden`. `['wake', 'birth']` changes the four of both recipes.
   - `recipe 2: passed on, it is Linden's birth again`: Oak's body with a clear + birth tree gives `[pts(20), BIRTH]`, and that sentence says `create child`. With Oak as the later parent, the clearing tree gets `[CLEAR, pts(10)]`.
   - `deep lines stay sound` runs a third time with `recipes: ['birth']`, finds more than 20 clear + birth trees, none with roots.
-- [ ] **Step 2:** `npm run test:paced -- test/merge.test.js`. Expected: the new tests fail.
-- [ ] **Step 3: Implement.** `everyAbilityActs` lets both recipe abilities stand in a clearing body. `ruleToSentence` writes the step as a copy when the kind is `snags`.
-- [ ] **Step 4:** Same command. Expected: PASS.
-- [ ] **Step 5: Commit** `feat(forestbloom-sim): clearing and birth can merge, as a switch`
+- [x] **Step 2:** `npm run test:paced -- test/merge.test.js`. Expected: the new tests fail.
+- [x] **Step 3: Implement.** `everyAbilityActs` lets both recipe abilities stand in a clearing body. `ruleToSentence` writes the step as a copy when the kind is `snags`.
+- [x] **Step 4:** Same command. Expected: PASS.
+- [x] **Step 5: Commit** `feat(forestbloom-sim): clearing and birth can merge, as a switch`
 
 ### Task 2: What it does on the board
 
@@ -50,7 +50,7 @@
 
 **Interfaces:** Consumes Task 1. Produces `snag.genome` in the group set, and the log field `entry.brought`: the seed's genome object, `null` when it cleared but could not pay, unset when it cleared nothing. The same object is in the store and later in the planted tree, so a test can follow it.
 
-- [ ] **Step 1: Failing tests** in `test/recipes.test.js`:
+- [x] **Step 1: Failing tests** in `test/recipes.test.js`:
   - `a death: it clears, and an exact seed goes to the store`: a bred dead tree with raised numbers. The seed equals its genome, is another object, the cell is empty, the tree paid 1 year of its 10 and rests, `s.vitality` is 0.
   - `old age and a kill: the dead tree's own kind comes back`: a drawn Oak that dies at year end, and an Oak killed by Fig. After `endSeason` the store has Oak, and Oak can be planted next season.
   - `Cypress hears the birth, Elder the clearing`, both in wave 2.
@@ -58,10 +58,10 @@
   - `too old to pay: it only clears`: age 9 of 10. No seed, `brought` is `null`, Cypress does not act.
   - `another tree cleared it first: no seed, no price`, and with a second dead tree of its own it takes that one.
   - `killed in the same step: no seed`.
-- [ ] **Step 2:** `npm run test:paced -- test/recipes.test.js`. Expected: FAIL.
-- [ ] **Step 3: Implement.** While collecting: plan no birth step for such a rule. At each successful clearing: remember the dead tree for this entry. After all steps of the wave and before the tolls: if the tree is alive and `mayBreed`, take the one with most `lived` (first on ties), push its cloned genome to `state.born`, `payBirth`, `startCooldown`, emit `birth` at that cell by this entry.
-- [ ] **Step 4:** L21 with the text of design section 3 in `LAWS` and doc 12, marked as under test. Run `npm run test:paced -- test/recipes.test.js test/merge.test.js test/waves.test.js test/vocab.test.js test/groups.test.js`. Expected: PASS.
-- [ ] **Step 5: Commit** `feat(forestbloom-sim): a tree that brings the dead back as a seed`
+- [x] **Step 2:** `npm run test:paced -- test/recipes.test.js`. Expected: FAIL.
+- [x] **Step 3: Implement.** While collecting: plan no birth step for such a rule. At each successful clearing: remember the dead tree for this entry. After all steps of the wave and before the tolls: if the tree is alive and `mayBreed`, take the one with most `lived` (first on ties), push its cloned genome to `state.born`, `payBirth`, `startCooldown`, emit `birth` at that cell by this entry.
+- [x] **Step 4:** L21 with the text of design section 3 in `LAWS` and doc 12, marked as under test. Run `npm run test:paced -- test/recipes.test.js test/merge.test.js test/waves.test.js test/vocab.test.js test/groups.test.js`. Expected: PASS.
+- [x] **Step 5: Commit** `feat(forestbloom-sim): a tree that brings the dead back as a seed`
 
 ### Task 3: The test script
 
@@ -69,13 +69,13 @@
 
 **Interfaces:** `readGame` adds `brought: { acts, seeds, bred, heard, planted, left }` when such a tree acted. `birthVerdict(rows, bot)` returns `[{ name, value, ok }]` for `seen, job, chains, score, runaway, variety, safety`. Parts: `games` (network and saver, seeds 101 to 300, with and without) and `stress` (seeds 101 to 200, `bestSeeds`, with every Rowan bearing and without).
 
-- [ ] **Step 1: Failing tests** in `recipe-birth.test.mjs`, 200 rows per side: equal games pass all seven. Each rule fails alone: planted in 49 games, planted again in fewer than half, chains 16% down in every game, score × 0.79, score × 3.01, five more games above 10 times the middle, most planted sort 6 points up, three more ended games. The edge on the good side passes: 50 games, half, chains 14% down, × 0.81, × 3, four, 5 points, two.
-- [ ] **Step 2:** Run it, expected FAIL. **Step 3:** Implement, with the pass rules and predictions of design section 6 at the top of the script. **Step 4:** Run it with `recipe.test.mjs`, `breed-rule.test.mjs` and `balance.test.mjs`. Expected PASS. The report of recipe 1 prints the same text as before, and saved games replay to their old scores.
-- [ ] **Step 5: Commit** before the first game: `feat(forestbloom-sim): test script for the second recipe`
+- [x] **Step 1: Failing tests** in `recipe-birth.test.mjs`, 200 rows per side: equal games pass all seven. Each rule fails alone: planted in 49 games, planted again in fewer than half, chains 16% down in every game, score × 0.79, score × 3.01, five more games above 10 times the middle, most planted sort 6 points up, three more ended games. The edge on the good side passes: 50 games, half, chains 14% down, × 0.81, × 3, four, 5 points, two.
+- [x] **Step 2:** Run it, expected FAIL. **Step 3:** Implement, with the pass rules and predictions of design section 6 at the top of the script. **Step 4:** Run it with `recipe.test.mjs`, `breed-rule.test.mjs` and `balance.test.mjs`. Expected PASS. The report of recipe 1 prints the same text as before, and saved games replay to their old scores.
+- [x] **Step 5: Commit** before the first game: `feat(forestbloom-sim): test script for the second recipe`
 
 ### Task 4: Play, report, hand over
 
-- [ ] **Step 1:** Full suite in serial parts, expected 0 failures.
-- [ ] **Step 2:** `node recipe-birth.mjs games`, then `node recipe-birth.mjs stress`. Look into the highest game before naming a cause.
-- [ ] **Step 3:** Report section "Recipe 2, clear and birth" with each verdict, wrong predictions and what is within luck. Update the design status, session memory, index lines, playbook if a lesson came out. Commit.
-- [ ] **Step 4: Owner gate.** Ask whether it goes into the set. Keep the default until then.
+- [x] **Step 1:** Full suite in serial parts, expected 0 failures.
+- [x] **Step 2:** `node recipe-birth.mjs games`, then `node recipe-birth.mjs stress`. Look into the highest game before naming a cause.
+- [x] **Step 3:** Report section "Recipe 2, clear and birth" with each verdict, wrong predictions and what is within luck. Update the design status, session memory, index lines, playbook if a lesson came out. Commit.
+- [ ] **Step 4: Owner gate.** Asked 2026-12-25, answer open. Ask whether it goes into the set. Keep the default until then.

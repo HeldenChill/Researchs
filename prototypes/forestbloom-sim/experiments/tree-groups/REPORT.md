@@ -466,6 +466,49 @@ By the reading fixed before the fresh games: it gives the saver chains. For netw
 
 **What it cannot show:** no bot stands trees around a clear and wake tree on purpose. A player who does may get more out of it.
 
+## Recipe 2, clear and birth
+
+**Question:** does a tree that clears a dead tree and puts its exact seed in the store do its job without harm? [Design](../../../../.cursor/plans/design/2026-12-25-forest-bloom-recipe-clear-and-birth.md). It is bred: Rowan's body with Linden. Rowan's points go, and each seed costs it a tenth of its life.
+
+**Answer: it passes all seven rules for both bots.** It does no harm and does its job. It gives no sure gain in points or chains to bots, which never place it on purpose. It waits for the owner's word behind the switch `recipes: ['birth']`, off.
+
+200 new seeds per bot, 101 to 300, with and without it. Rules and margins were committed before the first game. Brackets: 95% intervals.
+
+| Rule | Network | Saver |
+|---|---|---|
+| Seen, games with it planted | 100 of 200 | 88 of 200 |
+| Does its job, a tree it brought back is planted again | 87 of 100 | 59 of 88 |
+| Chains of 3+, must stay above −15% | +8% (−1% to 16%) | −2% (−9% to 5%) |
+| Score, must stay above × 0.8 | × 1.03 (0.94 to 1.13) | × 1.03 (0.96 to 1.11) |
+| Games above 10 times the middle, without to with | 6 to 6 | 1 to 2 |
+| Most planted sort, middle game | 33% to 32% | 22% to 22% |
+| Ended by the CPU limit | 0 | 0 |
+
+**What its seeds became**
+
+| | Network | Saver |
+|---|---|---|
+| Seeds per game where it acted | 7.0 | 3.4 |
+| Seeds of bred trees | 54% | 47% |
+| Planted again | 54% | 43% |
+| Paid with | 43% | 55% |
+| Left in the store | 3% | 1% |
+| Clearings where it was too old to pay, or died | 15% | 13% |
+| Trees that heard the birth and acted, per clearing | 0.34 | 0.13 |
+
+- **The link by sound is thin,** as counted before the test. The seed is the real link: network planted 48 seeds a game instead of 41.
+- **Bots plant what comes first,** so about half of the seeds are plain drawn trees. A player would stand it beside the best tree.
+
+**Stress: every Rowan does it, and the bot plants its strongest seed** (100 seeds per bot). Inside both limits, no game ended. Score × 1.42 (1.05 to 1.93) for network and × 1.24 (1.03 to 1.51) for saver. Chains +11% (−6% to 28%) and +12% (−7% to 32%). The most planted sort went from 36% to 40% and from 37% to 34%, so one strong tree does not take over the board.
+
+**One stress game is 3,773 times the middle game** (network, seed 114, 316 million). In its best year no brought back tree stood on the board (their children were not followed). Its richest cell had 520 soil, and that makes every act there score about × 130. Without this seed the score is × 1.31 (1.02 to 1.69). The highest games of the other three groups, network 278, saver 139 and saver 123, had no brought back tree in their best year either. **Soil without a ceiling is the open problem,** as in network, seed 35, before.
+
+**One game scored nothing at all** (network, seed 117, with and without the recipe). The bot began with Linden and Aspen, and then planted only their children, which wake and give birth, for 80 years. No tree with points ever stood. This is a habit of the bot, not of the recipe. Its score ratio was 0 / 0, and the first print showed no result for rule 4. It counts as an equal game now. Left out, the result is the same × 1.03 (0.94 to 1.13).
+
+**Predictions.** Right: chains, score and stress inside the predicted ranges, saver's job at 67%. Wrong: network saw it in 50% of games, not 60%, saver in 44%, not 35%, and network's job was better, 87% instead of 60% to 80%.
+
+**What it cannot show:** whether a player keeps a line alive with it on purpose, and enjoys that. No bot does.
+
 ## What this run cannot show
 
 - Bots are not players. Only the owner playing shows fun and readability.
@@ -493,3 +536,4 @@ By the reading fixed before the fresh games: it gives the saver chains. For netw
 - Merged abilities: 80 games, no overrun, highest second 656 ms, 0.28 of one processor. All 40 merge games were played again with the same scores. Before playing, the full suite in serial parts: 243 of 243, and 19 of 19 in this folder, with the known overrun of `run.test.js`. Five saved farmer games gave their old scores, so the switch changes nothing while it is off.
 - Rare growth and price: 556 new games, with the 40 of `life`, one worker. **One overrun:** 766 ms in one second, in the coin games of seeds 21 to 40, paused by the guard, none after. Highest second otherwise 687 ms. Sides `free` and `life` belong to the engines of `800c745` and `2a9038f`, the script only prints them. Full suite in serial parts: 259 of 259, and 20 of 20 in this folder, with the known overrun of `run.test.js`. The five saved farmer games gave their old scores. In the set: 16 saved games of four sides replayed, all the same, and 28 of 28 coin games of farmer and scorer equal the saved Walnut games. Scorer took 3 minutes at 0.3 of one processor. Full suite after the change of the set: 261 of 261, and 20 of 20 in this folder.
 - Recipe 1: 260 new games in three parts, no overrun, highest second 594 ms, 0.5 of one processor. Full suite in serial parts: 275 of 275, with the known overrun of `run.test.js`, and 25 of 25 in `recipe`, `breed-rule` and `balance` here. **One part first failed 43 of 113 tests in a block**, and its log was overwritten. Most likely the CPU guard stopped the run at a second overrun: two long tests ran without a pause and the next run counted one overrun of 766 ms. Both tests pause now, no expected value was changed, and the part passed twice. With the switch off, 16 saved games gave their old scores. Commands: `node recipe.mjs games`, `fresh`, `stress`.
+- Recipe 2: 1,200 new games in two parts, no overrun, highest second 624 ms, 0.5 of one processor, 89 seconds together. Full suite in serial parts before the first game: 288 of 288, with the known overrun of `run.test.js`. In this folder 37 of 37. With the switch off, 16 saved games gave their old scores, and the report of recipe 1 prints the same text. Commands: `node recipe-birth.mjs games`, `stress`.
