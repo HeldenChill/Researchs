@@ -43,13 +43,13 @@ flowchart TD
 
 - More chains of 3+ steps than coins in all four cells. The gain in score is likely, not sure.
 - Of the eight pass rules each bot fails at most one per 20 seeds, never the same one twice.
-- **The one runaway game left (network, seed 35) comes from soil:** 45 soil in a cell makes a tree score × 11.5, and a chain multiplies that at every step. Soil has no ceiling. A question of its own.
+- **The one runaway game left (network, seed 35) comes from soil:** 45 soil in a cell makes a tree score × 11.5, and a chain multiplies that at every step. Soil has no ceiling, see below.
 - A tenth of a life is a part of a year, and trees die on whole years. The first birth takes no year from a tree with 4, 6 or 8 years. If the owner wants every birth to be felt, round up to a year.
 
 **After that:** step C, two recipes without new words, each with its own plan.
 - **Clear + wake: built, tested, did not pass** (fifth session). [Design](../.cursor/plans/design/2026-12-25-forest-bloom-recipe-clear-and-wake.md), [report](../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#recipe-1-clear-and-wake). Switch `recipes: ['wake']`, off, law L20. Over 80 seeds saver gets +0.95 chains of 3+ a game (0.15 to 1.75), network −0.99 (−2.16 to 0.19) and × 0.70 score on the fresh half. Only 13% (network) and 29% (saver) of the trees it calls can answer. Why network loses is not known.
 - **Clear + birth.** [Design](../.cursor/plans/design/2026-12-25-forest-bloom-recipe-clear-and-birth.md) approved, built and tested. **It passes** ([report](../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#recipe-2-clear-and-birth)): exact seed of the dead tree to the store for a tenth of life, law L21. **In the set (owner: "yes").** `recipes: []` plays the set without it. 200 seeds per bot: score × 1.03 for both, chains +8% (−1 to 16) and −2% (−9 to 5), a brought back tree is planted again in 87% and 67% of the games that have it. No sure gain, because no bot places it on purpose. Clear + wake stays off (owner, 2026-12-25).
-- **Soil without a ceiling** made the highest game again: 520 soil in a cell, network, seed 114 of the stress part. My advice for the next question.
+- **Does soil need a ceiling? Waiting for the owner: A, B or C** ([design](../.cursor/plans/design/2026-12-25-forest-bloom-soil-ceiling.md)). My advice: A, none. The owner said on 2026-12-17: no limits, a very rich cell may exist but must be very hard to make, and turned down a cap per cell (CS-3). I had called soil "the open problem" without looking that up. Counted: 0 of 300 games of the set reach 100 soil, the 520 of seed 114 needed a whole line of bred trees waking each other. B, once a year: × 0.82, × 0.86, × 0.55 (network, saver, farmer). C, at most 20: × 0.94, × 0.95, × 0.61. Open: how often a player who aims for it gets one.
 
 **Know before testing**
 - Bots plant the oldest seed. `bestSeeds` (test switch) plants the strongest, as a person would. It found the breeding loop that plain bots mostly missed.

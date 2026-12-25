@@ -2113,13 +2113,14 @@ flowchart LR
 
 ### Forest_Bloom — chạy thử lúc chưa có tác dụng để đếm trước (v3.59, 2026-12-25)
 
-Tiếp theo v3.58. Công thức thứ hai, "dọn cây chết rồi cất đúng hạt của nó vào kho", đã làm xong và thử 200 hạt cho mỗi bot. Nó đạt cả bảy luật: không gây hại và làm đúng việc của nó. Điểm và chuỗi không tăng chắc chắn. Nó đang tắt, chờ chủ dự án quyết định. Bằng chứng là ván do bot chơi, chưa phải bằng chứng cho cổng P7. [Báo cáo](../../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#recipe-2-clear-and-birth).
+Tiếp theo v3.58. Công thức thứ hai, "dọn cây chết rồi cất đúng hạt của nó vào kho", đã làm xong và thử 200 hạt cho mỗi bot. Nó đạt cả bảy luật: không gây hại và làm đúng việc của nó. Điểm và chuỗi không tăng chắc chắn. Chủ dự án đã đồng ý đưa nó vào bộ. Bằng chứng là ván do bot chơi, chưa phải bằng chứng cho cổng P7. [Báo cáo](../../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#recipe-2-clear-and-birth).
 
 - **Cho phần mới có mặt nhưng chưa làm gì, rồi đếm.** Trước khi viết thiết kế, cây mới được sinh ra trong 160 ván mà khả năng của nó chưa chạy. Cách này cho biết nó xuất hiện bao nhiêu lần, có bao nhiêu việc để làm và ai nghe được nó, khi chưa tốn công làm luật. Các con số đếm trước đúng về độ lớn, lệch tới khoảng một phần ba so với kết quả sau này.
 - **Lấy biên từ độ dao động của lần thử trước, rồi chọn số ván.** Ván chỉ tốn khoảng 0,04 giây CPU, nên tăng từ 40 lên 200 hạt là rẻ. Lần này không cần chơi thêm sau khi đã thấy kết quả.
 - **"Không gây hại" và "đáng đưa vào" là hai câu hỏi khác nhau.** Luật đạt trả lời câu đầu. Câu sau cần thêm một luật "có làm đúng việc của nó không", và cuối cùng là quyết định của chủ dự án.
 - **Ván 0 điểm làm hỏng phép chia.** Một ván không có điểm nào ở cả hai phía cho tỉ số 0 / 0. Mở ván đó ra xem trước khi sửa phép tính, rồi báo cáo cả hai cách tính.
-- **Ván cao nhất lại là một ván đất quá giàu.** Ô giàu nhất có 520 đất nên mỗi lần hành động ở đó được nhân khoảng 130, và trong năm tốt nhất không có cây nào do phần mới đem về. Khi cùng một nguyên nhân xuất hiện lại ở phép thử khác, nó là vấn đề tiếp theo cần giải quyết.
+- **Ván cao nhất lại là một ván đất quá giàu.** Ô giàu nhất có 520 đất nên mỗi lần hành động ở đó được nhân khoảng 130, và trong năm tốt nhất không có cây nào do phần mới đem về. Lúc đầu tôi gọi đó là "vấn đề tiếp theo" chỉ từ hai ván. Đếm lại thì 0 trên 300 ván của bộ hiện tại có ô đạt 100 đất, và chủ dự án đã từ chối giới hạn đất từ 2026-12-17. **Ván cao nhất cho biết điều gì có thể xảy ra, không cho biết nó xảy ra bao nhiêu lần.** Đếm và tra ghi chú cũ trước khi gọi là vấn đề.
+- **Nếu bot không nhìn vào một con số, có thể chấm lại đúng những ván cũ theo luật khác.** Đường đi của ván không đổi nên phần chênh lệch không lẫn may rủi, 40 ván là đủ. Người chơi thật thì có nhìn, nên kết quả chỉ là ước lượng cho họ.
 
 <a id="rule-needs-margin-2026-12-25"></a>
 
