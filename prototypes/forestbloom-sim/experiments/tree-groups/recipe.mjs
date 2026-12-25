@@ -43,20 +43,20 @@ async function play(part, pacer) {
   }
 }
 
-const T95 = { 20: 2.093, 40: 2.023 }; // 95%, by number of games; a few less than 40 hardly change it
-function compare(rows, bot) {
+const T95 = { 20: 2.093, 40: 2.023, 100: 1.984, 200: 1.972 }, t95 = (n, other) => T95[n] ?? (n > 90 ? 1.98 : other); // 95%, by number of games; a few less hardly change it
+export function compare(rows, bot) {
   const [without, withIt] = ['without', 'with'].map((side) => rows.filter((r) => r.bot === bot && r.side === side)), other = new Map(withIt.map((r) => [r.seed, r]));
   const pairs = without.filter((r) => !r.stopped && other.has(r.seed) && !other.get(r.seed).stopped).map((r) => [r, other.get(r.seed)]);
   const logs = pairs.map(([o, w]) => Math.log(w.vitality / o.vitality)), m = sum(logs, (x) => x) / logs.length;
-  const half = (T95[logs.length] ?? 2.05) * Math.sqrt(sum(logs, (x) => (x - m) ** 2) / (logs.length - 1) / logs.length);
+  const half = t95(logs.length, 2.05) * Math.sqrt(sum(logs, (x) => (x - m) ** 2) / (logs.length - 1) / logs.length);
   return { without, withIt, o: pairs.map((p) => p[0]), w: pairs.map((p) => p[1]), logs, score: Math.exp(m), low: Math.exp(m - half), high: Math.exp(m + half) };
 }
 export function chainGap(rows, bot) {
   const { o, w } = compare(rows, bot), d = o.map((r, i) => steps(3)(w[i]) - steps(3)(r)), mean = sum(d, (x) => x) / d.length;
-  const half = (T95[d.length] ?? 2) * Math.sqrt(sum(d, (x) => (x - mean) ** 2) / (d.length - 1) / d.length);
+  const half = t95(d.length, 2) * Math.sqrt(sum(d, (x) => (x - mean) ** 2) / (d.length - 1) / d.length);
   return { mean, low: mean - half, high: mean + half };
 }
-const plantedSort = (r, sort) => sum(Object.entries(r.planted), ([k, v]) => (k.startsWith(sort) ? v : 0));
+export const plantedSort = (r, sort) => sum(Object.entries(r.planted), ([k, v]) => (k.startsWith(sort) ? v : 0));
 export function recipeVerdict(rows, bot, sort = SORT) {
   const { without, withIt, o, w, score, low, high } = compare(rows, bot), middle = median(o.map((r) => r.vitality));
   const seen = withIt.filter((r) => plantedSort(r, sort)).length, long = [o, w].map((g) => sum(g, steps(3)));

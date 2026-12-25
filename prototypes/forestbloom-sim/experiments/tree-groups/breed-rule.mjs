@@ -87,6 +87,7 @@ function readSizes(sizes, g) {
 export async function readGame(job, pacer) {
   const t = newTally(), acts = {}, born = { n: 0, kin: 0, life: 0, gen: 0, sizes: {} }, seen = new Set(), planted = {}, standing = new Set(); let stats;
   const raised = { acts: 0, called: 0, acted: 0, carried: 0 }; // L20: trees that cleared and woke, whom they called, who acted on it, Vitality that passed through
+  const brought = { acts: 0, seeds: 0, bred: 0, heard: 0, planted: 0, left: 0 }, back = new Set(); // L21: clearings by such trees, seeds they brought back, those of bred trees, who heard the birth, planted again, left in the store
   const r = await playJob(job, pacer, (s) => {
     stats = s.stats; readLog(t, s.chainLog);
     const mult = new Map();
@@ -95,11 +96,14 @@ export async function readGame(job, pacer) {
       mult.set(e, e.own * (e.wakers.length ? e.wakers.reduce((x, w) => x + mult.get(w), 0) : 1));
       if (e.raised !== undefined) { raised.acts++; raised.called += e.raised; raised.carried += (e.absorbed ?? 0) * mult.get(e); }
       if (e.event === 'activate' && e.wakers.some((w) => w.raised)) raised.acted++;
+      if (e.brought !== undefined) { brought.acts++; if (e.brought) { brought.seeds++; back.add(e.brought); if (e.brought.lineage) brought.bred++; } }
+      if (e.event === 'birth' && e.wakers.some((w) => w.brought)) brought.heard++;
     }
-    for (const { id: k, genome: g } of s.store) if (!seen.has(k)) { seen.add(k); born.n++; born.life += g.lifespan; born.gen = Math.max(born.gen, g.lineage.gen); readSizes(born.sizes, g); }
-    for (const { id: k, genome: g } of s.trees) if (g.lineage && !standing.has(k)) { standing.add(k); const sort = sortOf(g.rules[0]); planted[sort] = (planted[sort] ?? 0) + 1; }
+    for (const { id: k, genome: g } of s.store) if (!seen.has(k)) { seen.add(k); born.n++; born.life += g.lifespan; born.gen = Math.max(born.gen, g.lineage?.gen ?? 0); if (g.lineage) readSizes(born.sizes, g); }
+    brought.left = s.store.filter((it) => back.has(it.genome)).length;
+    for (const { id: k, genome: g } of s.trees) if (!standing.has(k)) { standing.add(k); if (back.has(g)) brought.planted++; if (!g.lineage) continue; const sort = sortOf(g.rules[0]); planted[sort] = (planted[sort] ?? 0) + 1; }
   });
-  return { vitality: r.vitality, stopped: r.stopped, seasons: r.seasons, births: r.births, placements: stats.placements, hybrids: stats.hybridsPlanted, trees: r.trees, acts, born, planted, ...(raised.acts && { raised }), ...t };
+  return { vitality: r.vitality, stopped: r.stopped, seasons: r.seasons, births: r.births, placements: stats.placements, hybrids: stats.hybridsPlanted, trees: r.trees, acts, born, planted, ...(raised.acts && { raised }), ...(brought.acts && { brought }), ...t };
 }
 
 async function play(rule, side, first, bots, pacer) {
