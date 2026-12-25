@@ -2,6 +2,30 @@
 
 **Resume here for words and rules.** Everything is on branch `feat/forestbloom-tree-groups` (from `bed915a`, which is `main`). Not merged, not pushed.
 
+## Resume here (last session of 2026-12-25)
+
+**The pixel page now plays the group set.** Tasks 0 to 8 of the [plan](../.cursor/plans/implement/2026-12-25-forest-bloom-pixel-page-group-set.md) are built and committed. Task 9, the last one, is half done. The owner has not played the page yet.
+
+**Do next, in this order**
+1. **Fix the birth time.** The design says all births of a year are told in 2 seconds at most. In 163 of 981 years with births it is longer, worst 3.4 s. Cause: in `breed()` inside `cuesOf()` ([breach.js](../prototypes/keycap-flat/src/breach.js)) every group of births (forced, side by side, a later step) adds its own landing of 900 ms, and the gap counts only the births. The check `fresh` has one group, so it passes. Write a failing test with several groups first.
+2. Build into docs, then `breach-check` and `life-check` in the three views, one after another.
+3. Send the owner the page and [four questions](#pixel-page-plays-the-group-set). The final message lists all rulings from the ledger.
+4. Then delete this plan's workspace folder and close the branch work: **no merge, no push** (owner).
+
+The ledger with all rulings, and small tools, are in `.superpowers/sdd/2026-12-25-forest-bloom-pixel-page-group-set/` (outside git): `progress.md`, `tools/births.mjs` (birth times), `tools/edge.mjs` (30 random games), `tools/look.mjs` with `tools/long-game.mjs` (random hands on the page, copy the built page into `tools/` first).
+
+**What this session did, in order**
+
+| Work | Result | Owner |
+|---|---|---|
+| Breeding: ceiling, rare growth, 10% price | In the set | "yes" |
+| Recipe 1, clear + wake | Did not pass, off behind a switch | "approve" |
+| Recipe 2, clear + birth | Passes, in the set | "yes" |
+| Soil ceiling | Design only, no ceiling | "A" |
+| Pixel page plays the set | Built, one fix open | "approve, inline" |
+
+The owner wants plans carried out inline, without stops between tasks, and answers with one word or letter. So give a recommendation and clear options.
+
 ## Start here: breeding
 
 **Merged breeding is in the group set** since the fourth session of the day (owner: "yes"). It has a ceiling, rare growth and a price. `breedRule: 'coins'` plays the set before, the older sets are unchanged. [Design](../.cursor/plans/design/2026-12-25-forest-bloom-merging-abilities.md) (section 3 is current), [report](../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#rare-growth-and-a-price-for-breeding).
@@ -160,16 +184,59 @@ The probes, `breeding.mjs` and `connect.mjs` count every act of Fig as a kill or
 ## Next
 
 1. Breeding, see [Start here](#start-here-breeding).
-2. The pixel page plays the group set: [design](../.cursor/plans/design/2026-12-25-forest-bloom-pixel-page-group-set.md) and [plan](../.cursor/plans/implement/2026-12-25-forest-bloom-pixel-page-group-set.md) written, wait for the owner. Nothing built.
+2. Finish the [pixel page](#resume-here-last-session-of-2026-12-25), then the owner plays it and answers its four questions.
 3. Check the 29 older tree ideas against the 24 words. Six words are free.
 4. More event-to-event trees, if the owner wants longer chains.
 
 Small things left:
-- The pixel page still plays the old trees with Willow, the old Fig and poison.
 - The explainer page still says "23 words". The sentence checker accepts "one per group by random".
-- `keycap-flat/src/scoring.js` was adapted to the life repair, but `breach-trees.html` was not rebuilt.
 - The engine writes all ancestors into a bred tree's name, which doubles with each generation. `balance.mjs` shortens names, the engine does not. With `merge` names stay short (`Oak x Aspen g3`).
 - With the coin breeding before, 3 of 20 network games run away and are ended by the limit (4 of 20 before Walnut).
+
+## Pixel page plays the group set
+
+Approved ("approve, inline") and built on 2026-12-25, commits `7cdccc7` to the newest `feat(pixel-page)` on this branch. [Page](../docs/explorations/forest-bloom-word-game/breach-trees.html), [design](../.cursor/plans/design/2026-12-25-forest-bloom-pixel-page-group-set.md), [plan](../.cursor/plans/implement/2026-12-25-forest-bloom-pixel-page-group-set.md). The simulator was not touched.
+
+**The four questions for the owner**
+1. Can you see why points came, who took years from whom, and what a dead tree was?
+2. Does the breeding price feel right? A tenth of a life often costs no whole year.
+3. Do you place trees side by side on purpose, to get a certain child?
+4. How often do you get a very rich cell when you try?
+
+**What the page shows now**
+- 14 trees, colored by group. Life strip under the pointed tree, the cells it changes, and every tree that loses years in a turn. The lost mark falls in the color of its cause.
+- Vines press the host of a Fig and let go. Purple runs from Walnut. A cleared stump sinks under an axe, and its seed rises from it.
+- Dead trees keep leaves of their kind and show a ghost when pointed at.
+- Seven shades of soil, blue flowers from 4 soil on.
+- A tree that will breed this year has a heart to its partner, and the panel shows both possible children.
+- Cards: one box per ability with its number, life strip, arrows where luck changed a number.
+- **New game** button. The first page stays the same forest for everybody, a new game is random.
+
+**How it is built.** [forest.js](../prototypes/keycap-flat/src/forest.js) copies a board into the simulator and back. Cards and cells carry the simulator's own tree, so there is no second copy of the rules. [words.js](../prototypes/keycap-flat/src/words.js) makes signs, sentences and arrows. The grove demo keeps `scoring.js`, `true-rules.js` and `genes.js`, its page came out byte-equal.
+
+**Checks**, from `prototypes/keycap-flat`, one browser at a time ([CPU budget](2026-12-20-forest-bloom-dead-paths-pass-1-opus-handoff.md#cpu-protection-comes-first)): `forest-`, `words-`, `hand-`, `tally-check.mjs` (rules, seconds), then `breach-`, `cards-`, `life-`, `view-check.mjs`. `ONLY=<part>` runs one part, `VIEW=3d` or `3d-sprites` another view, `PAGE=file:///…` another build (export it in every shell call, else the page in docs is tested).
+
+| Check, on `699f066` | Result |
+|---|---|
+| forest, words, hand, tally, scoring | OK. 120 random turns and 10 whole games equal the simulator |
+| breach | 10 of 10 parts in Flat, 3D and 3D flat |
+| cards | 12 of 12 parts, only run in Flat |
+| life | OK in all three views |
+| view | 6 parts OK, `flat` skipped: it needs the page from before the 3D switch as `BASE` |
+| grove | OK, page byte-equal to before |
+| Random hands on the page for 42 s | 42 years, no page error, no broken text |
+| Children foretold | 2,360 births, kind and ability always one of the two shown |
+
+**Decided while building, tell the owner**
+- A tree that will breed shows its two possible children in the panel, in place of the small moving board. Both do not fit in a low window.
+- One birth at a time: the heart points to one partner, the oldest that may breed.
+- Oak that got Aspen's waking takes a year from each tree it wakes, so it has the purple sign. The simulator does this for waking by a timer.
+- The timer has an arrow too, luck changes it as well.
+- In windows under 1,120 px the button says "New".
+- New game asks nothing and cannot be undone. An Undo for it is a few lines.
+- The review was done by the builder, not by a fresh reviewer.
+
+**Known limits.** Nobody has played it yet. The checks see that a thing is drawn, not that it is understood. Births can take longer than 2 seconds, see [Resume here](#resume-here-last-session-of-2026-12-25). `priceOf` is written twice, in `forest.js` and `words.js`.
 
 ## Reusable lessons
 
@@ -191,6 +258,7 @@ Small things left:
 - **Judge a tree by points, points carried, and what happens to long chains when its rule is off.** Points alone called the best connector a pure harm.
 - Hands, breeding and random picks share one row of random numbers. A small change can alter later hands. Compare seed by seed with geometric means and intervals, not single seeds.
 - Git may check files out with CRLF or LF line ends. Scripted edits must handle both and fail loudly.
-- General lessons are in the playbook: [v3.54](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#connect-not-only-score-2026-12-25) for the first session, [v3.55](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#swap-not-add-2026-12-25) for Fig and Walnut, [v3.56](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#merge-and-grow-2026-12-25) for merged breeding, [v3.57](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#rare-growth-and-price-2026-12-25) for rare growth and the price, [v3.58](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#rule-needs-margin-2026-12-25) for pass rules and the first recipe, [v3.59](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#idle-run-first-2026-12-25) for the second.
+- General lessons are in the playbook: [v3.54](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#connect-not-only-score-2026-12-25) for the first session, [v3.55](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#swap-not-add-2026-12-25) for Fig and Walnut, [v3.56](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#merge-and-grow-2026-12-25) for merged breeding, [v3.57](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#rare-growth-and-price-2026-12-25) for rare growth and the price, [v3.58](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#rule-needs-margin-2026-12-25) for pass rules and the first recipe, [v3.59](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#idle-run-first-2026-12-25) for the second, [v3.60](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#page-on-simulator-2026-12-25) for the page on the simulator.
+- **One worker means my own scripts too.** I ran a 30-game script beside the browser checks. Waiting time is for reading the diff and writing notes.
 
 Related: [dead paths and the 23-word decision](2026-12-20-forest-bloom-dead-paths-session.md) · [pixel page and art](2026-12-24-forest-bloom-art-concepts-session.md)

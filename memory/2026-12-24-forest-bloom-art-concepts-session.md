@@ -9,7 +9,7 @@ metadata:
 
 **Resume here for Forest_Bloom art.** Open [breach-trees.html](../docs/explorations/forest-bloom-word-game/breach-trees.html) and press 1 to 9.
 
-**Closed for now, 2026-12-25.** Owner: "our visual and theme is resolve, now we go back to word problem". Work returns to the vocabulary. Current work: [tree groups design](../.cursor/plans/design/2026-12-25-forest-bloom-tree-groups.md), direction A (group = job) picked by the owner, approved 2026-12-25. Built and measured the same day: [tree groups session](2026-12-25-forest-bloom-tree-groups-session.md). The pixel page gets its own plan after the owner's answer on the numbers. No single score look, bred card way or hybrid look was named, so all variants stay. Do not raise art questions unless the owner does.
+**Closed for now, 2026-12-25.** Owner: "our visual and theme is resolve, now we go back to word problem". Work returns to the vocabulary. Current work: [tree groups design](../.cursor/plans/design/2026-12-25-forest-bloom-tree-groups.md), direction A (group = job) picked by the owner, approved 2026-12-25. Built and measured the same day: [tree groups session](2026-12-25-forest-bloom-tree-groups-session.md). **The pixel page plays that set since the same day**, see [there](2026-12-25-forest-bloom-tree-groups-session.md#pixel-page-plays-the-group-set). No single score look, bred card way or hybrid look was named, so all variants stay. Do not raise art questions unless the owner does.
 
 **Newest:** the [Flat and 3D view switch](#flat-and-3d-view-switch), finished 2026-12-25. Owner: "yeah, 3D is good. Keep it, and merge it into main for me". Flat still loads first.
 
@@ -185,6 +185,8 @@ Page: [breach-trees.html](../docs/explorations/forest-bloom-word-game/breach-tre
 | `+1353` came out of the block's side | It started at ground height | It starts where the number stood |
 
 ### Pixel page: files and checks
+
+**Changed 2026-12-25:** the page now stands on `src/forest.js` and `src/words.js`. `scoring.js` and `genes.js` belong to the grove demo only, and `genes-check.mjs` is gone. New: `forest-check.mjs`, `words-check.mjs`.
 
 | File in `prototypes/keycap-flat/` | Holds |
 |---|---|

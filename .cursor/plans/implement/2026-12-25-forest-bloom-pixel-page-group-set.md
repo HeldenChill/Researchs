@@ -1,6 +1,6 @@
 # The Pixel Page Plays the Group Set: Implementation Plan
 
-> **For agentic workers:** Use superpowers:executing-plans, inline, task by task, with superpowers:test-driven-development. Not started, waits for the owner's approval. Steps use checkbox (`- [ ]`) syntax.
+> **For agentic workers:** Use superpowers:executing-plans, inline, task by task, with superpowers:test-driven-development. Approved on 2026-12-25. Tasks 0 to 8 done. Task 9: checks and notes done, one fix open (birth time), see the [session note](../../../memory/2026-12-25-forest-bloom-tree-groups-session.md#resume-here-last-session-of-2026-12-25). Steps use checkbox (`- [ ]`) syntax.
 
 **Goal:** `breach-trees.html` plays the simulator's group set as it stands: 14 trees, own life per tree, strangling, Walnut's price, merged breeding, clear and birth, soil without a ceiling.
 
@@ -219,7 +219,7 @@ After this task the owner could play, with fewer pictures.
 
 ### Task 9: Whole check, notes, hand over
 
-- [ ] All checks, one at a time: `forest`, `words`, `hand`, `tally`, `scoring` (rules), then `breach`, `cards`, `life`, `view`, `grove` (browser). Run `breach-check` and `life-check` again with `VIEW=3d` and `VIEW=3d-sprites`. Write down real counts. What was already failing in Task 0 is named as such.
+- [x] All checks, one at a time: `forest`, `words`, `hand`, `tally`, `scoring` (rules), then `breach`, `cards`, `life`, `view`, `grove` (browser). Run `breach-check` and `life-check` again with `VIEW=3d` and `VIEW=3d-sprites`. Write down real counts. What was already failing in Task 0 is named as such.
 - [ ] Self-review against the design, section 4, line by line, on snapshots. Name what a person must judge.
-- [ ] Notes: `memory/2026-12-25-forest-bloom-tree-groups-session.md`, art session note (files, checks), `CLAUDE.md`, playbook lesson, global pointer. Tick this plan. Check links.
+- [x] Notes: `memory/2026-12-25-forest-bloom-tree-groups-session.md`, art session note (files, checks), `CLAUDE.md`, playbook lesson, global pointer. Tick this plan. Check links.
 - [ ] Commit. Send the owner the page file and the four questions of design section 1.
