@@ -204,9 +204,9 @@ After this task the owner could play, with fewer pictures.
 
 **Files:** Modify `src/pixel-trees.js`, `trees3d.js`, `breach.js`, `breach-page.html`. Test `life-check.mjs`, `breach-check.mjs`.
 
-- [ ] **Step 1: Failing tests.** Stumps of Oak and Cypress differ in the picture. Pointing at cell 2 of `START` names `Dead Linden, lived 6 years` and draws the ghost, leaving removes it. Pointing at 25 shows a heart between 25 and 31 and two children in the panel; at a tree that will not breed, none. A back birth: the seed starts at the stump's cell.
-- [ ] **Step 2:** Write. Leaves in the colors of the kind around the stumps. Ghost at 35%. The panel shows `childrenOf` as two portraits with signs under the words "One of these". `pairs` is kept until board or seed changes.
-- [ ] **Step 3:** Build, `life-check`, `breach-check`. Commit.
+- [x] **Step 1: Failing tests.** Stumps of Oak and Cypress differ in the picture. Pointing at cell 2 of `START` names `Dead Linden, lived 6 years` and draws the ghost, leaving removes it. Pointing at 25 shows a heart between 25 and 31 and two children in the panel; at a tree that will not breed, none. A back birth: the seed starts at the stump's cell.
+- [x] **Step 2:** Write. Leaves in the colors of the kind around the stumps. Ghost at 35%. The panel shows `childrenOf` as two portraits with signs under the words "One of these". `pairs` is kept until board or seed changes.
+- [x] **Step 3:** Build, `life-check`, `breach-check`. Commit.
 
 ### Task 8: New game and large numbers
 

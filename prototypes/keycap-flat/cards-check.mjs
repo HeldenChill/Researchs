@@ -141,10 +141,12 @@ const held=async(view,motion='no-preference')=>{
 };
 // All fourteen kinds and both hybrids: the whole card can be read, and the board keeps its size in a low window.
 const room=async view=>{
-  const {p,errors,settle,at,ids,snap}=await open(view),low=()=>p.evaluate(()=>{const c=document.getElementById('card'),s=c.classList.contains('tip')?innerHeight:document.getElementById('side').getBoundingClientRect().bottom,all=[...c.children].filter(e=>e.getBoundingClientRect().height);return {over:Math.round(c.getBoundingClientRect().bottom-s),cut:Math.round(Math.max(...all.map(e=>e.getBoundingClientRect().bottom))-c.getBoundingClientRect().bottom),demo:Math.round(document.getElementById('demo').getBoundingClientRect().height),name:document.getElementById('name').textContent}});
+  const {p,errors,settle,at,ids,snap}=await open(view),low=()=>p.evaluate(()=>{const c=document.getElementById('card'),s=c.classList.contains('tip')?innerHeight:document.getElementById('side').getBoundingClientRect().bottom,all=[...c.children].filter(e=>e.getBoundingClientRect().height);return {over:Math.round(c.getBoundingClientRect().bottom-s),cut:Math.round(Math.max(...all.map(e=>e.getBoundingClientRect().bottom))-c.getBoundingClientRect().bottom),demo:Math.round(Math.max(...['demo','kids'].map(n=>document.getElementById(n).getBoundingClientRect().height))),name:document.getElementById('name').textContent}});
   const bad=[],look=async()=>{const r=await low();if(r.over>0||r.cut>0||r.demo<90)bad.push(JSON.stringify(r))};
   assert.ok(await p.$eval('#stage',s=>s.getBoundingClientRect().width/s.width)>=2,'the board keeps its size');
   for(const id of await ids('store')){await p.hover('#store [data-id="'+id+'"]');await settle();await look()}
+  // Trees that will breed show two children in place of the small board.
+  for(const i of [8,14,25]){await p.mouse.move(...await at(i));await settle();assert.equal(await p.$$eval('#kids .kid',l=>l.length),2);await look();await snap('cards-kids-'+view.height+'-'+i)}
   // The same with the list of points open.
   await p.click('#hand [data-id] button');await p.mouse.click(...await at(32));await settle();assert.ok(await p.$$eval('#story li',l=>l.length)>5);for(const id of (await ids('store')).slice(0,2)){await p.hover('#store [data-id="'+id+'"]');await settle();await look()}await snap('cards-list-'+view.height);
   await p.click('#deck button:nth-child(2)');await p.click('#undo');for(let k=1;k<15;k++){await p.click('#trees button:nth-child('+k+')');await p.mouse.move(...await at(9));await settle();await look();if(k===8)await snap('cards-low-'+view.height);await p.mouse.move(3,300)}

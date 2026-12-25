@@ -90,6 +90,9 @@ export function stump({put},k,c){
   for(let x=-4;x<=3;x++){put(x,-5,c[3]);if(x>-4&&x<3)put(x,-6,c[3])}
   put(-1,-5,c[1]);put(0,-5,c[1]);put(-5,0,c[1]);put(4,0,c[0]);
 }
+// Leaves that lie around a stump, in the colors the tree had. Of a bred tree, half of them are from the other kind.
+export const litter=c=>[c.s,c.gift??c.s].map(k=>kinds[k].bloom??kinds[k].leaf);
+const fallen=({put},rnd,colors)=>{for(let n=0;n<9;n++){const l=colors[n%2],x=Math.round((n%2?1:-1)*(5+rnd()*8)),y=Math.round(rnd()*5)-2;put(x,y,l[2]);put(x+1,y,l[3]);put(x,y+1,l[1])}};
 const cache=new Map();
 export function sprite(key,paint){
   if(cache.has(key))return cache.get(key);
@@ -134,7 +137,7 @@ function graft(b,rnd,low,high,z,old){
   const wide=Math.max(1,Math.round(2.4*z));for(let x=-wide;x<=wide;x++){b.put(x,-cut-up+1,'#ffd23e');b.put(x,-cut-up+2,'#b87412')}
 }
 export function clusterOf(c){
-  if(c.dead)return [[-9,1],[8,3],[1,-5]].map(([x,y],k)=>({x,y,k,what:{stump:true},img:sprite('stump',b=>stump(b,1,STUMP))}));
+  if(c.dead)return [[-9,1],[8,3],[1,-5]].map(([x,y],k)=>({x,y,k,what:{stump:true,leaves:litter(c),k},img:sprite(['stump',c.s,c.gift,k].join(),(b,rnd)=>{stump(b,1,STUMP);fallen(b,rnd,litter(c))})}));
   const st=stageOf(c),all=stands[c.s],n=[Math.min(2,all.length-1),Math.ceil(all.length*.6),all.length,all.length][st],size=[.42,.7,1,.95][st],old=st===3;
   const graftOn=hybrid===1&&c.gift!==null;
   const list=all.slice(0,n).map(([x,y,k],i)=>{

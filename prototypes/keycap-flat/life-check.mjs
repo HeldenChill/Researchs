@@ -1,8 +1,8 @@
 // Checks that trees grow, die, breed and spread roots in motion, from the pixels of the page. The page's clock is stepped 16 ms per picture.
 import puppeteer from '../forestbloom-explainer/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js';
 import assert from 'node:assert/strict';
-import {START,KINDS,year} from './src/forest.js';
-import {ROOT,stageOf} from './src/pixel-trees.js';
+import {START,KINDS,plant,year,cardOf,childrenOf,pure} from './src/forest.js';
+import {ROOT,stageOf,kinds} from './src/pixel-trees.js';
 const LOSS={strangle:'#e0703c',toll:'#d98ae0',birth:'#ff8fa8'}; // as in life.js
 
 const url=process.env.PAGE||new URL('../../docs/explorations/forest-bloom-word-game/breach-trees.html',import.meta.url).href;
@@ -38,6 +38,14 @@ try{
   const drops=(seen,c)=>{const n=seen.filter(f=>f[c][0]>0).map(f=>f[c][4]);return n.filter((x,k)=>k&&x<n[k-1]).length};
   await off();const calm=await picture(),frames=()=>p.evaluate(c=>count(c),FRAME);assert.equal(await frames(),0,'no strip on a forest at rest');
   await p.mouse.move(...await at(28));await run(20);assert.ok(await p.evaluate(c=>tell(28,[c])[0],FRAME)>0,'the pointed tree shows its years');assert.ok(await p.evaluate(c=>tell(27,[c])[0],FRAME)>0,'and so does the tree that Fig will strangle');await off();assert.equal(await picture(),calm);
+  // A dead tree: pointed at, it stands there as a ghost. Two trees that will breed at the year's end have a heart between them.
+  await p.evaluate(()=>{const s=document.getElementById('stage'),g=s.getContext('2d'),ox=Math.floor(s.width/2),oy=Math.floor((s.height-252)/2)+50;
+    window.above=i=>[...g.getImageData(ox+(i%6-Math.floor(i/6))*32-8,oy+(i%6+Math.floor(i/6))*16-34,16,14).data].join();
+    window.middleOf=color=>{const [r,q,b]=color.match(/\w\w/g).map(h=>parseInt(h,16)),d=g.getImageData(0,0,s.width,s.height).data;let n=0,x=0,y=0;for(let k=0;k<d.length;k+=4)if(d[k]===r&&d[k+1]===q&&d[k+2]===b){n++;x+=k/4%s.width;y+=Math.floor(k/4/s.width)}return n?{n,x:x/n-ox,y:y/n-oy}:null}});
+  const above=()=>p.evaluate(()=>above(2)),heart=()=>p.evaluate(()=>middleOf('#ff8fa8')),none=await above();
+  await p.mouse.move(...await at(2));await run(20);assert.notEqual(await above(),none,'the dead tree stands there as a ghost');await off();assert.equal(await picture(),calm);
+  await p.mouse.move(...await at(25));await run(20);{const h=await heart(),[x,y]=[(1-4+1-5)/2*32,(1+4+1+5)/2*16];assert.ok(h&&Math.abs(h.x-x)<6&&Math.abs(h.y-y)<14,'a heart between 25 and 31: '+JSON.stringify(h)+' '+x+','+y)}
+  await p.mouse.move(...await at(27));await run(20);assert.equal(await heart(),null,'cell 27 will not breed');await off();
   // First year: the Fig in cell 28 strangles the tree in cell 27, and the Linden in cell 14 pays for two births.
   const first=year(START.board,START.soil,1).steps.flatMap(s=>s.paid);assert.deepEqual([first.filter(q=>q.why==='strangle').map(q=>[q.i,q.by,q.years]),first.filter(q=>q.i===14).length],[[[27,28,2]],2]);
   const one=await play([27,14,2]);assert.ok(one.filter(f=>f[0][1]>20).length>=15,'vines hold cell 27');assert.ok(one.filter(f=>f[0][0]>0).length>=30,'with its strip');assert.equal(drops(one,1),2,'cell 14 loses twice');assert.equal(one.at(-1).flat().reduce((a,b)=>a+b),0,'nothing stays behind');
@@ -48,6 +56,13 @@ try{
   // Walnut in cell 15 wakes the Fig in cell 21: purple on the way, and the year falls off in purple.
   await p.click('#deck button:nth-child(2)');await p.click('#trees button:nth-child('+(KINDS.findIndex(k=>k.name.endsWith('Walnut'))+1)+')');await p.mouse.click(...await at(15));await off();
   const two=await play([21]);assert.ok(two.filter(f=>f[0][2]>0).length>=12,'the price of being woken is purple');await p.click('#undo');await p.click('#undo');await p.click('#deck button');await off();assert.equal(await picture(),calm);
+  // Rowan with Linden's birth: the stump goes down, and the seed rises from there. The first cell and year in which only this happens come from the simulator.
+  const seeder=childrenOf(pure(4),pure(3))[0];let found=null;
+  for(let i=0;i<36&&!found;i++)if(!START.board[i]){let {board,soil}=plant(START.board,START.soil,i,seeder,1).steps.at(-1);for(let n=2;n<8&&!found;n++){const r=year(board,soil,n);for(const s of r.steps)if(s.births.length===1&&s.births[0].back)found={i,n,j:s.births[0].by[1]};({board,soil}=r.steps.at(-1))}}
+  assert.ok(found);await p.click('#store [data-id] button');await p.mouse.click(...await at(found.i));await off();for(let n=2;n<found.n;n++){await p.click('#year');await p.mouse.click(...await at(found.i));await run(4)}
+  await p.click('#year');const seeds=[];for(;;){seeds.push(...await p.evaluate(()=>Array.from({length:60},()=>{step();return middleOf('#abd16e')})));if(await over())break;assert.ok(seeds.length<2400)}
+  {const x=(found.j%6-Math.floor(found.j/6))*32,y=(found.j%6+Math.floor(found.j/6))*16;assert.ok(seeds.some(s=>s&&s.n<40&&Math.abs(s.x-x)<8&&s.y<y&&s.y>y-60),'the seed rises over the stump of cell '+found.j)}
+  for(let n=1;n<=found.n;n++)await p.click('#undo');await off();assert.equal(await picture(),calm);
   // The third year: a kill, deaths of age and births. Which cells change comes from the simulator. The years before are skipped.
   let {board:start,soil}=START;for(let n=1;n<3;n++){await p.click('#year');({board:start,soil}=year(start,soil,n).steps.at(-1))}
   const before=[1,2].reduce((s,n)=>{const r=year(s.board,s.soil,n);return {...r.steps.at(-1),n:s.n+paid(r)}},{...START,n:0}).n,third=year(start,soil,3),{steps}=third,end=steps.at(-1).board,deaths=steps.flatMap(s=>s.deaths),births=steps.flatMap(s=>s.births);
@@ -63,5 +78,7 @@ try{
   need('breeding',[...new Set(births.flatMap(b=>b.by))],15);
   need('growing',start.map((c,i)=>i).filter(i=>alive(start[i])&&alive(end[i])&&stageOf(start[i])!==stageOf(end[i])),40);
   need('stump gone',start.map((c,i)=>i).filter(i=>start[i]?.dead&&!end[i]),20);
+  // What is left of the Cypress in cell 14 lies in its own colors, not in those of an Oak.
+  const [cypress,oak]=await p.evaluate(l=>tell(14,l),[13,0].map(k=>kinds[k].leaf[2]));assert.ok(end[14].dead&&cypress>3&&!oak,'leaves of Cypress around its stump: '+cypress+' '+oak);
   assert.deepEqual(errors,[]);console.log('Life:',Object.entries(seen).map(([k,v])=>k+' '+v.join('/')).join(', '),'pictures in',f.length*16,'ms OK');
 }finally{await browser.close()}

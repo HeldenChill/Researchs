@@ -29,7 +29,11 @@ const mouse=async()=>{
   const go=async i=>{await p.mouse.move(...await at(i));await settle()};
   await go(21);assert.equal(await text('name'),'Fig');assert.equal(await text('sign'),'This one loses 2 years. 1 cell counts for points');await snap('breach-fig');
   await go(7);assert.equal(await text('name'),'Oak');assert.match(await text('when'),/^Sprout, 12 more years to live\. Acts in 2 years\. Dry dirt\.$/);await snap('breach-behind');
-  await go(25);assert.equal(await text('name'),'Walnut');assert.match(await text('when'),/Rich dirt, \+0\.5×\.$/);await go(2);assert.equal(await text('name'),'Dead Linden');assert.match(await text('does'),/^It lived 6 years\./);
+  await go(25);assert.equal(await text('name'),'Walnut');
+  // It will breed with the Aspen beside it at the year's end: the panel shows both children. A tree that will not breed shows none.
+  const kids=()=>p.$$eval('#kids .kid',l=>l.map(e=>e.title));assert.deepEqual(await kids(),['Walnut','Aspen']);assert.match(await text('kids'),/^One of these/);await snap('breach-kids');
+  await go(14);assert.deepEqual(await kids(),['Cypress × Linden','Linden × Cypress']);assert.match(await text('kids'),/^2 seeds, each one of these/);await go(27);assert.deepEqual(await kids(),[]);await go(2);assert.deepEqual(await kids(),[]);await go(25);
+  assert.match(await text('when'),/Rich dirt, \+0\.5×\.$/);await go(2);assert.equal(await text('name'),'Dead Linden');assert.match(await text('does'),/^It lived 6 years\./);
   await p.click('#trees button:nth-child(2)');await go(32);assert.match(await text('when'),/^Tap to plant/);await snap('breach-plan');
   await p.mouse.click(...await at(32));await settle();
   assert.equal(await text('say'),'Birch planted. Aspen woke 18 trees: +2,341.');

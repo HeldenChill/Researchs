@@ -95,7 +95,7 @@ const cache=new Map();
 export function model(what){
   const key=JSON.stringify(what);let made=cache.get(key);if(made)return made;
   const list=[],b=brush(list),{s,k,old,low}=what;
-  if(what.stump)stump(b,STUMP);
+  if(what.stump){stump(b,STUMP);for(let n=0;n<9;n++){const l=what.leaves[n%2],a=n*2.4+k,r=7+n%3*2.5;b.dot(Math.cos(a)*r,.5,Math.sin(a)*r,1.2,l[2],l[3])}}
   else if(low!==undefined){ // the crown of s on the trunk and low branches of another kind, held by gold tape
     MODELS[low](b,k*.74,coat(low,old),true);
     const crown=[],up=Math.round(7*k),line=Math.round(5*k)+up,r=Math.max(1,Math.round(2.4*k))+.5;MODELS[s](brush(crown),k*.82,coat(s,old),false);

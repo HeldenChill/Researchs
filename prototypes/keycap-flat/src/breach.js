@@ -1,6 +1,6 @@
 // Forest_Bloom as an isometric pixel board in the spirit of Into the Breach. All sprites are drawn here, none are copied.
 // Trees are in pixel-trees.js. Rules come from the simulator.
-import {START,pure,reachOf,lifeLeft,plant,year} from './forest.js';
+import {START,pure,reachOf,childrenOf,pairs,lifeLeft,plant,year} from './forest.js';
 import {ruleOf,doesOf,sentence} from './words.js';
 import {story,flow} from './tally.js';
 import {kinds,canvas,mix,stageOf,stageNames,clusterOf,tinted,hybrid,hybridLooks,setHybrid} from './pixel-trees.js';
@@ -69,7 +69,7 @@ const hit=(i,at,force=1,color='#ffffff')=>{struck[i]={at,force,color}};
 //   grew  {at,was}          its trees change size     dying {at,how,was,by}  its trees fall, the stump is already on the board
 //   gone  {at,was}          a stump leaves            lean  {at,to}          a parent bends to its partner
 //   losing [{at,by,why,years}]  years a tree loses, one after another
-const GROW=400,DIE={age:700,kill:800,toll:600},STUMP={age:.8,kill:.72,toll:.86},SINK=440,LEAN=560,BIRTH=900,DROP=150,LOSE=720;
+const GROW=400,DIE={age:700,kill:800,toll:600},STUMP={age:.8,kill:.72,toll:.86},SINK=440,LEAN=560,BIRTH=900,DROP=150,LOSE=720,SWEEP=520;
 let grew=none(),dying=none(),gone=none(),lean=none(),losing=none();const nets=new Map();
 const calmDown=()=>{for(const e of document.querySelectorAll('.flying'))e.remove();grew=none();dying=none();gone=none();lean=none();losing=none();nets.clear();born.fill(-1e9)};
 const during=(x,len,now)=>x?(now-x.at)/len:1;
@@ -112,9 +112,12 @@ function pressTiles(now){
 }
 // A highlight on one tile. The 3D board paints it on the tile itself.
 const frame=(i,color,fill,dy=0)=>view?view.mark(i,color,fill):edge(pen,ox+left(i),oy+top(i)+dy,color,fill);
+// Who breeds at the end of this year. Asked again only after a move.
+let couples={};
+const matesOf=i=>{if(couples.board!==board||couples.n!==past.length)couples={board,n:past.length,list:pairs(board,soil,past.length+1)};return couples.list.filter(l=>l.includes(i))};
 function plan(){ // which cells the pointed tree, or the tree about to be planted, would change
   const i=pointed>=0?pointed:locked;if(i<0)return null;
-  if(board[i]&&!board[i].dead)return {i,c:board[i],...reachOf(board,i)};
+  if(board[i]&&!board[i].dead)return {i,c:board[i],mates:matesOf(i),...reachOf(board,i)};
   const card=current();if(board[i]?.dead||!card)return {i,hit:[],covered:[],edges:[]};
   const next=[...board],c=next[i]={...tree(card),age:0,worn:0};return {i,c,ghost:c,...reachOf(next,i)};
 }
@@ -175,14 +178,16 @@ function paint(){
     // Vines around the trees of this cell, while a Fig takes years.
     const tight=losing[i]?.find(l=>l.why==='strangle'&&now>=l.at&&now<l.at+LOSE),grip=tight?squeezed((now-tight.at)/LOSE):null;
     // On a turned board the trees of a cell stand in another order.
-    for(const t of view?[...cluster].sort((a,b)=>off(a.x,a.y)[1]-off(b.x,b.y)[1]):cluster){
+    // Over the stumps of a pointed cell the tree that died stands as a ghost.
+    const all=c.dead&&see?.i===i?[...cluster,...clusterOf({...c,dead:false,age:2,worn:0}).map(t=>({...t,faint:true}))]:cluster;
+    for(const t of view?[...all].sort((a,b)=>off(a.x,a.y)[1]-off(b.x,b.y)[1]):all){
       const since=now-born[i]-t.k*70;if(since<0){moving=true;continue}
       if(since<260)moving=true;
       const [sx,sy]=gu>=0&&gu<1&&!fades?t.k<was.length?spring(gu):rise((gu-DUCK)/(1-DUCK)-t.k*.06):fresh<400?rise(fresh/280-t.k*.16):[1,1-.07*bend];
       // The trees lag a little behind their key.
       const up=jump(since,240,5)+Math.round(Math.max(0,-press(i,now))*(.5+t.k%3*.25)),sway=gu>=0&&gu<1&&fades?Math.round(Math.sin(gu*30)):0;
-      shade(t,c.dead?5:Math.max(4,[4,6,9,8][stageOf(c)]));
-      const alpha=ghost?.8:front.includes(i)?.3:1;
+      if(!t.faint)shade(t,c.dead?5:Math.max(4,[4,6,9,8][stageOf(c)]));
+      const alpha=t.faint?.35:ghost?.8:front.includes(i)?.3:1;
       const [tx,ty]=off(t.x*q,t.y*q),bend2=sway+(grip?.shake??0),wide=s*sx*(grip?.sx??1),tall=s*sy*(grip?.sy??1),wind=()=>vines(g,t.img,x+tx+sway,y+ty-up,grip);
       if(solid){view.tree(i,t.what,{x:t.x*q,y:t.y*q,bx,by,up:up-dy,sway:bend2,sx:wide,sy:tall,alpha});if(grip)after.push(wind)}
       else{g.globalAlpha=alpha;stand(g,ink(t.img),x+tx+bend2,y+ty-up,wide,tall);g.globalAlpha=1;if(grip)wind()}
@@ -198,6 +203,7 @@ function paint(){
   }
   // On each cell the signs of what happens there.
   if(see?.c)for(const [j,names] of see.acts){const list=doesOf(see.c.genome).filter(x=>names.includes(x.name));list.forEach((x,k)=>icon(g,x.sign,ox+left(j)+W/2+k*12-(list.length-1)*6,oy+top(j)+H/2+5))}
+  for(const [a,b] of see?.mates??[]){const [p,q]=[a,b].map(middle),x=Math.round((p[0]+q[0])/2),y=Math.round((p[1]+q[1])/2);icon(g,'child',x,y)}
   // Years of life: of the pointed tree and those its rule changes. In a turn: of every tree that is losing some.
   const years=(i,c,losses)=>strip(g,c,ox+left(i)+W/2,oy+top(i)+H-5+shift(i,now),losses);
   if(see?.c)for(const i of new Set([see.i,...see.hit])){const c=board[i]??see.ghost;if(!c.dead)years(i,c)}
@@ -221,7 +227,7 @@ function card(){
   box.hidden=!t&&!see;box.classList.toggle('cell',!!see);const put=(id,t)=>{$(id).textContent=t;$(id).hidden=!t};
   // The rule of a card stands right above it. Once picked it moves to the side, to make room for the plan.
   box.classList.toggle('tip',!!over);if(over){const r=slot(over.id).querySelector('.face').getBoundingClientRect();box.style.setProperty('--x',Math.max(162,Math.min(innerWidth-162,r.left+r.width/2))+'px');box.style.setProperty('--y',innerHeight-r.top+22+'px')}
-  showDemo(t);showParts(t);if(!t&&!see)return;
+  showDemo(t);showKids(!over&&see?.mates||[]);showParts(t);if(!t&&!see)return;
   if(!t&&!c){put('name','Free cell');put('does',cards?'Pick a card, then plant it here.':'');put('sign','');put('when',dirt(see.i)+'.');return}
   if(c?.dead){put('name','Dead '+title(c));put('does','It lived '+many(c.lived,'year')+'. It blocks this cell '+(c.stood?'until next year':'for two more years')+', if nothing clears it.');put('when','');put('sign','');return}
   const w=waits(t);put('name',title(t));put('does',upper(sentence(t))+'.');
@@ -243,6 +249,13 @@ let partsOf='';
 function showParts(t){
   const key=t?JSON.stringify([t.s,t.gift,t.genome]):'';$('parts').hidden=!t;if(key===partsOf)return;partsOf=key;
   $('parts').innerHTML=!t?'':parts(t).map(p=>'<span title="'+p.part+'"><img alt="'+p.part+'" src="'+p.img.toDataURL()+'">'+(p.size?'<b>'+p.size+'</b>':'')+(p.luck?'<img class="drift" alt="'+(p.luck>0?'more':'less')+'" src="'+arrows[p.luck].toDataURL()+'">':'')+(p.kind!=null?'<img class="who" alt="'+kinds[p.kind].name+'" src="'+mini(p.kind).toDataURL()+'">':'')+'</span>').join('');
+}
+// The children two trees can have at the end of this year. They stand in the place of the small board.
+let kidsOf='';
+function showKids(mates){
+  const key=mates.join('/')+hybrid+past.length;$('kids').hidden=!mates.length;if(mates.length)$('demo').hidden=true;if(key===kidsOf)return;kidsOf=key;
+  const all=new Map(mates.flatMap(([a,b])=>childrenOf(board[a],board[b])).map(c=>[title(c),c]));
+  $('kids').innerHTML='<b>'+(mates.length>1?mates.length+' seeds, each one of these':'One of these')+'</b>'+[...all.values()].slice(0,4).map(c=>'<span class="kid" title="'+title(c)+'"><img alt="" src="'+portrait(c).toDataURL()+'"><i>'+doesOf(c.genome).map(x=>'<img alt="'+x.sign+'" src="'+marks[x.sign]+'">').join('')+'</i></span>').join('');
 }
 const demoPen=$('demo').getContext('2d');let demoOf='',demoCell=null,demoFrom=0,playing=false;
 function showDemo(t){
@@ -324,8 +337,11 @@ function cuesOf(steps,first,start){
       by.forEach((k,n)=>add(t+n*90,'lose',{why,by:k,items:list.filter(p=>p.by===k)}));if(by.length)t+=LOSE+(by.length-1)*90;
     };
     let taken=false;const take=()=>{if(!taken){taken=true;takes('strangle');takes('toll')}};
+    // Dead trees that are cleared go down before anything else is told, and a seed that comes back rises from there.
+    let swept=false;const sweep=()=>{if(swept)return;swept=true;step.cleared.forEach((c,k)=>add(t+k*90,'clear',c));if(step.cleared.length)t+=SWEEP*.8+(step.cleared.length-1)*90};
     const beats=story(step,before).filter(b=>!silent||!['pay','times','close'].includes(b.type)),source=beats.find(b=>b.type==='wake'&&!b.wave)?.cells[0]??0;
     for(const b of beats){
+      if(b.type!=='wake')sweep();
       if(b.type==='wake'){ // a ripple through the keys, away from the first tree
         const far=i=>b.wave?Math.max(Math.abs(i%N-source%N),Math.abs(Math.floor(i/N)-Math.floor(source/N))):0,rings=[...new Set(b.cells.map(far))].sort((a,c)=>a-c);
         for(const [k,d] of rings.entries())add(t+k*62,'stir',{cells:b.cells.filter(i=>far(i)===d),woken:!!b.wave,rank:k,web:b.wave&&!k&&before[source]&&ruleOf(before[source]).reach.roots?{i:source,...reachOf(before,source)}:null});
@@ -352,7 +368,7 @@ function cuesOf(steps,first,start){
         add(t,'fall',{b});add(t+DIE[b.how]*STUMP[b.how],'thud',{b});t+={age:560,kill:600,toll:380}[b.how];
       }
     }
-    take();if(fell)t+=260;else breed(own,prices);breed(side,prices);
+    sweep();take();if(fell)t+=260;else breed(own,prices);breed(side,prices);
     t+=steps[n+1]?200:0;add(t,'board',{board:step.board,soil:step.soil});before=step.board;
   });
   return list.sort((a,b)=>a.at-b.at);
@@ -433,11 +449,14 @@ function begin(c,now,quiet){
     if(c.why!=='birth')play(c.why==='toll'?'activate':'attach',1,.6);
   }else if(c.type==='thud'){
     play('death',0,1);jolt(b.how==='kill'?6:3);for(const i of b.cells)knock(i,now,b.how==='kill'?1.3:.8,b.how==='age'?'#c9ab80':CREEP[b.how]);
+  }else if(c.type==='clear'){
+    if(quiet||!board[c.i]?.dead)return;gone[c.i]={at:now,was:board[c.i]};board=[...board];board[c.i]=null;knock(c.by,now,.8);play('attach',1,.6);
+    effect(now,SWEEP,(g,u)=>{const [x,y]=middle(c.i);icon(g,'clear',x,y-20-Math.round(8*easeOutCubic(u)))});
   }else if(c.type==='breed'){
-    const [p,q]=b.by.map(middle),d=Math.hypot(q[0]-p[0],q[1]-p[1])||1,to=[(q[0]-p[0])/d*9,(q[1]-p[1])/d*9];
+    const from=b.back?[b.by[1],b.by[1]]:b.by,[p,q]=b.by.map(middle),d=Math.hypot(q[0]-p[0],q[1]-p[1])||1,to=[(q[0]-p[0])/d*9,(q[1]-p[1])/d*9];
     line('','child',title(b.card)+': a seed for the store','','');if(quiet)return;
-    lean[b.by[0]]={at:now,to};lean[b.by[1]]={at:now,to:[-to[0],-to[1]]};play('attach',2,.6);
-    const goal=store(b),card={...b.card,by:b.from};show(BIRTH,(g,u)=>birth(g,b.by.map(middle),goal,card,u));
+    if(!b.back){lean[b.by[0]]={at:now,to};lean[b.by[1]]={at:now,to:[-to[0],-to[1]]}}play('attach',2,.6);
+    const goal=store(b),card={...b.card,by:b.from};show(BIRTH,(g,u)=>birth(g,from.map(middle),goal,card,u));
   }else if(c.type==='seed'){for(const i of b.by)knock(i,now,.6,'#ff8fa8');play('score',c.rank,.6)
   }else if(c.type==='home'){
     const id=kids.get(b);coming.delete(id);if(!quiet){bar();play('return',c.rank,.6);slot(id)?.animate([{transform:'translateY(-26px) scale(1.15,.8)'},{transform:'translateY(5px) scale(.94,1.06)',offset:.55},{transform:'none'}],{duration:280/rate,easing:'ease-in'})}
