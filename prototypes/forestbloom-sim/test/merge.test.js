@@ -113,6 +113,11 @@ test("recipe 2: passed on, it is Linden's birth again", () => {
   assert.ok(!clearsAndBears(oak.rules[0]));
   assert.deepEqual(mergeTrees(bearer, G('Oak'), BEAR).rules[0].do, [CLEAR, pts(10)]);
 });
+test('recipe 2 is in the set (owner, 2026-12-25), recipe 1 is not, and an empty list plays the set before', () => {
+  const made = (other, does, cfg) => Array.from({ length: 40 }, (_, i) => breed(G('Rowan'), G(other), makeRng(i), cfg)).filter((c) => does(c.rules[0])).length, bears = (cfg) => made('Linden', clearsAndBears, cfg);
+  assert.ok(bears(CFG) >= 10, `${bears(CFG)}`);
+  assert.deepEqual([bears({ ...CFG, recipes: BEAR }), bears({ ...CFG, recipes: [] }), made('Aspen', clearsAndWakes, CFG)], [bears(CFG), 0, 0]);
+});
 // Every number rolls once, in this order: life, reach, then the abilities. 0 falls, 0.5 stays, 0.99 rises.
 const rolls = (...list) => ({ next: () => { if (!list.length) throw new Error('one roll too many'); return list.shift(); }, left: () => list.length });
 const drift = (body, other, list, limits) => {
@@ -201,7 +206,7 @@ test('names stay short', () => {
     assert.deepEqual(c.lineage, { parents, gen });
   }
 });
-for (const [recipes, made] of [[undefined, (r) => clearsAndWakes(r) || clearsAndBears(r)], [RAISE, clearsAndWakes], [BEAR, clearsAndBears]]) test(`deep lines stay sound, recipes: ${recipes ?? 'none'}`, async () => {
+for (const [recipes, made] of [[[], (r) => clearsAndWakes(r) || clearsAndBears(r)], [RAISE, clearsAndWakes], [undefined, clearsAndBears]]) test(`deep lines stay sound, recipes: ${recipes?.join() ?? 'the set'}`, async () => {
   const rng = makeRng(7), pool = [...KINDS], cfg = { ...CFG, mutationChance: 1, recipes };
   let deepest = 0, found = 0;
   const inside = (d) => d.verb !== 'add' || d.to || (d.amount.times ? d.amount.times >= 3 && d.amount.times <= 14 : d.amount >= 10 && d.amount <= 50);
@@ -218,7 +223,7 @@ for (const [recipes, made] of [[undefined, (r) => clearsAndWakes(r) || clearsAnd
     await pace();
   }
   assert.ok(deepest > 10, `generation ${deepest}`);
-  assert.ok(recipes ? found > 10 : found === 0, `${found}`); // enough to say something
+  assert.ok(recipes?.length === 0 ? found === 0 : found > 10, `${found}`); // enough to say something
 });
 test('only for the group set', () => {
   assert.throws(() => breed(G('Oak'), G('Aspen'), makeRng(1), { ...CFG, presetSet: 'classic' }), /breedRule/);

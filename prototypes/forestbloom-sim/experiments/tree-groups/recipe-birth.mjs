@@ -25,8 +25,8 @@ import { chainGap, compare, plantedSort } from './recipe.mjs';
 
 const SORT = 'clear + birth', FILE = new URL('./evidence/recipe-birth.jsonl', import.meta.url), id = (r) => `${r.part}|${r.side}|${r.bot}|${r.seed}`;
 const PARTS = {
-  games: { last: 300, without: {}, with: { recipes: ['birth'] } },
-  stress: { last: 200, without: { bestSeeds: true }, with: { bestSeeds: true, recipes: ['birth'], rowanBears: true } },
+  games: { last: 300, without: { recipes: [] }, with: { recipes: ['birth'] } },
+  stress: { last: 200, without: { bestSeeds: true, recipes: [] }, with: { bestSeeds: true, recipes: ['birth'], rowanBears: true } },
 };
 const read = () => (existsSync(FILE) ? readFileSync(FILE, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
 

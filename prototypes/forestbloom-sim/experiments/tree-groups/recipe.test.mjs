@@ -35,7 +35,7 @@ test('chain gap: chains of 3+ per game, with less without, and its 95% interval'
   assert.equal(g.mean, 1);
   assert.ok(Math.abs(g.high - 1 - 2.023 * Math.sqrt(40 / 39 / 40)) < 1e-9 && Math.abs(g.low + g.high - 2) < 1e-9, JSON.stringify(g));
 });
-test('the switches: recipes off by default, and a game where every Rowan clears and wakes', () => {
+test('the switches: recipes, and a game where every Rowan clears and wakes', () => {
   const rowan = (more) => { const s = newGame({ set: 'groups', seed: 1, ...more }); return [s.cfg.recipes, s.pool.find((g) => g.name === 'Rowan').rules[0].do.map((d) => d.op ?? d.verb)]; };
   assert.deepEqual([rowan(), rowan({ recipes: ['wake'] }), rowan({ rowanWakes: true })], [[undefined, ['remove', 'add']], [['wake'], ['remove', 'add']], [undefined, ['remove', 'activate']]]);
 });

@@ -31,8 +31,8 @@ import { PLANTERS, ended, median, readGame, steps, sum, topSort } from './breed-
 const at = (name) => new URL(`./evidence/${name}.jsonl`, import.meta.url), id = (r) => `${r.part}|${r.bot}|${r.seed}`;
 const read = (name) => (existsSync(at(name)) ? readFileSync(at(name), 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
 const SORT = 'clear + wake', PARTS = {
-  games: [PLANTERS, 1, 40, { recipes: ['wake'] }], stress: [['farmer'], 1, 20, { rowanWakes: true }],
-  fresh: [PLANTERS, 41, 80, { recipes: ['wake'] }], 'fresh without': [PLANTERS, 41, 80, {}],
+  games: [PLANTERS, 1, 40, { recipes: ['wake'] }], stress: [['farmer'], 1, 20, { rowanWakes: true, recipes: [] }],
+  fresh: [PLANTERS, 41, 80, { recipes: ['wake'] }], 'fresh without': [PLANTERS, 41, 80, { recipes: [] }],
 };
 
 async function play(part, pacer) {

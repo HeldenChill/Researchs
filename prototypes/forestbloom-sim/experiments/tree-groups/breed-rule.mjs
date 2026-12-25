@@ -49,7 +49,7 @@
 //   because Linden already took a year for a forced birth, about the same price. So 7 is open for network, 8 fails for network by little, saver passes all.
 // Result: births 142 to 57 and 137 to 125 a game, score x 1.5 for both bots, seeds 21 to 40 x 1.8. Each bot fails at most one rule per 20 seeds, never the same one
 //   twice. One game of 80 is above 10 times the middle one (network, seed 35), and rich soil makes it, not breeding. See REPORT.md.
-// Since then in the group set (owner: "yes"): side cost is the set as it is, side coins the set before. Played after that answer, without a rule to pass:
+// Since then in the group set (owner: "yes"): side cost is the set of that day, without recipe 2, side coins the set before. Played after that answer, without a rule to pass:
 //   farmer and scorer, to see whether fewer births hurt a player who only pays with seeds. Prediction: farmer x 0.7 to 1, scorer about 1.
 // What neither can show: these bots never choose who stands beside whom. A tree counts as planted when it is alive at a season's end.
 import os from 'node:os';
@@ -64,7 +64,8 @@ const FILES = { age: 'breed-rule', merge: 'merge-rule' };
 const fileOf = (rule) => new URL(`./evidence/${FILES[rule]}.jsonl`, import.meta.url), sideOf = (r) => r.side ?? r.breedRule, id = (r) => `${sideOf(r)}|${r.bot}|${r.seed}`;
 const read = (rule) => (existsSync(fileOf(rule)) ? readFileSync(fileOf(rule), 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
 const OPEN = { range: 3, points: Infinity, times: Infinity, soil: Infinity, boost: Infinity, years: Infinity };
-const SIDES = { rare: { breedCost: 0 }, open: { mergeMax: OPEN, breedCost: 0 }, picky: { bestSeeds: true, breedCost: 0 }, cost: {}, 'cost-picky': { bestSeeds: true } }, OLD = ['free', 'life'], coinsOf = (side) => (side.includes('picky') ? 'coins-picky' : 'coins');
+const NONE = { recipes: [] }; // played before recipe 2 was in the set
+const SIDES = { rare: { breedCost: 0, ...NONE }, open: { mergeMax: OPEN, breedCost: 0, ...NONE }, picky: { bestSeeds: true, breedCost: 0, ...NONE }, cost: NONE, 'cost-picky': { bestSeeds: true, ...NONE } }, OLD = ['free', 'life'], coinsOf = (side) => (side.includes('picky') ? 'coins-picky' : 'coins');
 export const PLANTERS = ['network', 'saver'];
 const jobs = (side, first, bots) => (OLD.includes(side) ? [] : [coinsOf(side), side]).flatMap((k) => [...PARTS['bots-new'], ...PARTS['scorer-new']].filter((j) => bots.includes(j.bot)).map((j) => ({ ...j, seed: j.seed + first, side: k, breedRule: SIDES[k] ? 'merge' : k.replace('-picky', '') })));
 const slot = (name) => { const g = Number(name.match(/ g(\d+)$/)?.[1] ?? 0); return g === 0 ? 'first' : g < 3 ? 'gen 1 to 2' : 'gen 3+'; };

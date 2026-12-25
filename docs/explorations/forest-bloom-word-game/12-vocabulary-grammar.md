@@ -195,7 +195,7 @@ L14 to L21 hold for the group set only. In the older sets a child mixes as in L1
 
 **L20 is not in the set**, its tree did not pass the test ([recipe 1](../../../.cursor/plans/design/2026-12-25-forest-bloom-recipe-clear-and-wake.md)): only the switch `recipes: ['wake']` makes such a tree.
 
-**L21 is not in the set yet.** Its tree passed the test, the owner decides ([recipe 2](../../../.cursor/plans/design/2026-12-25-forest-bloom-recipe-clear-and-birth.md)): only the switch `recipes: ['birth']` makes such a tree. Its sentence says `create copy to store`.
+**L21 is in the set** since 2026-12-25, its tree passed the test ([recipe 2](../../../.cursor/plans/design/2026-12-25-forest-bloom-recipe-clear-and-birth.md)). `recipes: []` plays the set without it. Its sentence says `create copy to store`.
 
 **L17 to L19 are in the group set** since 2026-12-25 ([design](../../../.cursor/plans/design/2026-12-25-forest-bloom-merging-abilities.md)). They stand in place of L10, L15 and the cost in W7. The simulator still plays the older rule with `breedRule: 'coins'`, and there L15 holds.
 

@@ -1,6 +1,6 @@
 # Forest_Bloom: recipe 2, clear and birth
 
-**Status:** 2026-12-25. Approved by the owner, together with the plan and carrying it out. [Plan](../implement/2026-12-25-forest-bloom-recipe-clear-and-birth.md). **Built and tested: it passes all rules** ([report](../../../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#recipe-2-clear-and-birth)). It stays off, `recipes: ['birth']`, until the owner says whether it goes into the set. It follows [recipe 1](2026-12-25-forest-bloom-recipe-clear-and-wake.md), which did not pass.
+**Status:** 2026-12-25. Approved by the owner, together with the plan and carrying it out. [Plan](../implement/2026-12-25-forest-bloom-recipe-clear-and-birth.md). **Built and tested: it passes all rules** ([report](../../../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#recipe-2-clear-and-birth)). **In the group set since then (owner: "yes").** `recipes: []` plays the set without it. It follows [recipe 1](2026-12-25-forest-bloom-recipe-clear-and-wake.md), which did not pass.
 **Comes from:** step C of [merged breeding](2026-12-25-forest-bloom-merging-abilities.md#5-step-c-recipes), and the open idea of 2026-12-16 that a line outlives its trees.
 
 ## 1. What it is

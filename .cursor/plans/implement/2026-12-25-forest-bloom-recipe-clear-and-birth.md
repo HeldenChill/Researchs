@@ -78,4 +78,4 @@
 - [x] **Step 1:** Full suite in serial parts, expected 0 failures.
 - [x] **Step 2:** `node recipe-birth.mjs games`, then `node recipe-birth.mjs stress`. Look into the highest game before naming a cause.
 - [x] **Step 3:** Report section "Recipe 2, clear and birth" with each verdict, wrong predictions and what is within luck. Update the design status, session memory, index lines, playbook if a lesson came out. Commit.
-- [ ] **Step 4: Owner gate.** Asked 2026-12-25, answer open. Ask whether it goes into the set. Keep the default until then.
+- [x] **Step 4: Owner gate.** Asked 2026-12-25, answer: yes, into the set. `recipes` unset now means `['birth']` with merged breeding, `[]` means none. The scripts of older tests play `[]`, so their saved games stay valid.
