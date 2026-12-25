@@ -3,11 +3,12 @@
   Sync shared Claude/Cursor AI config between a central repo and a Unity project.
 
 .DESCRIPTION
-  Run from inside a target project root (the folder containing project.config.json).
+  Run pull and push from inside a target project root (the folder containing project.config.json).
 
   Directions:
     pull  (default)  master repo -> project.   Fills double-brace placeholders from project.config.json.
     push             project -> master repo.    De-tokenizes project values back to double-brace placeholders.
+    status           print the sync state of every project near the shared repo. Reads only; runs from any folder.
 
   Buckets (from manifest.json):
     universal  copied verbatim both ways.
@@ -24,7 +25,7 @@
   push refuses to run while the shared repo is on main or master.
 
 .PARAMETER Direction
-  pull | push   (default pull)
+  pull | push | status   (default pull)
 
 .PARAMETER SharedRepo
   Path to the master repo. Defaults to env SHARED_CONFIG_DIR, then this script's own folder when it
@@ -42,11 +43,13 @@
   .\sync.ps1 -WhatIf               # dry-run pull
 .EXAMPLE
   .\sync.ps1 push -WhatIf          # preview pushing local edits up to master
+.EXAMPLE
+  .\sync.ps1 status                # which projects are behind
 #>
 [CmdletBinding()]
 param(
   [Parameter(Position = 0)]
-  [ValidateSet('pull', 'push')]
+  [ValidateSet('pull', 'push', 'status')]
   [string]$Direction = 'pull',
 
   [string]$SharedRepo,
@@ -62,7 +65,7 @@ $ErrorActionPreference = 'Stop'
 $ProjectRoot = (Get-Location).Path
 $ConfigPath  = Join-Path $ProjectRoot 'project.config.json'
 
-if (-not (Test-Path $ConfigPath)) {
+if ($Direction -ne 'status' -and -not (Test-Path $ConfigPath)) {
   Write-Error "project.config.json not found in $ProjectRoot. Run this from a project root, or copy project.config.template.json from the shared repo and fill it in."
   exit 1
 }
@@ -89,6 +92,11 @@ if ($Direction -eq 'push') {
     Write-Error "Refusing to push into the shared repo on '$branch'. Create a branch first: git -C `"$SharedRepo`" checkout -b <topic>; then open a PR (DQ6)."
     exit 1
   }
+}
+
+if ($Direction -eq 'status') {
+  & node (Join-Path $SharedRepo 'tools\sync\status.js') --shared $SharedRepo
+  exit $LASTEXITCODE
 }
 
 # --- Everything else runs in Node -----------------------------------------

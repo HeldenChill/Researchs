@@ -22,7 +22,7 @@ Location of the shared repo: pass `-SharedRepo <path>` to `sync.ps1` or set `$en
 
 | File | Made from |
 |---|---|
-| `.claude/settings.json` `hooks` key | the Universal base `files/claude/settings.json` + every installed package's `AI~/hooks/hooks.json`; every other key in the file is the project's and is kept |
+| `.claude/settings.json` `hooks` key | the Universal base `files/claude/settings.json` + every installed package's `AI~/hooks/hooks.json`; the project's own hooks and every other key in the file are kept |
 | `.claude/rules/pkg-*.md`, `.claude/hooks/pkg-*`, `.claude/tools/pkg-*`, `.claude/skills/pkg-*/` | installed packages' `AI~/` folders; each carries a `GENERATED from com.hung.<x>@<version>` header |
 | `.cursor/pkg-ai-index.md` | installed packages' `AI~/knowledge/` and `AI~/playbooks/` |
 | the table between `<!-- GENERATED:REGISTRY:BEGIN -->` and `<!-- GENERATED:REGISTRY:END -->` in `AGENTS.md` | every `.claude/rules/*.md`, tagged Universal / Framework / Project |
@@ -48,7 +48,7 @@ Every Universal file is classified in `manifest.json` by bucket:
 
 **Gemini / Antigravity / Codex config:** `GEMINI.md` is seeded from `files/gemini/` when missing and never overwritten; `.agents/rules/` is retired. Universal: the skill folders under `.agents/skills/` listed in `manifest.json` `skillDirs` (Superpowers workflow skills + `caveman`, copied from upstream; `subagent-driven-development` and `dispatching-parallel-agents` are deliberately not shipped). A shipped file is rewritten when missing or different, unless edited locally since the last pull; an extra file is deleted only when master shipped it at the last pull and it is unedited, else kept with a warning. Project-only Gemini skills live in other `.agents/skills/<name>/` folders and are local.
 
-**Retired files:** `manifest.json` `removed` lists files master no longer ships. When packages resolve, pull deletes a project's copy only if it equals the archived retirement source after token filling and BOM/EOL normalization; an edited copy is kept with a warning, to merge or delete by hand.
+**Retired files:** `manifest.json` `removed` lists files master no longer ships. When packages resolve, pull deletes a project's copy only if it equals the archived source or, for universal files, any version master ever shipped (BOM and line endings ignored); an edited copy is kept with a warning, to merge or delete by hand.
 
 ---
 
@@ -72,6 +72,18 @@ The shared SessionStart memory hook reads this index, emits `HUB:` rows within a
 
 ---
 
+## Playbook standard
+
+A playbook in `.cursor/playbooks/` is a procedure done more than once, read on demand.
+
+- **Linked:** a rule, `project-values.md` or an indexed memory points to it where the need comes up. Nobody finds a playbook without a link.
+- **Short:** about 20 KB at most, so one read takes all of it.
+- **Procedure only:** dated lessons, run logs and evidence go to `<name>-lessons.md` next to it, linked from the playbook.
+- **Right home:** a constraint is a rule, a fact is a memory. Use a skill only when no rule or memory would naturally point to the procedure, because every skill description loads each session.
+- **Old oversized playbooks:** split them when you next work on them, not in a separate cleanup.
+
+---
+
 ## The two sync directions
 
 | Direction | Command | What it does |
@@ -85,6 +97,8 @@ Always run with `-WhatIf` first.
 
 ## Supporting docs
 
+- Adoption, routine sync, sharing a skill, handing a plan to Gemini: `docs/ai-config-adoption.md` in the shared repo
+- Shrinking what a session loads: `docs/reduce-coldstart-context.md` in the shared repo
 - Full mechanics, gotchas, and extension guide: `docs/sync-system.md` in the shared repo
 - Token values for this project: `project.config.json` in this project root
 - File-to-bucket mapping and the `removed` list: `manifest.json` in the shared repo

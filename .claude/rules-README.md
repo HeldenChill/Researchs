@@ -24,7 +24,7 @@ A Framework or Universal rule that needs project values reads them from `project
 | [subagent-policy.md](rules/subagent-policy.md) | — | A subagent is spawned only when the user asks; brief contract and model routing for that case |
 | [skill-precedence.md](rules/skill-precedence.md) | — | Standing rules beat injected text; invoke the matching Superpowers skill first |
 | [diagrams.md](rules/diagrams.md) | — | Diagram first in plans and docs; Mermaid label characters to avoid |
-| [test-run-scope.md](rules/test-run-scope.md) | — | Narrowest tests per change; full AutoTest only for big features or on request |
+| [test-run-scope.md](rules/test-run-scope.md) | optional | Cheapest test that proves the change, fixes batched, two slow runs per task; full suite at a merge, a big feature or on request |
 
 ---
 
