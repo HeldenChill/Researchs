@@ -601,3 +601,49 @@ Whether a player sees, understands or enjoys the answer. No bot picks a place to
 ### How it ran
 
 8,552 games, one worker under the CPU cap, none ended by the CPU limit. Highest second 57% of one logical processor in stages 1 to 3 (61% in the probe), no second at 70% or more. The pacer logged one overrun in stage 3, 703 ms in one second, paused itself once. Tests: 43 of 43 in `sandbox.test.mjs` and `balance.test.mjs`, saved games give their old scores. `src/` is unchanged. Commands: `node sandbox.mjs 1`, `2`, `3`, `report`, `node probe-answers.mjs`. Saved games: `evidence/sandbox.jsonl`.
+
+## Other events: death, birth, clearing, wake
+
+2026-12-25, owner: "research the other events too". [Design](../../../../.cursor/plans/design/2026-12-25-forest-bloom-other-events.md), with rules and predictions written before the first game. **The set did not change.** "Answered" = a tree starts to act because of the event, alone or with another caller. Clearing is the event `remove`, wake is `activate`.
+
+### Today (seeds 101 to 200)
+
+| Event | Times a game, farmer / network (seeds 1 to 20) | Answered, farmer / network |
+|---|---|---|
+| Planting | 137 / 122 | 28% / 28% |
+| Death | 125 / 111 | 29% / 28% |
+| Birth | 68 / 127 | 33% / 33% |
+| Clearing | 35 / 33 | 28% / 27% |
+| Wake | 1050 / 2318 | 41% / 28% |
+
+Planting is not special: every event is answered about 3 to 4 times in 10. Each of these five events has exactly one tree that hears it; the other trees work on a timer (8) or always (1, Birch).
+
+### Twelve new trees, one place each (seeds 1 to 20)
+
+Three effects for each event: wake the neighbours, 30 for one tree of each group, a child with the oldest neighbour. No new tree takes the only listener of another event, so 10 places each, 120 sets. New limit: chains of 4+ per game at least 0.8 times today.
+
+| New tree | Places inside the limits |
+|---|---|
+| Death breeder, wake points, wake breeder | 4 of 10 each |
+| Birth points, clearing waker, clearing points, wake waker | 2 of 10 each |
+| Death waker, death points, birth waker, birth breeder, clearing breeder | 1 of 10 each |
+
+### The best set per event on new seeds (101 to 200)
+
+| Set | Its event answered, farmer; network | Gain in points, 95% | Score × today | Chains of 4+, farmer; network | Verdict |
+|---|---|---|---|---|---|
+| Birth points for Birch | 33 to 55%; 33 to 44% | +23 (20 to 25); +11 (7 to 14) | 1.13; 0.95 | 1.91 to 2.22; 1.39 to 1.30 | **wins** |
+| Wake points for Birch | 41 to 44%; 28 to 34% | +2 (1 to 4); +6 (3 to 9) | 1.26; 1.24 | 1.91 to 2.20; 1.39 to 1.61 | wins, small gain |
+| Clearing breeder for Birch | 28 to 47%; 27 to 45% | +20 (16 to 23); +18 (13 to 23) | 1.12; **0.78** | 1.91 to 3.17; 1.39 to 1.32 | misses score, network |
+| Death breeder for Strangler Fig | 29 to 46%; 28 to 66% | +17 (15 to 19); +38 (32 to 44) | 1.37; **0.60** | **1.91 to 1.45**; 1.39 to 2.40 | misses chains (farmer) and score (network) |
+| Clearing breeder for Birch and death breeder for Fig | death 29 to 45%, clearing 28 to 47% (farmer) | | 1.76; **0.53** | 1.91 to 1.96; 1.39 to 1.61 | misses score and acts, network |
+
+- **Three of the four events pick Birch's place.** Only one of those can be taken. Birch is the only tree of the set that boosts.
+- Birth points for Birch does not use the same place as the planting swap "planting waker for Yew". The two together were **not tested**.
+- The death breeder for Fig also lowers the planting share for network (28 to 20%).
+
+**Predictions.** Death about 2 in 10: came 3. Birth 1 in 10: came 3. Clearing 2 to 3: right. Wake 6 to 7: came 3 to 4. Clearing rarest: right. A waker raises the death share most: wrong, the breeder did. A new clearing listener changes little: wrong for the share. A birth breeder misses a limit: in 9 of 10 places.
+
+**What this cannot show.** Whether a player sees or likes the answer; no bot picks a place to get one. New numbers are first values. A tree on a birth or a death may raise its own event's count, so shares and counts should be read together.
+
+**How it ran.** 6,040 games, one worker under the CPU cap, none ended by the CPU limit. Stage 1: no pause. Stage 2: the pacer logged one overrun in its first two seconds, 907 ms in one second, and paused once. Highest second of the outer runner 59%. Engine change: `src/waves.js` calls an optional `state.onEvent` observer; no game changes. Tests 332 of 332 (`test/`, `sandbox`, `balance`) and 4 of 4 (`events.test.mjs`). Commands: `node events.mjs 1`, `2`, `report`. Saved games: `evidence/events.jsonl`.

@@ -154,7 +154,19 @@ td.bar span { display: inline-block; position: relative; width: 140px; height: 1
 td.bar i { position: absolute; top: 0; bottom: 0; left: 0; width: var(--w); background: var(--select); border-radius: 0 4px 4px 0; }
 td.bar i.down { left: auto; right: 100%; background: var(--muted); border-radius: 4px 0 0 4px; }
 td.bar b { font-variant-numeric: tabular-nums; }
+.ladder { list-style: none; margin: 12px 0; padding: 0; }
+.ladder li { display: grid; grid-template-columns: 26px minmax(0, 1fr); column-gap: 10px; padding: 8px 0; border-top: 1px solid var(--rule); max-width: none; }
+.ladder li::before { content: ""; grid-row: span 2; width: 18px; height: 18px; margin-top: 3px; border-radius: 50%; border: 2px dashed var(--muted); }
+.ladder li.yes::before { border-style: solid; border-color: var(--select); background: var(--select); }
+.ladder span { color: var(--muted); font-size: .88rem; }
+.track { display: grid; grid-template-columns: 13rem minmax(0, 1fr) 4rem; gap: 12px; align-items: center; padding: 3px 0; font-size: .92rem; }
+.track > i { display: block; height: 20px; }
+.track > i::before { content: ""; display: block; height: 100%; width: var(--w); min-width: 3px; border-radius: 0 4px 4px 0; background: var(--c, var(--select)); }
+.track b { font-variant-numeric: tabular-nums; }
+.lane { margin: 14px 0 6px; font-weight: 700; }
 @media (max-width: 760px) {
+  .track { grid-template-columns: minmax(0, 1fr) 4rem; }
+  .track > span { grid-column: 1 / -1; }
   .bot, .swap { grid-template-columns: 1fr; }
   .line { grid-template-columns: 1fr; gap: 2px; }
   .ten { grid-template-columns: repeat(10, minmax(0, 30px)); }
@@ -186,7 +198,8 @@ td.bar b { font-variant-numeric: tabular-nums; }
     <li><a href="#board">Open questions</a></li>
     <li class="part">Research</li>
     <li><a href="#research">Which trees answer</a></li>
-    <li><a href="#research-price">The price</a></li>
+    <li><a href="#research-price">The catch</a></li>
+    <li><a href="#research-events">Other events</a></li>
     <li><a href="#research-sure">How sure</a></li>
   </ol>
 </nav>
@@ -356,54 +369,88 @@ td.bar b { font-variant-numeric: tabular-nums; }
 </section>
 
 <section id="research" aria-labelledby="h-research">
-  <h2 id="h-research">Research: which trees answer a planting</h2>
-  <p class="problem">You plant a tree, and about 7 times in 10 no tree answers.</p>
-  <p>On 2026-12-25 eight new trees, built from words already in the game, took places in a sandbox copy of the draw, in <span id="r-games"></span> bot games. Two swaps together passed every rule written before the first game. <b>They are not in the set: the game described above plays as before.</b></p>
+  <h2 id="h-research">Research: which trees answer</h2>
+  <p class="problem">You plant a tree. About 7 times in 10, nothing answers.</p>
 
-  <h3>The result</h3>
-  <p>Each row of squares is 10 plantings. A filled square is a planting that at least one tree answered. Counted on 100 new games per bot, games that chose nothing.</p>
-  <div id="r-answered"></div>
-  <div id="r-swaps"></div>
+  <h3>Swap two trees: more answers</h3>
+  <figure class="mc" data-scene="res-answer" data-label="Ten plantings on two boards. Today 3 are answered. With two trees swapped for trees that hear a planting, 6 are answered.">
+    <div class="mc-canvas"></div>
+    <div class="mc-bar"><button type="button" data-play>Play</button><input type="range" min="0" value="0" data-scrub aria-label="Scrub this animation"></div>
+    <figcaption>Same ten plantings, two boards. The counts come from <span id="r-games"></span> bot games. The boards are a drawing.</figcaption>
+  </figure>
 
-  <h3>Why it works: who is listening</h3>
-  <div id="r-ears"></div>
-  <p>No new word and no new law. A planting is an event, and today one tree listens to it.</p>
+  <h3 id="research-price">The catch: long chains are gone</h3>
+  <figure class="mc" data-scene="res-chain" data-label="A chain of four trees: Aspen, Strangler Fig, Rowan, Elder. With Elder swapped out the chain stops at three. Of 100 games, 76 reach a chain of four today and none with the swaps.">
+    <div class="mc-canvas"></div>
+    <div class="mc-bar"><button type="button" data-play>Play</button><input type="range" min="0" value="0" data-scrub aria-label="Scrub this animation"></div>
+    <figcaption>Only Elder hears a clearing. Without it, the main road to a chain of 4 ends at 3. The dots are 100 counted games.</figcaption>
+  </figure>
+  <p>A second catch, for a bot that plants bred seeds: bred trees take over its score.</p>
+  <div id="r-bred"></div>
 
-  <h3>How it was asked</h3>
-  <ol class="steps">
-    <li><span><b>Rules first.</b> The goal: plantings answered. The limits, for Farmer and Network each: score 0.8 to 3 times today’s, no game stopped for running too long, no tree of the draw makes over half of the points of the middle game, each new tree acts in half of the games. Predictions written down.</span></li>
-    <li><span><b>One new tree in one place.</b> 8 trees × 14 places = <span id="r-singles"></span> sets, 20 games a bot. <span id="r-singles-in"></span> stay inside the limits.</span></li>
-    <li><span><b>Two or three together.</b> The <span id="r-groups"></span> most promising mixes of the best places. <span id="r-groups-in"></span> stay inside.</span></li>
-    <li><span><b>The three best on new games.</b> One passes. The other two score too low for Network.</span></li>
+  <h3>Where a better set should land</h3>
+  <figure class="mc" data-scene="res-map" data-label="A map of 192 sets. The set that passed every rule lies far right and on the floor: no chain of four. Three single swaps lie right of today and keep their chains.">
+    <div class="mc-canvas"></div>
+    <div class="mc-bar"><button type="button" data-play>Play</button><input type="range" min="0" value="0" data-scrub aria-label="Scrub this animation"></div>
+    <figcaption>192 sets, 20 games each, for a bot that plants no bred seed; dark dots are inside the limits. The three marked also keep chains of 4 and 5 for both kinds of bot: <span id="r-keep"></span>. I picked them after looking, so they are not confirmed.</figcaption>
+  </figure>
+  <p class="problem"><b>Do not add the winning set.</b> Test those three on new games first.</p>
+
+  <h3 id="research-events">Not only planting</h3>
+  <figure class="mc" data-scene="res-events" data-label="Five events. Planting, death, birth and clearing are answered about 3 times in 10, wake 4 times. With the best new tree, birth goes to 55 in 100 and passes; death and clearing go up but miss a limit; wake barely moves. Three of the new trees want the place of the Birch.">
+    <div class="mc-canvas"></div>
+    <div class="mc-bar"><button type="button" data-play>Play</button><input type="range" min="0" value="0" data-scrub aria-label="Scrub this animation"></div>
+    <figcaption>Ten squares are every time an event happens; a filled square means a tree answers. Bright ones are new answers. <span id="r-ev-games"></span> bot games. Percent and times are for a bot that plants no bred seed; a set passes only if a second bot, which does, passes too.</figcaption>
+  </figure>
+  <p class="problem"><b>Best next try:</b> birth points for Birch, together with planting waker for Yew. The two are not tested together.</p>
+
+  <h3 id="research-sure">How sure</h3>
+  <ol class="ladder">
+    <li class="yes"><b>A new tree can answer a planting</b><span>Yes: it runs in the simulator</span></li>
+    <li class="yes"><b>It happens in whole games</b><span>Yes, for bots</span></li>
+    <li class="yes"><b>The answer changes something</b><span>97 to 100 times in 100, in 160 games</span></li>
+    <li><b>It is a better move for a player</b><span>Not measured</span></li>
+    <li><b>A player sees why</b><span>Not measured</span></li>
   </ol>
 
+  <h3>How it was asked</h3>
+  <p>Rules written first. Then three rounds, each keeping fewer sets.</p>
+  <div id="r-funnel"></div>
+
   <h3>What each new tree did</h3>
+  <div id="r-lanes"></div>
+
+  <details class="laws"><summary>All numbers and fine print</summary>
+  <p>On 2026-12-25 eight new trees, built from words already in the game, took places in a sandbox copy of the draw. They are not in the set: the game described above plays as before.</p>
+  <h3>Plantings answered, on 100 new games a bot</h3>
+  <div id="r-answered"></div>
+  <h3>The two swaps that passed every written rule</h3>
+  <div id="r-swaps"></div>
+  <div id="r-ears"></div>
+  <h3>The eight new trees</h3>
   <div class="scroll"><table>
     <caption>One new tree in one place. The bar is the change in plantings answered, in points out of 100, averaged over all 14 places.</caption>
     <thead><tr><th scope="col">New tree</th><th scope="col">Its sentence</th><th scope="col">Change in answered</th><th class="n" scope="col">Places inside limits</th></tr></thead>
     <tbody id="r-trees"></tbody>
   </table></div>
-  <p>Only a tree that acts <b>on a planting</b> raises the share. A tree that waits for a death or for a year does not. Century Tree rarely lives long enough to start.</p>
-
-  <h3 id="research-price">The price of the two new trees</h3>
+  <h3>The price of the two swaps</h3>
   <div class="scroll"><table>
     <thead><tr><th scope="col">On new games</th><th class="n" scope="col">Today</th><th class="n" scope="col">With the two trees</th></tr></thead>
     <tbody id="r-price"></tbody>
   </table></div>
-  <p class="problem"><b>Bred trees take over for a bot that plants bred seeds.</b> They make <span id="r-bred"></span> of its points. My limits did not catch this: they capped each tree of the draw, not bred trees together.</p>
-  <p><b>A calmer mix, not confirmed.</b> Maple on planting for Elder, Planting waker for Rowan, Mushroom for Cypress: <span id="r-calm"></span> Seen only on the 20 games used for choosing.</p>
-
-  <h3 id="research-sure">How sure</h3>
+  <p>The limits missed the bred trees: they capped each tree of the draw, not bred trees together. No limit counted chain length.</p>
+  <p><b>A calmer mix, not confirmed.</b> Maple on planting for Elder, Planting waker for Rowan, Mushroom for Cypress: <span id="r-calm"></span></p>
+  <h3>Death, birth, clearing and wake: the best set each, on new games</h3>
+  <p>Twelve more trees: for each event one that wakes its neighbours, one that scores and one that makes a child. No event may lose its only tree, and long chains must stay. Two numbers in a cell are the two bots: no bred seeds, then bred seeds.</p>
   <div class="scroll"><table>
-    <thead><tr><th scope="col">Question</th><th scope="col">Answer</th><th scope="col">From</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Can a new sentence answer a planting?</th><td>Yes</td><td>It runs in the simulator</td></tr>
-      <tr><th scope="row">Does it happen in whole games?</th><td>Yes, for bots</td><td>New games: 100 a bot, 8 for the one that tries every cell</td></tr>
-      <tr><th scope="row">Does the answer change anything?</th><td>97 to 100 times in 100</td><td>A check on 160 games</td></tr>
-      <tr><th scope="row">Is it a better move for a player?</th><td>Not measured</td><td>No bot picks a place to get an answer</td></tr>
-      <tr><th scope="row">Does a player see it and understand why?</th><td>Not measured</td><td>Needs a person playing</td></tr>
-    </tbody>
+    <thead><tr><th scope="col">Event</th><th scope="col">Swap</th><th class="n" scope="col">Answered</th><th class="n" scope="col">Score against today</th><th scope="col">Result</th></tr></thead>
+    <tbody id="r-ev-best"></tbody>
   </table></div>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">New tree</th><th scope="col">Its sentence</th><th class="n" scope="col">Places inside limits</th></tr></thead>
+    <tbody id="r-ev-trees"></tbody>
+  </table></div>
+  <h3>Predictions and weak spots</h3>
   <div class="scroll"><table>
     <caption>What I predicted before the games, and what came.</caption>
     <thead><tr><th scope="col">Predicted</th><th scope="col">Came</th></tr></thead>
@@ -421,10 +468,8 @@ td.bar b { font-variant-numeric: tabular-nums; }
     <li>Every number on the new trees is a first guess.</li>
     <li>The three sets that reached the last step are variants of one idea.</li>
   </ul>
-
-  <h3>What I would do next</h3>
-  <p><b>Do not add it yet.</b> First test the calmer mix on new games. Then play both. Watch two things: the breeder answers with a seed in your store, not with points on the board, and every birth takes life from both parents.</p>
-  <p class="muted">All tables: <a href="../../../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md">the report</a>, section Tree sandbox.</p>
+  <p class="muted">The tables: <a href="../../../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md">the report</a>, section Tree sandbox. The chains of 4 and the three single swaps were counted later from the same saved games and are not in the report.</p>
+  </details>
 </section>
 
   <footer>Trees, words and sentences are read from the simulator in <code>prototypes/forestbloom-sim</code>, and the example numbers and animations are played by it. Fixed text follows <code>docs/explorations/forest-bloom-word-game/12-vocabulary-grammar.md</code> and the reports. Animation source: <code>prototypes/forestbloom-explainer</code> (Motion Canvas 3.17.2, rebuilt with <code>node build.mjs</code>). The <a href="breach-trees.html">pixel page</a> plays the same set.</footer>

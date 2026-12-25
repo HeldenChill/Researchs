@@ -1,4 +1,1542 @@
 {
+ "events": {
+  "games": 6040,
+  "today": [
+   {
+    "name": "planting",
+    "times": 137,
+    "answered": [
+     28,
+     28
+    ]
+   },
+   {
+    "name": "death",
+    "times": 125,
+    "answered": [
+     29,
+     28
+    ]
+   },
+   {
+    "name": "birth",
+    "times": 68,
+    "answered": [
+     33,
+     33
+    ]
+   },
+   {
+    "name": "clearing",
+    "times": 35,
+    "answered": [
+     28,
+     27
+    ]
+   },
+   {
+    "name": "wake",
+    "times": 1050,
+    "answered": [
+     41,
+     28
+    ]
+   }
+  ],
+  "best": [
+   {
+    "event": "death",
+    "out": "Strangler Fig",
+    "into": "death breeder",
+    "answered": [
+     [
+      29,
+      46
+     ],
+     [
+      28,
+      66
+     ]
+    ],
+    "gain": [
+     17,
+     38
+    ],
+    "score": [
+     1.37,
+     0.6
+    ],
+    "missed": [
+     [
+      "long chains"
+     ],
+     [
+      "score"
+     ]
+    ],
+    "wins": false
+   },
+   {
+    "event": "birth",
+    "out": "Birch",
+    "into": "birth points",
+    "answered": [
+     [
+      33,
+      55
+     ],
+     [
+      33,
+      44
+     ]
+    ],
+    "gain": [
+     23,
+     11
+    ],
+    "score": [
+     1.13,
+     0.95
+    ],
+    "missed": [
+     [],
+     []
+    ],
+    "wins": true
+   },
+   {
+    "event": "clearing",
+    "out": "Birch",
+    "into": "clearing breeder",
+    "answered": [
+     [
+      28,
+      47
+     ],
+     [
+      27,
+      45
+     ]
+    ],
+    "gain": [
+     20,
+     18
+    ],
+    "score": [
+     1.12,
+     0.78
+    ],
+    "missed": [
+     [],
+     [
+      "score"
+     ]
+    ],
+    "wins": false
+   },
+   {
+    "event": "wake",
+    "out": "Birch",
+    "into": "wake points",
+    "answered": [
+     [
+      41,
+      44
+     ],
+     [
+      28,
+      34
+     ]
+    ],
+    "gain": [
+     2,
+     6
+    ],
+    "score": [
+     1.26,
+     1.24
+    ],
+    "missed": [
+     [],
+     []
+    ],
+    "wins": true
+   }
+  ],
+  "trees": [
+   {
+    "name": "death waker",
+    "rule": {
+     "name": "death waker",
+     "lifespan": 8,
+     "breedAge": 4,
+     "breedCooldown": 3,
+     "rules": [
+      {
+       "when": {
+        "on": "death"
+       },
+       "reach": {
+        "range": 1
+       },
+       "do": [
+        {
+         "verb": "activate"
+        }
+       ]
+      }
+     ],
+     "tags": [
+      "pioneer"
+     ]
+    },
+    "inside": 1,
+    "places": 10
+   },
+   {
+    "name": "death points",
+    "rule": {
+     "name": "death points",
+     "lifespan": 10,
+     "breedAge": 5,
+     "breedCooldown": 3,
+     "rules": [
+      {
+       "when": {
+        "on": "death"
+       },
+       "reach": {
+        "range": 1
+       },
+       "pick": "per group",
+       "do": [
+        {
+         "verb": "add",
+         "amount": 30
+        }
+       ]
+      }
+     ],
+     "tags": [
+      "broadleaf"
+     ]
+    },
+    "inside": 1,
+    "places": 10
+   },
+   {
+    "name": "death breeder",
+    "rule": {
+     "name": "death breeder",
+     "lifespan": 8,
+     "breedAge": 4,
+     "breedCooldown": 3,
+     "rules": [
+      {
+       "when": {
+        "on": "death"
+       },
+       "reach": {
+        "range": 1
+       },
+       "pick": 1,
+       "by": "oldest",
+       "do": [
+        {
+         "verb": "change",
+         "op": "create child"
+        }
+       ]
+      }
+     ],
+     "tags": [
+      "flowering"
+     ]
+    },
+    "inside": 4,
+    "places": 10
+   },
+   {
+    "name": "birth waker",
+    "rule": {
+     "name": "birth waker",
+     "lifespan": 8,
+     "breedAge": 4,
+     "breedCooldown": 3,
+     "rules": [
+      {
+       "when": {
+        "on": "birth"
+       },
+       "reach": {
+        "range": 1
+       },
+       "do": [
+        {
+         "verb": "activate"
+        }
+       ]
+      }
+     ],
+     "tags": [
+      "pioneer"
+     ]
+    },
+    "inside": 1,
+    "places": 10
+   },
+   {
+    "name": "birth points",
+    "rule": {
+     "name": "birth points",
+     "lifespan": 10,
+     "breedAge": 5,
+     "breedCooldown": 3,
+     "rules": [
+      {
+       "when": {
+        "on": "birth"
+       },
+       "reach": {
+        "range": 1
+       },
+       "pick": "per group",
+       "do": [
+        {
+         "verb": "add",
+         "amount": 30
+        }
+       ]
+      }
+     ],
+     "tags": [
+      "broadleaf"
+     ]
+    },
+    "inside": 2,
+    "places": 10
+   },
+   {
+    "name": "birth breeder",
+    "rule": {
+     "name": "birth breeder",
+     "lifespan": 8,
+     "breedAge": 4,
+     "breedCooldown": 3,
+     "rules": [
+      {
+       "when": {
+        "on": "birth"
+       },
+       "reach": {
+        "range": 1
+       },
+       "pick": 1,
+       "by": "oldest",
+       "do": [
+        {
+         "verb": "change",
+         "op": "create child"
+        }
+       ]
+      }
+     ],
+     "tags": [
+      "flowering"
+     ]
+    },
+    "inside": 1,
+    "places": 10
+   },
+   {
+    "name": "clearing waker",
+    "rule": {
+     "name": "clearing waker",
+     "lifespan": 8,
+     "breedAge": 4,
+     "breedCooldown": 3,
+     "rules": [
+      {
+       "when": {
+        "on": "remove"
+       },
+       "reach": {
+        "range": 1
+       },
+       "do": [
+        {
+         "verb": "activate"
+        }
+       ]
+      }
+     ],
+     "tags": [
+      "pioneer"
+     ]
+    },
+    "inside": 2,
+    "places": 10
+   },
+   {
+    "name": "clearing points",
+    "rule": {
+     "name": "clearing points",
+     "lifespan": 10,
+     "breedAge": 5,
+     "breedCooldown": 3,
+     "rules": [
+      {
+       "when": {
+        "on": "remove"
+       },
+       "reach": {
+        "range": 1
+       },
+       "pick": "per group",
+       "do": [
+        {
+         "verb": "add",
+         "amount": 30
+        }
+       ]
+      }
+     ],
+     "tags": [
+      "broadleaf"
+     ]
+    },
+    "inside": 2,
+    "places": 10
+   },
+   {
+    "name": "clearing breeder",
+    "rule": {
+     "name": "clearing breeder",
+     "lifespan": 8,
+     "breedAge": 4,
+     "breedCooldown": 3,
+     "rules": [
+      {
+       "when": {
+        "on": "remove"
+       },
+       "reach": {
+        "range": 1
+       },
+       "pick": 1,
+       "by": "oldest",
+       "do": [
+        {
+         "verb": "change",
+         "op": "create child"
+        }
+       ]
+      }
+     ],
+     "tags": [
+      "flowering"
+     ]
+    },
+    "inside": 1,
+    "places": 10
+   },
+   {
+    "name": "wake waker",
+    "rule": {
+     "name": "wake waker",
+     "lifespan": 8,
+     "breedAge": 4,
+     "breedCooldown": 3,
+     "rules": [
+      {
+       "when": {
+        "on": "activate"
+       },
+       "reach": {
+        "range": 1
+       },
+       "do": [
+        {
+         "verb": "activate"
+        }
+       ]
+      }
+     ],
+     "tags": [
+      "pioneer"
+     ]
+    },
+    "inside": 2,
+    "places": 10
+   },
+   {
+    "name": "wake points",
+    "rule": {
+     "name": "wake points",
+     "lifespan": 10,
+     "breedAge": 5,
+     "breedCooldown": 3,
+     "rules": [
+      {
+       "when": {
+        "on": "activate"
+       },
+       "reach": {
+        "range": 1
+       },
+       "pick": "per group",
+       "do": [
+        {
+         "verb": "add",
+         "amount": 30
+        }
+       ]
+      }
+     ],
+     "tags": [
+      "broadleaf"
+     ]
+    },
+    "inside": 4,
+    "places": 10
+   },
+   {
+    "name": "wake breeder",
+    "rule": {
+     "name": "wake breeder",
+     "lifespan": 8,
+     "breedAge": 4,
+     "breedCooldown": 3,
+     "rules": [
+      {
+       "when": {
+        "on": "activate"
+       },
+       "reach": {
+        "range": 1
+       },
+       "pick": 1,
+       "by": "oldest",
+       "do": [
+        {
+         "verb": "change",
+         "op": "create child"
+        }
+       ]
+      }
+     ],
+     "tags": [
+      "flowering"
+     ]
+    },
+    "inside": 4,
+    "places": 10
+   }
+  ]
+ },
+ "long": {
+  "games": 100,
+  "withFour": [
+   76,
+   0
+  ],
+  "fourPerGame": [
+   1.9,
+   0
+  ]
+ },
+ "map": {
+  "today": {
+   "answered": 27,
+   "four": 2.15
+  },
+  "winner": {
+   "answered": 66,
+   "four": 0
+  },
+  "sets": [
+   {
+    "answered": 49,
+    "four": 1.7,
+    "inside": true
+   },
+   {
+    "answered": 45,
+    "four": 2.2,
+    "inside": true
+   },
+   {
+    "answered": 29,
+    "four": 1.7,
+    "inside": false
+   },
+   {
+    "answered": 44,
+    "four": 1.3,
+    "inside": false
+   },
+   {
+    "answered": 47,
+    "four": 0,
+    "inside": false
+   },
+   {
+    "answered": 49,
+    "four": 1.55,
+    "inside": false
+   },
+   {
+    "answered": 48,
+    "four": 0.85,
+    "inside": true
+   },
+   {
+    "answered": 45,
+    "four": 1.75,
+    "inside": false
+   },
+   {
+    "answered": 43,
+    "four": 1.75,
+    "inside": false
+   },
+   {
+    "answered": 46,
+    "four": 0,
+    "inside": true
+   },
+   {
+    "answered": 48,
+    "four": 1.9,
+    "inside": true
+   },
+   {
+    "answered": 45,
+    "four": 1.55,
+    "inside": false
+   },
+   {
+    "answered": 48,
+    "four": 2.05,
+    "inside": false
+   },
+   {
+    "answered": 49,
+    "four": 1.9,
+    "inside": false
+   },
+   {
+    "answered": 46,
+    "four": 2.25,
+    "inside": false
+   },
+   {
+    "answered": 45,
+    "four": 2.75,
+    "inside": true
+   },
+   {
+    "answered": 20,
+    "four": 1.85,
+    "inside": false
+   },
+   {
+    "answered": 43,
+    "four": 1.85,
+    "inside": false
+   },
+   {
+    "answered": 46,
+    "four": 0,
+    "inside": true
+   },
+   {
+    "answered": 47,
+    "four": 2.35,
+    "inside": true
+   },
+   {
+    "answered": 43,
+    "four": 1.2,
+    "inside": true
+   },
+   {
+    "answered": 47,
+    "four": 2,
+    "inside": true
+   },
+   {
+    "answered": 45,
+    "four": 2.05,
+    "inside": false
+   },
+   {
+    "answered": 45,
+    "four": 0,
+    "inside": false
+   },
+   {
+    "answered": 49,
+    "four": 2.4,
+    "inside": false
+   },
+   {
+    "answered": 45,
+    "four": 2.2,
+    "inside": false
+   },
+   {
+    "answered": 47,
+    "four": 3.2,
+    "inside": false
+   },
+   {
+    "answered": 44,
+    "four": 2.05,
+    "inside": false
+   },
+   {
+    "answered": 49,
+    "four": 3.3,
+    "inside": false
+   },
+   {
+    "answered": 47,
+    "four": 2.7,
+    "inside": true
+   },
+   {
+    "answered": 23,
+    "four": 2.75,
+    "inside": false
+   },
+   {
+    "answered": 43,
+    "four": 1.45,
+    "inside": false
+   },
+   {
+    "answered": 47,
+    "four": 0.9,
+    "inside": true
+   },
+   {
+    "answered": 48,
+    "four": 1.9,
+    "inside": true
+   },
+   {
+    "answered": 47,
+    "four": 2.35,
+    "inside": false
+   },
+   {
+    "answered": 48,
+    "four": 2.4,
+    "inside": true
+   },
+   {
+    "answered": 46,
+    "four": 2.3,
+    "inside": false
+   },
+   {
+    "answered": 48,
+    "four": 0.8,
+    "inside": true
+   },
+   {
+    "answered": 49,
+    "four": 2.55,
+    "inside": true
+   },
+   {
+    "answered": 44,
+    "four": 1.6,
+    "inside": true
+   },
+   {
+    "answered": 47,
+    "four": 2.6,
+    "inside": true
+   },
+   {
+    "answered": 47,
+    "four": 2.45,
+    "inside": false
+   },
+   {
+    "answered": 29,
+    "four": 3,
+    "inside": false
+   },
+   {
+    "answered": 28,
+    "four": 3.3,
+    "inside": false
+   },
+   {
+    "answered": 0,
+    "four": 2.1,
+    "inside": false
+   },
+   {
+    "answered": 27,
+    "four": 2.2,
+    "inside": false
+   },
+   {
+    "answered": 24,
+    "four": 0.7,
+    "inside": true
+   },
+   {
+    "answered": 30,
+    "four": 2.2,
+    "inside": true
+   },
+   {
+    "answered": 26,
+    "four": 1.8,
+    "inside": true
+   },
+   {
+    "answered": 27,
+    "four": 3.15,
+    "inside": true
+   },
+   {
+    "answered": 30,
+    "four": 3.1,
+    "inside": false
+   },
+   {
+    "answered": 29,
+    "four": 1.2,
+    "inside": true
+   },
+   {
+    "answered": 27,
+    "four": 2.95,
+    "inside": false
+   },
+   {
+    "answered": 26,
+    "four": 2.15,
+    "inside": false
+   },
+   {
+    "answered": 29,
+    "four": 3.35,
+    "inside": true
+   },
+   {
+    "answered": 29,
+    "four": 2.45,
+    "inside": false
+   },
+   {
+    "answered": 26,
+    "four": 1.6,
+    "inside": false
+   },
+   {
+    "answered": 26,
+    "four": 1.55,
+    "inside": true
+   },
+   {
+    "answered": 0,
+    "four": 1.7,
+    "inside": false
+   },
+   {
+    "answered": 26,
+    "four": 1.2,
+    "inside": false
+   },
+   {
+    "answered": 28,
+    "four": 0,
+    "inside": false
+   },
+   {
+    "answered": 25,
+    "four": 1.15,
+    "inside": true
+   },
+   {
+    "answered": 29,
+    "four": 0.7,
+    "inside": false
+   },
+   {
+    "answered": 26,
+    "four": 1.95,
+    "inside": false
+   },
+   {
+    "answered": 25,
+    "four": 1.95,
+    "inside": false
+   },
+   {
+    "answered": 32,
+    "four": 0,
+    "inside": false
+   },
+   {
+    "answered": 28,
+    "four": 2.15,
+    "inside": true
+   },
+   {
+    "answered": 25,
+    "four": 1.3,
+    "inside": false
+   },
+   {
+    "answered": 28,
+    "four": 1.65,
+    "inside": true
+   },
+   {
+    "answered": 26,
+    "four": 1.85,
+    "inside": true
+   },
+   {
+    "answered": 25,
+    "four": 1.7,
+    "inside": false
+   },
+   {
+    "answered": 27,
+    "four": 1.45,
+    "inside": true
+   },
+   {
+    "answered": 0,
+    "four": 1.6,
+    "inside": false
+   },
+   {
+    "answered": 26,
+    "four": 1.15,
+    "inside": false
+   },
+   {
+    "answered": 27,
+    "four": 0,
+    "inside": true
+   },
+   {
+    "answered": 25,
+    "four": 1.3,
+    "inside": true
+   },
+   {
+    "answered": 28,
+    "four": 0.45,
+    "inside": false
+   },
+   {
+    "answered": 26,
+    "four": 2.15,
+    "inside": false
+   },
+   {
+    "answered": 25,
+    "four": 2.05,
+    "inside": false
+   },
+   {
+    "answered": 32,
+    "four": 0,
+    "inside": true
+   },
+   {
+    "answered": 28,
+    "four": 2.15,
+    "inside": true
+   },
+   {
+    "answered": 24,
+    "four": 1.2,
+    "inside": false
+   },
+   {
+    "answered": 28,
+    "four": 1.65,
+    "inside": true
+   },
+   {
+    "answered": 26,
+    "four": 1.85,
+    "inside": true
+   },
+   {
+    "answered": 28,
+    "four": 1.65,
+    "inside": true
+   },
+   {
+    "answered": 26,
+    "four": 2.6,
+    "inside": true
+   },
+   {
+    "answered": 0,
+    "four": 1.3,
+    "inside": false
+   },
+   {
+    "answered": 22,
+    "four": 1.75,
+    "inside": false
+   },
+   {
+    "answered": 31,
+    "four": 0,
+    "inside": true
+   },
+   {
+    "answered": 26,
+    "four": 1.35,
+    "inside": true
+   },
+   {
+    "answered": 27,
+    "four": 1.2,
+    "inside": false
+   },
+   {
+    "answered": 25,
+    "four": 1.5,
+    "inside": true
+   },
+   {
+    "answered": 28,
+    "four": 1.75,
+    "inside": false
+   },
+   {
+    "answered": 28,
+    "four": 0,
+    "inside": true
+   },
+   {
+    "answered": 27,
+    "four": 1.15,
+    "inside": true
+   },
+   {
+    "answered": 25,
+    "four": 1.7,
+    "inside": true
+   },
+   {
+    "answered": 25,
+    "four": 1.45,
+    "inside": true
+   },
+   {
+    "answered": 27,
+    "four": 1.75,
+    "inside": true
+   },
+   {
+    "answered": 30,
+    "four": 0.85,
+    "inside": false
+   },
+   {
+    "answered": 29,
+    "four": 1.85,
+    "inside": false
+   },
+   {
+    "answered": 0,
+    "four": 1.2,
+    "inside": false
+   },
+   {
+    "answered": 23,
+    "four": 1.05,
+    "inside": false
+   },
+   {
+    "answered": 23,
+    "four": 0,
+    "inside": false
+   },
+   {
+    "answered": 27,
+    "four": 1.9,
+    "inside": false
+   },
+   {
+    "answered": 25,
+    "four": 0.9,
+    "inside": false
+   },
+   {
+    "answered": 28,
+    "four": 2.4,
+    "inside": false
+   },
+   {
+    "answered": 26,
+    "four": 1.85,
+    "inside": false
+   },
+   {
+    "answered": 26,
+    "four": 0,
+    "inside": false
+   },
+   {
+    "answered": 28,
+    "four": 0.9,
+    "inside": false
+   },
+   {
+    "answered": 25,
+    "four": 1.8,
+    "inside": false
+   },
+   {
+    "answered": 26,
+    "four": 1.9,
+    "inside": false
+   },
+   {
+    "answered": 29,
+    "four": 2.15,
+    "inside": false
+   },
+   {
+    "answered": 75,
+    "four": 0.8,
+    "inside": true
+   },
+   {
+    "answered": 75,
+    "four": 0.6,
+    "inside": true
+   },
+   {
+    "answered": 75,
+    "four": 0,
+    "inside": false
+   },
+   {
+    "answered": 72,
+    "four": 0,
+    "inside": true
+   },
+   {
+    "answered": 76,
+    "four": 3.6,
+    "inside": false
+   },
+   {
+    "answered": 77,
+    "four": 1.25,
+    "inside": false
+   },
+   {
+    "answered": 75,
+    "four": 1.5,
+    "inside": false
+   },
+   {
+    "answered": 71,
+    "four": 0,
+    "inside": false
+   },
+   {
+    "answered": 65,
+    "four": 1.35,
+    "inside": false
+   },
+   {
+    "answered": 64,
+    "four": 2.1,
+    "inside": false
+   },
+   {
+    "answered": 62,
+    "four": 0,
+    "inside": false
+   },
+   {
+    "answered": 62,
+    "four": 0,
+    "inside": true
+   },
+   {
+    "answered": 62,
+    "four": 0,
+    "inside": false
+   },
+   {
+    "answered": 62,
+    "four": 0,
+    "inside": true
+   },
+   {
+    "answered": 63,
+    "four": 0,
+    "inside": false
+   },
+   {
+    "answered": 63,
+    "four": 1.7,
+    "inside": false
+   },
+   {
+    "answered": 63,
+    "four": 0,
+    "inside": true
+   },
+   {
+    "answered": 61,
+    "four": 2.1,
+    "inside": false
+   },
+   {
+    "answered": 60,
+    "four": 1.85,
+    "inside": false
+   },
+   {
+    "answered": 66,
+    "four": 0,
+    "inside": false
+   },
+   {
+    "answered": 63,
+    "four": 0,
+    "inside": true
+   },
+   {
+    "answered": 60,
+    "four": 0,
+    "inside": true
+   },
+   {
+    "answered": 64,
+    "four": 0,
+    "inside": false
+   },
+   {
+    "answered": 63,
+    "four": 1.2,
+    "inside": false
+   },
+   {
+    "answered": 65,
+    "four": 0.7,
+    "inside": false
+   },
+   {
+    "answered": 63,
+    "four": 0,
+    "inside": false
+   },
+   {
+    "answered": 61,
+    "four": 1.3,
+    "inside": false
+   },
+   {
+    "answered": 61,
+    "four": 1.95,
+    "inside": false
+   },
+   {
+    "answered": 62,
+    "four": 1.5,
+    "inside": false
+   },
+   {
+    "answered": 62,
+    "four": 0,
+    "inside": true
+   },
+   {
+    "answered": 66,
+    "four": 0,
+    "inside": true
+   },
+   {
+    "answered": 63,
+    "four": 0,
+    "inside": false
+   },
+   {
+    "answered": 62,
+    "four": 2.2,
+    "inside": true
+   },
+   {
+    "answered": 66,
+    "four": 4.25,
+    "inside": false
+   },
+   {
+    "answered": 64,
+    "four": 0,
+    "inside": true
+   },
+   {
+    "answered": 63,
+    "four": 0.1,
+    "inside": true
+   },
+   {
+    "answered": 65,
+    "four": 0.7,
+    "inside": true
+   },
+   {
+    "answered": 65,
+    "four": 0.7,
+    "inside": true
+   },
+   {
+    "answered": 62,
+    "four": 0.7,
+    "inside": true
+   },
+   {
+    "answered": 61,
+    "four": 1.5,
+    "inside": false
+   },
+   {
+    "answered": 64,
+    "four": 0.75,
+    "inside": true
+   },
+   {
+    "answered": 63,
+    "four": 0.95,
+    "inside": true
+   },
+   {
+    "answered": 65,
+    "four": 2.95,
+    "inside": false
+   },
+   {
+    "answered": 64,
+    "four": 2.1,
+    "inside": false
+   },
+   {
+    "answered": 63,
+    "four": 0.2,
+    "inside": true
+   },
+   {
+    "answered": 64,
+    "four": 0.6,
+    "inside": true
+   },
+   {
+    "answered": 64,
+    "four": 0.65,
+    "inside": true
+   },
+   {
+    "answered": 64,
+    "four": 1.3,
+    "inside": true
+   },
+   {
+    "answered": 62,
+    "four": 0.75,
+    "inside": true
+   },
+   {
+    "answered": 60,
+    "four": 0.9,
+    "inside": false
+   },
+   {
+    "answered": 65,
+    "four": 2.75,
+    "inside": false
+   },
+   {
+    "answered": 62,
+    "four": 0.65,
+    "inside": true
+   },
+   {
+    "answered": 46,
+    "four": 2,
+    "inside": false
+   },
+   {
+    "answered": 46,
+    "four": 1.65,
+    "inside": false
+   },
+   {
+    "answered": 48,
+    "four": 0,
+    "inside": true
+   },
+   {
+    "answered": 44,
+    "four": 1.8,
+    "inside": false
+   },
+   {
+    "answered": 47,
+    "four": 1.2,
+    "inside": false
+   },
+   {
+    "answered": 46,
+    "four": 0,
+    "inside": true
+   },
+   {
+    "answered": 42,
+    "four": 0,
+    "inside": true
+   },
+   {
+    "answered": 46,
+    "four": 2.2,
+    "inside": false
+   },
+   {
+    "answered": 46,
+    "four": 0,
+    "inside": true
+   },
+   {
+    "answered": 47,
+    "four": 2.1,
+    "inside": true
+   },
+   {
+    "answered": 43,
+    "four": 2.1,
+    "inside": false
+   },
+   {
+    "answered": 45,
+    "four": 2.05,
+    "inside": false
+   },
+   {
+    "answered": 45,
+    "four": 0,
+    "inside": true
+   },
+   {
+    "answered": 50,
+    "four": 1.05,
+    "inside": true
+   },
+   {
+    "answered": 46,
+    "four": 0.65,
+    "inside": true
+   },
+   {
+    "answered": 47,
+    "four": 1.25,
+    "inside": false
+   },
+   {
+    "answered": 44,
+    "four": 0.9,
+    "inside": true
+   },
+   {
+    "answered": 45,
+    "four": 0,
+    "inside": false
+   },
+   {
+    "answered": 49,
+    "four": 0,
+    "inside": true
+   },
+   {
+    "answered": 45,
+    "four": 0,
+    "inside": true
+   },
+   {
+    "answered": 46,
+    "four": 0,
+    "inside": true
+   },
+   {
+    "answered": 48,
+    "four": 0,
+    "inside": false
+   },
+   {
+    "answered": 48,
+    "four": 0,
+    "inside": true
+   },
+   {
+    "answered": 49,
+    "four": 0.25,
+    "inside": true
+   },
+   {
+    "answered": 46,
+    "four": 1.35,
+    "inside": true
+   },
+   {
+    "answered": 49,
+    "four": 1.2,
+    "inside": true
+   },
+   {
+    "answered": 50,
+    "four": 0.7,
+    "inside": true
+   },
+   {
+    "answered": 47,
+    "four": 1.6,
+    "inside": false
+   }
+  ]
+ },
+ "keep": [
+  {
+   "out": "Birch",
+   "into": "Planting breeder",
+   "answered": 45,
+   "four": 2.75
+  },
+  {
+   "out": "Birch",
+   "into": "Planting waker",
+   "answered": 47,
+   "four": 2.7
+  },
+  {
+   "out": "Yew",
+   "into": "Planting waker",
+   "answered": 48,
+   "four": 2.4
+  }
+ ],
  "games": 8552,
  "cut": 0,
  "winner": [

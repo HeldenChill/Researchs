@@ -56,6 +56,39 @@ function newTrees() {
     `<b>${t.gain > 0 ? '+' : t.gain < 0 ? '−' : ''}${Math.abs(t.gain)}</b></td><td class="n">${t.inside} of ${t.places}</td></tr>`).join(''));
 }
 
+// One bar of a small diagram: label, bar (share of the longest), value.
+const track = (label: string, of: number, value: string, colour = '') =>
+  `<div class="track"><span>${label}</span><i style="--w:${Math.round(100 * of)}%${colour && `;--c:var(--${colour})`}"></i><b>${value}</b></div>`;
+
+function diagrams() {
+  const s = data.screen;
+  const rounds: [string, number][] = [
+    ['One new tree in one place', s.singles], ['inside the limits', s.singlesInside], ['Two or three together', s.groups],
+    ['inside the limits', s.groupsInside], ['Best three, on new games', 3], ['passes every rule', 1],
+  ];
+  set('r-funnel', rounds.map(([label, n], i) => track(label, n / s.singles, `${n}`, i % 2 ? 'ink' : 'muted')).join(''));
+  const lane = (title: string, trees: typeof data.trees, colour: string) => `<p class="lane">${title}</p>` +
+    trees.map((t) => track(t.name, Math.abs(t.gain) / data.trees[0].gain, `${t.gain > 0 ? '+' : t.gain < 0 ? '−' : ''}${Math.abs(t.gain)}`, colour)).join('');
+  set('r-lanes', `<p>Change in plantings answered, in points out of 100.</p>` +
+    lane('Acts on a planting', data.trees.filter((t) => hears(NEW_TREES[t.name])), 'select') +
+    lane('Waits for a death or a year', data.trees.filter((t) => !hears(NEW_TREES[t.name])), 'muted'));
+  const b = data.price.bred;
+  set('r-bred', track('Today: points from bred trees', b[0] / 100, `${b[0]}%`, 'muted') + track('With the two swaps', b[1] / 100, `${b[1]}%`, 'change'));
+  const names = data.keep.map((k) => `${k.into.replace('Planting ', 'planting ')} for ${k.out}`);
+  set('r-keep', names.join(', '));
+}
+
+function events() {
+  const e = data.events, both = (v: number[][]) => v.map(([a, b]) => `${a} to ${b}%`).join('; ');
+  set('r-ev-best', e.best.map((b) => {
+    const why = [...new Set(b.missed.flat())];
+    return `<tr><th scope="row">${b.event}</th><td>${b.into} for ${b.out}</td><td class="n">${both(b.answered)}</td>` +
+      `<td class="n">${b.score.map((x) => `× ${x.toFixed(2)}`).join('; ')}</td><td>${b.wins ? 'passes' : `misses: ${why.join(', ')}`}</td></tr>`;
+  }).join(''));
+  set('r-ev-trees', e.trees.map((t) => `<tr><th scope="row">${dot(t.rule)}${t.name}</th><td>${tiles(t.rule)}</td><td class="n">${t.inside} of ${t.places}</td></tr>`).join(''));
+  set('r-ev-games', e.games.toLocaleString('en-US'));
+}
+
 function price() {
   const p = data.price, x = (n: number) => `× ${n.toFixed(2)}`;
   const rows: [string, string, string][] = [
@@ -78,13 +111,10 @@ export function renderResearch(): void {
   ears();
   newTrees();
   price();
-  const s = data.screen, c = data.calm;
+  diagrams();
+  events();
+  const c = data.calm;
   set('r-games', data.games.toLocaleString('en-US'));
-  set('r-singles', `${s.singles}`);
-  set('r-singles-in', `${s.singlesInside}`);
-  set('r-groups', `${s.groups}`);
-  set('r-groups-in', `${s.groupsInside}`);
-  set('r-bred', `${data.price.bred[1]}%`);
   set('r-calm', `${c.answered[0]}% and ${c.answered[1]}% of plantings answered (Farmer, Network), score × ${c.score[0].toFixed(2)} and × ${c.score[1].toFixed(2)}. ` +
     `Farmer’s chains of 3 steps or more fall from ${c.chains[0]} to ${c.chains[1]} a game.`);
 }

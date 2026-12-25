@@ -9,7 +9,7 @@ Absolute path: `D:\Projects\Research\docs\explorations\forest-bloom-word-game\ev
 - **State:** built and checked by Claude, **not judged by the owner.** The owner's last words on 2026-12-25: **"ok, it enough now. ... We will continue in other session".** That is no pick. Do not read a chosen set into it, and do not know whether they tried the lighter sets.
 - **Pending question:** which set, or which mix, for chains; is the speed right; which events still feel unclear.
 - **First thing to do:** re-read the playbook, check `git status`, then ask that question. Do not move a set into the pixel page without a yes.
-- **Git:** nothing of this session is committed. The study files are untracked, so they have **no history**. `research/game-product` equals `origin/research/game-product` at `92fcd9c` (checked 2026-12-25).
+- **Git (stale since 2026-12-25 later):** these files are committed in `4844571`. When written, nothing of this session was committed. The study files are untracked, so they have **no history**. `research/game-product` equals `origin/research/game-product` at `92fcd9c` (checked 2026-12-25).
 - **Other work in the same tree, not mine:** another session rebuilt the explainer page for the group set on the same day (its [plan](../.cursor/plans/implement/2026-12-25-forest-bloom-explainer-group-set.md)). Keep its files out of a commit of this work, unless the owner says otherwise.
 
 ## What the owner asked, in order

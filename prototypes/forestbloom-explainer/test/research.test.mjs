@@ -50,3 +50,29 @@ test('every place in the page that the script fills exists, and the rail leads t
   assert.match(text, /href="#research"/);
   assert.match(text, /id="research"/);
 });
+
+// The other events, held to the report's "Other events" section.
+test('how often each event is answered today', () => assert.deepEqual(saved.events.today.map((t) => [t.name, t.times, ...t.answered]),
+  [['planting', 137, 28, 28], ['death', 125, 29, 28], ['birth', 68, 33, 33], ['clearing', 35, 28, 27], ['wake', 1050, 41, 28]]));
+test('the best set per event and its verdict', () => assert.deepEqual(
+  saved.events.best.map((b) => [b.into, b.out, ...b.answered.map((a) => a[1]), ...b.score, b.wins]),
+  [['death breeder', 'Strangler Fig', 46, 66, 1.37, 0.6, false], ['birth points', 'Birch', 55, 44, 1.13, 0.95, true],
+    ['clearing breeder', 'Birch', 47, 45, 1.12, 0.78, false], ['wake points', 'Birch', 44, 34, 1.26, 1.24, true]]));
+test('twelve event trees, one row each in the drawer', () => {
+  assert.deepEqual(saved.events.trees.map((t) => t.inside), [1, 1, 4, 1, 2, 1, 2, 2, 1, 2, 4, 4]);
+  assert.equal(count('r-ev-trees', /<tr>/g), 12);
+  assert.equal(count('r-ev-best', /<tr>/g), 4);
+});
+
+// Counted from the same saved games. Not in the written report: chains of 4+ steps.
+test('the winning pair loses every chain of 4 for a bot that plants no bred seed', () => {
+  assert.deepEqual(saved.long, { games: 100, withFour: [76, 0], fourPerGame: [1.9, 0] });
+});
+test('the map holds every set played by both bots, today apart', () => {
+  assert.equal(saved.map.sets.length, 192);
+  assert.deepEqual(saved.map.today, { answered: saved.map.today.answered, four: 2.15 });
+  assert.equal(saved.map.sets.filter((s) => s.inside).length > 0, true);
+});
+test('the single swaps that keep long chains', () => {
+  assert.deepEqual(saved.keep.map((k) => `${k.out}>${k.into}`).sort(), ['Birch>Planting breeder', 'Birch>Planting waker', 'Yew>Planting waker']);
+});

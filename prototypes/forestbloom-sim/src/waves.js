@@ -33,6 +33,7 @@ function hears(state, t, rule, cell) {
 // Listeners for one event, gated by T6 once per event.
 function listenersOf(state, ev) {
   const out = [];
+  let joined = false; // a tree already due takes this caller too
   for (const t of state.trees) {
     if (!awake(t)) continue;
     const key = once(state) ? `${t.id}` : `${t.id}|${ev.type}|${ev.sourceId}|${ev.affectedId}`; // fireOnce: SF-6, lab only
@@ -49,11 +50,13 @@ function listenersOf(state, ev) {
       const due = once(state) && state.waveDue?.get(t.id);
       if (due && ev.by && !due.wakers.includes(ev.by)) due.wakers.push(ev.by);
       if (due) due.toll = Math.max(due.toll ?? 0, ev.toll); // woken twice at once: acts once, pays once
+      if (due) joined = true;
       continue;
     }
     state.answered.add(key);
     for (const i of rules) { const f = { tree: t, i, event: ev.type, origin: ev.origin, wakers: ev.by ? [ev.by] : [], toll: ev.toll }; out.push(f); state.waveDue?.set(t.id, f); }
   }
+  state.onEvent?.(ev, out.length > 0 || joined); // experiments count events here; nothing else reads it
   return out;
 }
 
