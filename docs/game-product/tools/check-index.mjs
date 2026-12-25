@@ -13,13 +13,13 @@ const need = (cond, msg) => { if (!cond) fails.push(msg); };
 
 const inline = (html.match(/<script>([\s\S]*)<\/script>/) || [])[1];
 // shared plain scripts load before the inline script; data checks read them joined
-const SHARED = ["data.js", "feel.js"];
+const SHARED = ["data.js", "feel.js", "faces.js", "notes.js", "quicknote.js"];
 for (const f of SHARED) {
   need(html.includes(`<script src="${f}"></script>`), `index.html must load ${f}`);
   try { execFileSync(process.execPath, ["--check", join(dirname(page), f)], { stdio: "pipe" }); }
   catch (e) { fails.push(f + " syntax: " + (e.stderr || e.message).toString().split("\n")[4]); }
 }
-// game-only scripts: syntax only
+// scripts of the other pages: syntax only
 for (const f of ["poker.js"]) {
   try { execFileSync(process.execPath, ["--check", join(dirname(page), f)], { stdio: "pipe" }); }
   catch (e) { fails.push(f + " syntax: " + (e.stderr || e.message).toString().split("\n")[4]); }
@@ -75,24 +75,24 @@ if (js) {
   }
 }
 
-// game.html loads the shared scripts in order and its inline script parses
-{
-  const gp = join(dirname(page), "game.html");
+// the other pages load the shared scripts in order and their inline scripts parse
+for (const [file, want] of [["game.html", "data.js feel.js poker.js"], ["notebook.html", "data.js feel.js faces.js notes.js"]]) {
+  const gp = join(dirname(page), file);
   let g = "";
-  try { g = readFileSync(gp, "utf8"); } catch { fails.push("game.html missing"); }
+  try { g = readFileSync(gp, "utf8"); } catch { fails.push(file + " missing"); }
   if (g) {
     const tags = [...g.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1]).join(" ");
-    need(tags === "data.js feel.js poker.js", "game.html must load data.js feel.js poker.js in order, got: " + tags);
+    need(tags === want, `${file} must load ${want} in order, got: ${tags}`);
     const gi = (g.match(/<script>([\s\S]*)<\/script>/) || [])[1];
-    need(gi, "game.html: no inline <script>");
+    need(gi, file + ": no inline <script>");
     if (gi) {
-      const tmp = join(tmpdir(), "check-game.js");
+      const tmp = join(tmpdir(), "check-other.js");
       writeFileSync(tmp, gi);
       try { execFileSync(process.execPath, ["--check", tmp], { stdio: "pipe" }); }
-      catch (e) { fails.push("game.html script syntax: " + e.stderr.toString().split("\n")[4]); }
+      catch (e) { fails.push(file + " script syntax: " + e.stderr.toString().split("\n")[4]); }
     }
   }
 }
 
 if (fails.length) { console.log("FAIL\n- " + fails.join("\n- ")); process.exit(1); }
-console.log("OK index.html + game.html: scripts parse, 3 decks, home, engine");
+console.log("OK index.html + game.html + notebook.html: scripts parse, 3 decks, home, engine");

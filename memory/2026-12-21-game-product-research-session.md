@@ -2,6 +2,51 @@
 
 RESUME HERE for the game product track. Separate from Logical Space theory and Forest_Bloom.
 
+## LATEST 2026-12-25: Notebook page and note cards over videos
+
+**Resume here.** Built, on `main`, **uncommitted**. Last owner words, about the smooth throw: **"good"**. The owner has not picked a link look or said what the notes will be about. [Design](../.cursor/plans/design/2026-12-25-game-product-notebook.md) and [plan](../.cursor/plans/implement/2026-12-25-game-product-notebook.md) cover the notebook only; the video cards grew from feedback and are described here. Lessons: [playbook v3.67](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#hand-feel-2026-12-25).
+
+**What it does**
+- **Notebook** (`notebook.html`, card on home): the owner's own notes and research cards (option B) lie on one table, float gently, are dragged, linked and written on directly. Search, undo, pan, zoom, Save file, Load file. Deleting asks in an in-page popup; Undo still works.
+- **Links** plug into the card border. Dropdown: Pixel line (default), Beads, Chain, Pipe, Old curve. Built after "i do not like current link". No pick yet.
+- **Note cards over videos** (`+ New note card` in the video window of `index.html`): several at once, unfinished ones survive a reload. Tag, icon and colour come from the game. While writing it is a panel with a Done button. After Done it **is** the notebook card, without buttons.
+
+| Finished card | Result |
+|---|---|
+| Dropped with enough speed, left | flies out through the border, deleted, "Bring back" for 8 s |
+| Dropped with enough speed, right | flies out through the border, saved to the notebook |
+| Held, or dropped calmly or after a stop | stays where it is |
+| Clicked | open for writing again |
+| Left or right arrow key | delete or save |
+
+**How the owner steered the video card** (each line replaced the one before)
+1. "drag it to the left size, it be delete, drag in right size, it be save in NoteBook Page like tinder".
+2. "when create, it can float freely [...] only when card be edit done" can it be dragged to act.
+3. "only when you drag it with higher velocity [...] and touch left or right border make a function".
+4. "only when i drop + enough velocity, then it do it function".
+5. "when i drop, card has no velocity. Further more, i can create multiple card in it".
+6. "the float is like normal card in notebook".
+7. "it still not smooth and very interrupted". Then: "good".
+
+**Files** in `docs/game-product`
+- `notes.js` (`NB`, pure rules and file format), `faces.js` (card faces, `noteFace`, `drift`, `tiltCard`), `quicknote.js` (`QN`, the cards over videos), `notebook.html`. `feel.css` holds `.spot` (free card, both pages) and `.qn`. After a change to `feel.css`, raise its `?v=` in `index.html` and `notebook.html` (now 7).
+- Storage: `gp-notebook`; unfinished cards in `gp-notebook-draft`; damaged data is copied to `gp-notebook-damaged`. Pages opened with `?test` use `gp-notebook-test`, so checks never touch real notes.
+- Throw values at the top of `quicknote.js`: `FAST` 0.8 px/ms needed, as the fastest 40 ms inside the last `RECENT` 90 ms of movement; `HOLD` 220 ms standing still cancels; the flight speeds up by `PULL` .014 up to `TOP` 4. If throws feel too hard or fire by accident, change `FAST`.
+
+**Checks** (all in `tools/`)
+- Notebook smoke 38/38, video card smoke 47/47, research smoke 64/64, notes tests 11/11, check-index OK. Genre Poker smoke 21/21 before the last flight change; one run under heavy load failed at its start and passed on rerun.
+- `quicknote-smoke.html` measures speed: it needs a **real clock** (about 40 s), not `--virtual-time-budget`. The others run with a virtual one.
+- Hand-like mouse in one headless Chrome: 16 of 16 flicks acted, 12 of 12 calm moves or stops did nothing. With four browsers at once a few short flicks were missed.
+- **Not tested:** touch, sound, dragging while a video really plays.
+
+**Claude's calls the owner may change:** no confirm popup on a left throw ("Bring back" instead), no buttons on the finished card, glide after a drop, no arrows on links, old "My play notes" not moved into the notebook.
+
+**Server:** `serve.cmd` (port 8771) now sends `no-cache` and is threaded. Plain `http.server` let Chrome run old files.
+
+**Next:** ask the owner which link look stays, and whether to commit. Suggested: branch `feat/game-product-notebook` with only the `docs/game-product` files, the two plans and this note, because the working tree also holds another session's Forest_Bloom files.
+
+Genre Poker is merged into main (checked 2026-12-25); older lines below say otherwise.
+
 ## Update 2026-12-22: three games added (uncommitted)
 
 Branch `research/game-product`. Terra Nil and Roots of Yggdrasil added, Dorfromantik improved, words `tile placement`, `reverse city builder`, `drafting`. Now **203 games (184 mixes), 99 words**. Poker tests 25/25, research smoke 64/64, game smoke 21/21. Details in the [grove handoff](2026-12-22-forest-bloom-grove-art-session.md#game-product-additions). Genre Poker itself is unchanged.

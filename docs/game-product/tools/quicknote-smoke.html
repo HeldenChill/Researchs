@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>video note card smoke test</title></head>
+<body>
+<pre id="out">running</pre>
+<iframe id="f" style="width:1400px;height:900px;border:0"></iframe>
+<script>
+// Makes note cards over the video window of index.html, on the ?test notebook only. Needs a real clock (throws are measured in px per ms),
+// so no --virtual-time-budget: open http://127.0.0.1:8771/tools/quicknote-smoke.html and wait about 45 seconds.
+const out=[],ok=(c,m)=>out.push((c?"PASS ":"FAIL ")+m),wait=ms=>new Promise(r=>setTimeout(r,ms));
+const K="gp-notebook-test",f=document.getElementById("f");
+let w,d;const q=s=>d.querySelector(s);
+const load=()=>new Promise(r=>{f.onload=()=>{w=f.contentWindow;d=w.document;w.eval("muted=true");r()};f.src="../index.html?test&n="+Math.random()});
+const type=(s,v)=>{const e=q(s);e.value=v;e.dispatchEvent(new w.Event("input",{bubbles:true}))};
+const key=(e,k)=>e.dispatchEvent(new w.KeyboardEvent("keydown",{key:k,bubbles:true,cancelable:true}));
+const saved=()=>JSON.parse(localStorage.getItem(K)||'{"cards":[]}').cards;
+const seen=s=>{const e=q(s);return !!e&&e.getClientRects().length>0};
+const pos=e=>{const m=new w.DOMMatrix(w.getComputedStyle(e).transform);return [m.m41,m.m42]},at=()=>pos(q(".qn"));
+/* drags like a hand: speeds up, slows down to a stop, lets go a moment later (keep: never lets go) */
+async function pull(dx,dy=0,ms=250,{from,keep=false,late=40}={}){const e=q(from||(q(".qn").classList.contains("done")?".qn .card":".qn .pic")),r=e.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,t0=performance.now();
+  const ev=(t,k)=>e.dispatchEvent(new w.PointerEvent(t,{bubbles:true,cancelable:true,pointerId:1,button:0,clientX:x+dx*k,clientY:y+dy*k}));
+  ev("pointerdown",0);for(let t=0;t<1;){await wait(8);t=Math.min(1,(performance.now()-t0)/ms);ev("pointermove",10*t**3-15*t**4+6*t**5)}
+  if(keep){await wait(500);return}
+  for(let i=0;i<2;i++){await wait(late/2);ev("pointermove",1)}/* browsers report the stopped mouse again */
+  await wait(late);ev("pointerup",1);await wait(30);const st=q(".qn:not(.away)")&&[".yes",".no"].map(k=>+q(".qn "+k).classList.contains("on")).join();
+  for(let i=0;i<40&&q(".qn.drag,.qn.away");i++)await wait(100);return st}
+const calm=dx=>pull(dx,0,Math.max(300,Math.abs(dx)*2.2),{late:80});/* how a card is put somewhere */
+(async()=>{try{
+  [K,K+"-draft",K+"-damaged"].forEach(k=>localStorage.removeItem(k));const real=localStorage.getItem("gp-notebook");
+  await load();const errs=[];w.addEventListener("error",e=>errs.push(e.message));const st=d.createElement("style");st.textContent="*{transition:none!important}";d.head.append(st);
+  w.eval('openVideos(gameOf("hades"),genresOf("hades"))');
+  ok(q("#vid.open #noteBtn"),"video window has a new note button");
+  q("#noteBtn").click();
+  ok(q(".qn")&&d.activeElement===q(".qnTitle"),"button makes a card, ready for typing");
+  ok(q(".qnTag").value==="Hades","card is tagged with the game of the video");
+  const c=q(".qn .panel").getBoundingClientRect(),p=q("#vid .vp").getBoundingClientRect();
+  ok(c.left<p.right&&c.right>p.left&&c.top<p.bottom&&c.bottom>p.top,"card floats over the video panel");
+  ok(c.left>=0&&c.right<=w.innerWidth&&c.top>=0&&c.bottom<=w.innerHeight,"card is fully on screen");
+  const floats=e=>{const c=w.getComputedStyle(q(e));return c.animationName.includes("drift")&&!c.animationPlayState.split(", ").at(-1).includes("paused")};
+  const L=(half)=>half+13,R=half=>w.innerWidth-half-13;
+  /* stage 1, writing: the card only floats and moves */
+  ok(seen(".qnDone")&&!seen(".qn .card"),"while writing there is a Done button and no way to save or delete");
+  ok(floats(".qn .panel"),"the card floats while it is open for writing");
+  const p0=at();await calm(-400);const p1=at();
+  ok(p1[0]-p0[0]<-395&&p1[0]-p0[0]>-570,"while writing the card can be put anywhere and stays there");
+  const p2=at();await pull(100,0,250,{from:".qnText"});ok(at()[0]===p2[0],"dragging inside the text does not move the card");
+  await pull(-600,0,250);await pull(-300,0,250);ok(q(".qn")&&at()[0]<=L(125)&&saved().length===0,"a fast throw at the border while writing does nothing");
+  /* stage 2, done: a fast throw into the left border deletes, into the right border saves */
+  q(".qnDone").click();await pull(300,0,250);ok(q(".qn")&&saved().length===0&&q(".qnMsg").textContent,"an empty card is not saved, and says why");
+  ok(!q(".qn").classList.contains("done"),"and it is open for writing again");
+  type(".qnTitle","<b>Dash</b>");type(".qnText","Dash first, then hit");q(".qnDone").click();
+  const nbCard=q(".qn .spot .card"),cs=w.getComputedStyle(nbCard);
+  ok(seen(".qn .card")&&!seen(".qn .panel")&&cs.width==="140px"&&cs.height==="196px","Done turns it into a notebook card");
+  ok(nbCard.querySelector(".name").textContent==="<b>Dash</b>"&&nbCard.querySelector(".tip .cut").textContent==="Dash first, then hit"&&nbCard.querySelector(".tag").textContent==="Hades"&&!nbCard.querySelector(".name b"),"with title, tag and the note in its info box, exactly as typed");
+  ok(floats(".qn .spot"),"the finished card floats too");
+  await calm(-1300);ok(q(".qn")&&at()[0]<=L(70),"a slow drag onto the left border deletes nothing");
+  await calm(1300);ok(q(".qn")&&at()[0]>=R(70)&&saved().length===0,"a slow drag onto the right border saves nothing");
+  await calm(-700);const x0=at()[0],weak=await pull(-60,0,250);
+  ok(q(".qn")&&Math.abs(at()[0]-x0+60)<170&&saved().length===0&&weak==="0,0",`a gentle push just moves the card and shows no stamp (${Math.round(at()[0]-x0)})`);
+  await pull(20,300,250);ok(q(".qn")&&saved().length===0,"a fast throw downwards does nothing");
+  await pull(0);ok(!q(".qn").classList.contains("done"),"a click on a finished card opens it for writing again");
+  q(".qnDone").click();const strong=await pull(200,-40,220);ok(!strong||strong==="1,0","a throw to the right shows Save");
+  ok(!q(".qn")&&saved().length===1,"a hand-like throw to the right saves, although the hand stops before it lets go");
+  const n=saved()[0];ok(n.title==="<b>Dash</b>"&&n.text==="Dash first, then hit"&&n.tag==="Hades"&&n.kind==="note","saved card holds what was written");
+  ok(q("#vid.open"),"video window stays open");
+  q("#noteBtn").click();type(".qnTitle","Bad idea");q(".qnDone").click();
+  await pull(-200,0,220);ok(!q(".qn")&&saved().length===1,"a hand-like throw to the left deletes, from far away too");
+  q("#qnToast button").click();ok(q(".qnTitle")?.value==="Bad idea","a deleted card can be brought back");
+  q(".qn").dispatchEvent(new w.KeyboardEvent("keydown",{key:"Escape",bubbles:true}));ok(q("#vid.open")&&q(".qn"),"Escape on the card closes nothing");
+  ok(!errs.length,"no page errors in the first half");
+  await load();w.addEventListener("error",e=>errs.push(e.message));ok(q(".qnTitle")?.value==="Bad idea","an unfinished card survives a reload");
+  q(".qnDone").click();await pull(1200,0,400,{keep:true});
+  ok(q(".qn")&&saved().length===1,"hitting the border fast while still holding the card does nothing");
+  ok(!q(".qn .stamp.on"),"holding still shows no stamp");
+  q(".qn .card").dispatchEvent(new w.PointerEvent("pointerup",{bubbles:true,pointerId:1,clientX:1390,clientY:400}));await wait(700);
+  ok(q(".qn")&&saved().length===1&&!q(".qn.drag"),"letting go after holding still does nothing");
+  await pull(90,0,150);ok(saved().length===2&&!q(".qn"),"letting go at speed at the border saves");ok(!errs.length,"no page errors: "+errs[0]);
+  await load();ok(!q(".qn"),"a decided card does not come back");
+  /* several cards */
+  w.eval('openVideos(gameOf("hades"),genresOf("hades"))');for(let i=0;i<3;i++){q("#noteBtn").click();type(".qn:last-child .qnTitle","Card "+(i+1))}
+  const all=()=>[...d.querySelectorAll(".qn:not(.away)")];
+  ok(all().length===3,"the button makes a new card each time");
+  ok(new Set(all().map(e=>pos(e).join())).size===3,"new cards do not hide each other completely");
+  await load();ok(all().map(e=>e.querySelector(".qnTitle").value).join()==="Card 1,Card 2,Card 3","all unfinished cards survive a reload");
+  all()[0].querySelector(".qnDone").click();ok(!all()[1].classList.contains("done"),"Done belongs to one card only");
+  const n0=saved().length;await pull(200,0,220);ok(all().length===2&&saved().length===n0+1&&saved().at(-1).title==="Card 1","throwing one card saves that one and leaves the others");
+  all().forEach(e=>{e.querySelector(".qnDone").click();key(e.querySelector(".card"),"ArrowLeft")});await wait(500);
+  ok(all().length===0&&q("#qnToast").textContent.includes("2 cards deleted"),"two deleted cards are counted together");
+  q("#qnToast button").click();ok(all().map(e=>e.querySelector(".qnTitle").value).join()==="Card 2,Card 3","Bring back returns both");
+  /* one unbroken flight: after the drop it never slows down until it has left the window */
+  q(".qnDone").click();const c1=q(".qn"),run=[];let up=false;
+  const see=now=>{if(!c1.isConnected)return;if(up)run.push([now,pos(c1)[0]]);w.requestAnimationFrame(see)};w.requestAnimationFrame(see);
+  c1.addEventListener("pointerup",()=>up=true);await pull(-200,0,220);
+  const sp=run.slice(1).map((a,i)=>(run[i][1]-a[1])/Math.max(1,a[0]-run[i][0])).filter((v,i)=>run[i+1][0]-run[i][0]>1);
+  ok(sp.length>5&&sp.every((v,i)=>!i||v>=sp[i-1]-.35),"a thrown card never slows down or stops on its way: "+sp.map(v=>v.toFixed(1)).join(" "));
+  ok(sp[0]<1.2,"it starts from the speed of the hand, without a jump");
+  ok(run.at(-1)[1]<0,"and it goes on through the border");
+  all().forEach(e=>{e.querySelector(".qnDone").click();key(e.querySelector(".card"),"ArrowLeft")});await wait(700);
+  localStorage.setItem(K,"{broken");w.eval('QN.open({tag:"x"})');type(".qnTitle","after damage");q(".qnDone").click();key(q(".qn .card"),"ArrowRight");await wait(500);
+  ok(saved().length===1&&localStorage.getItem(K+"-damaged")==="{broken","a damaged notebook is kept aside, not lost");
+  ok(localStorage.getItem("gp-notebook")===real,"the real notebook was not touched");
+  [K,K+"-draft",K+"-damaged"].forEach(k=>localStorage.removeItem(k));
+}catch(e){out.push("FAIL exception: "+e.message+" "+(e.stack||"").split("\n")[1])}
+document.getElementById("out").textContent=out.join("\n")+"\nDONE "+out.filter(l=>l.startsWith("PASS")).length+"/"+out.length})();
+</script>
+</body></html>

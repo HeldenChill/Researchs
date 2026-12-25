@@ -50,7 +50,7 @@ export function scoreAudio(thock){
 // The key sound of the keycap board. on() = may it play now. grid.js still has its own copy, bound to its own switch.
 export function keySound(on){
   let audio,noise;
-  return step=>{
+  return (step,loud=1)=>{
     if(!on()||!window.AudioContext)return;
     if(!audio){
       audio=new AudioContext();noise=audio.createBuffer(1,Math.ceil(audio.sampleRate*.045),audio.sampleRate);
@@ -60,7 +60,7 @@ export function keySound(on){
     const t=audio.currentTime,osc=audio.createOscillator(),click=audio.createBufferSource(),filter=audio.createBiquadFilter(),vol=audio.createGain(),f=185*2**(step/12);
     click.buffer=noise;filter.frequency.value=1350;click.connect(filter).connect(vol);
     osc.frequency.setValueAtTime(f,t);osc.frequency.exponentialRampToValueAtTime(f*.6,t+.08);
-    vol.gain.setValueAtTime(.001,t);vol.gain.exponentialRampToValueAtTime(.18,t+.003);vol.gain.exponentialRampToValueAtTime(.001,t+.095);
+    vol.gain.setValueAtTime(.001,t);vol.gain.exponentialRampToValueAtTime(.18*loud,t+.003);vol.gain.exponentialRampToValueAtTime(.001,t+.095);
     osc.connect(vol).connect(audio.destination);click.start(t);osc.start(t);osc.stop(t+.1);
     return audio;
   };

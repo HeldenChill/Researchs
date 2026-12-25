@@ -28,6 +28,7 @@ img{image-rendering:pixelated;display:block}
 #turn>button:hover:not(:disabled),#try button:hover:not(:disabled),#deck button:hover,#sight button:hover{background:var(--ink);color:var(--panel)}
 #turn>button:active:not(:disabled){transform:translateY(2px)}
 #turn>button:disabled,#again:disabled{color:var(--line);cursor:default}
+#run b{font-weight:400}
 #sound[aria-pressed=false]{text-decoration:line-through;opacity:.6}
 #plates{display:flex;gap:8px;margin-left:8px}
 #plates p{display:grid;align-content:center;padding:2px 14px 4px;color:var(--soft);font-size:18px;line-height:1}
@@ -36,7 +37,7 @@ img{image-rendering:pixelated;display:block}
 #side{grid-area:side;display:flex;flex-direction:column;gap:8px;padding:18px 20px 12px 0;min-height:0}
 #try,#set,#pick,#sight{display:flex;gap:6px}
 #try>*,#set select,#deck button,#sight>*{padding:4px 8px 6px}
-#set select{padding-right:0}#deck button{padding:4px 7px 6px}#look,#mix,#kin{flex:1;border-color:var(--gold)!important}
+#set select{padding-right:0}#skins{flex:1;background:var(--panel);border:2px solid var(--gold);padding:4px 8px 6px}#skins:hover{background:var(--ink);color:var(--panel)}#deck button{padding:4px 7px 6px}#look,#mix,#kin{flex:1;border-color:var(--gold)!important}
 #view{border-color:var(--gold)!important}
 #deck{display:flex}#deck button+button{border-left:0}#deck button[aria-pressed=true]{background:var(--tab);color:var(--ink);border-color:var(--moss)}
 #say{color:var(--soft)}
@@ -66,21 +67,25 @@ img{image-rendering:pixelated;display:block}
 #act{display:flex;gap:8px;align-items:center;color:var(--gold)}
 #act:has(#sign[hidden]){display:none}
 #mark{flex:none}
-/* The rule above the card under the pointer. */
-#card.tip{position:fixed;left:var(--x);right:auto;bottom:var(--y);width:300px;max-height:calc(100dvh - var(--y) - 10px);translate:-50%;z-index:8;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(90px,1fr);background:#26353a;border:0;box-shadow:0 -4px 0 #1c1a26,0 4px 0 #1c1a26,-4px 0 0 #1c1a26,4px 0 0 #1c1a26;filter:drop-shadow(6px 6px 0 #0406088c);padding:6px 8px 8px;gap:6px;animation:tip .14s steps(4)}
-@keyframes tip{from{opacity:0;transform:translateY(10px)}}
-.tip #name{justify-self:center;margin:0;padding:0;background:none;clip-path:none}.tip #demo{grid-row:auto;width:100%;height:100%}
-.tip #does{background:#efe6d0;color:#1c1a26;box-shadow:inset 0 -4px 0 #d2c6ab;padding:5px 9px 9px;display:block!important}.tip #when{font-size:19px;text-align:center}
+/* The window over the card under the pointer. Its look is in window.css. */
+#info.juice{--room:calc(100dvh - var(--foot) - 16px);position:fixed;bottom:var(--foot);z-index:8}
 #trees,#bar{grid-area:bar;height:158px;background:var(--panel);border-top:2px solid var(--moss);scrollbar-width:thin;scrollbar-color:var(--line) var(--panel)}
 #trees{display:flex;gap:4px;justify-content:safe center;align-items:center;overflow-x:auto;padding:8px 12px 10px}
 #trees button{flex:0 1 104px;min-width:64px;background:none;border:2px solid transparent;padding:0 0 4px;color:var(--soft)}
 #trees img{width:100%;height:auto}
 #trees button:hover{border-color:var(--line);color:var(--ink)}
 #trees button[aria-pressed=true]{border-color:var(--gold);color:var(--ink);background:#1e222a}
+/*WINDOW*/
 /* One hand in the middle. Everything on it is counted in pixels of the trees: --px is how large one of them is. */
 body{--px:2px}#bar{position:relative;z-index:2;--glint:none}
 #row{position:absolute;left:0;right:0;bottom:0;height:320px;padding:0 12px 14px;display:flex;align-items:flex-end;justify-content:safe center;overflow-x:auto;overflow-y:hidden;pointer-events:none;scrollbar-width:none}
 #row>div{display:contents}#hand.wait{visibility:hidden}
+/* The other styles of a card: name on color, name in white, name beside a stripe. */
+[data-skin]:not([data-skin=today]) .two{line-height:calc(7*var(--px))!important}
+[data-skin=full] .card b{color:#fff;text-shadow:var(--px) var(--px) 0 var(--edge)}
+[data-skin=spine] .card b:not(.two){padding-left:calc(12*var(--px));font-size:calc(13*var(--px))}[data-skin=spine] .card b.two{padding:0 calc(4*var(--px)) 0 calc(15*var(--px))}
+:is([data-skin=frame],[data-skin=banner],[data-skin=full]) .card kbd{right:calc(19*var(--px));color:var(--edge)}
+#pile{padding:0;border:0;background:none;cursor:pointer}#pile img{width:100%}#pile:hover{translate:0 calc(-3*var(--px))}
 #pile{flex:none;width:calc(76*var(--px));margin:0 calc(-26*var(--px)) 0 calc(-50*var(--px));rotate:-7deg;pointer-events:auto}
 .card{--edge:#1c1a26;flex:none;position:relative;width:calc(66*var(--px));height:calc(92*var(--px));margin-bottom:calc(var(--up)*7*var(--px));rotate:var(--rot);perspective:700px;pointer-events:auto;animation:bob 3.4s steps(8) var(--d) infinite}
 @keyframes bob{50%{translate:0 calc(-2*var(--px))}}
@@ -110,9 +115,27 @@ body{--px:2px}#bar{position:relative;z-index:2;--glint:none}
 .flying{position:fixed;z-index:9;margin:0;top:0;rotate:none;animation:none;pointer-events:none;transform:translate(-50%,-50%);filter:drop-shadow(0 14px 0 #0006)}
 .held{transform:translate(-50%,-60%) rotate(-6deg)}
 img.flying{width:100px}.held{cursor:grabbing}.card>button:first-child{cursor:grab;touch-action:pan-x}
+/* A run: how far the target is, the shop between rounds, the end. The dots count the years, so one row is enough. */
+.inrun #new,.inrun #plates p:has(#age),.inrun #plates p:has(#best){display:none}
+#plates #goal{grid-template-columns:auto auto;gap:3px 10px;align-items:center}#goal.reached b{color:var(--gold)}
+.bar{display:block;width:110px;height:14px;border:2px solid var(--line);background:linear-gradient(var(--gold),var(--gold)) 0/calc(var(--full,0)*100%) 100% no-repeat #141a1e}
+#dots{display:flex;gap:4px}#dots i{width:12px;height:12px;background:var(--ink)}#dots i.gone{background:#27343a}
+#shop{position:absolute;z-index:3;left:50%;translate:-50%;top:calc(var(--turn,55px) + 26px);width:min(760px,calc(100% - 24px));max-height:calc(100% - var(--turn,55px) - 34px);overflow-y:auto;scrollbar-width:thin;padding:10px 14px 12px;display:grid;gap:10px;justify-items:stretch}#shop:focus{outline:0}
+#shop button{background:#141a1e;border:2px solid var(--line);padding:5px 12px 7px}#shop button:hover:not(:disabled){border-color:var(--gold)}#shop button:disabled{cursor:default;color:var(--line)}#shop button:disabled img{filter:brightness(.45) saturate(.5)}#shop button:active:not(:disabled){transform:translateY(2px)}
+#shop .head{display:flex;justify-content:space-between;align-items:center;font-size:30px}#shop b{font-weight:400}.purse{display:flex;gap:6px;align-items:center;color:var(--gold);font-size:24px}
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+#shop .offer{display:grid;grid-template-rows:84px auto 1fr auto;justify-items:center;gap:4px;padding:8px 8px 9px;white-space:normal;text-align:center}.offer>img{align-self:center}.offer .tile{width:128px}.offer .back{height:84px}.offer .seed{height:60px}.offer>b{font-size:26px;line-height:1}.offer .text{font-size:18px;line-height:1.05;color:var(--soft)}.offer .sold{grid-row:1/-1;align-self:center}
+.price{display:inline-flex;gap:2px;vertical-align:middle}.price .pip{width:16px;height:18px}
+.pool{display:flex;flex-wrap:wrap;gap:4px;align-items:center;color:var(--soft)}.pool>span:first-child{margin-right:6px}#shop .who{padding:2px 4px;border:2px solid transparent;background:none}#shop button.who{border-color:var(--gold)}.who img{width:39px;height:42px}
+#shop .foot{display:flex;flex-wrap:wrap;gap:8px}.foot .price{margin-left:8px}#shop .go{border-color:var(--gold);color:var(--gold);margin-left:auto;font-size:26px}#shop [aria-pressed=true]{background:var(--tab)}
+.prize{display:flex;align-items:center;gap:14px;padding:6px 14px;background:#141a1e;border:2px solid var(--gold)}.prize img{width:59px;margin:-10px 0}.prize.new img{animation:won .5s steps(14) both}.prize span{color:var(--soft);line-height:1}.prize b{display:block;font-size:28px;color:var(--gold)}#shop .prize button{margin-left:auto;border-color:var(--gold)}@keyframes won{0%{transform:scale(0) rotate(-40deg)}55%{transform:scale(1.35) rotate(9deg)}78%{transform:scale(.92) rotate(-4deg)}}
+#shop .sum{font-size:26px;color:var(--soft)}#shop .sum b{font-size:44px;color:var(--gold)}#shop>.bar{width:100%;height:20px}
+/* While a cell is picked, only the free corner in front of the board is used. */
+#shop.aim{top:auto;bottom:12px;left:20px;translate:none;width:auto;max-width:210px;font-size:22px}#shop.aim .head{font-size:24px;line-height:1.05}
 /* Without room for a column at the side, everything lies over the free corners of the board. */
 @media (max-width:1119px){
- #new span{display:none}#turn>button{padding:6px 14px 8px}
+ #new span,#run span{display:none}#run b{text-transform:capitalize}#turn>button{padding:6px 10px 8px}#year{font-size:27px}
+ .inrun #set,.inrun #pick{display:none}
  body{grid-template:"play" minmax(0,1fr) "bar" auto/minmax(0,1fr)}
  #side{grid-area:play;z-index:1;position:relative;padding:calc(var(--turn,55px) + 29px) 12px 10px;pointer-events:none}
  #try,#set,#pick{pointer-events:auto;max-width:330px}#say{max-width:330px;min-height:0;width:fit-content;background:var(--night);box-shadow:0 0 0 4px var(--night)}
@@ -128,7 +151,9 @@ img.flying{width:100px}.held{cursor:grabbing}.card>button:first-child{cursor:gra
  #parts img{width:22px}#parts .who{width:20px;height:22px}#parts span{padding:3px 0 2px}
 }
 @media (max-width:760px){
- #turn{left:12px;top:10px;gap:6px}#turn>button{padding:6px 10px 8px}#year{font-size:24px}
+#lap{white-space:nowrap}#fill{width:70px}#goal b{white-space:nowrap}#shop.aim{left:12px;max-width:none;right:12px}
+ .offers{grid-template-columns:1fr 1fr}#shop .offer{grid-template-rows:56px auto 1fr auto}.offer>img{max-height:56px;width:auto!important}#shop{padding:8px;gap:7px}#shop .head{font-size:25px}
+ #turn{left:12px;top:10px;gap:6px}#turn>button{padding:6px 7px 8px}#year{font-size:24px}
  #plates{margin-left:0;gap:6px;flex-wrap:wrap}#plates p{display:flex;gap:6px;align-items:baseline;padding:4px 10px 5px}#plates b{font-size:24px}#plates span span,#cost span{display:none}
  #side{padding-top:calc(var(--turn,84px) + 20px);gap:6px}
  #trees{height:132px}#card{width:min(420px,calc(100% - 24px))}#story{left:12px;right:auto}
@@ -140,22 +165,27 @@ img.flying{width:100px}.held{cursor:grabbing}.card>button:first-child{cursor:gra
  #side{padding-top:12px;gap:6px;font-size:20px}#card{gap:3px}#name{font-size:24px}
 }
 /* More words than room, such as Fig: the hint above steps aside and the words get a little smaller. */
-@media (min-width:1120px){#side:has(#card.tight:not(.tip)) #say,#side:has(#card.tight:not(.tip)) #news{display:none}#card.tight:not(.tip){gap:3px}#card.tight:not(.tip) p:not(#name){font-size:.9em}}
-@media (min-width:761px) and (max-width:1119px){#pick{position:absolute;right:12px;top:calc(var(--turn,55px) + 29px)}#card:not(.tip) #demo{display:none}#card:not(.tip) #kids{grid-column:1/-1;grid-row:auto;width:auto}#card:not(.tip) #parts{grid-column:1/-1}#card:not(.tip) p{grid-column:1/-1}
- #card:not(.tip),#story{left:12px;right:auto;bottom:112px;width:230px;margin:0}#story li:not(.total):nth-last-child(n+3){display:none}}
-@media (prefers-reduced-motion:reduce){.card,#card.tip{animation:none}.card>button:first-child{transition:none}}
+@media (min-width:1120px){#side:has(#card.tight) #say,#side:has(#card.tight) #news{display:none}#card.tight{gap:3px}#card.tight p:not(#name){font-size:.9em}}
+@media (min-width:761px) and (max-width:1119px){#pick{position:absolute;right:12px;top:calc(var(--turn,55px) + 29px)}#card #demo{display:none}#card #kids{grid-column:1/-1;grid-row:auto;width:auto}#card #parts{grid-column:1/-1}#card p{grid-column:1/-1}
+ #card,#story{left:12px;right:auto;bottom:112px;width:230px;margin:0}#story li:not(.total):nth-last-child(n+3){display:none}}
+@media (prefers-reduced-motion:reduce){.card,.juice h2 span,.prize.new img,#word{animation:none!important}.card>button:first-child{transition:none}}
+#wardrobe{color:var(--ink);width:min(880px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:10px 16px 16px;overflow-y:auto;scrollbar-width:thin}#wardrobe::backdrop{background:#0b0d11cc}#wardrobe .head{display:flex;justify-content:space-between;align-items:center;font-size:30px;margin-bottom:10px}#wardrobe b{font-weight:400}
+#wardrobe button,#wardrobe select{font-size:22px;padding:4px 12px 6px;background:var(--panel);border:2px solid var(--line)}#wardrobe .head button:hover{background:var(--ink);color:var(--panel)}
+#styles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}#styles button{display:grid;justify-items:center;gap:3px;padding:8px 6px 10px;white-space:normal;line-height:1.02}#styles img{width:156px;max-width:100%}#styles b{font-size:26px}#styles span{font-size:19px;color:var(--soft)}
+#styles button:hover:not(:disabled){border-color:var(--ink)}#styles [aria-pressed=true]{border-color:var(--gold);background:#1e222a}#styles [aria-pressed=true] span{color:var(--gold)}#styles button:disabled{cursor:default}#styles button:disabled img{filter:brightness(.3) saturate(.3)}#wardrobe label{display:flex;gap:10px;align-items:center;margin-top:12px;color:var(--soft)}#wardrobe select:disabled{opacity:.45}
 </style>
 </head>
 <body>
 <main id="play">
  <h1>Forest on a slab</h1>
  <canvas id="stage" tabindex="0" role="application" aria-label="Land of 6 by 6 cells. Arrow keys move, Enter plants the chosen tree."></canvas>
- <div id="turn"><button id="year">Next year</button><button id="undo" disabled>Undo</button><button id="new" aria-label="New game" title="New game on an empty board">New<span> game</span></button><button id="sound" aria-pressed="true">Sound</button>
-  <div id="plates"><p>Year <b id="age">1</b></p><p>Score <b id="total">0</b></p><p><span>Best<span> move</span></span> <b id="best">0</b></p><div id="cost" aria-live="polite"></div></div></div>
+ <div id="turn"><button id="year">Next year</button><button id="undo" disabled>Undo</button><button id="new" aria-label="New game" title="New game on an empty board">New<span> game</span></button><button id="run" title="Five rounds, a target in each, a shop between them"><span>Start </span><b>run</b></button><button id="sound" aria-pressed="true">Sound</button>
+  <div id="plates"><p id="goal" hidden><span id="lap"></span><span class="bar" id="fill"></span><b id="aim"></b><span id="dots" role="img"></span></p><p>Year <b id="age">1</b></p><p>Score <b id="total">0</b></p><p><span>Best<span> move</span></span> <b id="best">0</b></p><div id="cost" aria-live="polite"></div></div></div>
+ <section id="shop" class="frame" tabindex="-1" aria-label="Shop" hidden></section>
 </main>
 <aside id="side" aria-label="Card and settings">
- <p id="try"><select id="look" aria-label="How the score is shown" title="How the score is shown. Keys 1 to 9"></select><button id="again">Show example</button><button id="rate" title="Speed" aria-label="Speed">1×</button></p>
- <div id="set"><select id="mix" aria-label="How a hybrid looks" title="How a hybrid looks"></select><select id="kin" aria-label="How a bred card looks" title="How a bred card looks"></select></div>
+ <p id="try"><select id="look" aria-label="How the score is shown" title="How the score is shown. Keys 1 to 9"></select><button id="again">Example</button><button id="rate" title="Speed" aria-label="Speed">1×</button><button id="words" title="What every word on a card means">Words</button></p>
+ <div id="set"><select id="mix" aria-label="How a hybrid looks" title="How a hybrid looks"></select><button id="skins" title="How the cards look. New styles are won in runs">Card styles</button></div>
  <div id="pick"><div id="deck" role="group" aria-label="What can be planted"><button>Cards</button><button>All trees</button></div>
   <div id="sight"><select id="view" autocomplete="off" aria-label="How the board is drawn" title="How the board is drawn"><option value="flat">Flat</option><option value="3d">3D</option><option value="3d-sprites">3D flat</option></select><button id="spin-home" title="First view (R)" aria-label="First view (R)" hidden>↺</button></div></div>
  <p id="say" aria-live="polite">Pick a card below, then point at a cell to see what it would change.</p>
@@ -163,8 +193,12 @@ img.flying{width:100px}.held{cursor:grabbing}.card>button:first-child{cursor:gra
  <section id="card" class="frame" hidden aria-label="Chosen card or cell"><p id="name"></p><canvas id="demo" aria-hidden="true"></canvas><div id="kids" hidden></div><div id="parts"></div><p id="does"></p><p id="act"><img id="mark" alt="" width="22" height="22"><span id="sign"></span></p><p id="later" hidden></p><p id="lost" hidden></p><p id="when"></p></section>
  <ol id="story" aria-label="What happened"></ol>
 </aside>
-<div id="bar"><div id="row"><img id="pile" alt="Face-down pile. Three cards are dealt from it every year." title="Three random cards every year"><div id="hand"></div><div id="store"></div></div></div>
+<div id="bar"><div id="row"><button id="pile" aria-label="Card styles" title="Three random cards every year. Click for card styles"><img alt="" draggable="false"></button><div id="hand"></div><div id="store"></div></div></div>
 <div id="trees" role="group" aria-label="Tree to plant" hidden></div>
+<dialog id="glossary" class="frame" aria-labelledby="listname"><p class="head"><b id="listname">Words on the cards</b><button data-close>Close</button></p><div id="list"></div></dialog>
+<dialog id="wardrobe" class="frame" aria-labelledby="stylename"><p class="head"><b id="stylename">Card styles</b><button data-close>Close</button></p><div id="styles"></div><label>Bred cards in style Plain <select id="kin" aria-label="How a bred card looks"></select></label></dialog>
+<section id="info" class="juice one" aria-label="Rule of the card" hidden></section>
+<div id="word" role="tooltip" hidden></div>
 <!--APP-->
 </body>
 </html>

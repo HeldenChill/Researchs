@@ -3,11 +3,15 @@
 import {START,pure,reachOf,childrenOf,pairs,lifeLeft,plant,year,birthPrice,laterMates} from './forest.js';
 import {news,causes,lostTo} from './news.js';
 import {ruleOf,doesOf,sentence} from './words.js';
+import {marked,tips,wordList} from './glossary.js';
+import {cards as skins} from './card-styles.js';
+import {infoWindow} from './window.js';
 import {story,flow,birthClock} from './tally.js';
 import {kinds,canvas,mix,stageOf,stageNames,clusterOf,tinted,hybrid,hybridLooks,setHybrid} from './pixel-trees.js';
 import {view,useView} from './view.js';
 import {view3d} from './board3d.js';
 import * as hand from './hand.js';
+import * as runs from './run.js';
 import {portrait,mini,parts,goldSeed,noSeed,demo,demoSize,idle,still,arrows,fly} from './cards.js';
 import {N,W,H,CLIFF,LAND,shade as shadeOf,left as flatLeft,top as flatTop,span,tile,wall,sides,edge} from './land.js';
 import {icon,marks,badges} from './icons.js';
@@ -29,6 +33,8 @@ const meaning={points:n=>n+(n>1?' cells count':' cell counts')+' for points',boo
   strangle:(n,size,names)=>'Takes '+many(+size,'year')+' from '+(n>1?'each of '+n+' trees':'the '+names[0]),feed:n=>'Soil gets richer under '+many(n,'tree')};
 let {board,soil}=START;
 let kept=new Map(); // after a move: the years its trees lost, shown until the next move
+let quest=null,aiming=false,removing=false,shown=0; // quest = the run (run.js), null in free play. aiming = a cell is picked for Rich ground. shown = the score on the plate
+const shut=()=>!!quest&&quest.state!=='play'; // shop or end: the board waits
 let game=0; // every step has its own luck: the number of the game plus the number of the step. 0 = the first page, always the same.
 // The page's own time, so everything can play slower or faster.
 let rate=1,base=0,since0=0,tick=0;const clock=()=>base+(performance.now()-since0)*rate;
@@ -119,7 +125,7 @@ function pressTiles(now){
 const frame=(i,color,fill,dy=0)=>view?view.mark(i,color,fill):edge(pen,ox+left(i),oy+top(i)+dy,color,fill);
 // Who breeds at the end of this year. Asked again only after a move.
 let couples={};
-const matesOf=i=>{if(couples.board!==board||couples.n!==past.length)couples={board,n:past.length,list:pairs(board,soil,game+past.length+1)};return couples.list.filter(l=>l.includes(i))};
+const matesOf=i=>{if(couples.board!==board||couples.n!==past.length)couples={board,n:past.length,list:pairs(board,soil,luck()+1)};return couples.list.filter(l=>l.includes(i))};
 function plan(){ // which cells the pointed tree, or the tree about to be planted, would change
   const i=pointed>=0?pointed:locked;if(i<0)return null;
   if(board[i]&&!board[i].dead)return {i,c:board[i],mates:matesOf(i),...reachOf(board,i)};
@@ -231,15 +237,14 @@ const waits=c=>ruleOf(c).when.every?c.wait:0;
 const dirt=i=>(['Dry','Good'][level(i)]??'Rich')+' dirt'+(soil[i]?', +'+short(soil[i]/4)+'×':'');
 function card(){
   // The card under the pointer, the pointed cell, or the card that is about to be planted.
-  const over=cards&&hover!==null&&hover!==picked?hand.find(deck,hover):null,see=busy||over?null:plan(),box=$('card'),c=see&&board[see.i],t=over||(see?see.c:!busy&&cards?current():null);
-  box.hidden=!t&&!see;box.classList.toggle('cell',!!see);box.classList.remove('tight');const put=(id,t)=>{$(id).textContent=t;$(id).hidden=!t};
-  // The rule of a card stands right above it. Once picked it moves to the side, to make room for the plan.
-  box.classList.toggle('tip',!!over);if(over){const r=slot(over.id).querySelector('.face').getBoundingClientRect();box.style.setProperty('--x',Math.max(162,Math.min(innerWidth-162,r.left+r.width/2))+'px');box.style.setProperty('--y',innerHeight-r.top+22+'px')}
-  showDemo(t);showKids(!over&&see?.mates||[],see?.i);showParts(t);put('later','');put('lost','');if(!t&&!see)return;
+  const over=cards&&hover!==null&&hover!==picked?hand.find(deck,hover):null,see=busy||over?null:plan(),box=$('card'),c=see&&board[see.i],t=see?see.c:!busy&&cards?current():null;
+  overCard(over);
+  box.hidden=!t&&!see;box.classList.toggle('cell',!!see);box.classList.remove('tight');const put=(id,t,html)=>{const e=$(id);if(e.told!==t){e.told=t;if(html)e.innerHTML=t;else e.textContent=t}e.hidden=!t};
+  showDemo(t);showKids(see?.mates||[],see?.i);showParts(t);put('later','');put('lost','');if(!t&&!see)return;
   if(!t&&!c){put('name','Free cell');put('does',cards?'Pick a card, then plant it here.':'');put('sign','');put('when',dirt(see.i)+'.');return}
   if(c?.dead){put('name','Dead '+title(c));put('does','It lived '+many(c.lived,'year')+'. It blocks this cell '+(c.stood?'until next year':'for two more years')+', if nothing clears it.'+(c.lost?' Of its '+c.genome.lifespan+' years, '+causes(c.lost)+'.':''));put('when','');put('sign','');return}
-  const w=waits(t);put('name',title(t));put('does',upper(sentence(t))+'.');
-  if(!see){put('sign',idle(t)?'This mix can do nothing to any of the 14 kinds':'');$('mark').hidden=true;return put('when','Lives '+many(t.genome.lifespan,'year')+'. '+(hand.sleeps(deck,t.id)?'Born this year. It can be planted next year.':over?'':'Point at a free cell to see what it changes.'))}
+  const w=waits(t);put('name',title(t));put('does',marked(upper(sentence(t))+'.'),true);
+  if(!see){put('sign',idle(t)?NOTHING:'');$('mark').hidden=true;return put('when','Lives '+many(t.genome.lifespan,'year')+'. '+(hand.sleeps(deck,t.id)?ASLEEP:'Point at a free cell to see what it changes.'))}
   const years=c&&Math.ceil(lifeLeft(c)-1e-9);
   put('when',(c?upper(stageNames[stageOf(c)])+', '+many(years,'more year')+' to live':'Tap to plant')+'. '+(c&&w?(w<2?'Acts next year. ':'Acts in '+w+' years. '):'')+dirt(see.i)+'.');
   const told=doesOf(t.genome).map(x=>[x,[...see.acts].filter(([,l])=>l.includes(x.name)).map(([j])=>j)]).filter(([,cells])=>cells.length),there=j=>j===see.i?see.c:board[j];
@@ -249,6 +254,14 @@ function card(){
   const later=see.later??[];if(later.length){const names=later.map(l=>'the '+title(board[l.j]));put('later','Later children with '+(names.length>3?names.length+' neighbors':names.join(', '))+', first in '+many(Math.min(...later.map(l=>l.years)),'year')+'. Each birth costs it '+many(birthPrice(t),'year')+'.')}
   $('mark').hidden=!told.length;if(told.length)$('mark').src=marks[told[0][0].sign];
   box.classList.toggle('tight',box.scrollHeight>box.clientHeight);
+}
+// The rule of a card opens right above it (window.js). Once picked it stands at the side, to make room for the plan.
+const NOTHING='This mix can do nothing to any of the 14 kinds',ASLEEP='Born this year. It can be planted next year.';
+const opener=infoWindow($('info'),{clock:()=>clock(),calm:()=>calm.matches,tick:()=>{if(navigator.userActivation?.hasBeenActive)thock(8,.4)}});let openedAs='';
+function overCard(c){
+  const key=c?[c.id,skin,hybrid].join():'';if(key===openedAs)return;openedAs=key;if(!c)return opener.hide();
+  const e=slot(c.id),info=$('info');opener.show(c,e,{note:hand.sleeps(deck,c.id)?ASLEEP:idle(c)?NOTHING+'.':'',rate,place(){
+    const r=e.querySelector('.face').getBoundingClientRect(),w=info.offsetWidth;info.style.setProperty('--foot',innerHeight-r.top+18+'px');info.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+(r.width-w)/2))+'px'}});
 }
 const say=t=>{$('say').textContent=t};
 // ---------- cards ----------
@@ -280,9 +293,13 @@ function showDemo(t){
 }
 function playDemo(){if(!demoOf){playing=false;return}demo(demoPen,demoCell,clock()-demoFrom);requestAnimationFrame(playDemo)}
 // The bar is built again only when a card comes or goes, so a card stays under the pointer.
-let built='',costs='',way=0;$('row').dataset.way=0;const pinned=pin.toDataURL(),zz=asleep.toDataURL(),faces=new Map();
-const faceOf=(c,bred)=>{const key=JSON.stringify([c.s,c.gift,c.genome,c.by?.map(p=>p.s),bred,bred&&way,hybrid]);if(!faces.has(key))faces.set(key,face(c,bred,way).toDataURL());return faces.get(key)};
-$('pile').src=backs().toDataURL();$('bar').style.setProperty('--glint','url('+glint().toDataURL()+')');
+// Card styles are won in runs and kept in this browser. 0 = the plain card, always there.
+let skin=0,owned=[0],won=0;const SAVED='forest-bloom-card-styles',saveStyles=()=>{try{localStorage.setItem(SAVED,JSON.stringify({owned,skin}))}catch{}};
+try{const s=JSON.parse(localStorage.getItem(SAVED));if(s){owned=skins.map((_,k)=>k).filter(k=>!k||s.owned?.includes(k));skin=owned.includes(s.skin)?s.skin:0}}catch{}
+const wear=k=>{if(!owned.includes(k))return;skin=k;saveStyles();thock(7);update()};
+let built='',costs='',way=0;const pinned=pin.toDataURL(),zz=asleep.toDataURL(),faces=new Map();
+const faceOf=(c,bred)=>{const key=JSON.stringify([c.s,c.gift,c.genome,c.by?.map(p=>p.s),bred,bred&&way,hybrid,skin]);if(!faces.has(key))faces.set(key,(skin?skins[skin].front(c,bred):face(c,bred,way)).toDataURL());return faces.get(key)};
+$('pile').querySelector('img').src=backs().toDataURL();$('bar').style.setProperty('--glint','url('+glint().toDataURL()+')');
 // One fan in the middle of the window: first the dealt cards, a small gap, then the bred ones. They overlap only as far as they must
 // to leave the panel at the side free.
 function fan(){
@@ -296,11 +313,12 @@ new ResizeObserver(()=>document.body.style.setProperty('--turn',$('turn').offset
 function bar(){
   $('trees').hidden=cards;$('bar').hidden=!cards;[...$('deck').children].forEach((b,k)=>b.setAttribute('aria-pressed',String(cards===!k)));
   $('age').textContent=deck.year;$('best').textContent=big(best);
-  const key=JSON.stringify([game,deck.hand.map(c=>c?.id),deck.store.map(c=>c.id),hybrid,way]);
+  const key=JSON.stringify([game,deck.hand.map(c=>c?.id),deck.store.map(c=>c.id),hybrid,way,skin]);$('row').dataset.way=skin?0:way;$('row').dataset.skin=skins[skin].key;
   if(key!==built){
     built=key;const had=document.activeElement?.closest?.('[data-id]')?.dataset.id,was=new Map([...document.querySelectorAll('#row .card')].map(e=>[e.dataset.id,e.offsetLeft]));
     const name=(c,bred)=>bred&&c.gift!==null?'<b class="two"><i>'+kinds[c.s].name+'</i><i>'+kinds[c.gift].name+'</i></b>':'<b>'+kinds[c.s].name+'</b>';
-    const one=(c,k)=>'<div class="card'+(k<0?' bred':'')+'" data-id="'+c.id+'" style="--d:'+-(c.id*7%10)*.34+'s"><button aria-label="'+title(c)+(k<0?', bred by your trees':', dealt at random')+'"><img class="face" alt="" draggable="false" src="'+faceOf(c,k<0)+'">'+name(c,k<0)+(k<0?'':'<kbd>'+'QWE'[k]+'</kbd>')+'</button>'
+    // The seeds a target pays have no parents: they look like dealt cards, in the store.
+    const one=(c,k,bred=k<0&&!!c.by)=>'<div class="card'+(bred?' bred':'')+'" data-id="'+c.id+'" style="--d:'+-(c.id*7%10)*.34+'s"><button aria-label="'+title(c)+(bred?', bred by your trees':k<0?', a seed':', dealt at random')+'"><img class="face" alt="" draggable="false" src="'+faceOf(c,bred)+'">'+name(c,bred)+(k<0?'':'<kbd>'+'QWET'[k]+'</kbd>')+'</button>'
       +(k<0?'<button class="pin" aria-label="Keep this card" title="Keep: it does not pay"><img alt="" draggable="false" src="'+pinned+'"></button><img class="zz" alt="" draggable="false" src="'+zz+'">'+bigSeed(goldSeed):'')+'</div>';
     $('hand').innerHTML=deck.hand.map((c,k)=>c?one(c,k):'').join('');$('store').innerHTML=deck.store.map(c=>one(c,-1)).join('');fan();
     if(!calm.matches)for(const e of $('row').querySelectorAll('.card')){const dx=was.get(e.dataset.id)-e.offsetLeft;if(dx)e.animate([{transform:'translateX('+dx+'px)'},{transform:'none'}],{duration:240/rate,easing:'cubic-bezier(.2,1.4,.4,1)'})}
@@ -315,8 +333,8 @@ function bar(){
   const told=price+'/'+short;if(told===costs)return;costs=told;
   $('cost').innerHTML='<span>'+(price?'Next costs':'Next is')+'</span>'+(price?'<i>'+Array.from({length:price},(_,k)=>bigSeed(k<price-short?goldSeed:noSeed).replace('pip','pip '+(k<price-short?'have':'none'))).join('')+'</i>':'<b>Free</b>');
 }
-const take=id=>{if(!hand.find(deck,id))return;thock(hand.find(deck,id).s);picked=picked===id?null:id;locked=-1;update()};
-function update(){$('undo').disabled=!past.length;$('again').disabled=!last&&!!(past.length||game);$('again').textContent=last||past.length||game?'Replay':'Show example';bar();card();request()}
+const take=id=>{if(shut()||!hand.find(deck,id))return;thock(hand.find(deck,id).s);picked=picked===id?null:id;locked=-1;update()};
+function update(){$('undo').disabled=!past.length;$('year').disabled=shut();$('deck').hidden=!!quest;document.body.classList.toggle('inrun',!!quest);$('run').firstChild.textContent=quest?'New ':'Start ';goal();$('again').disabled=!last&&!!(past.length||game);$('again').textContent=last||past.length||game?'Replay':'Example';bar();card();request()}
 const many=(n,one)=>n+' '+(n===1?one:one+(/(ch|x|s)$/.test(one)?'es':'s')),alive=b=>b.filter(c=>c&&!c.dead).length,big=n=>n.toLocaleString('en-US'),short=v=>String(Math.round(v*100)/100);
 // ---------- telling a result, with the feel of the keycap demo ----------
 // story() says what happened. cuesOf() puts it on a clock. begin() does one cue: board, list, sound and picture.
@@ -332,7 +350,7 @@ function line(id,mark,text,value,cls=''){
   if(!li){li=document.createElement('li');li.innerHTML='<img alt="" width="22" height="22"><span></span><b></b>';if(id)li.dataset.id=id;$('story').append(li)}
   li.className=cls;const [img,span,b]=li.children;img.hidden=!mark;if(mark)img.src=marks[mark];span.textContent=text;b.textContent=value;return li;
 }
-const setScore=n=>{$('total').textContent=big(Math.round(n))};
+const setScore=n=>{shown=n;$('total').textContent=big(Math.round(n));goal()};
 const nameAt=i=>busy.names[i];
 const reason=p=>p.name==='boost'?nameAt(p.from):(p.add>.25?'rich':'good')+' dirt';
 const formula=(b,n)=>nameAt(b.i)+' 1×'+b.parts.slice(0,n).map(p=>' +'+short(p.add)+' '+reason(p)).join('');
@@ -642,27 +660,29 @@ function keep({result,before}){
 }
 function settle(){
   if(busy.list.length){fx.length=0;quake=null;calmDown();audio.quiet();for(const c of busy.list.splice(0))begin(c,clock(),true)}
-  const {text,gained,deal,move}=busy;names=busy.names;busy=null;coming.clear();setScore(score);best=Math.max(best,Math.round(gained));say(text(gained));keep(move);update();
+  const {text,gained,deal,move,ends}=busy;names=busy.names;busy=null;coming.clear();setScore(score);best=Math.max(best,Math.round(gained));say(text(gained));keep(move);if(ends)closeYear();update();
   if(deal&&!calm.matches)[...$('hand').children].forEach((e,k)=>{const from=$('pile').offsetWidth?'translate('+($('pile').offsetLeft-e.offsetLeft)+'px,-8px) rotate(-6deg)':'translateY(150%) rotate(9deg)';e.animate([{transform:from,opacity:0},{transform:from,opacity:1,offset:.08},{transform:'none',opacity:1}],{duration:320/rate,delay:k*90/rate,easing:'cubic-bezier(.2,1.3,.4,1)',fill:'backwards'})});
 }
 const skip=()=>{if(busy)settle()};
 // text = the short line at the end, from the points earned. planted = the cell where a tree drops in first, wait = how long its card flies longer than that.
 // deal = a new hand comes when all is told.
-function run(result,text,{planted,wait=0,deal=false}={}){
+function run(result,text,{planted,wait=0,deal=false,ends=false}={}){
   const now=clock(),drop=planted!==undefined;last={board,soil,score,names,result,text,planted};coming=new Set(kids.values());
   $('story').replaceChildren();forget();
-  busy={list:[...(drop?[{at:now+DROP+wait,type:'plant',i:planted}]:[]),...cuesOf(result.steps,board,now+(drop?330+wait:60))],text,deal,gained:0,names:namesOf(board),move:{result,before:board}};
+  busy={list:[...(drop?[{at:now+DROP+wait,type:'plant',i:planted}]:[]),...cuesOf(result.steps,board,now+(drop?330+wait:60))],text,deal,ends,gained:0,names:namesOf(board),move:{result,before:board}};
   if(calm.matches)settle();else{say('Tap the board to skip.');update()}
 }
 // The same move again, to compare looks. Before the first move: the example, a Birch in front of Aspen.
 function replay(){
-  skip();
+  skip();if(shut())return;
   if(!last){if(past.length||game)return;return put(32,pure(1))}
   ({board,soil,score,names}=last);const {planted}=last;if(planted!==undefined){board=[...board];board[planted]={...board[planted],at:clock()}}
   land=null;fx.length=0;struck.fill(null);calmDown();locked=pointed=-1;setScore(score);run(last.result,last.text,{planted});
 }
 function tap(i,thrown){
   if(busy)return skip(); // a tap only skips the telling
+  if(aiming)return enrich(i);
+  if(shut())return;
   if(board[i]){locked=locked===i?-1:i;return update()}
   const card=current();if(!card)return say('Pick a card first.');
   if(!cards)return put(i,card);
@@ -678,27 +698,83 @@ function tap(i,thrown){
 }
 // Puts the children of a move into the store. from = the number the first of them got.
 const bear=(result,from)=>{const list=result.steps.flatMap(s=>s.births);kids=new Map(list.map((b,k)=>[b,from+k]));return list.map(b=>({...b.card,by:b.from}))};
-const THROW=240,remember=()=>past.push({board,soil,score,names,deck,best,picked});
+const THROW=240,remember=()=>past.push({board,soil,score,names,deck,best,picked,quest}),luck=()=>(quest?runs.luck(quest):game)+past.length;
 // paid = the deck after paying. Without it the tree is free: the example, or picking from all trees.
 function put(i,card,paid){
-  remember();const result=plant(board,soil,i,tree(card),game+past.length),{fires}=result.steps[0],woken=Math.max(0,fires.length-1),wait=paid&&!calm.matches?THROW-DROP:0;
+  remember();const result=plant(board,soil,i,tree(card),luck()),{fires}=result.steps[0],woken=Math.max(0,fires.length-1),wait=paid&&!calm.matches?THROW-DROP:0;
   deck=paid??deck;const from=deck.next;deck=hand.add(deck,bear(result,from));if(paid)picked=null;
   board=[...board];board[i]={...tree(card),age:0,worn:0,at:clock()+wait};born[i]=-1e9;locked=-1;pointed=-1;
   const name=title(card),first=fires.length?title(board[fires[0].i]):'';
   run(result,n=>name+' planted. '+(woken?first+' woke '+many(woken,'tree')+(n?': +'+big(n)+'.':', but none of them scored.'):n?first+' answered: +'+big(n)+'.':'No Aspen touches it, so nothing woke.'),{planted:i,wait});
 }
 function later(){
-  skip();remember();locked=-1;picked=null;
-  const result=year(board,soil,game+past.length),gone=alive(board)-alive(result.steps.at(-1).board);
-  deck=hand.turn(deck,bear(result,deck.next),game+past.length+deck.year*31);
-  run(result,n=>'One year later. '+(n?'+'+big(n)+'. ':'No points. ')+(gone?many(gone,'tree')+' died.':'No tree died.'),{deal:true});
+  skip();if(shut())return;remember();locked=-1;picked=null;
+  const result=year(board,soil,luck()),gone=alive(board)-alive(result.steps.at(-1).board);
+  deck=hand.turn(deck,bear(result,deck.next),luck()+deck.year*31);
+  run(result,n=>'One year later. '+(n?'+'+big(n)+'. ':'No points. ')+(gone?many(gone,'tree')+' died.':'No tree died.'),{deal:true,ends:!!quest});
 }
-function back(){skip();const p=past.pop();if(!p)return;board=p.board;soil=p.soil;names=p.names;deck=p.deck;best=p.best;picked=p.picked;kids=new Map();setScore(score=p.score);last=null;$('story').replaceChildren();forget();land=null;fx.length=0;struck.fill(null);calmDown();locked=-1;say('Went back one step.');update()}
+function back(){skip();const p=past.pop();if(!p)return;board=p.board;soil=p.soil;names=p.names;deck=p.deck;quest=p.quest;best=p.best;picked=p.picked;kids=new Map();setScore(score=p.score);last=null;$('story').replaceChildren();forget();land=null;fx.length=0;struck.fill(null);calmDown();locked=-1;say('Went back one step.');update()}
 // An empty board, dry ground, three cards and no seeds.
-function newGame(seed){
-  skip();game=seed;past.length=0;last=null;board=none();soil=Array(36).fill(0);names=namesOf(board);deck=hand.open(seed,{bare:true});picked=null;kids=new Map();best=0;setScore(score=0);
-  $('story').replaceChildren();forget();land=null;fx.length=0;struck.fill(null);calmDown();locked=pointed=-1;say('A new game. The first card is free.');update();
+function newGame(seed,inRun=false){
+  skip();quest=null;aiming=removing=false;game=seed;past.length=0;last=null;board=none();soil=Array(36).fill(0);names=namesOf(board);if(inRun){({run:quest,deck}=runs.start(seed));cards=true}else deck=hand.open(seed,{bare:true});picked=null;kids=new Map();best=0;setScore(score=0);
+  $('story').replaceChildren();forget();land=null;fx.length=0;struck.fill(null);calmDown();locked=pointed=-1;say(inRun?'Reach '+big(runs.TARGETS[0])+' points in '+runs.TURNS+' years. The first card is free.':'A new game. The first card is free.');panel();update();
 }
+// ---------- a run: the target, the shop, the end ----------
+function goal(){
+  $('goal').hidden=!quest;if(!quest)return;const target=runs.TARGETS[quest.round-1],n=Math.round(shown);
+  $('lap').textContent='Round '+quest.round+' of '+runs.ROUNDS;$('aim').textContent='Reach '+big(target);$('fill').style.setProperty('--full',Math.min(1,n/target));$('goal').classList.toggle('reached',n>=target);
+  $('dots').innerHTML=Array.from({length:runs.TURNS},(_,k)=>'<i'+(k<quest.turn?' class="gone"':'')+'></i>').join('');$('dots').setAttribute('aria-label',many(runs.TURNS-quest.turn,'year')+' left');
+}
+// The year has been told. After the fourth one nothing goes back: no undo, no replay.
+function closeYear(){
+  ({run:quest,deck}=runs.endTurn(quest,deck,score));if(!shut())return;
+  won=quest.state==='lost'?0:runs.PRIZE[quest.round]??0;if(owned.includes(won))won=0;if(won){owned.push(won);saveStyles()}
+  past.length=0;last=null;picked=hover=null;locked=pointed=-1;
+  say(quest.state==='shop'?'Target reached: '+runs.REWARD+' seeds for you. Pin the seeds you want to keep.':quest.state==='won'?'All targets reached.':'The target was not reached.');panel();seen=won;$('shop').focus();
+}
+let seen=0; // the prize pops up once
+const prize=()=>won?'<p class="prize'+(seen===won?'':' new')+'"><img alt="" src="'+sample(won)+'"><span>New card style<b>'+skins[won].title+'</b></span><button data-do="wear"'+(skin===won?' disabled':'')+'>'+(skin===won?'In use':'Use it')+'</button></p>':'';
+const can=price=>hand.payers(deck,null,price).length>=price,priced=n=>'<span class="price" aria-label="'+many(n,'seed')+'">'+bigSeed(goldSeed).repeat(n)+'</span>';
+const ground=(()=>{let url;return ()=>{if(!url){const c=canvas(W,31);tile(c.getContext('2d'),0,shadeOf(6),0,0);url=c.toDataURL()}return url}})();
+function panel(){
+  const box=$('shop');box.hidden=!shut();if(box.hidden)return;box.classList.toggle('aim',aiming);
+  if(aiming){box.innerHTML='<p class="head"><b>Pick a cell for Rich ground</b></p><button data-do="stop">Back to the shop</button>';return}
+  if(quest.state!=='shop'){
+    const won=quest.state==='won',target=runs.TARGETS[quest.round-1];
+    box.innerHTML='<p class="head"><b>'+(won?'You won the run':'The run ends in round '+quest.round)+'</b></p><p class="sum"><b>'+big(Math.round(score))+'</b> of '+big(target)+'</p><span class="bar" style="--full:'+Math.min(1,score/target)+'"></span><p>'+(won?'All '+runs.ROUNDS+' targets reached.':big(target-Math.round(score))+' more points were needed.')+' Best move: '+big(best)+'.</p>'+prize()+'<p class="foot"><button data-do="free">Free play</button><button class="go" data-do="new">New run</button></p>';return;
+  }
+  const o=quest.offers,offer=(what,name,pic,text,price,sold)=>'<button class="offer" data-buy="'+what+'"'+(sold||!can(price)?' disabled':'')+'>'+(sold?'<b class="sold">Sold</b>':pic+'<b>'+name+'</b><span class="text">'+text+'</span>'+priced(price))+'</button>';
+  const own=s=>deck.pool.filter(x=>x===s).length,art=(src,cls='')=>'<img class="'+cls+'" alt="" src="'+src+'">';
+  const trees=o.trees.map((s,k)=>s===null?offer('tree'+k,'','','',0,true):offer('tree'+k,kinds[s].name+(own(s)?' again':''),art(portrait(pure(s)).toDataURL()),marked(upper(sentence(pure(s)))+'.',false),runs.PRICE.tree)).join('');
+  const rules={cards:['Fourth card','Four cards every year, not three.'],free:['Free second','Your second planting each year is free too.']},rule=o.rule&&rules[o.rule];
+  const again=runs.priceOf(quest,'reroll'),cut=!quest.removed&&deck.pool.length>runs.LEAST&&can(runs.PRICE.remove);if(!cut)removing=false;
+  box.innerHTML='<p class="head"><b>Round '+quest.round+' reached</b><span class="purse" title="Seeds that can pay. Pinned ones are safe.">'+bigSeed(goldSeed)+hand.payers(deck,null,1e9).length+' to spend</span></p>'+prize()+'<div class="offers">'+trees
+    +offer('land','Rich ground',art(ground(),'tile'),'Pick a cell. Every tree there gets +1×.',runs.PRICE.land,!o.land)+(rule||deck.size<=3||!deck.free2?offer('rule',rule?.[0],o.rule==='free'?art(goldSeed.toDataURL(),'seed'):art(backs().toDataURL(),'back'),rule?.[1],runs.PRICE.rule,!rule):'')+'</div>'
+    +'<div class="pool"><span>'+(removing?'Which one goes?':'Your cards come from')+'</span>'+[...deck.pool].sort((a,b)=>a-b).map(s=>(removing?'<button data-cut="'+s+'"':'<span')+' class="who" title="'+kinds[s].name+'"><img alt="'+kinds[s].name+'" src="'+mini(s).toDataURL()+'">'+(removing?'</button>':'</span>')).join('')+'</div>'
+    +'<p class="foot"><button data-do="cut" aria-pressed="'+removing+'"'+(cut?'':' disabled')+'>Remove a tree'+priced(runs.PRICE.remove)+'</button><button data-buy="reroll"'+(can(again)?'':' disabled')+'>New offers'+priced(again)+'</button><button class="go" data-do="next">Round '+(quest.round+1)+': '+big(runs.TARGETS[quest.round])+'</button></p>';
+}
+function shopping(what,arg){
+  const got=runs.buy(quest,deck,what,arg);if(!got)return false;
+  quest=got.run;deck=got.deck;if(got.soil){soil=got.soil;land=null}
+  audio.hit('cash',4,.5);return true;
+}
+function enrich(i){
+  if(i<0)return;if(!shopping('land',{cell:i,soil}))return say('This cell is already rich. Pick another one.');
+  aiming=false;if(!calm.matches)hit(i,clock(),1,'#ffd23e');say('Every tree on this cell now multiplies by 1 more.');panel();update();
+}
+$('shop').onclick=e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;const {buy,cut}=b.dataset,what=b.dataset.do,focus=buy?'[data-buy="'+buy+'"]':what==='cut'?'[data-do="cut"]':null;thock(2);
+  if(buy==='land'){aiming=true;say('Tap a cell. Escape goes back to the shop.')}
+  else if(buy)shopping(buy);
+  else if(cut!==undefined){shopping('remove',+cut);removing=false}
+  else if(what==='cut')removing=!removing;
+  else if(what==='stop')aiming=false;
+  else if(what==='wear')wear(won);
+  else if(what==='new'||what==='free')return fresh(what==='new');
+  else if(what==='next'){removing=false;won=0;({run:quest,deck}=runs.leave(quest,deck));couples.board=null;say('Round '+quest.round+': reach '+big(runs.TARGETS[quest.round-1])+' points in '+runs.TURNS+' years.')}
+  panel();update();(focus&&$('shop').querySelector(focus+':not(:disabled)')||$(shut()?'shop':'stage')).focus({preventScroll:true});
+};
+const fresh=inRun=>newGame(1000*(1+Math.floor(Math.random()*1e6)),inRun);
 function choose(i){if(i!==chosen)thock(i);chosen=i;[...$('trees').children].forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));update()}
 
 // ---------- page ----------
@@ -706,16 +782,19 @@ $('trees').innerHTML=kinds.map((k,i)=>{
   return '<button aria-pressed="false"><img alt="" width="100" height="84" src="'+portrait(pure(i)).toDataURL()+'"><span>'+k.name+'</span></button>';
 }).join('');
 [...$('trees').children].forEach((b,i)=>{b.onclick=()=>choose(i)});
-$('year').onclick=()=>{thock(-4);later()};$('undo').onclick=()=>{thock(-7);back()};$('new').onclick=()=>{thock(-2);newGame(1000*(1+Math.floor(Math.random()*1e6)))};
+$('year').onclick=()=>{thock(-4);later()};$('undo').onclick=()=>{thock(-7);back()};$('new').onclick=()=>{thock(-2);fresh(false)};$('run').onclick=()=>{thock(-2);fresh(true)};
 $('look').innerHTML=looks.map((l,i)=>'<option value="'+i+'">'+(i+1)+'  '+l.name+'</option>').join('');
 const pick=i=>{skip();look=i;$('look').value=i;thock(i);replay()};
 $('look').onchange=e=>pick(+e.target.value);$('again').onclick=()=>{thock(2);replay()};
 $('rate').onclick=()=>{base=clock();since0=performance.now();rate={1:2,2:.5,.5:1}[rate];$('rate').textContent=(rate===.5?'½':rate)+'×';thock(2)};
 document.addEventListener('keydown',e=>{
-  const n='qwe'.indexOf(e.key.toLowerCase());if(cards&&n>=0&&e.key&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&e.target.tagName!=='SELECT'&&deck.hand[n]&&!busy?.deal)return take(deck.hand[n].id);
+  if($('glossary').open||$('wardrobe').open)return;
+  if(aiming&&e.key==='Escape'){aiming=false;panel();return $('shop').focus()}
+  if(shut())return;
+  const n=e.key.length===1?'qwet'.indexOf(e.key.toLowerCase()):-1;if(cards&&n>=0&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&e.target.tagName!=='SELECT'&&deck.hand[n]&&!busy?.deal)return take(deck.hand[n].id);
   const i=+e.key-1;if(looks[i]&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&e.target.tagName!=='SELECT')pick(i)});
 $('mix').innerHTML=hybridLooks.map((l,i)=>'<option value="'+i+'">'+l+'</option>').join('');
-$('kin').innerHTML=ways.map((n,k)=>'<option value="'+k+'">'+n+'</option>').join('');$('kin').onchange=e=>{way=+e.target.value;$('row').dataset.way=way;thock(5);update()};
+$('kin').innerHTML=ways.map((n,k)=>'<option value="'+k+'">'+n+'</option>').join('');$('kin').onchange=e=>{way=+e.target.value;thock(5);update();styleList()};
 $('mix').onchange=e=>{setHybrid(+e.target.value);thock(4);update()};
 // ---------- the view: the flat board, or the same board in 3D ----------
 const showView=name=>{
@@ -729,16 +808,29 @@ $('view').onchange=e=>{thock(3);showView(e.target.value)};
 [...$('deck').children].forEach((b,k)=>{b.onclick=()=>{cards=!k;hover=null;locked=-1;thock(k);update()}});
 // A card is picked with a click, or thrown onto the board: drag it there and let go.
 let drag=null,dragged=false;const cardAt=e=>e.target.closest?.('[data-id]');
-$('bar').addEventListener('click',e=>{if(dragged){dragged=false;return}const c=cardAt(e);if(!c||busy?.deal&&c.parentNode===$('hand'))return;if(e.target.closest('.pin')){deck=hand.keep(deck,+c.dataset.id);thock(6);update()}else take(+c.dataset.id)});
+$('bar').addEventListener('click',e=>{if(dragged){dragged=false;return}const c=cardAt(e);if(!c||busy?.deal&&c.parentNode===$('hand'))return;if(e.target.closest('.pin')){deck=hand.keep(deck,+c.dataset.id);thock(6);panel();update()}else take(+c.dataset.id)});
 // A card leans to the pointer, and light runs over it.
 $('bar').addEventListener('pointermove',e=>{
   const c=cardAt(e);if(!c||drag?.ghost||e.pointerType!=='mouse'||calm.matches)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));
   for(const [k,v] of [['--ry',(x-.5)*24+'deg'],['--rx',(.5-y)*24+'deg'],['--gx',Math.round((x-.5)*45)]])c.style.setProperty(k,v);
 });
 $('bar').addEventListener('pointerout',e=>{const c=cardAt(e);if(c&&!c.contains(e.relatedTarget))for(const k of ['--rx','--ry'])c.style.removeProperty(k)});
-$('bar').addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const c=cardAt(e),id=c&&!drag&&!c.closest('.wait')?+c.dataset.id:null;if(id!==hover){hover=id;card()}});
-$('bar').addEventListener('pointerleave',()=>{hover=null;card()});
-$('bar').addEventListener('pointerdown',e=>{dragged=false;const c=cardAt(e);if(c&&e.pointerType!=='touch'&&!e.button&&!e.target.closest('.pin')&&!busy)drag={id:+c.dataset.id,x:e.clientX,y:e.clientY,card:hand.find(deck,+c.dataset.id)}});
+$('bar').addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const c=cardAt(e),id=c&&!drag&&!c.closest('.wait')?+c.dataset.id:null;if(id!==null)over(id);else close()});
+$('bar').addEventListener('pointerleave',()=>close());
+// The rule stays for a moment, so that the pointer can move up into it and rest on a word.
+let closing=0;const over=id=>{clearTimeout(closing);if(id!==hover){hover=id;card()}},close=()=>{clearTimeout(closing);closing=setTimeout(over,220,null)};
+$('info').addEventListener('pointerenter',()=>clearTimeout(closing));$('info').addEventListener('pointerleave',close);
+const sample=k=>{const c=pure(11);return (k?skins[k].front(c,false):face(c)).toDataURL()}; // a Maple in each style
+function styleList(){
+  $('styles').innerHTML=skins.map((s,k)=>{const has=owned.includes(k),round=Object.keys(runs.PRIZE).find(r=>runs.PRIZE[r]===k);
+    return '<button data-skin="'+k+'" aria-pressed="'+(k===skin)+'"'+(has?'':' disabled')+'><img alt="" src="'+sample(k)+'"><b>'+s.title+'</b><span>'+(k===skin?'In use':has?'Use it':+round===runs.ROUNDS?'Win a run':'Reach the target of round '+round)+'</span></button>'}).join('');
+  $('kin').disabled=skin>0;
+}
+for(const b of [$('pile'),$('skins')])b.onclick=()=>{thock(1);styleList();$('wardrobe').showModal()};
+$('wardrobe').onclick=e=>{const b=e.target.closest('[data-skin]');if(b){wear(+b.dataset.skin);styleList();$('styles').children[skin].focus()}else if(e.target===$('wardrobe')||e.target.closest('[data-close]'))$('wardrobe').close()};
+tips($('word'));$('words').onclick=()=>{thock(1);if(!$('list').innerHTML)$('list').innerHTML=wordList();$('glossary').showModal()};
+$('glossary').onclick=e=>{if(e.target===$('glossary')||e.target.closest('[data-close]'))$('glossary').close()};
+$('bar').addEventListener('pointerdown',e=>{dragged=false;const c=cardAt(e);if(c&&e.pointerType!=='touch'&&!e.button&&!e.target.closest('.pin')&&!busy&&!shut())drag={id:+c.dataset.id,x:e.clientX,y:e.clientY,card:hand.find(deck,+c.dataset.id)}});
 addEventListener('pointermove',e=>{
   if(!drag)return;
   if(!drag.ghost){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<7)return;hover=null;dragged=true;if(picked!==drag.id)take(drag.id);drag.ghost=new Image();drag.ghost.src=portrait(drag.card).toDataURL();drag.ghost.className='flying held';document.body.append(drag.ghost)}

@@ -4,6 +4,20 @@
 
 Absolute path: `D:\Projects\Research\docs\explorations\forest-bloom-word-game\event-feedback.html` ([open](../docs/explorations/forest-bloom-word-game/event-feedback.html)). It opens straight in a browser, no server.
 
+## Direction from the owner (2026-12-25, newest)
+
+Owner: **"i need a clear feedback, not forest answer more often. it need to be balance, it can does not answer more often, but when a chain start, it need to be clear and hook, and understandable".**
+
+- Goal: a chain that has started is clear, hooks the player and can be understood. The rules stay balanced.
+- Not a goal: a higher share of answered events. That was the main measure of the tree sandbox and the other events study. Those results stay as facts, but a set is not better because it answers more.
+- No swap of trees follows from this. The set in the game stays.
+
+**Later the same day.** Owner: "current demo game is quite good now", and the unclear action words count as solved by the five sets (no set was picked, none is in the pixel page). Still wanted: the player must understand how Shape D scores.
+
+- **Teaching Shape D: owner chose A, "but we will do it later".** Four tiny boards, one idea each (one tree scores, points come back, multiplier, two trees wake one), last one lets the player move Birch. Not chosen: B preview before planting, C step through a chain.
+- **Simpler wording, same score:** in `scoreRun` a value is multiplied by its m wakers and then split by m, which cancels. So: "add my points and what I received, multiply, give the full result to every tree that woke me".
+- **Then asked:** is the current set enough for a core game from start to end?
+
 ## Resume here
 
 - **State:** built and checked by Claude, **not judged by the owner.** The owner's last words on 2026-12-25: **"ok, it enough now. ... We will continue in other session".** That is no pick. Do not read a chosen set into it, and do not know whether they tried the lighter sets.

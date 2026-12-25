@@ -217,3 +217,54 @@
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   @media (max-width:860px){.ov .vp{grid-template-columns:1fr}}
   @media (max-width:760px){#app{grid-template-columns:1fr;grid-template-rows:auto 1fr;overflow:auto}.card{width:104px;height:150px;margin:0 -14px}.art{inset:24px 8px 50px}.name{font-size:.75rem;bottom:26px}}
+
+  /* free card: place and drift on .spot, tilt on .card. Notebook cards and finished note cards over the videos */
+  .spot{position:absolute;width:140px;height:196px;margin:-98px 0 0 -70px;perspective:900px;animation:drift var(--dt) ease-in-out var(--dd) infinite}
+  @keyframes drift{0%,100%{translate:0 0}25%{translate:5px -4px}50%{translate:-2px -6px}75%{translate:-5px 2px}}
+  .spot:hover,.spot:focus-within{z-index:5}
+  .spot.drag{z-index:6;animation-play-state:paused}
+  .spot .card{margin:0;width:140px;height:196px;animation:none;cursor:grab;touch-action:none}
+  .spot .art{inset:28px 12px 62px}.spot .name{bottom:32px}
+  .spot .card:hover,.spot .card:focus-visible{--lift:-6px}
+  .spot.drag .card{--lift:-14px;cursor:grabbing;box-shadow:14px 24px 0 rgba(10,6,20,.4)}
+  .spot.open .card{opacity:.35}
+  .spot.target .card{box-shadow:0 0 0 4px #1c1a26,0 0 0 9px #ffd23f}
+  .spot.fresh .card{animation:pop .5s cubic-bezier(.2,1.8,.4,1)}
+  .spot .card.fire{animation:jolt .3s}
+  .spot.gone .card{filter:grayscale(1) brightness(.8)}
+  .spot .tip .in{overflow-wrap:anywhere}
+  .spot .tip .cut{display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+  .spot.low .tip{bottom:auto;top:calc(100% + 14px)}
+  .spot.drag .tip,.spot.open .tip,.linking .tip{opacity:0!important}
+
+  /* note cards over the videos: a panel while writing, a notebook card when done. Dropping a done card at speed to the right saves, to the left deletes */
+  #noteBtn{width:100%;margin-bottom:10px;font-size:.9rem;padding:9px 12px}
+  #qnLayer{position:fixed;inset:0;z-index:60;pointer-events:none}
+  .qn{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
+  .qn.away>*{pointer-events:none}
+  .qn>*{pointer-events:auto}
+  .qn .spot{display:none}.qn.done .spot{display:block}.qn.done .panel{display:none}
+  .qn.typing>*{animation-play-state:paused}
+  .qn .panel{position:absolute;left:0;top:0;width:250px;margin:-172px 0 0 -125px;padding:12px;display:grid;gap:8px;background:#efe9dc;color:#1c1a26;border:5px solid #1c1a26;border-radius:14px;box-shadow:0 0 0 4px var(--c),10px 14px 0 rgba(10,6,20,.55);
+    animation:pop .4s cubic-bezier(.2,1.5,.4,1),drift var(--dt) ease-in-out var(--dd) infinite;cursor:grab;touch-action:none}
+  .qn.drag .panel{animation-play-state:paused;cursor:grabbing;user-select:none}
+  .qn .panel.nudge{animation:qnudge .35s}.qn .spot.nudge .card{animation:qnudge .35s}
+  @keyframes qnudge{25%{translate:-10px 0}50%{translate:9px 0}75%{translate:-5px 0}}
+  .qn .pic{height:92px;border-radius:6px;background:var(--c);border:3px solid #1c1a26;display:grid;place-items:center;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
+  .qn .pic svg{height:66px;width:66px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+  .qn input,.qn textarea{width:100%;font:inherit;font-size:.85rem;color:#1c1a26;background:#fffaf0;border:3px solid #1c1a26;border-radius:8px;padding:6px 8px;cursor:text}
+  .qn .qnTitle{font-weight:900}.qn textarea{height:92px;resize:none;line-height:1.35}.qn .qnTag{font-size:.75rem;padding:4px 8px}
+  .qn input:focus-visible,.qn textarea:focus-visible{outline:3px solid #2f6fd6;outline-offset:1px}
+  .qn .qnMsg{font-size:.75rem;font-weight:800;color:#a32222}.qn .qnMsg:empty{display:none}
+  .qn .qnDone{font-size:.8rem;padding:6px 10px;box-shadow:0 4px 0 #1c1a26}
+  .qn .stamp{position:absolute;top:44px;z-index:7;padding:3px 9px;font-size:1.15rem;font-weight:900;text-transform:uppercase;border:4px solid;border-radius:8px;background:#efe9dc;pointer-events:none;opacity:0}
+  .qn .yes{left:6px;rotate:-12deg;color:#14806e}.qn .no{right:6px;rotate:12deg;color:#c23b3b}
+  .qn .stamp.on{opacity:1}
+  /* while a finished card is held, the borders show what a throw does */
+  body::before,body::after{content:"";position:fixed;top:0;bottom:0;width:70px;z-index:59;opacity:0;pointer-events:none;transition:opacity .2s}
+  body::before{left:0;background:linear-gradient(90deg,#e0344f 0 12px,rgba(224,52,79,.55) 12px,transparent)}
+  body::after{right:0;background:linear-gradient(-90deg,#1fa58f 0 12px,rgba(31,165,143,.6) 12px,transparent)}
+  body.qn-throw::before,body.qn-throw::after{opacity:1}
+  .qn-drag iframe{pointer-events:none}
+  #qnToast{position:fixed;z-index:61;left:50%;bottom:22px;translate:-50% 0;display:flex;align-items:center;gap:14px;padding:10px 14px;font-weight:800;animation:rise .3s both}
+  #qnToast :is(a,button){font:800 .85rem Consolas,monospace;color:#fff;text-decoration:none;padding:7px 12px;border:3px solid #1c1a26;border-radius:10px;box-shadow:0 4px 0 #1c1a26}

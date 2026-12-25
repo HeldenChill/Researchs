@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Product notebook</title>
+<link rel="stylesheet" href="feel.css?v=7">
+<style>
+  #app{display:block;padding:0}
+  .bar{position:absolute;z-index:30;top:14px;left:14px;right:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px}
+  .bar h1{font-size:1.1rem;text-shadow:0 3px 0 #000;margin-right:4px}
+  .bar button,.bar .back{font:800 .85rem Consolas,monospace;padding:7px 12px;box-shadow:0 4px 0 #1c1a26}
+  .bar .back{color:#fff;border:3px solid #1c1a26;border-radius:10px;text-decoration:none}
+  .bar .back:focus-visible{outline:3px solid #fff;outline-offset:4px}
+  .new{background:#ff8a00}.green{background:#1fa58f}
+  .grow{flex:1}
+  #msg{color:#ffd23f;font-size:.85rem}
+  input,textarea,select{font:inherit;color:#1c1a26;background:#fffaf0;border:3px solid #1c1a26;border-radius:8px;padding:6px 8px}
+  input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #2f6fd6;outline-offset:1px}
+  #look{font-size:.85rem;font-weight:800}
+  .find{position:relative}
+  .find input{width:250px;font-size:.85rem}
+  #hits{position:absolute;top:calc(100% + 8px);left:0;width:320px;padding:6px;display:none;gap:4px;max-height:60vh;overflow:auto}
+  #hits.on{display:grid}
+  #hits button{display:flex;justify-content:space-between;gap:8px;text-align:left;background:#3b3556;box-shadow:none;border-left:10px solid var(--c)}
+  #hits button:hover,#hits button:focus-visible{background:#4d4670}
+  #hits small{opacity:.8;font-weight:400}
+
+  /* table: pan and zoom live on #world, place and drift on .spot, tilt on .card */
+  #table{position:absolute;inset:0;overflow:hidden;display:block;cursor:grab;touch-action:none;user-select:none}
+  #table.pan{cursor:grabbing}
+  #world{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
+  #hint{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;pointer-events:none}
+  #lines{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
+  /* a link: --a and --b are the colours of its two cards, each half wears one */
+  #lines path{fill:none}
+  #lines .edge{stroke:#1c1a26}#lines .a{stroke:var(--a)}#lines .b{stroke:var(--b)}
+  #lines .sq.edge{fill:#1c1a26;stroke:none}#lines .sq.a{fill:var(--a);stroke:none}#lines .sq.b{fill:var(--b);stroke:none}
+  #lines .plug{stroke:#1c1a26;stroke-width:4}#lines .plug.a{fill:var(--a);stroke:#1c1a26}#lines .plug.b{fill:var(--b);stroke:#1c1a26}
+  #lines .steel{fill:none;stroke:#cfd6e6;stroke-width:4}#lines .steel.edge{stroke:#1c1a26;stroke-width:10}
+  #lines .old{stroke:#ffd23f;stroke-width:4;stroke-linecap:round}
+  #lines g,.ltag{transition:opacity .15s}
+  /* pointing at a card keeps its own links bright and dims the rest */
+  #world.focus #lines g:not(.hot),#world.focus .ltag:not(.hot){opacity:.25}
+  #tags{position:absolute;left:0;top:0;z-index:4;pointer-events:none}
+  .ltag{position:absolute;width:max-content;max-width:132px;translate:-50% -50%;padding:2px 8px;background:#efe9dc;color:#1c1a26;border:3px solid #1c1a26;border-radius:6px;box-shadow:3px 4px 0 rgba(10,6,20,.5);font-size:.72rem;font-weight:800;line-height:1.25;text-align:center;overflow-wrap:anywhere}
+  .dot{position:absolute;right:-30px;top:50%;width:36px;height:36px;margin-top:-18px;padding:3px;border-radius:8px;background:#ff8a00;border:4px solid #1c1a26;box-shadow:none;cursor:crosshair;opacity:0;touch-action:none;z-index:6;display:grid}
+  .spot:hover .dot,.linking .spot:hover .dot{opacity:1}
+  .dot:hover{scale:1.15}
+  @media (hover:none){.dot{opacity:.85}}
+
+  /* open card: written on directly */
+  #open{position:fixed;z-index:40;width:min(400px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;background:#efe9dc;color:#1c1a26;border:5px solid #1c1a26;border-radius:14px;box-shadow:0 0 0 5px var(--c),12px 16px 0 rgba(10,6,20,.55);padding:14px;display:none;gap:10px}
+  #open.on{display:grid;animation:pop .35s cubic-bezier(.2,1.5,.4,1)}
+  #open .top{display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px;align-items:center}
+  #open .pic{width:74px;height:74px;border-radius:8px;background:var(--c);border:3px solid #1c1a26;display:grid;place-items:center}
+  #open .pic svg{width:76%}
+  #open .f{display:grid;gap:6px;min-width:0}
+  #open #oTitle{font-weight:900;font-size:1.1rem;width:100%}
+  #open #oTag{font-size:.8rem;width:100%}
+  #open textarea{width:100%;height:170px;resize:vertical;font-size:.9rem;line-height:1.4}
+  #open h3{font-size:.8rem}
+  #open .read{font-size:.88rem;line-height:1.4}
+  .icons{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+  .icons button{padding:2px;border-width:2px;border-radius:6px;box-shadow:none;background:#6b6485;display:grid}
+  .icons button[aria-pressed="true"]{background:var(--c);outline:3px solid #1c1a26}
+  .cols{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+  .cols button{padding:0;height:26px;border-width:2px;border-radius:6px;box-shadow:none;background:var(--k)}
+  .cols button[aria-pressed="true"]{outline:3px solid #1c1a26;outline-offset:1px}
+  .lk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;gap:6px;align-items:center;font-size:.8rem}
+  .lk b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lk input{min-width:0;padding:4px 6px}
+  .lk button{padding:2px 9px;box-shadow:none;border-width:2px;background:#5a6378;font-size:.8rem}
+  #open select{width:100%;font-size:.85rem}
+  #open .end{display:flex;justify-content:space-between;gap:10px}
+  #open .end button{font-size:.85rem;padding:7px 14px;box-shadow:0 4px 0 #1c1a26}
+  .del{background:#c23b3b}
+  #sure{margin:auto;width:min(380px,calc(100vw - 24px));padding:18px;color:#fff;text-align:center}
+  #sure[open]{display:grid;gap:14px;animation:pop .35s cubic-bezier(.2,1.5,.4,1)}
+  #sure::backdrop{background:rgba(10,6,20,.7)}
+  #sure h2{font-size:1.1rem;text-shadow:0 3px 0 #000;overflow-wrap:anywhere}
+  #sure p{font-size:.88rem;line-height:1.4}
+  #sure .end{display:flex;justify-content:center;gap:12px}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="grain"></div>
+<div id="app">
+  <main id="table" aria-label="Notebook table">
+    <div id="world"><svg id="lines" aria-hidden="true"></svg><div id="cards"></div><div id="tags" aria-hidden="true"></div></div>
+    <div id="hint"><p class="empty">Empty table. Double-click anywhere, or press New card, and write your first note.</p></div>
+  </main>
+  <header class="bar pn">
+    <h1>Notebook</h1>
+    <button class="new" id="newBtn">New card</button>
+    <div class="find"><input id="find" type="search" autocomplete="off" placeholder="Add a game, genre or word" aria-label="Add a research card: search games, genres and words"><div id="hits" class="pn"></div></div>
+    <button class="clear" id="undoBtn" disabled>Undo</button>
+    <button class="menu" id="allBtn">Show all</button>
+    <select id="look" aria-label="Link look" title="Link look"></select>
+    <span id="msg" role="status"></span><span class="grow"></span>
+    <button class="green" id="saveBtn">Save file</button>
+    <button class="green" id="loadBtn">Load file</button><input type="file" id="file" accept=".json,application/json" hidden>
+    <button class="mute" id="mute" aria-pressed="false">Sound on</button>
+    <a class="back clear" href="index.html">Back</a>
+  </header>
+  <section id="open" role="dialog" aria-label="Open card"></section>
+  <dialog id="sure" class="pn" aria-labelledby="sureT"><h2 id="sureT"></h2><p class="in" id="sureP"></p>
+    <div class="end"><button class="clear" id="sureNo" autofocus>Keep it</button><button class="del" id="sureYes"></button></div></dialog>
+</div>
+
+<script src="data.js"></script>
+<script src="feel.js"></script>
+<script src="faces.js"></script>
+<script src="notes.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const {esc}=NB;
+const KEY=NB.key();
+const COLORS=["#1fa58f","#e0344f","#8a3ce0","#2f6fd6","#d9771c","#d63aa0","#a88600","#4f8f2f","#8c5a3c","#5a6378"];
+const CALM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const table=$("table"),world=$("world"),cardsEl=$("cards"),lines=$("lines"),openEl=$("open");
+
+/* state, undo, saving */
+let state=NB.empty(),past=[],lastTag=null,openId=null,freshId=null;
+const view={x:innerWidth/2,y:innerHeight/2,z:1};
+let msgT;function say(t){$("msg").textContent=t;clearTimeout(msgT);if(t)msgT=setTimeout(()=>$("msg").textContent="",7000)}
+function save(){try{localStorage.setItem(KEY,NB.dump(state));return true}
+  catch{say("The browser could not save. Press Save file to keep your notes.");return false}}
+/* commits in a row with the same tag (typing in one field) make one undo step */
+function commit(next,tag=null){if(next===state)return;
+  if(!tag||tag!==lastTag){past.push(state);if(past.length>50)past.shift()}
+  lastTag=tag;state=next;save();render()}
+function undo(){if(!past.length||act)return;state=past.pop();lastTag=null;closeCard();save();render();sfx.unpick();say("Undone")}
+(function load(){let raw=null;try{raw=localStorage.getItem(KEY)}catch{say("This browser blocks saving here. Use Save file.")}
+  if(!raw)return;const r=NB.parse(raw);if(r.ok){state=r.state;return}
+  try{localStorage.setItem(KEY+"-damaged",raw)}catch{}
+  say("The saved notebook was damaged. A copy is kept in this browser as "+KEY+"-damaged.")})();
+/* newer notes were saved elsewhere: take them, so this page cannot overwrite them */
+function adopt(raw,why){const r=raw&&NB.parse(raw);if(!r||!r.ok||NB.dump(r.state)===NB.dump(state))return;
+  closeCard();act=null;pull=null;table.classList.remove("pan","linking");cardsEl.querySelectorAll(".drag").forEach(x=>x.classList.remove("drag"));
+  Object.keys(live).forEach(k=>delete live[k]);state=r.state;past=[];lastTag=null;render();say(why)}
+addEventListener("storage",e=>{if(e.key===KEY)adopt(e.newValue,"Updated from another tab")});
+/* the browser Back button can bring this page back frozen, with old notes */
+addEventListener("pageshow",e=>{if(e.persisted)try{adopt(localStorage.getItem(KEY),"Updated to your newest notes")}catch{}});
+
+/* faces */
+const cardOf=id=>state.cards.find(c=>c.id===id);
+function faceOf(c){
+  if(c.kind!=="note")return refFace(c.kind,c.key)||{c:"#5a6378",sym:"?",art:pix(ICON.book),name:esc(c.key),tag:"Missing",gone:true,
+    tip:tipHTML(esc(c.key),"This card is no longer in the research data. Its links are kept.","Missing")};
+  return noteFace(c,linkCount(c.id))}
+const linkCount=id=>NB.linksOf(state,id).length;
+const nameOf=c=>c.kind==="note"?c.title.trim()||"Untitled":(refFace(c.kind,c.key)||{name:c.key}).name;
+
+/* drawing */
+const live={};/* places of cards being dragged or gliding, before they are committed */
+const at=id=>live[id]||cardOf(id);
+const spot=id=>cardsEl.querySelector(`[data-id="${id}"]`);
+function place(id){const s=spot(id),p=at(id);if(s&&p){s.style.left=p.x+"px";s.style.top=p.y+"px"}}
+function render(){
+  const keep=new Set(state.cards.map(c=>c.id));
+  cardsEl.querySelectorAll(".spot").forEach(s=>{if(!keep.has(s.dataset.id))s.remove()});
+  for(const c of state.cards){let s=spot(c.id);const f=faceOf(c),n=+c.id.slice(1);
+    if(!s){s=document.createElement("div");s.className="spot";s.dataset.id=c.id;
+      drift(s,n);
+      s.innerHTML=`<div class="card" tabindex="0" role="button"></div><button class="dot" tabindex="-1" title="Drag to another card to link" aria-hidden="true">${pix(ICON.chain)}</button>`;
+      cardsEl.appendChild(s)}
+    const el=s.firstChild,html=faceHTML(f);
+    colors[c.id]=f.c;el.style.setProperty("--c",f.c);el.style.setProperty("--c2",f.c2||f.c);
+    /* redraw a face only when it changed, so typing in one note does not rebuild every card */
+    if(el.face!==html){el.face=html;el.innerHTML=html;
+      const tip=el.querySelector(".tip");if(tip)tip.inert=true}
+    el.setAttribute("aria-label",`${nameOf(c)}, ${c.kind==="note"?"note":"research card"}. Enter opens it, arrow keys move it.`);
+    s.classList.toggle("gone",!!f.gone);s.classList.toggle("open",c.id===openId);
+    if(c.id===freshId){freshId=null;s.classList.add("fresh");setTimeout(()=>s.classList.remove("fresh"),600)}
+    place(c.id)}
+  $("hint").style.display=state.cards.length?"none":"";
+  $("undoBtn").disabled=!past.length;drawLines()}
+let pull=null,hotId=null;/* link being pulled from a card: {from,x,y} */
+/* link looks. Each draws from p to q, points on the two card borders, and says where the label goes */
+const HW=70,HH=98,num=n=>Math.round(n*10)/10;
+const border=(c,to)=>{const dx=to.x-c.x,dy=to.y-c.y,k=Math.min(1,1/Math.max(Math.abs(dx)/HW,Math.abs(dy)/HH,1e-9));return {x:c.x+dx*k,y:c.y+dy*k}};
+const between=(p,q,t)=>({x:p.x+(q.x-p.x)*t,y:p.y+(q.y-p.y)*t});
+/* squares on a 4 px grid along p to q: dark ones below, coloured ones on top, half and half */
+function squares(p,q,gap,size){const n=Math.max(2,Math.round(Math.hypot(q.x-p.x,q.y-p.y)/gap)),d=["","",""];let last="";
+  const sq=(m,s)=>`M${m.x-s/2} ${m.y-s/2}h${s}v${s}h-${s}z`;
+  for(let i=0;i<=n;i++){const m=between(p,q,i/n);m.x=Math.round(m.x/4)*4;m.y=Math.round(m.y/4)*4;const at=m.x+","+m.y;if(at===last)continue;last=at;
+    d[0]+=sq(m,size+8);d[i*2<n?1:2]+=sq(m,size)}
+  return `<path class="sq edge" d="${d[0]}"/><path class="sq a" d="${d[1]}"/><path class="sq b" d="${d[2]}"/>`}
+const straight=draw=>(a,b,end)=>{const p=border(a,b),q=end?b:border(b,a);return {p,q,mid:between(p,q,.5),svg:draw(p,q)}};
+const LOOKS={
+  pixel:["Pixel line",straight((p,q)=>squares(p,q,4,8))],
+  beads:["Beads",straight((p,q)=>squares(p,q,20,8))],
+  chain:["Chain",straight((p,q)=>{const n=Math.max(1,Math.round(Math.hypot(q.x-p.x,q.y-p.y)/15)),deg=num(Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI);let low="",top="";
+    for(let i=0;i<=n;i++){const m=between(p,q,i/n),put=`transform="translate(${num(m.x)} ${num(m.y)}) rotate(${deg})"`,d=i%2?`d="M-7 0H7"`:`d="M-9 -5H9V5H-9Z"`;
+      low+=`<path class="steel edge" ${d} ${put}/>`;top+=`<path class="steel" ${d} ${put}/>`}
+    return low+top})],
+  pipe:["Pipe",(a,b,end)=>{const dx=b.x-a.x,dy=b.y-a.y,flat=Math.abs(dx)>=(end?HW:2*HW)+24||Math.abs(dx)>Math.abs(dy),sx=Math.sign(dx)||1,sy=Math.sign(dy)||1;
+    const p=flat?{x:a.x+sx*HW,y:a.y}:{x:a.x,y:a.y+sy*HH},q=end?{x:b.x,y:b.y}:flat?{x:b.x-sx*HW,y:b.y}:{x:b.x,y:b.y-sy*HH};
+    const mid=between(p,q,.5),half=e=>flat?`M${e.x} ${e.y}H${mid.x}V${mid.y}`:`M${e.x} ${e.y}V${mid.y}H${mid.x}`;
+    return {p,q,mid,svg:["edge","a","b"].map(c=>`<path class="${c}" stroke-width="${c==="edge"?16:8}" stroke-linejoin="miter" stroke-linecap="${c==="edge"?"square":"butt"}" d="${c==="b"?"":half(p)}${c==="a"?"":half(q)}"/>`).join("")}}],
+  curve:["Old curve",straight((p,q)=>{const m=between(p,q,.5),d=`M${p.x} ${p.y}Q${m.x} ${m.y+Math.min(60,Math.hypot(p.x-q.x,p.y-q.y)*.14)*2} ${q.x} ${q.y}`;
+    return `<path class="edge" stroke-width="9" stroke-linecap="round" d="${d}"/><path class="old" d="${d}"/>`})]};
+let look="pixel";try{const v=localStorage.getItem(KEY+"-look");if(Object.hasOwn(LOOKS,v||""))look=v}catch{}
+const colors={};/* card id to colour, filled by render */
+const plug=(p,c)=>`<rect class="plug ${c}" x="${num(p.x-8)}" y="${num(p.y-8)}" width="16" height="16"/>`;
+const drawOne=(a,b,end)=>{const k=LOOKS[look][1](a,b,end);return {mid:k.mid,svg:k.svg+plug(k.p,"a")+(end?"":plug(k.q,"b"))}};
+/* only: a card id, redraws just the links of that card while it moves */
+function drawLines(only){
+  if(!only){lines.innerHTML=state.links.map(l=>`<g data-a="${l.a}" data-b="${l.b}" style="--a:${colors[l.a]};--b:${colors[l.b]}"></g>`).join("")+`<g id="pull"></g>`;
+    $("tags").innerHTML=state.links.map(l=>`<div class="ltag"${l.label?"":" hidden"}>${esc(l.label)}</div>`).join("")}
+  state.links.forEach((l,i)=>{if(only&&l.a!==only&&l.b!==only)return;const k=drawOne(at(l.a),at(l.b)),t=$("tags").children[i];
+    lines.children[i].innerHTML=k.svg;t.style.left=num(k.mid.x)+"px";t.style.top=num(k.mid.y)+"px"});
+  if(!only)light();drawPull()}
+function drawPull(){const g=$("pull");if(!pull){g.innerHTML="";return}g.style.setProperty("--a",colors[pull.from]);g.style.setProperty("--b",colors[pull.from]);
+  g.innerHTML=drawOne(at(pull.from),pull,true).svg}
+function light(){const mine=l=>l.a===hotId||l.b===hotId;world.classList.toggle("focus",!pull&&state.links.some(mine));
+  state.links.forEach((l,i)=>[lines.children[i],$("tags").children[i]].forEach(e=>e.classList.toggle("hot",mine(l))))}
+function drawView(){world.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.z})`}
+const toWorld=(x,y)=>({x:(x-view.x)/view.z,y:(y-view.y)/view.z});
+const barH=()=>document.querySelector(".bar").getBoundingClientRect().bottom;
+const middle=()=>toWorld(innerWidth/2,(innerHeight+barH())/2);
+function showAll(){if(!state.cards.length){Object.assign(view,{x:innerWidth/2,y:innerHeight/2,z:1});drawView();return}
+  const xs=state.cards.map(c=>c.x),ys=state.cards.map(c=>c.y),x0=Math.min(...xs)-110,x1=Math.max(...xs)+110,y0=Math.min(...ys)-125,y1=Math.max(...ys)+125,top=barH();
+  view.z=Math.max(.15,Math.min(1,innerWidth/(x1-x0),(innerHeight-top)/(y1-y0)));
+  view.x=innerWidth/2-(x0+x1)/2*view.z;view.y=(innerHeight+top)/2-(y0+y1)/2*view.z;drawView()}
+function centre(id){const c=cardOf(id);view.x=innerWidth/2-c.x*view.z;view.y=(innerHeight+barH())/2-c.y*view.z;drawView()}
+
+/* mouse and touch: a press on a dot pulls a link, on a card drags it, on the table moves the view */
+let act=null;
+const spotAt=(x,y)=>document.elementsFromPoint(x,y).map(e=>e.closest(".spot")).find(Boolean);
+table.addEventListener("pointerdown",e=>{if(e.button||act)return;const s=e.target.closest(".spot"),id=s?.dataset.id,w=toWorld(e.clientX,e.clientY);
+  if(openId&&!s)closeCard();
+  act={id,pid:e.pointerId,kind:e.target.closest(".dot")?"link":s?"card":"pan",sx:e.clientX,sy:e.clientY,moved:false,vx:0,vy:0,t:e.timeStamp,px:e.clientX,py:e.clientY};
+  if(act.kind==="card"){stopGlide(id);const p=at(id);act.dx=p.x-w.x;act.dy=p.y-w.y}
+  if(act.kind==="pan"){act.dx=view.x-e.clientX;act.dy=view.y-e.clientY}
+  try{table.setPointerCapture(e.pointerId)}catch{}});
+table.addEventListener("pointermove",e=>{
+  if(!act){tilt(e);return}
+  if(e.pointerId!==act.pid)return;
+  if(!act.moved){if(Math.hypot(e.clientX-act.sx,e.clientY-act.sy)<5)return;act.moved=true;closeCard();
+    if(act.kind==="card")spot(act.id).classList.add("drag");if(act.kind==="pan")table.classList.add("pan");if(act.kind==="link")table.classList.add("linking");sfx.pick()}
+  const w=toWorld(e.clientX,e.clientY);
+  if(act.kind==="pan"){view.x=e.clientX+act.dx;view.y=e.clientY+act.dy;drawView();return}
+  if(act.kind==="link"){pull={from:act.id,x:w.x,y:w.y};const t=spotAt(e.clientX,e.clientY);
+    cardsEl.querySelectorAll(".target").forEach(x=>x.classList.remove("target"));if(t&&t.dataset.id!==act.id)t.classList.add("target");drawPull();return}
+  const dt=Math.max(1,e.timeStamp-act.t);act.vx=.6*act.vx+.4*(e.clientX-act.px)/dt;act.vy=.6*act.vy+.4*(e.clientY-act.py)/dt;act.t=e.timeStamp;act.px=e.clientX;act.py=e.clientY;
+  live[act.id]={x:w.x+act.dx,y:w.y+act.dy};place(act.id);drawLines(act.id)});
+function endPress(e,cancel){if(!act||e.pointerId!==act.pid)return;const a=act;act=null;
+  table.classList.remove("pan","linking");cardsEl.querySelectorAll(".target").forEach(x=>x.classList.remove("target"));
+  if(a.kind==="link"){pull=null;const t=!cancel&&a.moved&&spotAt(e.clientX,e.clientY);
+    if(t&&t.dataset.id!==a.id)addLink(a.id,t.dataset.id);else{drawLines();if(!a.moved&&!cancel)say("Drag from this button to another card to link them")}return}
+  if(a.kind!=="card")return;
+  if(!a.moved){if(!cancel)openCard(a.id);return}
+  spot(a.id).classList.remove("drag");
+  const old=e.timeStamp-a.t>80,k=old||cancel||CALM?0:140;let gx=a.vx*k,gy=a.vy*k;const len=Math.hypot(gx,gy),cap=len>160?160/len:1;
+  glide(a.id,live[a.id],{x:live[a.id].x+gx*cap/view.z,y:live[a.id].y+gy*cap/view.z});sfx.unpick()}
+table.addEventListener("pointerup",e=>endPress(e));
+table.addEventListener("pointercancel",e=>endPress(e,true));
+/* the end place is committed at once; only the picture glides there */
+const glides={};
+function stopGlide(id){if(glides[id]){cancelAnimationFrame(glides[id]);delete glides[id];if(live[id])commit(NB.move(state,id,live[id].x,live[id].y),"glide"+id);delete live[id];place(id)}}
+function glide(id,from,to){live[id]=from;commit(NB.move(state,id,Math.round(to.x),Math.round(to.y)));lastTag="glide"+id;
+  if(Math.hypot(to.x-from.x,to.y-from.y)<2){delete live[id];place(id);drawLines(id);return}
+  const t0=performance.now(),step=now=>{const k=Math.min(1,(now-t0)/260),q=1-(1-k)**3;
+    if(k===1||!cardOf(id)){delete glides[id];delete live[id]}else{live[id]={x:from.x+(to.x-from.x)*q,y:from.y+(to.y-from.y)*q};glides[id]=requestAnimationFrame(step)}
+    place(id);drawLines(id)};
+  glides[id]=requestAnimationFrame(step)}
+function tilt(e){const s=e.target.closest(".spot"),el=s?.firstChild;
+  if(hotId!==(s?.dataset.id||null)){const old=hotId&&spot(hotId);if(old)tiltCard(old);
+    hotId=s?.dataset.id||null;light();if(s)tipSide(s)}
+  if(el)tiltCard(s,e)}
+/* info box goes below the card when there is no room above */
+function tipSide(s){const t=s.querySelector(".tip");if(t)s.classList.toggle("low",s.getBoundingClientRect().top-(t.offsetHeight+20)*view.z<barH())}
+table.addEventListener("focusin",e=>{const s=e.target.closest(".spot");if(s)tipSide(s)});
+table.addEventListener("dblclick",e=>{if(!spotAt(e.clientX,e.clientY))newCard(toWorld(e.clientX,e.clientY))});
+table.addEventListener("wheel",e=>{e.preventDefault();if(act)return;closeCard();const w=toWorld(e.clientX,e.clientY);
+  view.z=Math.max(.15,Math.min(2,view.z*Math.exp(-Math.max(-120,Math.min(120,e.deltaY))*.0015)));view.x=e.clientX-w.x*view.z;view.y=e.clientY-w.y*view.z;drawView()},{passive:false});
+table.addEventListener("keydown",e=>{const s=e.target.closest(".spot");if(!s)return;const id=s.dataset.id;
+  const d={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key];
+  if(d){e.preventDefault();stopGlide(id);const c=cardOf(id);commit(NB.move(state,id,c.x+d[0],c.y+d[1]),"key"+id)}
+  else if(e.key==="Enter"||e.key===" "){e.preventDefault();openCard(id)}});
+
+/* adding */
+function added(next){const id=next.cards.at(-1).id;freshId=id;commit(next);sfx.pop();return id}
+function newCard(p){const q=p||NB.freeSpot(state,...Object.values(middle()));openCard(added(NB.addNote(state,Math.round(q.x),Math.round(q.y))))}
+$("newBtn").onclick=()=>newCard();
+function addResearch(kind,key){const has=state.cards.find(c=>c.kind===kind&&c.key===key);closeCard();
+  if(has){centre(has.id);say("Already on the table");spot(has.id).firstChild.focus({preventScroll:true});return}
+  const m=middle(),q=NB.freeSpot(state,m.x,m.y),id=added(NB.addRef(state,kind,key,Math.round(q.x),Math.round(q.y)));
+  const r=spot(id).getBoundingClientRect();if(r.left<0||r.right>innerWidth||r.top<barH()||r.bottom>innerHeight)centre(id)}
+const CATALOG=[...Object.keys(G).map(k=>["genre",k,G[k].n,G[k].c]),...Object.keys(G).filter(k=>G[k].info).map(k=>["game",k,G[k].g,G[k].c]),
+  ...Object.keys(MIX).map(k=>["game",k,MIX[k].n,G[MIX[k].p[0]].c]),...Object.keys(WORDS).map(w=>["word",w,w,SRC_C[WORDS[w][1]]||"#5a6378"])];
+let hits=[];
+function search(){const q=$("find").value.trim().toLowerCase();
+  hits=q?CATALOG.filter(x=>x[2].toLowerCase().includes(q)).sort((a,b)=>!a[2].toLowerCase().startsWith(q)-!b[2].toLowerCase().startsWith(q)).slice(0,12):[];
+  $("hits").innerHTML=hits.map((h,i)=>`<button data-i="${i}" style="--c:${h[3]}">${esc(h[2])}<small>${h[0]}</small></button>`).join("")||(q?`<p class="live">No card with this name.</p>`:"");
+  $("hits").classList.toggle("on",!!q)}
+function pickHit(i){const h=hits[i];if(!h)return;$("find").value="";search();addResearch(h[0],h[1])}
+$("find").oninput=search;$("find").onfocus=search;
+$("find").onkeydown=e=>{if(e.key==="Enter")pickHit(0);if(e.key==="ArrowDown"){e.preventDefault();$("hits").querySelector("button")?.focus()}};
+$("hits").onclick=e=>{const b=e.target.closest("button");if(b)pickHit(+b.dataset.i)};
+document.addEventListener("pointerdown",e=>{if(!e.target.closest(".find"))$("hits").classList.remove("on")});
+
+/* links */
+function addLink(a,b){const next=NB.link(state,a,b);if(next===state){drawLines();say("These cards are already linked");return}
+  commit(next);sfx.pop();[a,b].forEach(id=>jolt(spot(id).firstChild,"fire"))}
+
+/* open card */
+function openCard(id){const c=cardOf(id);if(!c)return;if(openId)closeCard();openId=id;lastTag=null;
+  const f=faceOf(c),note=c.kind==="note";openEl.style.setProperty("--c",f.c);
+  openEl.innerHTML=(note?`<div class="top"><div class="pic" id="oPic">${f.art}</div><div class="f">
+      <input id="oTitle" maxlength="80" placeholder="Title" aria-label="Title"><input id="oTag" maxlength="24" placeholder="Tag, for example idea" aria-label="Tag"></div></div>
+      <textarea id="oText" placeholder="Write your note here" aria-label="Note"></textarea>
+      <div class="icons" id="oIcons">${Object.keys(ICON).map(k=>`<button data-k="${k}" title="${k}" aria-label="Icon ${k}">${pix(ICON[k])}</button>`).join("")}</div>
+      <div class="cols" id="oCols">${COLORS.map((k,i)=>`<button data-k="${k}" style="--k:${k}" aria-label="Colour ${i+1}"></button>`).join("")}</div>`
+    :`<div class="top"><div class="pic">${f.art.replace(/<span class="badge">.*<\/span>/,"")}</div><div class="f"><b>${f.name}</b><span class="read">Research card, read-only</span></div></div>`)+
+    `<h3>Links</h3><div id="oLinks" class="f"></div><select id="oAdd" aria-label="Link to a card"></select>
+    <div class="end"><button class="del" id="oDel">${note?"Delete card":"Remove from table"}</button><button class="play" id="oDone">Done</button></div>`;
+  if(note){
+    for(const [el,k] of [["oTitle","title"],["oTag","tag"],["oText","text"]]){$(el).value=c[k];$(el).oninput=e=>commit(NB.edit(state,id,{[k]:e.target.value}),k+id)}
+    $("oTitle").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();$("oText").focus()}};
+    $("oIcons").onclick=e=>{const b=e.target.closest("button");if(b){commit(NB.edit(state,id,{icon:b.dataset.k}));sfx.pick();marks(id)}};
+    $("oCols").onclick=e=>{const b=e.target.closest("button");if(b){commit(NB.edit(state,id,{color:b.dataset.k}));sfx.pick();marks(id)}};
+    marks(id)}
+  $("oAdd").onchange=e=>{if(!e.target.value)return;addLink(id,e.target.value);drawLinks(id)};
+  $("oDel").onclick=()=>askDelete(id);
+  $("oDone").onclick=()=>{closeCard();spot(id).firstChild.focus({preventScroll:true})};
+  drawLinks(id);openEl.classList.add("on");
+  fitOpen();
+  spot(id).classList.add("open");sfx.soft();(note?(c.title?$("oText"):$("oTitle")):$("oDone")).focus({preventScroll:true})}
+/* centered on its card, kept inside the window */
+function fitOpen(){if(!openId)return;const p=at(openId),w=openEl.offsetWidth,h=openEl.offsetHeight,fit=(v,size,max)=>Math.max(12,Math.min(v-size/2,max-size-12));
+  openEl.style.left=fit(view.x+p.x*view.z,w,innerWidth)+"px";openEl.style.top=fit(view.y+p.y*view.z,h,innerHeight)+"px"}
+/* a popup asks before a card goes; Escape or "Keep it" changes nothing */
+function askDelete(id){const c=cardOf(id),note=c.kind==="note",n=linkCount(id);
+  $("sureT").textContent=`${note?"Delete":"Remove"} "${nameOf(c)}"?`;
+  $("sureP").textContent=(note?"This card and its note will be deleted":"This card leaves the table. The research itself stays")+(n?`${note?", with":". It also loses"} its ${n} link${n>1?"s":""}.`:".")+" Undo can bring it back until you leave the page.";
+  $("sureYes").textContent=note?"Delete":"Remove";
+  $("sureYes").onclick=()=>{closeCard();commit(NB.remove(state,id));sfx.thud();say("Removed. Press Undo to bring it back.")};
+  $("sure").showModal();sfx.soft()}
+$("sureNo").onclick=()=>{$("sure").close();sfx.unpick()};
+function marks(id){const c=cardOf(id);openEl.style.setProperty("--c",c.color);$("oPic").innerHTML=pix(ICON[Object.hasOwn(ICON,c.icon)?c.icon:"book"]);
+  for(const [box,v] of [["oIcons",c.icon],["oCols",c.color]])$(box).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===v))}
+function drawLinks(id){const ls=NB.linksOf(state,id),linked=new Set(ls.map(l=>l.id));
+  $("oLinks").innerHTML=ls.map(l=>`<div class="lk" data-to="${l.id}"><b>${esc(nameOf(cardOf(l.id)))}</b><input maxlength="40" value="${esc(l.label)}" placeholder="Why linked?" aria-label="Link label"><button aria-label="Remove link">✕</button></div>`).join("")||`<span class="read">None yet. Point at the card and drag its chain button to another card, or pick one below.</span>`;
+  $("oLinks").querySelectorAll(".lk").forEach(r=>{const to=r.dataset.to;
+    r.querySelector("input").oninput=e=>commit(NB.label(state,id,to,e.target.value),"label"+id+to);
+    r.querySelector("button").onclick=()=>{commit(NB.unlink(state,id,to));sfx.unpick();drawLinks(id)}});
+  const rest=state.cards.filter(c=>c.id!==id&&!linked.has(c.id));
+  $("oAdd").innerHTML=`<option value="">Link to...</option>`+rest.map(c=>`<option value="${c.id}">${esc(nameOf(c))}</option>`).join("");$("oAdd").disabled=!rest.length}
+function closeCard(){if(!openId)return;$("sure").close();const s=spot(openId);openId=null;lastTag=null;openEl.classList.remove("on");openEl.innerHTML="";if(s)s.classList.remove("open")}
+
+/* files */
+$("saveBtn").onclick=()=>{const d=new Date(),day=[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,"0")).join("-"),
+    a=document.createElement("a"),u=URL.createObjectURL(new Blob([NB.dump(state)],{type:"application/json"}));
+  a.href=u;a.download=`game-product-notebook-${day}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);say("Saved to your downloads")};
+function loadText(t){const r=NB.parse(t);if(!r.ok){sfx.thud();say(r.error+" Nothing changed.");return}
+  closeCard();commit(r.state);showAll();sfx.pop();say(`Loaded ${r.state.cards.length} cards. Undo brings the old notebook back.`)}
+$("loadBtn").onclick=()=>$("file").click();
+$("file").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{loadText(await f.text())}catch{say("This file could not be read.")}};
+
+/* bar and keys */
+$("look").innerHTML=Object.entries(LOOKS).map(([k,[n]])=>`<option value="${k}">Links: ${n}</option>`).join("");$("look").value=look;
+$("look").onchange=e=>{look=e.target.value;try{localStorage.setItem(KEY+"-look",look)}catch{}drawLines();sfx.pick()};
+$("undoBtn").onclick=undo;$("allBtn").onclick=()=>{closeCard();showAll()};
+$("mute").onclick=e=>{setMuted(!muted);e.target.textContent=muted?"Sound off":"Sound on";e.target.setAttribute("aria-pressed",muted)};
+document.addEventListener("keydown",e=>{if($("sure").open)return;const typing=/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
+  if(e.key==="Escape"){if(openId){const id=openId;closeCard();spot(id).firstChild.focus({preventScroll:true})}else if($("hits").classList.contains("on")){$("find").value="";search()}}
+  if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==="z"&&!typing){e.preventDefault();undo()}});
+addEventListener("resize",fitOpen);
+
+render();showAll();
+</script>
+</body>
+</html>

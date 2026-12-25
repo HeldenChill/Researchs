@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>notebook smoke test</title></head>
+<body>
+<pre id="out">running</pre>
+<iframe id="f" style="width:1400px;height:900px;border:0"></iframe>
+<script>
+// Drives notebook.html like a user, on the ?test notebook only. Run headless:
+// chrome --headless=new --virtual-time-budget=60000 --dump-dom http://127.0.0.1:8771/tools/notebook-smoke.html
+const out=[],ok=(c,m)=>out.push((c?"PASS ":"FAIL ")+m),wait=ms=>new Promise(r=>setTimeout(r,ms));
+const K="gp-notebook-test",f=document.getElementById("f");
+let w,d;const q=s=>d.querySelector(s),qa=s=>[...d.querySelectorAll(s)];
+const open=()=>new Promise(r=>{f.onload=()=>{w=f.contentWindow;d=w.document;w.eval("muted=true");r()};f.src="../notebook.html?test&n="+Math.random()});
+const type=(s,v)=>{const e=q(s);e.value=v;e.dispatchEvent(new w.Event("input",{bubbles:true}))};
+const mid=e=>{const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
+const key=(e,o)=>e.dispatchEvent(new w.KeyboardEvent("keydown",{bubbles:true,cancelable:true,...o}));
+async function drag(el,[x1,y1],hold=120){const [x0,y0]=mid(el),ev=(t,n,x,y)=>t.dispatchEvent(new w.PointerEvent(n,{bubbles:true,cancelable:true,pointerId:1,button:0,clientX:x,clientY:y}));
+  ev(el,"pointerdown",x0,y0);for(let i=1;i<=5;i++){ev(q("#table"),"pointermove",x0+(x1-x0)*i/5,y0+(y1-y0)*i/5);await wait(16)}
+  await wait(hold);ev(q("#table"),"pointerup",x1,y1);await wait(400)}
+const S=()=>w.eval("state");
+(async()=>{try{
+  localStorage.removeItem(K);localStorage.removeItem(K+"-damaged");const real=localStorage.getItem("gp-notebook");
+  await open();
+  ok(q("#hint").style.display!=="none","empty table shows the hint");
+  q("#newBtn").click();
+  ok(q("#open.on #oTitle")&&d.activeElement===q("#oTitle"),"New card opens a card ready for typing");
+  type("#oTitle","<b>x</b> [[run]]");type("#oText",'<i>note</i> "a" & b\nline 2');
+  const c1=q('.spot[data-id="c1"]');
+  ok(c1.querySelector(".name").textContent==="<b>x</b> [[run]]"&&!c1.querySelector(".name b"),"title shows exactly as typed");
+  ok(c1.querySelector(".tip .cut").textContent==='<i>note</i> "a" & b\nline 2'&&!c1.querySelector(".tip i"),"info box shows the note exactly as typed");
+  const before=S().cards.length;key(q("#oText"),{key:"z",ctrlKey:true});
+  ok(S().cards.length===before&&q("#open.on"),"Ctrl+Z inside a text field deletes no card");
+  q('#oIcons [data-k="eye"]').click();q('#oCols [data-k="#e0344f"]').click();
+  ok(S().cards[0].icon==="eye"&&c1.firstChild.style.getPropertyValue("--c")==="#e0344f","icon and colour change on the card");
+  q("#oDone").click();ok(!q("#open.on"),"Done closes the card");
+
+  type("#find","hades");q("#hits button").click();await wait(50);type("#find","hades");q("#hits button").click();
+  ok(S().cards.filter(c=>c.key==="hades").length===1,"Hades is added once");
+  ok(q('.spot[data-id="c2"] .name').textContent==="Hades"&&q('.spot[data-id="c2"] .tip .gold'),"Hades keeps its research face and info");
+  const box=id=>q(`.spot[data-id="${id}"]`).getBoundingClientRect();
+  ok(Math.abs(box("c1").left-box("c2").left)>=140||Math.abs(box("c1").top-box("c2").top)>=190,"new card does not cover the old one");
+
+  await drag(q('.spot[data-id="c1"] .card'),mid(q('.spot[data-id="c1"] .card')));
+  q("#open.on")&&q("#oDone").click();
+  w.eval('openCard("c1")');q("#oAdd").value="c2";q("#oAdd").dispatchEvent(new w.Event("change"));type("#oLinks input","good example");
+  ok(qa("#lines g[data-a]").length===1&&q("#tags .ltag").textContent==="good example","linking by the list draws one link with its label");
+  const g0=q("#lines g");ok(g0.style.getPropertyValue("--a")==="#e0344f"&&g0.style.getPropertyValue("--b")===q('.spot[data-id="c2"] .card').style.getPropertyValue("--c"),"each half of a link has the colour of its own card");
+  const border=id=>{const c=S().cards.find(c=>c.id===id);return qa("#lines .plug").some(e=>{const x=Math.abs(+e.getAttribute("x")+8-c.x),y=Math.abs(+e.getAttribute("y")+8-c.y);return x<=71&&y<=99&&(x>=69||y>=97)})};
+  for(const o of [...q("#look").options].map(o=>o.value)){q("#look").value=o;q("#look").dispatchEvent(new w.Event("change"));
+    ok(q("#lines g").childElementCount>=3&&border("c1")&&border("c2"),`look ${o}: link is plugged into the border of both cards`)}
+  q("#look").value="pixel";q("#look").dispatchEvent(new w.Event("change"));
+  q("#oDone").click();
+
+  const p0={...S().cards[0]},m=mid(q('.spot[data-id="c1"] .card')),z=w.eval("view.z");
+  await drag(q('.spot[data-id="c1"] .card'),[m[0]-200,m[1]+100]);
+  const p1=S().cards[0];
+  ok(Math.abs(p1.x-p0.x+200/z)<4&&Math.abs(p1.y-p0.y-100/z)<4,`drag moves the card by the mouse distance (${p1.x-p0.x}, ${p1.y-p0.y})`);
+  ok(border("c1")&&border("c2"),"link follows the card");
+  const thrown={...p1},m2=mid(q('.spot[data-id="c1"] .card'));await drag(q('.spot[data-id="c1"] .card'),[m2[0]+100,m2[1]],0);
+  const g=S().cards[0].x-thrown.x-100/z;ok(g>0&&g<=161/z,`a fast release glides a little further (${Math.round(g)})`);
+  await open();
+  ok(S().cards[0].x===thrown.x+100/z+g&&S().links.length===1&&S().cards[0].text.includes("line 2"),"place, link and note survive a reload");
+
+  q("#newBtn").click();type("#oTitle","Third");q("#oDone").click();
+  await drag(q('.spot[data-id="c3"] .dot'),mid(q('.spot[data-id="c2"]')));
+  ok(S().links.length===2,"pulling the dot onto another card links them");
+  w.eval('openCard("c2")');ok(!q("#oText")&&q("#oDel").textContent==="Remove from table","research card opens read-only");
+  q("#oDel").click();
+  ok(q("#sure")?.open&&S().cards.length===3&&q("#sure").textContent.includes("Hades")&&q("#sure").textContent.includes("2 links"),"delete asks first, naming the card and its links");
+  ok(d.activeElement===q("#sureNo"),"the safe button has the focus");
+  q("#sureNo").click();ok(!q("#sure").open&&S().cards.length===3&&q("#open.on"),"Keep it changes nothing and the card stays open");
+  q("#oDel").click();q("#sureYes").click();ok(!q("#sure").open&&S().cards.length===2&&S().links.length===0,"removing a card drops its links");
+  q("#undoBtn").click();ok(S().cards.length===3&&S().links.length===2,"Undo brings back the card and its links");
+
+  const was=w.eval("NB.dump(state)");w.eval('loadText("{oops")');
+  ok(w.eval("NB.dump(state)")===was&&q("#msg").textContent.includes("not a notebook"),"bad file changes nothing and says why");
+  w.eval(`loadText(${JSON.stringify(JSON.stringify({v:1,cards:[{id:"c1",kind:"note",x:-3000,y:-2000,title:"Far"},{id:"c2",kind:"game",key:"constructor",x:3000,y:2000}],links:[{a:"c1",b:"c2"}]}))})`);
+  ok(S().cards.length===2&&q('.spot[data-id="c2"]').classList.contains("gone"),"good file loads; unknown research card stays as a grey card");
+  const inside=e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.top>=0&&r.right<=w.innerWidth+1&&r.bottom<=w.innerHeight+1};
+  ok(qa(".spot").every(inside),"after loading, every card is on screen");
+  w.eval('openCard("c1")');q("#open").style.animation="none";ok(inside(q("#open")),"open card at the edge stays inside the window");q("#oDone").click();
+  w.eval("undo()");ok(S().cards.length===3,"Undo brings back the notebook from before the load");
+
+  localStorage.setItem(K,"{broken");await open();
+  ok(S().cards.length===0&&localStorage.getItem(K+"-damaged")==="{broken"&&q("#msg").textContent.includes("damaged"),"damaged save is kept aside and reported");
+  localStorage.setItem(K,JSON.stringify({v:1,cards:[],links:[]}));
+  const other=JSON.stringify({v:1,cards:[{id:"c1",kind:"note",x:0,y:0,title:"Other tab"}],links:[]});
+  w.dispatchEvent(new w.StorageEvent("storage",{key:K,newValue:other}));
+  ok(S().cards[0]?.title==="Other tab","newer notes from another tab are taken over");
+  localStorage.setItem(K,other.replace("Other tab","Newer notes"));
+  w.dispatchEvent(new w.PageTransitionEvent("pageshow",{persisted:true}));
+  ok(S().cards[0]?.title==="Newer notes","page brought back by the browser Back button takes the newest notes");
+  key(q(".spot .card"),{key:"ArrowRight"});ok(S().cards[0].x===20,"arrow keys move a card");
+  ok(localStorage.getItem("gp-notebook")===real,"the real notebook was not touched");
+  localStorage.removeItem(K);localStorage.removeItem(K+"-damaged");
+}catch(e){out.push("FAIL exception: "+e.message+" "+(e.stack||"").split("\n")[1])}
+document.getElementById("out").textContent=out.join("\n")+"\nDONE "+out.filter(l=>l.startsWith("PASS")).length+"/"+out.length})();
+</script>
+</body></html>

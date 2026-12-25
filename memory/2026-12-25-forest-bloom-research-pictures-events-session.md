@@ -4,8 +4,8 @@ Session of 2026-12-25, after the [tree groups](2026-12-25-forest-bloom-tree-grou
 
 ## Resume here
 
-- **Git:** branch `research/game-product`, last commit `4844571`, level with origin. **Everything below is uncommitted**, several files untracked. Ask git again before repeating this.
-- **Waiting for the owner:** "Do you want me to commit it?" No answer yet.
+- **Git:** branch `research/game-product`, last commit `4844571`, level with origin. Everything below was uncommitted when written and is committed since, in `d76aa2b` (on `main`, checked 2026-12-25).
+- **Goal changed after this session:** the owner does not want more answers, but clear chains. See [the direction](2026-12-25-forest-bloom-event-feedback-session.md#direction-from-the-owner-2026-12-25-newest). The run suggested below is dropped as a next step.
 - **First thing to do:** ask what comes next. The suggested next run is `birth points` for Birch **together with** `planting waker` for Yew on new seeds. The two were never played together.
 - **Page:** [research part of the explainer](../docs/explorations/forest-bloom-word-game/ForestBloom-Word-Game-Explainer.html#research). The owner has not judged the animations yet.
 - **The set in the game did not change.**

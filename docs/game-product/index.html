@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Game Product research</title>
-<link rel="stylesheet" href="feel.css">
+<link rel="stylesheet" href="feel.css?v=7">
 </head>
 <body>
 <div class="bg"></div><div class="grain"></div>
@@ -42,7 +42,7 @@
 <div class="ov" id="vid" role="dialog" aria-modal="true" aria-labelledby="vidT">
   <div class="pn vp">
     <div><h2 id="vidT">Videos</h2><div class="scr" id="vscr"></div></div>
-    <div><ul class="vlist" id="vlist"></ul>
+    <div><button class="play" id="noteBtn">+ New note card</button><ul class="vlist" id="vlist"></ul>
       <div class="vadd"><input id="vurl" placeholder="Paste a YouTube link" aria-label="YouTube link to add"><button class="play" id="vaddBtn">Add</button></div>
       <p class="live" id="vmsg" style="margin-top:6px"></p>
       <button class="clear" data-close style="margin-top:10px">Close</button></div>
@@ -51,15 +51,15 @@
 
 <script src="data.js"></script>
 <script src="feel.js"></script>
+<script src="faces.js"></script>
+<script src="notes.js"></script>
+<script src="quicknote.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 
 /* core words: grows per research step; keep in step with docs/game-product/core-words.md */
 const wgroup=src=>SRC_GENRE[src]||src;
-const fmt=s=>s.replace(/\[\[([^\]]+)\]\]/g,(_,w)=>{const e=WORDS[w.toLowerCase()];return e?`<span class="word" tabindex="0" data-w="${w.toLowerCase()}" style="--wc:${SRC_C[e[1]]||"#888"}">${w}</span>`:w});
 
-/* research data */
-const kw=k=>`<span class="kw word" tabindex="0" data-w="${G[k].n.toLowerCase()}" style="background:${G[k].c};--wc:${G[k].c}">${G[k].n}</span>`;
 
 /* sound */
 $("mute").onclick=e=>{setMuted(!muted);e.target.textContent=muted?"Sound off":"Sound on";e.target.setAttribute("aria-pressed",muted)};
@@ -67,17 +67,12 @@ $("mute").onclick=e=>{setMuted(!muted);e.target.textContent=muted?"Sound off":"S
 /* shared state and helpers */
 const hand=$("hand"),play=$("play"),table=$("table"),app=$("app");
 const found=new Set();let sel=[],busy=false,revealToken=0,curDeck=null;
-const isMix=k=>k in MIX;
 const mixesWith=k=>Object.keys(MIX).filter(m=>MIX[m].p.includes(k));
 const mixesOf=(a,b)=>Object.keys(MIX).filter(m=>MIX[m].p.includes(a)&&MIX[m].p.includes(b));
 const genresOf=k=>isMix(k)?MIX[k].p:[k];
 function liveLine(k){const all=mixesWith(k),f=all.filter(m=>found.has(m)).length;return `Mixes with this genre found: ${f} of ${all.length}`}
 const gameKeys=()=>Object.keys(MIX).filter(k=>MIX[k].info);
 const soloKeys=()=>Object.keys(G).filter(k=>G[k].info);
-const gameOf=k=>isMix(k)?MIX[k]:{n:G[k].g,y:G[k].y,t:G[k].t,info:G[k].info};
-const gameFace=k=>isMix(k)?mixFace(k):soloFace(k);
-function soloFace(k){const g=G[k];return {c:g.c,sym:g.s,art:pix(ICON[k]),name:g.g,tag:g.n,
-  tip:tipHTML(g.g,`A typical ${kw(k)} game, from <span class="gold">${g.y}</span>. ${fmt(g.t)}`,"Typical")}}
 
 /* one card face; spec: {c,c2,sym,art,name,tag,tagBg,tip} */
 function showBig(p,mix){table.innerHTML=`<div class="stage"><div class="card big${mix?" mixc":""}" style="--c:${p.c};--c2:${p.c2||p.c}">${faceHTML(p)}</div></div>`}
@@ -91,8 +86,7 @@ const DECKS={
     groupColor:g=>g==="Core"?"#e0344f":"#8a6d2f",
     cards:g=>g?GENRE_TABS[g]:Object.keys(G),
     progress:()=>`Mixes found: ${found.size} of ${Object.keys(MIX).length}`,
-    face:k=>{const g=G[k];return {c:g.c,sym:g.s,art:pix(ICON[k]),name:g.n,tag:g.g,
-      tip:tipHTML(g.n,`${fmt(g.m)}<br>Typical game: <span class="gold">${g.g}</span><span class="live" data-live="${k}">${liveLine(k)}</span>`,g.n)}},
+    face:k=>genreFace(k,`<span class="live" data-live="${k}">${liveLine(k)}</span>`),
     async play(ks){const r=$("res"),a=G[ks[0]],ids=ks.length>1?mixesOf(ks[0],ks[1]):[];
       if(ks.length===1){r.textContent=a.g;r.className="res win";sfx.soft();shakeApp("thud");showBig(soloFace(ks[0]));revealGame(ks[0]);return}
       if(!ids.length){r.textContent="No mix";r.className="res";sfx.thud();shakeApp("thud");setGame(null);
@@ -134,17 +128,13 @@ const DECKS={
     groupColor:g=>SRC_C[g]||"#5a6378",
     cards:g=>Object.keys(WORDS).filter(w=>!g||wgroup(WORDS[w][1])===g),
     progress:()=>`Words learned: ${Object.keys(WORDS).length}`,
-    face:w=>{const [d,src]=WORDS[w],c=SRC_C[src]||"#5a6378";return {c,sym:"Aa",art:wicon(w),name:w,tag:src,
-      tip:tipHTML(w,`${d}<span class="live">Learned from: ${src}</span>`,src)}},
+    face:wordFace,
     async play(ks){const w=ks[0],[d,src]=WORDS[w],c=SRC_C[src]||"#5a6378";$("res").textContent=w;$("res").className="res win";sfx.soft();shakeApp("thud");setGame(null);
       showBig({c,sym:"Aa",art:wicon(w),name:w,tag:src,tip:tipHTML(w,`${d}<span class="live">Learned from: ${src}. Full list with examples in core-words.md.</span>`,"Core word")})}}
 };
 function showCompare(k){const row=x=>`<tr class="${x===k?"hl":""}" style="--c:${G[x].c}"><td>${kw(x)}</td><td>${COMPARE[x].verb}</td><td>${COMPARE[x].lose}</td><td>${COMPARE[x].session}</td><td>${COMPARE[x].who}</td></tr>`;
   table.innerHTML=`<div class="cmpwrap"><table id="cmp"><tr><th>Genre</th><th>Core verb</th><th>How you lose</th><th>Session</th><th>Who it is for</th></tr>${Object.keys(G).map(row).join("")}</table></div>`;
   const h=table.querySelector("tr.hl");if(h)h.scrollIntoView({block:"nearest"})}
-function mixFace(key){const m=MIX[key],[ka,kb]=m.p,a=G[ka],b=G[kb];
-  return {c:a.c,c2:b.c,sym:"★",art:`${pix(ICON[ka])}<span class="badge">${pix(ICON[kb])}</span>`,name:m.n,tag:"Mix",tagBg:`linear-gradient(90deg,${a.c} 50%,${b.c} 50%)`,
-    tip:tipHTML(m.n,`Mixes ${kw(ka)} + ${kw(kb)}, from <span class="gold">${m.y}</span>. ${fmt(m.t)}`,"Mix","--c:#ffb020;color:#1c1a26")}}
 function revealGame(key,delay=1100){const m=gameOf(key),gs=genresOf(key);setGame(m.info?m:null,gs);
   if(m.info){const t=++revealToken,deckAt=curDeck;wait(delay).then(()=>{if(t===revealToken&&curDeck===deckAt)openInfo(m,gs)})}}
 /* several games share one genre pair: show them side by side, click one to switch its research */
@@ -164,7 +154,11 @@ function showHome(){const prev=curDeck;resetTable();curDeck=null;app.classList.a
     `<a class="playgame" href="game.html" style="--c:#ffb020;--d:${Object.keys(DECKS).length*.3}s" aria-label="Play Genre Poker">
     <span class="bk"></span><span class="bk"></span>
     <span class="card" style="--c:#ffb020">${faceHTML({sym:"♠",art:pix(ICON.rogue),name:"Genre Poker",tag:"Play"})}</span>
-    <span class="meta"><b>Play</b>Find links between games</span></a>`;
+    <span class="meta"><b>Play</b>Find links between games</span></a>
+    <a class="playgame" href="notebook.html" style="--c:#2f6fd6;--d:${(Object.keys(DECKS).length+1)*.3}s" aria-label="Open the notebook">
+    <span class="bk"></span><span class="bk"></span>
+    <span class="card" style="--c:#2f6fd6">${faceHTML({sym:"✎",art:pix(ICON.chain),name:"Notebook",tag:"Write"})}</span>
+    <span class="meta"><b>Notebook</b>Your own cards and links</span></a>`;
   $("home").querySelectorAll(".pile").forEach(p=>p.onclick=()=>{if(busy)return;busy=true;p.classList.add("fly");tone(400,900,.12,"sine",.15);
     setTimeout(()=>{busy=false;openDeck(p.dataset.deck)},matchMedia("(prefers-reduced-motion:reduce)").matches?0:300)});
   ($("home").querySelector(`[data-deck="${prev}"]`)||$("home").querySelector(".pile")).focus({preventScroll:true})}
@@ -263,7 +257,7 @@ function exportNotes(){return Object.keys(G).map(k=>{const v=(localStorage.getIt
 function closeInfo(){if(!info.classList.contains("open"))return;info.classList.remove("open");app.classList.remove("infoOpen");info.setAttribute("aria-hidden","true");tone(700,260,.14,"sine",.15)}
 function setGame(m,ks){const b=$("gbtns");if(!m){b.classList.remove("on");closeInfo();return}
   $("gname").textContent="Research on "+m.n;$("vidBtn").textContent=m.info.videos.length?`Watch videos (${m.info.videos.length})`:"Find videos";
-  $("moreBtn").onclick=()=>openInfo(m,ks);$("vidBtn").onclick=()=>openVideos(m);b.classList.add("on")}
+  $("moreBtn").onclick=()=>openInfo(m,ks);$("vidBtn").onclick=()=>openVideos(m,ks);b.classList.add("on")}
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const o=document.querySelector(".ov.open");if(o){closeOv(o);return}if(info.classList.contains("open")){closeInfo();return}if(curDeck)showHome()});
 
 /* videos: built-in IDs were checked against YouTube; more can be pasted */
@@ -283,7 +277,8 @@ function renderVids(m){
     (m.info.search||[]).map(([lab,q])=>`<li><button data-q="${encodeURIComponent(q)}">Search: ${lab}<small>Opens YouTube in a new tab</small></button></li>`).join("");
   $("vlist").querySelectorAll("button[data-i]").forEach(b=>b.onclick=()=>playVid(+b.dataset.i));
   $("vlist").querySelectorAll("button[data-q]").forEach(b=>b.onclick=()=>window.open("https://www.youtube.com/results?search_query="+b.dataset.q,"_blank"))}
-function openVideos(m){const saved=JSON.parse(localStorage.getItem("vids:"+m.n)||"[]");curVids=[...m.info.videos,...saved];
+function openVideos(m,ks){$("noteBtn").onclick=()=>QN.open({tag:m.n,color:G[ks[0]].c,icon:ks[0]});
+  const saved=JSON.parse(localStorage.getItem("vids:"+m.n)||"[]");curVids=[...m.info.videos,...saved];
   $("vidT").textContent=m.n+" videos";$("vmsg").textContent="";renderVids(m);openOv("vid","button[data-i]");playVid(0);
   $("vaddBtn").onclick=()=>{const id=ytId($("vurl").value);if(!id){$("vmsg").textContent="That is not a YouTube link. Paste a link like youtube.com/watch?v=...";return}
     const v={id,t:"Added video "+id,by:"Added by you",k:"Yours"};saved.push(v);localStorage.setItem("vids:"+m.n,JSON.stringify(saved));curVids.push(v);

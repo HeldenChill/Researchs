@@ -29,6 +29,8 @@ export const goldSeed=letters(SEED,{a:'#ffd23e',A:'#fffbd0',b:'#b87412'}),noSeed
 const tiles=new Map(),ground=(j,lv)=>{const key=j*7+lv;if(!tiles.has(key)){const c=canvas(W,H);tile(c.getContext('2d'),j,lv,0,0);tiles.set(key,c)}return tiles.get(key)};
 // Each ability has its turn, one after the other.
 const LOOP=3400,TURN=850,later=cell=>TURN*(doesOf(cell.genome).length-1);
+// Which sign the small board is showing right now: 0 when, 1 where, 2 whom, 3 and more = what it does. -1 none.
+export function beatOf(cell,ms){const t=ms%(LOOP+later(cell));return t<250?-1:t<600?0:t<900?1:t<1150?2:t<1150+TURN+later(cell)?3+Math.floor((t-1150)/TURN):-1}
 export const still=cell=>2000+later(cell); // the moment that is shown when nothing may move
 const scenes=new WeakMap(),sceneOf=c=>{if(!scenes.has(c))scenes.set(c,scene(c));return scenes.get(c)};
 const wide=sc=>Math.max(1,...sc.covered.map(j=>Math.max(Math.abs(j%N-2),Math.abs(Math.floor(j/N)-2)))); // how many cells it shows on each side

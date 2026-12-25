@@ -9,7 +9,7 @@ import {drift} from './src/words.js';
 const url=process.env.PAGE||new URL('../../docs/explorations/forest-bloom-word-game/breach-trees.html',import.meta.url).href,browsers=[],rest=ms=>new Promise(r=>setTimeout(r,ms));
 const open=async (view,motion='reduce')=>{
   const browser=await puppeteer.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,protocolTimeout:15000});browsers.push(browser);
-  const p=await browser.newPage(),errors=[];p.setDefaultTimeout(5000);p.on('pageerror',e=>errors.push(e.message));
+  const p=await browser.newPage(),errors=[];p.setDefaultTimeout(5000);p.setDefaultNavigationTimeout(20000);p.on('pageerror',e=>errors.push(e.message));
   await p.emulateMediaFeatures([{name:'prefers-reduced-motion',value:motion}]);await p.setViewport(view);await p.goto(url);if(process.env.VIEW)await p.select('#view',process.env.VIEW);
   const text=id=>p.$eval('#'+id,e=>e.hidden?'':e.textContent),settle=()=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,60))));
   const at=i=>p.evaluate(i=>{const s=document.getElementById('stage'),b=s.getBoundingClientRect(),k=b.width/s.width,x=i%6,y=Math.floor(i/6);
@@ -113,10 +113,10 @@ const two=async()=>{
 // the card, a big lift when picked. They never lie on a cell or on the side panel, and a bred card is told apart in three ways.
 const held=async(view,motion='no-preference')=>{
   const {p,errors,settle,at,ids,snap}=await open(view,motion),calm=motion==='reduce',hand=await ids('hand'),name=view.width+(calm?'-calm':'');await rest(700);
-  const look=id=>p.evaluate(id=>{const c=document.querySelector('#bar [data-id="'+id+'"]'),b=c.querySelector('button'),f=c.querySelector('.face'),r=e=>{const q=e.getBoundingClientRect();return {l:q.left,t:q.top,r:q.right,b:q.bottom,w:q.width,h:q.height}},s=getComputedStyle(c),t=document.getElementById('card');
+  const look=id=>p.evaluate(id=>{const c=document.querySelector('#bar [data-id="'+id+'"]'),b=c.querySelector('button'),f=c.querySelector('.face'),r=e=>{const q=e.getBoundingClientRect();return {l:q.left,t:q.top,r:q.right,b:q.bottom,w:q.width,h:q.height}},s=getComputedStyle(c),t=document.getElementById('info');
     const g=Object.assign(document.createElement('canvas'),{width:f.naturalWidth,height:f.naturalHeight}).getContext('2d');g.drawImage(f,0,0);const px=g.getImageData(0,0,f.naturalWidth,f.naturalHeight).data;let soft=0;for(let k=3;k<px.length;k+=4)if(px[k]!==0&&px[k]!==255)soft++;
     const round=[c,...c.querySelectorAll('*')].filter(e=>{const q=getComputedStyle(e);return q.borderRadius!=='0px'||/blur|drop-shadow\([^)]*\) \S+ \S+ [1-9]/.test(q.filter)}).length;
-    return {card:r(c),face:r(b),pic:r(f),src:f.src,size:b.offsetWidth+'x'+b.offsetHeight,tall:b.offsetHeight/b.offsetWidth,soft,round,hard:getComputedStyle(f).imageRendering,scale:f.offsetWidth/f.naturalWidth,turn:parseFloat(s.rotate)||0,bob:s.animationName,tilt:b.style.cssText+c.style.getPropertyValue('--ry'),name:c.querySelector('b')?.textContent,says:b.getAttribute('aria-label'),tip:t.classList.contains('tip')&&!t.hidden?r(t):null}},id);
+    return {card:r(c),face:r(b),pic:r(f),src:f.src,size:b.offsetWidth+'x'+b.offsetHeight,tall:b.offsetHeight/b.offsetWidth,soft,round,hard:getComputedStyle(f).imageRendering,scale:f.offsetWidth/f.naturalWidth,turn:parseFloat(s.rotate)||0,bob:s.animationName,tilt:b.style.cssText+c.style.getPropertyValue('--ry'),name:c.querySelector('b')?.textContent,says:b.getAttribute('aria-label'),tip:t.hidden?null:r(t)}},id);
   const free=async()=>{const bad=[];for(let i=0;i<36;i++){const [x,y]=await at(i);if(await p.evaluate((x,y)=>document.elementFromPoint(x,y)?.id!=='stage',x,y))bad.push(i)}return bad};
   const store=await ids('store'),all=[];for(const id of [...hand,...store])all.push(await look(id));await snap('hand-'+name);
   for(const c of all){assert.ok(c.tall>1.25,'taller than wide');assert.equal(c.size,all[0].size,'dealt and bred have one size');assert.equal(c.soft+c.round,0,'hard pixels: no half clear pixel, round corner or blur');assert.equal(c.hard,'pixelated');if(!view.isMobile)assert.equal(c.scale,2,'one card pixel is as large as one of a tree');assert.ok(c.name)}
@@ -131,9 +131,9 @@ const held=async(view,motion='no-preference')=>{
   if(!view.isMobile){
     await p.mouse.move(l+w*.85,t+h*.3,{steps:3});await rest(350);const one=await look(id);await snap('hand-hover-'+name);await p.mouse.move(l+w*.15,t+h*.3,{steps:3});await rest(200);const two=await look(id);
     assert.equal(one.tilt===two.tilt,calm,'it tilts to the pointer');assert.ok(one.tip,'the rule stands above the card');assert.ok(one.tip.b<=one.pic.t&&one.tip.t>=0&&one.tip.l>=0&&one.tip.r<=view.width,JSON.stringify(one));
-    await p.mouse.move(view.width-5,5);await rest(200);assert.equal((await look(id)).tip,null);
+    await p.mouse.move(view.width-5,5);await rest(300);assert.equal((await look(id)).tip,null);
   }
-  await p.click('#hand [data-id="'+id+'"] button');await rest(400);const up=await look(id);assert.ok(all[1].face.t-up.face.t>=(view.isMobile?8:28),'picked, it stands out');assert.equal(up.tip,null,'the rule makes room for the plan');await whole('picked');
+  await p.click('#hand [data-id="'+id+'"] button');await rest(900);const up=await look(id);assert.ok(all[1].face.t-up.face.t>=(view.isMobile?8:28),'picked, it stands out');assert.equal(up.tip,null,'the rule makes room for the plan');await whole('picked');
   await p.mouse.move(...await at(9));await rest(300);await snap('hand-picked-'+name);assert.deepEqual(await under('card'),[],'the plan is not under a card');
   // One card played: the others close up and stay a fan. In the air it is still the whole card.
   await p.mouse.click(...await at(9));await rest(60);if(!calm){const [b,c]=await p.$eval('.card.flying',e=>[e.querySelector('b').offsetHeight,e.offsetHeight]);assert.ok(Math.abs(b/c-15/92)<.03,'the thrown card has its name, '+b+' of '+c)}await rest(140);await p.mouse.click(...await at(5));await rest(600);const left=[];for(const i of await ids('hand'))left.push(await look(i));assert.equal(left.length,2);assert.ok(left[0].turn<left[1].turn&&left[1].card.l-left[0].card.l<w*1.2,'closed up');assert.ok(Math.abs(await middle())<=3,'still in the middle');await p.mouse.move(view.width-5,5);await rest(300);await snap('hand-two-'+name);assert.deepEqual(await under('story'),[],'the list is not under a card');
@@ -141,12 +141,12 @@ const held=async(view,motion='no-preference')=>{
 };
 // All fourteen kinds and both hybrids: the whole card can be read, and the board keeps its size in a low window.
 const room=async view=>{
-  const {p,errors,settle,at,ids,snap}=await open(view),low=()=>p.evaluate(()=>{const c=document.getElementById('card'),s=c.classList.contains('tip')?innerHeight:document.getElementById('side').getBoundingClientRect().bottom,all=[...c.children].filter(e=>e.getBoundingClientRect().height);return {over:Math.round(c.getBoundingClientRect().bottom-s),cut:Math.round(Math.max(...all.map(e=>e.getBoundingClientRect().bottom))-c.getBoundingClientRect().bottom),demo:Math.round(Math.max(...['demo','kids'].map(n=>document.getElementById(n).getBoundingClientRect().height))),name:document.getElementById('name').textContent}});
-  const bad=[],look=async()=>{const r=await low();if(r.over>0||r.cut>0||r.demo<90)bad.push(JSON.stringify(r))};
+  const {p,errors,settle,at,ids,snap}=await open(view),low=()=>p.evaluate(()=>{const tip=!document.getElementById('info').hidden,c=document.getElementById(tip?'info':'card'),s=tip?innerHeight:document.getElementById('side').getBoundingClientRect().bottom,all=[...c.children].filter(e=>e.getBoundingClientRect().height);return {over:Math.round(c.getBoundingClientRect().bottom-s),cut:Math.round(Math.max(...all.map(e=>e.getBoundingClientRect().bottom))-c.getBoundingClientRect().bottom),top:Math.round(c.getBoundingClientRect().top),demo:Math.round(Math.max(...(tip?['.demo']:['#demo','#kids']).map(n=>c.querySelector(n).getBoundingClientRect().height))),name:c.querySelector(tip?'h2':'#name').textContent}});
+  const bad=[],look=async()=>{const r=await low();if(r.over>0||r.cut>0||r.top<0||r.demo<90)bad.push(JSON.stringify(r))};
   assert.ok(await p.$eval('#stage',s=>s.getBoundingClientRect().width/s.width)>=2,'the board keeps its size');
   for(const id of await ids('store')){await p.hover('#store [data-id="'+id+'"]');await settle();await look()}
   // Trees that will breed show two children in place of the small board.
-  for(const i of [8,14,25]){await p.mouse.move(...await at(i));await settle();assert.equal(await p.$$eval('#kids .kid',l=>l.length),2);await look();await snap('cards-kids-'+view.height+'-'+i)}
+  for(const i of [8,14,25]){await p.mouse.move(...await at(i));await rest(300);await settle();assert.equal(await p.$$eval('#kids .kid',l=>l.length),2);await look();await snap('cards-kids-'+view.height+'-'+i)}
   // Fig says the most: four lines of rule, two of what happens, two of its age.
   for(const i of [21,28]){await p.mouse.move(...await at(i));await settle();await look();await snap('cards-fig-'+view.height+'-'+i)}
   // The same with the list of points open.
