@@ -30,6 +30,10 @@ for (const [name, [bad, edge]] of Object.entries(CASES)) test(`${name}: fails al
   assert.deepEqual(failed(bad), [name]);
   assert.deepEqual(failed(edge), []);
 });
+test('score: a game without a point on both sides is an equal game (network, seed 117)', () => {
+  const v = birthVerdict(games((_, seed) => (seed === 17 ? { vitality: 0 } : {})), 'network')[3];
+  assert.deepEqual([v.ok, v.value], [true, '× 1.00 (1.00 to 1.00)']);
+});
 test('score: at most times 3', () => {
   assert.deepEqual([failed(withIt({ vitality: 301 })), failed(withIt({ vitality: 300 }))], [['score'], []]);
 });

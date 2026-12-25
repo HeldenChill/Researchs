@@ -47,7 +47,7 @@ const T95 = { 20: 2.093, 40: 2.023, 100: 1.984, 200: 1.972 }, t95 = (n, other) =
 export function compare(rows, bot) {
   const [without, withIt] = ['without', 'with'].map((side) => rows.filter((r) => r.bot === bot && r.side === side)), other = new Map(withIt.map((r) => [r.seed, r]));
   const pairs = without.filter((r) => !r.stopped && other.has(r.seed) && !other.get(r.seed).stopped).map((r) => [r, other.get(r.seed)]);
-  const logs = pairs.map(([o, w]) => Math.log(w.vitality / o.vitality)), m = sum(logs, (x) => x) / logs.length;
+  const logs = pairs.map(([o, w]) => (w.vitality === o.vitality ? 0 : Math.log(w.vitality / o.vitality))), m = sum(logs, (x) => x) / logs.length;
   const half = t95(logs.length, 2.05) * Math.sqrt(sum(logs, (x) => (x - m) ** 2) / (logs.length - 1) / logs.length);
   return { without, withIt, o: pairs.map((p) => p[0]), w: pairs.map((p) => p[1]), logs, score: Math.exp(m), low: Math.exp(m - half), high: Math.exp(m + half) };
 }
