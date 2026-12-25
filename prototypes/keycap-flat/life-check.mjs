@@ -48,7 +48,9 @@ try{
   await p.mouse.move(...await at(27));await run(20);assert.equal(await heart(),null,'cell 27 will not breed');await off();
   // First year: the Fig in cell 28 strangles the tree in cell 27, and the Linden in cell 14 pays for two births.
   const first=year(START.board,START.soil,1).steps.flatMap(s=>s.paid);assert.deepEqual([first.filter(q=>q.why==='strangle').map(q=>[q.i,q.by,q.years]),first.filter(q=>q.i===14).length],[[[27,28,2]],2]);
-  const one=await play([27,14,2]);assert.ok(one.filter(f=>f[0][1]>20).length>=15,'vines hold cell 27');assert.ok(one.filter(f=>f[0][0]>0).length>=30,'with its strip');assert.equal(drops(one,1),2,'cell 14 loses twice');assert.equal(one.at(-1).flat().reduce((a,b)=>a+b),0,'nothing stays behind');
+  const one=await play([27,14,2]);assert.ok(one.filter(f=>f[0][1]>20).length>=15,'vines hold cell 27');assert.ok(one.filter(f=>f[0][0]>0).length>=30,'with its strip');assert.equal(drops(one,1),3,'cell 14 loses twice, then the year that passed shows too');
+  // What was taken stays in the color of its cause until the next move. A dead tree keeps no strip.
+  {const end=one.at(-1);assert.ok(end[0][1]>0&&end[0][4]>0,'what Fig took from cell 27 stays: '+end[0]);assert.ok(end[1][3]>0,'what two births took from cell 14 stays: '+end[1]);assert.equal(end[2].reduce((a,b)=>a+b),0,'no strip over the dead tree')}
   await off();const told=await picture();
   // Skipped in the middle of the losses it ends the same, and Undo brings the first picture back.
   const at27=one.findIndex(f=>f[0][1]>20);await p.click('#undo');await off();assert.equal(await picture(),calm,'undone');await p.click('#year');await run(at27+4);await p.mouse.click(...await at(9));await off();assert.equal(await picture(),told,'skipped');

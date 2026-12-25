@@ -1,13 +1,17 @@
 // Checks the bridge between the pixel page and the simulator's group set: hand-worked cases, then random boards and whole games
 // against the simulator itself. Rules only, no browser, a few seconds.
 import assert from 'node:assert/strict';
+import os from 'node:os';
+import {makePacer} from '../forestbloom-sim/experiments/dead-paths/pass-1/pacer.mjs';
 import {makeState,placeTree} from '../forestbloom-sim/src/board.js';
 import {placeStep,endSeason} from '../forestbloom-sim/src/economy.js';
 import {makeRng} from '../forestbloom-sim/src/rng.js';
 import {breed} from '../forestbloom-sim/src/breed.js';
 import {mergeTrees,abilitiesOf,abilityOf} from '../forestbloom-sim/src/merge.js';
-import {N,CFG,KINDS,START,pure,cardOf,childrenOf,lifeLeft,marksOf,plant,year,reachOf,pairs} from './src/forest.js';
+import {N,CFG,KINDS,START,pure,cardOf,childrenOf,lifeLeft,marksOf,plant,year,reachOf,pairs,birthPrice,laterMates} from './src/forest.js';
+import {news,causes,lostTo} from './src/news.js';
 
+os.setPriority(os.constants.priority.PRIORITY_BELOW_NORMAL);const pacer=makePacer(); // the CPU budget of this PC
 const J=JSON.stringify,near=(a,b,note='')=>assert.ok(Math.abs(a-b)<1e-9,note+' '+a+' is not '+b);
 const kind=name=>KINDS.findIndex(k=>k.name.endsWith(name)),empty=()=>Array(36).fill(null),dry=()=>Array(36).fill(0);
 const T=(name,more)=>({...pure(kind(name)),age:1,...more}),dead=(name,lived,stood=1)=>({dead:true,...pure(kind(name)),lived,stood});
@@ -103,6 +107,52 @@ assert.ok(Math.abs(lifeLeft(T('Alder',{age:3,worn:.8}))-4.2)<1e-9);
   const was=J([START.board,START.soil,KINDS]);plant(START.board,START.soil,32,pure(1),5);year(START.board,START.soil,5);reachOf(START.board,31);childrenOf(START.board[0],START.board[31]);assert.equal(J([START.board,START.soil,KINDS]),was);
 }
 
+// ---------- what a move did to lives ----------
+assert.deepEqual(['Birch','Aspen','Rowan','Oak'].map(n=>birthPrice(pure(kind(n)))),[.4,.8,1,1.2]);
+{ // Every year lost is remembered by cause, on the living tree and on its stump.
+  const [born]=year(...at({14:T('Linden'),15:T('Cypress',{age:4}),20:T('Oak',{age:2})}),1).steps;
+  assert.deepEqual([born.board[14].lost,born.board[15].lost,born.board[20].lost],[{birth:.8,kids:1},{birth:1.2,kids:1},undefined]);
+  assert.deepEqual(year(...at({14:T('Fig'),15:T('Oak',{age:3})}),1).steps[0].board[15].lost,{strangle:2});
+  assert.deepEqual(year(...at({14:T('Fig'),15:T('Oak',{age:8,worn:2,wait:2,lost:{birth:2,kids:2}})}),1).steps[0].board[15].lost,{birth:2,kids:2,strangle:2});
+  assert.deepEqual(year(...at({14:T('Walnut'),15:T('Sequoia',{age:4,wait:2})},{15:2}),1).steps[0].board[15].lost,{toll:1});
+  const [,after]=year(...at({14:T('Oak',{age:6,wait:2}),15:T('Maple',{age:7,wait:2}),20:T('Cypress',{age:3})}),1).steps; // paid in the first step, still there after the second
+  assert.deepEqual([after.board[14].lost,after.board[15].lost],[{birth:1.2,kids:1},{birth:1,kids:1}]);
+}
+{ // Who a new tree could have children with once both are grown: the same answer as running the years.
+  assert.deepEqual(laterMates(at({14:T('Sequoia',{age:0}),15:T('Sequoia'),13:T('Sequoia',{age:9}),30:T('Sequoia')})[0],14),[{j:15,years:7}]);
+  const quiet=['Oak','Birch','Yew','Alder','Maple','Sequoia'],met=[0,0]; // they take no years from each other
+  for(const a of quiet)for(const b of quiet)for(let age=0;age<KINDS[kind(b)].lifespan;age++){
+    await pacer.tick();
+    let [board,ground]=at({14:T(a,{age:0,wait:2}),15:T(b,{age,wait:2,rest:age%3})});const said=laterMates(board,14)[0]?.years??0;let real=0;
+    for(let n=1;n<=14&&!real;n++){const r=year(board,ground,n);if(r.steps.some(s=>s.births.some(x=>x.by.includes(14)&&x.by.includes(15))))real=n;({board,soil:ground}=r.steps.at(-1))}
+    assert.equal(said,real,a+' beside '+b+' of age '+age);met[real?1:0]++;
+  }
+  assert.ok(met[0]>30&&met[1]>100,'both answers happen: '+met);
+}
+assert.deepEqual([lostTo({birth:2.4,kids:2,strangle:2}),lostTo({toll:1}),causes({strangle:2}),causes({birth:4.8,strangle:2})],['2.4 years to births, 2 to strangling','1 year to being woken','strangling took 2','births took 4.8, strangling 2']);
+const name=c=>c.genome.name,told=(result,board)=>news(result,board,name).map(n=>n.why+': '+n.text);
+const yearOf=cells=>{const [b,d]=at(cells);return told(year(b,d,1),b)};
+assert.deepEqual(yearOf({14:T('Fig'),15:T('Oak',{age:3})}),['strangle: Strangler Fig strangled Oak: −2 years.']);
+assert.deepEqual(yearOf({14:T('Fig'),15:T('Oak',{age:8,worn:2,wait:2,lost:{birth:2,kids:2}})}),['death: Strangler Fig strangled Oak to death, at 8 of 12 years. Births had taken 2.']);
+assert.deepEqual(yearOf({14:T('Walnut'),15:T('Sequoia',{age:4,wait:2})}),['toll: Walnut woke Sequoia: −1 year.']);
+assert.deepEqual(yearOf({14:T('Walnut'),15:T('Oak',{age:11,wait:2})}),['death: Walnut woke Oak for its last year, at 11 of 12 years.']);
+assert.deepEqual(yearOf({14:T('Linden'),15:T('Cypress',{age:4}),20:T('Oak',{age:2})}),['birth: Births took years: Cypress 1.2 and Linden 0.8.']);
+assert.deepEqual(yearOf({14:T('Linden'),15:T('Oak'),30:T('Linden'),31:T('Oak')}),['birth: Births took years: 2 Oaks 1.2 each and 2 Lindens 0.8 each.'],'parents of one name and price are counted');
+assert.deepEqual(yearOf({14:T('Birch',{age:3})}),['death: Birch died of old age.']);
+assert.deepEqual(yearOf({14:T('Birch',{age:3}),17:T('Birch',{age:3})}),['death: 2 Birches died of old age.']);
+assert.deepEqual(yearOf({14:T('Birch',{age:3}),17:T('Aspen',{age:7,worn:.8,lost:{birth:.8,kids:1}})}),['death: Birch and Aspen died of old age.'],'it reached its full age');
+assert.deepEqual(yearOf({14:T('Oak',{age:3,wait:2})}),[]);
+{ // Trees that die before their time are named one by one, three at most.
+  const short=T('Sequoia',{age:9,worn:2,wait:2,lost:{birth:2,kids:2}}),line='death: Sequoia died early, at 10 of 12 years: births took 2.';
+  assert.deepEqual(yearOf({0:short,2:short,4:short,12:short,14:short}),[line,line,line,'death: 2 more trees died early.']);
+}
+{ // The case that hid: a half-grown Cypress, four births and the Fig.
+  const {board,soil}=START,p=plant(board,soil,32,pure(kind('Birch')),1),planted=[...board];planted[32]={...pure(kind('Birch')),age:0,worn:0};
+  assert.ok(told(p,planted).includes('strangle: Strangler Fig strangled Cypress and Maple: −2 years each.'),told(p,planted).join('|'));
+  const after=p.steps.at(-1),next=told(year(after.board,after.soil,2),after.board);
+  assert.ok(next.includes('death: Cypress died early, at 6 of 12 years: births took 4.8, strangling 2.'),next.join('|'));
+}
+
 // ---------- against the simulator ----------
 const x=i=>i%N,y=i=>Math.floor(i/N);
 const same=(step,st,note)=>[...st.cells.values()].forEach((cell,i)=>{
@@ -113,7 +163,7 @@ const same=(step,st,note)=>[...st.cells.values()].forEach((cell,i)=>{
 });
 const kids=r=>bornOf(r).map(b=>J(b.card.genome));
 const rng=makeRng(77),pool=KINDS.map((_,s)=>pure(s)),card=()=>rng.int(3)?rng.pick(pool.slice(14)):pool[rng.int(14)];
-for(let n=0;n<240;n++){const a=n<80?pool[rng.int(14)]:rng.pick(pool),b=n<80?pool[rng.int(14)]:rng.pick(pool);pool.push(cardOf(breed(a.genome,b.genome,rng,CFG),a,b))}
+for(let n=0;n<240;n++){await pacer.tick();const a=n<80?pool[rng.int(14)]:rng.pick(pool),b=n<80?pool[rng.int(14)]:rng.pick(pool);pool.push(cardOf(breed(a.genome,b.genome,rng,CFG),a,b))}
 for(let n=0;n<30;n++)pool.push(seeder); // seldom made by luck, and it has a rule of its own
 assert.ok(pool.slice(14).every(c=>c.genome.name.startsWith(KINDS[c.s].name)));
 { // gift: a second ability that the body's kind does not have always names a kind that has it.
@@ -130,11 +180,15 @@ const sound=(result,first,note)=>{
     for(let i=0;i<36;i++)assert.equal(s.deaths.filter(d=>d.i===i).length,lost(i)?1:0,note+' one cause for each lost tree');
     for(let i=0;i<36;i++)if(before[i]&&!before[i].dead&&s.board[i]&&!s.board[i].dead)near(s.board[i].worn-(before[i].worn??0),s.paid.filter(p=>p.i===i).reduce((a,p)=>a+p.years,0),note+' years add up');
     for(const p of s.paid)assert.ok(p.years>0&&before[p.i]&&!before[p.i].dead);
+    const gone=c=>(c?.lost?.birth??0)+(c?.lost?.strangle??0)+(c?.lost?.toll??0);
+    for(let i=0;i<36;i++)if(before[i]&&!before[i].dead&&s.board[i])near(gone(s.board[i])-gone(before[i]),s.paid.filter(p=>p.i===i).reduce((a,p)=>a+p.years,0),note+' years are remembered');
     for(const b of s.births){births++;if(b.back){back++;assert.ok(s.cleared.some(c=>c.i===b.by[1]&&c.by===b.by[0]))}else assert.ok(b.by.every(i=>before[i]&&!before[i].dead))}
     deaths+=s.deaths.length;paid+=s.paid.length;before=s.board;
   }
+  for(const {text} of news(result,first,c=>c.genome.name))assert.ok(text&&!/undefined|NaN/.test(text),note+' '+text);
 };
 for(let n=0;n<60;n++){
+  await pacer.tick();
   let order=0;const mixed=rng.shuffle([...Array(36).keys()]),board=empty(),soil=dry().map(()=>rng.int(4));
   for(const i of mixed){const k=rng.int(10);if(k<3)continue;const c=card(),life=c.genome.lifespan;
     if(k<4){board[i]={dead:true,...c,lived:rng.int(9),stood:rng.int(2)};continue}
@@ -150,6 +204,7 @@ for(let n=0;n<60;n++){
 for(let g=0;g<10;g++){
   const st=makeState(1,CFG);let board=empty(),soil=dry(),step=0;
   for(let t=0;t<14;t++){
+    await pacer.tick();
     const free=board.map((c,i)=>c?-1:i).filter(i=>i>=0);if(free.length)for(let k=0;k<2;k++){
       const open=board.map((c,i)=>c?-1:i).filter(i=>i>=0),i=open[rng.int(open.length)],c=card(),seed=g*100+ ++step;if(i===undefined)break;
       st.rng=makeRng(seed);const gained=placeStep(st,c.genome,x(i),y(i)),r=plant(board,soil,i,c,seed);near(r.gained,gained,'game '+g+' planting '+t);({board,soil}=r.steps.at(-1));same(r.steps.at(-1),st,'game '+g+' planting '+t);
@@ -159,3 +214,4 @@ for(let g=0;g<10;g++){
 }
 assert.ok(scored>50&&births>60&&back>5&&deaths>60&&paid>150&&pieces>400,[scored,births,back,deaths,paid,pieces].join());
 console.log(`Forest: hand-worked cases, 120 random turns and 10 whole games against the simulator, ${births} births (${back} from the dead), ${deaths} deaths, ${paid} payments in years and ${pieces} pieces OK`);
+await pacer.finish();{const {peak1sMsUpperBound,pauses,avgOneCpu,wallMs}=pacer.report();console.log('CPU',J({peak1sMsUpperBound,pauses,avgOneCpu,wallMs}))}

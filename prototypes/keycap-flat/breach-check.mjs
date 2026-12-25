@@ -2,7 +2,7 @@
 import puppeteer from '../forestbloom-explainer/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js';
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
-import {START,pure,plant,year} from './src/forest.js';
+import {START,pure,plant,year,laterMates,KINDS} from './src/forest.js';
 import {story} from './src/tally.js';
 import './tally-check.mjs';
 
@@ -27,18 +27,24 @@ const TOLD=['1 Cypress +68','Linden 1× +0.25 good dirt +0.5 Birch +0.5 Birch ',
 const mouse=async()=>{
   const {p,errors,text,settle,at,snap,list,picture}=await open({width:1280,height:760}),first=await picture();await snap('breach-open');
   const go=async i=>{await p.mouse.move(...await at(i));await settle()};
-  await go(21);assert.equal(await text('name'),'Fig');assert.equal(await text('sign'),'This one loses 2 years. 1 cell counts for points');await snap('breach-fig');
+  await go(21);assert.equal(await text('name'),'Fig');assert.equal(await text('sign'),'Takes 2 years from the Cypress. 1 cell counts for points');await snap('breach-fig');
   await go(7);assert.equal(await text('name'),'Oak');assert.match(await text('when'),/^Sprout, 12 more years to live\. Acts in 2 years\. Dry dirt\.$/);await snap('breach-behind');
   await go(25);assert.equal(await text('name'),'Walnut');
   // It will breed with the Aspen beside it at the year's end: the panel shows both children. A tree that will not breed shows none.
   const kids=()=>p.$$eval('#kids .kid',l=>l.map(e=>e.title));assert.deepEqual(await kids(),['Walnut','Aspen']);assert.match(await text('kids'),/^One of these/);await snap('breach-kids');
-  await go(14);assert.deepEqual(await kids(),['Linden × Cypress','Cypress × Linden']);assert.match(await text('kids'),/^2 seeds, each one of these/);await go(27);assert.deepEqual(await kids(),[]);await go(2);assert.deepEqual(await kids(),[]);await go(25);
+  assert.match(await text('kids'),/The birth costs it [0-9.]+ years?, the Aspen [0-9.]+\./);
+  await go(14);assert.deepEqual(await kids(),['Linden × Cypress','Cypress × Linden']);assert.match(await text('kids'),/^2 seeds, each one of theseEach birth costs it 1\.2 years, 2\.4 in all\./);await go(27);assert.deepEqual(await kids(),[]);await go(2);assert.deepEqual(await kids(),[]);await go(25);
   assert.match(await text('when'),/Rich dirt, \+0\.5×\.$/);await go(2);assert.equal(await text('name'),'Dead Linden');assert.match(await text('does'),/^It lived 6 years\./);
   await p.click('#trees button:nth-child(2)');await go(32);assert.match(await text('when'),/^Tap to plant/);await snap('breach-plan');
+  // A card aimed at a cell: which neighbors it could have children with once grown.
+  await p.click('#trees button:nth-child('+(KINDS.findIndex(k=>k.name==='Maple')+1)+')');await go(32);const later=laterMates(Object.assign([...start],{32:{...pure(KINDS.findIndex(k=>k.name==='Maple')),age:0,worn:0}}),32);assert.equal(await text('later')!=='',later.length>0);if(later.length)assert.match(await text('later'),/^Later children with .+, first in [0-9]+ years?\. Each birth costs it 1 year\.$/);await p.click('#trees button:nth-child(2)');await go(32);
   await p.mouse.click(...await at(32));await settle();
   assert.equal(await text('say'),'Birch planted. Aspen woke 18 trees: +2,341.');
   assert.deepEqual(await list(),TOLD);assert.equal(await text('total'),'2,341');
-  await p.click('#undo');await p.mouse.move(3,400);await settle();assert.equal(await picture(),first,'undo brings the first board back');assert.equal(await text('total'),'0');assert.deepEqual(await list(),[]);
+  // Who lost years, in words.
+  const news=()=>p.$$eval('#news li',l=>l.map(e=>e.textContent));
+  assert.ok((await news()).includes('Strangler Fig strangled Cypress and Maple: −2 years each.')||(await news()).includes('Fig strangled Cypress and Maple: −2 years each.'),(await news()).join('|'));await snap('breach-told');
+  await p.click('#undo');await p.mouse.move(3,400);await settle();assert.equal(await picture(),first,'undo brings the first board back');assert.equal(await text('total'),'0');assert.deepEqual(await list(),[]);assert.deepEqual(await news(),[]);
   await p.click('#year');await settle();
   assert.equal(await text('say'),'One year later. +586. No tree died.');await snap('breach-year');
   // Twelve years more, each as the simulator plays it: points, deaths, one line for each strangled or woken-to-death tree, one for all that died of age.
@@ -46,7 +52,7 @@ const mouse=async()=>{
   for(let n=2;n<14;n++){
     const r=year(board,ground,n),points=r.steps.reduce((a,s)=>a+Math.round(s.gained),0),lost=r.steps.flatMap(s=>s.deaths),last=r.steps.at(-1),gone=alive(board)-alive(last.board),many=k=>k+(k===1?' tree':' trees');await p.click('#year');
     assert.equal(await text('say'),'One year later. '+(points?'+'+points.toLocaleString('en-US')+'. ':'No points. ')+(gone?many(gone)+' died.':'No tree died.'),'year '+n);
-    const named=lost.filter(d=>d.how!=='age').length;killed+=named;assert.equal((await list()).filter(l=>/ to death|last year|old age/.test(l)).length,named+r.steps.filter(s=>s.deaths.some(d=>d.how==='age')).length);({board,soil:ground}=last);
+    const named=lost.filter(d=>d.how!=='age').length;killed+=named;assert.equal((await list()).filter(l=>/ to death|last year|old age|lost years/.test(l)).length,named+r.steps.filter(s=>s.deaths.some(d=>d.how==='age')).length);({board,soil:ground}=last);
   }
   assert.ok(killed>1);for(let n=0;n<13;n++)await p.click('#undo');
   await p.mouse.move(3,400);await settle();assert.equal(await picture(),first,'13 years and back');
@@ -67,7 +73,10 @@ const moving=async()=>{
   assert.deepEqual(sums,[...new Set(told)],'the sum grows tree by tree');assert.deepEqual(told.slice(-3),['881','916','936']);
   assert.ok(seen.some(l=>l.includes('2 Maples +233|3 Yews +202|Together 435|0')),'kind by kind');assert.ok(!seen.join().includes('2,341'),'the result is not told early');
   await p.mouse.click(...await at(2));await settle();assert.deepEqual(await list(),TOLD);assert.equal(await text('total'),'2,341');
-  await p.click('#undo');await settle();assert.equal(await p.$eval('#undo',b=>b.disabled),true,'the tap planted nothing');assert.deepEqual(errors,[]);
+  await p.click('#undo');await settle();assert.equal(await p.$eval('#undo',b=>b.disabled),true,'the tap planted nothing');
+  // An animated telling in a look without words, to its end: then the words about lost years stand there.
+  await p.select('#look','0');await p.waitForFunction(()=>document.querySelector('#say').textContent.startsWith('Birch planted'),{timeout:25000,polling:500});
+  assert.ok((await p.$$('#news li')).length>=2,'the words come after an animated telling');assert.equal(await text('best'),'2,341');assert.deepEqual(errors,[]);
 };
 const phone=async()=>{
   const {p,errors,text,settle,at,snap}=await open({width:390,height:844,deviceScaleFactor:3,isMobile:true,hasTouch:true});

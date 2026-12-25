@@ -1,6 +1,7 @@
 // Forest_Bloom as an isometric pixel board in the spirit of Into the Breach. All sprites are drawn here, none are copied.
 // Trees are in pixel-trees.js. Rules come from the simulator.
-import {START,pure,reachOf,childrenOf,pairs,lifeLeft,plant,year} from './forest.js';
+import {START,pure,reachOf,childrenOf,pairs,lifeLeft,plant,year,birthPrice,laterMates} from './forest.js';
+import {news,causes,lostTo} from './news.js';
 import {ruleOf,doesOf,sentence} from './words.js';
 import {story,flow,birthClock} from './tally.js';
 import {kinds,canvas,mix,stageOf,stageNames,clusterOf,tinted,hybrid,hybridLooks,setHybrid} from './pixel-trees.js';
@@ -20,11 +21,14 @@ const TALL=34; // room for trees above the back corner
 const $=id=>document.getElementById(id);
 
 // ---------- board ----------
-// n = how many cells carry the sign, size = the number of the ability.
+// n = how many cells carry the sign, size = the number of the ability, names = the trees in those cells.
+// cost = what a birth takes from this tree and from the first of those, and whether that one is dead. null = said elsewhere.
 const meaning={points:n=>n+(n>1?' cells count':' cell counts')+' for points',boost:n=>many(n,'tree')+(n>1?' get':' gets')+' a boost',wake:n=>many(n,'tree')+(n>1?' wake':' wakes')+' up',
-  hurry:(n,size)=>many(n,'tree')+(n>1?' wake, each pays ':' wakes, it pays ')+(size==='1'?'a year':size+' years'),child:()=>'Breeds with this one',clear:n=>many(n,'dead tree')+(n>1?' are':' is')+' cleared',
-  strangle:(n,size)=>(n>1?'Each of these '+n+' loses ':'This one loses ')+many(+size,'year'),feed:n=>'Soil gets richer under '+many(n,'tree')};
+  hurry:(n,size)=>many(n,'tree')+(n>1?' wake, each pays ':' wakes, it pays ')+(size==='1'?'a year':size+' years'),
+  child:(n,size,[name],cost)=>!cost?'Breeds with the '+name:cost.dead?'Brings back the dead '+name+'. Costs it '+many(cost.mine,'year'):'Breeds with the '+name+': it pays '+many(cost.mine,'year')+', the '+name+' '+short(cost.theirs),clear:n=>many(n,'dead tree')+(n>1?' are':' is')+' cleared',
+  strangle:(n,size,names)=>'Takes '+many(+size,'year')+' from '+(n>1?'each of '+n+' trees':'the '+names[0]),feed:n=>'Soil gets richer under '+many(n,'tree')};
 let {board,soil}=START;
+let kept=new Map(); // after a move: the years its trees lost, shown until the next move
 let game=0; // every step has its own luck: the number of the game plus the number of the step. 0 = the first page, always the same.
 // The page's own time, so everything can play slower or faster.
 let rate=1,base=0,since0=0,tick=0;const clock=()=>base+(performance.now()-since0)*rate;
@@ -120,7 +124,7 @@ function plan(){ // which cells the pointed tree, or the tree about to be plante
   const i=pointed>=0?pointed:locked;if(i<0)return null;
   if(board[i]&&!board[i].dead)return {i,c:board[i],mates:matesOf(i),...reachOf(board,i)};
   const card=current();if(board[i]?.dead||!card)return {i,hit:[],covered:[],edges:[]};
-  const next=[...board],c=next[i]={...tree(card),age:0,worn:0};return {i,c,ghost:c,...reachOf(next,i)};
+  const next=[...board],c=next[i]={...tree(card),age:0,worn:0};return {i,c,ghost:c,later:laterMates(next,i),...reachOf(next,i)};
 }
 function paint(){
   const now=tick=clock();queued=false;if(busy)play(now); // first: it may change the board and the land
@@ -204,10 +208,13 @@ function paint(){
   }
   // On each cell the signs of what happens there.
   if(see?.c)for(const [j,names] of see.acts){const list=doesOf(see.c.genome).filter(x=>names.includes(x.name));list.forEach((x,k)=>icon(g,x.sign,ox+left(j)+W/2+k*12-(list.length-1)*6,oy+top(j)+H/2+5))}
-  for(const [a,b] of see?.mates??[]){const [p,q]=[a,b].map(middle),x=Math.round((p[0]+q[0])/2),y=Math.round((p[1]+q[1])/2);icon(g,'child',x,y)}
+  const heart=(a,b)=>{const [p,q]=[a,b].map(middle);icon(g,'child',Math.round((p[0]+q[0])/2),Math.round((p[1]+q[1])/2))};
+  for(const [a,b] of see?.mates??[])heart(a,b);
+  if(see?.later){g.globalAlpha=.5;for(const {j} of see.later)heart(see.i,j);g.globalAlpha=1} // faint: not this year, once grown
   // Years of life: of the pointed tree and those its rule changes. In a turn: of every tree that is losing some.
-  const years=(i,c,losses)=>strip(g,c,ox+left(i)+W/2,oy+top(i)+H-5+shift(i,now),losses);
-  if(see?.c)for(const i of new Set([see.i,...see.hit])){const c=board[i]??see.ghost;if(!c.dead)years(i,c)}
+  const years=(i,c,losses,taken)=>strip(g,c,ox+left(i)+W/2,oy+top(i)+H-5+shift(i,now),losses,taken);
+  const shown=new Set(see?.c?[see.i,...see.hit]:[]);if(!busy)for(const i of kept.keys())shown.add(i);
+  for(const i of shown){const c=board[i]??see?.ghost;if(c&&!c.dead)years(i,c,undefined,busy?undefined:kept.get(i))}
   for(const [i,list] of losing.entries())if(list&&board[i]&&!board[i].dead&&now>=list[0].at&&now<list.at(-1).at+LOSE+260)years(i,board[i],list.map(l=>({...l,u:(now-l.at)/LOSE})));
   for(let k=fx.length-1;k>=0;k--)if(now-fx[k].at>=fx[k].len)fx.splice(k,1);
   const pictures=under=>{for(const f of fx)if(f.under===under&&now>=f.at)f.draw(g,(now-f.at)/f.len)};
@@ -228,14 +235,18 @@ function card(){
   box.hidden=!t&&!see;box.classList.toggle('cell',!!see);box.classList.remove('tight');const put=(id,t)=>{$(id).textContent=t;$(id).hidden=!t};
   // The rule of a card stands right above it. Once picked it moves to the side, to make room for the plan.
   box.classList.toggle('tip',!!over);if(over){const r=slot(over.id).querySelector('.face').getBoundingClientRect();box.style.setProperty('--x',Math.max(162,Math.min(innerWidth-162,r.left+r.width/2))+'px');box.style.setProperty('--y',innerHeight-r.top+22+'px')}
-  showDemo(t);showKids(!over&&see?.mates||[]);showParts(t);if(!t&&!see)return;
+  showDemo(t);showKids(!over&&see?.mates||[],see?.i);showParts(t);put('later','');put('lost','');if(!t&&!see)return;
   if(!t&&!c){put('name','Free cell');put('does',cards?'Pick a card, then plant it here.':'');put('sign','');put('when',dirt(see.i)+'.');return}
-  if(c?.dead){put('name','Dead '+title(c));put('does','It lived '+many(c.lived,'year')+'. It blocks this cell '+(c.stood?'until next year':'for two more years')+', if nothing clears it.');put('when','');put('sign','');return}
+  if(c?.dead){put('name','Dead '+title(c));put('does','It lived '+many(c.lived,'year')+'. It blocks this cell '+(c.stood?'until next year':'for two more years')+', if nothing clears it.'+(c.lost?' Of its '+c.genome.lifespan+' years, '+causes(c.lost)+'.':''));put('when','');put('sign','');return}
   const w=waits(t);put('name',title(t));put('does',upper(sentence(t))+'.');
   if(!see){put('sign',idle(t)?'This mix can do nothing to any of the 14 kinds':'');$('mark').hidden=true;return put('when','Lives '+many(t.genome.lifespan,'year')+'. '+(hand.sleeps(deck,t.id)?'Born this year. It can be planted next year.':over?'':'Point at a free cell to see what it changes.'))}
   const years=c&&Math.ceil(lifeLeft(c)-1e-9);
   put('when',(c?upper(stageNames[stageOf(c)])+', '+many(years,'more year')+' to live':'Tap to plant')+'. '+(c&&w?(w<2?'Acts next year. ':'Acts in '+w+' years. '):'')+dirt(see.i)+'.');
-  const told=doesOf(t.genome).map(x=>[x,[...see.acts.values()].filter(l=>l.includes(x.name)).length]).filter(([,n])=>n);put('sign',told.map(([x,n])=>meaning[x.sign](n,x.size)).join('. ')||'Changes nothing yet');
+  const told=doesOf(t.genome).map(x=>[x,[...see.acts].filter(([,l])=>l.includes(x.name)).map(([j])=>j)]).filter(([,cells])=>cells.length),there=j=>j===see.i?see.c:board[j];
+  const named=cells=>cells.map(j=>there(j)?title(there(j)):''),cost=j=>see.mates?.length?null:{mine:birthPrice(t),theirs:birthPrice(there(j)),dead:there(j).dead};
+  put('sign',told.map(([x,cells])=>meaning[x.sign](cells.length,x.size,named(cells),x.sign==='child'?cost(cells[0]):null)).join('. ')||'Changes nothing yet');
+  if(c?.lost)put('lost','Lost so far: '+lostTo(c.lost)+'.');
+  const later=see.later??[];if(later.length){const names=later.map(l=>'the '+title(board[l.j]));put('later','Later children with '+(names.length>3?names.length+' neighbors':names.join(', '))+', first in '+many(Math.min(...later.map(l=>l.years)),'year')+'. Each birth costs it '+many(birthPrice(t),'year')+'.')}
   $('mark').hidden=!told.length;if(told.length)$('mark').src=marks[told[0][0].sign];
   box.classList.toggle('tight',box.scrollHeight>box.clientHeight);
 }
@@ -252,12 +263,15 @@ function showParts(t){
   const key=t?JSON.stringify([t.s,t.gift,t.genome]):'';$('parts').hidden=!t;if(key===partsOf)return;partsOf=key;
   $('parts').innerHTML=!t?'':parts(t).map(p=>'<span title="'+p.part+'"><img alt="'+p.part+'" src="'+p.img.toDataURL()+'">'+(p.size?'<b>'+p.size+'</b>':'')+(p.luck?'<img class="drift" alt="'+(p.luck>0?'more':'less')+'" src="'+arrows[p.luck].toDataURL()+'">':'')+(p.kind!=null?'<img class="who" alt="'+kinds[p.kind].name+'" src="'+mini(p.kind).toDataURL()+'">':'')+'</span>').join('');
 }
+// What this year's births take from the pointed tree and its partner.
+const price=([first,...more],i)=>{if(i===undefined||!first)return '';const mine=birthPrice(board[i]),other=board[first[0]===i?first[1]:first[0]];
+  return '<small>'+(more.length?'Each birth costs it '+many(mine,'year')+', '+short(mine*(more.length+1))+' in all.':'The birth costs it '+many(mine,'year')+', the '+title(other)+' '+short(birthPrice(other))+'.')+'</small>'};
 // The children two trees can have at the end of this year. They stand in the place of the small board.
 let kidsOf='';
-function showKids(mates){
-  const key=mates.join('/')+hybrid+past.length;$('kids').hidden=!mates.length;if(mates.length)$('demo').hidden=true;if(key===kidsOf)return;kidsOf=key;
+function showKids(mates,i){
+  const key=mates.join('/')+':'+i+hybrid+past.length;$('kids').hidden=!mates.length;if(mates.length)$('demo').hidden=true;if(key===kidsOf)return;kidsOf=key;
   const all=new Map(mates.flatMap(([a,b])=>childrenOf(board[a],board[b])).map(c=>[title(c),c]));
-  $('kids').innerHTML='<b>'+(mates.length>1?mates.length+' seeds, each one of these':'One of these')+'</b>'+[...all.values()].slice(0,4).map(c=>'<span class="kid" title="'+title(c)+'"><img alt="" src="'+portrait(c).toDataURL()+'"><i>'+doesOf(c.genome).map(x=>'<img alt="'+x.sign+'" src="'+marks[x.sign]+'">').join('')+'</i></span>').join('');
+  $('kids').innerHTML='<b>'+(mates.length>1?mates.length+' seeds, each one of these':'One of these')+'</b>'+price(mates,i)+[...all.values()].slice(0,4).map(c=>'<span class="kid" title="'+title(c)+'"><img alt="" src="'+portrait(c).toDataURL()+'"><i>'+doesOf(c.genome).map(x=>'<img alt="'+x.sign+'" src="'+marks[x.sign]+'">').join('')+'</i></span>').join('');
 }
 const demoPen=$('demo').getContext('2d');let demoOf='',demoCell=null,demoFrom=0,playing=false;
 function showDemo(t){
@@ -371,7 +385,8 @@ function cuesOf(steps,first,start){
         add(t,'payout',{n:b.add});add(t+PAY*.2,'boom',{n:b.add});add(t+PAY*.82,'cash',{n:b.add});t+=PAY+60;id++;
       }else{
         take();if(!fell){fell=true;breed(own,prices)}
-        add(t,'fall',{b});add(t+DIE[b.how]*STUMP[b.how],'thud',{b});t+={age:560,kill:600,toll:380}[b.how];
+        const early=b.how==='age'?b.cells.filter(i=>step.board[i]?.dead&&step.board[i].lived<step.board[i].genome.lifespan).length:0;
+        add(t,'fall',{b,early});add(t+DIE[b.how]*STUMP[b.how],'thud',{b});t+={age:560,kill:600,toll:380}[b.how];
       }
     }
     sweep();take();if(fell)t+=260;else breed(own,prices);breed(side,prices);
@@ -441,7 +456,7 @@ function begin(c,now,quiet){
     if(!quiet)$('total').animate([{transform:'scale(1)'},{transform:'scale(1.6)',offset:.3},{transform:'scale(1)'}],{duration:320,easing:'ease-out'});
   }else if(c.type==='fall'){
     const who=b.cells.length===1?nameAt(b.cells[0]):many(b.cells.length,'tree'),by=b.how==='age'?'':nameAt(b.by[0]),one=(by===who?'another ':'')+who;
-    const text=b.how==='kill'?by+' strangled '+one+' to death':b.how==='toll'?by+' woke '+one+' for its last year':who+' died of old age';
+    const text=b.how==='kill'?by+' strangled '+one+' to death':b.how==='toll'?by+' woke '+one+' for its last year':who+(!c.early?' died of old age':c.early===b.cells.length?' died early of lost years':' died, '+c.early+' early of lost years');
     line('',{kill:'strangle',toll:'hurry',age:'death'}[b.how],text,b.add?'+'+big(b.add):'','death');for(const k of b.by)knock(k,now,b.how==='kill'?1.2:.7,CREEP[b.how]);
     const was=board;board=[...board];
     for(const [k,i] of b.cells.entries()){
@@ -617,9 +632,17 @@ function play(now){
   while(busy.list.length&&now>=busy.list[0].at){const c=busy.list.shift();begin(c,now,now-c.at>400)}
   if(!busy.list.length)settle();
 }
+// The words and marks of a move's losses. They stay until the next move.
+function showNews(lines){$('news').innerHTML=lines.map(n=>'<li class="'+n.why+'">'+n.text+'</li>').join('')}
+const forget=()=>{kept=new Map();showNews([])};
+function keep({result,before}){
+  kept=new Map();for(const s of result.steps)for(const p of s.paid)(kept.get(p.i)??kept.set(p.i,[]).get(p.i)).push({why:p.why,years:p.years});
+  for(const i of [...kept.keys()])if(!board[i]||board[i].dead)kept.delete(i);
+  showNews(news(result,before,title));
+}
 function settle(){
   if(busy.list.length){fx.length=0;quake=null;calmDown();audio.quiet();for(const c of busy.list.splice(0))begin(c,clock(),true)}
-  const {text,gained,deal}=busy;names=busy.names;busy=null;coming.clear();setScore(score);best=Math.max(best,Math.round(gained));say(text(gained));update();
+  const {text,gained,deal,move}=busy;names=busy.names;busy=null;coming.clear();setScore(score);best=Math.max(best,Math.round(gained));say(text(gained));keep(move);update();
   if(deal&&!calm.matches)[...$('hand').children].forEach((e,k)=>{const from=$('pile').offsetWidth?'translate('+($('pile').offsetLeft-e.offsetLeft)+'px,-8px) rotate(-6deg)':'translateY(150%) rotate(9deg)';e.animate([{transform:from,opacity:0},{transform:from,opacity:1,offset:.08},{transform:'none',opacity:1}],{duration:320/rate,delay:k*90/rate,easing:'cubic-bezier(.2,1.3,.4,1)',fill:'backwards'})});
 }
 const skip=()=>{if(busy)settle()};
@@ -627,8 +650,8 @@ const skip=()=>{if(busy)settle()};
 // deal = a new hand comes when all is told.
 function run(result,text,{planted,wait=0,deal=false}={}){
   const now=clock(),drop=planted!==undefined;last={board,soil,score,names,result,text,planted};coming=new Set(kids.values());
-  $('story').replaceChildren();
-  busy={list:[...(drop?[{at:now+DROP+wait,type:'plant',i:planted}]:[]),...cuesOf(result.steps,board,now+(drop?330+wait:60))],text,deal,gained:0,names:namesOf(board)};
+  $('story').replaceChildren();forget();
+  busy={list:[...(drop?[{at:now+DROP+wait,type:'plant',i:planted}]:[]),...cuesOf(result.steps,board,now+(drop?330+wait:60))],text,deal,gained:0,names:namesOf(board),move:{result,before:board}};
   if(calm.matches)settle();else{say('Tap the board to skip.');update()}
 }
 // The same move again, to compare looks. Before the first move: the example, a Birch in front of Aspen.
@@ -670,11 +693,11 @@ function later(){
   deck=hand.turn(deck,bear(result,deck.next),game+past.length+deck.year*31);
   run(result,n=>'One year later. '+(n?'+'+big(n)+'. ':'No points. ')+(gone?many(gone,'tree')+' died.':'No tree died.'),{deal:true});
 }
-function back(){skip();const p=past.pop();if(!p)return;board=p.board;soil=p.soil;names=p.names;deck=p.deck;best=p.best;picked=p.picked;kids=new Map();setScore(score=p.score);last=null;$('story').replaceChildren();land=null;fx.length=0;struck.fill(null);calmDown();locked=-1;say('Went back one step.');update()}
+function back(){skip();const p=past.pop();if(!p)return;board=p.board;soil=p.soil;names=p.names;deck=p.deck;best=p.best;picked=p.picked;kids=new Map();setScore(score=p.score);last=null;$('story').replaceChildren();forget();land=null;fx.length=0;struck.fill(null);calmDown();locked=-1;say('Went back one step.');update()}
 // An empty board, dry ground, three cards and no seeds.
 function newGame(seed){
   skip();game=seed;past.length=0;last=null;board=none();soil=Array(36).fill(0);names=namesOf(board);deck=hand.open(seed,{bare:true});picked=null;kids=new Map();best=0;setScore(score=0);
-  $('story').replaceChildren();land=null;fx.length=0;struck.fill(null);calmDown();locked=pointed=-1;say('A new game. The first card is free.');update();
+  $('story').replaceChildren();forget();land=null;fx.length=0;struck.fill(null);calmDown();locked=pointed=-1;say('A new game. The first card is free.');update();
 }
 function choose(i){if(i!==chosen)thock(i);chosen=i;[...$('trees').children].forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));update()}
 

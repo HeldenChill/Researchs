@@ -49,11 +49,18 @@ function open(board,soil,seed){
   return {state,who,told:0};
 }
 const cardIn=({s,gift,genome})=>({s,gift,genome});
-const close=({state,who})=>{
-  const cells=[...state.cells.values()];
-  return {soil:cells.map(c=>c.soil),board:cells.map(({tree:t,snag})=>{
-    if(t){const c=who.get(t.id);return {...cardIn(c),age:t.age,worn:t.worn??0,wait:t.countdown[0],rest:t.cooldown,order:c.order}}
-    return snag?{dead:true,...cardIn(who.get(snag.fromId)),lived:snag.lived,stood:snag.age??0}:null;
+// Years a tree has lost so far, by cause: {birth, kids, strangle, toll}. kids = births it paid for.
+export function addLost(lost,paid){
+  if(!paid.length)return lost;const to={...lost};
+  for(const p of paid){to[p.why]=Math.round(10*((to[p.why]??0)+p.years))/10;if(p.why==='birth')to.kids=(to.kids??0)+1}
+  return to;
+}
+// paid = what this step took. It is written onto the tree, so it is still there on its stump.
+const close=({state,who},paid=[])=>{
+  const cells=[...state.cells.values()],kept=(c,i)=>{const mine=paid.filter(p=>p.i===i);if(mine.length)c.lost=addLost(c.lost,mine);return c.lost&&{lost:c.lost}};
+  return {soil:cells.map(c=>c.soil),board:cells.map(({tree:t,snag},i)=>{
+    if(t){const c=who.get(t.id);return {...cardIn(c),age:t.age,worn:t.worn??0,wait:t.countdown[0],rest:t.cooldown,order:c.order,...kept(c,i)}}
+    if(!snag)return null;const c=who.get(snag.fromId);return {dead:true,...cardIn(c),lived:snag.lived,stood:snag.age??0,...kept(c,i)};
   })};
 };
 // Does an always-rule reach a tree there? Roots reach one cell around in this case, as in the simulator.
@@ -112,7 +119,7 @@ const result=steps=>({steps,gained:steps.reduce((n,s)=>n+s.gained,0)});
 export function plant(board,soil,i,card,seed){
   const game=open(board,soil,seed),{state,who}=game,tree=placeTree(state,card.genome,i%N,Math.floor(i/N));
   who.set(tree.id,{...cardIn(card),i,order:nextOrder(board)});state.answered=new Set();emit(state,'neighbor planted',tree,tree,tree,'player');
-  return result([{...run(game),...close(game)}]);
+  const told=run(game);return result([{...told,...close(game,told.paid)}]);
 }
 // Same order as endSeason in the simulator: timers, age, breeding side by side, then what births and deaths wake.
 export function year(board,soil,seed){
@@ -121,9 +128,9 @@ export function year(board,soil,seed){
   first.deaths.push(...dead.map(t=>({i:place(t),how:'age',by:[],add:0})));
   boardBreed(state);const side=births(game,[],null,null,false);
   for(const {price,...b} of side){first.births.push(b);for(const i of b.by)first.paid.push({i,by:i,years:price(i),why:'birth'})}
-  const steps=[{...first,...close(game)}];
+  const steps=[{...first,...close(game,first.paid)}];
   for(const t of dead)emit(state,'death',t,null,t);
-  const second=run(game);if(second.fires.length)steps.push({...second,...close(game)});
+  const second=run(game);if(second.fires.length)steps.push({...second,...close(game,second.paid)});
   return result(steps);
 }
 // Who breeds at the next year's end if nothing is planted before.
@@ -146,6 +153,16 @@ export function reachOf(board,i){
   const years=c=>c.tree?.age??c.snag?.lived??0,mate=found.filter(c=>works.birth(c.tree)).sort((a,b)=>years(b)-years(a)||(a.tree?.order??0)-(b.tree?.order??0))[0];
   const acts=new Map(found.map(c=>[place(c),names.filter(n=>n==='birth'?c===mate:(works[n]??(()=>true))(c.tree))]).filter(([,l])=>l.length));
   return {covered:[...depth.keys()],hit:[...acts.keys()],acts,edges,depth};
+}
+
+// What one birth takes from each parent, in years.
+export const birthPrice=c=>Math.round(c.genome.lifespan*breedCostOf(CFG)*10)/10;
+// Neighbors a new tree could have children with once both are grown, if nothing else takes years from them.
+// board already holds the new tree at i. years = year's ends until the first child.
+export function laterMates(board,i){
+  const {state}=open(board,Array(N*N).fill(0),1),me=cellOf(state,i).tree,ready=t=>Math.max(t.genome.breedAge+1-t.age,t.cooldown??0,1);
+  const can=(t,years)=>mayBreed(state,{...t,age:t.age+years});
+  return near(i).flatMap(j=>{const t=cellOf(state,j).tree;if(!t)return [];const years=Math.max(ready(me),ready(t));return can(me,years)&&can(t,years)?[{j,years}]:[]});
 }
 
 // ---------- the first board ----------
