@@ -4,9 +4,18 @@
 
 ## Resume here
 
-- **The five fixes are built, were seen working in the owner's Chrome and are committed** (owner: "yes"). Push was not asked. What went in is under [Files](#files).
-- The owner has said nothing about the fixed page yet. The [four questions](2026-12-25-forest-bloom-tree-groups-session.md#pixel-page-plays-the-group-set) are still theirs to answer.
-- To play: open [breach-trees.html](../docs/explorations/forest-bloom-word-game/breach-trees.html).
+**New session: start here.** Re-read the [playbook](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md) before doing anything (owner's rule). Lessons of this session are its v3.62 and v3.63.
+
+**State on 2026-12-25**
+- The five fixes are built, were seen working in the owner's Chrome and are committed (owner: "yes"). `research/game-product` is 2 commits ahead of origin, **not pushed**. `main` is at `c2cb149` and has none of this.
+- **Not committed:** what was added after those commits, in this note, the playbook (v3.63), `CLAUDE.md` and `AGENTS.md`. Committing it was asked. Check `git status` first.
+- The owner has said nothing about the fixed page. The [four questions](2026-12-25-forest-bloom-tree-groups-session.md#pixel-page-plays-the-group-set) are still theirs: a "yes" or "ok" for a piece of work does not answer them.
+
+**Then ask the owner what comes next.** Choices, in the order I would take them:
+1. The owner plays [breach-trees.html](../docs/explorations/forest-bloom-word-game/breach-trees.html) and answers the four questions.
+2. Measure how often the "Later children" words are wrong, or say their condition in the words ([known limit](#known-limit-and-flaw)).
+3. The strip blink, the card with the new lines in a low window, the 3D views.
+4. Carried over: see [Open](#open).
 
 ## What was asked
 
@@ -17,6 +26,8 @@
 | "yes, make those five pixel page fixes, keep the rules. Check Chrome now" | The five fixes below |
 | "update memory with this all session's content. Update playbook to absord all experience we gain in this session too" | This note, [playbook v3.62](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#page-says-why-2026-12-25) |
 | "yes", to committing all of it without pushing | Two commits on `research/game-product` |
+| "ok, all the report is be save right?" | Checked against the files. Some findings were only in chat, added |
+| "update memory with this all session's content. Update playbook to absord all experience we gain in this session too. We will continue in other new session" | This handoff, [playbook v3.63](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#said-is-not-saved-2026-12-25) |
 
 About the branch: the note said `feat/forestbloom-tree-groups` was not merged. `main` was already at `c2cb149`. I first called that local branch "gone"; the reflog showed this clone never had it.
 
@@ -34,6 +45,10 @@ Before the fixes. **This was Claude's look, not a player's, so it is not P7 evid
 **Worst case:** a Cypress showed 7 more years to live. One move and one year later it was dead, at 6 of 12. It lost 4.8 years to four births and 2 to the Fig. The engine records this as old age, and the screen said only "1 tree died".
 
 Also seen: the Fig's "This one loses 2 years" read as the Fig losing them, and the host's life strip is drawn across the Fig's crown. Load was 8% of one logical processor at rest and 27 to 46% during a replay.
+
+On the first look, before any click, the card symbols and "Next is Free" meant nothing. The aim preview showed no total.
+
+Choices offered to the owner: **A**, fix the page and keep the rules; B, change the price rule; C, leave it and go to the older tree ideas. The owner took A.
 
 ## The five fixes
 
@@ -82,7 +97,12 @@ Expected values changed on purpose: the Fig sentence; death lines may also say "
 - `words-check`, `hand-check` and the grove check were not run. Their code did not change.
 - The card in a low window with the new "Lost so far" and "Later children" lines was not checked.
 - The "2 Lindens" wording came after the browser checks. The rules check covers it and it was seen in Chrome.
+- Phone size and the score list look were not looked at by eye. Sound was not tried.
 - No player.
+
+## Known limit and flaw
+
+**The "Later children" words are a forecast, stated as fact.** `laterMates` looks at age, breeding age, cooldown and the price of one birth, as if nothing else happens until then. Births, strangling or waking that take years from either tree meanwhile can make it wrong, and only one partner is taken per birth. `forest-check.mjs` compares it with real years only for Oak, Birch, Yew, Alder, Maple and Sequoia, which take no years. **How often it is wrong on a real board is not measured.** Found while writing this handoff.
 
 **Known flaw, not fixed:** the life strip blinks off for about half a second between the end of the losses and the kept strip (probe frames 573 to 603, 16 ms each). When more is told after the losses it may be longer.
 
@@ -93,6 +113,8 @@ Expected values changed on purpose: the Fig sentence; death lines may also say "
 - To see the page in the owner's Chrome: `python -I -m http.server 8790 --bind 127.0.0.1 --directory docs/explorations/forest-bloom-word-game`, open it in the extension, then close the tab and stop the server by its task id.
 - Build, from `prototypes/keycap-flat`: `node build.mjs src/breach.js src/breach-page.html ../../docs/explorations/forest-bloom-word-game/breach-trees.html`.
 - The source files have CRLF line ends. Scripted edits must keep them.
+- Before committing the built page, compare it with a fresh build, ignoring line ends: `capped.ps1 -script "build.mjs src/breach.js src/breach-page.html <tmp>/fresh.html" -log <file>`. It was equal at `02235a8`.
+- The throwaway scripts (move-by-move driver, debug copy) stayed in the session's temporary folder and are not kept. The method is in the playbook.
 
 **The CPU rule was broken once.** The first browser check and a short debug run had no cap: median 61% of one logical processor, 43 of 114 samples at 70% or more, one read 258%. That sampler added up processes and reads high (a capped run read 93% on it), but the runs were over the budget. The owner was told.
 
@@ -104,7 +126,9 @@ On `research/game-product`, not pushed:
 
 ## Open
 
-- Push, not asked. `research/game-product` holds these two commits beyond `c2cb149`.
+- Push, not asked. Commit of the later additions, asked.
+- The "Later children" forecast, see [above](#known-limit-and-flaw).
 - The four questions.
+- Card symbols and "Next is Free" were not understood on a first look (Claude's own, not a player's).
 - The host's life strip across the Fig's crown, the strip blink, the card with the new lines in a low window, the 3D views.
 - Carried over: 29 older tree ideas against the 24 words; event-to-event trees for longer chains; the 10% price for players who never plant bred seeds (farmer × 0.55).
