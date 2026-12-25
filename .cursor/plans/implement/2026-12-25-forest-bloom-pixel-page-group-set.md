@@ -222,4 +222,4 @@ After this task the owner could play, with fewer pictures.
 - [x] All checks, one at a time: `forest`, `words`, `hand`, `tally`, `scoring` (rules), then `breach`, `cards`, `life`, `view`, `grove` (browser). Run `breach-check` and `life-check` again with `VIEW=3d` and `VIEW=3d-sprites`. Write down real counts. What was already failing in Task 0 is named as such.
 - [x] Self-review against the design, section 4, line by line, on snapshots. Name what a person must judge.
 - [x] Notes: `memory/2026-12-25-forest-bloom-tree-groups-session.md`, art session note (files, checks), `CLAUDE.md`, playbook lesson, global pointer. Tick this plan. Check links.
-- [ ] Commit. Send the owner the page file and the four questions of design section 1.
+- [x] Commit. Send the owner the page file and the four questions of design section 1.

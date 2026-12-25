@@ -4,15 +4,18 @@
 
 ## Resume here (last session of 2026-12-25)
 
-**The pixel page now plays the group set, and the [plan](../.cursor/plans/implement/2026-12-25-forest-bloom-pixel-page-group-set.md) is finished.** The owner has not played the page yet.
+**The pixel page now plays the group set, and the [plan](../.cursor/plans/implement/2026-12-25-forest-bloom-pixel-page-group-set.md) is finished.** The owner's last word on 2026-12-25, after getting the page: **"ok, it good now"**. That is a yes to the state of the work. The four questions were not answered one by one, so do not read answers into it.
 
-**Do next:** the owner plays [breach-trees.html](../docs/explorations/forest-bloom-word-game/breach-trees.html) and answers [four questions](#pixel-page-plays-the-group-set). No merge, no push (owner).
+**Do next, in a new session:** ask the owner what comes next. Open: the owner plays [breach-trees.html](../docs/explorations/forest-bloom-word-game/breach-trees.html) and answers [four questions](#pixel-page-plays-the-group-set). No merge, no push (owner).
 
-**Fixed last**
+**Choices for the next step,** if the owner asks: the four questions above, the 29 older tree ideas against the 24 words, trees that turn one event into another for longer chains, or the 10% price for players who never plant bred seeds. See [Next](#next).
+
+**Newest session, commit `2248b3b`:** two fixes, notes, nothing else.
 - **All births of a year are told in 2 seconds.** Before, every group of births (forced, side by side, a later step) waited its own landing of 900 ms, up to 3.4 s in all. `birthClock()` in [tally.js](../prototypes/keycap-flat/src/tally.js) now shares the time: births move closer, and with several groups each one is shown faster. A year with one group looks as before. Tests: the part `births` in `breach-check.mjs` (3 + 1 births, 2,529 ms before) and 400 random boards in `tally-check.mjs`.
 - **The words of a Fig fit into the panel.** They hung 17 px out of it at 1280 × 760 and 37 px at 1366 × 650. When words do not fit, the hint above steps aside and the text gets a little smaller. The part `room` of `cards-check.mjs` now points at both Figs.
+- **Owner: "why are you testing too much?"** I had run all page checks once for the birth fix (6 to 7 minutes) and started them again after the panel fix. Stopped. From now on: the failing test, the fix, the same test, then at most the one suite of that area. Offer a full run in one line.
 
-**What this session did, in order**
+**What the session before did, in order**
 
 | Work | Result | Owner |
 |---|---|---|
@@ -239,10 +242,13 @@ Tools and the ledger of this plan are still in `.superpowers/sdd/2026-12-25-fore
 - The review was done by the builder, not by a fresh reviewer.
 - With several groups of births in a year, one birth is shown in less than 0.9 s, so that all fit into 2 s. With three groups, the most seen in 30 random games, that is 0.47 to 0.67 s.
 
-**Known limits.** Nobody has played it yet. The checks see that a thing is drawn, not that it is understood. **A whole year can take 10 seconds to tell:** on the first page with a Linden on cell 20 it is 8.4 s of points, then 2 s of births. A tap skips it, and there is a speed button. `priceOf` is written twice, in `forest.js` and `words.js`.
+**Known limits.** The owner said "ok, it good now" and gave no details about play. The checks see that a thing is drawn, not that it is understood. **A whole year can take 10 seconds to tell:** on the first page with a Linden on cell 20 it is 8.4 s of points, then 2 s of births. A tap skips it, and there is a speed button. `priceOf` is written twice, in `forest.js` and `words.js`.
 
 ## Reusable lessons
 
+- **Run the test that proves the change, once** (owner, 2026-12-25). The rule is in `.claude/rules/test-run-scope.md`.
+- A limit for a part says nothing about the whole: births fit into 2 s, and the year around them takes 10 s. Nobody has said yet whether that is too long.
+- Times of the telling belong into `tally.js`, where 400 boards are checked in a second without a browser.
 - **Test a rule on players who do not use it.** The price was tested on bots that plant bred seeds and looked good. The farmer, who only pays with seeds, lost almost half.
 - **Play a good result again on fresh seeds.** With the price no game ran away on seeds 1 to 20. On 21 to 40 one did, 55 times the middle game.
 - **A cap on one number is not a ceiling.** Life was stopped at 12, and reach and points went on. List everything that grows before choosing what to stop.
@@ -261,7 +267,7 @@ Tools and the ledger of this plan are still in `.superpowers/sdd/2026-12-25-fore
 - **Judge a tree by points, points carried, and what happens to long chains when its rule is off.** Points alone called the best connector a pure harm.
 - Hands, breeding and random picks share one row of random numbers. A small change can alter later hands. Compare seed by seed with geometric means and intervals, not single seeds.
 - Git may check files out with CRLF or LF line ends. Scripted edits must handle both and fail loudly.
-- General lessons are in the playbook: [v3.54](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#connect-not-only-score-2026-12-25) for the first session, [v3.55](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#swap-not-add-2026-12-25) for Fig and Walnut, [v3.56](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#merge-and-grow-2026-12-25) for merged breeding, [v3.57](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#rare-growth-and-price-2026-12-25) for rare growth and the price, [v3.58](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#rule-needs-margin-2026-12-25) for pass rules and the first recipe, [v3.59](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#idle-run-first-2026-12-25) for the second, [v3.60](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#page-on-simulator-2026-12-25) for the page on the simulator.
+- General lessons are in the playbook: [v3.54](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#connect-not-only-score-2026-12-25) for the first session, [v3.55](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#swap-not-add-2026-12-25) for Fig and Walnut, [v3.56](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#merge-and-grow-2026-12-25) for merged breeding, [v3.57](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#rare-growth-and-price-2026-12-25) for rare growth and the price, [v3.58](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#rule-needs-margin-2026-12-25) for pass rules and the first recipe, [v3.59](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#idle-run-first-2026-12-25) for the second, [v3.60](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#page-on-simulator-2026-12-25) for the page on the simulator, [v3.61](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#prove-once-2026-12-25) for proving a small fix once.
 - **One worker means my own scripts too.** I ran a 30-game script beside the browser checks. Waiting time is for reading the diff and writing notes.
 
 Related: [dead paths and the 23-word decision](2026-12-20-forest-bloom-dead-paths-session.md) · [pixel page and art](2026-12-24-forest-bloom-art-concepts-session.md)

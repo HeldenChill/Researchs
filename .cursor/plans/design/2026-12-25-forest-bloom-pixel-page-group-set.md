@@ -1,6 +1,6 @@
 # Forest_Bloom: the pixel page plays the group set
 
-**Status:** 2026-12-25. Asked for by the owner ("A, then write a plan to upgrade the pixel html demo"). **Approved by the owner and built the same day** ("approve, inline"). All births of a year fit into 2 seconds. Not yet judged by the owner in play.
+**Status:** 2026-12-25. Asked for by the owner ("A, then write a plan to upgrade the pixel html demo"). **Approved by the owner and built the same day** ("approve, inline"). All births of a year fit into 2 seconds. Owner on 2026-12-25: "ok, it good now". The four questions of section 1 are still open.
 **Plan:** [implementation plan](../implement/2026-12-25-forest-bloom-pixel-page-group-set.md)
 **Page:** [breach-trees.html](../../../docs/explorations/forest-bloom-word-game/breach-trees.html), source in `prototypes/keycap-flat`.
 
