@@ -7,6 +7,9 @@ export const grouped = (cfg) => cfg?.presetSet === 'groups';
 // Breeding by set (owner, 2026-12-25): the group set merges and both parents pay a tenth of their life. Other sets, and the rules 'coins' and 'age', do neither.
 export const breedRuleOf = (cfg) => cfg.breedRule ?? (grouped(cfg) ? 'merge' : 'coins');
 export const breedCostOf = (cfg) => cfg.breedCost ?? (breedRuleOf(cfg) === 'merge' ? 0.1 : 0);
+// Owner, 2026-12-26: in the group set trees breed in a plus and rest 2 years. cfg.breedShape 'square' gives all 8 cells back.
+export const BREED_REST = 2;
+export const breedShapeOf = (cfg) => cfg.breedShape ?? (grouped(cfg) ? 'plus' : 'square');
 
 export function groupOf(rule) {
   const d = rule.do[0];

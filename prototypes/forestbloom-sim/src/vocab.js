@@ -316,4 +316,6 @@ export const LAWS = [
   ['L19', 'A birth costs both parents a tenth of their whole life, a forced birth too. A tree that would die of it cannot breed. In place of the cost in W7.'],
   ['L20', 'A tree that clears and wakes: the waking takes the living trees in its reach, after it cleared a dead one. Nothing cleared, nobody woken.'],
   ['L21', 'A tree that clears and gives birth takes no partner: of the dead trees it cleared, the one that lived longest goes to the store as an exact copy. It pays for this as for a birth. Too old to pay, it only clears.'],
+  ['L22', "Birth that holds all the time makes no child itself: it lets the living trees in its reach, itself too, breed with each other at the year's end. Both stand in the reach of the same tree. Birth and boost join only a tree whose sentence holds all the time."],
+  ['L23', 'Two trees breed when they touch in a plus, one step up, down, left or right, or by L22. After a child both rest 2 years, whatever their kind.'],
 ].map(([id, text]) => ({ id, text }));

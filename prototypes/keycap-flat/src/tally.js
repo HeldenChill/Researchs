@@ -38,7 +38,7 @@ export function story({fires,gained,deaths},board){
 // The births of a year on a clock. A group is told together: births that trees force, then trees side by side, step by step.
 // land = how long one birth is shown, gap = the time between two births of a group. Two seconds at most for all: births move closer, and with several groups each is shown faster.
 export function birthClock(steps){
-  const groups=steps.flatMap(s=>[true,false].map(f=>s.births.filter(b=>b.forced===f).length)).filter(Boolean),n=groups.reduce((a,b)=>a+b,0);
+  const groups=steps.flatMap(s=>[b=>b.forced&&!b.free,b=>b.free,b=>!b.forced].map(f=>s.births.filter(f).length)).filter(Boolean),n=groups.reduce((a,b)=>a+b,0);
   const m=groups.length,land=Math.min(900,(2000-Math.min(600,(n-m)*360))/m),gap=Math.min(360,(2000-m*land)/Math.max(1,n-m));
   return {groups,land,gap};
 }

@@ -1,5 +1,6 @@
 // Browser check for the words on breach-trees.html: marked in the rule, reachable by pointer, key and finger, the list opens. Pass a folder for snapshots.
 import puppeteer from '../forestbloom-explainer/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js';
+import {SOLD} from './src/run.js';
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
 const url=new URL('../../docs/explorations/forest-bloom-word-game/breach-trees.html',import.meta.url).href;
@@ -16,7 +17,7 @@ try{
   // Picked: the same words at the side.
   await p.mouse.move(cx,cy);await p.mouse.down();await p.mouse.up();await wait(120);await p.focus('#card .word');assert.ok(await shown('#word'));await snap('words-side');await p.keyboard.press('Escape');assert.equal(await shown('#word'),false);
   // The list. Keys do not reach the game behind it.
-  await p.click('#words');await wait(80);assert.ok(await p.$eval('#glossary',e=>e.open));assert.equal(await p.$$eval('#list dt',l=>l.length),30);await snap('words-list');
+  await p.click('#words');await wait(80);assert.ok(await p.$eval('#glossary',e=>e.open));assert.equal(await p.$$eval('#list dt',l=>l.length),30+6+SOLD.length,'30 words, 6 plain dirts and the special grounds of the shop');await snap('words-list');
   const look=await p.$eval('#look',e=>e.value);await p.keyboard.press('3');assert.equal(await p.$eval('#look',e=>e.value),look);await p.keyboard.press('Escape');await wait(60);assert.equal(await p.$eval('#glossary',e=>e.open),false);
   // Nothing is cut off at the side.
   assert.ok(await p.$eval('#try',e=>e.scrollWidth<=e.clientWidth&&e.getBoundingClientRect().right<=innerWidth),'the row of buttons fits');

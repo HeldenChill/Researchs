@@ -1,0 +1,35 @@
+// The grounds a cell can have. Plain dirt changes one number of the tree on it, special ground breaks one rule for it.
+// color, dark = the sign and the rim. land = base, darker, lighter, line of the tile. rows = the sign, 9 by 9. Letters other than a and b are in more.
+const LEAF='#7fc457',CONE='#3fa79c',BLOOM='#f39bb0',FIRST='#a9c1d3'; // the four groups, as in glossary.js
+export const GROUNDS={
+  loam:{name:'Loam',kind:'plain',color:LEAF,dark:'#3f6f2c',land:['#604c3b','#4f3e30','#75604c','#362a20'],text:'Broadleaf trees here get +1×.',
+    rows:['.....aaa.','...aaaaa.','..aaaaab.','.aaaabab.','.aaabaab.','.aabaaab.','.abaaab..','.baaab...','b........']},
+  sand:{name:'Sand',kind:'plain',color:CONE,dark:'#1d5a55',land:['#a18e68','#8c7a57','#b8a67f','#66573d'],text:'Conifers here get +1×.',
+    rows:['....a....','...aab...','..aaaab..','...aab...','..aaaab..','.aaaaaab.','...aab...','....b....','....b....']},
+  meadow:{name:'Meadow',kind:'plain',color:BLOOM,dark:'#a8506a',land:['#667a4b','#55673e','#7b8f5e','#3b4a2a'],text:'Flowering trees here get +1×.',
+    rows:['...aaa...','...aaa...','.aa.a.aa.','aaaabaaaa','aaabbbaaa','.a..b..a.','..aaaaa..','..aa.aa..','.........']},
+  ash:{name:'Ash',kind:'plain',color:FIRST,dark:'#566a78',land:['#6c6c6d','#5a5a5c','#828282','#3d3d40'],text:'Pioneers here get +1×.',
+    rows:['....a....','..a......','.....a...','...a.....','....aa...','..aaaaa..','.aabaaaa.','aaaaabaaa','abaaaaaba']},
+  clay:{name:'Clay',kind:'plain',color:'#e08a5f',dark:'#7f3d22',land:['#92624d','#7c513f','#a87861','#573729'],text:'The tree here lives 3 years longer.',
+    rows:['..aaaaa..','...bbb...','..aaaaa..','.aaaaaab.','aaaaaaaab','aaaaaaabb','.aaaaaab.','..aaabb..','...bbb...']},
+  sunny:{name:'Sunny',kind:'plain',color:'#ffe066',dark:'#a9801c',land:['#9d8d4c','#887a40','#b5a662','#625629'],text:'The clock of the tree here is 1 year shorter.',
+    rows:['....a....','.a.....a.','...aaa...','..aaaaa..','a.aaaab.a','..aaabb..','...abb...','.a.....a.','....a....']},
+  frost:{name:'Frost',kind:'special',color:'#d8f4ff',dark:'#5f9fc0',land:['#93a8b1','#7f949e','#b3c5cb','#566a74'],text:'The tree here does not get older.',
+    rows:['....a....','.a..a..a.','..a.a.a..','...aaa...','aaaabaaaa','...aaa...','..a.a.a..','.a..a..a.','....a....']},
+  memory:{name:'Memory',kind:'special',color:'#f0dcae',dark:'#8a6238',land:['#8a6d50','#745a42','#a58868','#4c3a2a'],text:'The tree here also scores with the years of all trees that stood here before.',
+    rows:['..aaaaa..','.a.....a.','a..bbb..a','a.b...b.a','a.b.a.b.a','a.b...b.a','a..bbb..a','.a.....a.','..aaaaa..']},
+  seedbed:{name:'Seedbed',kind:'special',color:'#b9ef62',dark:'#4f7d1f',land:['#57483a','#473a2f','#6c5b4a','#2f261f'],text:'When the tree here dies, you get its card back.',
+    rows:['.aa...aa.','aaaa.aaaa','.aaabaaa.','....b....','....b....','...sss...','..sssst..','..ssstt..','...stt...'],more:{s:'#ffd23e',t:'#b87412'}},
+  twin:{name:'Twin',kind:'special',color:'#c3a6ff',dark:'#5c40a8',land:['#6f6583','#5e556f','#877d9b','#403952'],text:'The tree here does its job twice.',
+    rows:['.aa...aa.','aaab.aaab','aaab.aaab','aaab.aaab','.ab...ab.','.bb...bb.','.bb...bb.','.........','aaaaaaaaa']},
+  warm:{name:'Warm',kind:'special',color:'#ff9440',dark:'#a8341a',land:['#6b473c','#5a3a31','#81594c','#3d2620'],text:'The tree you plant here wakes at once.',
+    rows:['....a....','...aa....','...aaa...','.a.aaaa..','.aaacaaa.','.aaccaaa.','.aacccab.','..acccb..','...bbb...'],more:{c:'#ffe27a'}},
+  wild:{name:'Wild',kind:'special',color:'#ffffff',dark:'#8c8f98',land:['#6d8253','#5a6c44','#879b6c','#3d4a2f'],text:'The tree here belongs to all four groups.',
+    rows:['.lll.ccc.','.lllcccc.','.lll.ccc.','..l.b.c..','....b....','..f.b.p..','.fff.ppp.','.ffffppp.','.fff.ppp.'],more:{l:LEAF,c:CONE,f:BLOOM,p:FIRST,b:'#ffffff'}},
+  burrow:{name:'Burrow',kind:'special',color:'#ff9ed8',dark:'#8d3f72',land:['#776a4f','#64593f','#8d8063','#463c2a'],text:'Two cells far apart are next to each other.',
+    rows:['.aaa.....','ahhha....','ahhhaa...','.aaa.a...','....a....','...a.aaa.','...aahhha','....ahhha','.....aaa.'],more:{h:'#120c10'}},
+  echo:{name:'Echo',kind:'special',color:'#5ff0d0',dark:'#1d7f70',land:['#4e7470','#41635f','#668c87','#2b4442'],text:'What happens here is heard on the whole board.',
+    rows:['..aaaaa..','.a.....a.','a..aaa..a','..a...a..','.a..a..a.','...aaa...','...aab...','....b....','.........']},
+  well:{name:'Well',kind:'special',color:'#6bb6ff',dark:'#24589c',land:['#87857d','#74726b','#9c9a91','#4b4a47'],text:'Brings 2 soil. The soil here also helps the 8 cells around.',
+    rows:['....a....','...aaa...','..aaaaa..','..aaaab..','...abb...','a.......a','.a.aaa.a.','..a...a..','...aaa...']}
+};

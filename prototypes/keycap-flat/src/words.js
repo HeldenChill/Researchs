@@ -1,6 +1,6 @@
 // What a tree says about itself, read from the simulator's own rule: signs, their numbers, one sentence, and where luck changed it.
 import {KINDS,CFG,ruleOf} from './forest.js';
-import {mergeTrees,abilitiesOf,abilityOf,clearsAndBears} from '../../forestbloom-sim/src/merge.js';
+import {mergeTrees,abilitiesOf,abilityOf,clearsAndBears,isHub} from '../../forestbloom-sim/src/merge.js';
 import {groupOf as groupOfRule} from '../../forestbloom-sim/src/groups.js';
 
 export {ruleOf};
@@ -34,11 +34,11 @@ export function sentence(c){
   const pays=price?(one?', which pays ':', each pays ')+years(price)+' of its life':'',amount=d=>typeof d.amount==='object'?d.amount.times+' per year of ':d.amount;
   const first={
     points:d=>'scores '+(own?typeof d.amount==='object'?amount(d)+'its own age':d.amount:(typeof d.amount==='object'?amount(d)+'age':d.amount)+' for '+each),
-    boost:d=>'adds '+d.amount+'× to scoring and waking '+trees,wake:()=>'wakes '+all+pays,birth:()=>'breeds with '+the,clear:()=>'clears '+trees,
+    boost:d=>'adds '+d.amount+'× to scoring and waking '+trees,wake:()=>'wakes '+all+pays,birth:()=>isHub(rule)?'lets the '+trees+' breed with each other':'breeds with '+the,clear:()=>'clears '+trees,
     soil:d=>'adds '+d.amount+' soil under '+(own?'itself':trees),life:d=>'strangles '+each+', takes '+years(d)+' of its life'
   },then={
     points:d=>'scores '+(typeof d.amount==='object'?amount(d)+(one?'its age':'age of each'):d.amount+(one?'':' for each')),
-    wake:()=>'wakes '+(one?'it':'them')+pays,birth:()=>clearsAndBears(rule)?'sends the seed of the longest-lived one to the store':'breeds with '+(one?'it':'the oldest of them'),
+    wake:()=>'wakes '+(one?'it':'them')+pays,birth:()=>isHub(rule)?'lets them breed with each other':clearsAndBears(rule)?'gives back the card of the longest-lived one':'breeds with '+(one?'it':'the oldest of them'),
     boost:d=>'adds '+d.amount+'× to '+(one?'it':'each'),clear:()=>'clears '+(one?'it':'them'),soil:d=>'adds '+d.amount+' soil under '+(own?'itself':one?'it':'each'),life:d=>'takes '+years(d)+(one?' of its life':' of life from each')
   };
   const near=reach.roots||Math.max(...parts.map(p=>p.range??1))<2?'beside it':'in its reach';

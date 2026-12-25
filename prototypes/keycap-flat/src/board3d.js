@@ -2,7 +2,8 @@
 // stands on screen, and draws the land and the trees with three.js on the stage's own pixel grid.
 // At the first view (yaw 45, pitch 30) the land matches the flat art but for a few hundred pixels on the slab rim.
 import * as THREE from 'three';
-import {N,CLIFF,LAND,tile,earth,walls,DEEP} from './land.js';
+import {N,CLIFF,LAND,earth,DEEP} from './land.js';
+import {cellTile,cellWall,drawn} from './ground-art.js';
 import {canvas,mix,random} from './pixel-trees.js';
 import {between,easeInQuad,easeOutCubic,easeInOutCubic} from './pixel-fx.js';
 import {model} from './trees3d.js';
@@ -42,23 +43,28 @@ const fromScreen=(sx,sy)=>{const a=sx/(S*zoom),b=sy/(S*zoom*Math.sin(pitch*DEG))
 // ---------- textures of the land ----------
 const texture=c=>Object.assign(new THREE.CanvasTexture(c),{magFilter:THREE.NearestFilter,minFilter:THREE.NearestFilter,generateMipmaps:false,flipY:false,colorSpace:THREE.NoColorSpace});
 const made=new Map(),keep=(key,paint)=>{if(!made.has(key))made.set(key,texture(paint()));return made.get(key)};
-// The 2D tile, with its edge colors spread over the empty corners.
-const face=(i,lv)=>keep('top'+i+' '+lv,()=>{
-  const c=canvas(64,32),g=c.getContext('2d');tile(g,i,lv,0,0);const d=g.getImageData(0,0,64,32),p=d.data;
+// The 2D tile, with its edge colors spread over the empty corners. turn = quarter turns of the board: a ground is painted as seen from there, so its sign stands upright, then laid back.
+const face=(i,lv,key,turn)=>keep('top'+[i,lv,key,turn],()=>{
+  const c=canvas(64,32),g=c.getContext('2d');cellTile(g,i,key,lv,0,0,turn);const d=g.getImageData(0,0,64,32),p=d.data;
   for(let r=0;r<32;r++){const from=Math.min(r,30);let a=0,b=63;while(!p[(from*64+a)*4+3])a++;while(!p[(from*64+b)*4+3])b--;
     for(let x=0;x<64;x++){const k=(from*64+Math.max(a,Math.min(b,x)))*4;p.copyWithin((r*64+x)*4,k,k+4)}}
+  if(turn){ // twice the rows, so no column of the picture is lost
+    const seen=new Uint32Array(p.buffer),laid=canvas(64,64),pen=laid.getContext('2d'),out=pen.createImageData(64,64),to=new Uint32Array(out.data.buffer);
+    for(let y=0;y<64;y++)for(let x=0;x<64;x++){let a=x-31.5,b=y-31.5;for(let k=0;k<turn;k++)[a,b]=[-b,a];to[y*64+x]=seen[Math.floor((b+31.5)/2)*64+a+31.5]}
+    pen.putImageData(out,0,0);return laid;
+  }
   g.putImageData(d,0,0);return c;
 });
 // Sides are 64 wide: the left half lit, the right half in shade, as the art paints its two front sides.
 // The slab's outer side, with the same seams and grass edge as the 2D board. axis = which way the side runs.
-const outer=(i,lv,axis)=>keep('out'+[i,lv,axis],()=>{
+const outer=(i,lv,axis,key)=>keep('out'+[i,lv,axis,key],()=>{
   const cx=i%N,cy=Math.floor(i/N),rnd=random(i*31+3),hang=Array.from({length:64},()=>2+Math.floor(rnd()*3)),skip=axis==='x'&&cy===N-1?32:0,c=canvas(64,CLIFF),g=c.getContext('2d');
-  for(let x=0;x<32;x++){const run=axis==='z'?cx*32+x:cy*32+32+x;for(let y=1;y<=CLIFF;y++)for(const right of [false,true]){g.fillStyle=earth(lv,run,right,y,hang[skip+x]);g.fillRect(x+(right?32:0),y-1,1,1)}}
+  for(let x=0;x<32;x++){const run=axis==='z'?cx*32+x:cy*32+32+x;for(let y=1;y<=CLIFF;y++)for(const right of [false,true]){g.fillStyle=earth(lv,run,right,y,hang[skip+x],drawn(key));g.fillRect(x+(right?32:0),y-1,1,1)}}
   return c;
 });
 // A side between two tiles, seen only while one of them is pressed or jumps.
 const inner=lv=>keep('in'+lv,()=>{const c=canvas(64,CLIFF),g=c.getContext('2d');g.fillStyle='#090b0e';g.fillRect(0,0,64,CLIFF);g.fillStyle=mix(LAND[lv][3],'#0c0f16',.35);g.fillRect(0,0,64,6);return c});
-const column=lv=>keep('wall'+lv,()=>walls[lv]);
+const column=(lv,key)=>keep('wall'+[key?'':lv,key],()=>cellWall(key,lv));
 
 // ---------- materials ----------
 const VERT='varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
@@ -131,10 +137,10 @@ const cells=Array.from({length:N*N},(_,i)=>{
   };
   return {x,y,...shared,glass,level:-1,press:0,lift:0,ground:build(land,solid,CLIFF),raised:build(trees,glass,DEEP)};
 });
-function soil(c,i,lv){
-  if(c.level===lv)return;c.level=lv;
-  c.ground.top.material.uniforms.map.value=c.raised.top.material.uniforms.map.value=face(i,lv);
-  SIDES.forEach((s,k)=>{c.ground.sides[k].material.uniforms.map.value=s.edge(c.x,c.y)?outer(i,lv,s.axis):inner(lv);c.raised.sides[k].material.uniforms.map.value=column(lv)});
+function soil(c,i,lv,key){
+  const turn=key?(Math.round((yaw-YAW)/90)%4+4)%4:0;if(c.level===lv&&c.key===key&&c.turn===turn)return;c.level=lv;c.key=key;c.turn=turn;
+  c.ground.top.material.uniforms.map.value=c.raised.top.material.uniforms.map.value=face(i,lv,key,turn);
+  SIDES.forEach((s,k)=>{c.ground.sides[k].material.uniforms.map.value=s.edge(c.x,c.y)?outer(i,lv,s.axis,key):inner(lv);c.raised.sides[k].material.uniforms.map.value=column(lv,key)});
 }
 const under=new THREE.Mesh(new THREE.PlaneGeometry(N+2/64,N+2/64).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x0b0c10}));
 under.position.set(N/2,-34*UP,N/2);land.add(under); // the shadow of the slab
@@ -221,9 +227,9 @@ export const view3d={
   top(i){return Math.round(project(i%N+.5,Math.floor(i/N)+.5)[1]-size.oy-16)},
   // Where an offset inside a cell, given in art pixels of the first view, falls on screen now.
   turn(dx,dy){const [x,z]=ground(dx,dy);return [Math.round((x*R.x+z*R.z)*S*zoom),Math.round((x*D.x+z*D.z)*S*zoom*Math.sin(pitch*DEG))]},
-  begin(levels,lit){
+  begin(levels,lit,grounds){
     step();aim();
-    cells.forEach((c,i)=>{soil(c,i,levels[i]);c.frame.value.set(0,0,0,0);c.fill.value.set(0,0,0,0);c.press=c.lift=0;c.glass.value=1;c.dim.value=lit&&!lit.has(i)?DARKEN:0});
+    cells.forEach((c,i)=>{soil(c,i,levels[i],grounds[i]);c.frame.value.set(0,0,0,0);c.fill.value.set(0,0,0,0);c.press=c.lift=0;c.glass.value=1;c.dim.value=lit&&!lit.has(i)?DARKEN:0});
   },
   press(i,d){cells[i].press=d},
   mark(i,color,fill){

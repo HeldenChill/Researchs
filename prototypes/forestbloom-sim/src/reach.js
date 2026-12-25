@@ -1,5 +1,7 @@
 // Reach shapes (design 2026-12-17-forest-bloom-reach-shapes, RS-1 to RS-4, law L13).
 // A range reach is 1 to 3 parts; each part covers cells within r in a shape. Parts add up; a cell counts once.
+import { linkOf } from './ground.js';
+
 export const SHAPES = ['square', 'cross', 'diagonal'];
 
 // { range, shape? } or { parts: [{ range, shape? }] } -> parts with shape filled in. Roots and other reaches -> [].
@@ -23,7 +25,15 @@ export function covers(reach, dx, dy) {
   return reachParts(reach).some((p) => partCovers(p, dx, dy));
 }
 
-// Board cells covered, each once, in cell order (y then x), same order as inRange for a square reach.
+// Does the reach of a tree on `from` cover the cell `to`, on the board or through a Burrow? Only itself never goes through.
+const goesOut = (reach) => reachParts(reach).some((p) => p.range > 0);
+export function reaches(state, reach, from, to) {
+  if (covers(reach, to.x - from.x, to.y - from.y)) return true;
+  const far = linkOf(state, from.x, from.y);
+  return !!far && far.x === to.x && far.y === to.y && goesOut(reach);
+}
+
+// Board cells covered, each once, in cell order (y then x), same order as inRange for a square reach. Then the other end of a Burrow.
 export function reachCells(state, x, y, reach) {
   const parts = reachParts(reach);
   const r = Math.max(0, ...parts.map((p) => p.range));
@@ -33,5 +43,7 @@ export function reachCells(state, x, y, reach) {
     const c = state.cells.get(`${xx},${yy}`);
     if (c) out.push(c);
   }
+  const far = linkOf(state, x, y);
+  if (far && goesOut(reach) && !out.includes(far)) out.push(far);
   return out;
 }

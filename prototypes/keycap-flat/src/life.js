@@ -74,13 +74,13 @@ export function sink(g,img,x,y,u,body=true){
 // The cause gives the color: vines, being woken, a birth.
 export const LOSS={strangle:'#e0703c',toll:'#d98ae0',birth:'#ff8fa8'},CREEP={kill:'#c2562f',toll:'#a04aa8',strangle:'#c2562f'};
 export function strip(g,cell,x,y,losses=[],gone=[]){
-  const now=marksOf(cell),all=Math.min(12,now.full+now.part),whole=Math.min(12,gone.reduce((n,l)=>n+l.years,all)),w=Math.max(1,Math.ceil(whole-1e-9))*3-1,x0=Math.round(x-w/2),y0=Math.round(y);
+  const now=marksOf(cell),all=Math.min(15,now.full+now.part),whole=Math.min(15,gone.reduce((n,l)=>n+l.years,all)),w=Math.max(1,Math.ceil(whole-1e-9))*3-1,x0=Math.round(x-w/2),y0=Math.round(y);
   g.fillStyle='#4f6a66';g.fillRect(x0-3,y0-3,w+6,11);g.fillStyle=OUT;g.fillRect(x0-2,y0-2,w+4,9);
   // A mark stands on the lower edge, as tall as its part of the year.
   const marks=(from,to,color,dy)=>{for(let k=Math.floor(from+1e-9);k<to-1e-9;k++){const low=Math.round(5*Math.max(0,from-k)),high=Math.max(low+1,Math.round(5*Math.min(1,to-k)));g.fillStyle=color;g.fillRect(x0+3*k,y0+5-high+dy,2,high-low)}};
   let end=all;for(const {years,why,u} of losses){const from=Math.max(0,end-years);if(u<.15)continue;if(u<1){const dy=Math.round(16*easeInQuad(between(u,.35,1)));if(dy)marks(from,end,OUT,dy+1);marks(from,end,LOSS[why],dy)}end=from}
   marks(0,end,'#efe6d0',0);
-  let from=all;for(const {years,why} of gone){const to=Math.min(12,from+years);marks(from,to,LOSS[why],0);from=to}
+  let from=all;for(const {years,why} of gone){const to=Math.min(15,from+years);marks(from,to,LOSS[why],0);from=to}
 }
 // Soil gets richer: blue drops sink into the ground.
 export function drops(g,[x,y],u,n){for(let j=0;j<n;j++){const v=clamp(u*1.6-j*.12),a=(j*2-n+1)*5,by=(j%2)*4;if(v<=0||v>=1)continue;if(v<.6)speck(g,'#7fd2ff',x+a,y+by-18*(1-easeInQuad(v/.6)),2);else{const r=Math.round((v-.6)*14);dot(g,'#7fd2ff',x+a-r,y+by,2,1);dot(g,'#7fd2ff',x+a+r,y+by,2,1)}}}

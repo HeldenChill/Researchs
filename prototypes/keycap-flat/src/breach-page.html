@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Forest on a slab</title>
-<meta name="claude:search" content="Playable pixel art study for Forest_Bloom, a tree-planting board game, in the spirit of Into the Breach. Small clusters of trees fill the tiles of an isometric 6 by 6 stone slab. Fourteen kinds of trees in four groups and their hybrids grow, breed, age and die. They are planted from a hand of cards and paid for with seeds. Every card plays its own rule on a tiny board.">
+<meta name="claude:search" content="Playable pixel art study for Forest_Bloom, a tree-planting board game, in the spirit of Into the Breach. Small clusters of trees fill the tiles of an isometric 6 by 6 stone slab. Fourteen kinds of trees in four groups and their hybrids grow, breed, age and die. They are planted from a hand of cards, and a planted tree absorbs other cards as its price. Every card plays its own rule on a tiny board.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Jersey+15&display=swap">
 <style>
 :root{color-scheme:dark;--night:#16181d;--panel:#0b0d11;--line:#5c6a72;--moss:#4f6a66;--tab:#35524c;--ink:#e4ebe2;--soft:#a3afab;--gold:#ffd23e}
@@ -42,7 +42,7 @@ img{image-rendering:pixelated;display:block}
 #deck{display:flex}#deck button+button{border-left:0}#deck button[aria-pressed=true]{background:var(--tab);color:var(--ink);border-color:var(--moss)}
 #say{color:var(--soft)}
 /* Who lost years in the last move, each in the color of the marks under the tree. It gives way before the card does. */
-#news{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:19px;line-height:1.05;flex:0 1000 auto;min-height:0;overflow:hidden}#news:empty{display:none}
+#news{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:19px;line-height:1.05;flex:0 1 auto;min-height:0;overflow:hidden}#news:empty{display:none}
 #news .death{color:#ffb0a4}#news .strangle{color:#e0703c}#news .toll{color:#d98ae0}#news .birth,#later{color:#ff9fb2}#lost{color:#ffb0a4}
 #kids small{flex:0 0 100%;font-size:.9em;line-height:1;color:var(--soft)}
 #story{list-style:none;margin:0;padding:8px 12px 10px;background:var(--panel);border:2px solid var(--line);display:grid;gap:3px;flex:0 1000 auto;min-height:0;overflow-y:auto;scrollbar-width:thin}
@@ -63,7 +63,7 @@ img{image-rendering:pixelated;display:block}
 #parts span{flex:1 1 auto;display:flex;justify-content:center;align-items:center;gap:3px;padding:3px 2px;background:#141a1e;border:1px solid #27343a}
 #parts b{font-weight:400;color:var(--gold)}
 #parts img{width:22px;height:22px}#parts .who{width:26px;height:28px}#parts .drift{width:14px;height:14px;image-rendering:pixelated}
-#when{color:var(--soft)}
+#when{color:var(--soft)}#ground .word{margin-right:.45em}
 #act{display:flex;gap:8px;align-items:center;color:var(--gold)}
 #act:has(#sign[hidden]){display:none}
 #mark{flex:none}
@@ -76,59 +76,24 @@ img{image-rendering:pixelated;display:block}
 #trees button:hover{border-color:var(--line);color:var(--ink)}
 #trees button[aria-pressed=true]{border-color:var(--gold);color:var(--ink);background:#1e222a}
 /*WINDOW*/
-/* One hand in the middle. Everything on it is counted in pixels of the trees: --px is how large one of them is. */
-body{--px:2px}#bar{position:relative;z-index:2;--glint:none}
-#row{position:absolute;left:0;right:0;bottom:0;height:320px;padding:0 12px 14px;display:flex;align-items:flex-end;justify-content:safe center;overflow-x:auto;overflow-y:hidden;pointer-events:none;scrollbar-width:none}
-#row>div{display:contents}#hand.wait{visibility:hidden}
-/* The other styles of a card: name on color, name in white, name beside a stripe. */
-[data-skin]:not([data-skin=today]) .two{line-height:calc(7*var(--px))!important}
-[data-skin=full] .card b{color:#fff;text-shadow:var(--px) var(--px) 0 var(--edge)}
-[data-skin=spine] .card b:not(.two){padding-left:calc(12*var(--px));font-size:calc(13*var(--px))}[data-skin=spine] .card b.two{padding:0 calc(4*var(--px)) 0 calc(15*var(--px))}
-:is([data-skin=frame],[data-skin=banner],[data-skin=full]) .card kbd{right:calc(19*var(--px));color:var(--edge)}
-#pile{padding:0;border:0;background:none;cursor:pointer}#pile img{width:100%}#pile:hover{translate:0 calc(-3*var(--px))}
-#pile{flex:none;width:calc(76*var(--px));margin:0 calc(-26*var(--px)) 0 calc(-50*var(--px));rotate:-7deg;pointer-events:auto}
-.card{--edge:#1c1a26;flex:none;position:relative;width:calc(66*var(--px));height:calc(92*var(--px));margin-bottom:calc(var(--up)*7*var(--px));rotate:var(--rot);perspective:700px;pointer-events:auto;animation:bob 3.4s steps(8) var(--d) infinite}
-@keyframes bob{50%{translate:0 calc(-2*var(--px))}}
-.card:hover{z-index:5;--lift:calc(-8*var(--px))}.card.picked{z-index:4;--lift:calc(-17*var(--px))}.card.pays{--lift:calc(7*var(--px))}
-.card>button:first-child{position:absolute;inset:0;padding:0;border:0;background:none;color:var(--edge);filter:drop-shadow(calc(2*var(--px)) calc(3*var(--px)) 0 #0406088c);transform:translateY(var(--lift,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .16s cubic-bezier(.2,1.6,.4,1)}
-.card.picked>button:first-child{--g:var(--px);filter:drop-shadow(var(--g) 0 0 var(--gold)) drop-shadow(calc(-1*var(--g)) 0 0 var(--gold)) drop-shadow(0 var(--g) 0 var(--gold)) drop-shadow(0 calc(-1*var(--g)) 0 var(--gold)) drop-shadow(calc(2*var(--px)) calc(5*var(--px)) 0 #0406088c)}
-.face{pointer-events:none;position:absolute;left:calc(-6*var(--px));bottom:calc(-5*var(--px));width:calc(78*var(--px));max-width:none}
-.card b{position:absolute;left:0;right:0;top:calc(57*var(--px));text-align:center;font-weight:400;font-size:calc(15*var(--px));line-height:calc(15*var(--px))}
-.card b.two{top:calc(57*var(--px));padding:0 calc(5*var(--px));font:400 calc(10*var(--px))/calc(8*var(--px)) "Jersey 10","Jersey 15",monospace}
-.two i{display:block;font-style:normal;text-align:left}.two i+i{text-align:right}
-[data-way="2"] .bred b{color:#fff3d6}
-[data-way="0"] .bred>button:first-child::before{content:"";position:absolute;inset:calc(-25*var(--px)) calc(4*var(--px)) 100%}
-[data-way="0"] .bred .pip{top:calc(-37*var(--px))}
-.card kbd{position:absolute;right:calc(6*var(--px));top:calc(3*var(--px));font:400 calc(10*var(--px))/calc(9*var(--px)) "Jersey 10","Jersey 15",monospace;color:#7d745e}
-.card>button:first-child::after{content:"";position:absolute;inset:0;background:var(--glint) calc(var(--gx,0)*var(--px)) 0/100% 100% no-repeat;image-rendering:pixelated;clip-path:inset(calc(2*var(--px)));opacity:0}
-.card:hover>button:first-child::after{opacity:1}
-.card .pip{display:none;position:absolute;left:50%;top:calc(-9*var(--px));width:calc(9*var(--px));height:auto;margin-left:calc(-4*var(--px));z-index:1;animation:bob .7s steps(4) infinite}.card.pays .pip{display:block}
-.zz{display:none;position:absolute;left:calc(26*var(--px));top:calc(26*var(--px));width:calc(14*var(--px));pointer-events:none}.sleeps .zz{display:block}.sleeps .face{filter:brightness(.5) saturate(.6)}
-.coming{visibility:hidden}
-/* The pin keeps a bred card from being spent. It shows up when it matters. */
-.pin{position:absolute;left:calc(-4*var(--px));top:calc(46*var(--px));width:calc(16*var(--px));height:calc(16*var(--px));padding:0;border:0;background:none;display:grid;place-items:center;opacity:0;transform:translateY(var(--lift,0px))}
-.pin img{width:calc(8*var(--px));filter:grayscale(1) brightness(1.3)}
-.card:hover .pin,.card.pays .pin,.card.kept .pin,.card.picked .pin,.pin:focus-visible{opacity:1}.kept .pin img,.pin:hover img{filter:none}
-#cost{display:grid;align-content:center;gap:2px;padding:2px 14px 4px;background:var(--panel);border:2px solid var(--gold);color:var(--soft);font-size:18px;line-height:1}
-#cost b{color:var(--gold)}#cost i{display:flex;flex-wrap:wrap;gap:3px}
-.pip{width:18px;height:20px}
-.flying{position:fixed;z-index:9;margin:0;top:0;rotate:none;animation:none;pointer-events:none;transform:translate(-50%,-50%);filter:drop-shadow(0 14px 0 #0006)}
-.held{transform:translate(-50%,-60%) rotate(-6deg)}
-img.flying{width:100px}.held{cursor:grabbing}.card>button:first-child{cursor:grab;touch-action:pan-x}
+/*CARDS*/
 /* A run: how far the target is, the shop between rounds, the end. The dots count the years, so one row is enough. */
 .inrun #new,.inrun #plates p:has(#age),.inrun #plates p:has(#best){display:none}
 #plates #goal{grid-template-columns:auto auto;gap:3px 10px;align-items:center}#goal.reached b{color:var(--gold)}
 .bar{display:block;width:110px;height:14px;border:2px solid var(--line);background:linear-gradient(var(--gold),var(--gold)) 0/calc(var(--full,0)*100%) 100% no-repeat #141a1e}
 #dots{display:flex;gap:4px}#dots i{width:12px;height:12px;background:var(--ink)}#dots i.gone{background:#27343a}
-#shop{position:absolute;z-index:3;left:50%;translate:-50%;top:calc(var(--turn,55px) + 26px);width:min(760px,calc(100% - 24px));max-height:calc(100% - var(--turn,55px) - 34px);overflow-y:auto;scrollbar-width:thin;padding:10px 14px 12px;display:grid;gap:10px;justify-items:stretch}#shop:focus{outline:0}
+#shop{position:absolute;z-index:3;left:50%;translate:-50%;top:calc(var(--turn,55px) + 26px);width:min(880px,calc(100% - 24px));max-height:calc(100% - var(--turn,55px) - 34px);overflow-y:auto;scrollbar-width:thin;padding:10px 14px 12px;display:grid;gap:10px;justify-items:stretch}#shop:focus{outline:0}
 #shop button{background:#141a1e;border:2px solid var(--line);padding:5px 12px 7px}#shop button:hover:not(:disabled){border-color:var(--gold)}#shop button:disabled{cursor:default;color:var(--line)}#shop button:disabled img{filter:brightness(.45) saturate(.5)}#shop button:active:not(:disabled){transform:translateY(2px)}
 #shop .head{display:flex;justify-content:space-between;align-items:center;font-size:30px}#shop b{font-weight:400}.purse{display:flex;gap:6px;align-items:center;color:var(--gold);font-size:24px}
-.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-#shop .offer{display:grid;grid-template-rows:84px auto 1fr auto;justify-items:center;gap:4px;padding:8px 8px 9px;white-space:normal;text-align:center}.offer>img{align-self:center}.offer .tile{width:128px}.offer .back{height:84px}.offer .seed{height:60px}.offer>b{font-size:26px;line-height:1}.offer .text{font-size:18px;line-height:1.05;color:var(--soft)}.offer .sold{grid-row:1/-1;align-self:center}
-.price{display:inline-flex;gap:2px;vertical-align:middle}.price .pip{width:16px;height:18px}
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+#shop .offer{display:grid;grid-template-rows:84px auto 1fr auto;justify-items:center;gap:4px;padding:8px 8px 9px;white-space:normal;text-align:center}.offer>img{align-self:center}.offer .cell{width:96px}.offer .back{height:84px}.offer .small{height:65px}.offer>b{font-size:24px;line-height:1}.offer .text{font-size:18px;line-height:1.05;color:var(--soft)}.offer .sold{grid-row:1/-1;align-self:center}
+.price{display:inline-flex;gap:calc(2*var(--px));vertical-align:middle}.price img,.purse img{width:calc(11*var(--px));height:calc(13*var(--px))}.price .slots{position:static;z-index:auto}.price .slots i{width:calc(11*var(--px));height:calc(13*var(--px))}.price .slots img{width:100%;height:100%}
+#shop .chosen:is(button){border-color:var(--gold);background:#1e222a;box-shadow:0 0 0 2px var(--gold)}.ready #shop .chosen:is(button){border-color:#9fe06a;box-shadow:0 0 0 2px #9fe06a}.ready :is(#say,.purse,#shop.aim .head){color:#9fe06a}
 .pool{display:flex;flex-wrap:wrap;gap:4px;align-items:center;color:var(--soft)}.pool>span:first-child{margin-right:6px}#shop .who{padding:2px 4px;border:2px solid transparent;background:none}#shop button.who{border-color:var(--gold)}.who img{width:39px;height:42px}
 #shop .foot{display:flex;flex-wrap:wrap;gap:8px}.foot .price{margin-left:8px}#shop .go{border-color:var(--gold);color:var(--gold);margin-left:auto;font-size:26px}#shop [aria-pressed=true]{background:var(--tab)}
 .prize{display:flex;align-items:center;gap:14px;padding:6px 14px;background:#141a1e;border:2px solid var(--gold)}.prize img{width:59px;margin:-10px 0}.prize.new img{animation:won .5s steps(14) both}.prize span{color:var(--soft);line-height:1}.prize b{display:block;font-size:28px;color:var(--gold)}#shop .prize button{margin-left:auto;border-color:var(--gold)}@keyframes won{0%{transform:scale(0) rotate(-40deg)}55%{transform:scale(1.35) rotate(9deg)}78%{transform:scale(.92) rotate(-4deg)}}
+/* In the shop the prize stands in the first row, so that the cards below stay in sight. */
+.head .prize{padding:0 10px;border:0;background:none;font-size:20px;gap:10px}.head .prize img{width:42px;margin:-10px 0}.head .prize b{font-size:24px;line-height:.9}
 #shop .sum{font-size:26px;color:var(--soft)}#shop .sum b{font-size:44px;color:var(--gold)}#shop>.bar{width:100%;height:20px}
 /* While a cell is picked, only the free corner in front of the board is used. */
 #shop.aim{top:auto;bottom:12px;left:20px;translate:none;width:auto;max-width:210px;font-size:22px}#shop.aim .head{font-size:24px;line-height:1.05}
@@ -152,14 +117,15 @@ img.flying{width:100px}.held{cursor:grabbing}.card>button:first-child{cursor:gra
 }
 @media (max-width:760px){
 #lap{white-space:nowrap}#fill{width:70px}#goal b{white-space:nowrap}#shop.aim{left:12px;max-width:none;right:12px}
- .offers{grid-template-columns:1fr 1fr}#shop .offer{grid-template-rows:56px auto 1fr auto}.offer>img{max-height:56px;width:auto!important}#shop{padding:8px;gap:7px}#shop .head{font-size:25px}
+ .offers{grid-template-columns:1fr;gap:5px}#shop .offer{grid-template:auto 1fr/54px 1fr auto;gap:0 10px;padding:4px 8px 5px;text-align:left;justify-items:start;align-items:center;min-height:56px}.offer>img{grid-row:1/3;justify-self:center;max-width:54px;max-height:46px;width:auto!important}.offer>b{font-size:22px}.offer .text{font-size:17px;line-height:1}.offer .price{grid-area:1/3/3/4}.offer .sold{grid-area:1/1/3/4;justify-self:center}#shop{padding:8px;gap:6px}#shop .head{font-size:25px;flex-wrap:wrap}.head .prize{order:1;width:100%;border:2px solid var(--gold)}.prize{padding:2px 8px}.prize img{width:36px;margin:-3px 0}.prize b{font-size:22px}#shop .prize button{padding:2px 10px 4px}
  #turn{left:12px;top:10px;gap:6px}#turn>button{padding:6px 7px 8px}#year{font-size:24px}
- #plates{margin-left:0;gap:6px;flex-wrap:wrap}#plates p{display:flex;gap:6px;align-items:baseline;padding:4px 10px 5px}#plates b{font-size:24px}#plates span span,#cost span{display:none}
+ #plates{margin-left:0;gap:6px;flex-wrap:wrap}#plates p{display:flex;gap:6px;align-items:baseline;padding:4px 10px 5px}#plates b{font-size:24px}#plates span span{display:none}
  #side{padding-top:calc(var(--turn,84px) + 20px);gap:6px}
  #trees{height:132px}#card{width:min(420px,calc(100% - 24px))}#story{left:12px;right:auto}
  body{--px:1.3333px}#bar{height:150px}#pile{display:none}#row{padding-bottom:9px}
 }
 @media (max-height:699px) and (min-width:761px){
+ #shop{top:calc(var(--turn,55px) + 20px);gap:7px;padding:6px 12px 9px}#shop .offer{grid-template-rows:62px auto 1fr auto;gap:2px;padding:5px 8px 7px}.offer .cell{width:72px}.offer .back{height:62px}.offer .small{height:52px}
  #trees,#bar{height:128px}#trees button{flex-basis:79px}
  #row{padding-bottom:8px}.card{margin-bottom:calc(var(--up)*4*var(--px))}
  #side{padding-top:12px;gap:6px;font-size:20px}#card{gap:3px}#name{font-size:24px}
@@ -175,12 +141,12 @@ img.flying{width:100px}.held{cursor:grabbing}.card>button:first-child{cursor:gra
 #styles button:hover:not(:disabled){border-color:var(--ink)}#styles [aria-pressed=true]{border-color:var(--gold);background:#1e222a}#styles [aria-pressed=true] span{color:var(--gold)}#styles button:disabled{cursor:default}#styles button:disabled img{filter:brightness(.3) saturate(.3)}#wardrobe label{display:flex;gap:10px;align-items:center;margin-top:12px;color:var(--soft)}#wardrobe select:disabled{opacity:.45}
 </style>
 </head>
-<body>
+<body data-pay="tuck">
 <main id="play">
  <h1>Forest on a slab</h1>
  <canvas id="stage" tabindex="0" role="application" aria-label="Land of 6 by 6 cells. Arrow keys move, Enter plants the chosen tree."></canvas>
  <div id="turn"><button id="year">Next year</button><button id="undo" disabled>Undo</button><button id="new" aria-label="New game" title="New game on an empty board">New<span> game</span></button><button id="run" title="Five rounds, a target in each, a shop between them"><span>Start </span><b>run</b></button><button id="sound" aria-pressed="true">Sound</button>
-  <div id="plates"><p id="goal" hidden><span id="lap"></span><span class="bar" id="fill"></span><b id="aim"></b><span id="dots" role="img"></span></p><p>Year <b id="age">1</b></p><p>Score <b id="total">0</b></p><p><span>Best<span> move</span></span> <b id="best">0</b></p><div id="cost" aria-live="polite"></div></div></div>
+  <div id="plates"><p id="goal" hidden><span id="lap"></span><span class="bar" id="fill"></span><b id="aim"></b><span id="dots" role="img"></span></p><p>Year <b id="age">1</b></p><p>Score <b id="total">0</b></p><p><span>Best<span> move</span></span> <b id="best">0</b></p></div></div>
  <section id="shop" class="frame" tabindex="-1" aria-label="Shop" hidden></section>
 </main>
 <aside id="side" aria-label="Card and settings">
@@ -190,7 +156,7 @@ img.flying{width:100px}.held{cursor:grabbing}.card>button:first-child{cursor:gra
   <div id="sight"><select id="view" autocomplete="off" aria-label="How the board is drawn" title="How the board is drawn"><option value="flat">Flat</option><option value="3d">3D</option><option value="3d-sprites">3D flat</option></select><button id="spin-home" title="First view (R)" aria-label="First view (R)" hidden>↺</button></div></div>
  <p id="say" aria-live="polite">Pick a card below, then point at a cell to see what it would change.</p>
  <ul id="news" aria-label="Who lost years" aria-live="polite"></ul>
- <section id="card" class="frame" hidden aria-label="Chosen card or cell"><p id="name"></p><canvas id="demo" aria-hidden="true"></canvas><div id="kids" hidden></div><div id="parts"></div><p id="does"></p><p id="act"><img id="mark" alt="" width="22" height="22"><span id="sign"></span></p><p id="later" hidden></p><p id="lost" hidden></p><p id="when"></p></section>
+ <section id="card" class="frame" hidden aria-label="Chosen card or cell"><p id="name"></p><canvas id="demo" aria-hidden="true"></canvas><div id="kids" hidden></div><div id="parts"></div><p id="does"></p><p id="act"><img id="mark" alt="" width="22" height="22"><span id="sign"></span></p><p id="later" hidden></p><p id="lost" hidden></p><p id="ground" hidden></p><p id="when"></p></section>
  <ol id="story" aria-label="What happened"></ol>
 </aside>
 <div id="bar"><div id="row"><button id="pile" aria-label="Card styles" title="Three random cards every year. Click for card styles"><img alt="" draggable="false"></button><div id="hand"></div><div id="store"></div></div></div>

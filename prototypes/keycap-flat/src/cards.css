@@ -1,0 +1,44 @@
+/* One hand in the middle. Everything on it is counted in pixels of the trees: --px is how large one of them is. */
+body{--px:2px}#bar{position:relative;z-index:2;--glint:none}
+#row{position:absolute;left:0;right:0;bottom:0;height:320px;padding:0 12px 14px;display:flex;align-items:flex-end;justify-content:safe center;overflow-x:auto;overflow-y:hidden;pointer-events:none;scrollbar-width:none}
+#row>div{display:contents}#hand.wait{visibility:hidden}
+/* The other styles of a card: name on color, name in white, name beside a stripe. */
+[data-skin]:not([data-skin=today]) .two{line-height:calc(7*var(--px))!important}
+[data-skin=full] .card b{color:#fff;text-shadow:var(--px) var(--px) 0 var(--edge)}
+[data-skin=spine] .card b:not(.two){padding-left:calc(12*var(--px));font-size:calc(13*var(--px))}[data-skin=spine] .card b.two{padding:0 calc(4*var(--px)) 0 calc(15*var(--px))}
+:is([data-skin=frame],[data-skin=banner],[data-skin=full]) .card kbd{right:calc(19*var(--px));color:var(--edge)}
+#pile{padding:0;border:0;background:none;cursor:pointer}#pile img{width:100%}#pile:hover{translate:0 calc(-3*var(--px))}
+#pile{flex:none;width:calc(76*var(--px));margin:0 calc(-26*var(--px)) 0 calc(-50*var(--px));rotate:-7deg;pointer-events:auto}
+.card{--edge:#1c1a26;flex:none;position:relative;width:calc(66*var(--px));height:calc(92*var(--px));margin-bottom:calc(var(--up)*7*var(--px));rotate:var(--rot);perspective:700px;pointer-events:auto;animation:bob 3.4s steps(8) var(--d) infinite}
+@keyframes bob{50%{translate:0 calc(-2*var(--px))}}
+.card:hover{z-index:5;--lift:calc(-8*var(--px))}
+.card>button:first-child{position:absolute;inset:0;padding:0;border:0;background:none;color:var(--edge);filter:drop-shadow(calc(2*var(--px)) calc(3*var(--px)) 0 #0406088c);transform:translateY(var(--lift,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .16s cubic-bezier(.2,1.6,.4,1)}
+.face{pointer-events:none;position:absolute;left:calc(-6*var(--px));bottom:calc(-5*var(--px));width:calc(78*var(--px));max-width:none}
+.card b{position:absolute;left:0;right:0;top:calc(57*var(--px));text-align:center;font-weight:400;font-size:calc(15*var(--px));line-height:calc(15*var(--px))}
+.card b.two{top:calc(57*var(--px));padding:0 calc(5*var(--px));font:400 calc(10*var(--px))/calc(8*var(--px)) "Jersey 10","Jersey 15",monospace}
+.two i{display:block;font-style:normal;text-align:left}.two i+i{text-align:right}
+[data-way="2"] .bred b{color:#fff3d6}
+[data-way="0"] .bred>button:first-child::before{content:"";position:absolute;inset:calc(-25*var(--px)) calc(4*var(--px)) 100%}
+.card kbd{position:absolute;right:calc(6*var(--px));top:calc(3*var(--px));font:400 calc(10*var(--px))/calc(9*var(--px)) "Jersey 10","Jersey 15",monospace;color:#7d745e}
+.card>button:first-child::after{content:"";position:absolute;inset:0;background:var(--glint) calc(var(--gx,0)*var(--px)) 0/100% 100% no-repeat;image-rendering:pixelated;clip-path:inset(calc(2*var(--px)));opacity:0}
+.card:hover>button:first-child::after{opacity:1}
+.zz{display:none;position:absolute;left:calc(26*var(--px));top:calc(26*var(--px));width:calc(14*var(--px));pointer-events:none}.sleeps .zz{display:block}.sleeps .face{filter:brightness(.5) saturate(.6)}
+.coming{visibility:hidden}
+.flying{position:fixed;z-index:9;margin:0;top:0;rotate:none;animation:none;pointer-events:none;transform:translate(-50%,-50%);filter:drop-shadow(0 14px 0 #0006)}
+.held{transform:translate(-50%,-60%) rotate(-6deg)}
+img.flying{width:100px}.held{cursor:grabbing}.card>button:first-child{cursor:grab;touch-action:pan-x}
+/* Choosing cards (pick.js, pay-marks.js). The tree stands high with a gold rim, what it absorbs goes dark, and the empty places say how much is missing. */
+.card[data-role=plant]{z-index:4;--lift:calc(-17*var(--px))}.card[data-role=absorbed]{--lift:calc(-5*var(--px))}
+.card[data-role=plant]{--g:var(--px)}.card[data-role=plant]>button:first-child{filter:drop-shadow(var(--g) 0 0 var(--rim,var(--gold))) drop-shadow(calc(-1*var(--g)) 0 0 var(--rim,var(--gold))) drop-shadow(0 var(--g) 0 var(--rim,var(--gold))) drop-shadow(0 calc(-1*var(--g)) 0 var(--rim,var(--gold))) drop-shadow(calc(2*var(--px)) calc(5*var(--px)) 0 #0406088c)}
+/* All places full: green from here on, for the card, the words and the cells it can go to. What moves is snap() in pay-marks.js. */
+.ready .card[data-role=plant]{--rim:#9fe06a;--g:calc(1.5*var(--px))}
+.card[data-role=absorbed] :is(.face,b,kbd){filter:brightness(.5) saturate(.75)}
+/* The places stay down when the card goes up, so they come out under it. */
+.slots{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:calc(2*var(--px));z-index:-1}
+.slots i{display:grid;place-items:center;width:calc(13*var(--px));height:calc(15*var(--px));background:#0b0d11;border:var(--px) dashed var(--gold)}
+.slots i.full{border-style:solid;background:#efe6d0}.slots img{width:calc(11*var(--px));height:calc(12*var(--px));object-fit:cover;object-position:50% 60%}
+/* 2: the places are the shadows of cards behind the tree, a real one slides into each. Those left over hang on the last card that did, so they stay behind it. */
+[data-pay=tuck] .card[data-role=absorbed]{z-index:var(--z,auto)}
+[data-pay=tuck] #row .slots{inset:0;display:block;rotate:0deg}
+[data-pay=tuck] #row .slots i{position:absolute;inset:0;width:auto;height:auto;transform-origin:50% 100%;transform:translate(calc((var(--k) + 1)*-22*var(--px)),calc(-4*var(--px))) rotate(calc((var(--k) + 1)*-2deg));z-index:calc(0 - var(--k));background:#0b0d11d9}
+[data-pay=tuck] #row .slots i.full{visibility:hidden}[data-pay=tuck] #row .slots i>*{display:none}

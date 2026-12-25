@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forest_Bloom grounds as blocks</title>
+<meta name="claude:search" content="Ground study for Forest_Bloom: 6 plain dirts and 9 special grounds as whole cells of the pixel board, their own material all the way down, with and without trees, from four sides.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&display=swap">
+<style>
+:root{color-scheme:dark;--night:#16181d;--panel:#0b0d11;--line:#5c6a72;--moss:#4f6a66;--ink:#e4ebe2;--soft:#a3afab;--gold:#ffd23e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;height:100dvh;min-height:640px;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 424px;background:var(--night);color:var(--ink);font:400 22px/1.12 "Jersey 15","Courier New",monospace}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}h2,h3,p{margin:0;font-weight:400}
+img,canvas{image-rendering:pixelated;display:block}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:0;background:var(--panel);border:2px solid var(--line)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;background:var(--panel);border-bottom:2px solid var(--moss)}
+kbd{font:inherit;color:var(--soft);margin-right:6px}[aria-pressed=true] kbd{color:var(--gold)}
+#tools{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}#tools button{padding:4px 10px 6px}#tools button:hover,#tools [aria-pressed=true]{background:var(--ink);color:var(--panel)}
+#play{position:relative;overflow:hidden}#stage{position:absolute;left:0;top:0;touch-action:manipulation}
+aside{background:var(--panel);border-left:2px solid var(--moss);padding:10px 12px 12px;display:grid;gap:8px;align-content:start;overflow-y:auto}
+aside h3{color:var(--soft);font-size:20px}
+.set{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}.set button{display:grid;justify-items:center;gap:3px;padding:2px 0 4px;border-color:transparent;font-size:19px}.set img{width:64px}
+.set button:hover{border-color:var(--line)}.set [aria-pressed=true]{border-color:var(--gold);background:#1e222a}
+#info{min-height:150px;padding:10px 12px;border:2px solid var(--c);box-shadow:inset 0 0 0 2px var(--panel),inset 0 0 0 3px #27343a;display:grid;grid-template-columns:128px 1fr;grid-template-rows:auto auto 1fr;gap:6px 12px;align-content:start}
+#info .tile{width:128px;height:138px;grid-row:1/4;align-self:center}#info h2{font-size:30px;line-height:1;color:var(--c);display:flex;gap:8px;align-items:center}#info h2 img{width:22px}#info small{color:var(--soft);font-size:19px}
+@media (max-width:900px){body{height:auto;grid-template:auto 330px auto/minmax(0,1fr)}aside{border-left:0;border-top:2px solid var(--moss)}#info{order:-1}#tools{margin:0}}
+</style>
+</head>
+<body>
+<h1>Grounds of Forest_Bloom as blocks</h1>
+<header><div id="tools"><button id="board" title="Key B"></button><button id="turn" title="Key Q">Turn</button><button id="trees" title="Key T">Trees</button><button id="soil" title="Key S">4 soil everywhere</button><button id="sound" aria-pressed="true">Sound</button></div></header>
+<main id="play"><canvas id="stage" aria-label="The board. Click a ground to see it work."></canvas></main>
+<aside><section id="info" aria-live="polite"></section><h3>Special ground breaks a rule</h3><div id="special" class="set"></div><h3>Plain dirt changes a number</h3><div id="plain" class="set"></div></aside>
+<!--APP-->
+</body>
+</html>

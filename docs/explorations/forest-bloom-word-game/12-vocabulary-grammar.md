@@ -190,12 +190,16 @@ Design: `.cursor/plans/design/2026-12-25-forest-bloom-tree-groups.md`. The simul
 | L19 | A birth costs both parents a tenth of their whole life, a forced birth too. A tree that would die of it cannot breed. In place of the cost in W7. |
 | L20 | A tree that clears and wakes: the waking takes the living trees in its reach, after it cleared a dead one. Nothing cleared, nobody woken. |
 | L21 | A tree that clears and gives birth takes no partner: of the dead trees it cleared, the one that lived longest goes to the store as an exact copy. It pays for this as for a birth. Too old to pay, it only clears. |
+| L22 | Birth that holds all the time makes no child itself: it lets the living trees in its reach, itself too, breed with each other at the year's end. Both stand in the reach of the same tree. Birth and boost join only a tree whose sentence holds all the time. |
+| L23 | Two trees breed when they touch in a plus, one step up, down, left or right, or by L22. After a child both rest 2 years, whatever their kind. |
 
-L14 to L21 hold for the group set only. In the older sets a child mixes as in L10, and only a forced birth costs its parents, one year (W7).
+L14 to L23 hold for the group set only. In the older sets a child mixes as in L10, and only a forced birth costs its parents, one year (W7).
 
 **L20 is not in the set**, its tree did not pass the test ([recipe 1](../../../.cursor/plans/design/2026-12-25-forest-bloom-recipe-clear-and-wake.md)): only the switch `recipes: ['wake']` makes such a tree.
 
 **L21 is in the set** since 2026-12-25, its tree passed the test ([recipe 2](../../../.cursor/plans/design/2026-12-25-forest-bloom-recipe-clear-and-birth.md)). `recipes: []` plays the set without it. Its sentence says `create copy to store`.
+
+**L22 and L23 are in the group set** since 2026-12-26 (owner, [design](../../../.cursor/plans/design/2026-12-26-forest-bloom-cards-pay-and-linden-hub.md)). Linden is that tree: until then it bred by itself every 2 years. `breedShape: 'square'` gives the 8 cells of L11 back. A birth inside a chain (L18, L19) now happens in no tree of the set.
 
 **L17 to L19 are in the group set** since 2026-12-25 ([design](../../../.cursor/plans/design/2026-12-25-forest-bloom-merging-abilities.md)). They stand in place of L10, L15 and the cost in W7. The simulator still plays the older rule with `breedRule: 'coins'`, and there L15 holds.
 

@@ -4,6 +4,7 @@ import { makeRng } from './rng.js';
 import { PRESETS, HAZEL, REACTION_PRESETS, GROUP_PRESETS } from './presets.js';
 import { effectiveN } from './rules.js';
 import { initSoil } from './soil.js';
+import { giveYears, linkOf, standsOn } from './ground.js';
 
 export const key = (x, y) => `${x},${y}`;
 
@@ -16,7 +17,7 @@ export function makeState(seed, cfg = CONFIG) {
   return state;
 }
 
-// Cells at Chebyshev distance 1..r, self excluded, in cell order (y then x).
+// Cells at Chebyshev distance 1..r, self excluded, in cell order (y then x), then the other end of a Burrow.
 export function inRange(state, x, y, r) {
   const out = [];
   for (let yy = y - r; yy <= y + r; yy++) for (let xx = x - r; xx <= x + r; xx++) {
@@ -24,6 +25,8 @@ export function inRange(state, x, y, r) {
     const c = state.cells.get(key(xx, yy));
     if (c) out.push(c);
   }
+  const far = linkOf(state, x, y);
+  if (far && !out.includes(far)) out.push(far);
   return out;
 }
 
@@ -46,10 +49,12 @@ export function canPlace(state, x, y) {
   return !!c && !c.tree && !c.snag;
 }
 
-export function placeTree(state, genome, x, y, { age = 0, countdown, asleep = false } = {}) {
+export function placeTree(state, genome, x, y, { age, countdown, asleep = false } = {}) {
+  const fresh = age === undefined; age ??= 0; // a tree with an age is put back, not planted
   const tree = { id: state.nextId++, genome, x, y, age, countdown: [], fires: 0, calledBy: new Set(), order: state.nextOrder++, alive: true, cooldown: 0, asleep };
   state.cells.get(key(x, y)).tree = tree;
   state.trees.push(tree);
+  if (fresh && standsOn(state, tree, 'clay')) giveYears(tree);
   tree.countdown = genome.rules.map((r, i) => (countdown ? countdown[i] : r.when.every ? effectiveN(state, tree, i) : 0));
   return tree;
 }

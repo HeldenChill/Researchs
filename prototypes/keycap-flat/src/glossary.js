@@ -3,20 +3,25 @@
 import {KINDS,pure} from './forest.js';
 import {groupOf,ruleOf,doesOf} from './words.js';
 import {ICON,signIcon,partIcon} from './icons.js';
+import {GROUNDS} from './grounds.js';
+import {sign} from './ground-art.js';
+import {canvas} from './pixel-trees.js';
+import {SOLD} from './run.js';
+import {clearsAndBears,isHub} from '../../forestbloom-sim/src/merge.js';
 
 
 const kin=g=>KINDS.map((k,s)=>[k.name,groupOf(pure(s))]).filter(([,x])=>x===g).map(([n])=>n).join(', ');
 const event=on=>({when:{on}}),every={when:{every:2}},whom=(tags,pick)=>({filter:tags&&{tags},pick,do:[{}]}),reach=r=>({reach:r,when:{every:1}});
 // key: [name, kind, color, meaning, sign]
 const does=(name,sign,text)=>[name,'does',ICON[sign][0],text,()=>signIcon(sign)],group=(g,color)=>[g,'whom',color,'One of the four groups: '+kin(g)+'.',()=>partIcon('whom',whom([g]))];
-export const KINDSOF={does:'What it does',whom:'Which trees',when:'When',where:'Where',life:'Life and seeds'};
+export const KINDSOF={does:'What it does',whom:'Which trees',when:'When',where:'Where',life:'Life and cards',ground:'Grounds of a run'};
 export const WORDS={
   points:does('score','points','Points for this tree. Rich dirt and Birch multiply them. A tree that woke it takes the result and multiplies it again.'),
   boost:does('add ×','boost','Raises the multiplier of a tree. With 0.5× more, 20 points become 30.'),
   wake:does('wake','wake','A tree with a clock or “when woken” acts right now. Each tree acts once in a chain.'),
   hurry:does('wake, for years','hurry','The tree acts right now. Then it pays years of its own life.'),
   feed:does('soil','feed','Makes the dirt under a tree rich. 1 soil gives every tree on that cell 0.25× more.'),
-  child:does('breed','child','Two trees make a seed with abilities of both. Each parent pays a tenth of its life.'),
+  child:does('breed','child','Two grown trees that touch in a + make a card with abilities of both. Each pays a tenth of its life, then rests 2 years.'),
   clear:does('clear','clear','Takes a dead tree away. The cell is free again.'),
   strangle:does('strangle','strangle','Takes years from a living tree. With no year left it dies.'),
   broadleaf:group('broadleaf','#7fc457'),conifer:group('conifer','#3fa79c'),flowering:group('flowering','#f39bb0'),pioneer:group('pioneer','#a9c1d3'),
@@ -37,14 +42,15 @@ export const WORDS={
   roots:['joined by roots','where','','Trees that touch each other form one net. It reaches all of them.',()=>partIcon('where',reach({roots:true}))],
   life:['year of life','life','','Each tree can stand a number of years, the white bars. A year taken is a year less.',null],
   age:['age','life','','Years since it was planted. Old trees are worth more here.',null],
-  seed:['seed','life','','A card for your hand. Plant it from next year on, or pay with it.',null]
+  card:['card','life','','A tree for your hand. Plant it, or let another tree absorb it.',null],
+  ...Object.fromEntries(Object.entries(GROUNDS).filter(([k,x])=>x.kind==='plain'||SOLD.includes(k)).map(([k,x])=>[k,[x.name,'ground',x.color,x.text,()=>{const c=canvas(11,11);sign(c.getContext('2d'),k,5,5);return c}]]))
 };
 // Longest first where two could start at the same place.
-const FIND=[['points',/scores?/],['boost',/adds [\d.]+×/],['feed',/adds [\d.]+ soil/],['hurry',/wakes(?=.* pays? )/],['wake',/wakes/],['child',/breeds/],['clear',/clears/],['strangle',/strangles|takes(?= \d+ years? of)/],
+const FIND=[['points',/scores?/],['boost',/adds [\d.]+×/],['feed',/adds [\d.]+ soil/],['hurry',/wakes(?=.* pays? )/],['wake',/wakes/],['child',/breeds?/],['clear',/clears/],['strangle',/strangles|takes(?= \d+ years? of)/],
   ['each',/one tree of each group/],['dead',/dead trees?/],['oldest',/oldest(?= )/],['broadleaf',/broadleaf/],['conifer',/conifer/],['flowering',/flowering/],['pioneer',/pioneer/],
   ['clock',/every (?:\d+ years|year)/],['woken',/when woken/],['planted',/when a tree is planted/],['death',/when a tree dies/],['cleared',/is cleared/],['birth',/when a tree is born/],
   ['near',/next to it|beside it/],['cross',/in a cross/],['diagonal',/on the diagonals/],['far',/up to \d+ cells away/],['roots',/joined by roots/],
-  ['life',/years? of (?:its )?life/],['age',/year of (?:its own |its )?age|its age|age of each/],['seed',/seed/]];
+  ['life',/years? of (?:its )?life/],['age',/year of (?:its own |its )?age|its age|age of each/],['card',/card/]];
 const ANY=new RegExp(FIND.map(([,r])=>'('+r.source+')').join('|'),'gi');
 // A sentence in pieces: {text} or {text,key}. A word is marked once, the first time.
 export function pieces(text){
@@ -82,7 +88,7 @@ export function facts(c){
   const where=reach.roots&&!when.always?w('roots','joined by roots'):(reach.roots?[{range:1}]:parts).map(p=>SPAN[p.shape]?w(...SPAN[p.shape])+', '+n(p.range,'cell')+' far':(p.range??1)<2?w('near','next to it'):w('far','up to '+p.range+' cells away')).join(' and ');
   const [ev,said]=when.every?['clock',when.every===1?'every year':'every '+n(when.every,'year')]:when.on?EVENT[when.on]:['always','always'];
   const does={points:({d})=>w('points','score')+' '+(typeof d.amount==='object'?d.amount.times+' per year of '+w('age','age'):d.amount+(own||one?'':' for each')),boost:({d})=>w('boost','add '+d.amount+'×'),feed:({d})=>w('feed','add '+d.amount+' soil'),wake:()=>w('wake','wake'),hurry:({size})=>w('hurry','wake')+', for '+w('life',n(+size,'year')+' of life'),
-    child:()=>w('child','breed'),clear:()=>w('clear','clear'),strangle:({size})=>w('strangle','strangle')+', takes '+w('life',n(+size,'year')+' of life')};
+    child:()=>isHub(rule)?'let them '+w('child','breed')+' with each other':clearsAndBears(rule)?'give back its '+w('card','card'):w('child','breed'),clear:()=>w('clear','clear'),strangle:({size})=>w('strangle','strangle')+', takes '+w('life',n(+size,'year')+' of life')};
   return [{part:'when',img:partIcon('when',rule),html:w(ev,said)},{part:'whom',img:partIcon('whom',rule),where:partIcon('where',rule),html:own?'itself':pick==='per group'?w('each','one of each group')+' '+where:(one?w('oldest','the oldest')+' ':'')+kinds+' '+where},
     ...doesOf(c.genome).map(x=>({part:'does',sign:x.sign,img:signIcon(x.sign),color:ICON[x.sign][0],size:x.size,html:does[x.sign](x)}))];
 }

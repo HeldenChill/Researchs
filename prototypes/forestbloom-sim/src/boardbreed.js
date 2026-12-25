@@ -1,5 +1,8 @@
-// FBG-14 board breeding: any two adjacent trees, both past their own breedAge and off cooldown.
-import { inRange } from './board.js';
+// FBG-14 board breeding: any two trees that meet, both past their own breedAge and off cooldown.
+import { breedShapeOf } from './groups.js';
+import { isHub } from './merge.js';
+import { reaches } from './reach.js';
+import { auras } from './rules.js';
 import { breedTrees } from './breed.js';
 import { emit } from './waves.js';
 import { mayBreed, payBirth } from './season.js';
@@ -8,16 +11,18 @@ const ready = (state, t) => t.alive && t.age > t.genome.breedAge && (t.cooldown 
 
 export function startCooldown(t) { t.cooldown = t.genome.breedCooldown; }
 
+// Where two trees stand, not their age or rest: beside each other, at the two ends of a Burrow, or both in the region of one hub.
+const hubsOf = (state, t) => [...auras(state, t)].filter(({ step }) => step.op === 'create child').map(({ src }) => src).concat(t.genome.rules.some(isHub) ? t : []);
+export function canMeet(state, a, b) {
+  if (reaches(state, { range: 1, shape: breedShapeOf(state.cfg) === 'plus' ? 'cross' : 'square' }, a, b)) return true;
+  const hubs = hubsOf(state, a);
+  return hubs.length > 0 && hubsOf(state, b).some((h) => hubs.includes(h));
+}
+
 // Each tree breeds at most once per pass. Higher age sum first; ties by lower orders.
 export function boardBreed(state) {
-  const pairs = [];
-  for (const a of state.trees) {
-    if (!ready(state, a)) continue;
-    for (const c of inRange(state, a.x, a.y, 1)) {
-      const b = c.tree;
-      if (b && b.id > a.id && ready(state, b)) pairs.push([a, b]);
-    }
-  }
+  const list = state.trees.filter((t) => ready(state, t)), pairs = [];
+  list.forEach((a, i) => { for (const b of list.slice(i + 1)) if (canMeet(state, a, b)) pairs.push([a, b]); });
   const lo = ([a, b]) => Math.min(a.order, b.order), hi = ([a, b]) => Math.max(a.order, b.order);
   pairs.sort((p, q) => (q[0].age + q[1].age) - (p[0].age + p[1].age) || lo(p) - lo(q) || hi(p) - hi(q));
   const used = new Set();

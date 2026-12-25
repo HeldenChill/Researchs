@@ -1,4 +1,4 @@
-import { groupOf } from './groups.js';
+import { BREED_REST, groupOf } from './groups.js';
 
 // The 9 presets, copied verbatim from docs/explorations/forest-bloom-word-game/03-presets.md.
 export const PRESETS = [
@@ -67,6 +67,7 @@ const GROUP_RULES = {
     do: [{ verb: 'add', amount: -2, to: 'lifespan' }, ...add(age(10))] },
   Maple: { when: { every: 2 }, reach: { range: 1 }, pick: 'per group', do: add(30) },
   Sequoia: { when: { every: 2 }, reach: { range: 0 }, do: add(age(10)) },
+  Linden: { when: { always: true }, reach: { range: 1 }, do: [{ verb: 'change', op: 'create child' }] }, // a hub since 2026-12-26, bred with its oldest neighbour every 2 years before
   Cypress: { when: { on: 'birth' }, reach: { range: 1 }, do: add(age(3)) }, // heard a death until 2026-12-25
 };
 // Walnut stands in Willow's place since 2026-12-25 (design 2026-12-25-forest-bloom-poison-hurry).
@@ -80,5 +81,5 @@ export const GROUP_PRESETS = [
   { name: 'Cypress', lifespan: 12, breedAge: 6, breedCooldown: 3 },
 ].map((p) => {
   const rules = structuredClone(GROUP_RULES[p.name] ? [GROUP_RULES[p.name]] : p.rules);
-  return { ...p, tags: [groupOf(rules[0])], rules };
+  return { ...p, breedCooldown: BREED_REST, tags: [groupOf(rules[0])], rules };
 });

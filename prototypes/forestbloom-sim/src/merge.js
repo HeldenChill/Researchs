@@ -31,13 +31,15 @@ const clears = (rule) => forDead(rule) && has(rule.do, 'clear');
 export const clearsAndWakes = (rule) => clears(rule) && has(rule.do, 'wake');
 // Recipe 2 (design 2026-12-25-forest-bloom-recipe-clear-and-birth, L21): in such a body birth takes no partner, a dead tree gives its own seed.
 export const clearsAndBears = (rule) => clears(rule) && has(rule.do, 'birth');
+// Linden since 2026-12-26: birth that holds all the time makes no child itself, it lets the trees in its reach breed with each other (src/boardbreed.js).
+export const isHub = (rule) => !!rule.when.always && has(rule.do, 'birth');
 
 // Can this ability ever do something in this rule? Years in a rule that wakes on a timer would only repeat the price.
 // recipes: abilities that may join a clearing body, though they do nothing to the dead.
 export function fits(d, rule, recipes = []) {
   const name = abilityOf(d), clear = rule.do.find((x) => abilityOf(x) === 'clear');
   if (recipes.includes(name) && forDead(rule) && clear) return canAct({ ...rule, do: [clear] });
-  if ((name === 'boost') !== !!rule.when.always) return false;
+  if (['boost', 'birth'].includes(name) !== !!rule.when.always) return false; // both hold all the time
   if (name === 'clear' && !forDead(rule)) return false; // it would kill the living
   if (name === 'life' && timedWake(rule)) return false;
   return canAct({ ...rule, do: [d] });

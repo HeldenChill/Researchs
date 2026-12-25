@@ -76,5 +76,4 @@ export function pile(){ // the face-down cards that every new year is dealt from
 }
 // Light on the card under the pointer: slanted bars made of steps.
 export function glint(){const c=canvas(CW,CH),g=c.getContext('2d');for(let y=0;y<CH;y++){const x=Math.round(46-y*.42);rect(g,x,y,9,1,'#ffffff70');rect(g,x+12,y,3,1,'#ffffff50')}return c}
-export const pin=letters(['..oooo..','.orrRRo.','.orrRRo.','..orRo..','.orrRRo.','orrrrRRo','oooooooo','...ww...','...ww...','...w....'],{o:EDGE,r:'#ff6a5a',R:'#c23a3a',w:'#c9d2d8'});
 export const asleep=letters(['oooooooo......','owwwwwwo......','ooooowwo......','...owwo.......','..owwoooooooo.','.owwoooowwwwo.','owwwwwwooowwo.','oooooooo.owwo.','........owwoo.','........owwwwo','........oooooo'],{o:EDGE,w:'#e4f4ff'});

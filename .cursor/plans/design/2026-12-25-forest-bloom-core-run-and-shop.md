@@ -109,6 +109,8 @@ Bots cannot tell if it is fun, but they can stop a target from being impossible.
 
 One worker, under the [CPU budget](../../../memory/2026-12-20-forest-bloom-dead-paths-pass-1-opus-handoff.md#cpu-protection-comes-first).
 
+**Changed later the same day:** the owner found the start too hard. Rounds 1 and 2 now last 6 years, targets are 80, 600, 2,500, 9,300, 14,000. [Numbers and reason](../../../memory/2026-12-25-forest-bloom-core-run-session.md#easier-start-2026-12-25). The table below is the first version.
+
 **Measured 2026-12-25,** two simple bots with the page's rules, `node run-bot.mjs` in `prototypes/keycap-flat`. Targets come from seeds 1 to 60 (120 games) and were judged on seeds 61 to 160.
 
 | After round | 1 | 2 | 3 | 4 | 5 |

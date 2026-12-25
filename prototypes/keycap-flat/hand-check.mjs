@@ -1,6 +1,6 @@
-// Checks the hand, the seed store and the cost of planting, and the small scene every card plays. Under a second.
+// Checks the hand, the store and what a planting costs in cards, and the small scene every card plays. Under a second.
 import assert from 'node:assert/strict';
-import {open,cost,find,payers,missing,spend,keep,add,turn} from './src/hand.js';
+import {open,cost,find,payable,spend,pay,sleeps,add,turn} from './src/hand.js';
 import {KINDS,START,pure,childrenOf,reachOf,ruleOf,year} from './src/forest.js';
 import {scene} from './src/scene.js';
 import {signsOf,groupOf} from './src/words.js';
@@ -15,22 +15,28 @@ assert.equal(J(open(1)),J(first),'same seed, same game');assert.equal(new Set([.
   assert.equal(new Set(Array.from({length:60},(_,n)=>open(n+1).hand.map(c=>c.s)).flat()).size,14);
 }
 {
-  // Free, then 1, then 2. The oldest seeds pay. A played card leaves a hole.
-  let d=turn(first,seeds(4),2);const was=J(d),[a,b,c]=d.hand.map(x=>x.id),all=ids(d);assert.equal(all.length,6);assert.equal(d.year,2);
-  assert.equal(cost(d),0);assert.deepEqual(payers(d,a),[]);
-  const one=spend(d,a);assert.equal(one.hand[0],null);assert.deepEqual(ids(one),all);assert.equal(cost(one),1);assert.deepEqual(payers(one,b),[all[0]]);
-  const two=spend(one,b);assert.deepEqual(ids(two),all.slice(1));assert.equal(cost(two),2);assert.deepEqual(payers(two,c),all.slice(1,3));
-  // A pinned seed does not pay, and neither does the seed that is planted.
-  const pinned=keep(two,all[1]);assert.deepEqual(payers(pinned,c),all.slice(2,4));assert.deepEqual(payers(pinned,all[2]),all.slice(3,5));assert.deepEqual(keep(pinned,all[1]).kept,[]);
-  const seed=spend(pinned,all[2]);assert.deepEqual(ids(seed),[all[1],all[5]]);assert.equal(cost(seed),3);assert.deepEqual(seed.hand,pinned.hand);
-  assert.equal(missing(seed,c),2);assert.equal(spend(seed,c),seed,'too few seeds change nothing');assert.equal(missing(keep(seed,all[1]),c),1,'a pinned seed is missing too');
-  assert.equal(J(d),was,'the old deck is unchanged');
-  // A new year: new hand, free again, pins stay with their seeds.
-  const next=turn(seed,seeds(2),3);assert.equal(cost(next),0);assert.equal(next.hand.filter(Boolean).length,3);assert.deepEqual(ids(next).slice(0,2),[all[1],all[5]]);assert.equal(next.store.length,4);assert.deepEqual(next.kept,[all[1]]);
-  assert.deepEqual(next.store.slice(2).map(c=>c.s),[0,1]);assert.equal(new Set([...next.hand,...next.store].map(c=>c.id)).size,7);
-  // A seed born in the middle of a year sleeps until the next one.
-  const late=add(spend(next,next.hand[0].id),seeds(1)),young=ids(late).at(-1);assert.equal(find(late,young).born,late.year);assert.equal(spend(late,young),late);
-  assert.ok(!payers({...late,plays:9},late.hand[1].id).includes(young));assert.equal(find(late,'nothing'),null);
+  // The example of the owner: three cards, nothing stored. The first tree is free, the second absorbs the third card.
+  const d=open(1,{bare:true}),was=J(d),[a,b,c]=d.hand.map(x=>x.id);assert.equal(cost(d),0);assert.deepEqual(payable(d,a).map(x=>x.id),[b,c]);assert.deepEqual(payable(d).map(x=>x.id),[a,b,c]);
+  const one=spend(d,a,[]);assert.deepEqual(one.hand.map(x=>x?.id),[undefined,b,c]);assert.equal(cost(one),1);
+  const two=spend(one,b,[c]);assert.deepEqual(two.hand,[null,null,null]);assert.equal(cost(two),2);assert.equal(J(d),was,'the old deck is unchanged');
+}
+{ // Only what was chosen goes, dealt and stored cards alike. A wrong choice changes nothing.
+  const d=turn(first,seeds(4),2),was=J(d),[a,b,c]=d.hand.map(x=>x.id),all=ids(d);assert.equal(all.length,6);assert.equal(d.year,2);
+  const two={...d,plays:2};assert.equal(cost(two),2);
+  const both=spend(two,a,[all[3],c]);assert.deepEqual(both.hand.map(x=>x?.id),[undefined,b,undefined]);assert.deepEqual(ids(both),all.filter(x=>x!==all[3]));assert.equal(both.plays,3);
+  const own=spend(two,all[1],[all[0],a]);assert.deepEqual(ids(own),all.slice(2),'a stored card can be planted');assert.deepEqual(own.hand.map(x=>x?.id),[undefined,b,c]);
+  for(const [note,id,paid] of [['too few',a,[b]],['none',a,[]],['left out',a,undefined],['too many',a,[b,c,all[0]]],['one card twice',a,[b,b]],['the tree itself',a,[a,b]],['an unknown card',a,[b,999]],['an unknown tree',999,[b,c]]])assert.equal(spend(two,id,paid),two,note);
+  assert.equal(spend({...d,plays:0},a,[b]).plays,0,'a free tree takes no card');assert.equal(J(d),was);
+  // The shop takes cards the same way.
+  assert.deepEqual(ids(pay(d,[all[2],all[4]],2)),all.filter(x=>x!==all[2]&&x!==all[4]));assert.equal(pay(d,[all[2]],2),d);assert.equal(pay(d,[all[2],all[2]],2),d);assert.equal(pay(d,[all[2],all[3]],1),d);
+  // Free, 1, 2, 3 cards. With the bought rule 0, 0, 1, 2.
+  assert.deepEqual([0,1,2,3].map(plays=>cost({...d,plays})),[0,1,2,3]);assert.deepEqual([0,1,2,3].map(plays=>cost({...d,plays,free2:true})),[0,0,1,2]);
+  // A new year: new hand, free again.
+  const next=turn(both,seeds(2),3);assert.equal(cost(next),0);assert.equal(next.hand.filter(Boolean).length,3);assert.equal(next.store.length,7);
+  assert.deepEqual(next.store.slice(5).map(c=>c.s),[0,1]);assert.equal(new Set([...next.hand,...next.store].map(c=>c.id)).size,10);
+  // A card born this year can neither be planted nor pay until the next one.
+  const late={...add(next,seeds(1)),plays:1},young=ids(late).at(-1),[x]=late.hand;assert.equal(find(late,young).born,late.year);assert.ok(sleeps(late,young));assert.equal(spend({...late,plays:0},young,[]).plays,0);
+  assert.equal(spend(late,x.id,[young]),late);assert.ok(!payable(late,x.id).some(c=>c.id===young));assert.equal(find(late,'nothing'),null);
 }
 let none=0,scenes=0;
 {
@@ -57,4 +63,4 @@ let none=0,scenes=0;
     assert.deepEqual(b.from.map(x=>x.s),b.by.map(k=>START.board[k].s));deck=add(deck,[{...b.card,by:b.from}]);assert.deepEqual(deck.store.at(-1).by,b.from);if(b.card.gift===null&&b.from[0].s!==b.from[1].s)odd++}
   assert.ok(odd>0,'some plain children have two different parents');
 }
-console.log('Hand: cost, payers, pins, sleeping seeds, new years and '+scenes+' card scenes OK');
+console.log('Hand: cost, chosen cards, refused ones, new years and '+scenes+' card scenes OK');

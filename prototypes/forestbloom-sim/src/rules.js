@@ -1,15 +1,17 @@
 // Rule pieces: timers, multiplier, targets, fire.
 import { rootsOf } from './board.js';
-import { covers, reachCells } from './reach.js';
+import { reachCells, reaches } from './reach.js';
 import { killTree, mayBreed, takeYears } from './season.js';
 import { breedTrees } from './breed.js';
 import { startCooldown } from './boardbreed.js';
 import { isV1, soilMult } from './soil.js';
+import { groundBoost, groupsOf, GROUPS, standsOn } from './ground.js';
 
 // `every` plus all `modify timer` from living `always` trees whose range holds this tree; minimum 1.
 export function effectiveN(state, tree, i) {
   let n = tree.genome.rules[i].when.every;
   for (const { src, step } of auras(state, tree)) if (step.verb === 'modify' && step.what === 'timer') n += step.by;
+  if (standsOn(state, tree, 'sunny')) n -= 1;
   return Math.max(1, n);
 }
 
@@ -20,8 +22,8 @@ function* auras(state, tree) {
     for (const r of src.genome.rules) {
       if (!r.when.always) continue;
       const aura = r.reach.roots ? { range: 1 } : r.reach; // roots aura: range 1, as before shapes
-      if (!covers(aura, tree.x - src.x, tree.y - src.y)) continue;
-      if (r.filter && !r.filter.tags.some((t) => tree.genome.tags.includes(t))) continue;
+      if (!reaches(state, aura, src, tree)) continue;
+      if (r.filter && !r.filter.tags.some((t) => groupsOf(state, tree).includes(t))) continue;
       for (const step of r.do) yield { src, step };
     }
   }
@@ -31,8 +33,8 @@ export { auras };
 export function multiplier(state, tree) {
   const cell = state.cells.get(`${tree.x},${tree.y}`);
   let m = isV1(state) ? soilMult(cell) : 1; // v1: M0 holds the neutral 1, so it replaces both the 1 and the soil term
-  for (const { step } of auras(state, tree)) if (step.verb === 'boost') m += step.amount;
-  return m + (isV1(state) ? 0 : state.cfg.soilBonus * cell.soil) + state.cfg.graftBonus * (tree.level ?? 0);
+  for (const { src, step } of auras(state, tree)) if (step.verb === 'boost') m += step.amount * (standsOn(state, src, 'twin') ? 2 : 1);
+  return m + groundBoost(state, tree) + (isV1(state) ? 0 : state.cfg.soilBonus * cell.soil) + state.cfg.graftBonus * (tree.level ?? 0);
 }
 
 // Target cells. kind 'cells' without tags keeps every cell in reach, empty ones too. A `deadwood` filter matches snags only; any other filter, or none, matches living trees only.
@@ -43,12 +45,17 @@ export function selectTargets(state, tree, rule) {
   const tags = rule.filter?.tags;
   let out = rule.kind === 'cells' && !tags ? cells : tags?.includes('deadwood')
     ? cells.filter((c) => c.snag && c.snag.tags.some((t) => tags.includes(t)))
-    : cells.filter((c) => c.tree && (!tags || c.tree.genome.tags.some((t) => tags.includes(t))));
+    : cells.filter((c) => c.tree && (!tags || groupsOf(state, c.tree).some((t) => tags.includes(t))));
   if (rule.pick === 'per group') { // FBW-25 one per group: the oldest tree of each group, ties by lower order
     const top = new Map();
     for (const { tree: t } of out) {
       const best = t && top.get(t.genome.tags[0]);
-      if (t && (!best || t.age > best.age || (t.age === best.age && t.order < best.order))) top.set(t.genome.tags[0], t);
+      if (t && !standsOn(state, t, 'wild') && (!best || t.age > best.age || (t.age === best.age && t.order < best.order))) top.set(t.genome.tags[0], t);
+    }
+    // Then each tree on Wild fills one empty group, its own first. The oldest chooses first.
+    for (const { tree: t } of out.filter((c) => c.tree && standsOn(state, c.tree, 'wild')).sort((a, b) => b.tree.age - a.tree.age || a.tree.order - b.tree.order)) {
+      const group = [t.genome.tags[0], ...GROUPS].find((g) => !top.has(g));
+      if (group) top.set(group, t);
     }
     const keep = new Set(top.values());
     out = out.filter((c) => keep.has(c.tree));

@@ -1,5 +1,5 @@
 // Breeding (04 section 3): each part from one parent, repair, mutation by one step in a list.
-import { breedRuleOf, grouped, groupOf, canAct } from './groups.js';
+import { BREED_REST, breedRuleOf, grouped, groupOf, canAct } from './groups.js';
 import { driftStats, mergeTrees, everyAbilityActs, reachFits } from './merge.js';
 
 export const MUTATION_LISTS = {
@@ -117,7 +117,7 @@ function breedMerged(a, b, rng, cfg) {
   }
   // Breeding age and rest are no parts of their own: they follow life, also after a mutation of it.
   return { name: `${kindOfName(body.name)} x ${kindOfName(other.name)} g${gen}`, ...child,
-    breedAge: Math.max(1, Math.round(child.lifespan / 2)), breedCooldown: 3, lineage: { parents: [a.name, b.name], gen } };
+    breedAge: Math.max(1, Math.round(child.lifespan / 2)), breedCooldown: BREED_REST, lineage: { parents: [a.name, b.name], gen } };
 }
 
 // 'coins', the rule of the older sets: each part from one parent by a coin. Age rule: job and body from a, the older; when, whom and reach from b.
@@ -132,8 +132,7 @@ export function breed(a, b, rng, cfg) {
   const sel = ruleOf(rest());
   let when = structuredClone(ruleOf(rest()).when);
   const doSteps = structuredClone(ruleOf(doP).do);
-  const needsAlways = ['boost', 'modify'].includes(doSteps[0].verb);
-  if (needsAlways !== !!when.always) when = structuredClone(ruleOf(doP).when); // repair
+  if (!!ruleOf(doP).when.always !== !!when.always) when = structuredClone(ruleOf(doP).when); // repair: what holds all the time stays so, nothing else starts to
   let rule = { when, reach: structuredClone(ruleOf(rest()).reach) };
   if (sel.filter) rule.filter = structuredClone(sel.filter);
   if (sel.pick !== undefined) rule.pick = sel.pick;

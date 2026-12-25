@@ -3,6 +3,7 @@ import {canvas,clusterOf,sprite,draw,coat,FX,FY} from './pixel-trees.js';
 import {N,W,H,tile,edge} from './land.js';
 import {icon,partIcon,signIcon} from './icons.js';
 import {ruleOf,doesOf,drift} from './words.js';
+import {isHub} from '../../forestbloom-sim/src/merge.js';
 import {scene} from './scene.js';
 import {stand,sink,network,birth,squeeze,strip,CREEP} from './life.js';
 import {sprite as letters} from './score-looks.js';
@@ -22,8 +23,8 @@ export function parts(cell){
   const d=drift(cell),luck=[d.when,d.range,0,...d.abilities];
   return [...['when','where','whom'].map(part=>({part,img:partIcon(part,ruleOf(cell))})),...doesOf(cell.genome).map((x,k)=>({part:x.sign,img:signIcon(x.sign),size:x.size,kind:cell.gift===null?null:k?cell.gift:cell.s}))].map((p,k)=>({...p,luck:luck[k]??0}));
 }
-const SEED=['...ab..','..aab..','.aaaab.','aAaaabb','aAaaabb','aaaaabb','.aaabb.','..abb..'];
-export const goldSeed=letters(SEED,{a:'#ffd23e',A:'#fffbd0',b:'#b87412'}),noSeed=letters(SEED,{a:'#3a2226',A:'#3a2226',b:'#ff5a4a'});
+// A small face-down card, as on the pile: what a price is counted in.
+export const cardBack=letters(['.ooooooooo.','opppppppppo','opgglglggpo','opglggglgpo','oplggygglpo','opggyyyggpo','opggyyyggpo','opggyyyggpo','oplggygglpo','opglggglgpo','opgglglggpo','opppppppppo','.ooooooooo.'],{o:'#1c1a26',p:'#efe6d0',g:'#3f655d',l:'#5b877c',y:'#ffd23e'});
 
 // ---------- the small board ----------
 const tiles=new Map(),ground=(j,lv)=>{const key=j*7+lv;if(!tiles.has(key)){const c=canvas(W,H);tile(c.getContext('2d'),j,lv,0,0);tiles.set(key,c)}return tiles.get(key)};
@@ -60,7 +61,9 @@ export function demo(g,cell,ms){
   }
   const [mx,my]=spot(at);
   for(const [n,{d,sign,worth,cells,act,fly,over,born}] of turns.entries())if(sign==='child'){ // two parents, or a dead tree whose seed rises from its stump
-    for(const j of cells){const c=board[j];birth(g,c.dead?[spot(j),spot(j)]:[spot(at),spot(j)],[mx,g.canvas.height+12],c.dead?c:{...cell,by:[cell,c]},born)}
+    // Linden has no child itself: the first and the last tree around it have one.
+    const pair=isHub(ruleOf(cell))&&cells.length>1&&[cells[0],cells.at(-1)];if(pair){const by=pair.map(j=>board[j]);birth(g,pair.map(spot),[mx,g.canvas.height+12],{...by[0],by},born)}
+    else for(const j of cells){const c=board[j];birth(g,c.dead?[spot(j),spot(j)]:[spot(at),spot(j)],[mx,g.canvas.height+12],c.dead?c:{...cell,by:[cell,c]},born)}
   }else if(sign==='strangle'||sign==='hurry'){
     for(const j of cells){const [x,y]=spot(j);if(act>0&&over<1)strip(g,board[j],x,y+H/2-5,[{years:worth,why:sign==='hurry'?'toll':'strangle',u:act}]);if(sign==='hurry'&&act>.1&&act<1)icon(g,sign,Math.round(x),Math.round(y-20-8*easeOutBack(between(act,.1,.5))))}
   }else if(sign==='points'){ // points come out of what it counts and fly to the tree
@@ -69,11 +72,4 @@ export function demo(g,cell,ms){
   }else if(act>.1&&out<1&&!turns[n+1]?.act)for(const j of cells){const [x,y]=spot(j);icon(g,sign,Math.round(x),Math.round(y-20-8*easeOutBack(between(act,.1,.5))))}
   // What starts it stands over the tree until the rule has acted.
   if(pop>0&&turns[0].act<.6){const z=2*easeOutBack(pop),s=partIcon('when',ruleOf(cell)),w=Math.max(1,Math.round(11*z));g.fillStyle='#0b0d11';g.fillRect(Math.round(mx-w/2)-2,Math.round(my-46-w/2)-2,w+4,w+4);g.drawImage(s,Math.round(mx-w/2),Math.round(my-46-w/2),w,w)}
-}
-// ---------- cards and seeds in the air ----------
-// node = a whole card, a seed or only its picture.
-export function fly(node,[x,y],[tx,ty],ms,{turn=0,size=1,wait=0}={}){
-  const e=node.cloneNode(true),dx=tx-x,dy=ty-y,move=(k,up,s,r)=>`translate(-50%,-50%) translate(${dx*k}px,${dy*k-up}px) rotate(${r}deg) scale(${s})`;
-  e.className=(node.classList[0]??'')+' flying';delete e.dataset.id;Object.assign(e.style,{left:x+'px',top:y+'px'});document.body.append(e);
-  e.animate([{transform:move(0,0,size,turn)},{transform:move(.5,46,size*1.12,turn*.4),offset:.5,easing:'ease-in'},{transform:move(1,0,size*.4,0)}],{duration:ms,delay:wait,easing:'ease-out',fill:'both'}).onfinish=()=>e.remove();
 }

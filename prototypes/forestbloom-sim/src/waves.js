@@ -1,6 +1,6 @@
 // Snapshot wave chain engine (design 2026-12-17 T4 to T7). Used when cfg.chainMode === 'waves'.
 import { rootsOf } from './board.js';
-import { covers, reachCells } from './reach.js';
+import { covers, reachCells, reaches } from './reach.js';
 import { selectTargets, multiplier } from './rules.js';
 import { killTree, mayBreed, payBirth, takeYears } from './season.js';
 import { breedRuleOf } from './groups.js';
@@ -9,6 +9,7 @@ import { breedTrees } from './breed.js';
 import { startCooldown } from './boardbreed.js';
 import { isV1, isSoilStep, applySoil, chargeRun } from './soil.js';
 import { distribute } from './distribution.js';
+import { echoes, groundAt, groundParts, linkOf, standsOn, yearsFor } from './ground.js';
 
 // T5 apply order: helpful first, kill and remove last.
 const RANK = { add: 0, transfer: 0.3, convert: 0.6, boost: 1, modify: 2, activate: 3, 'create child': 4, remove: 5 };
@@ -18,6 +19,13 @@ const dist = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 // toll: years a woken tree pays after it has acted (L16).
 export function emit(state, type, source, affected, cell, origin = 'auto', by = null, toll = 0) {
   state.events.push({ by, origin, toll, type, sourceId: source?.id ?? source ?? null, affectedId: affected?.id ?? affected ?? null, cell: { x: cell.x, y: cell.y } });
+  // Warm: what is planted there wakes at once, woken by nobody.
+  if (type === 'neighbor planted' && standsOn(state, source, 'warm')) emit(state, 'activate', source, source, cell, origin);
+  // Seedbed: whatever dies there leaves an exact copy as a seed, free. That is a birth, by the same cause.
+  if (type === 'death' && groundAt(state, cell.x, cell.y) === 'seedbed') {
+    state.born.push({ child: structuredClone(source.genome), parent: source, partner: null, from: 'seedbed' });
+    emit(state, 'birth', source, null, cell, origin, by);
+  }
 }
 
 const awake = (t) => t.alive && !t.asleep;
@@ -30,19 +38,28 @@ function hears(state, t, rule, cell) {
   return (cell.x === t.x && cell.y === t.y) || covers(rule.reach, cell.x - t.x, cell.y - t.y);
 }
 
+// The same through a Burrow: what happens on the other end is heard beside the tree. Gives the cell the tree stands on, or undefined.
+function hearsFar(state, t, rule, cell) {
+  const far = linkOf(state, t.x, t.y);
+  if (!far || far.x !== cell.x || far.y !== cell.y) return undefined;
+  return rule.reach.roots || reaches(state, rule.reach, t, cell) ? state.cells.get(`${t.x},${t.y}`) : undefined;
+}
+
 // Listeners for one event, gated by T6 once per event.
 function listenersOf(state, ev) {
   const out = [];
   let joined = false; // a tree already due takes this caller too
+  const echo = echoes(state, ev);
   for (const t of state.trees) {
     if (!awake(t)) continue;
     const key = once(state) ? `${t.id}` : `${t.id}|${ev.type}|${ev.sourceId}|${ev.affectedId}`; // fireOnce: SF-6, lab only
     const rules = [];
+    let far; // heard only because of this ground: Burrow or Echo
     t.genome.rules.forEach((r, i) => {
       if (!mature(t, r)) return;
       if (ev.type === 'activate') {
         if (ev.affectedId === t.id && (r.when.every || r.when.on === 'activate')) rules.push(i);
-      } else if (r.when.on === ev.type && !(ev.type === 'neighbor planted' && ev.sourceId === t.id) && hears(state, t, r, ev.cell)) rules.push(i);
+      } else if (r.when.on === ev.type && !(ev.type === 'neighbor planted' && ev.sourceId === t.id) && (hears(state, t, r, ev.cell) || (far = hearsFar(state, t, r, ev.cell) ?? echo))) rules.push(i);
     });
     if (!rules.length) continue;
     if (state.answered.has(key)) {
@@ -54,6 +71,7 @@ function listenersOf(state, ev) {
       continue;
     }
     state.answered.add(key);
+    if (far) state.onFar?.(far); // the page shows it, nothing else reads it
     for (const i of rules) { const f = { tree: t, i, event: ev.type, origin: ev.origin, wakers: ev.by ? [ev.by] : [], toll: ev.toll }; out.push(f); state.waveDue?.set(t.id, f); }
   }
   state.onEvent?.(ev, out.length > 0 || joined); // experiments count events here; nothing else reads it
@@ -61,7 +79,7 @@ function listenersOf(state, ev) {
 }
 
 function rawAmount(state, step, cell) {
-  const age = cell.tree?.age ?? cell.snag?.lived ?? 0;
+  const age = yearsFor(cell);
   return typeof step.amount !== 'object' ? step.amount
     : step.amount.read === 'seeds' ? (state.seeds ?? 0) * step.amount.times : age * step.amount.times;
 }
@@ -120,7 +138,8 @@ export function runWaves(state, seeds) {
     // Collect against the unmutated board: this is the wave snapshot.
     const planned = [], debts = [], callers = new Map(); // L20: entry of a clearing tree -> the living in its reach, called when it clears
     const bearers = new Map(); // L21: entry of a clearing tree -> itself and the dead trees it cleared
-    for (const f of fires) {
+    // Twin: the job is done twice in the same wave, for the same callers, and paid once.
+    for (const f of fires.flatMap((f) => (standsOn(state, f.tree, 'twin') ? [f, { ...f, toll: 0 }] : [f]))) {
       const { tree, i } = f;
       if (!awake(tree)) continue;
       const rule = tree.genome.rules[i];
@@ -128,6 +147,7 @@ export function runWaves(state, seeds) {
       const entry = { season: state.season, wave: waves, listenerId: tree.id, name: tree.genome.name, rule: i, event: f.event, origin: f.origin,
         targets: targets.map((c) => `${c.x},${c.y}`), fizzled: [], gained: 0, base: 0, own: multiplier(state, tree), wakers: f.wakers ?? [] };
       if (isV1(state)) { entry.cell = `${tree.x},${tree.y}`; entry.soil = []; entry.mcUsed = state.cells.get(entry.cell).mc; }
+      const land = groundParts(state, tree); if (land.length) entry.ground = land; // as it is now, a Well can grow later in this chain
       state.chainLog.push(entry); run.push(entry);
       tree.fires++;
       if (f.toll) debts.push({ tree, years: f.toll, entry });

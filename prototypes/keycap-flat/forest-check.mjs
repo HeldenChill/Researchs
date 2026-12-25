@@ -8,7 +8,7 @@ import {placeStep,endSeason} from '../forestbloom-sim/src/economy.js';
 import {makeRng} from '../forestbloom-sim/src/rng.js';
 import {breed} from '../forestbloom-sim/src/breed.js';
 import {mergeTrees,abilitiesOf,abilityOf} from '../forestbloom-sim/src/merge.js';
-import {N,CFG,KINDS,START,pure,cardOf,childrenOf,lifeLeft,marksOf,plant,year,reachOf,pairs,birthPrice,laterMates} from './src/forest.js';
+import {N,CFG,KINDS,START,pure,cardOf,childrenOf,lifeLeft,marksOf,plant,year,reachOf,noLand,pairs,birthPrice,laterMates,kin} from './src/forest.js';
 import {news,causes,lostTo} from './src/news.js';
 
 os.setPriority(os.constants.priority.PRIORITY_BELOW_NORMAL);const pacer=makePacer(); // the CPU budget of this PC
@@ -41,11 +41,14 @@ assert.deepEqual([marksOf(cell(8,.8,3)),marksOf(cell(8,0,0)),marksOf(cell(4,1,3)
   const r=year(...at({14:T('Walnut'),15:T('Oak',{age:11,wait:2})}),1),[s]=r.steps;near(r.gained,20);
   assert.deepEqual(s.deaths,[{i:15,how:'toll',by:[14],add:0}]);assert.equal(s.board[15].lived,11);assert.equal(s.soil[15],11);
 }
-{ // Linden breeds with the oldest neighbor, both pay a tenth of their life, Cypress hears it.
-  const r=year(...at({14:T('Linden'),15:T('Cypress',{age:4}),20:T('Oak',{age:2})}),1),[s]=r.steps;near(r.gained,9);
-  assert.equal(s.births.length,1);assert.deepEqual([s.births[0].by,s.births[0].forced,s.births[0].back],[[14,15],true,false]);assert.deepEqual(s.births[0].from.map(c=>c.s),[kind('Linden'),kind('Cypress')]);
-  assert.deepEqual(s.paid.map(p=>[p.i,p.by,p.why]),[[14,14,'birth'],[15,15,'birth']]);near(s.paid[0].years,.8);near(s.paid[1].years,1.2);
-  assert.deepEqual([s.board[14].rest,s.board[15].rest],[3,3]);near(s.board[15].worn,1.2);
+const corners=(more={})=>at({7:T('Oak',{age:6,wait:2}),21:T('Oak',{age:6,wait:2}),...more});
+{ // Linden lets the trees around it breed with each other. Both pay a tenth of their life and rest 2 years, Linden pays nothing.
+  const r=year(...corners({14:T('Linden')}),1),[s]=r.steps;near(r.gained,0);
+  assert.equal(s.births.length,1);assert.deepEqual([s.births[0].by,s.births[0].forced,s.births[0].back],[[7,21],false,false]);assert.deepEqual(s.births[0].from.map(c=>c.s),[kind('Oak'),kind('Oak')]);
+  assert.deepEqual(s.paid,[{i:7,by:7,years:1.2,why:'birth'},{i:21,by:21,years:1.2,why:'birth'}]);
+  assert.deepEqual([7,21,14].map(i=>[s.board[i].rest,s.board[i].worn]),[[2,1.2],[2,1.2],[0,0]]);
+  assert.deepEqual(byOf(year(...corners(),1)),[],'without Linden corners do not touch');
+  assert.deepEqual(byOf(year(...corners({14:T('Linden',{age:7})}),1)),[],'a Linden that dies this year joins nobody any more');
 }
 { // Two trees grown side by side breed at the year's end, and Cypress hears that in the second step.
   const r=year(...at({14:T('Oak',{age:6,wait:2}),15:T('Maple',{age:7,wait:2}),20:T('Cypress',{age:3})}),1),[a,b]=r.steps;
@@ -67,17 +70,19 @@ const [seeder]=childrenOf(pure(kind('Rowan')),pure(kind('Linden')));
 }
 { // The first board of the page.
   const {board,soil}=START;assert.equal(new Set(board.filter(c=>c&&!c.dead).map(c=>c.s)).size,14);
-  const p=plant(board,soil,32,pure(kind('Birch')),1),[s]=p.steps;near(p.gained,2340.9375);assert.deepEqual([0,1,2].map(w=>s.fires.filter(f=>f.wave===w).length),[1,17,1]);assert.equal(s.births.length,2);assert.equal(s.fires[0].i,31);
-  const y=year(board,soil,1);near(y.gained,586.375);assert.deepEqual(byOf(y),[[8,14],[13,14],[25,31]]);
+  const p=plant(board,soil,32,pure(kind('Birch')),1),[s]=p.steps;
+  // Until 2026-12-26 two Lindens were woken too, 17 fires, and their two births woke the Cypress: 39 points × 1.75 for each, × 2.25 and × 1.25, 238.875 of the 936.375 points that reached Aspen. 697.5 × 2.5 are left.
+  near(p.gained,1743.75);assert.deepEqual([0,1,2].map(w=>s.fires.filter(f=>f.wave===w).length),[1,15,0]);assert.equal(s.births.length,0);assert.equal(s.fires[0].i,31);
+  const y=year(board,soil,1);near(y.gained,586.375-238.875);assert.deepEqual(byOf(y),[[25,31]]); // the same 238.875 points of the Cypress. Walnut and Aspen side by side stay
   assert.deepEqual(pairs(board,soil,1),byOf(y));
-  assert.equal(y.steps[0].paid.filter(q=>q.i===14&&q.why==='birth').length,2,'bred twice, paid twice');
 }
 { // The two children of a pair, without luck.
   const kids=(a,b)=>childrenOf(pure(kind(a)),pure(kind(b))).map(c=>[c.s,c.gift,doing(c)]);
-  assert.deepEqual(kids('Rowan','Linden'),[[kind('Rowan'),kind('Linden'),'clear,birth'],[kind('Linden'),kind('Rowan'),'birth,points']]);
+  assert.deepEqual(kids('Rowan','Linden'),[[kind('Rowan'),kind('Linden'),'clear,birth'],[kind('Linden'),null,'birth']]);
+  assert.deepEqual(kids('Birch','Linden'),[[kind('Birch'),kind('Linden'),'boost,birth'],[kind('Linden'),kind('Birch'),'birth,boost']]);
   assert.deepEqual(kids('Oak','Birch'),[[kind('Oak'),null,'points'],[kind('Birch'),null,'boost']]);
   assert.deepEqual(kids('Oak','Oak'),[[kind('Oak'),null,'points']]);
-  assert.equal(childrenOf(pure(kind('Linden')),pure(kind('Rowan')))[0].genome.rules[0].do[1].amount,10,'a joined ability starts small');
+  assert.equal(childrenOf(pure(kind('Alder')),pure(kind('Rowan')))[0].genome.rules[0].do[1].amount,10,'a joined ability starts small');
   // An ability that came from a grandparent still names that grandparent.
   const [half]=childrenOf(pure(kind('Oak')),pure(kind('Aspen')));assert.deepEqual([half.gift,doing(half)],[kind('Aspen'),'points,wake']);
   const later=childrenOf(pure(kind('Hawthorn')),half).find(c=>c.s===kind('Hawthorn'));assert.deepEqual([doing(later),later.gift],['points,wake',kind('Aspen')]);
@@ -89,10 +94,12 @@ const [seeder]=childrenOf(pure(kind('Rowan')),pure(kind('Linden')));
   assert.deepEqual(hit(at({14:T('Maple'),15:T('Oak'),13:T('Birch'),8:T('Aspen'),20:T('Yew',{age:0}),21:T('Hawthorn',{age:4})})[0],14),[8,20,21]);
   const roots=reachOf(at({14:T('Aspen'),15:T('Oak'),16:T('Birch'),17:T('Hawthorn'),30:T('Oak')})[0],14);assert.deepEqual(roots.hit,[15,17],'Birch cannot be woken, 30 is not joined');assert.deepEqual(roots.edges,[[14,15],[15,16],[16,17]]);assert.equal(roots.depth.get(17),3);
   assert.deepEqual(hit(at({14:T('Rowan'),15:T('Oak'),13:dead('Fig',4)})[0],14),[13]);
-  // One birth at a time: from the dead the seed of the one that lived longest, among the living the oldest that may still breed. Too old to pay, it only clears.
+  // From the dead one card: of the one that lived longest. Too old to pay, it only clears.
   const does=(b,i)=>Object.fromEntries(reachOf(b,i).acts),two=o=>at({14:{...seeder,age:2,...o},8:dead('Oak',5),13:dead('Fig',7),15:dead('Yew',7)})[0];
   assert.deepEqual(does(two({}),14),{8:['clear'],13:['clear','birth'],15:['clear']});assert.deepEqual(does(two({age:9}),14),{8:['clear'],13:['clear'],15:['clear']});
-  const [mixer]=childrenOf(pure(kind('Alder')),pure(kind('Linden')));assert.deepEqual(does(at({14:{...mixer,age:2},8:T('Yew',{age:3}),13:T('Maple',{age:5}),15:T('Yew',{age:11})})[0],14),{8:['soil'],13:['soil','birth'],15:['soil']});
+  // Linden joins every tree around it that may still breed. The Yew of 11 years would die of the price.
+  const around=c=>does(at({14:{...c,age:2},8:T('Yew',{age:3}),13:T('Maple',{age:5}),15:T('Yew',{age:11})})[0],14),[hub]=childrenOf(pure(kind('Birch')),pure(kind('Linden')));
+  assert.deepEqual(around(pure(kind('Linden'))),{8:['birth'],13:['birth']});assert.deepEqual(around(hub),{8:['boost','birth'],13:['boost','birth'],15:['boost']});
   // A boost also helps a tree that only wakes others: it multiplies what comes back.
   assert.deepEqual(hit(at({14:T('Birch'),15:T('Aspen'),13:T('Alder'),20:T('Oak')})[0],14),[15,20]);
 }
@@ -110,8 +117,8 @@ assert.ok(Math.abs(lifeLeft(T('Alder',{age:3,worn:.8}))-4.2)<1e-9);
 // ---------- what a move did to lives ----------
 assert.deepEqual(['Birch','Aspen','Rowan','Oak'].map(n=>birthPrice(pure(kind(n)))),[.4,.8,1,1.2]);
 { // Every year lost is remembered by cause, on the living tree and on its stump.
-  const [born]=year(...at({14:T('Linden'),15:T('Cypress',{age:4}),20:T('Oak',{age:2})}),1).steps;
-  assert.deepEqual([born.board[14].lost,born.board[15].lost,born.board[20].lost],[{birth:.8,kids:1},{birth:1.2,kids:1},undefined]);
+  const [born]=year(...corners({14:T('Linden')}),1).steps;
+  assert.deepEqual([7,21,14].map(i=>born.board[i].lost),[{birth:1.2,kids:1},{birth:1.2,kids:1},undefined]);
   assert.deepEqual(year(...at({14:T('Fig'),15:T('Oak',{age:3})}),1).steps[0].board[15].lost,{strangle:2});
   assert.deepEqual(year(...at({14:T('Fig'),15:T('Oak',{age:8,worn:2,wait:2,lost:{birth:2,kids:2}})}),1).steps[0].board[15].lost,{birth:2,kids:2,strangle:2});
   assert.deepEqual(year(...at({14:T('Walnut'),15:T('Sequoia',{age:4,wait:2})},{15:2}),1).steps[0].board[15].lost,{toll:1});
@@ -128,6 +135,19 @@ assert.deepEqual(['Birch','Aspen','Rowan','Oak'].map(n=>birthPrice(pure(kind(n))
     assert.equal(said,real,a+' beside '+b+' of age '+age);met[real?1:0]++;
   }
   assert.ok(met[0]>30&&met[1]>100,'both answers happen: '+met);
+  // The same through a Linden, as long as it stands. This one never has a child itself: it rests.
+  assert.deepEqual(laterMates(at({7:T('Oak',{age:0}),21:T('Oak'),14:T('Linden',{age:0,rest:99})})[0],7),[{j:21,years:7}],'the seventh year is its last');
+  assert.deepEqual(laterMates(at({7:T('Oak',{age:0}),21:T('Oak'),14:T('Linden',{age:1,rest:99})})[0],7),[],'dead before they are grown');
+  assert.deepEqual(laterMates(at({7:T('Oak',{age:0}),21:T('Oak')})[0],7),[]);
+  const rnd=makeRng(9),seen=[0,0];
+  for(let k=0;k<40;k++){
+    await pacer.tick();
+    const c=7*(1+rnd.int(4)),[p,q]=rnd.pick([[-7,7],[-5,5],[-7,-5],[-6,1],[-1,1],[-7,6],[-1,-6],[-6,7]]).map(d=>c+d),a=rnd.pick(quiet),b=rnd.pick(quiet);
+    let [board,ground]=at({[p]:T(a,{age:0,wait:2}),[q]:T(b,{age:rnd.int(KINDS[kind(b)].lifespan),wait:2}),[c]:T('Linden',{age:rnd.int(3),rest:99})});const said=laterMates(board,p).find(m=>m.j===q)?.years??0;let real=0;
+    for(let n=1;n<=14&&!real;n++){const r=year(board,ground,n);if(byOf(r).some(l=>l.includes(p)&&l.includes(q)))real=n;({board,soil:ground}=r.steps.at(-1))}
+    assert.equal(said,real,a+' in '+p+' and '+b+' in '+q+', Linden in '+c);seen[real?1:0]++;
+  }
+  assert.ok(seen[0]>5&&seen[1]>5,'both answers happen: '+seen);
 }
 assert.deepEqual([lostTo({birth:2.4,kids:2,strangle:2}),lostTo({toll:1}),causes({strangle:2}),causes({birth:4.8,strangle:2})],['2.4 years to births, 2 to strangling','1 year to being woken','strangling took 2','births took 4.8, strangling 2']);
 const name=c=>c.genome.name,told=(result,board)=>news(result,board,name).map(n=>n.why+': '+n.text);
@@ -136,8 +156,8 @@ assert.deepEqual(yearOf({14:T('Fig'),15:T('Oak',{age:3})}),['strangle: Strangler
 assert.deepEqual(yearOf({14:T('Fig'),15:T('Oak',{age:8,worn:2,wait:2,lost:{birth:2,kids:2}})}),['death: Strangler Fig strangled Oak to death, at 8 of 12 years. Births had taken 2.']);
 assert.deepEqual(yearOf({14:T('Walnut'),15:T('Sequoia',{age:4,wait:2})}),['toll: Walnut woke Sequoia: −1 year.']);
 assert.deepEqual(yearOf({14:T('Walnut'),15:T('Oak',{age:11,wait:2})}),['death: Walnut woke Oak for its last year, at 11 of 12 years.']);
-assert.deepEqual(yearOf({14:T('Linden'),15:T('Cypress',{age:4}),20:T('Oak',{age:2})}),['birth: Births took years: Cypress 1.2 and Linden 0.8.']);
-assert.deepEqual(yearOf({14:T('Linden'),15:T('Oak'),30:T('Linden'),31:T('Oak')}),['birth: Births took years: 2 Oaks 1.2 each and 2 Lindens 0.8 each.'],'parents of one name and price are counted');
+assert.deepEqual(yearOf({14:T('Linden',{age:4}),15:T('Cypress',{age:6})}),['birth: Births took years: Cypress 1.2 and Linden 0.8.']);
+assert.deepEqual(yearOf({14:T('Linden',{age:4}),15:T('Oak',{age:6,wait:2}),30:T('Linden',{age:4}),31:T('Oak',{age:6,wait:2})}),['birth: Births took years: 2 Oaks 1.2 each and 2 Lindens 0.8 each.'],'parents of one name and price are counted');
 assert.deepEqual(yearOf({14:T('Birch',{age:3})}),['death: Birch died of old age.']);
 assert.deepEqual(yearOf({14:T('Birch',{age:3}),17:T('Birch',{age:3})}),['death: 2 Birches died of old age.']);
 assert.deepEqual(yearOf({14:T('Birch',{age:3}),17:T('Aspen',{age:7,worn:.8,lost:{birth:.8,kids:1}})}),['death: Birch and Aspen died of old age.'],'it reached its full age');
@@ -146,10 +166,10 @@ assert.deepEqual(yearOf({14:T('Oak',{age:3,wait:2})}),[]);
   const short=T('Sequoia',{age:9,worn:2,wait:2,lost:{birth:2,kids:2}}),line='death: Sequoia died early, at 10 of 12 years: births took 2.';
   assert.deepEqual(yearOf({0:short,2:short,4:short,12:short,14:short}),[line,line,line,'death: 2 more trees died early.']);
 }
-{ // The case that hid: a half-grown Cypress, four births and the Fig.
+{ // The case that hid: a half-grown Cypress, dead of births and the Fig. The Fig is seen on the first board, the end by hand.
   const {board,soil}=START,p=plant(board,soil,32,pure(kind('Birch')),1),planted=[...board];planted[32]={...pure(kind('Birch')),age:0,worn:0};
   assert.ok(told(p,planted).includes('strangle: Strangler Fig strangled Cypress and Maple: −2 years each.'),told(p,planted).join('|'));
-  const after=p.steps.at(-1),next=told(year(after.board,after.soil,2),after.board);
+  const next=yearOf({14:T('Cypress',{age:5,worn:6.8,lost:{birth:4.8,kids:4,strangle:2}})});
   assert.ok(next.includes('death: Cypress died early, at 6 of 12 years: births took 4.8, strangling 2.'),next.join('|'));
 }
 
@@ -199,6 +219,15 @@ for(let n=0;n<60;n++){
   const a=real(),gained=placeStep(a,mine.genome,x(free),y(free)),p=plant(board,soil,free,mine,n+1);near(p.gained,gained,note);same(p.steps.at(-1),a,note+' planting');assert.deepEqual(kids(p),a.born.map(b=>J(b.child)));
   const b=real(),{gainAuto}=endSeason(b),q=year(board,soil,n+1);near(q.gained,gainAuto,note);same(q.steps.at(-1),b,note+' year');assert.deepEqual(kids(q),b.store.map(s=>J(s.genome)));
   const planted=[...board];planted[free]={...mine,age:0,worn:0};sound(p,planted,note);sound(q,board,note);if(gained||gainAuto)scored++;
+}
+// Who can breed with whom around a cell. Linden on 14, Oak and Maple at two of its corners, all grown: three pairs, and one of them has a child this year. Without the Linden the two never meet.
+{
+  const who=(name,age)=>({...pure(KINDS.findIndex(k=>k.name===name)),age,worn:0,rest:0}),put=(...l)=>{const b=empty();for(const [i,name,age] of l)b[i]={...who(name,age),order:i};return b},around=(b,i,land)=>{const k=kin(b,i,pairs(b,dry(),1,land),land);return [k.region.sort((a,b)=>a-b),k.pairs.sort((p,q)=>p[0]-q[0]||p[1]-q[1])]};
+  const grown=[[7,'Oak',7],[21,'Maple',6]],hub=put(...grown,[14,'Linden',5]),[region,all]=around(hub,14);assert.deepEqual(region,[7,8,9,13,14,15,19,20,21]);assert.deepEqual(all.map(([a,b])=>[a,b]),[[7,14],[7,21],[14,21]]);assert.equal(all.filter(p=>p[2]).length,1);
+  assert.deepEqual(around(put(...grown),7),[[1,6,7,8,13],[]]);assert.deepEqual(around(hub,7)[1].map(p=>p[1]),[14,21],'through the Linden');
+  const young=put(...grown,[14,'Linden',0]);assert.ok(around(young,14)[1].some(p=>!p[2]),'not yet grown: later');
+  // A Burrow makes its two ends neighbors.
+  const land=noLand();land.ground[0]={kind:'burrow',link:35};land.ground[35]={kind:'burrow',link:0};assert.deepEqual(around(put([0,'Oak',7],[35,'Maple',6]),0,land),[[0,1,6,35],[[0,35,true]]]);
 }
 // Whole games: over the page's cells, and in one simulator state that is never taken apart.
 for(let g=0;g<10;g++){

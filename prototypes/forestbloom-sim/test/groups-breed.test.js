@@ -13,10 +13,12 @@ import { lifeOf } from '../src/season.js';
 import { runWaves, emit } from '../src/waves.js';
 import { makeRng } from '../src/rng.js';
 import { CONFIG } from '../src/config.js';
+import { canMeet } from '../src/boardbreed.js';
+import { oldLinden } from './fixtures/old-linden.js';
 
 const J = JSON.stringify;
 const CFG = { ...CONFIG, boardSize: 5, chainMode: 'waves', scoring: 'd', presetSet: 'groups', breedRule: 'coins', mutationChance: 0 }; // the inheritance before merging, still a switch
-const G = (n) => KINDS.find((p) => p.name === n);
+const G = (n) => (n === 'old Linden' ? oldLinden() : KINDS.find((p) => p.name === n));
 
 // Does this rule ever change anything? Plays it on boards full of all kinds and dead trees. Must not use canAct.
 function fullBoard(rule, turn) {
@@ -34,7 +36,7 @@ function fullBoard(rule, turn) {
 const wakeable = (t) => t.genome.rules[0].when.every || t.genome.rules[0].when.on === 'activate';
 function auraActs(rule, turn) {
   const { s, me } = fullBoard(rule, turn), others = s.trees.filter((t) => t !== me);
-  const numbers = () => J(others.map((t) => [multiplier(s, t), t.genome.rules[0].when.every ? effectiveN(s, t, 0) : 0]));
+  const numbers = () => J(others.map((t) => [multiplier(s, t), t.genome.rules[0].when.every ? effectiveN(s, t, 0) : 0, others.filter((o) => canMeet(s, t, o)).length]));
   const before = numbers();
   s.trees = others;
   return numbers() !== before;
@@ -64,7 +66,7 @@ function acts(rule) {
 }
 
 // Every way to mix does, when, reach and whom of the 14 rules, with the aura repair of breed.
-const isAura = (r) => ['boost', 'modify'].includes(r.do[0].verb);
+const isAura = (r) => !!r.when.always;
 const mixes = (() => {
   const rules = KINDS.map((p) => p.rules[0]), out = new Map();
   for (const d of rules) for (const w of rules) for (const r of rules) for (const s of rules) {
@@ -75,8 +77,11 @@ const mixes = (() => {
 })();
 
 test('canAct agrees with the board on every mix', async () => {
-  assert.equal(mixes.length, 1988); // 10 jobs x 7 whens x 4 reaches x 7 whoms, and 1 always-on job x 28
-  assert.equal(mixes.filter((r) => !canAct(r)).length, 546); // Walnut's job as Aspen's: 49 mixes reach only itself, 21 look for dead trees
+  // Since 2026-12-26 Linden's job is always on, and nobody else picked one tree of any group: 6 whoms, not 7.
+  assert.equal(mixes.length, 1560); // 9 jobs x 7 whens x 4 reaches x 6 whoms, and 2 always-on jobs x 24
+  // By hand. The 9 jobs, looking for dead trees by roots 9 x 7, by the 3 that cannot use them in the 2 other reaches 3 x 7 x 2. Reaching only itself:
+  // 4 jobs never 4 x 42, 5 jobs that add not on 3 whens 5 x 18, nor for 3 whoms on the 4 others 5 x 12. The 2 always-on jobs: 3 dead + 6 itself, each.
+  assert.equal(mixes.filter((r) => !canAct(r)).length, 63 + 42 + 168 + 90 + 60 + 18);
   const wrong = [];
   for (const r of mixes) { await pace(); if (canAct(r) !== acts(r)) wrong.push(J(r)); }
   assert.deepEqual(wrong, []);
@@ -141,7 +146,7 @@ test('the chooser travels with the pick', () => {
 
 // Owner 2026-12-25: the year a forced birth costs is paid by the two trees, not by their line.
 for (const chainMode of ['waves', 'queue']) test(`a forced birth shortens both parents, their next child still gets the full life (${chainMode})`, () => {
-  const s = makeState(1, { ...CFG, chainMode }), linden = placeTree(s, structuredClone(G('Linden')), 1, 1), oak = placeTree(s, structuredClone(G('Oak')), 2, 1);
+  const s = makeState(1, { ...CFG, chainMode }), linden = placeTree(s, oldLinden(), 1, 1), oak = placeTree(s, structuredClone(G('Oak')), 2, 1);
   const rule = 0, act = () => { if (chainMode === 'waves') { s.answered = new Set(); runWaves(s, [{ tree: linden, i: rule }]); } else fire(s, linden, rule, []); };
   for (let i = 0; i < 4; i++) act();
   assert.deepEqual([lifeOf(s, linden), lifeOf(s, oak)], [8 - 4, 12 - 4]);
@@ -153,26 +158,27 @@ for (const chainMode of ['waves', 'queue']) test(`a forced birth shortens both p
 // Two trees of one group: the older one's whole rule, one number one step better.
 const AGE = { ...CFG, breedRule: 'age' }, kid = (older, younger, cfg = AGE) => breed(G(older), G(younger), makeRng(1), cfg);
 test('age rule, two groups: no luck, job and body from the older, the rest from the younger', () => {
-  const c = kid('Linden', 'Elder');
+  const c = kid('old Linden', 'Elder');
   assert.deepEqual(c.rules[0], { when: { on: 'remove' }, reach: { range: 1 }, do: [{ verb: 'change', op: 'create child' }] });
-  assert.deepEqual([c.lifespan, c.breedAge, c.breedCooldown, c.tags], [G('Linden').lifespan, G('Linden').breedAge, G('Linden').breedCooldown, ['flowering']]);
-  assert.deepEqual(kid('Elder', 'Linden').rules[0], { when: { every: 2 }, reach: { range: 1 }, pick: 1, do: [{ verb: 'activate' }] });
+  assert.deepEqual([c.lifespan, c.breedAge, c.breedCooldown, c.tags], [8, 4, 3, ['flowering']]);
+  assert.deepEqual(kid('Elder', 'old Linden').rules[0], { when: { every: 2 }, reach: { range: 1 }, pick: 1, do: [{ verb: 'activate' }] });
   for (const a of KINDS) for (const b of KINDS) assert.deepEqual(breed(a, b, makeRng(1), AGE), breed(a, b, makeRng(99), AGE));
 });
 test('age rule, two groups: a part that cannot work is still repaired', () => {
   assert.deepEqual(kid('Birch', 'Oak').rules[0].when, { always: true });
   assert.deepEqual(kid('Aspen', 'Sequoia').rules[0], G('Aspen').rules[0]); // waking only itself is useless, L15
+  assert.deepEqual([kid('Linden', 'Oak').rules[0].when, kid('Oak', 'Linden').rules[0].when], [{ always: true }, { every: 2 }]); // what holds all the time stays so
 });
 test('age rule, one group: points first, then a shorter wait, then a longer life, then nothing', () => {
   const grown = (n, times) => { let g = G(n); for (let i = 0; i < times; i++) g = breed(g, G(n), makeRng(1), AGE); const r = g.rules[0], d = r.do.find((x) => x.verb === 'add' || x.verb === 'boost'); return [typeof d?.amount === 'object' ? d.amount.times : d?.amount, r.when.every, g.lifespan]; };
   assert.deepEqual([0, 1, 2, 3].map((i) => grown('Oak', i)), [[20, 2, 12], [30, 2, 12], [30, 1, 12], [30, 1, 12]]);
   assert.deepEqual([0, 1, 2, 3].map((i) => grown('Yew', i)), [[3, 1, 12], [5, 1, 12], [10, 1, 12], [10, 1, 12]]);
   assert.deepEqual([0, 1, 2].map((i) => grown('Birch', i)), [[0.5, undefined, 4], [1, undefined, 4], [1, undefined, 6]]);
-  assert.deepEqual([0, 1, 2].map((i) => grown('Linden', i)), [[undefined, 2, 8], [undefined, 1, 8], [undefined, 1, 10]]);
+  assert.deepEqual([0, 1, 2].map((i) => grown('old Linden', i)), [[undefined, 2, 8], [undefined, 1, 8], [undefined, 1, 10]]);
   assert.deepEqual(kid('Maple', 'Oak').rules[0], { ...G('Maple').rules[0], when: { every: 1 } }); // Maple is already at 30
 });
 test('age rule: on the board the older tree comes first, equal age the one planted first', () => {
-  const child = (ageA, ageB) => { const s = makeState(1, AGE); placeTree(s, structuredClone(G('Linden')), 1, 1, { age: ageA, countdown: [9] }); placeTree(s, structuredClone(G('Elder')), 2, 1, { age: ageB, countdown: [9] }); s.answered = new Set(); runWaves(s, [{ tree: s.trees[0], i: 0 }]); return s.born[0].child.tags[0]; };
+  const child = (ageA, ageB) => { const s = makeState(1, AGE); placeTree(s, oldLinden(), 1, 1, { age: ageA, countdown: [9] }); placeTree(s, structuredClone(G('Elder')), 2, 1, { age: ageB, countdown: [9] }); s.answered = new Set(); runWaves(s, [{ tree: s.trees[0], i: 0 }]); return s.born[0].child.tags[0]; };
   assert.deepEqual([child(5, 2), child(2, 5), child(3, 3)], ['flowering', 'pioneer', 'flowering']); // Linden acts, its partner may be the older one
 });
 test('the set merges unless told otherwise', () => assert.deepEqual(breed(G('Linden'), G('Elder'), makeRng(3), { ...CFG, breedRule: undefined }), breed(G('Linden'), G('Elder'), makeRng(3), { ...CFG, breedRule: 'merge' })));

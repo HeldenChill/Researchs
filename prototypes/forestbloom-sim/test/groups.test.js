@@ -13,8 +13,9 @@ import { CONFIG } from '../src/config.js';
 import { runEconomyGame, ECONOMY_CFG } from '../src/economy-run.js';
 import { BOTS } from '../src/bots.js';
 import { pace } from '../paced.mjs';
+import { oldLinden } from './fixtures/old-linden.js';
 
-const G = (n) => structuredClone(GROUP_PRESETS.find((p) => p.name === n)), WALNUT = G('Walnut');
+const G = (n) => (n === 'old Linden' ? oldLinden() : structuredClone(GROUP_PRESETS.find((p) => p.name === n))), WALNUT = G('Walnut');
 
 test('14 trees, group read from the job', () => {
   const by = Object.fromEntries(GROUPS.map((g) => [g, GROUP_PRESETS.filter((p) => p.tags.join() === g).map((p) => p.name)]));
@@ -23,13 +24,16 @@ test('14 trees, group read from the job', () => {
     flowering: ['Linden', 'Rowan', 'Strangler Fig'], pioneer: ['Birch', 'Aspen', 'Walnut', 'Alder', 'Elder'] });
 });
 test('unchanged trees keep their rule', () => {
-  for (const n of ['Birch', 'Aspen', 'Linden', 'Rowan', 'Alder', 'Elder'])
+  for (const n of ['Birch', 'Aspen', 'Rowan', 'Alder', 'Elder'])
     assert.deepEqual(G(n).rules, REACTION_PRESETS.find((p) => p.name === n).rules, n);
 });
 test('the 10 old trees keep their life and breeding ages, Willow is out', () => {
-  const life = ({ lifespan, breedAge, breedCooldown }) => [lifespan, breedAge, breedCooldown];
+  const life = ({ lifespan, breedAge }) => [lifespan, breedAge];
   for (const p of REACTION_PRESETS) if (p.name !== 'Willow') assert.deepEqual(life(G(p.name)), life(p), p.name);
   assert.equal(G('Willow'), undefined);
+});
+test('every tree rests 2 years after a child (owner, 2026-12-26)', () => {
+  for (const g of GROUP_PRESETS) assert.equal(g.breedCooldown, 2, g.name);
 });
 test('new and changed rules', () => {
   const add = (amount) => [{ verb: 'add', amount }], age = (times) => ({ read: 'target age', times });
@@ -42,8 +46,9 @@ test('new and changed rules', () => {
   assert.deepEqual(G('Strangler Fig').rules, [{ when: { every: 2 }, reach: { range: 1 }, filter: { tags: ['broadleaf', 'conifer'] }, pick: 1, by: 'oldest',
     do: [{ verb: 'add', amount: -2, to: 'lifespan' }, ...add(age(10))] }]);
   assert.deepEqual(G('Walnut').rules, [{ when: { every: 1 }, reach: { range: 1 }, do: [{ verb: 'activate' }, { verb: 'add', amount: -1, to: 'lifespan' }] }]);
-  assert.deepEqual(['Maple', 'Sequoia', 'Cypress'].map((n) => [G(n).lifespan, G(n).breedAge, G(n).breedCooldown]), [[10, 5, 3], [12, 6, 3], [12, 6, 3]]);
-  assert.deepEqual([G('Walnut').lifespan, G('Walnut').breedAge, G('Walnut').breedCooldown], [8, 4, 3]);
+  assert.deepEqual(['Maple', 'Sequoia', 'Cypress'].map((n) => [G(n).lifespan, G(n).breedAge]), [[10, 5], [12, 6], [12, 6]]);
+  assert.deepEqual([G('Walnut').lifespan, G('Walnut').breedAge], [8, 4]);
+  assert.deepEqual(G('Linden').rules, [{ when: { always: true }, reach: { range: 1 }, do: [{ verb: 'change', op: 'create child' }] }]); // a hub since 2026-12-26, hub.test.js
 });
 test('the set is a choice', () => {
   assert.equal(makeState(1, { ...CONFIG, presetSet: 'groups' }).pool.length, 14);
@@ -100,7 +105,7 @@ test('Yew scores the age of trees in its cross', () => {
 // Owner 2026-12-25: Cypress hears a birth. By hand: Aspen hears the planted Birch and wakes Linden, Linden breeds with its
 // oldest neighbour Cypress, Cypress hears it. Its one neighbour Linden is 2 years old, x 3. The new Birch stands beside Aspen, so all that passes through Aspen counts x 1.5.
 test('Aspen, Linden, Cypress: a chain of three without a death', () => {
-  const s = board([['Aspen', 1, 2, 1], ['Linden', 2, 2, 2], ['Cypress', 3, 2, 5]]);
+  const s = board([['Aspen', 1, 2, 1], ['old Linden', 2, 2, 2], ['Cypress', 3, 2, 5]]);
   assert.equal(placeStep(s, G('Birch'), 0, 2), 9);
   assert.deepEqual(s.chainLog.map((e) => [e.name, e.wave, e.base]), [['Aspen', 1, 0], ['Linden', 2, 0], ['Cypress', 3, 6]]);
   assert.equal(s.trees.length, 4);

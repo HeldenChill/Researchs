@@ -4,6 +4,8 @@
 
 **Answer:** no tree rules the clustered forest any more. **Strangler Fig costs its owner most of the score, but it is also the bridge to every chain of four steps or more. Cypress adds neither points nor links.** The numbers were not changed. The owner decides.
 
+> **Linden changed on 2026-12-26 (owner).** It no longer breeds, it lets the trees in its 3×3 breed with each other. Every number for Linden in this report is about the old one. [Design](../../../../.cursor/plans/design/2026-12-26-forest-bloom-cards-pay-and-linden-hub.md).
+>
 > **Newest:** [Walnut in Willow's place](#walnut-in-willows-place). Score and chains of 4+ steps as today, chains of 5+ steps in 8 of 20 games instead of 1. It passes and is **in the set** (owner), Willow is out and the old poison ended. [As a 15th tree](#walnut-poison-as-a-tool-tested) it failed.
 >
 > **In the set since 2026-12-25 (owner):** [two years per act](#two-years-per-act), and the dead host feeds the soil. "Today" in that section means the kill before it, now the switch `fig-fast`. Faster strangling keeps the score repaired and brings back about twice as many chains of 4+ steps as the slow one, but still only 58% of today.

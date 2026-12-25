@@ -22,7 +22,7 @@ const said={
   Oak:'scores 20 for each pioneer tree next to it, every 2 years',
   Birch:'adds 0.5× to scoring and waking trees next to it',
   Aspen:'wakes all trees joined by roots, when a tree is planted beside it',
-  Linden:'breeds with the oldest tree next to it, every 2 years',
+  Linden:'lets the trees next to it breed with each other',
   Rowan:'clears dead trees next to it and scores 20 for each, when a tree dies beside it',
   Walnut:'wakes all trees next to it, each pays 1 year of its life, every year',
   Fig:'strangles the oldest broadleaf or conifer tree next to it, takes 2 years of its life and scores 10 per year of its age, every 2 years',
@@ -35,7 +35,10 @@ const said={
   Cypress:'scores 3 per year of age for each tree next to it, when a tree is born beside it'
 };
 for(const n in said)assert.equal(sentence(of(n)),said[n]);
-assert.equal(sentence(child('Rowan','Linden')),'clears dead trees next to it and sends the seed of the longest-lived one to the store, when a tree dies beside it');
+assert.equal(sentence(child('Rowan','Linden')),'clears dead trees next to it and gives back the card of the longest-lived one, when a tree dies beside it');
+assert.equal(sentence(child('Birch','Linden')),'adds 0.5× to scoring and waking trees next to it and lets them breed with each other');
+assert.equal(sentence(child('Linden','Birch')),'lets the trees next to it breed with each other and adds 0.5× to each');
+assert.equal(sentence(with_(of('Linden'),g=>{g.rules[0].reach.range=2})),'lets the trees up to 2 cells away breed with each other');
 assert.equal(sentence(child('Oak','Walnut')),'scores 20 for each pioneer tree next to it and wakes them, each pays 1 year of its life, every 2 years');
 assert.equal(sentence(child('Yew','Fig')),'scores 3 per year of age for each tree in a cross, 2 cells far and takes 1 year of life from each, every year');
 { // Fig's body that wakes: the host only pays when it is woken, so this is Walnut's price and no strangling.

@@ -2,6 +2,7 @@
 import { key } from './board.js';
 import { depositDeath } from './soil.js';
 import { breedCostOf, grouped } from './groups.js';
+import { standsOn } from './ground.js';
 
 // Life length in seasons: genome lifespan x cfg.lifeScale (1 = unchanged). `worn`: years this tree paid for forced births.
 // Kept off the genome, or every later child would inherit the loss (repaired 2026-12-25).
@@ -33,6 +34,7 @@ export function killTree(state, tree, cause) {
   depositDeath(state, tree, lifeOf(state, tree), old, cause);
   if (cause === 'removed') cell.soil += tree.age * (state.cfg.killSoil ?? (grouped(state.cfg) ? 1 : 0)); // W14
   cell.tree = null;
+  cell.past = (cell.past ?? 0) + tree.age; // years lived here by all trees before
   cell.snag = blight ? { tags: ['deadwood', 'blight', ...tree.genome.tags], blight: true, fromId: tree.id, ...lived(state, tree) } : { tags: ['deadwood'], blight: false, fromId: tree.id, ...lived(state, tree) };
   if (blight) state.stats.blightSnags++;
   tree.alive = false;
@@ -62,7 +64,7 @@ export function tickTimers(state) {
 // Aging deaths, then one ring of blight spread from the board before this step; returns all deaths.
 export function ageAndBlight(state) {
   const deaths = [];
-  for (const t of [...state.trees]) { t.age++; if (t.age >= lifeOf(state, t)) { killTree(state, t, 'age'); deaths.push(t); } }
+  for (const t of [...state.trees]) { if (!standsOn(state, t, 'frost')) t.age++; if (t.age >= lifeOf(state, t)) { killTree(state, t, 'age'); deaths.push(t); } }
   const blights = [...state.cells.values()].filter((c) => c.snag?.blight);
   const turn = new Set();
   for (const b of blights) for (const c of inRange(state, b.x, b.y, 1)) {

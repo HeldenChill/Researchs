@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plant one card, absorb others</title>
+<meta name="claude:search" content="Study page for Forest_Bloom: one hand of tree cards with three ways to show which card is planted and which cards it absorbs as its price. A small pixel board shows which trees can breed with each other.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Jersey+15&display=swap">
+<style>
+:root{color-scheme:dark;--night:#16181d;--panel:#0b0d11;--line:#5c6a72;--moss:#4f6a66;--ink:#e4ebe2;--soft:#a3afab;--gold:#ffd23e;--edge:#1c1a26}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;height:100dvh;display:grid;grid-template:"side play" minmax(0,1fr) "bar bar" 158px/282px minmax(0,1fr);background:var(--night);color:var(--ink);font:400 22px/1.12 "Jersey 15","Courier New",monospace;overflow:hidden}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+p{margin:0}b{font-weight:400}img{image-rendering:pixelated;display:block}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:0;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#looks{display:grid;gap:5px}
+#looks button{text-align:left;background:var(--panel);border:2px solid var(--line);padding:3px 12px 6px;font-size:26px;line-height:1.05}#what{color:var(--soft);font-size:20px;min-height:2.3em}#looks button:hover{border-color:var(--ink)}#looks button[aria-pressed=true]{border-color:var(--gold);background:#1e222a}#looks [aria-pressed=true]{color:var(--gold)}
+#side{grid-area:side;padding:14px 0 10px 14px;display:flex;flex-direction:column;gap:10px;z-index:1}
+#price{display:flex;gap:6px;align-items:center;color:var(--soft)}#price span{flex:1}
+#price button,#tools button{background:var(--panel);border:2px solid var(--line);padding:3px 11px 6px}#price button:hover,#tools button:hover{border-color:var(--ink)}#price [aria-pressed=true],#tools [aria-pressed=true]{background:var(--ink);color:var(--panel)}
+#tools{display:flex;gap:6px;flex-wrap:wrap}
+#say{min-height:3.4em;color:var(--gold)}.ready #say{color:#9fe06a}
+/* An offer of the shop. It is paid with the same cards. */
+#offer{display:grid;grid-template-columns:78px 1fr;gap:2px 10px;align-items:center;text-align:left;background:#141a1e;border:2px solid var(--line);padding:7px 10px 9px;line-height:1.02}#offer>img{grid-row:1/3;width:78px}#offer b{font-size:26px}#offer>span:not(.slots){font-size:18px;color:var(--soft)}#offer .slots{grid-column:1/-1;margin-top:5px}
+#offer:hover:not(:disabled){border-color:var(--gold)}#offer.picked{border-color:var(--gold);background:#1e222a;box-shadow:0 0 0 2px var(--gold)}
+.ready #offer.picked{border-color:#9fe06a;box-shadow:0 0 0 2px #9fe06a}#offer:disabled{color:var(--line);cursor:default}#offer:disabled img{filter:brightness(.4)}
+#play{grid-area:play;position:relative;display:grid;place-items:center;overflow:hidden}#stage{image-rendering:pixelated;cursor:pointer;display:block;touch-action:manipulation}
+#bar{grid-area:bar;background:var(--panel);border-top:2px solid var(--moss)}
+#info.juice{--room:calc(100dvh - var(--foot) - 16px);position:fixed;bottom:var(--foot);z-index:8}
+/*WINDOW*/
+/*CARDS*/
+#offer .slots{position:static;z-index:auto}
+/* Looks 1 and 3. Look 2 is in the game, so it is with the cards. */
+/* 1 */
+[data-pay=plates] [data-role] .tag{display:block;position:absolute;left:50%;top:calc(1*var(--px));transform:translateX(-50%);padding:0 calc(3*var(--px)) var(--px);background:var(--gold);color:var(--edge);font:400 calc(11*var(--px))/calc(10*var(--px)) "Jersey 10","Jersey 15",monospace;white-space:nowrap;box-shadow:0 0 0 var(--px) var(--edge)}
+[data-pay=plates] [data-role=absorbed] .tag{left:auto;right:calc(2*var(--px));transform:none;background:#3a2c22;color:#f0d9ae}
+/* 3 */
+#web{position:absolute;left:0;bottom:0;z-index:6;pointer-events:none;image-rendering:pixelated}
+[data-pay=roots] [data-role=plant] .tag{display:block;position:absolute;left:50%;top:0;width:calc(13*var(--px));margin-left:calc(-6.5*var(--px));font-size:0}[data-pay=roots] .tag img{width:100%}
+@media (max-width:760px){
+ body{--px:1.3333px;grid-template:"side" auto "play" minmax(0,1fr) "bar" 150px/minmax(0,1fr)}#row{padding-bottom:9px}
+ #looks{display:flex}#looks button{flex:1;padding:4px 8px 7px;font-size:21px;white-space:nowrap}#what{min-height:0}
+ #side{padding:8px 8px 0;gap:6px}#offer{padding:4px 8px 6px;grid-template-columns:54px 1fr auto}#offer>img{width:54px}#offer .slots{grid-area:1/3/3/4;margin:0}#say{min-height:2.3em}
+}
+@media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<h1>Plant one card, absorb others</h1>
+<div id="side">
+ <div id="looks" role="group" aria-label="Look of the chosen cards. Keys 1 to 3."></div><p id="what"></p>
+ <div id="price" role="group" aria-label="How many cards the next tree absorbs"><span>Price</span></div>
+ <p id="say" aria-live="polite"></p>
+ <button id="offer"></button>
+ <p id="tools"><button id="again">New cards</button><button id="slow" aria-pressed="false">Slow</button><button id="sound" aria-pressed="true">Sound</button></p>
+</div>
+<main id="play"><canvas id="stage" tabindex="0" aria-label="Board. Point at a tree to see who it can breed with. Click a free cell to plant."></canvas></main>
+<div id="bar"><div id="row"><div id="hand"></div><div id="store"></div></div><canvas id="web" aria-hidden="true"></canvas></div>
+<section id="info" class="juice one" aria-label="Rule of the card" hidden></section>
+<!--APP-->
+</body>
+</html>
