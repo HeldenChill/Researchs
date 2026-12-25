@@ -4,7 +4,7 @@
 
 ## Resume here
 
-- **State:** all 6 tasks are in the [pixel page](../docs/explorations/forest-bloom-word-game/breach-trees.html), Start run. **Nothing is committed**, and the grounds work of 2026-12-25 before it is not either. The owner has not asked for a commit.
+- **State:** all 6 tasks are in the [pixel page](../docs/explorations/forest-bloom-word-game/breach-trees.html), Start run. Committed in `bb91041`. Newer work: [score styles](2026-12-26-forest-bloom-score-styles-session.md).
 - **The owner opened the page and aimed a tree.** No word yet on a run, on choosing cards, on Linden or on the targets.
 - **First thing to do:** ask about a run. Is choosing cards clear? Is Linden worth planting? Are the targets fair?
 - **Open:** the pink rim around cells where a tree can breed. I asked if it bothers them too, no answer.

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five ways to score on the board</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&display=swap">
+<style>
+:root{color-scheme:dark;--night:#16181d;--panel:#0b0d11;--line:#5c6a72;--ink:#e4ebe2;--soft:#a3afab;--gold:#ffd23e}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;height:100dvh;overflow:hidden;background:var(--night);color:var(--ink);font:400 22px/1.15 "Jersey 15","Courier New",monospace}
+#play{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
+#stage{display:block;image-rendering:pixelated;cursor:pointer}
+.corner{position:absolute;bottom:14px;display:flex;flex-direction:column;gap:8px;width:172px}
+#styles{left:16px}#moves{right:16px}
+button,select{font:inherit;color:inherit;background:var(--panel);border:2px solid var(--line);border-radius:0;padding:6px 10px 8px;width:100%;text-align:left;cursor:pointer}
+button:hover,select:hover{border-color:var(--ink)}
+button:active{transform:translateY(2px)}
+button[aria-pressed=true]{border-color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+label{color:var(--soft);display:grid;gap:3px}
+input[type=range]{width:100%;margin:0;accent-color:var(--gold);cursor:pointer}
+output{color:var(--ink)}
+label select{color:var(--ink)}
+.pair{display:flex;gap:8px}
+@media (max-width:900px),(max-height:560px){
+  body{overflow:auto;height:auto;min-height:100dvh;display:flex;flex-wrap:wrap;gap:12px;padding:12px;align-content:flex-start}
+  #play{position:static;flex:1 0 100%;height:min(62dvh,60vw)}.corner{position:static;flex:1 1 172px}
+}
+</style>
+</head>
+<body>
+<div id="play"><canvas id="stage" role="img" aria-label="A small forest on a 6 by 6 board"></canvas></div>
+<div id="styles" class="corner">
+  <label>Score style<select id="look"></select></label>
+  <label>Merging style<select id="way"></select></label>
+  <label><span>Root size <output id="size">4</output></span><input id="thick" type="range" min="1" max="7" value="4"></label>
+  <label>Numbers<select id="digits"></select></label>
+</div>
+<div id="moves" class="corner">
+  <div class="pair"><button id="replay">Replay</button><button id="slow" aria-pressed="false">Slow</button></div>
+  <button id="sound" aria-pressed="true">Sound</button>
+</div>
+<!--APP-->
+</body>
+</html>
