@@ -128,7 +128,7 @@ sentence(c) -> string
 ICON: + strangle, clear, hurry, - kill, speed      TREE: + pioneer (silver)
 ```
 
-- [ ] **Step 1: Failing tests.** Signs by kind 0 to 13: `points`, `boost`, `wake`, `child`, `clear points`, `hurry`, `strangle points`, `points`, `feed`, `wake`, `points`, `points`, `points`, `points`. Every sign has a drawing in `ICON`. Drawn trees have no arrow; Oak with life 10 gives `life:-1`; Rowan's body with Linden gives no arrow. Sentences, exact:
+- [x] **Step 1: Failing tests.** Signs by kind 0 to 13: `points`, `boost`, `wake`, `child`, `clear points`, `hurry`, `strangle points`, `points`, `feed`, `wake`, `points`, `points`, `points`, `points`. Every sign has a drawing in `ICON`. Drawn trees have no arrow; Oak with life 10 gives `life:-1`; Rowan's body with Linden gives no arrow. Sentences, exact:
 
 | Kind | Sentence |
 |---|---|
@@ -149,7 +149,7 @@ ICON: + strangle, clear, hurry, - kill, speed      TREE: + pioneer (silver)
 | Rowan with Linden | clears dead trees next to it and sends the seed of the longest-lived one to the store, when a tree dies beside it |
 
   For all 196 pairs of `childrenOf`: a sentence without `undefined`, `NaN` or `[object`.
-- [ ] **Step 2:** Run, see it fail. **Step 3:** Write. `where` draws a gold middle for its own cell; `whom` draws the four group colors for `per group`. **Step 4:** Run, passes. Commit.
+- [x] **Step 2:** Run, see it fail. **Step 3:** Write. `where` draws a gold middle for its own cell; `whom` draws the four group colors for `per group`. **Step 4:** Run, passes. Commit.
 
 ### Task 3: Fourteen drawings
 
