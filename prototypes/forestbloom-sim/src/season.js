@@ -22,8 +22,8 @@ export function payBirth(state, tree, forced) {
   else if (forced) tree.worn = (tree.worn ?? 0) + 1;
 }
 
-// Group set only: a dead tree remembers the years it lived (Cypress).
-const lived = (state, tree) => (grouped(state.cfg) ? { lived: tree.age } : {});
+// Group set only: a dead tree remembers the years it lived (Cypress) and what it was (L21).
+const lived = (state, tree) => (grouped(state.cfg) ? { lived: tree.age, genome: tree.genome } : {});
 
 // age: normal snag. removed: old (age >= lifespan - oldAgeMargin) gives a normal snag, young a blight snag. The group set has no blight.
 export function killTree(state, tree, cause) {

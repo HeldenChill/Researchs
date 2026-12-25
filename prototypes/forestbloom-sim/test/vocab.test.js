@@ -78,10 +78,10 @@ test('every bred child validates', () => {
 });
 
 // Task 4: world and player sentences as data
-test('14 world, 3 player, 20 laws, all valid', () => {
+test('14 world, 3 player, 21 laws, all valid', () => {
   assert.deepEqual(WORLD_SENTENCES.map((s) => s.id), Array.from({ length: 14 }, (_, i) => `W${i + 1}`));
   assert.deepEqual(PLAYER_SENTENCES.map((s) => s.id), ['P1', 'P2', 'P3']);
-  assert.deepEqual(LAWS.map((l) => l.id), Array.from({ length: 20 }, (_, i) => `L${i + 1}`));
+  assert.deepEqual(LAWS.map((l) => l.id), Array.from({ length: 21 }, (_, i) => `L${i + 1}`));
   for (const s of [...WORLD_SENTENCES, ...PLAYER_SENTENCES]) assert.deepEqual(validateSentence(s).errors, [], s.id);
 });
 test('only W4 uses then', () => {

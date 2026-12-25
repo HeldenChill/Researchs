@@ -189,10 +189,13 @@ Design: `.cursor/plans/design/2026-12-25-forest-bloom-tree-groups.md`. The simul
 | L18 | A birth takes one partner, the oldest target, and waking on a timer costs each woken tree one year after it acted, or the years the tree takes anyway. |
 | L19 | A birth costs both parents a tenth of their whole life, a forced birth too. A tree that would die of it cannot breed. In place of the cost in W7. |
 | L20 | A tree that clears and wakes: the waking takes the living trees in its reach, after it cleared a dead one. Nothing cleared, nobody woken. |
+| L21 | A tree that clears and gives birth takes no partner: of the dead trees it cleared, the one that lived longest goes to the store as an exact copy. It pays for this as for a birth. Too old to pay, it only clears. |
 
-L14 to L20 hold for the group set only. In the older sets a child mixes as in L10, and only a forced birth costs its parents, one year (W7).
+L14 to L21 hold for the group set only. In the older sets a child mixes as in L10, and only a forced birth costs its parents, one year (W7).
 
 **L20 is not in the set**, its tree did not pass the test ([recipe 1](../../../.cursor/plans/design/2026-12-25-forest-bloom-recipe-clear-and-wake.md)): only the switch `recipes: ['wake']` makes such a tree.
+
+**L21 is under test** and not in the set ([recipe 2](../../../.cursor/plans/design/2026-12-25-forest-bloom-recipe-clear-and-birth.md)): only the switch `recipes: ['birth']` makes such a tree. Its sentence says `create copy to store`.
 
 **L17 to L19 are in the group set** since 2026-12-25 ([design](../../../.cursor/plans/design/2026-12-25-forest-bloom-merging-abilities.md)). They stand in place of L10, L15 and the cost in W7. The simulator still plays the older rule with `breedRule: 'coins'`, and there L15 holds.
 

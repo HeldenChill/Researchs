@@ -315,4 +315,5 @@ export const LAWS = [
   ['L18', 'A birth takes one partner, the oldest target, and waking on a timer costs each woken tree one year after it acted, or the years the tree takes anyway.'],
   ['L19', 'A birth costs both parents a tenth of their whole life, a forced birth too. A tree that would die of it cannot breed. In place of the cost in W7.'],
   ['L20', 'A tree that clears and wakes: the waking takes the living trees in its reach, after it cleared a dead one. Nothing cleared, nobody woken.'],
+  ['L21', 'A tree that clears and gives birth takes no partner: of the dead trees it cleared, the one that lived longest goes to the store as an exact copy. It pays for this as for a birth. Too old to pay, it only clears.'],
 ].map(([id, text]) => ({ id, text }));
