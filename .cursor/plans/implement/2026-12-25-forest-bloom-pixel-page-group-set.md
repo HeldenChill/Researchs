@@ -50,8 +50,8 @@
 
 ### Task 0: Where it stands
 
-- [ ] Run `scoring-check`, `genes-check`, `hand-check`, `tally-check` with `node`. Expected: all OK (they were on 2026-12-25).
-- [ ] Build into the scratchpad, not into `docs`. Run `breach-check`, `cards-check`, `life-check`, `view-check`, `grove-check` against it with `PAGE=`, one after the other. Write down which pass. A failure here is older than this plan: note it, do not repair it silently.
+- [x] Run `scoring-check`, `genes-check`, `hand-check`, `tally-check` with `node`. Expected: all OK (they were on 2026-12-25).
+- [x] Build into the scratchpad, not into `docs`. Run `breach-check`, `cards-check`, `life-check`, `view-check`, `grove-check` against it with `PAGE=`, one after the other. Write down which pass. A failure here is older than this plan: note it, do not repair it silently.
 
 ### Task 1: The bridge
 
@@ -86,7 +86,7 @@ al.ehh aad.mh .dn..i bb.g.. bfjlg. .c.kk.      ages  34.345 203.75 .35..3 11.6..
 soil  0,1,1,2,2,2, 0,0,1,1,2,2, 0,1,1,1,1,2, 1,1,2,1,0,1, 1,2,2,1,0,0, 2,2,1,1,0,0
 ```
 
-- [ ] **Step 1: Failing tests** in `forest-check.mjs`. Dry ground, seed 1, unless said. All values were read from the simulator on 2026-12-25.
+- [x] **Step 1: Failing tests** in `forest-check.mjs`. Dry ground, seed 1, unless said. All values were read from the simulator on 2026-12-25.
 
 | Test | Board | Expect |
 |---|---|---|
@@ -102,17 +102,17 @@ soil  0,1,1,2,2,2, 0,0,1,1,2,2, 0,1,1,1,1,2, 1,1,2,1,0,1, 1,2,2,1,0,0, 2,2,1,1,0
 | First board | `plant(START, 32, Birch)` | 2340.9375, 19 fires, waves 1, 17, 1, two births |
 | | `year(START)` | 586.375, births by `[8,14] [13,14] [25,31]`, all 14 kinds on the board |
 
-- [ ] **Step 2: More failing tests**
+- [x] **Step 2: More failing tests**
   - `childrenOf(Rowan, Linden)`: `s:4 gift:3` with clear and birth, `s:3 gift:4` with birth and points 10. `childrenOf(Oak, Birch)`: Oak alone and Birch alone, both `gift:null`. `childrenOf(Oak, Oak)`: one card.
   - `gift` goes on: a child whose ability came from a grandparent names that grandparent.
   - `reachOf`: Sequoia hits its own cell; Fig hits only the oldest host; Maple one cell per group; Aspen follows roots and hits only trees that can wake; a tree on dead wood hits stumps only.
   - `pairs(START.board, START.soil, 1)` has `[25,31]`, and equals the births of `year` with the same seed.
   - A planted Aspen neighbor wakes a Walnut, Walnut wakes a tree in its last year: the stump has `stood:0`, and is still there after one `year`, gone after two.
   - Inputs are never changed (compare `JSON.stringify` before and after).
-- [ ] **Step 3: Failing test against the simulator.** 60 random boards with bred trees of three generations, random `worn`, `rest`, soil: `plant` equals `placeStep`, `year` equals `endSeason`, cell by cell (age, worn, cooldown, countdown, soil, `snag.lived`), and the same children. Then 10 games of 10 years, one planting a year: through page cells and in one unbroken state whose `rng` is set anew to the page's seed before each call. Same boards and points at every step.
-- [ ] **Step 4:** `node forest-check.mjs`. Expected: fails, no `src/forest.js`.
-- [ ] **Step 5: Write `src/forest.js`.** `paid` and `deaths` come from the run's log entries (`toll`, `died`, `kills`, targets of a `lifespan` step) and from `worn` before and after for births; `back` births from `born` entries with `partner: null`, their stump = the longest-lived cleared target.
-- [ ] **Step 6:** Run again. Expected: `Forest: ... OK`, under 3 seconds. Commit.
+- [x] **Step 3: Failing test against the simulator.** 60 random boards with bred trees of three generations, random `worn`, `rest`, soil: `plant` equals `placeStep`, `year` equals `endSeason`, cell by cell (age, worn, cooldown, countdown, soil, `snag.lived`), and the same children. Then 10 games of 10 years, one planting a year: through page cells and in one unbroken state whose `rng` is set anew to the page's seed before each call. Same boards and points at every step.
+- [x] **Step 4:** `node forest-check.mjs`. Expected: fails, no `src/forest.js`.
+- [x] **Step 5: Write `src/forest.js`.** `paid` and `deaths` come from the run's log entries (`toll`, `died`, `kills`, targets of a `lifespan` step) and from `worn` before and after for births; `back` births from `born` entries with `partner: null`, their stump = the longest-lived cleared target.
+- [x] **Step 6:** Run again. Expected: `Forest: ... OK`, under 3 seconds. Commit.
 
 ### Task 2: What a tree says
 
