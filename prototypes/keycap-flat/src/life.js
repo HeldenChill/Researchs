@@ -71,7 +71,7 @@ export function sink(g,img,x,y,u,body=true){
 // ---------- years of life ----------
 // One mark for each year left, a shorter one for a part of a year. losses {years, why, u}: marks that come off the end and fall, u from 0 to 1. At first the strip stands there whole.
 // The cause gives the color: vines, being woken, a birth.
-export const LOSS={strangle:'#e0703c',toll:'#d98ae0',birth:'#ff8fa8'};
+export const LOSS={strangle:'#e0703c',toll:'#d98ae0',birth:'#ff8fa8'},CREEP={kill:'#c2562f',toll:'#a04aa8',strangle:'#c2562f'};
 export function strip(g,cell,x,y,losses=[]){
   const now=marksOf(cell),all=Math.min(12,now.full+now.part),w=Math.max(1,Math.ceil(all-1e-9))*3-1,x0=Math.round(x-w/2),y0=Math.round(y);
   g.fillStyle='#4f6a66';g.fillRect(x0-3,y0-3,w+6,11);g.fillStyle=OUT;g.fillRect(x0-2,y0-2,w+4,9);

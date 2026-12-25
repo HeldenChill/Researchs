@@ -1,9 +1,10 @@
 // Card faces, drawn pixel by pixel on the grid of the trees and shown two times as large.
 // A dealt card is printed paper with one tree. A bred card says so in one of three ways, and always names both parents.
-import {canvas,kinds,mix,random} from './pixel-trees.js';
+import {canvas,kinds,mix,random,topOf} from './pixel-trees.js';
 import {icon,partIcon} from './icons.js';
-import {ruleOf,signsOf} from './words.js';
-import {portrait,mini} from './cards.js';
+import {ruleOf,doesOf,drift} from './words.js';
+import {portrait,mini,arrows} from './cards.js';
+import {strip} from './life.js';
 import {sprite as letters} from './score-looks.js';
 
 export const CW=66,CH=92,SIDE=6,FOOT=5; // the card, and the room around it for what sticks out
@@ -18,6 +19,10 @@ const inside=(g,x,y,w,h,r,paint)=>{const c=canvas(w,h),p=c.getContext('2d');box(
 const LEAF=['...oooo...','.ooaaabo..','oaaaabbbo.','oaabbbbbbo','.obbbbbbbo','..obbbbbo.','...ooooo..'];
 const leaf=k=>letters(LEAF,{a:mix(hue(k),'#ffffff',.35),b:hue(k),o:kinds[k].leaf[0]});
 
+// The smallest digits: three dots wide, five high.
+const FONT={0:['aaa','a.a','a.a','a.a','aaa'],1:['.a.','aa.','.a.','.a.','aaa'],2:['aaa','..a','aaa','a..','aaa'],3:['aaa','..a','.aa','..a','aaa'],4:['a.a','a.a','aaa','..a','..a'],5:['aaa','a..','aaa','..a','aaa'],6:['aaa','a..','aaa','a.a','aaa'],7:['aaa','..a','..a','.a.','.a.'],8:['aaa','a.a','aaa','a.a','aaa'],9:['aaa','a.a','aaa','..a','aaa'],'+':['...','.a.','aaa','.a.','...'],'×':['...','a.a','.a.','a.a','...'],'.':['.','.','.','.','a']};
+function tiny(g,text,cx,y){const rows=[...text].map(k=>FONT[k]),w=rows.reduce((n,r)=>n+r[0].length+1,-1);let x=Math.round(cx-w/2);g.fillStyle='#ffd23e';for(const r of rows){r.forEach((line,b)=>[...line].forEach((k,a)=>k==='a'&&g.fillRect(x+a,y+b,1,1)));x+=r[0].length+1}}
+
 function scenery(g,a,b,seed){
   // Sky in two tones with a woven edge between them, then grass and soil.
   const rnd=random(seed),sky=k=>[mix(hue(k),'#d8ece8',.5),mix(hue(k),'#fff3d2',.66)];
@@ -27,7 +32,7 @@ function scenery(g,a,b,seed){
 }
 export function face(cell,bred=false,way=0){
   const [a,b]=(cell.by??[cell,cell]).map(p=>p.s).sort((x,y)=>(y===cell.s)-(x===cell.s)),top=bred&&way===0?27:SIDE+3,c=canvas(CW+2*SIDE,top+CH+FOOT),g=c.getContext('2d'),rnd=random(99+a*13+b*7),halves=bred&&way===1,grown=bred&&way===2;
-  g.translate(SIDE,top);
+  g.translate(SIDE,top);const luck=drift(cell),arrow=(n,x,y)=>n&&g.drawImage(arrows[n],x,y);
   if(bred&&way===0){ // the parents look over the edge of the card
     box(g,4,-27,58,34,EDGE,3);
     inside(g,6,-25,54,30,2,p=>{for(const [k,x] of [[a,0],[b,27]]){rect(p,x,0,27,30,mix(hue(k),'#f4f6dc',.6));rect(p,x,22,27,8,'#587a43');p.drawImage(mini(k),x+1,-3)};rect(p,26,0,2,30,EDGE)});
@@ -42,13 +47,16 @@ export function face(cell,bred=false,way=0){
     rect(p,0,0,62,1,'#ffffff70');rect(p,0,0,1,88,'#ffffff50');rect(p,0,86,62,2,'#00000026');rect(p,60,0,2,86,'#0000001c');
   });
   box(g,3,13,60,43,EDGE,1);
-  inside(g,5,14,56,40,1,p=>{scenery(p,halves?a:cell.s,halves?b:cell.s,7+a*31+b);p.drawImage(portrait(cell),3,-2)});
+  inside(g,5,14,56,40,1,p=>{scenery(p,halves?a:cell.s,halves?b:cell.s,7+a*31+b);const pic=portrait(cell);p.drawImage(pic,3,Math.max(-4,-topOf(pic)))});
+  // Years it can live, under the trees.
+  strip(g,{...cell,age:0,worn:0},33,49);arrow(luck.life,33+Math.min(12,cell.genome.lifespan)*1.5+3|0,46);
   // When, where, whom.
-  ['when','where','whom'].forEach((part,k)=>{const x=8+k*17;box(g,x,73,15,15,EDGE,1);rect(g,x+1,74,13,13,EDGE);g.drawImage(partIcon(part,ruleOf(cell)),x+2,75)});
+  ['when','where','whom'].forEach((part,k)=>{const x=8+k*17;box(g,x,73,15,15,EDGE,1);rect(g,x+1,74,13,13,EDGE);g.drawImage(partIcon(part,ruleOf(cell)),x+2,75);arrow([luck.when,luck.range,0][k],x+9,68)});
   if(grown){for(const [x,y] of [[-6,28],[-5,42],[62,20],[61,36],[13,-6],[21,-8],[29,-6],[38,-8],[46,-6],[54,-7],[61,-3],[17,-3],[34,-3],[50,-3],[60,5]])g.drawImage(leaf(x<30?a:b),x-1,y)}
   if(bred)icon(g,'child',33,way===0?-6:halves?63:-3);
-  // What it does, in the corner that stays visible when cards overlap.
-  box(g,-4,-4,20,20,EDGE,2);box(g,-2,-2,16,16,mix(hue(cell.s),EDGE,.62),1);icon(g,signsOf(cell)[0],6,6);
+  // What it does, one box for each ability with its number, in the corner that stays visible when cards overlap.
+  // An ability from the other parent has that parent's color.
+  let y=-4;doesOf(cell.genome).forEach(({sign,size},k)=>{const h=size?26:20;box(g,-4,y,20,h,EDGE,2);box(g,-2,y+2,16,h-4,mix(hue(k&&cell.gift!==null?cell.gift:cell.s),EDGE,.62),1);icon(g,sign,6,y+10);if(size)tiny(g,size,6.5,y+17);arrow(luck.abilities[k]??0,11,y+h-9);y+=h-1});
   return c;
 }
 const MARK=['.oooo.','oo..oo','....oo','...oo.','..oo..','..oo..','......','..oo..','..oo..'];

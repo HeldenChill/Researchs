@@ -194,11 +194,11 @@ After this task the owner could play, with fewer pictures.
 
 **Files:** Modify `src/pixel-trees.js`, `trees3d.js`, `icons.js`, `cards.js`, `faces.js`. Test `cards-check.mjs`.
 
-- [ ] **Step 1: Failing test** in `cards-check`: for Rowan with Linden and Oak with Aspen, the three hybrid looks give three different board pictures; a child without a gift looks the same in all three and equals its body; each face shows two signs, a drawn Oak one.
-- [ ] **Step 2: Looks.** Mixed cluster: the body's trees, and in front at the right one tree of the gift kind, size .74, own colors. Graft: crown of `s` in its colors on low branches of `gift` in its colors, gold tape. Rule badges: when, where, one or two signs.
-- [ ] **Step 3: Faces.** Second sign box under the first; number beside each sign; life strip on the lower edge of the picture; arrow, green up or red down, at what `drift` names.
-- [ ] **Step 4: The small moving rule.** `demo` plays each ability in its turn, 850 ms more for a second one: own cell counts itself, one cell per group, squeeze and falling marks, purple run, stump sinks, seed rises from the stump.
-- [ ] **Step 5:** Build, `cards-check`, snapshots of 14 cards and six bred ones in the three ways. Look at them. Commit.
+- [x] **Step 1: Failing test** in `cards-check`: for Rowan with Linden and Oak with Aspen, the three hybrid looks give three different board pictures; a child without a gift looks the same in all three and equals its body; each face shows two signs, a drawn Oak one.
+- [x] **Step 2: Looks.** Mixed cluster: the body's trees, and in front at the right one tree of the gift kind, size .74, own colors. Graft: crown of `s` in its colors on low branches of `gift` in its colors, gold tape. Rule badges: when, where, one or two signs.
+- [x] **Step 3: Faces.** Second sign box under the first; number beside each sign; life strip on the lower edge of the picture; arrow, green up or red down, at what `drift` names.
+- [x] **Step 4: The small moving rule.** `demo` plays each ability in its turn, 850 ms more for a second one: own cell counts itself, one cell per group, squeeze and falling marks, purple run, stump sinks, seed rises from the stump.
+- [x] **Step 5:** Build, `cards-check`, snapshots of 14 cards and six bred ones in the three ways. Look at them. Commit.
 
 ### Task 7: Dead trees and coming children
 

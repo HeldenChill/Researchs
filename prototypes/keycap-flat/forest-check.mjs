@@ -85,6 +85,10 @@ const [seeder]=childrenOf(pure(kind('Rowan')),pure(kind('Linden')));
   assert.deepEqual(hit(at({14:T('Maple'),15:T('Oak'),13:T('Birch'),8:T('Aspen'),20:T('Yew',{age:0}),21:T('Hawthorn',{age:4})})[0],14),[8,20,21]);
   const roots=reachOf(at({14:T('Aspen'),15:T('Oak'),16:T('Birch'),17:T('Hawthorn'),30:T('Oak')})[0],14);assert.deepEqual(roots.hit,[15,17],'Birch cannot be woken, 30 is not joined');assert.deepEqual(roots.edges,[[14,15],[15,16],[16,17]]);assert.equal(roots.depth.get(17),3);
   assert.deepEqual(hit(at({14:T('Rowan'),15:T('Oak'),13:dead('Fig',4)})[0],14),[13]);
+  // One birth at a time: from the dead the seed of the one that lived longest, among the living the oldest that may still breed. Too old to pay, it only clears.
+  const does=(b,i)=>Object.fromEntries(reachOf(b,i).acts),two=o=>at({14:{...seeder,age:2,...o},8:dead('Oak',5),13:dead('Fig',7),15:dead('Yew',7)})[0];
+  assert.deepEqual(does(two({}),14),{8:['clear'],13:['clear','birth'],15:['clear']});assert.deepEqual(does(two({age:9}),14),{8:['clear'],13:['clear'],15:['clear']});
+  const [mixer]=childrenOf(pure(kind('Alder')),pure(kind('Linden')));assert.deepEqual(does(at({14:{...mixer,age:2},8:T('Yew',{age:3}),13:T('Maple',{age:5}),15:T('Yew',{age:11})})[0],14),{8:['soil'],13:['soil','birth'],15:['soil']});
   // A boost also helps a tree that only wakes others: it multiplies what comes back.
   assert.deepEqual(hit(at({14:T('Birch'),15:T('Aspen'),13:T('Alder'),20:T('Oak')})[0],14),[15,20]);
 }

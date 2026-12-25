@@ -55,13 +55,13 @@ img{image-rendering:pixelated;display:block}
 #parts{display:flex;gap:4px}
 #parts span{flex:1 1 auto;display:flex;justify-content:center;align-items:center;gap:3px;padding:3px 2px;background:#141a1e;border:1px solid #27343a}
 #parts b{font-weight:400;color:var(--gold)}
-#parts img{width:22px;height:22px}#parts .who{width:26px;height:28px}
+#parts img{width:22px;height:22px}#parts .who{width:26px;height:28px}#parts .drift{width:14px;height:14px;image-rendering:pixelated}
 #when{color:var(--soft)}
 #act{display:flex;gap:8px;align-items:center;color:var(--gold)}
 #act:has(#sign[hidden]){display:none}
 #mark{flex:none}
 /* The rule above the card under the pointer. */
-#card.tip{position:fixed;left:var(--x);right:auto;bottom:var(--y);width:300px;max-height:calc(100dvh - var(--y) - 10px);translate:-50%;z-index:8;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(90px,auto);background:#26353a;border:0;box-shadow:0 -4px 0 #1c1a26,0 4px 0 #1c1a26,-4px 0 0 #1c1a26,4px 0 0 #1c1a26;filter:drop-shadow(6px 6px 0 #0406088c);padding:6px 8px 8px;gap:6px;animation:tip .14s steps(4)}
+#card.tip{position:fixed;left:var(--x);right:auto;bottom:var(--y);width:300px;max-height:calc(100dvh - var(--y) - 10px);translate:-50%;z-index:8;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(90px,1fr);background:#26353a;border:0;box-shadow:0 -4px 0 #1c1a26,0 4px 0 #1c1a26,-4px 0 0 #1c1a26,4px 0 0 #1c1a26;filter:drop-shadow(6px 6px 0 #0406088c);padding:6px 8px 8px;gap:6px;animation:tip .14s steps(4)}
 @keyframes tip{from{opacity:0;transform:translateY(10px)}}
 .tip #name{justify-self:center;margin:0;padding:0;background:none;clip-path:none}.tip #demo{grid-row:auto;width:100%;height:100%}
 .tip #does{background:#efe6d0;color:#1c1a26;box-shadow:inset 0 -4px 0 #d2c6ab;padding:5px 9px 9px;display:block!important}.tip #when{font-size:19px;text-align:center}
@@ -95,7 +95,7 @@ body{--px:2px}#bar{position:relative;z-index:2;--glint:none}
 .zz{display:none;position:absolute;left:calc(26*var(--px));top:calc(26*var(--px));width:calc(14*var(--px));pointer-events:none}.sleeps .zz{display:block}.sleeps .face{filter:brightness(.5) saturate(.6)}
 .coming{visibility:hidden}
 /* The pin keeps a bred card from being spent. It shows up when it matters. */
-.pin{position:absolute;left:calc(-4*var(--px));top:calc(17*var(--px));width:calc(16*var(--px));height:calc(16*var(--px));padding:0;border:0;background:none;display:grid;place-items:center;opacity:0;transform:translateY(var(--lift,0px))}
+.pin{position:absolute;left:calc(-4*var(--px));top:calc(46*var(--px));width:calc(16*var(--px));height:calc(16*var(--px));padding:0;border:0;background:none;display:grid;place-items:center;opacity:0;transform:translateY(var(--lift,0px))}
 .pin img{width:calc(8*var(--px));filter:grayscale(1) brightness(1.3)}
 .card:hover .pin,.card.pays .pin,.card.kept .pin,.card.picked .pin,.pin:focus-visible{opacity:1}.kept .pin img,.pin:hover img{filter:none}
 #cost{display:grid;align-content:center;gap:2px;padding:2px 14px 4px;background:var(--panel);border:2px solid var(--gold);color:var(--soft);font-size:18px;line-height:1}

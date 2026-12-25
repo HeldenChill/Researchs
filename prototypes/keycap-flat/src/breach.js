@@ -7,12 +7,12 @@ import {kinds,canvas,mix,stageOf,stageNames,clusterOf,tinted,hybrid,hybridLooks,
 import {view,useView} from './view.js';
 import {view3d} from './board3d.js';
 import * as hand from './hand.js';
-import {portrait,mini,parts,goldSeed,noSeed,demo,demoSize,idle,STILL,fly} from './cards.js';
+import {portrait,mini,parts,goldSeed,noSeed,demo,demoSize,idle,still,arrows,fly} from './cards.js';
 import {N,W,H,CLIFF,LAND,shade as shadeOf,left as flatLeft,top as flatTop,span,tile,wall,sides,edge} from './land.js';
 import {icon,marks,badges} from './icons.js';
 import {face,pile as backs,glint,ways,pin,asleep} from './faces.js';
 import {looks} from './score-looks.js';
-import {stand,spring,rise,leaves,DUCK,dies,sink,network,birth,dust,squeezed,vines,strip,drops,LOSS} from './life.js';
+import {stand,spring,rise,leaves,DUCK,dies,sink,network,birth,dust,squeezed,vines,strip,drops,LOSS,CREEP} from './life.js';
 import {number,widthOf,burst,ribbon,strike,slam,plate,arc,between,clamp,easeInQuad,easeOutCubic,easeOutBack} from './pixel-fx.js';
 import {scoreAudio,keySound} from './score-audio.js';
 
@@ -69,7 +69,7 @@ const hit=(i,at,force=1,color='#ffffff')=>{struck[i]={at,force,color}};
 //   grew  {at,was}          its trees change size     dying {at,how,was,by}  its trees fall, the stump is already on the board
 //   gone  {at,was}          a stump leaves            lean  {at,to}          a parent bends to its partner
 //   losing [{at,by,why,years}]  years a tree loses, one after another
-const GROW=400,DIE={age:700,kill:800,toll:600},STUMP={age:.8,kill:.72,toll:.86},CREEP={kill:'#c2562f',toll:'#a04aa8',strangle:'#c2562f'},SINK=440,LEAN=560,BIRTH=900,DROP=150,LOSE=720;
+const GROW=400,DIE={age:700,kill:800,toll:600},STUMP={age:.8,kill:.72,toll:.86},SINK=440,LEAN=560,BIRTH=900,DROP=150,LOSE=720;
 let grew=none(),dying=none(),gone=none(),lean=none(),losing=none();const nets=new Map();
 const calmDown=()=>{for(const e of document.querySelectorAll('.flying'))e.remove();grew=none();dying=none();gone=none();lean=none();losing=none();nets.clear();born.fill(-1e9)};
 const during=(x,len,now)=>x?(now-x.at)/len:1;
@@ -225,7 +225,7 @@ function card(){
   if(!t&&!c){put('name','Free cell');put('does',cards?'Pick a card, then plant it here.':'');put('sign','');put('when',dirt(see.i)+'.');return}
   if(c?.dead){put('name','Dead '+title(c));put('does','It lived '+many(c.lived,'year')+'. It blocks this cell '+(c.stood?'until next year':'for two more years')+', if nothing clears it.');put('when','');put('sign','');return}
   const w=waits(t);put('name',title(t));put('does',upper(sentence(t))+'.');
-  if(!see){put('sign',idle(t)?'This mix can do nothing to any of the 14 kinds':'');$('mark').hidden=true;return put('when',hand.sleeps(deck,t.id)?'Born this year. It can be planted next year.':over?'':'Point at a free cell to see what it changes.')}
+  if(!see){put('sign',idle(t)?'This mix can do nothing to any of the 14 kinds':'');$('mark').hidden=true;return put('when','Lives '+many(t.genome.lifespan,'year')+'. '+(hand.sleeps(deck,t.id)?'Born this year. It can be planted next year.':over?'':'Point at a free cell to see what it changes.'))}
   const years=c&&Math.ceil(lifeLeft(c)-1e-9);
   put('when',(c?upper(stageNames[stageOf(c)])+', '+many(years,'more year')+' to live':'Tap to plant')+'. '+(c&&w?(w<2?'Acts next year. ':'Acts in '+w+' years. '):'')+dirt(see.i)+'.');
   const told=doesOf(t.genome).map(x=>[x,[...see.acts.values()].filter(l=>l.includes(x.name)).length]).filter(([,n])=>n);put('sign',told.map(([x,n])=>meaning[x.sign](n,x.size)).join('. ')||'Changes nothing yet');
@@ -242,12 +242,12 @@ const slot=id=>$('bar').querySelector('[data-id="'+id+'"]'),middleOf=e=>{const b
 let partsOf='';
 function showParts(t){
   const key=t?JSON.stringify([t.s,t.gift,t.genome]):'';$('parts').hidden=!t;if(key===partsOf)return;partsOf=key;
-  $('parts').innerHTML=!t?'':parts(t).map(p=>'<span title="'+p.part+'"><img alt="'+p.part+'" src="'+p.img.toDataURL()+'">'+(p.size?'<b>'+p.size+'</b>':'')+(p.kind!=null?'<img class="who" alt="'+kinds[p.kind].name+'" src="'+mini(p.kind).toDataURL()+'">':'')+'</span>').join('');
+  $('parts').innerHTML=!t?'':parts(t).map(p=>'<span title="'+p.part+'"><img alt="'+p.part+'" src="'+p.img.toDataURL()+'">'+(p.size?'<b>'+p.size+'</b>':'')+(p.luck?'<img class="drift" alt="'+(p.luck>0?'more':'less')+'" src="'+arrows[p.luck].toDataURL()+'">':'')+(p.kind!=null?'<img class="who" alt="'+kinds[p.kind].name+'" src="'+mini(p.kind).toDataURL()+'">':'')+'</span>').join('');
 }
 const demoPen=$('demo').getContext('2d');let demoOf='',demoCell=null,demoFrom=0,playing=false;
 function showDemo(t){
   const key=t?JSON.stringify([t.s,t.gift,t.genome,hybrid]):'';$('demo').hidden=!t;if(key===demoOf)return;demoOf=key;demoCell=t;demoFrom=clock();
-  if(t){[$('demo').width,$('demo').height]=demoSize(t);if(calm.matches)demo(demoPen,t,STILL);else if(!playing){playing=true;playDemo()}}
+  if(t){[$('demo').width,$('demo').height]=demoSize(t);if(calm.matches)demo(demoPen,t,still(t));else if(!playing){playing=true;playDemo()}}
 }
 function playDemo(){if(!demoOf){playing=false;return}demo(demoPen,demoCell,clock()-demoFrom);requestAnimationFrame(playDemo)}
 // The bar is built again only when a card comes or goes, so a card stays under the pointer.

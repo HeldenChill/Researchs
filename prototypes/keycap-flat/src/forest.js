@@ -140,9 +140,11 @@ export function reachOf(board,i){
   depth.delete(i);
   if(!net)for(const c of reachCells(state,tree.x,tree.y,rule.reach.roots?{range:1}:rule.reach))depth.set(place(c),1);
   // Not every ability does something to every tree: only a tree with a timer or "on activate" wakes, and a boost needs points or trees that hand some back.
-  const works={wake:t=>t&&t!==tree&&wakes(t),boost:t=>t&&t!==tree&&(has(t.genome,'points')||has(t.genome,'wake')),birth:t=>!t||mayBreed(state,tree)&&mayBreed(state,t)};
-  const names=abilitiesOf(rule).map(abilityOf).filter((n,_,all)=>!(n==='life'&&all.includes('wake'))),acts=new Map((rule.when.always?reachCells(state,tree.x,tree.y,rule.reach.roots?{range:1}:rule.reach).filter(c=>c.tree&&touches(rule,c.x-tree.x,c.y-tree.y,c.tree.genome.tags)):selectTargets(state,tree,rule))
-    .map(c=>[place(c),names.filter(n=>(works[n]??(()=>true))(c.tree))]).filter(([,l])=>l.length).sort(([a],[b])=>a-b));
+  const works={wake:t=>t&&t!==tree&&wakes(t),boost:t=>t&&t!==tree&&(has(t.genome,'points')||has(t.genome,'wake')),birth:t=>mayBreed(state,tree)&&(!t||mayBreed(state,t))};
+  const names=abilitiesOf(rule).map(abilityOf).filter((n,_,all)=>!(n==='life'&&all.includes('wake'))),found=(rule.when.always?reachCells(state,tree.x,tree.y,rule.reach.roots?{range:1}:rule.reach).filter(c=>c.tree&&touches(rule,c.x-tree.x,c.y-tree.y,c.tree.genome.tags)):selectTargets(state,tree,rule)).sort((a,b)=>place(a)-place(b));
+  // One birth at a time: with the oldest that may, or the seed of the dead tree that lived longest.
+  const years=c=>c.tree?.age??c.snag?.lived??0,mate=found.filter(c=>works.birth(c.tree)).sort((a,b)=>years(b)-years(a)||(a.tree?.order??0)-(b.tree?.order??0))[0];
+  const acts=new Map(found.map(c=>[place(c),names.filter(n=>n==='birth'?c===mate:(works[n]??(()=>true))(c.tree))]).filter(([,l])=>l.length));
   return {covered:[...depth.keys()],hit:[...acts.keys()],acts,edges,depth};
 }
 

@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {join} from 'node:path';
 import {START,plant,year} from './src/forest.js';
 import {open as deal} from './src/hand.js';
+import {drift} from './src/words.js';
 
 const url=process.env.PAGE||new URL('../../docs/explorations/forest-bloom-word-game/breach-trees.html',import.meta.url).href,browsers=[],rest=ms=>new Promise(r=>setTimeout(r,ms));
 const open=async (view,motion='reduce')=>{
@@ -79,6 +80,9 @@ const shown=async()=>{
   const {p,errors,text,settle,at,ids,snap,picture}=await open({width:1280,height:760},'no-preference'),store=await ids('store'),demo=()=>p.$eval('#demo',c=>c.toDataURL()),first=await picture();
   await p.hover('#store [data-id="'+store[0]+'"]');await settle();assert.match(await text('name'),/ × /);assert.equal(await p.$$eval('#parts>*',l=>l.length),5,'when, where, whom and two abilities');
   const seen=new Set();for(let k=0;k<8;k++){seen.add(await demo());await rest(200)}assert.ok(seen.size>4,'the demo moves');assert.deepEqual(await p.$$eval('#parts .who',l=>l.map(e=>e.alt)),['Rowan','Linden'],'each ability names who gave it');
+  // Rowan with Linden's birth: first the dead tree is cleared, then its seed rises.
+  const seedFrames=await p.evaluate(async()=>{const c=document.getElementById('demo'),g=c.getContext('2d'),has=(d,r,q,b)=>{for(let k=0;k<d.length;k+=4)if(d[k]===r&&d[k+1]===q&&d[k+2]===b)return true;return false},out=[];for(const from=performance.now();performance.now()-from<4500;){await new Promise(r=>requestAnimationFrame(r));const d=g.getImageData(0,0,c.width,c.height).data;out.push([has(d,0xc9,0xab,0x80),has(d,0xab,0xd1,0x6e)])}return out});
+  assert.ok(seedFrames.some(f=>f[0])&&seedFrames.filter(f=>f[1]).length>5,'both abilities play');assert.ok(!seedFrames.some(f=>f[0]&&f[1]),'the seed comes after the clearing');
   const arts=new Set();for(const k of [0,1,2]){await p.select('#mix',String(k));await settle();arts.add(await p.$eval('#store img',i=>i.src));await snap('cards-look-'+(k+1));await p.mouse.move(3,400);await settle();assert.equal(await picture(),first,'no hybrid on the board, no change');await p.hover('#store [data-id="'+store[0]+'"]')}
   assert.equal(arts.size,3,'the store shows the look');
   // Planted, each look draws it differently.
@@ -87,6 +91,23 @@ const shown=async()=>{
   // All trees: free picking as before, and the hand stays as it is.
   const hand=await ids('hand');await p.click('#deck button:nth-child(2)');await p.click('#trees button:nth-child(4)');await p.mouse.click(...await at(32));await settle();await p.mouse.click(...await at(9));assert.match(await text('say'),/^Linden planted/);
   await p.click('#deck button');await settle();assert.deepEqual(await ids('hand'),hand);assert.deepEqual(errors,[]);
+};
+// Two abilities. Both bred seeds look different on the board in each of the three looks, a child without an ability of the other parent
+// looks like its body in all of them. A face has one box in its corner for each ability, and arrows where luck changed a number.
+const two=async()=>{
+  const {p,errors,settle,at,ids,picture,snap}=await open({width:1280,height:760}),still=async()=>{await p.mouse.move(3,400);await settle();return picture()},looks=async()=>{const l=[];for(const k of [0,1,2]){await p.select('#mix',String(k));l.push(await still())}return new Set(l).size};
+  // Runs of the frame color down the left edge of the boxes that stick out of the card.
+  const boxes=id=>p.$eval('#row [data-id="'+id+'"] .face',f=>{const c=Object.assign(document.createElement('canvas'),{width:f.naturalWidth,height:f.naturalHeight}).getContext('2d');c.drawImage(f,0,0);const d=c.getImageData(2,0,1,f.naturalHeight).data;let n=0;for(let y=0;y<f.naturalHeight-40;y++)if(d[y*4+3]&&!(y&&d[y*4-1]))n++;return n});
+  const hand=await ids('hand'),store=await ids('store');assert.deepEqual([await boxes(hand[0]),await boxes(store[0]),await boxes(store[1])],[1,2,2],'one box in the corner for each ability');
+  for(const id of store){await p.click('#store [data-id="'+id+'"] button');await p.mouse.click(...await at(9));assert.equal(await looks(),3,'three looks of '+id);await p.click('#undo')}
+  // A pointed card covers its neighbors, so the pointer comes from outside to the free left edge of each.
+  const point=async id=>{await p.mouse.move(3,400);await settle();const [x,y]=await p.$eval('#store [data-id="'+id+'"] button',e=>{const r=e.getBoundingClientRect();return [r.left+14,r.top+90]});await p.mouse.move(x,y);await settle();return [x,y]};
+  // The children of the first two years: who has arrows, and which.
+  let {board,soil:ground}=START;const born=[];for(const n of [1,2]){await p.click('#year');const r=year(board,ground,n);born.push(...r.steps.flatMap(s=>s.births).map(b=>b.card));({board,soil:ground}=r.steps.at(-1))}await settle();
+  const kids=(await ids('store')).slice(2);assert.equal(kids.length,born.length);assert.ok(born.some(c=>Object.values(drift(c)).flat().some(Boolean)),'luck changed one of them');
+  for(const [k,id] of kids.entries()){await point(id);const {when,range,abilities}=drift(born[k]);assert.deepEqual(await p.$$eval('#parts .drift',l=>l.map(e=>e.alt)),[when,range,...abilities].filter(Boolean).map(d=>d>0?'more':'less'),'arrows of '+id);assert.match(await p.$eval('#when',e=>e.textContent),new RegExp('Lives '+born[k].genome.lifespan+' years'))}
+  await snap('cards-two');
+  const plain=born.findIndex((c,k)=>c.gift===null&&k<3);assert.ok(plain>=0);await p.mouse.click(...await point(kids[plain]));await p.mouse.click(...await at(9));assert.equal(await looks(),1,'its body in every look');assert.deepEqual(errors,[]);
 };
 // Dealt and bred cards are one hand in the middle of the window, drawn in hard pixels: a fan, a tilt to the pointer, the rule above
 // the card, a big lift when picked. They never lie on a cell or on the side panel, and a bred card is told apart in three ways.
@@ -139,7 +160,7 @@ const phone=async()=>{
   assert.deepEqual(errors,[]);
 };
 const parts={'hand 1280':()=>held({width:1280,height:760}),'hand 1366':()=>held({width:1366,height:650}),'hand 800':()=>held({width:800,height:800}),'hand calm':()=>held({width:1280,height:760},'reduce'),'hand phone':()=>held({width:390,height:844,deviceScaleFactor:3,isMobile:true,hasTouch:true}),
-  pay,moving,shown,phone,'room 1280':()=>room({width:1280,height:760}),'room 1366':()=>room({width:1366,height:650})};
+  pay,moving,shown,two,phone,'room 1280':()=>room({width:1280,height:760}),'room 1366':()=>room({width:1366,height:650})};
 for(const [name,part] of Object.entries(parts)){
   if(process.env.ONLY&&!name.startsWith(process.env.ONLY))continue;
   try{await part();console.log('OK  ',name)}catch(e){process.exitCode=1;console.log('FAIL',name,String(e.message).replace(/data:image[^'"]+/g,'…').slice(0,300))}
