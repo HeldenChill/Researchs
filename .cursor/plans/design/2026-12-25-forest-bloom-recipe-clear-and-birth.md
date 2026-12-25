@@ -1,6 +1,6 @@
 # Forest_Bloom: recipe 2, clear and birth
 
-**Status:** 2026-12-25. Draft, waits for the owner's yes. The owner asked for this design after [recipe 1](2026-12-25-forest-bloom-recipe-clear-and-wake.md) did not pass. No code yet, no plan yet.
+**Status:** 2026-12-25. Approved by the owner, together with the plan and carrying it out. [Plan](../implement/2026-12-25-forest-bloom-recipe-clear-and-birth.md). It follows [recipe 1](2026-12-25-forest-bloom-recipe-clear-and-wake.md), which did not pass.
 **Comes from:** step C of [merged breeding](2026-12-25-forest-bloom-merging-abilities.md#5-step-c-recipes), and the open idea of 2026-12-16 that a line outlives its trees.
 
 ## 1. What it is
@@ -53,7 +53,7 @@ If its birth ability is passed on to a body that does not clear, it is Linden's 
 
 | | How | Trade-off | |
 |---|---|---|---|
-| **A. Exact copy** | The dead tree's own seed | A line can be kept on purpose, and you know what you get. Nothing new appears | **My pick** |
+| **A. Exact copy** | The dead tree's own seed | A line can be kept on purpose, and you know what you get. Nothing new appears | **Picked** |
 | B. Child with the dead tree | The clearing tree breeds with the dead one | New mixes, but half of them get Rowan's body. Hardly different from Linden | Not picked |
 | C. It grows back on the spot | No seed, a sapling | Strongest picture. You lose control of the cell | You rejected births on the board on 2026-12-17 |
 
