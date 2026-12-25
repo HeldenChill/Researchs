@@ -1,12 +1,11 @@
 // Checks that trees grow, die, breed and spread roots in motion, from the pixels of the page. The page's clock is stepped 16 ms per picture.
 import puppeteer from '../forestbloom-explainer/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js';
 import assert from 'node:assert/strict';
-import {start,soil} from './scoring-check.mjs';
-import {year,LIFE} from './src/scoring.js';
-import {ROOT} from './src/pixel-trees.js';
+import {START,year} from './src/forest.js';
+import {ROOT,stageOf} from './src/pixel-trees.js';
 
 const url=process.env.PAGE||new URL('../../docs/explorations/forest-bloom-word-game/breach-trees.html',import.meta.url).href;
-const stage=a=>a<1?0:a<2?1:a<LIFE-2?2:3,alive=c=>c&&!c.dead;
+const alive=c=>c&&!c.dead,paid=r=>r.steps.reduce((a,s)=>a+Math.round(s.gained),0); // the page adds up the rounded steps
 const browser=await puppeteer.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,protocolTimeout:30000});
 try{
   const p=await browser.newPage(),errors=[];p.setDefaultTimeout(5000);p.on('pageerror',e=>{errors.push(e.message);console.log('page error:',e.message)});
@@ -28,20 +27,20 @@ try{
   await p.mouse.move(...await at(31));const out=await roots();await p.mouse.move(3,400);const back=await roots();
   const grows=out.filter((n,k)=>k&&n>out[k-1]).length,falls=back.filter((n,k)=>k&&n<back[k-1]).length;
   assert.ok(out[0]<out[8]&&out[8]<out[39]&&grows>=8,'roots spread step by step: '+out);assert.ok(back[0]>0&&back[39]===0&&falls>=6,'roots pull back: '+back);
-  // A year. Which cells change comes from the simulator.
-  const {steps}=year(start,soil,1,{breed:true}),end=steps.at(-1).board,deaths=steps.flatMap(s=>s.deaths),births=steps.flatMap(s=>s.births);
+  // The third year: a kill, deaths of age and births. Which cells change comes from the simulator. The years before are skipped.
+  let {board:start,soil}=START;for(let n=1;n<3;n++){await p.click('#year');({board:start,soil}=year(start,soil,n).steps.at(-1))}
+  const before=[1,2].reduce((s,n)=>{const r=year(s.board,s.soil,n);return {...r.steps.at(-1),n:s.n+paid(r)}},{...START,n:0}).n,third=year(start,soil,3),{steps}=third,end=steps.at(-1).board,deaths=steps.flatMap(s=>s.deaths),births=steps.flatMap(s=>s.births);
   await p.click('#year');const f=[];
   for(;;){f.push(...await p.evaluate(()=>film(60)));if(await p.evaluate(()=>document.getElementById('say').textContent.startsWith('One year later')))break;assert.ok(f.length<2400,'the year ends')}
   f.push(...await p.evaluate(()=>film(90)));
-  // Pictures in which only this cell moved, not the whole board, once the points are paid.
-  const paid=f.findIndex(x=>x[37]===f.at(-1)[37]);assert.ok(f.at(-1)[37]==='298'&&paid>60);
-  const moved=i=>f.filter((x,k)=>k>paid&&x[i]!==f[k-1][i]&&x[36]===f[k-1][36]).length;
+  // Pictures in which only this cell moved, not the whole board, once the points of the first step are paid: deaths and births come then.
+  const big=n=>n.toLocaleString('en-US'),full=f.findIndex(x=>x[37]===big(before+Math.round(steps[0].gained)));assert.ok(f.at(-1)[37]===big(before+paid(third))&&full>60,f.at(-1)[37]+' '+before+' '+paid(third));
+  const moved=i=>f.filter((x,k)=>k>full&&x[i]!==f[k-1][i]&&x[36]===f[k-1][36]).length;
   const seen={};const need=(name,cells,n)=>{const m=cells.map(moved);seen[name]=m;assert.ok(cells.length&&m.every(k=>k>=n),`${name}: ${cells.map((c,k)=>c+' moved in '+m[k])}, at least ${n} wanted`)};
   need('killed',deaths.filter(d=>d.how==='kill').map(d=>d.i),100);
-  need('blight',deaths.filter(d=>d.how==='blight').map(d=>d.i),45);
   need('old age',deaths.filter(d=>d.how==='age').map(d=>d.i),35);
   need('breeding',[...new Set(births.flatMap(b=>b.by))],15);
-  need('growing',start.map((c,i)=>i).filter(i=>alive(start[i])&&alive(end[i])&&stage(start[i].age)!==stage(end[i].age)),40);
+  need('growing',start.map((c,i)=>i).filter(i=>alive(start[i])&&alive(end[i])&&stageOf(start[i])!==stageOf(end[i])),40);
   need('stump gone',start.map((c,i)=>i).filter(i=>start[i]?.dead&&!end[i]),20);
   assert.deepEqual(errors,[]);console.log('Life:',Object.entries(seen).map(([k,v])=>k+' '+v.join('/')).join(', '),'pictures in',f.length*16,'ms OK');
 }finally{await browser.close()}

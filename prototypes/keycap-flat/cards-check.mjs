@@ -2,8 +2,7 @@
 import puppeteer from '../forestbloom-explainer/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js';
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
-import {start,soil} from './scoring-check.mjs';
-import {plant,year} from './src/scoring.js';
+import {START,plant,year} from './src/forest.js';
 import {open as deal} from './src/hand.js';
 
 const url=process.env.PAGE||new URL('../../docs/explorations/forest-bloom-word-game/breach-trees.html',import.meta.url).href,browsers=[],rest=ms=>new Promise(r=>setTimeout(r,ms));
@@ -18,12 +17,12 @@ const open=async (view,motion='reduce')=>{
   const pips=()=>p.$eval('#cost',e=>e.querySelectorAll('.have').length+' of '+e.querySelectorAll('.pip').length),undo=()=>p.$eval('#undo',b=>b.disabled);
   await settle();return {p,errors,text,settle,at,ids,marked,plates,pips,undo,snap:n=>process.argv[2]&&p.screenshot({path:join(process.argv[2],n+'.png')}),flying:()=>p.$$eval('.flying',l=>l.length),picture:()=>p.$eval('#stage',s=>s.toDataURL())};
 };
-const born=year(start,soil,1,{breed:true}).steps.flatMap(s=>s.births).length;
+const {board:start,soil}=START,born=year(start,soil,1).steps.flatMap(s=>s.births).length;
 const pay=async()=>{
   const {p,errors,text,settle,at,ids,marked,plates,pips,undo,snap,picture}=await open({width:1280,height:760});
   const hand=await ids('hand'),store=await ids('store'),first=await picture(),tap=async i=>{await p.mouse.click(...await at(i));await settle()};
   assert.equal(hand.length,3);assert.equal(store.length,2);assert.equal(await plates(),'1,0,0');assert.match(await text('cost'),/Free/);await snap('cards-open');
-  await tap(2);assert.match(await text('say'),/Pick a card/);assert.equal(await undo(),true,'no card, no planting');
+  await tap(9);assert.match(await text('say'),/Pick a card/);assert.equal(await undo(),true,'no card, no planting');
   // The example is a free move: no card and no seed is used, and Undo takes it back.
   await p.click('#again');await settle();assert.deepEqual([await ids('hand'),(await ids('store')).slice(0,2)],[hand,store]);assert.match(await text('cost'),/Free/);await p.click('#undo');await p.mouse.move(3,400);await settle();assert.deepEqual(await ids('store'),store);assert.equal(await picture(),first);
   // First card free.
@@ -32,11 +31,11 @@ const pay=async()=>{
   // Planted beside Aspen, it wakes the Lindens and they breed. Those seeds sleep until next year, so they cannot pay.
   const kids=(await ids('store')).slice(2);assert.equal(kids.length,plant(start,soil,32,deal(1).hand[0],1).steps[0].births.length);assert.ok(kids.length>1);assert.deepEqual(await marked('sleeps'),kids);assert.deepEqual((await ids('store')).slice(0,2),store);assert.equal(await undo(),false);
   // A sleeping seed cannot be planted.
-  await p.click('#store [data-id="'+kids[0]+'"] button');await settle();await tap(2);assert.ok((await ids('store')).includes(kids[0]),'a sleeping seed stays');assert.equal((await ids('hand')).length,2);assert.match(await text('say'),/next year/);
+  await p.click('#store [data-id="'+kids[0]+'"] button');await settle();await tap(9);assert.ok((await ids('store')).includes(kids[0]),'a sleeping seed stays');assert.equal((await ids('hand')).length,2);assert.match(await text('say'),/next year/);
   // Second costs the oldest seed, marked before it is spent. A pin saves it, then the other one pays.
   await p.keyboard.press('w');await settle();assert.deepEqual(await marked('pays'),[store[0]]);assert.equal(await pips(),'1 of 1');
   await p.click('#store .pin');await settle();assert.deepEqual(await marked('pays'),[store[1]]);await p.click('#store .pin');await settle();await snap('cards-pay');
-  await tap(2);assert.deepEqual(await ids('store'),[store[1],...kids]);assert.deepEqual(await ids('hand'),[hand[2]]);
+  await tap(9);assert.deepEqual(await ids('store'),[store[1],...kids]);assert.deepEqual(await ids('hand'),[hand[2]]);
   // Third costs two, one is there: nothing is planted and the page says how many are missing.
   const said=await plates();await p.keyboard.press('e');await settle();assert.equal(await pips(),'1 of 2');await tap(29);
   assert.match(await text('say'),/1 more seed/);assert.deepEqual(await ids('hand'),[hand[2]]);assert.deepEqual(await ids('store'),[store[1],...kids]);assert.equal(await plates(),said);
@@ -44,49 +43,49 @@ const pay=async()=>{
   await p.click('#undo');await settle();assert.deepEqual(await ids('store'),[...store,...kids]);assert.deepEqual(await ids('hand'),hand.slice(1));
   await p.click('#undo');await p.mouse.move(3,400);await settle();assert.deepEqual(await ids('hand'),hand);assert.equal(await picture(),first,'two undos bring everything back');assert.match(await text('cost'),/Free/);
   // Thrown onto the board by dragging, and by keys alone.
-  const box=await (await p.$('#hand [data-id="'+hand[2]+'"]')).boundingBox();await p.mouse.move(box.x+50,box.y+60);await p.mouse.down();await p.mouse.move(box.x+60,box.y+20,{steps:3});await p.mouse.move(...await at(2),{steps:4});await settle();
+  const box=await (await p.$('#hand [data-id="'+hand[2]+'"]')).boundingBox();await p.mouse.move(box.x+50,box.y+60);await p.mouse.down();await p.mouse.move(box.x+60,box.y+20,{steps:3});await p.mouse.move(...await at(9),{steps:4});await settle();
   assert.match(await text('when'),/^Tap to plant/,'the plan shows while dragging');await p.mouse.up();await settle();assert.deepEqual(await ids('hand'),hand.slice(0,2));assert.equal(await p.$$eval('.flying',l=>l.length),0);
   await p.click('#undo');await p.focus('#hand [data-id="'+hand[1]+'"] button');await p.keyboard.press('Enter');await settle();assert.deepEqual(await marked('picked'),[hand[1]],'a card can be picked by key right after a drag');
   await p.keyboard.press('q');await p.focus('#stage');await p.keyboard.press('ArrowUp');for(let k=0;k<6;k++)await p.keyboard.press('ArrowDown');await p.keyboard.press('ArrowRight');await p.keyboard.press('ArrowRight');
   await p.keyboard.press('Enter');await settle();if(await undo())assert.match(await text('say'),/./);else{assert.deepEqual(await ids('hand'),hand.slice(1));await p.click('#undo')}
   // A year: children in the store, a new hand, free again.
-  await p.click('#year');await settle();assert.equal(await plates(),'2,298,298');assert.equal((await ids('store')).length,2+born);const next=await ids('hand');assert.ok(next.length===3&&!next.some(i=>hand.includes(i)));assert.match(await text('cost'),/Free/);
+  await p.click('#year');await settle();assert.equal(await plates(),'2,586,586');assert.equal((await ids('store')).length,2+born);const next=await ids('hand');assert.ok(next.length===3&&!next.some(i=>hand.includes(i)));assert.match(await text('cost'),/Free/);
   await p.click('#undo');await settle();assert.equal(await plates(),'1,0,0');assert.deepEqual(await ids('hand'),hand);assert.deepEqual(await ids('store'),store);assert.deepEqual(errors,[]);
 };
 // With motion: skipped, replayed or in another look, every child is in the store once and nothing keeps flying.
 const moving=async()=>{
-  const {p,errors,text,settle,at,ids,marked,plates,flying,undo}=await open({width:1280,height:760},'no-preference'),hand=await ids('hand'),skip=async()=>{await p.mouse.click(...await at(2));await settle()};
+  const {p,errors,text,settle,at,ids,marked,plates,flying,undo}=await open({width:1280,height:760},'no-preference'),hand=await ids('hand'),skip=async()=>{await p.mouse.click(...await at(9));await settle()};
   // Silent with the sound off, heard with it on, for a thrown card too.
   await p.evaluate(()=>{window.tones=0;const make=AudioContext.prototype.createOscillator;AudioContext.prototype.createOscillator=function(){tones++;return make.call(this)}});
-  for(const loud of [false,true]){await p.click('#sound');const was=await p.evaluate(()=>tones);await p.keyboard.press('q');await p.mouse.click(...await at(2));await rest(700);assert.equal(await p.evaluate(()=>tones)>was,loud,loud?'a thrown card is heard':'silent with the sound off');await skip();await p.click('#undo')}
+  for(const loud of [false,true]){await p.click('#sound');const was=await p.evaluate(()=>tones);await p.keyboard.press('q');await p.mouse.click(...await at(9));await rest(700);assert.equal(await p.evaluate(()=>tones)>was,loud,loud?'a thrown card is heard':'silent with the sound off');await skip();await p.click('#undo')}
   await p.click('#rate');await p.click('#year');await p.waitForFunction(()=>document.querySelectorAll('.coming').length>0);await rest(900);await skip();
-  const store=await ids('store'),next=await ids('hand');assert.equal(store.length,2+born);assert.equal(new Set(store).size,store.length);assert.deepEqual(await marked('coming'),[]);assert.equal(await flying(),0);assert.equal(await plates(),'2,298,298');
+  const store=await ids('store'),next=await ids('hand');assert.equal(store.length,2+born);assert.equal(new Set(store).size,store.length);assert.deepEqual(await marked('coming'),[]);assert.equal(await flying(),0);assert.equal(await plates(),'2,586,586');
   for(const again of [()=>p.click('#again'),()=>p.keyboard.press('3'),()=>p.select('#look','6')]){
     await again();await rest(300);assert.equal((await marked('coming')).length,born);await skip();
-    assert.deepEqual(await ids('store'),store);assert.deepEqual(await ids('hand'),next);assert.equal(await plates(),'2,298,298');assert.equal(await flying(),0);assert.deepEqual(await marked('coming'),[]);
+    assert.deepEqual(await ids('store'),store);assert.deepEqual(await ids('hand'),next);assert.equal(await plates(),'2,586,586');assert.equal(await flying(),0);assert.deepEqual(await marked('coming'),[]);
   }
   await p.click('#undo');await settle();assert.deepEqual(await ids('hand'),hand);
   // A card is thrown. Skipping or going back takes it out of the air.
-  await p.keyboard.press('q');await p.mouse.click(...await at(2));assert.ok(await flying()>0,'the card flies');await skip();assert.equal(await flying(),0);assert.deepEqual(await ids('hand'),hand.slice(1));
+  await p.keyboard.press('q');await p.mouse.click(...await at(9));assert.ok(await flying()>0,'the card flies');await skip();assert.equal(await flying(),0);assert.deepEqual(await ids('hand'),hand.slice(1));
   await p.keyboard.press('w');await p.mouse.click(...await at(29));assert.equal(await flying(),2,'the card and the seed that pays');await p.click('#undo');assert.equal(await flying(),0);assert.deepEqual(await ids('store'),store.slice(0,2));
   await p.click('#undo');assert.equal(await undo(),true);
   // Let a year end by itself: the store fills one by one.
   await p.evaluate(()=>{window.seen=[];new MutationObserver(()=>{const n=document.querySelectorAll('.coming').length;if(seen.at(-1)!==n)seen.push(n)}).observe(document.getElementById('store'),{attributes:true,subtree:true,childList:true})});
   await p.click('#year');await p.waitForFunction(()=>document.querySelector('#say').textContent.startsWith('One year later'),{timeout:14000});await rest(400);
-  assert.deepEqual(await p.evaluate(()=>seen),Array.from({length:born+1},(_,k)=>born-k));assert.equal(await text('total'),'298');assert.equal(await flying(),0);assert.deepEqual(errors,[]);
+  assert.deepEqual(await p.evaluate(()=>seen),Array.from({length:born+1},(_,k)=>born-k));assert.equal(await text('total'),'586');assert.equal(await flying(),0);assert.deepEqual(errors,[]);
 };
 // The big card: a moving demo, the four parts and who gave them. The three looks change hybrids only.
 const shown=async()=>{
   const {p,errors,text,settle,at,ids,snap,picture}=await open({width:1280,height:760},'no-preference'),store=await ids('store'),demo=()=>p.$eval('#demo',c=>c.toDataURL()),first=await picture();
-  await p.hover('#store [data-id="'+store[0]+'"]');await settle();assert.match(await text('name'),/ × /);assert.equal(await p.$$eval('#parts>*',l=>l.length),4);
-  const seen=new Set();for(let k=0;k<8;k++){seen.add(await demo());await rest(200)}assert.ok(seen.size>4,'the demo moves');assert.equal(await p.$$eval('#parts small',l=>new Set(l.map(e=>e.textContent)).size)>1,true,'parts name both parents');
+  await p.hover('#store [data-id="'+store[0]+'"]');await settle();assert.match(await text('name'),/ × /);assert.equal(await p.$$eval('#parts>*',l=>l.length),5,'when, where, whom and two abilities');
+  const seen=new Set();for(let k=0;k<8;k++){seen.add(await demo());await rest(200)}assert.ok(seen.size>4,'the demo moves');assert.deepEqual(await p.$$eval('#parts .who',l=>l.map(e=>e.alt)),['Rowan','Linden'],'each ability names who gave it');
   const arts=new Set();for(const k of [0,1,2]){await p.select('#mix',String(k));await settle();arts.add(await p.$eval('#store img',i=>i.src));await snap('cards-look-'+(k+1));await p.mouse.move(3,400);await settle();assert.equal(await picture(),first,'no hybrid on the board, no change');await p.hover('#store [data-id="'+store[0]+'"]')}
-  assert.ok(arts.size>=2,'the store shows the look');
+  assert.equal(arts.size,3,'the store shows the look');
   // Planted, each look draws it differently.
-  await p.select('#mix','0');await p.click('#store [data-id="'+store[0]+'"] button');await p.mouse.click(...await at(2));await rest(300);await p.mouse.click(...await at(5));await p.click('#year');await rest(300);await p.mouse.click(...await at(5));
+  await p.select('#mix','0');await p.click('#store [data-id="'+store[0]+'"] button');await p.mouse.click(...await at(9));await rest(300);await p.mouse.click(...await at(5));await p.click('#year');await rest(300);await p.mouse.click(...await at(5));
   const boards=new Set();for(const k of [0,1,2]){await p.select('#mix',String(k));await p.mouse.move(3,400);await rest(500);boards.add(await picture());await snap('board-look-'+(k+1))}assert.equal(boards.size,3);
   // All trees: free picking as before, and the hand stays as it is.
-  const hand=await ids('hand');await p.click('#deck button:nth-child(2)');await p.click('#trees button:nth-child(4)');await p.mouse.click(...await at(32));await settle();await p.mouse.click(...await at(2));assert.match(await text('say'),/^Linden planted/);
+  const hand=await ids('hand');await p.click('#deck button:nth-child(2)');await p.click('#trees button:nth-child(4)');await p.mouse.click(...await at(32));await settle();await p.mouse.click(...await at(9));assert.match(await text('say'),/^Linden planted/);
   await p.click('#deck button');await settle();assert.deepEqual(await ids('hand'),hand);assert.deepEqual(errors,[]);
 };
 // Dealt and bred cards are one hand in the middle of the window, drawn in hard pixels: a fan, a tilt to the pointer, the rule above
@@ -114,12 +113,12 @@ const held=async(view,motion='no-preference')=>{
     await p.mouse.move(view.width-5,5);await rest(200);assert.equal((await look(id)).tip,null);
   }
   await p.click('#hand [data-id="'+id+'"] button');await rest(400);const up=await look(id);assert.ok(all[1].face.t-up.face.t>=(view.isMobile?8:28),'picked, it stands out');assert.equal(up.tip,null,'the rule makes room for the plan');await whole('picked');
-  await p.mouse.move(...await at(2));await rest(300);await snap('hand-picked-'+name);assert.deepEqual(await under('card'),[],'the plan is not under a card');
+  await p.mouse.move(...await at(9));await rest(300);await snap('hand-picked-'+name);assert.deepEqual(await under('card'),[],'the plan is not under a card');
   // One card played: the others close up and stay a fan. In the air it is still the whole card.
-  await p.mouse.click(...await at(2));await rest(60);if(!calm){const [b,c]=await p.$eval('.card.flying',e=>[e.querySelector('b').offsetHeight,e.offsetHeight]);assert.ok(Math.abs(b/c-15/92)<.03,'the thrown card has its name, '+b+' of '+c)}await rest(140);await p.mouse.click(...await at(5));await rest(600);const left=[];for(const i of await ids('hand'))left.push(await look(i));assert.equal(left.length,2);assert.ok(left[0].turn<left[1].turn&&left[1].card.l-left[0].card.l<w*1.2,'closed up');assert.ok(Math.abs(await middle())<=3,'still in the middle');await p.mouse.move(view.width-5,5);await rest(300);await snap('hand-two-'+name);assert.deepEqual(await under('story'),[],'the list is not under a card');
+  await p.mouse.click(...await at(9));await rest(60);if(!calm){const [b,c]=await p.$eval('.card.flying',e=>[e.querySelector('b').offsetHeight,e.offsetHeight]);assert.ok(Math.abs(b/c-15/92)<.03,'the thrown card has its name, '+b+' of '+c)}await rest(140);await p.mouse.click(...await at(5));await rest(600);const left=[];for(const i of await ids('hand'))left.push(await look(i));assert.equal(left.length,2);assert.ok(left[0].turn<left[1].turn&&left[1].card.l-left[0].card.l<w*1.2,'closed up');assert.ok(Math.abs(await middle())<=3,'still in the middle');await p.mouse.move(view.width-5,5);await rest(300);await snap('hand-two-'+name);assert.deepEqual(await under('story'),[],'the list is not under a card');
   assert.deepEqual(errors,[]);
 };
-// Every kind and both hybrids: the whole card can be read, and the board keeps its size in a low window.
+// All fourteen kinds and both hybrids: the whole card can be read, and the board keeps its size in a low window.
 const room=async view=>{
   const {p,errors,settle,at,ids,snap}=await open(view),low=()=>p.evaluate(()=>{const c=document.getElementById('card'),s=c.classList.contains('tip')?innerHeight:document.getElementById('side').getBoundingClientRect().bottom,all=[...c.children].filter(e=>e.getBoundingClientRect().height);return {over:Math.round(c.getBoundingClientRect().bottom-s),cut:Math.round(Math.max(...all.map(e=>e.getBoundingClientRect().bottom))-c.getBoundingClientRect().bottom),demo:Math.round(document.getElementById('demo').getBoundingClientRect().height),name:document.getElementById('name').textContent}});
   const bad=[],look=async()=>{const r=await low();if(r.over>0||r.cut>0||r.demo<90)bad.push(JSON.stringify(r))};
@@ -127,7 +126,7 @@ const room=async view=>{
   for(const id of await ids('store')){await p.hover('#store [data-id="'+id+'"]');await settle();await look()}
   // The same with the list of points open.
   await p.click('#hand [data-id] button');await p.mouse.click(...await at(32));await settle();assert.ok(await p.$$eval('#story li',l=>l.length)>5);for(const id of (await ids('store')).slice(0,2)){await p.hover('#store [data-id="'+id+'"]');await settle();await look()}await snap('cards-list-'+view.height);
-  await p.click('#deck button:nth-child(2)');await p.click('#undo');for(let k=1;k<12;k++){await p.click('#trees button:nth-child('+k+')');await p.mouse.move(...await at(2));await settle();await look();if(k===8)await snap('cards-low-'+view.height);await p.mouse.move(3,300)}
+  await p.click('#deck button:nth-child(2)');await p.click('#undo');for(let k=1;k<15;k++){await p.click('#trees button:nth-child('+k+')');await p.mouse.move(...await at(9));await settle();await look();if(k===8)await snap('cards-low-'+view.height);await p.mouse.move(3,300)}
   assert.deepEqual(bad,[]);assert.deepEqual(errors,[]);
 };
 const phone=async()=>{

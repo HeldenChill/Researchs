@@ -170,14 +170,14 @@ After this task the owner could play, with fewer pictures.
 
 **Interfaces:** Consumes Tasks 1 to 3. `hand.open(seed, {bare})`: `bare` = no seeds. Deck cards are `{...card, id, born?, by?}`. `flow` pieces are `{i, n}`, `each` is gone. Death beats: `kill`, `toll`, `age`. `dies = {age, kill, toll}`.
 
-- [ ] **Step 1: Failing tests, rules only**
+- [x] **Step 1: Failing tests, rules only**
   - `hand-check`: deals from 14 kinds; `open(1)` holds Rowan with birth and Oak with waking, `by` = their parents; `open(1,{bare:true})` has an empty store; all older cases on cost, payers, pins and sleeping seeds stay; all 14 kinds and all pairs of `childrenOf` have a scene, and each hits something unless its filter finds no target among 14 kinds and stumps.
   - `tally-check`: Birch at 32 on `START`: three waves, one `times` beat for Aspen, total 2341; the strangle, last-years and Walnut cases of Task 1 as beats; 400 random boards: pieces plus handed-over points give each sum, roots pay everything, every lost tree has one cause.
-- [ ] **Step 2:** See them fail, then change `tally.js`, `hand.js`, `scene.js`. Pass.
-- [ ] **Step 3: `breach.js`.** Board and soil from `START`. Uses of `m`, `g`, `LIFE`, `ruleOf`, `doing`, `mixed`, `partner` go. `title`: `Oak`, or `Rowan × Linden` with a gift. The text for a pointed tree adds `N more years to live`. Texts for `meaning`: `strangle`: "This one loses 2 years", `clear`: "N dead trees are cleared", `hurry`: "N trees wake, each pays a year". Dirt text: `Rich dirt, +4×`.
-- [ ] **Step 4: `breach-page.html`:** fourteen instead of eleven kinds, tree bar scrolls or shrinks to fit 14 at 1,280 px.
-- [ ] **Step 5: `breach-check`** new values: `Birch planted. Aspen woke 18 trees: +2,341.`, `One year later. +586.`, 13 years and back give the first picture. Read the expected list lines from the first run, check each by hand against `story()`, then pin them.
-- [ ] **Step 6:** Build to `docs`. `breach-check`, then `cards-check`, then `view-check`, one at a time. Expected: OK, no page errors. Commit.
+- [x] **Step 2:** See them fail, then change `tally.js`, `hand.js`, `scene.js`. Pass.
+- [x] **Step 3: `breach.js`.** Board and soil from `START`. Uses of `m`, `g`, `LIFE`, `ruleOf`, `doing`, `mixed`, `partner` go. `title`: `Oak`, or `Rowan × Linden` with a gift. The text for a pointed tree adds `N more years to live`. Texts for `meaning`: `strangle`: "This one loses 2 years", `clear`: "N dead trees are cleared", `hurry`: "N trees wake, each pays a year". Dirt text: `Rich dirt, +4×`.
+- [x] **Step 4: `breach-page.html`:** fourteen instead of eleven kinds, tree bar scrolls or shrinks to fit 14 at 1,280 px.
+- [x] **Step 5: `breach-check`** new values: `Birch planted. Aspen woke 18 trees: +2,341.`, `One year later. +586.`, 13 years and back give the first picture. Read the expected list lines from the first run, check each by hand against `story()`, then pin them.
+- [x] **Step 6:** Build to `docs`. `breach-check`, then `cards-check`, then `view-check`, one at a time. Expected: OK, no page errors. Commit.
 
 ### Task 5: Years of life and soil
 

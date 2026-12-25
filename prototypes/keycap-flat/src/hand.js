@@ -1,19 +1,17 @@
 // The hand, the seed store and what a planting costs. Rules of the owner, 2026-12-17: three fresh cards a turn, no refill,
 // first planting free, then 1, 2, 3 seeds. Children go to the store, never onto the board. A turn is one year here.
 // deck {year, hand:[card|null], store:[card], plays, kept:[id], next}. Nothing in it is ever changed, every step gives a new deck.
-// card {s,m,g} as in genes.js, plus id, and for a seed: born = its year of birth, by = its two parents {s,m}.
-import {breed} from '../../forestbloom-sim/src/breed.js';
+// card {s,gift,genome} as in forest.js, plus id, and for a seed: born = its year of birth, by = its two parents.
 import {makeRng} from '../../forestbloom-sim/src/rng.js';
-import {genomeOf,CFG} from './scoring.js';
-import {childOf,mixed} from './genes.js';
+import {KINDS,pure,childrenOf} from './forest.js';
 
-const HAND=3,plain=({s,m,g,by})=>({s,m,...g&&{g},...by&&{by}});
+const HAND=3,plain=({s,gift,genome,by})=>({s,gift,genome,...by&&{by}});
 export const add=(deck,cards)=>({...deck,store:[...deck.store,...cards.map((c,k)=>({...plain(c),id:deck.next+k,born:deck.year}))],next:deck.next+cards.length});
-const deal=(deck,seed)=>{const rng=makeRng(seed*7919+13);return {...deck,hand:Array.from({length:HAND},(_,k)=>{const s=rng.int(11);return {s,m:s,id:deck.next+k}}),next:deck.next+HAND,plays:0}};
-// The game starts with two hybrids, so there is something to look at.
-export function open(seed){
-  const rng=makeRng(seed),hybrid=(a,b)=>{for(;;){const [x,y]=[a,b].map(s=>({s,m:s})),c=childOf(breed(genomeOf(x),genomeOf(y),rng,CFG),x,y);if(mixed(c)&&!c.g.fresh&&c.g.when!==c.s)return {...c,by:[x,y]}}};
-  return deal({...add({year:0,store:[],next:1},[hybrid(0,7),hybrid(6,9)]),year:1,kept:[]},seed);
+const deal=(deck,seed)=>{const rng=makeRng(seed*7919+13);return {...deck,hand:Array.from({length:HAND},(_,k)=>({...pure(rng.int(KINDS.length)),id:deck.next+k})),next:deck.next+HAND,plays:0}};
+// The page starts with two children, so there is something to look at: Rowan that brings back what it clears, Oak that wakes. bare = a new game, no seeds.
+export function open(seed,{bare}={}){
+  const child=(a,b)=>{const by=[a,b].map(n=>pure(KINDS.findIndex(k=>k.name===n)));return {...childrenOf(...by)[0],by}};
+  return deal({...add({year:0,store:[],next:1},bare?[]:[child('Rowan','Linden'),child('Oak','Aspen')]),year:1,kept:[]},seed);
 }
 export const find=(deck,id)=>[...deck.hand,...deck.store].find(c=>c?.id===id)??null;
 export const cost=deck=>deck.plays;

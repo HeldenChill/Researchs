@@ -130,7 +130,8 @@ export const pairs=(board,soil,seed)=>year(board,soil,seed).steps.flatMap(s=>s.b
 // ---------- what a tree reaches and changes ----------
 const near=i=>[-1,0,1].flatMap(b=>[-1,0,1].map(a=>[i%N+a,Math.floor(i/N)+b])).filter(([x,y])=>x>=0&&y>=0&&x<N&&y<N).map(([x,y])=>y*N+x).filter(j=>j!==i);
 const wakes=t=>t.genome.rules.some(r=>(r.when.every||r.when.on==='activate')&&!(r.when.mature>t.age));
-// covered = cells in reach, hit = cells where the rule changes something, edges = root lines from the source outward.
+// covered = cells in reach, hit = cells where the rule changes something, acts = which of its abilities do so there,
+// edges = root lines from the source outward.
 export function reachOf(board,i){
   const {state}=open(board,Array(N*N).fill(0),1),tree=cellOf(state,i).tree,rule=ruleOf(tree),depth=new Map([[i,0]]),edges=[],net=rule.reach.roots&&!rule.when.always;
   if(net)for(const a of depth.keys())for(const b of near(a))if(cellOf(state,b).tree&&!depth.has(b)){depth.set(b,depth.get(a)+1);edges.push([a,b])}
@@ -138,9 +139,9 @@ export function reachOf(board,i){
   if(!net)for(const c of reachCells(state,tree.x,tree.y,rule.reach.roots?{range:1}:rule.reach))depth.set(place(c),1);
   // Not every ability does something to every tree: only a tree with a timer or "on activate" wakes, and a boost needs points or trees that hand some back.
   const works={wake:t=>t&&t!==tree&&wakes(t),boost:t=>t&&t!==tree&&(has(t.genome,'points')||has(t.genome,'wake')),birth:t=>!t||mayBreed(state,tree)&&mayBreed(state,t)};
-  const hit=(rule.when.always?reachCells(state,tree.x,tree.y,rule.reach.roots?{range:1}:rule.reach).filter(c=>c.tree&&touches(rule,c.x-tree.x,c.y-tree.y,c.tree.genome.tags)):selectTargets(state,tree,rule))
-    .filter(c=>abilitiesOf(rule).some(d=>(works[abilityOf(d)]??(()=>true))(c.tree))).map(place).sort((a,b)=>a-b);
-  return {covered:[...depth.keys()],hit,edges,depth};
+  const names=abilitiesOf(rule).map(abilityOf).filter((n,_,all)=>!(n==='life'&&all.includes('wake'))),acts=new Map((rule.when.always?reachCells(state,tree.x,tree.y,rule.reach.roots?{range:1}:rule.reach).filter(c=>c.tree&&touches(rule,c.x-tree.x,c.y-tree.y,c.tree.genome.tags)):selectTargets(state,tree,rule))
+    .map(c=>[place(c),names.filter(n=>(works[n]??(()=>true))(c.tree))]).filter(([,l])=>l.length).sort(([a],[b])=>a-b));
+  return {covered:[...depth.keys()],hit:[...acts.keys()],acts,edges,depth};
 }
 
 // ---------- the first board ----------

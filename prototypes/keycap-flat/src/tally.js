@@ -1,10 +1,10 @@
-// Turns one step from scoring.js into beats a player can follow. No drawing and no timing here.
+// Turns one step from forest.js into beats a player can follow. No drawing and no timing here.
 //   wake  {cells}                       trees that are woken together
 //   pay   {s,cells:[{i,n}],add,sum}     one kind of tree pays, sum = shown so far. into = the tree that collects, or none
 //   times {i,sum,parts,own,result}      the collecting tree multiplies, piece by piece
 //   close {i,sum}                       the same without a multiplier
 //   total {add}                         what the step earned
-//   death {how,cells,by,add}            kill or blight: one tree and its cause. age: all of them together
+//   death {how,cells,by,add}            kill or toll: one tree and its cause. age: all of them together
 // board = the board before the step. Shown numbers are cut from the running sum, so they always add up.
 export function story({fires,gained,deaths},board){
   const beats=[],kind=i=>board[i].s,waves=Math.max(0,...fires.map(f=>f.wave+1));
@@ -36,14 +36,14 @@ export function story({fires,gained,deaths},board){
 }
 
 // The same score as things that move, for the looks without words. Waves run backwards: the farthest trees first.
-//   from, each = every counted piece and its points    absorbed = what woken trees handed over
+//   from       = the counted pieces {i,n}, n = points    absorbed = what woken trees handed over
 //   parts      = what makes the sum bigger, one after another, now = the points after it
 //   to         = the trees it hands its points to, in equal shares. Nobody: it pays into the score.
 export function flow({fires},board){
   const cell=f=>{
     const me=fires.indexOf(f),absorbed=fires.filter(c=>c.by.includes(me)).reduce((a,c)=>a+c.value/c.by.length,0),sum=f.base+absorbed,m=f.by.length;let times=1;
     const parts=[...f.parts,...(m>1?[{name:'wake',from:fires[f.by[0]].i,add:f.own*(m-1)}]:[])].map(p=>({...p,now:sum*(times+=p.add)}));
-    return {i:f.i,s:board[f.i].s,wave:f.wave,from:f.from,each:f.each,absorbed,sum,parts,own:times,value:f.value,to:f.by.map(k=>fires[k].i)};
+    return {i:f.i,s:board[f.i].s,wave:f.wave,from:f.from,absorbed,sum,parts,own:times,value:f.value,to:f.by.map(k=>fires[k].i)};
   };
   const cells=fires.filter(f=>f.value>0).map(cell).sort((a,b)=>b.wave-a.wave);
   return {waves:[...new Set(cells.map(c=>c.wave))].map(w=>cells.filter(c=>c.wave===w)),roots:cells.filter(c=>!c.to.length)};

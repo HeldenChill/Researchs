@@ -48,7 +48,7 @@ const trip=async()=>{
 const telling=async()=>{
   const {p,errors,still,choose,text}=await open({motion:'no-preference'}),first=await still();
   await p.click('#year');await rest(400);assert.equal(await text('say'),'Tap the board to skip.');
-  await choose('3d');assert.match(await text('say'),/^One year later/);assert.equal(await text('total'),'298');
+  await choose('3d');assert.match(await text('say'),/^One year later/);assert.equal(await text('total'),'586');
   await choose('flat');await p.click('#undo');await rest(1000);same(await still(),first,'switched mid-telling, then Undo');assert.deepEqual(errors,[]);
 };
 const turning=async()=>{

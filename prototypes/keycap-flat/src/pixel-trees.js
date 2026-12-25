@@ -136,8 +136,13 @@ function graft(b,rnd,low,high,z,old){
 export function clusterOf(c){
   if(c.dead)return [[-9,1],[8,3],[1,-5]].map(([x,y],k)=>({x,y,k,what:{stump:true},img:sprite('stump',b=>stump(b,1,STUMP))}));
   const st=stageOf(c),all=stands[c.s],n=[Math.min(2,all.length-1),Math.ceil(all.length*.6),all.length,all.length][st],size=[.42,.7,1,.95][st],old=st===3;
-  return all.slice(0,n).map(([x,y,k],i)=>{
+  const graftOn=hybrid===1&&c.gift!==null;
+  const list=all.slice(0,n).map(([x,y,k],i)=>{
+    if(graftOn){const z=Math.max(.4,k*size);return {x,y,k:i,what:{s:c.s,low:c.gift,k:z,old},img:sprite(['graft',c.s,c.gift,st,i].join(),(b,rnd)=>graft(b,rnd,c.gift,c.s,z,old))}}
     const z=Math.max(.36,k*size),dry=old&&i%2===0;
     return {x,y,k:i,what:{s:c.s,k:z,old,dry},img:sprite([c.s,st,i].join(),(b,rnd)=>(dry?bare:draw[c.s])(b,z,coat(c.s,old),rnd))};
-  }).sort((a,b)=>a.y-b.y);
+  });
+  // Mixed cluster: one tree of the kind that gave the second ability stands in front, in its own colors.
+  if(hybrid===0&&c.gift!==null){const z=Math.max(.36,.74*size);list.push({x:12,y:8,k:list.length,what:{s:c.gift,k:z,old},img:sprite(['guest',c.gift,st].join(),(b,rnd)=>draw[c.gift](b,z,coat(c.gift,old),rnd))})}
+  return list.sort((a,b)=>a.y-b.y);
 }

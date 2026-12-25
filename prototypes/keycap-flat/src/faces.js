@@ -1,8 +1,8 @@
 // Card faces, drawn pixel by pixel on the grid of the trees and shown two times as large.
 // A dealt card is printed paper with one tree. A bred card says so in one of three ways, and always names both parents.
 import {canvas,kinds,mix,random} from './pixel-trees.js';
-import {icon,partIcon,signOf} from './icons.js';
-import {ruleOf} from './true-rules.js';
+import {icon,partIcon} from './icons.js';
+import {ruleOf,signsOf} from './words.js';
 import {portrait,mini} from './cards.js';
 import {sprite as letters} from './score-looks.js';
 
@@ -26,11 +26,11 @@ function scenery(g,a,b,seed){
   for(let n=0;n<14;n++)rect(g,Math.floor(rnd()*56),34+Math.floor(rnd()*6),rnd()<.4?2:1,1,rnd()<.5?'#5d4936':'#957a5b');
 }
 export function face(cell,bred=false,way=0){
-  const own={s:cell.s,m:cell.m},[pa,pb]=[...cell.by??[own,own]].sort((x,y)=>(y.s===cell.s)-(x.s===cell.s)),a=pa.m,b=pb.m,top=bred&&way===0?27:SIDE+3,c=canvas(CW+2*SIDE,top+CH+FOOT),g=c.getContext('2d'),rnd=random(99+a*13+b*7),halves=bred&&way===1,grown=bred&&way===2;
+  const [a,b]=(cell.by??[cell,cell]).map(p=>p.s).sort((x,y)=>(y===cell.s)-(x===cell.s)),top=bred&&way===0?27:SIDE+3,c=canvas(CW+2*SIDE,top+CH+FOOT),g=c.getContext('2d'),rnd=random(99+a*13+b*7),halves=bred&&way===1,grown=bred&&way===2;
   g.translate(SIDE,top);
   if(bred&&way===0){ // the parents look over the edge of the card
     box(g,4,-27,58,34,EDGE,3);
-    inside(g,6,-25,54,30,2,p=>{for(const [k,x] of [[pa,0],[pb,27]]){rect(p,x,0,27,30,mix(hue(k.m),'#f4f6dc',.6));rect(p,x,22,27,8,'#587a43')}p.drawImage(mini(pa.s,pa.m),1,-3);p.drawImage(mini(pb.s,pb.m),28,-3);rect(p,26,0,2,30,EDGE)});
+    inside(g,6,-25,54,30,2,p=>{for(const [k,x] of [[a,0],[b,27]]){rect(p,x,0,27,30,mix(hue(k),'#f4f6dc',.6));rect(p,x,22,27,8,'#587a43');p.drawImage(mini(k),x+1,-3)};rect(p,26,0,2,30,EDGE)});
   }
   if(grown)for(const x of [9,24,40,55]){rect(g,x,90,4,4,EDGE);rect(g,x+1,90,2,3,'#7d5a38')} // it still has roots
   box(g,0,0,CW,CH,EDGE,3);
@@ -42,13 +42,13 @@ export function face(cell,bred=false,way=0){
     rect(p,0,0,62,1,'#ffffff70');rect(p,0,0,1,88,'#ffffff50');rect(p,0,86,62,2,'#00000026');rect(p,60,0,2,86,'#0000001c');
   });
   box(g,3,13,60,43,EDGE,1);
-  inside(g,5,14,56,40,1,p=>{scenery(p,halves?a:cell.m,halves?b:cell.m,7+a*31+b);p.drawImage(portrait(cell),3,-2)});
-  // When, where, whom. A part that no parent gave has a white frame.
-  ['when','where','whom'].forEach((part,k)=>{const x=8+k*17;box(g,x,73,15,15,cell.g?.fresh===part?'#ffffff':EDGE,1);rect(g,x+1,74,13,13,EDGE);g.drawImage(partIcon(part,ruleOf(cell)),x+2,75)});
+  inside(g,5,14,56,40,1,p=>{scenery(p,halves?a:cell.s,halves?b:cell.s,7+a*31+b);p.drawImage(portrait(cell),3,-2)});
+  // When, where, whom.
+  ['when','where','whom'].forEach((part,k)=>{const x=8+k*17;box(g,x,73,15,15,EDGE,1);rect(g,x+1,74,13,13,EDGE);g.drawImage(partIcon(part,ruleOf(cell)),x+2,75)});
   if(grown){for(const [x,y] of [[-6,28],[-5,42],[62,20],[61,36],[13,-6],[21,-8],[29,-6],[38,-8],[46,-6],[54,-7],[61,-3],[17,-3],[34,-3],[50,-3],[60,5]])g.drawImage(leaf(x<30?a:b),x-1,y)}
   if(bred)icon(g,'child',33,way===0?-6:halves?63:-3);
   // What it does, in the corner that stays visible when cards overlap.
-  box(g,-4,-4,20,20,EDGE,2);box(g,-2,-2,16,16,mix(hue(cell.m),EDGE,.62),1);icon(g,signOf(ruleOf(cell)),6,6);
+  box(g,-4,-4,20,20,EDGE,2);box(g,-2,-2,16,16,mix(hue(cell.s),EDGE,.62),1);icon(g,signsOf(cell)[0],6,6);
   return c;
 }
 const MARK=['.oooo.','oo..oo','....oo','...oo.','..oo..','..oo..','......','..oo..','..oo..'];

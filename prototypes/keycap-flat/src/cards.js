@@ -1,21 +1,21 @@
-// Pictures of a card: its trees, the four parts of its rule, and a small board where the rule plays. Drawn from time alone.
+// Pictures of a card: its trees, the parts of its rule, and a small board where the rule plays. Drawn from time alone.
 import {canvas,clusterOf,sprite,draw,coat,FX,FY} from './pixel-trees.js';
 import {N,W,H,tile,edge} from './land.js';
-import {icon,partIcon,signOf} from './icons.js';
-import {ruleOf} from './true-rules.js';
-import {origins,PARTS} from './genes.js';
+import {icon,partIcon,signIcon} from './icons.js';
+import {ruleOf,signsOf,sizesOf} from './words.js';
 import {scene} from './scene.js';
-import {stand,strangle,sink,network,birth} from './life.js';
+import {stand,sink,network,birth} from './life.js';
 import {sprite as letters} from './score-looks.js';
 import {number,arc,between,easeInQuad,easeOutCubic,easeOutBack} from './pixel-fx.js';
 
 export function portrait(cell,w=50,h=42){
-  const c=canvas(w,h),g=c.getContext('2d');for(const t of clusterOf({...cell,age:3}))g.drawImage(t.img,w/2+t.x*.72-FX|0,h-9+t.y*.8-FY|0);return c;
+  const c=canvas(w,h),g=c.getContext('2d');for(const t of clusterOf({...cell,age:2,worn:0}))g.drawImage(t.img,w/2+t.x*.72-FX|0,h-9+t.y*.8-FY|0);return c;
 }
-// One tree of a kind, to name who gave a part.
+// One tree of a kind, to name who gave an ability.
 const minis=new Map();
-export function mini(s,m=s){const key=s*11+m;if(!minis.has(key)){const c=canvas(26,28);c.getContext('2d').drawImage(sprite('mini'+s+'/'+m,(b,rnd)=>draw[s](b,.8,coat(s,m),rnd)),13-FX,26-FY);minis.set(key,c)}return minis.get(key)}
-export const parts=cell=>PARTS.map(part=>({part,kind:origins(cell)[part],img:partIcon(part,ruleOf(cell)),fresh:cell.g?.fresh===part}));
+export function mini(s){if(!minis.has(s)){const c=canvas(26,28);c.getContext('2d').drawImage(sprite('mini'+s,(b,rnd)=>draw[s](b,.8,coat(s),rnd)),13-FX,26-FY);minis.set(s,c)}return minis.get(s)}
+// When, where and whom, then each ability with its number. kind = who gave an ability, told only when it was not the tree's own kind for all of them.
+export const parts=cell=>[...['when','where','whom'].map(part=>({part,img:partIcon(part,ruleOf(cell))})),...signsOf(cell).map((part,k)=>({part,img:signIcon(part),size:sizesOf(cell)[k],kind:cell.gift===null?null:k?cell.gift:cell.s}))];
 const SEED=['...ab..','..aab..','.aaaab.','aAaaabb','aAaaabb','aaaaabb','.aaabb.','..abb..'];
 export const goldSeed=letters(SEED,{a:'#ffd23e',A:'#fffbd0',b:'#b87412'}),noSeed=letters(SEED,{a:'#3a2226',A:'#3a2226',b:'#ff5a4a'});
 
@@ -27,7 +27,7 @@ const wide=sc=>Math.max(1,...sc.covered.map(j=>Math.max(Math.abs(j%N-2),Math.abs
 export const demoSize=cell=>[280,38+(2*wide(sceneOf(cell))+1)*H];
 export const idle=cell=>!sceneOf(cell).hit.length;
 export function demo(g,cell,ms){
-  const sc=sceneOf(cell),{board,at,hit,edges,depth}=sc,R=wide(sc),t=ms%LOOP,rule=ruleOf(cell),sign=signOf(rule),step=rule.do.find(d=>d.verb==='add'),kill=rule.do[0].op==='remove';
+  const sc=sceneOf(cell),{board,at,hit,edges,depth}=sc,R=wide(sc),t=ms%LOOP,rule=ruleOf(cell),[sign]=signsOf(cell),step=rule.do.find(d=>d.verb==='add'&&!d.to),kill=sign==='clear';
   const pop=between(t,250,520),reach=between(t,650,1050),act=between(t,1150,2000),fly=easeInQuad(between(t,1750,2250)),out=between(t,LOOP-250,LOOP);
   const spot=j=>{const a=j%N-2,b=Math.floor(j/N)-2;return [140+(a-b)*W/2,36+R*H+H/2+(a+b)*H/2]}; // the tree stands in the middle
   const cells=[...board.keys()].filter(j=>Math.abs(j%N-2)<=R&&Math.abs(Math.floor(j/N)-2)<=R).sort((a,b)=>spot(a)[1]-spot(b)[1]);
@@ -41,13 +41,12 @@ export function demo(g,cell,ms){
   for(const j of cells){
     const c=board[j];if(!c)continue;const [x,y]=spot(j),mine=hit.includes(j),hop=mine&&!kill&&act>0&&act<.5?Math.round(6*Math.sin(act*2*Math.PI)):j===at&&pop>0&&pop<1?Math.round(5*Math.sin(pop*Math.PI)):0;
     for(const q of clusterOf(c)){
-      if(mine&&kill&&act>0){if(act<1)(c.dead?sink:strangle)(g,q.img,x+q.x,y+q.y,act,j+q.k)}else stand(g,q.img,x+q.x,y+q.y-hop);
+      if(mine&&kill&&act>0){if(act<1)sink(g,q.img,x+q.x,y+q.y,act,j+q.k)}else stand(g,q.img,x+q.x,y+q.y-hop);
     }
-    if(mine&&kill&&act>=1&&!c.dead)for(const q of clusterOf({dead:true}))stand(g,q.img,x+q.x,y+q.y);
   }
   const [mx,my]=spot(at);
-  if(sign==='child'){for(const j of hit)birth(g,[spot(at),spot(j)],[mx,g.canvas.height+12],{s:cell.s,m:cell.m,g:{when:board[j].s}},between(t,1150,2600))}
-  else if(step&&!step.to){ // points come out of what it counts and fly to the tree
+  if(sign==='child'){for(const j of hit)birth(g,[spot(at),spot(j)],[mx,g.canvas.height+12],{...cell,by:[cell,board[j]]},between(t,1150,2600))}
+  else if(step){ // points come out of what it counts and fly to the tree
     for(const [k,j] of hit.entries()){const [x,y]=spot(j),n=step.amount?.times?step.amount.times*(board[j].age??0):step.amount,u=act-(k*.08);if(u<=.25||fly>=1)continue;number(g,'+'+n,fly?arc([x,y-20],[mx,my-30],fly,10):[x,y-20],11*(1+.6*(1-easeOutCubic(Math.min(1,(u-.25)*4)))),'gain')}
     if(fly>=1&&out<1)icon(g,'points',mx,Math.round(my-34-4*easeOutBack(between(t,2250,2500))));
   }else if(act>.1&&out<1)for(const j of hit){const [x,y]=spot(j);icon(g,sign,Math.round(x),Math.round(y-20-8*easeOutBack(between(act,.1,.5))))}

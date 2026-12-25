@@ -2,11 +2,11 @@
 import puppeteer from '../forestbloom-explainer/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js';
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
-import {start,soil} from './scoring-check.mjs';
-import {year,plant} from './src/scoring.js';
+import {START,pure,plant,year} from './src/forest.js';
+import {story} from './src/tally.js';
 import './tally-check.mjs';
 
-const url=process.env.PAGE||new URL('../../docs/explorations/forest-bloom-word-game/breach-trees.html',import.meta.url).href,alive=b=>b.filter(c=>c&&!c.dead).length;
+const url=process.env.PAGE||new URL('../../docs/explorations/forest-bloom-word-game/breach-trees.html',import.meta.url).href,alive=b=>b.filter(c=>c&&!c.dead).length,{board:start,soil}=START;
 const browsers=[];
 // One browser per part: a tab in the background never draws, so two parts in one browser would wait forever.
 const open=async (view,motion='reduce')=>{
@@ -21,24 +21,30 @@ const open=async (view,motion='reduce')=>{
   await p.click('#deck button:nth-child(2)'); // free picking, the cards have their own check
   await settle();return {p,errors,text,settle,at,snap,list,picture:()=>p.$eval('#stage',s=>s.toDataURL())};
 };
-const TOLD=['4 Oaks +180','3 Yews +225','3 Figs +78','2 Hawthorns +58','Aspen 1× +0.5 rich dirt +0.5 Birch +0.5 Birch ','541 × 2.5 = 1,353'];
+// Worked out by hand: both Lindens breed, Cypress in cell 14 counts 67.5 for each of them, Aspen in cell 31 collects everything.
+const TOLD=['1 Cypress +68','Linden 1× +0.25 good dirt +0.5 Birch +0.5 Birch ','68 × 2.25 = 154','1 Cypress +68','Linden 1× +0.25 good dirt ','68 × 1.25 = 85',
+  '2 Maples +233','3 Yews +202','2 Lindens +239','1 Sequoia +105','2 Figs +102','2 Hawthorns +55','Aspen 1× +0.5 rich dirt +0.5 Birch +0.5 Birch ','936 × 2.5 = 2,341','Cypress × Linden: a seed for the store ','Linden × Cypress: a seed for the store '];
 const mouse=async()=>{
   const {p,errors,text,settle,at,snap,list,picture}=await open({width:1280,height:760}),first=await picture();await snap('breach-open');
   const go=async i=>{await p.mouse.move(...await at(i));await settle()};
-  await go(27);assert.equal(await text('name'),'Fig');assert.equal(await text('sign'),'One of these 3 dies');await snap('breach-fig');
-  await go(7);assert.equal(await text('name'),'Oak');assert.match(await text('when'),/^Sprout\. Acts in 2 years\. Dry dirt\.$/);await snap('breach-behind');
-  await go(25);assert.equal(await text('name'),'Willow × Aspen');
+  await go(21);assert.equal(await text('name'),'Fig');assert.equal(await text('sign'),'This one loses 2 years. 1 cell counts for points');await snap('breach-fig');
+  await go(7);assert.equal(await text('name'),'Oak');assert.match(await text('when'),/^Sprout, 12 more years to live\. Acts in 2 years\. Dry dirt\.$/);await snap('breach-behind');
+  await go(25);assert.equal(await text('name'),'Walnut');assert.match(await text('when'),/Rich dirt, \+0\.5×\.$/);await go(2);assert.equal(await text('name'),'Dead Linden');assert.match(await text('does'),/^It lived 6 years\./);
   await p.click('#trees button:nth-child(2)');await go(32);assert.match(await text('when'),/^Tap to plant/);await snap('breach-plan');
   await p.mouse.click(...await at(32));await settle();
-  assert.equal(await text('say'),`Birch planted. Aspen woke ${plant(start,soil,32,1,1).steps[0].fires.length-1} trees: +1,353.`);
-  assert.deepEqual((await list()).slice(0,6),TOLD);assert.equal(await text('total'),'1,353');
+  assert.equal(await text('say'),'Birch planted. Aspen woke 18 trees: +2,341.');
+  assert.deepEqual(await list(),TOLD);assert.equal(await text('total'),'2,341');
   await p.click('#undo');await p.mouse.move(3,400);await settle();assert.equal(await picture(),first,'undo brings the first board back');assert.equal(await text('total'),'0');assert.deepEqual(await list(),[]);
   await p.click('#year');await settle();
-  // Fig picks at random by seed, so the page and this check use the same seed: one step taken.
-  assert.equal(await text('say'),`One year later. +298. ${alive(start)-alive(year(start,soil,1).steps.at(-1).board)} trees died.`);await snap('breach-year');
-  // One line for every kill and blight, one for all that died of age.
-  assert.equal((await list()).filter(l=>/killed|old age/.test(l)).length,6);
-  for(let n=0;n<12;n++)await p.click('#year');for(let n=0;n<13;n++)await p.click('#undo');
+  assert.equal(await text('say'),'One year later. +586. No tree died.');await snap('breach-year');
+  // Twelve years more, each as the simulator plays it: points, deaths, one line for each strangled or woken-to-death tree, one for all that died of age.
+  let {board,soil:ground}=year(start,soil,1).steps.at(-1),killed=0;
+  for(let n=2;n<14;n++){
+    const r=year(board,ground,n),points=r.steps.reduce((a,s)=>a+Math.round(s.gained),0),lost=r.steps.flatMap(s=>s.deaths),last=r.steps.at(-1),gone=alive(board)-alive(last.board),many=k=>k+(k===1?' tree':' trees');await p.click('#year');
+    assert.equal(await text('say'),'One year later. '+(points?'+'+points.toLocaleString('en-US')+'. ':'No points. ')+(gone?many(gone)+' died.':'No tree died.'),'year '+n);
+    const named=lost.filter(d=>d.how!=='age').length;killed+=named;assert.equal((await list()).filter(l=>/strangled|last year|old age/.test(l)).length,named+r.steps.filter(s=>s.deaths.some(d=>d.how==='age')).length);({board,soil:ground}=last);
+  }
+  assert.ok(killed>1);for(let n=0;n<13;n++)await p.click('#undo');
   await p.mouse.move(3,400);await settle();assert.equal(await picture(),first,'13 years and back');
   await p.focus('#stage');await p.keyboard.press('ArrowUp');await settle();assert.match(await text('say'),/Linden/);
   assert.deepEqual(errors,[]);
@@ -52,9 +58,11 @@ const moving=async()=>{
   await p.click('#trees button:nth-child(2)');await p.mouse.click(...await at(32));
   await p.waitForFunction(()=>seen.some(l=>l.includes('1× +0.5 rich dirt')));
   const seen=await p.evaluate(()=>seen),sums=[...new Set(seen.map(l=>l.match(/Together ([\d,]+)/)?.[1]).filter(Boolean))];
-  assert.deepEqual(sums,['30','80','120','180','248','338','405','418','453','483','526','541'],'the sum grows tree by tree');
-  assert.ok(seen.includes('4 Oaks +180|3 Yews +225|Together 405|0'));assert.ok(!seen.join().includes('1,353'),'the result is not told early');
-  await p.mouse.click(...await at(2));await settle();assert.deepEqual((await list()).slice(0,6),TOLD);assert.equal(await text('total'),'1,353');
+  // The sums a player sees are the running sums of the told beats.
+  const board=[...start];board[32]={...pure(1),age:0,worn:0};const told=story(plant(start,soil,32,pure(1),1).steps[0],board).filter(b=>b.type==='pay').flatMap(b=>{let n=b.sum-b.add;return b.cells.map(c=>String(n+=c.n))});
+  assert.deepEqual(sums,[...new Set(told)],'the sum grows tree by tree');assert.deepEqual(told.slice(-3),['881','916','936']);
+  assert.ok(seen.some(l=>l.includes('2 Maples +233|3 Yews +202|Together 435|0')),'kind by kind');assert.ok(!seen.join().includes('2,341'),'the result is not told early');
+  await p.mouse.click(...await at(2));await settle();assert.deepEqual(await list(),TOLD);assert.equal(await text('total'),'2,341');
   await p.click('#undo');await settle();assert.equal(await p.$eval('#undo',b=>b.disabled),true,'the tap planted nothing');assert.deepEqual(errors,[]);
 };
 const phone=async()=>{
@@ -72,9 +80,9 @@ const whole=async()=>{
   await p.evaluate(()=>{window.tones=0;const make=AudioContext.prototype.createOscillator;AudioContext.prototype.createOscillator=function(){tones++;return make.call(this)}});
   const tones=()=>p.evaluate(()=>tones),still=async()=>{await p.mouse.move(3,400);await rest();return picture()};
   await p.click('#year');await p.waitForFunction(()=>document.querySelector('#say').textContent.startsWith('One year later'));
-  const played=await still(),heard=await tones();assert.ok(heard>40,'heard '+heard);assert.equal(await text('total'),'298');
+  const played=await still(),heard=await tones();assert.ok(heard>40,'heard '+heard);assert.equal(await text('total'),'586');
   await p.click('#undo');await p.click('#sound');const before=await tones();await p.click('#year');await new Promise(r=>setTimeout(r,1200));
-  await p.mouse.click(...await at(2));assert.equal(await still(),played,'skipping ends on the same picture');assert.equal(await text('total'),'298');
+  await p.mouse.click(...await at(2));assert.equal(await still(),played,'skipping ends on the same picture');assert.equal(await text('total'),'586');
   assert.equal(await tones(),before,'silent with the sound off');assert.deepEqual(errors,[]);
 };
 // Every look: choosing one replays the same move, also in the middle of another look, and ends on the same board and score. No words in 1 to 8.
@@ -85,7 +93,7 @@ const looks=async (keys,years)=>{
     await p.keyboard.press(String(k));assert.equal(await p.$eval('#look',e=>+e.value+1),k);await rest(500+k*130);
     assert.equal(await text('say'),'Tap the board to skip.');if(k<9)assert.deepEqual(await list(),[]);
     if(k%3===0){await p.click('#again');await rest(150)}
-    await p.mouse.click(...await at(2));await p.mouse.move(3,400);await rest(650);assert.equal(await text('total'),years?'298':'1,353','look '+k);
+    await p.mouse.click(...await at(2));await p.mouse.move(3,400);await rest(650);assert.equal(await text('total'),years?'586':'2,341','look '+k);
     const now=await picture();same??=now;assert.equal(now,same,'look '+k+' ends on another board');
   }
   await p.click('#undo');assert.equal(await text('total'),'0');assert.equal(await p.$eval('#undo',b=>b.disabled),true,'replays are not extra moves');assert.deepEqual(errors,[]);

@@ -12,6 +12,7 @@ export const ICON={
   // Vines, an axe, and the lightning of waking in the color of its price.
   strangle:['#e0703c','#7a2f1a',['.aa...aa.','a..a.a..a','...aab...','..a...a..','.a.....b.','..a...b..','...aab...','a..a.b..b','.aa...bb.']],
   clear:['#d5dee2','#86634a',['...aab...','..aaabb..','.aaaab...','..aa.b...','.....b...','.....b...','.....b...','.....b...','.........']],
+  death:['#e8dcc0','#8c7f66',['..aaaaa..','.aaaaaaa.','.a..a..a.','.a..a..a.','.aaa.aaa.','..aaaaa..','..a.a.a..','..b.b.b..','.........']],
   hurry:['#d98ae0','#6b2a78',['.....aaa.','....aaa..','...aaa...','..aaaaaa.','.aaaaaa..','...aaab..','..aaab...','..aab....','.ab......']]
 };
 export function icon(g,name,cx,cy){
@@ -24,8 +25,7 @@ export function icon(g,name,cx,cy){
 // ---------- the four parts of a rule as signs of 11 by 11 ----------
 const SMALL={ // more signs, only used here
   'neighbor planted':['#abd16e','#4a8536',['.........','.aa...aa.','.aaa.aaa.','..aaaab..','...aab...','....b....','....b....','..#####..','.#######.']],
-  death:['#e8dcc0','#8c7f66',['..aaaaa..','.aaaaaaa.','.a..a..a.','.a..a..a.','.aaa.aaa.','..aaaaa..','..a.a.a..','..b.b.b..','.........']],
-  remove:ICON.clear,birth:ICON.child,activate:ICON.wake
+  death:ICON.death,remove:ICON.clear,birth:ICON.child,activate:ICON.wake
 };
 const DIGIT=['','.#.##..#..#.###','##...#.#.#..###','##...#.#...###.','#.##.####..#..#','####..##...###.','.###..####.####','###..#.#..#..#.','####.####.#####','####.####..###.'];
 const TREE={broadleaf:['#69a04b','#2a5430'],conifer:['#468a82','#184149'],flowering:['#eeb5bb','#c47d93'],pioneer:['#dfe6ea','#8c9ba4'],deadwood:['#c9ab80','#5a4233'],any:['#d9dfd4','#7d8783']};

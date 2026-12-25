@@ -3,7 +3,6 @@
 import {SW,SH,FX,FY,OUT,ROOT,kinds,tinted,topOf,random} from './pixel-trees.js';
 import {easeInQuad,easeOutCubic,easeInOutCubic,easeOutBack,arc,between,clamp} from './pixel-fx.js';
 import {sprite as letters} from './score-looks.js';
-import {partner} from './genes.js';
 
 const dot=(g,c,x,y,w,h=w)=>{g.fillStyle=c;g.fillRect(Math.round(x-w/2),Math.round(y-h/2),w,h)};
 const speck=(g,c,x,y,w)=>{dot(g,OUT,x,y,w+2);dot(g,c,x,y,w)};
@@ -48,13 +47,13 @@ export function strangle(g,img,x,y,u,seed,body=true){
   }
   for(let j=0;j<9;j++){const a=j*2.4,far=6+22*fly*(.6+j%3*.25);if(off<.9)speck(g,['#fffdf2','#c2562f','#86634a'][j%3],x+Math.sin(a)*far,y-high*.4+Math.cos(a)*far*.6+26*off*off,off<.5?2:1)}
 }
-// Blight: purple climbs from the ground, then the tree sags and melts.
+// The price of being woken was its last year: purple climbs from the ground, then the tree sags and melts.
 export function rot(g,img,x,y,u,seed,body=true){
   const first=topOf(img),sick=tinted(img,'#8a3a94',.72),line=FY-(FY-first)*easeOutCubic(between(u,.02,.45)),k=easeInQuad(between(u,.35,1)),sy=1-.86*k,sx=1+.4*k,soft=2.4*between(u,.25,.6);
   for(let r=first;body&&r<SH;r+=2){const img2=r>=line?sick:img,o=Math.sin(r*.45+u*16+seed)*soft*(FY-r)/(FY-first);g.drawImage(img2,0,r,SW,2,Math.round(x-FX*sx+o),Math.round(y-(FY-r)*sy),Math.round(SW*sx),Math.max(1,Math.ceil(2*sy)))}
   for(let j=0;j<6;j++){const v=clamp((u-.15-j*.1)*2);if(v>0&&v<1)speck(g,j%2?'#cf74cf':'#e9a8ea',x+Math.sin(j*2.1+seed)*9,y-4-20*v,v<.6?2:1)}
 }
-export const dies={age:crumble,kill:strangle,blight:rot};
+export const dies={age:crumble,kill:strangle,toll:rot};
 // A stump goes: its roots pull in, it sinks, the ground closes.
 export function sink(g,img,x,y,u,body=true){
   const d=Math.round(12*easeInQuad(between(u,.25,1))),long=15*(1-easeInOutCubic(between(u,0,.7)));
@@ -81,14 +80,15 @@ export function network(g,edges,depth,grown,middle,color=ROOT,straight=false){
 
 // ---------- children ----------
 const made=new Map();
-// A seed in the colors of both parents. A mutated one has a white spark.
+// A seed in the colors of both parents.
+const other=c=>c.by?.find(p=>p.s!==c.s)?.s??c.gift??c.s;
 export function seedOf(c){
-  const key=[c.s,partner(c),!!c.g?.fresh].join();if(made.has(key))return made.get(key);
-  const [a,b]=[c.s,partner(c)].map(k=>kinds[k].leaf),img=letters(['....s..','...ss..','.aaabb.','aAaabbb','aAaabbb','aaaabbb','.aaabb.','..aab..'],{a:a[2],A:c.g?.fresh?'#ffffff':a[3],b:b===a?a[1]:b[2],s:'#abd16e'});made.set(key,img);return img;
+  const key=[c.s,other(c)].join();if(made.has(key))return made.get(key);
+  const [a,b]=[c.s,other(c)].map(k=>kinds[k].leaf),img=letters(['....s..','...ss..','.aaabb.','aAaabbb','aAaabbb','aaaabbb','.aaabb.','..aab..'],{a:a[2],A:a[3],b:b===a?a[1]:b[2],s:'#abd16e'});made.set(key,img);return img;
 }
 // Two parents give pollen, a seed pops up between them and flies home.
 export function birth(g,[a,b],goal,card,u){
-  const mid=[(a[0]+b[0])/2,(a[1]+b[1])/2-16],img=seedOf(card),halo=tinted(img,'#fffdf2',1),colors=[kinds[card.s].leaf[3],kinds[partner(card)].leaf[3]];
+  const mid=[(a[0]+b[0])/2,(a[1]+b[1])/2-16],img=seedOf(card),halo=tinted(img,'#fffdf2',1),colors=[kinds[card.s].leaf[3],kinds[other(card)].leaf[3]];
   if(u<.5)for(const [k,p] of [a,b].entries())for(let j=0;j<7;j++){const v=clamp(u/.5*1.5-j*.07);if(v<=0||v>=1)continue;const [x,y]=arc([p[0],p[1]-16],mid,easeInOutCubic(v),8+j%3*6);speck(g,colors[k],x+Math.sin(v*8+j)*3,y,2)}
   if(u<.42)return;
   const pop=easeOutBack(between(u,.42,.6)),go=easeInQuad(between(u,.7,1)),[x,y]=go?arc([mid[0],mid[1]-16],goal,go,18):[mid[0],mid[1]-16*pop],s=pop*(go>.55?1:2),w=Math.max(1,Math.round(img.width*s*(go?Math.abs(Math.cos(go*9))*.6+.4:1))),h=Math.round(img.height*s),at=(p,dx,dy)=>g.drawImage(p,Math.round(x-w/2)+dx,Math.round(y-h/2)+dy,w,h);

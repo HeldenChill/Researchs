@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Forest on a slab</title>
-<meta name="claude:search" content="Playable pixel art study for Forest_Bloom, a tree-planting board game, in the spirit of Into the Breach. Small clusters of trees fill the tiles of an isometric 6 by 6 stone slab. Eleven kinds of trees and their hybrids grow, breed, age and die. They are planted from a hand of cards and paid for with seeds. Every card plays its own rule on a tiny board.">
+<meta name="claude:search" content="Playable pixel art study for Forest_Bloom, a tree-planting board game, in the spirit of Into the Breach. Small clusters of trees fill the tiles of an isometric 6 by 6 stone slab. Fourteen kinds of trees in four groups and their hybrids grow, breed, age and die. They are planted from a hand of cards and paid for with seeds. Every card plays its own rule on a tiny board.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Jersey+15&display=swap">
 <style>
 :root{color-scheme:dark;--night:#16181d;--panel:#0b0d11;--line:#5c6a72;--moss:#4f6a66;--tab:#35524c;--ink:#e4ebe2;--soft:#a3afab;--gold:#ffd23e}
@@ -52,11 +52,10 @@ img{image-rendering:pixelated;display:block}
 #card{flex:0 1 auto;min-height:0;padding:0 10px 10px;display:grid;grid-template-rows:auto minmax(90px,auto);gap:5px;pointer-events:none}
 #name{justify-self:start;margin:-2px 0 0 -12px;padding:5px 26px 6px 14px;background:var(--tab);clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%);font-size:28px;line-height:1}
 #demo{width:100%;height:100%;min-height:0;object-fit:contain;image-rendering:pixelated}
-#parts{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
-#parts span{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:end;gap:0 2px;padding:5px 2px 3px;background:#141a1e;border:1px solid #27343a}
-#parts .new{border-color:#fff}
+#parts{display:flex;gap:4px}
+#parts span{flex:1 1 auto;display:flex;justify-content:center;align-items:center;gap:3px;padding:3px 2px;background:#141a1e;border:1px solid #27343a}
+#parts b{font-weight:400;color:var(--gold)}
 #parts img{width:22px;height:22px}#parts .who{width:26px;height:28px}
-#parts small{grid-column:1/-1;justify-self:center;font-size:17px;line-height:1;color:var(--soft)}
 #when{color:var(--soft)}
 #act{display:flex;gap:8px;align-items:center;color:var(--gold)}
 #act:has(#sign[hidden]){display:none}
@@ -68,7 +67,8 @@ img{image-rendering:pixelated;display:block}
 .tip #does{background:#efe6d0;color:#1c1a26;box-shadow:inset 0 -4px 0 #d2c6ab;padding:5px 9px 9px;display:block!important}.tip #when{font-size:19px;text-align:center}
 #trees,#bar{grid-area:bar;height:158px;background:var(--panel);border-top:2px solid var(--moss);scrollbar-width:thin;scrollbar-color:var(--line) var(--panel)}
 #trees{display:flex;gap:4px;justify-content:safe center;align-items:center;overflow-x:auto;padding:8px 12px 10px}
-#trees button{flex:none;background:none;border:2px solid transparent;padding:0 0 4px;color:var(--soft)}
+#trees button{flex:0 1 104px;min-width:64px;background:none;border:2px solid transparent;padding:0 0 4px;color:var(--soft)}
+#trees img{width:100%;height:auto}
 #trees button:hover{border-color:var(--line);color:var(--ink)}
 #trees button[aria-pressed=true]{border-color:var(--gold);color:var(--ink);background:#1e222a}
 /* One hand in the middle. Everything on it is counted in pixels of the trees: --px is how large one of them is. */
@@ -117,7 +117,7 @@ img.flying{width:100px}.held{cursor:grabbing}.card>button:first-child{cursor:gra
  #name{grid-column:1/-1;font-size:24px}
  #card{grid-template-rows:none}#demo{width:150px;height:auto;grid-row:2/7;align-self:start}
  #card.cell #does{display:none}
- #parts img{width:22px}#parts .who{width:20px;height:22px}#parts small{font-size:14px}#parts span{padding:3px 0 2px}
+ #parts img{width:22px}#parts .who{width:20px;height:22px}#parts span{padding:3px 0 2px}
 }
 @media (max-width:760px){
  #turn{left:12px;top:10px;gap:6px}#turn>button{padding:6px 10px 8px}#year{font-size:24px}
@@ -127,7 +127,7 @@ img.flying{width:100px}.held{cursor:grabbing}.card>button:first-child{cursor:gra
  body{--px:1.3333px}#bar{height:150px}#pile{display:none}#row{padding-bottom:9px}
 }
 @media (max-height:699px) and (min-width:761px){
- #trees,#bar{height:128px}#trees img{width:75px;height:63px}
+ #trees,#bar{height:128px}#trees button{flex-basis:79px}
  #row{padding-bottom:8px}.card{margin-bottom:calc(var(--up)*4*var(--px))}
  #side{padding-top:12px;gap:6px;font-size:20px}#card{gap:3px}#name{font-size:24px}
 }
