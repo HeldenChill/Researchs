@@ -1,4 +1,4 @@
-// Turns one step from forest.js into beats a player can follow. No drawing and no timing here.
+// Turns one step from forest.js into beats a player can follow. No drawing here, and only birthClock() knows times.
 //   wake  {cells}                       trees that are woken together
 //   pay   {s,cells:[{i,n}],add,sum}     one kind of tree pays, sum = shown so far. into = the tree that collects, or none
 //   times {i,sum,parts,own,result}      the collecting tree multiplies, piece by piece
@@ -33,6 +33,14 @@ export function story({fires,gained,deaths},board){
   for(const d of deaths)if(d.how!=='age')beats.push({type:'death',how:d.how,cells:[d.i],by:d.by,add:Math.round(d.add)});
   const old=deaths.filter(d=>d.how==='age');if(old.length)beats.push({type:'death',how:'age',cells:old.map(d=>d.i),by:[],add:0});
   return beats;
+}
+
+// The births of a year on a clock. A group is told together: births that trees force, then trees side by side, step by step.
+// land = how long one birth is shown, gap = the time between two births of a group. Two seconds at most for all: births move closer, and with several groups each is shown faster.
+export function birthClock(steps){
+  const groups=steps.flatMap(s=>[true,false].map(f=>s.births.filter(b=>b.forced===f).length)).filter(Boolean),n=groups.reduce((a,b)=>a+b,0);
+  const m=groups.length,land=Math.min(900,(2000-Math.min(600,(n-m)*360))/m),gap=Math.min(360,(2000-m*land)/Math.max(1,n-m));
+  return {groups,land,gap};
 }
 
 // The same score as things that move, for the looks without words. Waves run backwards: the farthest trees first.

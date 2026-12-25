@@ -2,7 +2,7 @@
 // Trees are in pixel-trees.js. Rules come from the simulator.
 import {START,pure,reachOf,childrenOf,pairs,lifeLeft,plant,year} from './forest.js';
 import {ruleOf,doesOf,sentence} from './words.js';
-import {story,flow} from './tally.js';
+import {story,flow,birthClock} from './tally.js';
 import {kinds,canvas,mix,stageOf,stageNames,clusterOf,tinted,hybrid,hybridLooks,setHybrid} from './pixel-trees.js';
 import {view,useView} from './view.js';
 import {view3d} from './board3d.js';
@@ -70,7 +70,7 @@ const hit=(i,at,force=1,color='#ffffff')=>{struck[i]={at,force,color}};
 //   grew  {at,was}          its trees change size     dying {at,how,was,by}  its trees fall, the stump is already on the board
 //   gone  {at,was}          a stump leaves            lean  {at,to}          a parent bends to its partner
 //   losing [{at,by,why,years}]  years a tree loses, one after another
-const GROW=400,DIE={age:700,kill:800,toll:600},STUMP={age:.8,kill:.72,toll:.86},SINK=440,LEAN=560,BIRTH=900,DROP=150,LOSE=720,SWEEP=520;
+const GROW=400,DIE={age:700,kill:800,toll:600},STUMP={age:.8,kill:.72,toll:.86},SINK=440,LEAN=560,DROP=150,LOSE=720,SWEEP=520;
 let grew=none(),dying=none(),gone=none(),lean=none(),losing=none();const nets=new Map();
 const calmDown=()=>{for(const e of document.querySelectorAll('.flying'))e.remove();grew=none();dying=none();gone=none();lean=none();losing=none();nets.clear();born.fill(-1e9)};
 const during=(x,len,now)=>x?(now-x.at)/len:1;
@@ -225,7 +225,7 @@ const dirt=i=>(['Dry','Good'][level(i)]??'Rich')+' dirt'+(soil[i]?', +'+short(so
 function card(){
   // The card under the pointer, the pointed cell, or the card that is about to be planted.
   const over=cards&&hover!==null&&hover!==picked?hand.find(deck,hover):null,see=busy||over?null:plan(),box=$('card'),c=see&&board[see.i],t=over||(see?see.c:!busy&&cards?current():null);
-  box.hidden=!t&&!see;box.classList.toggle('cell',!!see);const put=(id,t)=>{$(id).textContent=t;$(id).hidden=!t};
+  box.hidden=!t&&!see;box.classList.toggle('cell',!!see);box.classList.remove('tight');const put=(id,t)=>{$(id).textContent=t;$(id).hidden=!t};
   // The rule of a card stands right above it. Once picked it moves to the side, to make room for the plan.
   box.classList.toggle('tip',!!over);if(over){const r=slot(over.id).querySelector('.face').getBoundingClientRect();box.style.setProperty('--x',Math.max(162,Math.min(innerWidth-162,r.left+r.width/2))+'px');box.style.setProperty('--y',innerHeight-r.top+22+'px')}
   showDemo(t);showKids(!over&&see?.mates||[]);showParts(t);if(!t&&!see)return;
@@ -237,6 +237,7 @@ function card(){
   put('when',(c?upper(stageNames[stageOf(c)])+', '+many(years,'more year')+' to live':'Tap to plant')+'. '+(c&&w?(w<2?'Acts next year. ':'Acts in '+w+' years. '):'')+dirt(see.i)+'.');
   const told=doesOf(t.genome).map(x=>[x,[...see.acts.values()].filter(l=>l.includes(x.name)).length]).filter(([,n])=>n);put('sign',told.map(([x,n])=>meaning[x.sign](n,x.size)).join('. ')||'Changes nothing yet');
   $('mark').hidden=!told.length;if(told.length)$('mark').src=marks[told[0][0].sign];
+  box.classList.toggle('tight',box.scrollHeight>box.clientHeight);
 }
 const say=t=>{$('say').textContent=t};
 // ---------- cards ----------
@@ -332,8 +333,8 @@ function cuesOf(steps,first,start){
   // A child: its parents lean together, the seed pops up and flies home. The next pair starts before the first is done.
   // What a birth costs its parents is told with it. The simulator lists the prices in the order of the births.
   // All births of a year get two seconds at most.
-  const gap=Math.min(360,(2000-BIRTH)/Math.max(1,steps.reduce((n,s)=>n+s.births.length,0)-1));
-  const breed=(list,prices)=>{for(const b of list){add(t,'breed',{b});add(t+BIRTH*.2,'lose',{why:'birth',items:prices.splice(0,b.back?1:2)});add(t+BIRTH*.42,'seed',{b,rank:rank++%12});add(t+BIRTH,'home',{b,rank:rank%12});t+=gap}if(list.length)t+=BIRTH-gap};
+  const {land,gap}=birthClock(steps);
+  const breed=(list,prices)=>{for(const b of list){add(t,'breed',{b,land});add(t+land*.2,'lose',{why:'birth',items:prices.splice(0,b.back?1:2)});add(t+land*.42,'seed',{b,rank:rank++%12});add(t+land,'home',{b,rank:rank%12});t+=gap}if(list.length)t+=land-gap};
   steps.forEach((step,n)=>{
     const own=step.births.filter(b=>b.forced),side=step.births.filter(b=>!b.forced);let fell=false;const prices=step.paid.filter(p=>p.why==='birth');
     // Years taken by a tree: all that one tree takes together. What kills is told with the death.
@@ -461,7 +462,7 @@ function begin(c,now,quiet){
     const from=b.back?[b.by[1],b.by[1]]:b.by,[p,q]=b.by.map(middle),d=Math.hypot(q[0]-p[0],q[1]-p[1])||1,to=[(q[0]-p[0])/d*9,(q[1]-p[1])/d*9];
     line('','child',title(b.card)+': a seed for the store','','');if(quiet)return;
     if(!b.back){lean[b.by[0]]={at:now,to};lean[b.by[1]]={at:now,to:[-to[0],-to[1]]}}play('attach',2,.6);
-    const goal=store(b),card={...b.card,by:b.from};show(BIRTH,(g,u)=>birth(g,from.map(middle),goal,card,u));
+    const goal=store(b),card={...b.card,by:b.from};show(c.land,(g,u)=>birth(g,from.map(middle),goal,card,u));
   }else if(c.type==='seed'){for(const i of b.by)knock(i,now,.6,'#ff8fa8');play('score',c.rank,.6)
   }else if(c.type==='home'){
     const id=kids.get(b);coming.delete(id);if(!quiet){bar();play('return',c.rank,.6);slot(id)?.animate([{transform:'translateY(-26px) scale(1.15,.8)'},{transform:'translateY(5px) scale(.94,1.06)',offset:.55},{transform:'none'}],{duration:280/rate,easing:'ease-in'})}

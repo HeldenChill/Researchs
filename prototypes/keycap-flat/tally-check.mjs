@@ -1,7 +1,7 @@
 // Checks that the told score and deaths match the simulator: hand-worked cases, then random boards. About a second.
 import assert from 'node:assert/strict';
 import {KINDS,START,pure,plant,year,childrenOf} from './src/forest.js';
-import {story,flow} from './src/tally.js';
+import {story,flow,birthClock} from './src/tally.js';
 
 const near=(a,b,note)=>assert.ok(Math.abs(a-b)<1e-6,(note||'')+' '+a+' is not '+b),empty=()=>Array(36).fill(null),dry=()=>Array(36).fill(0),kind=name=>KINDS.findIndex(k=>k.name.endsWith(name));
 const alive=(b,i)=>!!b[i]&&!b[i].dead,touch=(a,b)=>a!==b&&Math.max(Math.abs(a%6-b%6),Math.abs(Math.floor(a/6)-Math.floor(b/6)))<=1;
@@ -25,11 +25,16 @@ const put=(b,i,card)=>{const n=[...b];n[i]={...card,age:0,worn:0};return n};
   assert.deepEqual(told({14:T('Walnut'),15:T('Sequoia',{age:4,wait:2})},{15:2}).filter(b=>b.type!=='pay').map(b=>[b.type,b.result??b.add]),[['close',undefined],['total',60]],'Walnut collects without a multiplier of its own');
 }
 const cards=[...KINDS.keys()].map(pure);for(let a=0;a<14;a++)for(let b=a+1;b<14;b++)cards.push(...childrenOf(pure(a),pure(b)));
-let seed=23,paid=0,deaths=0,deep=0,pieces=0,shared=0;const rnd=n=>(seed=seed*16807%2147483647)%n;
+let seed=23,paid=0,deaths=0,deep=0,pieces=0,shared=0,crowded=0;const rnd=n=>(seed=seed*16807%2147483647)%n;
 for(let n=0;n<400;n++){
   const card=()=>rnd(2)?cards[rnd(14)]:cards[rnd(cards.length)],board=empty().map(()=>{const r=rnd(10);if(r<3)return null;const c=card();return r<4?{dead:true,...c,lived:rnd(9),stood:rnd(2)}:{...c,age:rnd(c.genome.lifespan),worn:0}}),d=dry().map(()=>rnd(4)),free=board.findIndex(c=>!c),mine=card();
   for(const [result,first] of [[plant(board,d,free,mine,n+1),put(board,free,mine)],[year(board,d,n+1),board]]){
     let before=first,ground=d;
+    { // All births of a turn take two seconds at most, however many groups they come in. Every group ends with a whole landing.
+      const {groups,land,gap}=birthClock(result.steps),took=groups.reduce((t,k)=>t+(k-1)*gap+land,0);if(groups.length>1)crowded++;
+      assert.ok(took<=2000+1e-6,groups.join('+')+' births take '+Math.round(took)+' ms');assert.ok(gap>0&&gap<=360&&land>0&&land<=900,[gap,land].join());
+      if(groups.length<2)assert.equal(land,900,'one group is told at full length');
+    }
     for(const step of result.steps){
       const beats=story(step,before),told=new Map();
       for(const f of step.fires)for(const p of f.parts)if(p.name==='dirt')assert.ok(p.add>=Math.min(ground[f.i],step.soil[f.i])/4-1e-9,'dirt piece');else assert.ok(p.from!==f.i&&alive(before,p.from));
@@ -54,5 +59,5 @@ for(let n=0;n<400;n++){
     }
   }
 }
-assert.ok(paid>300&&deaths>1000&&deep>20&&shared>20,[paid,deaths,deep,shared].join());
+assert.ok(paid>300&&deaths>1000&&deep>20&&shared>20&&crowded>50,[paid,deaths,deep,shared,crowded].join());
 console.log(`Tally: hand-worked cases, ${paid} scores, ${deaths} deaths, ${deep} long chains and ${pieces} counted pieces OK`);

@@ -142,6 +142,15 @@ const fresh=async()=>{
   assert.ok(most>=23,'many births: '+most);assert.ok(took<2300,most+' births told in '+Math.round(took)+' ms');await snap('breach-many');assert.deepEqual(errors,[]);
   await large(p,{width:1280,height:760},snap);
 };
+// Births in two groups: three that trees force, then one side by side. From the first pair leaning together to the last seed at home: two seconds.
+const births=async()=>{
+  const {p,errors,settle,at}=await open({width:1280,height:760}),{board,soil}=plant(start,START.soil,20,pure(3),1).steps.at(-1);
+  assert.deepEqual(year(board,soil,2).steps.map(s=>[s.births.filter(b=>b.forced).length,s.births.filter(b=>!b.forced).length]),[[3,1]]);
+  await p.click('#trees button:nth-child(4)');await p.mouse.click(...await at(20));await p.click('#deck button');await p.select('#look','8');await settle();
+  await p.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'no-preference'}]);
+  const took=await p.evaluate(()=>new Promise(done=>{let from=0,to=0;const look=()=>{const now=performance.now();if(!from&&document.getElementById('story').textContent.includes('a seed for the store'))from=now;if(document.querySelector('.coming'))to=0;else if(from)to||=now;document.getElementById('say').textContent.startsWith('One year')?done(to-from):requestAnimationFrame(look)};document.getElementById('year').click();requestAnimationFrame(look)}));
+  assert.ok(took>1500&&took<2080,'4 births in two groups told in '+Math.round(took)+' ms');assert.deepEqual(errors,[]);
+};
 // 4,369,884 points: no plate or button lies on another, and nothing hangs out of the window.
 const large=async(p,view,snap)=>{
   const bad=await p.evaluate(async()=>{for(const id of ['total','best'])document.getElementById(id).textContent='4,369,884';document.getElementById('age').textContent='148';await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,60)));
@@ -151,7 +160,7 @@ const large=async(p,view,snap)=>{
     if(document.documentElement.scrollWidth>innerWidth)out.push('page too wide');return out});await snap('breach-large-'+view.width);assert.deepEqual(bad,[]);
 };
 const small=async()=>{const view={width:390,height:844,deviceScaleFactor:3,isMobile:true,hasTouch:true},{p,errors,settle,snap}=await open(view);await p.click('#new');await settle();await large(p,view,snap);assert.deepEqual(errors,[])};
-const parts={mouse,rising,moving,phone,whole,fresh,small,'looks 1 2 3 4 9':()=>looks([1,2,3,4,9]),'looks 5 to 8':()=>looks([5,6,7,8]),'looks on a year':()=>looks([8,2,4,5,1],true)};
+const parts={mouse,rising,moving,phone,whole,fresh,births,small,'looks 1 2 3 4 9':()=>looks([1,2,3,4,9]),'looks 5 to 8':()=>looks([5,6,7,8]),'looks on a year':()=>looks([8,2,4,5,1],true)};
 for(const [name,part] of Object.entries(parts)){
   if(process.env.ONLY&&!name.startsWith(process.env.ONLY))continue;
   try{await part();console.log('OK  ',name)}catch(e){process.exitCode=1;console.log('FAIL',name,String(e.message).replace(/data:image[^'"]+/g,'…').slice(0,300))}

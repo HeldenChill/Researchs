@@ -4,15 +4,13 @@
 
 ## Resume here (last session of 2026-12-25)
 
-**The pixel page now plays the group set.** Tasks 0 to 8 of the [plan](../.cursor/plans/implement/2026-12-25-forest-bloom-pixel-page-group-set.md) are built and committed. Task 9, the last one, is half done. The owner has not played the page yet.
+**The pixel page now plays the group set, and the [plan](../.cursor/plans/implement/2026-12-25-forest-bloom-pixel-page-group-set.md) is finished.** The owner has not played the page yet.
 
-**Do next, in this order**
-1. **Fix the birth time.** The design says all births of a year are told in 2 seconds at most. In 163 of 981 years with births it is longer, worst 3.4 s. Cause: in `breed()` inside `cuesOf()` ([breach.js](../prototypes/keycap-flat/src/breach.js)) every group of births (forced, side by side, a later step) adds its own landing of 900 ms, and the gap counts only the births. The check `fresh` has one group, so it passes. Write a failing test with several groups first.
-2. Build into docs, then `breach-check` and `life-check` in the three views, one after another.
-3. Send the owner the page and [four questions](#pixel-page-plays-the-group-set). The final message lists all rulings from the ledger.
-4. Then delete this plan's workspace folder and close the branch work: **no merge, no push** (owner).
+**Do next:** the owner plays [breach-trees.html](../docs/explorations/forest-bloom-word-game/breach-trees.html) and answers [four questions](#pixel-page-plays-the-group-set). No merge, no push (owner).
 
-The ledger with all rulings, and small tools, are in `.superpowers/sdd/2026-12-25-forest-bloom-pixel-page-group-set/` (outside git): `progress.md`, `tools/births.mjs` (birth times), `tools/edge.mjs` (30 random games), `tools/look.mjs` with `tools/long-game.mjs` (random hands on the page, copy the built page into `tools/` first).
+**Fixed last**
+- **All births of a year are told in 2 seconds.** Before, every group of births (forced, side by side, a later step) waited its own landing of 900 ms, up to 3.4 s in all. `birthClock()` in [tally.js](../prototypes/keycap-flat/src/tally.js) now shares the time: births move closer, and with several groups each one is shown faster. A year with one group looks as before. Tests: the part `births` in `breach-check.mjs` (3 + 1 births, 2,529 ms before) and 400 random boards in `tally-check.mjs`.
+- **The words of a Fig fit into the panel.** They hung 17 px out of it at 1280 × 760 and 37 px at 1366 × 650. When words do not fit, the hint above steps aside and the text gets a little smaller. The part `room` of `cards-check.mjs` now points at both Figs.
 
 **What this session did, in order**
 
@@ -22,7 +20,7 @@ The ledger with all rulings, and small tools, are in `.superpowers/sdd/2026-12-2
 | Recipe 1, clear + wake | Did not pass, off behind a switch | "approve" |
 | Recipe 2, clear + birth | Passes, in the set | "yes" |
 | Soil ceiling | Design only, no ceiling | "A" |
-| Pixel page plays the set | Built, one fix open | "approve, inline" |
+| Pixel page plays the set | Built, both late fixes in | "approve, inline" |
 
 The owner wants plans carried out inline, without stops between tasks, and answers with one word or letter. So give a recommendation and clear options.
 
@@ -184,7 +182,7 @@ The probes, `breeding.mjs` and `connect.mjs` count every act of Fig as a kill or
 ## Next
 
 1. Breeding, see [Start here](#start-here-breeding).
-2. Finish the [pixel page](#resume-here-last-session-of-2026-12-25), then the owner plays it and answers its four questions.
+2. The owner plays the [pixel page](#pixel-page-plays-the-group-set) and answers its four questions.
 3. Check the 29 older tree ideas against the 24 words. Six words are free.
 4. More event-to-event trees, if the owner wants longer chains.
 
@@ -227,6 +225,10 @@ Approved ("approve, inline") and built on 2026-12-25, commits `7cdccc7` to the n
 | Random hands on the page for 42 s | 42 years, no page error, no broken text |
 | Children foretold | 2,360 births, kind and ability always one of the two shown |
 
+After the birth fix all browser checks passed again (breach 11 of 11 and life in three views, cards 12 of 12, view 6). After the panel fix only breach and life in Flat and both `room` parts were run. **The owner found this too much testing:** run the part that proves the change, once.
+
+Tools and the ledger of this plan are still in `.superpowers/sdd/2026-12-25-forest-bloom-pixel-page-group-set/`, outside git. It can be deleted.
+
 **Decided while building, tell the owner**
 - A tree that will breed shows its two possible children in the panel, in place of the small moving board. Both do not fit in a low window.
 - One birth at a time: the heart points to one partner, the oldest that may breed.
@@ -235,8 +237,9 @@ Approved ("approve, inline") and built on 2026-12-25, commits `7cdccc7` to the n
 - In windows under 1,120 px the button says "New".
 - New game asks nothing and cannot be undone. An Undo for it is a few lines.
 - The review was done by the builder, not by a fresh reviewer.
+- With several groups of births in a year, one birth is shown in less than 0.9 s, so that all fit into 2 s. With three groups, the most seen in 30 random games, that is 0.47 to 0.67 s.
 
-**Known limits.** Nobody has played it yet. The checks see that a thing is drawn, not that it is understood. Births can take longer than 2 seconds, see [Resume here](#resume-here-last-session-of-2026-12-25). `priceOf` is written twice, in `forest.js` and `words.js`.
+**Known limits.** Nobody has played it yet. The checks see that a thing is drawn, not that it is understood. **A whole year can take 10 seconds to tell:** on the first page with a Linden on cell 20 it is 8.4 s of points, then 2 s of births. A tap skips it, and there is a speed button. `priceOf` is written twice, in `forest.js` and `words.js`.
 
 ## Reusable lessons
 

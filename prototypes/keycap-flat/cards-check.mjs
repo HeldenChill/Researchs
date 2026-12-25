@@ -147,6 +147,8 @@ const room=async view=>{
   for(const id of await ids('store')){await p.hover('#store [data-id="'+id+'"]');await settle();await look()}
   // Trees that will breed show two children in place of the small board.
   for(const i of [8,14,25]){await p.mouse.move(...await at(i));await settle();assert.equal(await p.$$eval('#kids .kid',l=>l.length),2);await look();await snap('cards-kids-'+view.height+'-'+i)}
+  // Fig says the most: four lines of rule, two of what happens, two of its age.
+  for(const i of [21,28]){await p.mouse.move(...await at(i));await settle();await look();await snap('cards-fig-'+view.height+'-'+i)}
   // The same with the list of points open.
   await p.click('#hand [data-id] button');await p.mouse.click(...await at(32));await settle();assert.ok(await p.$$eval('#story li',l=>l.length)>5);for(const id of (await ids('store')).slice(0,2)){await p.hover('#store [data-id="'+id+'"]');await settle();await look()}await snap('cards-list-'+view.height);
   await p.click('#deck button:nth-child(2)');await p.click('#undo');for(let k=1;k<15;k++){await p.click('#trees button:nth-child('+k+')');await p.mouse.move(...await at(9));await settle();await look();if(k===8)await snap('cards-low-'+view.height);await p.mouse.move(3,300)}

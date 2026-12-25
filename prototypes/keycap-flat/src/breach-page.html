@@ -134,6 +134,8 @@ img.flying{width:100px}.held{cursor:grabbing}.card>button:first-child{cursor:gra
  #row{padding-bottom:8px}.card{margin-bottom:calc(var(--up)*4*var(--px))}
  #side{padding-top:12px;gap:6px;font-size:20px}#card{gap:3px}#name{font-size:24px}
 }
+/* More words than room, such as Fig: the hint above steps aside and the words get a little smaller. */
+@media (min-width:1120px){#side:has(#card.tight:not(.tip)) #say{display:none}#card.tight:not(.tip){gap:3px}#card.tight:not(.tip) p:not(#name){font-size:.9em}}
 @media (min-width:761px) and (max-width:1119px){#pick{position:absolute;right:12px;top:calc(var(--turn,55px) + 29px)}#card:not(.tip) #demo{display:none}#card:not(.tip) #kids{grid-column:1/-1;grid-row:auto;width:auto}#card:not(.tip) #parts{grid-column:1/-1}#card:not(.tip) p{grid-column:1/-1}
  #card:not(.tip),#story{left:12px;right:auto;bottom:112px;width:230px;margin:0}#story li:not(.total):nth-last-child(n+3){display:none}}
 @media (prefers-reduced-motion:reduce){.card,#card.tip{animation:none}.card>button:first-child{transition:none}}
