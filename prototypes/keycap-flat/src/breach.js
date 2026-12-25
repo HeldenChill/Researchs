@@ -25,6 +25,7 @@ const meaning={points:n=>n+(n>1?' cells count':' cell counts')+' for points',boo
   hurry:(n,size)=>many(n,'tree')+(n>1?' wake, each pays ':' wakes, it pays ')+(size==='1'?'a year':size+' years'),child:()=>'Breeds with this one',clear:n=>many(n,'dead tree')+(n>1?' are':' is')+' cleared',
   strangle:(n,size)=>(n>1?'Each of these '+n+' loses ':'This one loses ')+many(+size,'year'),feed:n=>'Soil gets richer under '+many(n,'tree')};
 let {board,soil}=START;
+let game=0; // every step has its own luck: the number of the game plus the number of the step. 0 = the first page, always the same.
 // The page's own time, so everything can play slower or faster.
 let rate=1,base=0,since0=0,tick=0;const clock=()=>base+(performance.now()-since0)*rate;
 let chosen=0,pointed=-1,locked=-1,busy=null,queued=false,score=0,best=0;
@@ -114,7 +115,7 @@ function pressTiles(now){
 const frame=(i,color,fill,dy=0)=>view?view.mark(i,color,fill):edge(pen,ox+left(i),oy+top(i)+dy,color,fill);
 // Who breeds at the end of this year. Asked again only after a move.
 let couples={};
-const matesOf=i=>{if(couples.board!==board||couples.n!==past.length)couples={board,n:past.length,list:pairs(board,soil,past.length+1)};return couples.list.filter(l=>l.includes(i))};
+const matesOf=i=>{if(couples.board!==board||couples.n!==past.length)couples={board,n:past.length,list:pairs(board,soil,game+past.length+1)};return couples.list.filter(l=>l.includes(i))};
 function plan(){ // which cells the pointed tree, or the tree about to be planted, would change
   const i=pointed>=0?pointed:locked;if(i<0)return null;
   if(board[i]&&!board[i].dead)return {i,c:board[i],mates:matesOf(i),...reachOf(board,i)};
@@ -275,10 +276,12 @@ function fan(){
   all.forEach((e,k)=>{const off=k-mid;e.style.setProperty('--rot',off*turn+'deg');e.style.setProperty('--up',1-(off/(mid||1))**2);e.style.marginLeft=k?step-w+(k===dealt?gap:0)+'px':0});
 }
 addEventListener('resize',fan);
+// Large numbers need a second row at the top. What stands below it moves down.
+new ResizeObserver(()=>document.body.style.setProperty('--turn',$('turn').offsetHeight+'px')).observe($('turn'));
 function bar(){
   $('trees').hidden=cards;$('bar').hidden=!cards;[...$('deck').children].forEach((b,k)=>b.setAttribute('aria-pressed',String(cards===!k)));
   $('age').textContent=deck.year;$('best').textContent=big(best);
-  const key=JSON.stringify([deck.hand.map(c=>c?.id),deck.store.map(c=>c.id),hybrid,way]);
+  const key=JSON.stringify([game,deck.hand.map(c=>c?.id),deck.store.map(c=>c.id),hybrid,way]);
   if(key!==built){
     built=key;const had=document.activeElement?.closest?.('[data-id]')?.dataset.id,was=new Map([...document.querySelectorAll('#row .card')].map(e=>[e.dataset.id,e.offsetLeft]));
     const name=(c,bred)=>bred&&c.gift!==null?'<b class="two"><i>'+kinds[c.s].name+'</i><i>'+kinds[c.gift].name+'</i></b>':'<b>'+kinds[c.s].name+'</b>';
@@ -298,7 +301,7 @@ function bar(){
   $('cost').innerHTML='<span>'+(price?'Next costs':'Next is')+'</span>'+(price?'<i>'+Array.from({length:price},(_,k)=>bigSeed(k<price-short?goldSeed:noSeed).replace('pip','pip '+(k<price-short?'have':'none'))).join('')+'</i>':'<b>Free</b>');
 }
 const take=id=>{if(!hand.find(deck,id))return;thock(hand.find(deck,id).s);picked=picked===id?null:id;locked=-1;update()};
-function update(){$('undo').disabled=!past.length;$('again').disabled=!last&&!!past.length;$('again').textContent=last||past.length?'Replay':'Show example';bar();card();request()}
+function update(){$('undo').disabled=!past.length;$('again').disabled=!last&&!!(past.length||game);$('again').textContent=last||past.length||game?'Replay':'Show example';bar();card();request()}
 const many=(n,one)=>n+' '+(n===1?one:one+(/(ch|x|s)$/.test(one)?'es':'s')),alive=b=>b.filter(c=>c&&!c.dead).length,big=n=>n.toLocaleString('en-US'),short=v=>String(Math.round(v*100)/100);
 // ---------- telling a result, with the feel of the keycap demo ----------
 // story() says what happened. cuesOf() puts it on a clock. begin() does one cue: board, list, sound and picture.
@@ -328,7 +331,9 @@ function cuesOf(steps,first,start){
   const add=(at,type,more={})=>list.push({at,type,...more});
   // A child: its parents lean together, the seed pops up and flies home. The next pair starts before the first is done.
   // What a birth costs its parents is told with it. The simulator lists the prices in the order of the births.
-  const breed=(list,prices)=>{for(const b of list){add(t,'breed',{b});add(t+BIRTH*.2,'lose',{why:'birth',items:prices.splice(0,b.back?1:2)});add(t+BIRTH*.42,'seed',{b,rank:rank++%12});add(t+BIRTH,'home',{b,rank:rank%12});t+=360}if(list.length)t+=BIRTH-360};
+  // All births of a year get two seconds at most.
+  const gap=Math.min(360,(2000-BIRTH)/Math.max(1,steps.reduce((n,s)=>n+s.births.length,0)-1));
+  const breed=(list,prices)=>{for(const b of list){add(t,'breed',{b});add(t+BIRTH*.2,'lose',{why:'birth',items:prices.splice(0,b.back?1:2)});add(t+BIRTH*.42,'seed',{b,rank:rank++%12});add(t+BIRTH,'home',{b,rank:rank%12});t+=gap}if(list.length)t+=BIRTH-gap};
   steps.forEach((step,n)=>{
     const own=step.births.filter(b=>b.forced),side=step.births.filter(b=>!b.forced);let fell=false;const prices=step.paid.filter(p=>p.why==='birth');
     // Years taken by a tree: all that one tree takes together. What kills is told with the death.
@@ -628,7 +633,7 @@ function run(result,text,{planted,wait=0,deal=false}={}){
 // The same move again, to compare looks. Before the first move: the example, a Birch in front of Aspen.
 function replay(){
   skip();
-  if(!last){if(past.length)return;return put(32,pure(1))}
+  if(!last){if(past.length||game)return;return put(32,pure(1))}
   ({board,soil,score,names}=last);const {planted}=last;if(planted!==undefined){board=[...board];board[planted]={...board[planted],at:clock()}}
   land=null;fx.length=0;struck.fill(null);calmDown();locked=pointed=-1;setScore(score);run(last.result,last.text,{planted});
 }
@@ -652,7 +657,7 @@ const bear=(result,from)=>{const list=result.steps.flatMap(s=>s.births);kids=new
 const THROW=240,remember=()=>past.push({board,soil,score,names,deck,best,picked});
 // paid = the deck after paying. Without it the tree is free: the example, or picking from all trees.
 function put(i,card,paid){
-  remember();const result=plant(board,soil,i,tree(card),past.length),{fires}=result.steps[0],woken=Math.max(0,fires.length-1),wait=paid&&!calm.matches?THROW-DROP:0;
+  remember();const result=plant(board,soil,i,tree(card),game+past.length),{fires}=result.steps[0],woken=Math.max(0,fires.length-1),wait=paid&&!calm.matches?THROW-DROP:0;
   deck=paid??deck;const from=deck.next;deck=hand.add(deck,bear(result,from));if(paid)picked=null;
   board=[...board];board[i]={...tree(card),age:0,worn:0,at:clock()+wait};born[i]=-1e9;locked=-1;pointed=-1;
   const name=title(card),first=fires.length?title(board[fires[0].i]):'';
@@ -660,11 +665,16 @@ function put(i,card,paid){
 }
 function later(){
   skip();remember();locked=-1;picked=null;
-  const result=year(board,soil,past.length),gone=alive(board)-alive(result.steps.at(-1).board);
-  deck=hand.turn(deck,bear(result,deck.next),past.length+deck.year*31);
+  const result=year(board,soil,game+past.length),gone=alive(board)-alive(result.steps.at(-1).board);
+  deck=hand.turn(deck,bear(result,deck.next),game+past.length+deck.year*31);
   run(result,n=>'One year later. '+(n?'+'+big(n)+'. ':'No points. ')+(gone?many(gone,'tree')+' died.':'No tree died.'),{deal:true});
 }
 function back(){skip();const p=past.pop();if(!p)return;board=p.board;soil=p.soil;names=p.names;deck=p.deck;best=p.best;picked=p.picked;kids=new Map();setScore(score=p.score);last=null;$('story').replaceChildren();land=null;fx.length=0;struck.fill(null);calmDown();locked=-1;say('Went back one step.');update()}
+// An empty board, dry ground, three cards and no seeds.
+function newGame(seed){
+  skip();game=seed;past.length=0;last=null;board=none();soil=Array(36).fill(0);names=namesOf(board);deck=hand.open(seed,{bare:true});picked=null;kids=new Map();best=0;setScore(score=0);
+  $('story').replaceChildren();land=null;fx.length=0;struck.fill(null);calmDown();locked=pointed=-1;say('A new game. The first card is free.');update();
+}
 function choose(i){if(i!==chosen)thock(i);chosen=i;[...$('trees').children].forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));update()}
 
 // ---------- page ----------
@@ -672,7 +682,7 @@ $('trees').innerHTML=kinds.map((k,i)=>{
   return '<button aria-pressed="false"><img alt="" width="100" height="84" src="'+portrait(pure(i)).toDataURL()+'"><span>'+k.name+'</span></button>';
 }).join('');
 [...$('trees').children].forEach((b,i)=>{b.onclick=()=>choose(i)});
-$('year').onclick=()=>{thock(-4);later()};$('undo').onclick=()=>{thock(-7);back()};
+$('year').onclick=()=>{thock(-4);later()};$('undo').onclick=()=>{thock(-7);back()};$('new').onclick=()=>{thock(-2);newGame(1000*(1+Math.floor(Math.random()*1e6)))};
 $('look').innerHTML=looks.map((l,i)=>'<option value="'+i+'">'+(i+1)+'  '+l.name+'</option>').join('');
 const pick=i=>{skip();look=i;$('look').value=i;thock(i);replay()};
 $('look').onchange=e=>pick(+e.target.value);$('again').onclick=()=>{thock(2);replay()};

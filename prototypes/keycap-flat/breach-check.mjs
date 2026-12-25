@@ -32,7 +32,7 @@ const mouse=async()=>{
   await go(25);assert.equal(await text('name'),'Walnut');
   // It will breed with the Aspen beside it at the year's end: the panel shows both children. A tree that will not breed shows none.
   const kids=()=>p.$$eval('#kids .kid',l=>l.map(e=>e.title));assert.deepEqual(await kids(),['Walnut','Aspen']);assert.match(await text('kids'),/^One of these/);await snap('breach-kids');
-  await go(14);assert.deepEqual(await kids(),['Cypress × Linden','Linden × Cypress']);assert.match(await text('kids'),/^2 seeds, each one of these/);await go(27);assert.deepEqual(await kids(),[]);await go(2);assert.deepEqual(await kids(),[]);await go(25);
+  await go(14);assert.deepEqual(await kids(),['Linden × Cypress','Cypress × Linden']);assert.match(await text('kids'),/^2 seeds, each one of these/);await go(27);assert.deepEqual(await kids(),[]);await go(2);assert.deepEqual(await kids(),[]);await go(25);
   assert.match(await text('when'),/Rich dirt, \+0\.5×\.$/);await go(2);assert.equal(await text('name'),'Dead Linden');assert.match(await text('does'),/^It lived 6 years\./);
   await p.click('#trees button:nth-child(2)');await go(32);assert.match(await text('when'),/^Tap to plant/);await snap('breach-plan');
   await p.mouse.click(...await at(32));await settle();
@@ -126,7 +126,32 @@ const rising=async()=>{
   if(process.env.SEEN)console.log('Rising tiles:',seen);
   assert.ok(top>40&&up.length>60,seen);assert.ok(flat.length>30&&share(flat,x=>x.foot)>70,seen);assert.ok(share(tall,x=>x.left>x.right+20)>70,seen);assert.ok(fall<26,seen);assert.deepEqual(errors,[]);
 };
-const parts={mouse,rising,moving,phone,whole,'looks 1 2 3 4 9':()=>looks([1,2,3,4,9]),'looks 5 to 8':()=>looks([5,6,7,8]),'looks on a year':()=>looks([8,2,4,5,1],true)};
+// A new game: empty board, dry ground, three cards, no seeds. Then a year with very many births, and very large numbers.
+const fresh=async()=>{
+  const {p,errors,text,settle,at,snap}=await open({width:1280,height:760}),hand=()=>p.$$eval('#hand button',l=>l.map(e=>e.getAttribute('aria-label')).join()),off=id=>p.$eval('#'+id,b=>b.disabled);
+  await p.click('#year');await p.click('#new');await settle();
+  assert.deepEqual([await text('age'),await text('total'),await text('best'),await off('undo'),await off('again')],['1','0','0',true,true]);assert.equal(await p.$$eval('#hand .card',l=>l.length),3);assert.equal(await p.$$eval('#store .card',l=>l.length),0);assert.match(await text('cost'),/Free/);assert.equal((await p.$$('#story li')).length,0);
+  await p.click('#deck button');for(let i=0;i<36;i++){await p.mouse.move(...await at(i));await settle();assert.equal(await text('name')+' '+await text('when'),'Free cell Dry dirt.','cell '+i)}await snap('breach-new');
+  const hands=new Set();for(let k=0;k<4;k++){await p.click('#new');await settle();hands.add(await hand())}assert.ok(hands.size>1,'every new game is dealt anew');
+  await p.click('#year');assert.equal(await text('say'),'One year later. No points. No tree died.');await p.click('#undo');assert.equal(await off('undo'),true);
+  // 36 Lindens breed in their second year. All their seeds are told in two seconds.
+  await p.click('#deck button:nth-child(2)');await p.click('#trees button:nth-child(4)');for(let i=0;i<36;i++)await p.mouse.click(...await at(i));await p.click('#year');await p.click('#deck button');await settle();
+  await p.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'no-preference'}]);
+  await p.evaluate(()=>{window.log=[];const look=()=>{log.push([performance.now(),document.querySelectorAll('.coming').length]);if(!document.getElementById('say').textContent.startsWith('One year'))requestAnimationFrame(look)};document.getElementById('year').click();requestAnimationFrame(look)});
+  await p.waitForFunction(()=>document.getElementById('say').textContent.startsWith('One year'),{timeout:12000});const log=await p.evaluate(()=>log),most=Math.max(...log.map(l=>l[1])),took=log.find((l,k)=>k&&!l[1]&&log[k-1][1])[0]-log[0][0];
+  assert.ok(most>=23,'many births: '+most);assert.ok(took<2300,most+' births told in '+Math.round(took)+' ms');await snap('breach-many');assert.deepEqual(errors,[]);
+  await large(p,{width:1280,height:760},snap);
+};
+// 4,369,884 points: no plate or button lies on another, and nothing hangs out of the window.
+const large=async(p,view,snap)=>{
+  const bad=await p.evaluate(async()=>{for(const id of ['total','best'])document.getElementById(id).textContent='4,369,884';document.getElementById('age').textContent='148';await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,60)));
+    const l=[...document.querySelectorAll('#turn>button,#plates p,#cost,#try>*,#set select,#deck,#sight>*')].filter(e=>e.offsetWidth).map(e=>[e.id||e.textContent,e.getBoundingClientRect()]),out=[];
+    for(const [n,a] of l){if(a.left<0||a.right>innerWidth+.5)out.push(n+' hangs out');for(const [m,b] of l)if(n<m&&Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1)out.push(n+' on '+m)}
+    for(const e of document.querySelectorAll('#plates p'))if(e.scrollWidth>e.clientWidth)out.push(e.textContent+' is cut');
+    if(document.documentElement.scrollWidth>innerWidth)out.push('page too wide');return out});await snap('breach-large-'+view.width);assert.deepEqual(bad,[]);
+};
+const small=async()=>{const view={width:390,height:844,deviceScaleFactor:3,isMobile:true,hasTouch:true},{p,errors,settle,snap}=await open(view);await p.click('#new');await settle();await large(p,view,snap);assert.deepEqual(errors,[])};
+const parts={mouse,rising,moving,phone,whole,fresh,small,'looks 1 2 3 4 9':()=>looks([1,2,3,4,9]),'looks 5 to 8':()=>looks([5,6,7,8]),'looks on a year':()=>looks([8,2,4,5,1],true)};
 for(const [name,part] of Object.entries(parts)){
   if(process.env.ONLY&&!name.startsWith(process.env.ONLY))continue;
   try{await part();console.log('OK  ',name)}catch(e){process.exitCode=1;console.log('FAIL',name,String(e.message).replace(/data:image[^'"]+/g,'…').slice(0,300))}

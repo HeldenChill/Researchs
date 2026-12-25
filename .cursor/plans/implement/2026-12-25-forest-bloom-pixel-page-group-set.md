@@ -214,8 +214,8 @@ After this task the owner could play, with fewer pictures.
 
 **Interfaces:** `#new` button. `newGame(seed)`: empty board, soil all 0, `hand.open(seed,{bare:true})`, year 1, score 0. Seed of every step = game seed + step number, 0 for the first page, so its values stay.
 
-- [ ] **Step 1: Failing tests.** New game: 0 trees, three cards, no seeds, first planting free, Undo off. Two new games deal different hands. A year with 23 births tells them within 2,000 ms: gap = `Math.min(360, 1600 / n)`. A score of `4,369,884` stays clear of the buttons at 1,280 and 390 px. Page width at 390 px does not overflow.
-- [ ] **Step 2:** Write, build, run, commit.
+- [x] **Step 1: Failing tests.** New game: 0 trees, three cards, no seeds, first planting free, Undo off. Two new games deal different hands. A year with 23 births tells them within 2,000 ms: gap = `Math.min(360, 1600 / n)`. A score of `4,369,884` stays clear of the buttons at 1,280 and 390 px. Page width at 390 px does not overflow.
+- [x] **Step 2:** Write, build, run, commit.
 
 ### Task 9: Whole check, notes, hand over
 

@@ -108,8 +108,9 @@ body{--px:2px}#bar{position:relative;z-index:2;--glint:none}
 img.flying{width:100px}.held{cursor:grabbing}.card>button:first-child{cursor:grab;touch-action:pan-x}
 /* Without room for a column at the side, everything lies over the free corners of the board. */
 @media (max-width:1119px){
+ #new span{display:none}#turn>button{padding:6px 14px 8px}
  body{grid-template:"play" minmax(0,1fr) "bar" auto/minmax(0,1fr)}
- #side{grid-area:play;z-index:1;position:relative;padding:84px 12px 10px;pointer-events:none}
+ #side{grid-area:play;z-index:1;position:relative;padding:calc(var(--turn,55px) + 29px) 12px 10px;pointer-events:none}
  #try,#set,#pick{pointer-events:auto;max-width:330px}#say{max-width:330px;min-height:0;width:fit-content;background:var(--night);box-shadow:0 0 0 4px var(--night)}
  #story{position:absolute;right:12px;bottom:10px;width:260px}
  #story li:not(.total):nth-last-child(n+4){display:none}
@@ -123,8 +124,8 @@ img.flying{width:100px}.held{cursor:grabbing}.card>button:first-child{cursor:gra
 }
 @media (max-width:760px){
  #turn{left:12px;top:10px;gap:6px}#turn>button{padding:6px 10px 8px}#year{font-size:24px}
- #plates{margin-left:0;gap:6px}#plates p{display:flex;gap:6px;align-items:baseline;padding:4px 10px 5px}#plates b{font-size:24px}#plates span span,#cost span{display:none}
- #side{padding-top:104px;gap:6px}
+ #plates{margin-left:0;gap:6px;flex-wrap:wrap}#plates p{display:flex;gap:6px;align-items:baseline;padding:4px 10px 5px}#plates b{font-size:24px}#plates span span,#cost span{display:none}
+ #side{padding-top:calc(var(--turn,84px) + 20px);gap:6px}
  #trees{height:132px}#card{width:min(420px,calc(100% - 24px))}#story{left:12px;right:auto}
  body{--px:1.3333px}#bar{height:150px}#pile{display:none}#row{padding-bottom:9px}
 }
@@ -133,7 +134,7 @@ img.flying{width:100px}.held{cursor:grabbing}.card>button:first-child{cursor:gra
  #row{padding-bottom:8px}.card{margin-bottom:calc(var(--up)*4*var(--px))}
  #side{padding-top:12px;gap:6px;font-size:20px}#card{gap:3px}#name{font-size:24px}
 }
-@media (min-width:761px) and (max-width:1119px){#pick{position:absolute;right:12px;top:84px}#card:not(.tip) #demo{display:none}#card:not(.tip) #kids{grid-column:1/-1;grid-row:auto;width:auto}#card:not(.tip) #parts{grid-column:1/-1}#card:not(.tip) p{grid-column:1/-1}
+@media (min-width:761px) and (max-width:1119px){#pick{position:absolute;right:12px;top:calc(var(--turn,55px) + 29px)}#card:not(.tip) #demo{display:none}#card:not(.tip) #kids{grid-column:1/-1;grid-row:auto;width:auto}#card:not(.tip) #parts{grid-column:1/-1}#card:not(.tip) p{grid-column:1/-1}
  #card:not(.tip),#story{left:12px;right:auto;bottom:112px;width:230px;margin:0}#story li:not(.total):nth-last-child(n+3){display:none}}
 @media (prefers-reduced-motion:reduce){.card,#card.tip{animation:none}.card>button:first-child{transition:none}}
 </style>
@@ -142,7 +143,7 @@ img.flying{width:100px}.held{cursor:grabbing}.card>button:first-child{cursor:gra
 <main id="play">
  <h1>Forest on a slab</h1>
  <canvas id="stage" tabindex="0" role="application" aria-label="Land of 6 by 6 cells. Arrow keys move, Enter plants the chosen tree."></canvas>
- <div id="turn"><button id="year">Next year</button><button id="undo" disabled>Undo</button><button id="sound" aria-pressed="true">Sound</button>
+ <div id="turn"><button id="year">Next year</button><button id="undo" disabled>Undo</button><button id="new" aria-label="New game" title="New game on an empty board">New<span> game</span></button><button id="sound" aria-pressed="true">Sound</button>
   <div id="plates"><p>Year <b id="age">1</b></p><p>Score <b id="total">0</b></p><p><span>Best<span> move</span></span> <b id="best">0</b></p><div id="cost" aria-live="polite"></div></div></div>
 </main>
 <aside id="side" aria-label="Card and settings">
