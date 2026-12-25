@@ -49,7 +49,7 @@ flowchart TD
 **After that:** step C, two recipes without new words, each with its own plan.
 - **Clear + wake: built, tested, did not pass** (fifth session). [Design](../.cursor/plans/design/2026-12-25-forest-bloom-recipe-clear-and-wake.md), [report](../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#recipe-1-clear-and-wake). Switch `recipes: ['wake']`, off, law L20. Over 80 seeds saver gets +0.95 chains of 3+ a game (0.15 to 1.75), network −0.99 (−2.16 to 0.19) and × 0.70 score on the fresh half. Only 13% (network) and 29% (saver) of the trees it calls can answer. Why network loses is not known.
 - **Open for the owner:** leave it off (my advice) or keep it for what it is on the board.
-- **Clear + birth: next,** no design yet. A dead tree must remember its rule. Price: a year of life, as Linden pays.
+- **Clear + birth: next.** [Design](../.cursor/plans/design/2026-12-25-forest-bloom-recipe-clear-and-birth.md) written, waits for the owner's yes, no plan and no code yet. Exact copy of the dead tree to the store, price a tenth of life. Clear + wake stays off (owner, 2026-12-25).
 
 **Know before testing**
 - Bots plant the oldest seed. `bestSeeds` (test switch) plants the strongest, as a person would. It found the breeding loop that plain bots mostly missed.
