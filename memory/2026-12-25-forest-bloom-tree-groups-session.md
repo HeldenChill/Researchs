@@ -1,21 +1,23 @@
 # Forest_Bloom · Tree groups, chains, breeding and Fig · 2026-12-25
 
-**Resume here for words and rules.** Everything is on branch `feat/forestbloom-tree-groups` (from `bed915a`, which is `main`). Not merged, not pushed.
+**Resume here for words and rules.** The work was made on branch `feat/forestbloom-tree-groups` (from `bed915a`) and is now on `main`: `main`, `origin/main` and `research/game-product` are at `c2cb149` (checked 2026-12-25, after the pull at 12:36).
 
 ## Resume here (last session of 2026-12-25)
 
+**Newer, same day:** the page now says who took years and why, see [the page note](2026-12-25-forest-bloom-page-explains-losses-session.md). Resume the page there. Words and rules are still resumed here.
+
 **The pixel page now plays the group set, and the [plan](../.cursor/plans/implement/2026-12-25-forest-bloom-pixel-page-group-set.md) is finished.** The owner's last word on 2026-12-25, after getting the page: **"ok, it good now"**. That is a yes to the state of the work. The four questions were not answered one by one, so do not read answers into it.
 
-**Do next, in a new session:** ask the owner what comes next. Open: the owner plays [breach-trees.html](../docs/explorations/forest-bloom-word-game/breach-trees.html) and answers [four questions](#pixel-page-plays-the-group-set). No merge, no push (owner).
+**Do next, in a new session:** ask the owner what comes next. Open: the owner plays [breach-trees.html](../docs/explorations/forest-bloom-word-game/breach-trees.html) and answers [four questions](#pixel-page-plays-the-group-set). The branch has since been merged and pushed.
 
 **Choices for the next step,** if the owner asks: the four questions above, the 29 older tree ideas against the 24 words, trees that turn one event into another for longer chains, or the 10% price for players who never plant bred seeds. See [Next](#next).
 
-**Newest session, commit `2248b3b`:** two fixes, notes, nothing else.
+**The session before that, commit `2248b3b`:** two fixes, notes, nothing else.
 - **All births of a year are told in 2 seconds.** Before, every group of births (forced, side by side, a later step) waited its own landing of 900 ms, up to 3.4 s in all. `birthClock()` in [tally.js](../prototypes/keycap-flat/src/tally.js) now shares the time: births move closer, and with several groups each one is shown faster. A year with one group looks as before. Tests: the part `births` in `breach-check.mjs` (3 + 1 births, 2,529 ms before) and 400 random boards in `tally-check.mjs`.
 - **The words of a Fig fit into the panel.** They hung 17 px out of it at 1280 × 760 and 37 px at 1366 × 650. When words do not fit, the hint above steps aside and the text gets a little smaller. The part `room` of `cards-check.mjs` now points at both Figs.
 - **Owner: "why are you testing too much?"** I had run all page checks once for the birth fix (6 to 7 minutes) and started them again after the panel fix. Stopped. From now on: the failing test, the fix, the same test, then at most the one suite of that area. Offer a full run in one line.
 
-**What the session before did, in order**
+**And the one before, in order**
 
 | Work | Result | Owner |
 |---|---|---|
@@ -82,7 +84,7 @@ flowchart TD
 - Bred trees are what can lengthen a planted chain. With Walnut as a 15th tree, network reached up to 8 steps, but one game holds 66 of 88 such chains.
 - Mutation, 1 in 10 as before, still changes one part on top of the rolls. It steps through fixed lists, so points above 30 do not mutate. They can still fall by a roll.
 
-**Branch: keep as is** (owner, 2026-12-25). No merge, no push. Local commits are fine. Pushing `main` is an older open question.
+**Branch:** during the sessions the owner said keep as is, no merge, no push. Since then the work has reached `main` and `origin/main` (`c2cb149`, checked 2026-12-25), so the older question about pushing `main` is closed too. This clone never had `feat/forestbloom-tree-groups`.
 
 ## What the owner decided
 
