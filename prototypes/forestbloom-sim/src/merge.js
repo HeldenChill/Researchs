@@ -26,8 +26,11 @@ export function abilitiesOf(rule) {
 }
 
 const forDead = (rule) => !!rule.filter?.tags?.includes('deadwood');
+const clears = (rule) => forDead(rule) && has(rule.do, 'clear');
 // Recipe 1 (design 2026-12-25-forest-bloom-recipe-clear-and-wake, L20): in a body that clears the dead, waking takes the living around it.
-export const clearsAndWakes = (rule) => forDead(rule) && has(rule.do, 'clear') && has(rule.do, 'wake');
+export const clearsAndWakes = (rule) => clears(rule) && has(rule.do, 'wake');
+// Recipe 2 (design 2026-12-25-forest-bloom-recipe-clear-and-birth, L21): in such a body birth takes no partner, a dead tree gives its own seed.
+export const clearsAndBears = (rule) => clears(rule) && has(rule.do, 'birth');
 
 // Can this ability ever do something in this rule? Years in a rule that wakes on a timer would only repeat the price.
 // recipes: abilities that may join a clearing body, though they do nothing to the dead.
@@ -39,7 +42,8 @@ export function fits(d, rule, recipes = []) {
   if (name === 'life' && timedWake(rule)) return false;
   return canAct({ ...rule, do: [d] });
 }
-export const everyAbilityActs = (rule) => abilitiesOf(rule).every((d) => (clearsAndWakes(rule) ? fits(d, rule, ['wake']) : fits(d, { ...rule, do: [d] })));
+const RECIPES = ['wake', 'birth'];
+export const everyAbilityActs = (rule) => abilitiesOf(rule).every((d) => (clears(rule) ? fits(d, rule, RECIPES) : fits(d, { ...rule, do: [d] })));
 
 const byAge = (d) => typeof d.amount === 'object';
 // The other parent's ability starts small, points stay fixed or from age.

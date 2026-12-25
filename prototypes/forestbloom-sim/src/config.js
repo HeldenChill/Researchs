@@ -8,7 +8,7 @@ export const CONFIG = {
   chainMode: 'queue', waveCap: 200, presetSet: 'classic',
   // Breeding, by set unless given here (src/groups.js): breedRule is 'merge' in the group set (src/merge.js), 'coins' in the others, 'age' is a failed test.
   //   breedCost, share of its whole life a birth costs each parent: 0.1 with merge, else 0 (src/season.js).
-  //   recipes: abilities that may join a body that clears the dead, ['wake'] is recipe 1. Unset: none (src/merge.js).
+  //   recipes: abilities that may join a body that clears the dead, 'wake' is recipe 1, 'birth' recipe 2. Unset: none (src/merge.js).
   // For tests only: mergeMax, other upper limits for merged numbers. bestSeeds: bots plant the strongest seed (src/bots.js).
   breedMode: 'hand', drawMode: 'fresh', graftBonus: 0.5, sproutMature: 2, groveLevels: 3, hazelTimes: 0.2,
   // Multi-placement economy (design 2026-12-17): single = runSeason, multi = src/economy.js. Yield per converted seed.

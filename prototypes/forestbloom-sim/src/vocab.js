@@ -218,6 +218,7 @@ export function ruleToSentence(rule) {
   s.do = steps.map((d) => {
     const o = { verb: d.verb };
     if (d.op !== undefined) o.op = d.op;
+    if (d.op === 'create child' && s.kind === 'snags') { o.op = 'create copy'; o.to = 'store'; } // L21
     if (d.verb === 'modify') { o.what = d.what; if (d.by !== undefined) o.amount = d.by; }
     else if (d.amount !== undefined) o.amount = amountOf(d.amount, s.kind);
     if (d.to !== undefined) o.to = d.to;

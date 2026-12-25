@@ -2,7 +2,7 @@
 // one coin picks the body, another ability joins at starting size, two at most. Then every number rolls: rarely up, rarely down (owner, 2026-12-25).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { abilityOf, abilitiesOf, clearsAndWakes, driftStats, everyAbilityActs, mergeTrees, strength } from '../src/merge.js';
+import { abilityOf, abilitiesOf, clearsAndBears, clearsAndWakes, driftStats, everyAbilityActs, mergeTrees, strength } from '../src/merge.js';
 import { oldestSeeds, seedsToPlant } from '../src/bots.js';
 import { GROUP_PRESETS as KINDS } from '../src/presets.js';
 import { genomeToSentences, validateSentence } from '../src/vocab.js';
@@ -94,6 +94,25 @@ test('recipe: breeding uses it only when the switch says so', () => {
   assert.equal(raisers(CFG), 0);
   assert.ok(raisers({ ...CFG, recipes: RAISE }) >= 10);
 });
+// Recipe 2, cfg.recipes ['birth'] (design 2026-12-25-forest-bloom-recipe-clear-and-birth): the dead tree's own seed.
+const BEAR = ['birth'], sentence = (g) => genomeToSentences(g)[0];
+test("recipe 2: Rowan's body with Linden clears and bears", () => {
+  const c = mergeTrees(G('Rowan'), G('Linden'), BEAR), r = c.rules[0], s = sentence(c);
+  assert.deepEqual([r.do, r.reach, r.filter, r.when, c.tags, c.lifespan], [[CLEAR, BIRTH], { range: 1 }, { tags: ['deadwood'] }, { on: 'death' }, ['flowering'], 10]);
+  assert.ok(everyAbilityActs(r) && clearsAndBears(r) && !clearsAndWakes(r));
+  assert.deepEqual([validateSentence(s).errors, s.kind, s.do], [[], 'snags', [CLEAR, { verb: 'change', op: 'create copy', to: 'store' }]]);
+});
+test('recipe 2: only there', () => {
+  const changed = (recipes) => pairs.filter(([a, b]) => J(mergeTrees(a, b, recipes)) !== J(mergeTrees(a, b))).map(([a, b]) => `${a.name} with ${b.name}`).sort();
+  assert.deepEqual(changed(BEAR), ['Rowan with Linden']);
+  assert.deepEqual(changed(['wake', 'birth']), [...WAKERS, 'Linden'].map((n) => `Rowan with ${n}`).sort());
+});
+test("recipe 2: passed on, it is Linden's birth again", () => {
+  const bearer = mergeTrees(G('Rowan'), G('Linden'), BEAR), oak = mergeTrees(G('Oak'), bearer, BEAR);
+  assert.deepEqual([oak.rules[0].do, sentence(oak).do[1], sentence(oak).kind], [[pts(20), BIRTH], BIRTH, 'trees']);
+  assert.ok(!clearsAndBears(oak.rules[0]));
+  assert.deepEqual(mergeTrees(bearer, G('Oak'), BEAR).rules[0].do, [CLEAR, pts(10)]);
+});
 // Every number rolls once, in this order: life, reach, then the abilities. 0 falls, 0.5 stays, 0.99 rises.
 const rolls = (...list) => ({ next: () => { if (!list.length) throw new Error('one roll too many'); return list.shift(); }, left: () => list.length });
 const drift = (body, other, list, limits) => {
@@ -182,9 +201,9 @@ test('names stay short', () => {
     assert.deepEqual(c.lineage, { parents, gen });
   }
 });
-for (const recipes of [undefined, RAISE]) test(`deep lines stay sound, ${recipes ? 'with' : 'without'} the recipe`, async () => {
+for (const [recipes, made] of [[undefined, (r) => clearsAndWakes(r) || clearsAndBears(r)], [RAISE, clearsAndWakes], [BEAR, clearsAndBears]]) test(`deep lines stay sound, recipes: ${recipes ?? 'none'}`, async () => {
   const rng = makeRng(7), pool = [...KINDS], cfg = { ...CFG, mutationChance: 1, recipes };
-  let deepest = 0, raisers = 0;
+  let deepest = 0, found = 0;
   const inside = (d) => d.verb !== 'add' || d.to || (d.amount.times ? d.amount.times >= 3 && d.amount.times <= 14 : d.amount >= 10 && d.amount <= 50);
   for (let i = 0; i < 4000; i++) {
     const c = breed(pool[rng.int(pool.length)], pool[rng.int(pool.length)], rng, cfg), r = c.rules[0], text = J(c);
@@ -193,13 +212,13 @@ for (const recipes of [undefined, RAISE]) test(`deep lines stay sound, ${recipes
     assert.deepEqual(validateSentence(genomeToSentences(c)[0]).errors, [], text);
     assert.equal(c.breedAge * 2, c.lifespan, text);
     assert.ok(c.lifespan >= 4 && c.lifespan <= 12 && !((r.reach.parts?.[0] ?? r.reach).range > 2) && r.do.every(inside), text); // a mutation keeps the limits too
-    if (clearsAndWakes(r)) { raisers++; assert.ok(!r.reach.roots && r.when.on, text); }
+    if (made(r)) { found++; assert.ok(!r.reach.roots && r.when.on, text); }
     pool[KINDS.length + (i % 400)] = c;
     deepest = Math.max(deepest, c.lineage.gen);
     await pace();
   }
   assert.ok(deepest > 10, `generation ${deepest}`);
-  assert.ok(recipes ? raisers > 20 : raisers === 0, `${raisers}`);
+  assert.ok(recipes ? found > 10 : found === 0, `${found}`); // enough to say something
 });
 test('only for the group set', () => {
   assert.throws(() => breed(G('Oak'), G('Aspen'), makeRng(1), { ...CFG, presetSet: 'classic' }), /breedRule/);
