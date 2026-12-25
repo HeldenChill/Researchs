@@ -157,10 +157,10 @@ ICON: + strangle, clear, hurry, - kill, speed      TREE: + pioneer (silver)
 
 **Interfaces:** `kinds`, `stands`, `draw` and `MODELS` have 14 entries in the order of `KINDS`. `coat(s, old)` takes one kind. `stageOf(cell)` replaces `stageOf(age)`: 3 when `lifeLeft(cell) <= Math.min(2, lifespan / 4)`, else 0 below age 1, 1 below age 2, else 2. `clusterOf(cell)`, `what` for the 3D view keeps its shape without `m`.
 
-- [ ] **Step 1: Failing test:** Birch ages 0, 1, 2, 3 give stages 0, 1, 2, 3. Sequoia age 9 gives 2, age 10 gives 3, age 7 with worn 3 gives 3. All four lists have 14 entries.
-- [ ] **Step 2: Colors** by group, small steps inside a group. Birch, Aspen, Walnut, Alder, Elder silver-white; Fig pink; Hawthorn green.
-- [ ] **Step 3: Drawings** for Walnut (index 5, broad, dark nuts), Maple, Sequoia, Cypress, flat and as 3D models. Alder gets a round crown, it looks like a conifer now.
-- [ ] **Step 4:** Tests pass. Snapshot of all 14 at the four stages in Flat and 3D from a scratch page, and look at it: 14 shapes told apart at board size, silver trees stand out from white frames, the four groups told apart by color. The page itself does not build again until Task 4. Commit.
+- [x] **Step 1: Failing test:** Birch ages 0, 1, 2, 3 give stages 0, 1, 2, 3. Sequoia age 9 gives 2, age 10 gives 3, age 7 with worn 3 gives 3. All four lists have 14 entries.
+- [x] **Step 2: Colors** by group, small steps inside a group. Birch, Aspen, Walnut, Alder, Elder silver-white; Fig pink; Hawthorn green.
+- [x] **Step 3: Drawings** for Walnut (index 5, broad, dark nuts), Maple, Sequoia, Cypress, flat and as 3D models. Alder gets a round crown, it looks like a conifer now.
+- [x] **Step 4:** Tests pass. Snapshot of all 14 at the four stages in Flat and 3D from a scratch page, and look at it: 14 shapes told apart at board size, silver trees stand out from white frames, the four groups told apart by color. The page itself does not build again until Task 4. Commit.
 
 ### Task 4: The page plays the set
 

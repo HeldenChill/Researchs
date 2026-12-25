@@ -93,7 +93,6 @@ void main(){if(vP.y<clip.x||vP.y>clip.y||vAbove<0.)discard;
  else if(vMode<1.5)c=n.x<-.35?v2:n.x>.45?v0:v1;
  else if(vMode<2.5)c=n.y>.75?v2:v1;
  else if(vMode<3.5){float r=max(.5,vRad.x*vDown/vRad.y);c=vDown>vRad.y-2.2?v0:vRel.x<-r*.35?v3:vRel.x<r*.3?v2:v1;}
- else if(vMode<4.5)c=vAround.y<-2.?v0:vAround.x<-4.*vRad.x?v2:v1;
  else if(vMode<5.5){if(vAround.y<.8*abs(vAround.x))discard;c=n.y>.75?v2:v1;} // only those that face us, or they would stick out
  else c=v1;
  if(vP.y<sick)c=mix(c,vec3(.541,.227,.58),.72);

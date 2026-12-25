@@ -7,6 +7,7 @@ import {signsOf,sizesOf,groupOf,drift,sentence} from './src/words.js';
 // The signs are drawn on canvases, here nobody looks at them.
 globalThis.document={createElement:()=>({getContext:()=>({fillRect(){},drawImage(){}}),toDataURL:()=>''})};
 const {ICON,partIcon,signIcon}=await import('./src/icons.js');
+const {kinds,stands,draw,stageOf}=await import('./src/pixel-trees.js');
 
 const kind=name=>KINDS.findIndex(k=>k.name.endsWith(name)),of=name=>pure(kind(name)),J=JSON.stringify;
 const child=(a,b)=>childrenOf(of(a),of(b))[0];
@@ -49,5 +50,10 @@ assert.deepEqual(drift(with_(child('Oak','Alder'),g=>{g.rules[0].do[1].amount=2}
 { // Every start a rule can have has its own sign.
   assert.ok(!ICON.kill&&!ICON.speed);for(const n in ICON)assert.ok(signIcon(n));for(const k of KINDS)for(const part of ['when','where','whom'])assert.ok(partIcon(part,k.rules[0]));
   const signs=readFileSync(new URL('./src/icons.js',import.meta.url),'utf8');for(const on of ['neighbor planted','activate','death','birth','remove'])assert.match(signs,new RegExp("[ {,]'?"+on+"'?:"),on+' has a sign');
+}
+{ // Drawings, and how a tree ages: old means that few years are left, however they were lost.
+  for(const list of [kinds,stands,draw])assert.equal(list.length,14);assert.deepEqual(kinds.map(k=>k.name),KINDS.map(k=>k.name.split(' ').at(-1)));
+  const at=(name,age,worn=0)=>stageOf({...of(name),age,worn});
+  assert.deepEqual([0,1,2,3].map(a=>at('Birch',a)),[0,1,2,3]);assert.deepEqual([at('Sequoia',9),at('Sequoia',10),at('Sequoia',7,3),at('Oak',0,10)],[2,3,3,3]);
 }
 console.log('Words: 14 trees and all their children named, '+two+' with two signs, arrows OK');

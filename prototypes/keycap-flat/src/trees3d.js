@@ -1,13 +1,13 @@
-// The eleven trees of pixel-trees.js as 3D shapes, in the same art pixels and colors.
+// The fourteen trees of pixel-trees.js as 3D shapes, in the same art pixels and colors.
 // x = right at the first view, y = up, z = toward the viewer. A shape is built once per look, then reused.
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {coat,STUMPS} from './pixel-trees.js';
+import {coat,STUMP} from './pixel-trees.js';
 
 // How a surface takes light: a clump like the flat ellipse, bark in three by side, small things flat with a lit top,
-// a conifer layer in upright bands, a hanging strand dark on the far side, a berry only on the near side,
+// a conifer layer in upright bands, a berry only on the near side,
 // the tape of a graft always on top of its own tree.
-const LEAF=0,BARK=1,FLAT=2,SKIRT=3,HANG=4,BERRY=5,TAPE=6,UPRIGHT=new THREE.Vector3(0,1,0);
+const LEAF=0,BARK=1,FLAT=2,SKIRT=3,BERRY=5,TAPE=6,UPRIGHT=new THREE.Vector3(0,1,0);
 const rgb=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)/255);
 // center and radius = the shape the light follows, as the first view sees it.
 function part(geo,ramp,mode,center=[0,0,0],radius=[1,1]){
@@ -46,9 +46,8 @@ function brush(list){
   const dot=(x,y,z,s,c,lit=c)=>add(new THREE.BoxGeometry(s,s,s).translate(x,y,z),[c,c,lit,lit],FLAT);
   const disc=(x,y,z,r,h,c)=>add(new THREE.CylinderGeometry(r,r,h,12).translate(x,y,z),[c,c,c,c],FLAT);
   const berry=(x,y,z,s,c,lit)=>add(new THREE.BoxGeometry(s,s,s).translate(x,y,z),[c,c,lit,lit],BERRY,[x,y,z]);
-  const hang=(x,z,top,low,ramp,k)=>add(new THREE.CylinderGeometry(.65,.65,top-low,6).translate(x,(top+low)/2,z),[...ramp,ramp[2]],HANG,[x,0,z],[k,1]);
   const tape=(y,r,c)=>add(new THREE.CylinderGeometry(r,r,1,12,1,true).translate(0,y,0),[c,c,c,c],TAPE,[0,y,0]);
-  return {clump,stick,trunk,skirt,dot,disc,berry,hang,tape};
+  return {clump,stick,trunk,skirt,dot,disc,berry,tape};
 }
 const thick=(k,w)=>k>.7?w:2;
 // Sizes follow draw[] in pixel-trees.js. trunk = false gives only the crown, for a graft.
@@ -58,26 +57,28 @@ const MODELS=[
   (b,k,c,trunk)=>{if(trunk){b.trunk(10*k,2,c.bark);b.dot(0,3*k,1,1.4,'#33211d');b.dot(.5,6*k,1,1.4,'#33211d');b.dot(-.5,5*k,-1,1.4,'#33211d')}
     b.clump(0,15*k,0,4*k,9*k,4*k,c.leaf)},
   (b,k,c,trunk)=>{if(trunk)b.trunk(14*k,2,c.bark);b.clump(0,18*k,0,6.4*k,6*k,6.4*k,c.leaf)},
-  (b,k,c,trunk)=>{const top=c.bloom||c.leaf;if(trunk)b.trunk(6*k,thick(k,3),c.bark);
+  (b,k,c,trunk)=>{const top=c.bloom;if(trunk)b.trunk(6*k,thick(k,3),c.bark);
     b.clump(0,9*k,0,8*k,5.5*k,8*k,c.leaf);b.clump(0,14*k,0,6.8*k,5.5*k,6.8*k,top);b.clump(0,19*k,0,4.2*k,5*k,4.2*k,top);b.clump(0,23*k,0,1.6*k,3*k,1.6*k,top)},
-  (b,k,c,trunk)=>{if(trunk)b.trunk(8*k,thick(k,3),c.bark);const crown=b.clump(0,14*k,0,8*k,7.5*k,8*k,c.leaf),red=c.bloom||c.leaf;
+  (b,k,c,trunk)=>{if(trunk)b.trunk(8*k,thick(k,3),c.bark);const crown=b.clump(0,14*k,0,8*k,7.5*k,8*k,c.leaf),red=c.bloom;
     for(const [x,y] of [[-5,10],[0,8],[5,11],[-2,14],[3,15],[-5,16]])for(const p of round(crown,front(crown,x*k,y*k)))b.berry(p.x,p.y,p.z,k>.6?2:1.3,red[1],red[2])},
-  (b,k,c,trunk)=>{if(trunk)b.trunk(12*k,thick(k,3),c.bark);
-    // A curtain of strands around the trunk, then the dome over it.
-    for(let j=0;j<15;j++){
-      const a=(j+.5)*2*Math.PI/15,x=Math.sin(a)*9.8*k,z=Math.cos(a)*9.8*k,long=[16,12,8][j%3]*k*(1-.0075*(x/k)**2),y=15*k+z/2,low=Math.max(1,y-long);
-      b.hang(x,z,y,low,[c.leaf[0],c.leaf[j%2?1:2],c.leaf[2]],k);b.dot(x,low,z,1.3,c.leaf[0]);
-    }
-    b.clump(0,18*k,0,10.5*k,5.5*k,8.5*k,c.leaf)},
+  (b,k,c,trunk)=>{if(trunk)b.trunk(9*k,thick(k,4),c.bark);
+    b.clump(-5*k,12*k,2*k,8*k,5*k,7*k,c.leaf);b.clump(6*k,12*k,-2*k,8*k,5*k,7*k,c.leaf);b.clump(0,11.5*k,-6*k,7*k,5*k,5*k,c.leaf);const crown=b.clump(0,16*k,0,11*k,6*k,10*k,c.leaf);
+    for(const [x,y] of [[-9,12],[-3,10],[4,11],[10,13],[-5,17],[2,18],[7,17]])for(const p of round(crown,front(crown,x*k*.86,Math.max(12,y)*k)))b.berry(p.x,p.y,p.z,k>.6?2:1.3,c.bloom[0],c.bloom[1])},
   (b,k,c,trunk)=>{if(trunk){b.trunk(13*k,thick(k,3),c.bark);
       if(k>.7)for(const [x,z] of [[1,0],[-1,0],[0,1],[0,-1]]){b.stick([6*x,0,6*z],[1.2*x,9,1.2*z],.8,.6,c.bark);b.stick([10*x,0,10*z],[7*x,9,7*z],.6,.5,c.bark)}}
     b.clump(0,12*k,0,15*k,4.2*k,11*k,c.leaf);b.clump(-k,19*k,0,10*k,4*k,7*k,c.leaf);b.clump(0,24.5*k,0,5*k,2.8*k,4*k,c.leaf)},
   (b,k,c,trunk)=>{if(trunk)b.trunk(4*k,2,c.bark);b.skirt(12*k,9*k,8*k,c.leaf);b.skirt(20*k,9*k,6*k,c.leaf);b.skirt(27*k,8.5*k,4*k,c.leaf)},
-  (b,k,c,trunk)=>{if(trunk)b.trunk(6*k,thick(k,3),c.bark);b.clump(0,8*k,0,7*k,4.4*k,7*k,c.leaf);b.clump(0,14.5*k,0,5.4*k,4.2*k,5.4*k,c.leaf);b.clump(0,20.5*k,0,3.6*k,3.8*k,3.6*k,c.leaf)},
-  (b,k,c)=>{const green=c.bush||c.leaf,flower=c.bloom||c.leaf,bush=b.clump(0,5*k,0,9*k,5.5*k,8*k,green);
+  (b,k,c,trunk)=>{if(trunk)for(const [x,z] of [[-1,.4],[1,-.4],[0,1],[0,-1]])b.stick([x,0,z],[x*4.6*k,9.5*k,z*4.6*k],.7,.6,c.bark);b.clump(0,14*k,0,8*k,7*k,8*k,c.leaf)},
+  (b,k,c)=>{const green=c.bush,flower=c.bloom,bush=b.clump(0,5*k,0,9*k,5.5*k,8*k,green);
     for(const [x,y] of [[-5,7],[4,8],[0,4],[7,4],[-1,11]])for(const p of round(bush,front(bush,x*k,y*k)))b.clump(p.x,p.y-p.z/2,p.z,3*k,2*k,3*k,flower)},
   (b,k,c,trunk)=>{if(trunk){b.trunk(8*k,thick(k,3),c.bark);if(k>.7){b.stick([0,5,0],[-4,8,2],.6,.5,c.bark);b.stick([0,4,0],[4,7,-2],.6,.5,c.bark)}}
-    b.clump(4*k,11*k,3*k,8*k,4*k,6*k,c.leaf);b.clump(-5*k,12*k,-k,7.5*k,4*k,6*k,c.leaf);b.clump(0,15*k,-3*k,8*k,4*k,6*k,c.leaf);b.clump(2*k,12*k,-6*k,6*k,3.5*k,5*k,c.leaf)}
+    b.clump(4*k,11*k,3*k,8*k,4*k,6*k,c.leaf);b.clump(-5*k,12*k,-k,7.5*k,4*k,6*k,c.leaf);b.clump(0,15*k,-3*k,8*k,4*k,6*k,c.leaf);b.clump(2*k,12*k,-6*k,6*k,3.5*k,5*k,c.leaf)},
+  (b,k,c,trunk)=>{if(trunk)b.trunk(7*k,thick(k,3),c.bark);
+    for(const [x,z] of [[1,0],[-1,0],[0,1],[0,-1]]){b.clump(8*k*x,9*k,8*k*z,(x?4.4:3.4)*k,2.8*k,(z?4.4:3.4)*k,c.leaf);b.clump(9.5*k*x,16*k,9.5*k*z,(x?4.6:3.4)*k,3*k,(z?4.6:3.4)*k,c.leaf)}
+    b.clump(0,23*k,0,3*k,5*k,3*k,c.leaf);b.clump(0,14*k,0,8*k,7*k,8*k,c.leaf)},
+  (b,k,c,trunk)=>{if(trunk){b.trunk(26*k,k>.7?6:k>.5?4:2,c.bark);if(k>.7)for(const [x,z] of [[1,0],[-1,0],[0,1],[0,-1]])b.stick([5*x,0,5*z],[2.6*x,3,2.6*z],1,.6,c.bark)}
+    b.skirt(23*k,7*k,7*k,c.leaf);b.skirt(30*k,8*k,5.6*k,c.leaf);b.skirt(36*k,7*k,3.6*k,c.leaf)},
+  (b,k,c,trunk)=>{if(trunk)b.trunk(3*k,2,c.bark);b.clump(0,9*k,0,4.4*k,7*k,4.4*k,c.leaf);b.clump(0,17*k,0,3.6*k,8*k,3.6*k,c.leaf);b.clump(0,25*k,0,1.8*k,6*k,1.8*k,c.leaf)}
 ];
 // An old dry tree: bare twigs with a few leaves left.
 function bare(b,k,c){
@@ -93,19 +94,15 @@ function stump(b,c){
 const cache=new Map();
 export function model(what){
   const key=JSON.stringify(what);let made=cache.get(key);if(made)return made;
-  const list=[],b=brush(list),{s,m,k,old,low}=what;
-  if(what.stump)stump(b,STUMPS[+what.blight]);
+  const list=[],b=brush(list),{s,k,old,low}=what;
+  if(what.stump)stump(b,STUMP);
   else if(low!==undefined){ // the crown of s on the trunk and low branches of another kind, held by gold tape
-    MODELS[low](b,k*.74,coat(low,m,old),true);
-    const crown=[],up=Math.round(7*k),line=Math.round(5*k)+up,r=Math.max(1,Math.round(2.4*k))+.5;MODELS[s](brush(crown),k*.82,coat(s,m,old),false);
+    MODELS[low](b,k*.74,coat(low,old),true);
+    const crown=[],up=Math.round(7*k),line=Math.round(5*k)+up,r=Math.max(1,Math.round(2.4*k))+.5;MODELS[s](brush(crown),k*.82,coat(s,old),false);
     list.push(...crown.map(g=>raise(g,up,line)));
     b.tape(line-.5,r,'#ffd23e');b.tape(line-1.5,r,'#b87412');
-  }else if(what.dry)bare(b,k,coat(s,m,old));
-  else MODELS[s](b,k,coat(s,m,old),true);
-  if(what.glint){ // a part neither parent had: a white spark on its crown
-    const top=Math.max(...list.map(g=>(g.computeBoundingBox(),g.boundingBox.max.y))),size=Math.max(.6,k);
-    for(const [a,d] of [[0,0],[1,0],[-1,0],[2,0],[-2,0],[0,1],[0,-1],[0,2],[0,-2]])b.dot(-4*size+a,top-2+d,6*size,1,'#ffffff');
-  }
+  }else if(what.dry)bare(b,k,coat(s,old));
+  else MODELS[s](b,k,coat(s,old),true);
   const geometry=mergeGeometries(list);geometry.computeBoundingBox();
   made={geometry,height:geometry.boundingBox.max.y};cache.set(key,made);return made;
 }
