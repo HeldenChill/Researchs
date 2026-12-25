@@ -85,8 +85,8 @@ export async function pacedStep(work, pacer, { cpu = cpuMs, sleep = rest } = {})
   return used > MAX_STEP_MS;
 }
 
-export async function playJob(job, pacer, seen = () => {}) { // seen(state) reads each season before its log is cleared
-  const s = newGame(job), made = {}, start = process.cpuUsage();
+export async function playJob(job, pacer, seen = () => {}, make = newGame) { // seen(state) reads each season before its log is cleared; make(job): a sandbox builds its own game
+  const s = make(job), made = {}, start = process.cpuUsage();
   let stopped = false;
   for (let i = 0; i < CFG.years * CFG.seasonsPerYear && !stopped; i++) {
     const heavyPlay = await pacedStep(() => { startSeason(s); BOTS[job.bot](s); }, pacer);

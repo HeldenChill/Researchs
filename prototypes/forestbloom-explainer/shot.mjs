@@ -26,6 +26,20 @@ for (const t of (times.length ? times : ['2']).map(Number)) {
     await h.screenshot({ path: `${outPrefix}-${i++}-${t}.png` });
   }
 }
+// SEEK="0.3,0.9": shot every scene at those fractions of its length, paused, whatever the clock says.
+if (process.env.SEEK) {
+  let i = 0;
+  for (const h of hosts) {
+    await h.scrollIntoView();
+    await sleep(300);
+    for (const at of (await h.$('[data-scrub]')) ? process.env.SEEK.split(',').map(Number) : []) {
+      await h.$eval('[data-scrub]', (s, f) => { s.value = String(Math.round(Number(s.max) * f)); s.dispatchEvent(new Event('input')); }, at);
+      await sleep(400);
+      await h.screenshot({ path: `${outPrefix}-${i}-at${at}.png` });
+    }
+    i++;
+  }
+}
 if (process.env.FULL) await p.screenshot({ path: `${outPrefix}-full.png`, fullPage: true });
 console.log(errs.length ? errs.join('\n') : 'no console errors');
 await b.close();

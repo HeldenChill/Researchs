@@ -1,45 +1,62 @@
-// Strangler Fig: the right kill (old tree, clean snag, big reward) and the wrong kill (young tree, blight spreads).
-import { makeScene2D, Node } from '@motion-canvas/2d';
+// Strangler Fig: two years at a time from the oldest host, more points the older it is, and soil where it dies.
+// Ages, points and life come from the simulator (src/today.mjs).
+import { makeScene2D, Node, Rect, Txt } from '@motion-canvas/2d';
 import { all, Vector2, waitFor } from '@motion-canvas/core';
-import { Board, Caption, counter, float, leave, link, pop, pulse, snag, tree } from '../kit';
-import { TAG, VERB } from '../theme';
+import { Board, Caption, CELL, counter, float, leave, link, pop, pulse, snag, tree } from '../kit';
+import { C, FONT, short, VERB } from '../theme';
+// @ts-ignore plain JS module
+import { CFG, strangle, TREES } from '../today.mjs';
 
 export default makeScene2D(function* (view) {
+  const run = strangle();
+  const [first, last] = run.acts;
+  const [fig, oak, sequoia] = run.board;
+  const takes = -TREES['Strangler Fig'].rules[0].do[0].amount;
+
   const cap = new Caption(view);
-  const board = new Board(5, 4, new Vector2(370, 40), view);
-  const layer = new Node({ position: board.origin }); view.add(layer);
-  const vit = counter(view, -470, 280, 'Vitality');
-  const P = (n: string, x: number, y: number, label?: string) => { const t = tree(n); t.position(board.at(x, y)); t.scale(0); layer.add(t); return t; };
+  const board = new Board(5, 4, new Vector2(330, 20), view);
+  board.root.scale(1.2);
+  const layer = new Node({ position: board.origin, scale: 1.2 });
+  view.add(layer);
+  const vit = counter(view, -460, 280, 'Fig’s points');
+  const P = (t: any) => { const n = tree(short(t.name)); n.position(board.at(t.x, t.y)); n.scale(0); layer.add(n); return n; };
+  const under = (t: any, text: string, dy: number) => {
+    const l = new Txt({ text, position: board.at(t.x, t.y).add(new Vector2(0, dy)), fontFamily: FONT.body, fontWeight: 700, fontSize: 17, fill: C.ink });
+    layer.add(l); return l;
+  };
 
-  yield* cap.say('The right kill', 'Strangler Fig kills one broadleaf tree next to it and scores 10 times its age. This Oak is 10 seasons old, close to its lifespan of 12.');
-  const fig = P('Fig', 1, 1), old = P('Oak', 2, 1);
-  yield* all(pop(fig), pop(old));
-  yield* float(layer, 'age 10', old.position());
-  yield* link(layer, fig.position(), old.position(), VERB.change);
-  yield* leave(old);
-  const s1 = snag(); s1.position(board.at(2, 1)); layer.add(s1); yield* pop(s1);
-  yield* all(float(layer, '+100', fig.position(), VERB.add), vit.text('100', 0.4));
-  yield* cap.say('A clean snag', 'An old victim leaves a normal snag. A Rowan can clear it later for more Vitality.', 1.6);
-  yield* all(leave(fig), leave(s1)); vit.text('0');
+  yield* cap.say('The strangler', 'Every 2 years the Fig takes hold of the oldest broadleaf or conifer beside it. Here: the Oak, not the young Sequoia.');
+  const nodes = [P(fig), P(oak), P(sequoia)];
+  yield* all(...nodes.map((n) => pop(n)));
+  const age = under(oak, `age ${oak.age}`, -52), life = under(oak, `life ${TREES.Oak.lifespan}`, 52);
+  yield* waitFor(1.2);
 
-  yield* cap.say('The wrong kill', 'This time the Oak is only 2 seasons old, inside a family of broadleaf trees. The reward is small: 20.');
-  const fig2 = P('Fig', 0, 1), young = P('Oak', 1, 1);
-  const kin = [P('Oak', 2, 1), P('Birch', 1, 2), P('Aspen', 2, 2), P('Willow', 2, 0)];
-  const yew = P('Yew', 3, 1);
-  yield* all(...[fig2, young, ...kin, yew].map((t) => pop(t)));
-  yield* link(layer, fig2.position(), young.position(), VERB.change);
-  yield* leave(young);
-  const b0 = snag(true); b0.position(board.at(1, 1)); layer.add(b0); yield* pop(b0);
-  yield* all(float(layer, '+20', fig2.position(), VERB.add), vit.text('20', 0.4));
-  yield* cap.say('Blight spreads', 'A young victim leaves blight. At each season end, blight takes every living neighbour that shares a tag with it. Broadleaf falls; the conifer Yew does not.');
-  for (const ring of [[fig2, kin[0], kin[1], kin[2], kin[3]]]) {
-    for (const t of ring) yield* pulse(t);
-    const spots = ring.map((t) => t.position());
-    yield* all(...ring.map((t) => leave(t)));
-    const blights = spots.map((p) => { const b = snag(true); b.position(p); layer.add(b); return b; });
-    yield* all(...blights.map((b) => pop(b)));
-  }
-  yield* pulse(yew);
-  yield* cap.say('Only a Rowan stops it', 'Rowan removes snags, blight included. Without one in reach, one wrong kill can wipe out a whole family of trees.', 2.5);
+  const squeeze = function* (a: any) {
+    yield* age.text(`age ${a.age}`, 0.3);
+    yield* all(pulse(nodes[0]), link(layer, board.at(fig.x, fig.y), board.at(oak.x, oak.y), VERB.change));
+    yield* all(float(layer, `+${a.points}`, board.at(fig.x, fig.y), VERB.add), float(layer, `−${takes} years`, board.at(oak.x, oak.y), VERB.change),
+      life.text(`life ${a.life}`, 0.4), life.fill(VERB.change, 0.4));
+  };
+  yield* cap.say(`Year ${first.year}`, `It scores 10 times the Oak’s age and takes ${takes} years of its life.`);
+  yield* squeeze(first);
+  yield* vit.text(String(first.points), 0.4);
+  yield* waitFor(1.6);
+
+  yield* cap.say(`Year ${last.year}: no year left`, `The Oak is ${last.age} and its life is now ${last.life}. It dies at once. No poison, no blight.`);
+  yield* squeeze(last);
+  yield* vit.text(String(first.points + last.points), 0.4);
+  yield* all(leave(nodes[1]), age.opacity(0, 0.3), life.opacity(0, 0.3));
+  const dead = snag();
+  dead.position(board.at(oak.x, oak.y)); layer.add(dead);
+  yield* pop(dead);
+  yield* waitFor(1.4);
+
+  const ground = new Rect({ position: board.at(oak.x, oak.y), size: CELL - 6, radius: 12, fill: C.soil, opacity: 0 });
+  board.root.add(ground);
+  const times = 1 + CFG.soilBonus * run.soil;
+  yield* cap.say('The ground keeps it', `${run.soil} soil, 1 for each year the Oak lived. A tree planted here later has its points × ${times}.`);
+  yield* all(ground.opacity(0.75, 0.6), leave(dead, 0.6));
+  under(oak, `soil ${run.soil}`, 0).fill('#fff');
+  yield* waitFor(3.5);
   yield* all(...view.children().map((n) => n.opacity(0, 0.4)));
 });

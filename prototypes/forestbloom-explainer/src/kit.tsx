@@ -28,14 +28,15 @@ export function tree(name: string, colour?: string, ring?: string): Node {
   const n = new Node({});
   if (ring) n.add(new Circle({ size: CELL - 10, stroke: ring, lineWidth: 6 }));
   n.add(new Circle({ size: CELL - 22, fill }));
-  n.add(new Txt({ text: t ? t.short : name, fontSize: name.length > 6 ? 15 : 18, fontWeight: 700, fill: '#fff', fontFamily: FONT.body }));
+  const label = t ? t.short : name;
+  n.add(new Txt({ text: label, fontSize: label.length > 6 ? 15 : 18, fontWeight: 700, fill: '#fff', fontFamily: FONT.body }));
   return n;
 }
 
 export function snag(blight = false): Node {
   const n = new Node({});
   n.add(new Rect({ size: CELL - 26, radius: 6, fill: blight ? TAG.blight : TAG.deadwood, rotation: 45 }));
-  n.add(new Txt({ text: blight ? 'blight' : 'snag', fontSize: 14, fontWeight: 700, fill: '#fff', fontFamily: FONT.body }));
+  n.add(new Txt({ text: blight ? 'blight' : 'dead', fontSize: 14, fontWeight: 700, fill: '#fff', fontFamily: FONT.body }));
   return n;
 }
 

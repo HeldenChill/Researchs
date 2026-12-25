@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five events, five feedback sets</title>
+<meta name="claude:search" content="Feedback study for Forest_Bloom: press an event a tree can hear (planted, woken, death, cleared, birth) and watch the pixel board react, five feedback sets from loud to quiet, a real chain from the simulator, and the look of the game now.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Jersey+15&display=swap">
+<style>
+:root{color-scheme:dark;--night:#16181d;--panel:#0b0d11;--line:#5c6a72;--ink:#e4ebe2;--soft:#a3afab;--gold:#ffd23e}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;height:100dvh;display:flex;flex-direction:column;gap:8px;padding:10px 16px;background:var(--night);color:var(--ink);font:400 22px/1.15 "Jersey 15","Courier New",monospace}
+h1{margin:0;font-weight:400;font-size:28px;text-align:center}
+#main{flex:1;display:flex;gap:12px;min-height:290px}
+#sets{display:flex;flex-direction:column;justify-content:center;gap:8px;flex:0 0 232px;overflow:auto}
+#play{position:relative;flex:1;display:grid;place-items:center;overflow:hidden}
+#strip{position:absolute;top:0;left:0;right:0;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+#strip button{border-color:var(--c);padding:3px 7px 4px;gap:4px;font-size:20px}
+#strip button.lit{background:var(--c);color:var(--panel)}
+#strip button:disabled{cursor:default}
+#strip img{width:22px;height:22px;image-rendering:pixelated;background:var(--panel)}
+#frame{position:relative}
+#stage{display:block;width:100%;height:100%;image-rendering:pixelated}
+#labels span{position:absolute;transform:translate(-50%,0);padding:0 4px;background:#0b0d11cc;font-size:16px;white-space:nowrap;pointer-events:none}
+#say{margin:0;text-align:center;color:var(--soft);min-height:1.2em}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+button{font:inherit;color:inherit;cursor:pointer;background:var(--panel);border:2px solid var(--line);border-radius:0;padding:5px 12px 7px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+button:hover{border-color:var(--ink)}
+button:active{transform:translateY(2px)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#events button{font-size:28px;border-color:var(--c,var(--line));border-bottom-width:5px}
+#events button[aria-pressed=true]{background:#2a3338;box-shadow:inset 0 0 0 2px var(--c)}
+#events img{width:22px;height:22px;image-rendering:pixelated}
+kbd{font:inherit;font-size:16px;color:var(--soft);border:1px solid var(--line);padding:0 4px}
+#sets button{flex-direction:column;align-items:flex-start;gap:0;white-space:normal;text-align:left;line-height:1.05}
+#sets b{font-weight:400;font-size:24px}
+#sets span{font-size:18px}
+#sets small{font-size:15px;color:var(--soft)}
+#sets button[aria-pressed=true]{border-color:var(--gold);background:#2a3338}
+#chain{border-color:var(--gold)}
+#chain[aria-pressed=true]{background:#2a3338}
+#switches button{font-size:20px}
+button:disabled{opacity:.45;cursor:default}
+@media (max-width:1080px){#main{flex-direction:column}#sets{flex:0 0 auto;flex-direction:row;flex-wrap:wrap}#sets button{flex:0 0 200px}#play{min-height:290px}}
+#strip button:disabled{opacity:1}
+#switches button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+#switches .pair{display:flex}
+#switches .pair button+button{border-left:0}
+</style>
+</head>
+<body>
+<h1>Press an event. Who heard it?</h1>
+<div id="main">
+<div id="sets" role="group" aria-label="Feedback sets. Arrow keys change the set."></div>
+<div id="play"><div id="strip" aria-label="The chain, in order"></div><div id="frame"><canvas id="stage" role="img" aria-label="A small forest on a 6 by 6 board. Press an event below to see which tree hears it."></canvas><div id="labels" hidden></div></div></div>
+</div>
+<p id="say" aria-live="polite" hidden></p>
+<div id="events" class="row"></div>
+<div id="switches" class="row">
+  <span class="pair"><button id="new" aria-pressed="true">Chosen set</button><button id="now" aria-pressed="false">Like the game now <kbd>N</kbd></button></span>
+  <button id="replay">Again <kbd>R</kbd></button>
+  <button id="slow" aria-pressed="false">Half speed</button>
+  <button id="dim" aria-pressed="true">Dim the rest</button>
+  <button id="sound" aria-pressed="true">Sound</button>
+  <button id="words" aria-pressed="false">Words</button>
+  <button id="nobody" aria-pressed="false">Nobody listens</button>
+</div>
+<!--APP-->
+</body>
+</html>

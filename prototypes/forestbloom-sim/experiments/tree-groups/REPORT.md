@@ -537,3 +537,67 @@ By the reading fixed before the fresh games: it gives the saver chains. For netw
 - Rare growth and price: 556 new games, with the 40 of `life`, one worker. **One overrun:** 766 ms in one second, in the coin games of seeds 21 to 40, paused by the guard, none after. Highest second otherwise 687 ms. Sides `free` and `life` belong to the engines of `800c745` and `2a9038f`, the script only prints them. Full suite in serial parts: 259 of 259, and 20 of 20 in this folder, with the known overrun of `run.test.js`. The five saved farmer games gave their old scores. In the set: 16 saved games of four sides replayed, all the same, and 28 of 28 coin games of farmer and scorer equal the saved Walnut games. Scorer took 3 minutes at 0.3 of one processor. Full suite after the change of the set: 261 of 261, and 20 of 20 in this folder.
 - Recipe 1: 260 new games in three parts, no overrun, highest second 594 ms, 0.5 of one processor. Full suite in serial parts: 275 of 275, with the known overrun of `run.test.js`, and 25 of 25 in `recipe`, `breed-rule` and `balance` here. **One part first failed 43 of 113 tests in a block**, and its log was overwritten. Most likely the CPU guard stopped the run at a second overrun: two long tests ran without a pause and the next run counted one overrun of 766 ms. Both tests pause now, no expected value was changed, and the part passed twice. With the switch off, 16 saved games gave their old scores. Commands: `node recipe.mjs games`, `fresh`, `stress`.
 - Recipe 2: 1,200 new games in two parts, no overrun, highest second 624 ms, 0.5 of one processor, 89 seconds together. Full suite in serial parts before the first game: 288 of 288, with the known overrun of `run.test.js`. In this folder 37 of 37. With the switch off, 16 saved games gave their old scores, and the report of recipe 1 prints the same text. Commands: `node recipe-birth.mjs games`, `stress`. In the set: 24 saved games replayed, the set as it is now against side `with` and five older sides without the recipe, all the same. 166 of 166 in the ten test files on breeding and the group set, and 40 of 40 in this folder. The other files were not run, since only the breeding of the group set changed.
+
+## Tree sandbox: which new trees answer a planting
+
+2026-12-25, owner approved ([design](../../../../.cursor/plans/design/2026-12-25-forest-bloom-tree-sandbox.md)). Eight new trees made from words already in the game take a place in the draw of the set. **The set did not change.** Rules and predictions are in the head of [sandbox.mjs](sandbox.mjs), written before the first game.
+
+```mermaid
+flowchart LR
+  A[8 new trees in each of 14 places] --> B[pairs and triples of the best]
+  B --> C[3 best sets and today on new seeds]
+  C --> D[owner plays]
+```
+
+"Answered" = a planting after which at least one tree acts. In a check on 160 games, 97 to 100% of answered plantings also changed something ([probe-answers.mjs](probe-answers.mjs)). Today: about 3 in 10.
+
+### One new tree, one place (seeds 1 to 20)
+
+46 of 112 swaps are inside the limits.
+
+| New tree | Sentence | Inside limits | Answered, change against today, points | Best place |
+|---|---|---|---|---|
+| Planting breeder | planted beside it: a child with the oldest neighbour | 5 of 14 | +34 | for Yew |
+| Maple on planting | planted beside it: 30 for one tree of each group | 5 of 14 | +21 | for Oak |
+| Planting waker | planted beside it: wakes its neighbours | 8 of 14 | +20 | for Rowan |
+| Fern | a death beside it: a child | 6 of 14 | -2 | |
+| Mushroom | every year: 10 for each dead tree beside it | 5 of 14 | -1 | |
+| Coffin Tree | a death beside it: years lived × 10 | 7 of 14 | -2 | |
+| Mangrove | a death beside it: soil for the living | 10 of 14 | -1 | |
+| Century Tree | from age 11: age × 30 | 0 of 14 | 0 | |
+
+- Only a tree that acts **on a planting** raises the answered share. Trees on a death or a timer do not.
+- Century Tree acted in only 3 of 10 games: it rarely lives to 11.
+- Every score miss is a score **under** x 0.8, none over x 3. It comes mostly from which tree leaves: taking out Alder, Aspen or Linden costs most.
+
+### The three best sets on new seeds (101 to 200, scorer 101 to 108)
+
+| Set: new for old | Farmer, network answered | Score x today, farmer, network | Verdict |
+|---|---|---|---|
+| Maple on planting for Elder, planting breeder for Yew | 62%, 83% | 1.46, 0.88 | **wins** |
+| the same and planting waker for Rowan | 74%, 86% | 2.06, 0.66 | misses the score limit |
+| Maple on planting for Oak, breeder for Yew, waker for Rowan | 74%, 85% | 1.39, 0.34 | misses the score limit |
+
+Today on the same seeds: 28% and 28%. The winner's gain is +34 points of share for farmer (32 to 36) and +55 for network (50 to 60). Scorer: 36% to 71%.
+
+**The winning set:** Oak, Birch, Aspen, Linden, Rowan, Walnut, Strangler Fig, **planting breeder**, Alder, **Maple on planting**, Hawthorn, Maple, Sequoia, Cypress. Broadleaf 4, conifer 2, flowering 4, pioneer 4.
+
+What comes with it:
+
+- **Bred trees take over for a bot that plants bred seeds.** Network: bred trees make 96% of the points (today 29%), one sort is 51% of the bred trees in a game (today 33%, merging asked for at most a third), and 262 plantings a game (today 121).
+- **More games end with 0 points** for network: 3 of 100, today 1 of 100. Without games at 0 on either side the score is x 1.10.
+- **One verdict hangs on a choice of mine:** a game with 0 points counts as 1 point against today. Leaving out games at 0, the second set is x 0.81 and would pass too (the third stays at x 0.51, the winner passes both ways).
+- Farmer's chains of 3+ do not grow (16.1 to 15.7 a game). Network's double, scorer's rise by half.
+- The three sets are variants of one idea, breeder and Maple for the same places or nearby.
+
+**Without the breeder, not tested on new seeds:** 64 sets are inside the limits. The best is Maple on planting for Elder, planting waker for Rowan, Mushroom for Cypress: 62% and 75% on seeds 1 to 20, farmer's chains of 3+ fall from 14 to 6.
+
+**Predictions:** today 3 in 10, right. Trees on planting raise the share most: right, but by more than the 4 or 5 in 10 I said (breeder alone 47% and 79%). Death and timer trees do not: right. Breeder or waker miss a limit: the score limit yes, the CPU limit never.
+
+### What this sandbox cannot show
+
+Whether a player sees, understands or enjoys the answer. No bot picks a place to get one. The score limit is a point value without an interval. All numbers of the new trees are first values.
+
+### How it ran
+
+8,552 games, one worker under the CPU cap, none ended by the CPU limit. Highest second 57% of one logical processor in stages 1 to 3 (61% in the probe), no second at 70% or more. The pacer logged one overrun in stage 3, 703 ms in one second, paused itself once. Tests: 43 of 43 in `sandbox.test.mjs` and `balance.test.mjs`, saved games give their old scores. `src/` is unchanged. Commands: `node sandbox.mjs 1`, `2`, `3`, `report`, `node probe-answers.mjs`. Saved games: `evidence/sandbox.jsonl`.

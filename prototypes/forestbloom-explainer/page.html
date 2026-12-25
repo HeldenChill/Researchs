@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Forest_Bloom: a forest written in 23 words</title>
+<title>Forest_Bloom: a forest written in 24 words</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500;12..96,75..100,700;12..96,75..100,800&display=swap">
 <style>
@@ -11,7 +11,7 @@
    Tag colours name the kind of tree; verb colours are shared with the Combolands explainer. */
 :root {
   --ground: #E9EDE5; --leaf: #F6F8F3; --ink: #1E2A23; --muted: #56625A; --rule: #C9D1C6;
-  --broadleaf: #4F7F33; --conifer: #2C5A4E; --flowering: #B8507F; --deadwood: #7D6A55; --blight: #6A4A78;
+  --broadleaf: #4F7F33; --conifer: #2C5A4E; --flowering: #B8507F; --pioneer: #5C7482; --deadwood: #7D6A55; --blight: #6A4A78;
   --when: #6C4BB5; --select: #157A6E; --actor: #1E2A23;
   --add: #C25E0A; --change: #B23A48; --boost: #2A63C9; --modify: #B0307E; --activate: #9A7400;
   --head: "Bricolage Grotesque", "Segoe UI", sans-serif;
@@ -76,6 +76,10 @@ section { padding-top: 88px; scroll-margin-top: 0; }
 .sentences .sent { margin-top: 6px; }
 .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--c); margin-right: 6px; vertical-align: 1px; }
 @media (max-width: 640px) { .sentences > li { grid-template-columns: 1fr; } }
+.sentences > li.group { grid-template-columns: 1fr; gap: 0; margin-top: 26px; border-top: 4px solid var(--c); padding-bottom: 6px; }
+.sentences > li.group h3 { margin: 0; color: var(--c); }
+.sentences > li.group p { margin: 0; color: var(--muted); font-size: .9rem; }
+.sentences .who .mark { display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 4px; background: #FFD23F; font: 700 .72rem var(--body); vertical-align: 3px; }
 
 /* Word dictionary: entries grouped by slot; animated words carry their scene beside the definition. */
 .slotgroup { margin-top: 34px; }
@@ -86,6 +90,7 @@ section { padding-top: 88px; scroll-margin-top: 0; }
 .entry h4 { margin: 0; font-family: var(--head); font-size: 1.45rem; font-weight: 800; color: var(--c); }
 .entry h4 span { font-family: var(--body); font-size: .78rem; font-weight: 700; color: var(--muted); margin-left: 10px; }
 .entry h4 .new { color: var(--ink); background: #FFD23F; padding: 1px 7px; border-radius: 4px; }
+.entry h4 .off { box-shadow: inset 0 0 0 1.5px var(--rule); padding: 1px 7px; border-radius: 4px; }
 .entry p { margin: 6px 0 0; }
 .entry .ex { font-size: .82rem; color: var(--muted); margin-top: 10px; }
 @media (max-width: 900px) { .entry { grid-template-columns: 1fr; } }
@@ -99,7 +104,7 @@ section { padding-top: 88px; scroll-margin-top: 0; }
 .mc-bar input { flex: 1; accent-color: var(--select); }
 figcaption { padding: 8px 14px 12px; font-size: .92rem; color: var(--muted); background: var(--leaf); }
 
-/* Ordered steps: only where the content is a real sequence (a season, the wave laws). */
+/* Ordered steps: only where the content is a real sequence (a year, the wave laws). */
 .steps { counter-reset: s; list-style: none; padding: 0; margin: 18px 0 0; }
 .steps > li { counter-increment: s; display: grid; grid-template-columns: 2.2em 1fr; gap: 6px; padding: 10px 0; border-top: 1px solid var(--rule); }
 .steps > li::before { content: counter(s); font-family: var(--head); font-weight: 800; font-size: 1.3rem; color: var(--select); line-height: 1.2; }
@@ -119,8 +124,42 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space:
 .problem { border-left: 4px solid var(--select); padding: 2px 0 2px 16px; }
 details.laws { margin-top: 14px; }
 details.laws summary { cursor: pointer; font-weight: 700; }
-details.laws ol { padding-left: 1.4em; }
+details.laws ol { padding-left: 0; list-style: none; }
+details.laws .note { font-size: .82rem; color: var(--muted); }
 footer { margin-top: 70px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: .88rem; color: var(--muted); }
+
+/* Research: pictures first. Ten squares are ten plantings; one hue for "answered". */
+#research h3 { margin-top: 44px; }
+.bot { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 4px 20px; padding: 12px 0; border-top: 1px solid var(--rule); align-items: center; }
+.who { font-family: var(--head); font-weight: 700; }
+.bot .who small { display: block; font-family: var(--body); font-weight: 400; font-size: .82rem; color: var(--muted); }
+.line { display: grid; grid-template-columns: 9.5rem auto 3rem; justify-content: start; gap: 12px; align-items: center; font-size: .9rem; color: var(--muted); padding: 3px 0; }
+.line b { font-variant-numeric: tabular-nums; text-align: right; font-weight: 400; }
+.line.new, .line.new b { color: var(--ink); font-weight: 700; }
+.ten { display: grid; grid-template-columns: repeat(10, 30px); gap: 3px; }
+.ten i { aspect-ratio: 1; border-radius: 4px; background: linear-gradient(90deg, var(--select) var(--f), var(--leaf) var(--f)); box-shadow: inset 0 0 0 1px var(--rule); }
+.swap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.swap > div { background: var(--leaf); border-radius: 10px; padding: 12px 14px; }
+.swap > div.in { box-shadow: inset 0 0 0 2px var(--select); }
+.swap p { margin: 0 0 4px; font-size: .82rem; color: var(--muted); }
+.ears p { margin: 12px 0 6px; }
+.ears ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.ears li { padding: 3px 9px; border-radius: 6px; font-size: .82rem; color: var(--muted); box-shadow: inset 0 0 0 1px var(--rule); max-width: none; }
+.ears li.heard { background: var(--select); color: #fff; font-weight: 700; box-shadow: none; }
+#research tbody th { color: var(--ink); font-weight: 700; }
+#research td .sent { margin: 0; }
+#research td .sent li { font-size: .76rem; padding: 2px 7px; }
+td.bar { white-space: nowrap; min-width: 190px; }
+td.bar span { display: inline-block; position: relative; width: 140px; height: 14px; vertical-align: -1px; margin: 0 10px 0 16px; border-left: 1px solid var(--muted); }
+td.bar i { position: absolute; top: 0; bottom: 0; left: 0; width: var(--w); background: var(--select); border-radius: 0 4px 4px 0; }
+td.bar i.down { left: auto; right: 100%; background: var(--muted); border-radius: 4px 0 0 4px; }
+td.bar b { font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .bot, .swap { grid-template-columns: 1fr; }
+  .line { grid-template-columns: 1fr; gap: 2px; }
+  .ten { grid-template-columns: repeat(10, minmax(0, 30px)); }
+  .line b { text-align: left; }
+}
 </style>
 </head>
 <body>
@@ -130,49 +169,53 @@ footer { margin-top: 70px; padding-top: 18px; border-top: 1px solid var(--rule);
   <ol>
     <li class="part">The game</li>
     <li><a href="#top">Start</a></li>
-    <li><a href="#season">A season</a></li>
-    <li><a href="#trees">The eleven trees</a></li>
+    <li><a href="#year">A year</a></li>
+    <li><a href="#trees">The fourteen trees</a></li>
     <li><a href="#death">Life and death</a></li>
     <li><a href="#breeding">Breeding</a></li>
     <li><a href="#waves">Chains in waves</a></li>
     <li class="part">The language</li>
     <li><a href="#shape">One sentence shape</a></li>
-    <li><a href="#vocab">The 23 words</a></li>
+    <li><a href="#vocab">The 24 words</a></li>
     <li><a href="#world">The world</a></li>
     <li><a href="#player">The player</a></li>
     <li><a href="#laws">The laws</a></li>
     <li class="part">Evidence</li>
-    <li><a href="#cell">One cell, 275 or 0</a></li>
-    <li><a href="#bots">Five bots</a></li>
+    <li><a href="#cell">One cell, <span id="cell-worth-rail"></span> or 0</a></li>
+    <li><a href="#bots">What bots show</a></li>
     <li><a href="#board">Open questions</a></li>
+    <li class="part">Research</li>
+    <li><a href="#research">Which trees answer</a></li>
+    <li><a href="#research-price">The price</a></li>
+    <li><a href="#research-sure">How sure</a></li>
   </ol>
 </nav>
 <main>
 
 <section class="hero" id="top" aria-labelledby="title">
-  <h1 id="title">A forest written in 23 words</h1>
+  <h1 id="title">A forest written in 24 words</h1>
   <ul class="sent" aria-label="Example: the Oak sentence" id="hero-sentence"></ul>
-  <p class="lead">Plant trees, watch them set each other off, and grow Vitality. No tree is hand-made: each one is a sentence built from 23 words, and so is every rule of the world and every move you make. Bred trees are new sentences.</p>
-  <figure class="mc" data-scene="season" data-label="Season 1 of the paper hand-play: a Birch is planted, Oak fires twice for 240 Vitality, Linden makes a seedling, an old Birch becomes a snag.">
+  <p class="lead">Plant trees, watch them set each other off, and grow Vitality. No tree is hand-made: each one is a sentence built from 24 words, and so is every rule of the world and every move you make. Bred trees are new sentences.</p>
+  <figure class="mc" data-scene="hero" data-label="One Oak is planted beside an Aspen. The Aspen wakes the joined trees, a Strangler Fig kills an old Oak, a Rowan clears it, a Linden breeds and a Cypress answers. The points flow back to the Aspen.">
     <div class="mc-canvas"></div>
-    <div class="mc-bar"><button type="button" data-play>Play</button><input type="range" min="0" value="0" data-scrub aria-label="Scrub the season animation"></div>
-    <figcaption>Season 1 of the hand-played game, with its real numbers. The simulator reproduces it exactly: 240, then 480, then 700.</figcaption>
+    <div class="mc-bar"><button type="button" data-play>Play</button><input type="range" min="0" value="0" data-scrub aria-label="Scrub the chain animation"></div>
+    <figcaption>One planting, three waves. Every number here is played by the simulator while the page loads.</figcaption>
   </figure>
 </section>
 
-<section id="season" aria-labelledby="h-season">
-  <h2 id="h-season">What happens in one season</h2>
-  <p>One placement a season is free. Breeding makes more children than that, so you can buy extra placements by burning stored seeds for energy. Every child is a choice: plant it, keep it, or burn it.</p>
+<section id="year" aria-labelledby="h-year">
+  <h2 id="h-year">What happens in one year</h2>
+  <p>A turn is a year, and a tree’s age and life count in years. One placement a year is free. You can buy extra placements by burning stored seeds for energy. Every child is a choice: plant it, keep it, or burn it.</p>
   <ol class="steps">
-    <li><span><b>Draw.</b> 3 fresh cards from the pool. Seeds from last season's store are playable too.</span></li>
+    <li><span><b>Draw.</b> 3 fresh cards from the pool. Seeds born in earlier years are playable too.</span></li>
     <li><span><b>Plant.</b> The first placement is free. Its chain resolves at once; you see the result before choosing again.</span></li>
     <li><span><b>Buy more.</b> Each extra placement costs energy: 1, then 2, then 3. Burning a stored seed gives 1 energy. Pool cards never burn.</span></li>
-    <li><span><b>End the season.</b> Timers fire, trees age and die, blight spreads, mature neighbours breed, then one season-end chain runs.</span></li>
-    <li><span><b>Store the newborns.</b> Children born this season wait in the store until next season.</span></li>
+    <li><span><b>End the year.</b> Timers fire, trees age, those at the end of their life die, grown neighbours breed, then one last chain answers the deaths and births.</span></li>
+    <li><span><b>Store the newborns.</b> Children born this year wait in the store until next year.</span></li>
   </ol>
   <div class="scroll"><table>
     <caption>k extra placements cost 1 + 2 + … + k = k(k+1)/2 energy.</caption>
-    <thead><tr><th scope="col">Placements this season</th><th class="n" scope="col">Energy needed</th><th class="n" scope="col">Seeds needed in store</th></tr></thead>
+    <thead><tr><th scope="col">Placements this year</th><th class="n" scope="col">Energy needed</th><th class="n" scope="col">Seeds needed in store</th></tr></thead>
     <tbody>
       <tr><td>1</td><td class="n">0</td><td class="n">0</td></tr>
       <tr><td>2</td><td class="n">1</td><td class="n">1</td></tr>
@@ -184,52 +227,62 @@ footer { margin-top: 70px; padding-top: 18px; border-top: 1px solid var(--rule);
 </section>
 
 <section id="trees" aria-labelledby="h-trees">
-  <h2 id="h-trees">The eleven trees</h2>
-  <p>Each tree is one sentence. Read the tiles left to right: who, when, where it looks, at what, and what it does. The dot is the tree's tag colour.</p>
+  <h2 id="h-trees">The fourteen trees</h2>
+  <p>Each tree is one sentence. Read the tiles left to right: who, when, where it looks, at what, and what it does. A tree’s group is its job: it is read from the first thing the tree does, and it is what other trees look for. <i>New</i> and <i>changed</i> compare with the earlier set of trees.</p>
   <ol class="sentences" id="tree-list"></ol>
 </section>
 
 <section id="death" aria-labelledby="h-death">
-  <h2 id="h-death">Life, death and the predator</h2>
-  <p>Death is part of the board. A tree that dies of old age leaves a clean snag. A tree that dies young leaves blight, and blight takes living neighbours that share its tag. Strangler Fig kills on purpose, so the age of its victim decides everything: an old tree pays big and leaves a clean snag, a young one pays little and leaves blight.</p>
-  <figure class="mc" data-scene="kill" data-label="Strangler Fig kills an old Oak for 100 and a clean snag, then a young Oak for 20 and blight that spreads through a broadleaf family; a conifer Yew survives.">
+  <h2 id="h-death">Life, death and the strangler</h2>
+  <p>A tree dies when its age reaches its life. Three things take years early: a Strangler Fig, the waking of a Walnut, and every birth. A tree with no year left dies at once, in the middle of a chain.</p>
+  <p>A dead tree (the tiles call it a snag) blocks its cell for a while and then rots away. A Rowan beside it clears it first and scores. A tree killed by another tree also leaves soil, 1 for each year it had lived, and every soil adds 0.25 to the multiplier of a tree standing there. Today’s set has no poison and no blight.</p>
+  <figure class="mc" data-scene="kill" data-label="A Strangler Fig takes two years from the oldest tree beside it and scores from its age, twice. The Oak dies and its cell gets soil.">
     <div class="mc-canvas"></div>
-    <div class="mc-bar"><button type="button" data-play>Play</button><input type="range" min="0" value="0" data-scrub aria-label="Scrub the kill animation"></div>
-    <figcaption>Right kill, wrong kill. Mixing tags (broadleaf next to conifer) is the only wall blight cannot cross.</figcaption>
+    <div class="mc-bar"><button type="button" data-play>Play</button><input type="range" min="0" value="0" data-scrub aria-label="Scrub the strangling animation"></div>
+    <figcaption>The older the host, the more each squeeze pays, and the richer the ground it leaves.</figcaption>
   </figure>
 </section>
 
 <section id="breeding" aria-labelledby="h-breeding">
   <h2 id="h-breeding">How a child is made</h2>
-  <p>Two neighbours breed at season end when both are older than their own breed age, then rest for 3 seasons. A tree breeds at most once a season. Linden forces a breed with its oldest neighbour, ready or not, and pays a season of its life for it.</p>
-  <p>The child has six parts. A coin picks which parent gives each whole part. If the parts do not fit, the child takes the timing of the parent its action came from. One time in ten a mutation moves a part one step, for example range 2 to range 3. It never invents a word.</p>
-  <figure class="mc" data-scene="child" data-label="Linden and Rowan's parts side by side; a coin moves each part into the child; a check and a mutation follow.">
+  <p>At year end two neighbours breed when both are past their breed age and rested. A tree breeds at most once a year and then rests 3 years. A Linden forces a birth with its oldest neighbour, ready or not.</p>
+  <p class="problem"><b>Every birth costs both parents a tenth of their whole life.</b> A tree that would die of it cannot breed.</p>
+  <figure class="mc" data-scene="board" data-label="Two grown neighbours have a child and both lose a tenth of their life. An old Oak cannot pay and no child comes. A Linden forces a birth with a young Birch.">
     <div class="mc-canvas"></div>
-    <div class="mc-bar"><button type="button" data-play>Play</button><input type="range" min="0" value="0" data-scrub aria-label="Scrub the breeding animation"></div>
-    <figcaption>The first child of the hand-played game: a Rowan-like tree with Linden's timing and reach.</figcaption>
+    <div class="mc-bar"><button type="button" data-play>Play</button><input type="range" min="0" value="0" data-scrub aria-label="Scrub the birth price animation"></div>
+    <figcaption>The price stops a line of births from feeding itself.</figcaption>
   </figure>
-  <figure class="mc" data-scene="board" data-label="Two Oaks breed once both pass age 6, then rest 3 seasons; Linden forces a young Birch to breed and both lose a season of life.">
+  <p>A child is not half of each parent:</p>
+  <ol class="steps">
+    <li><span><b>One coin picks the body.</b> From one parent come: when it acts, where, on whom, how long it lives, and its abilities.</span></li>
+    <li><span><b>One ability of the other joins,</b> at starting size, if a place is free (a tree holds two) and it can do something there.</span></li>
+    <li><span><b>Each number rolls once:</b> 1 in 10 a step up, 1 in 10 a step down, else it stays. An ability both parents have rises twice as often.</span></li>
+  </ol>
+  <p>Limits: life 4 to 12 years, reach 1 to 2 cells, points 10 to 50, points from age × 3 to 14, soil 1 to 3, boost 0.5 to 1.5, years taken 1 to 4. One time in ten a mutation also moves one part one step. A child that wakes others on a timer makes each of them pay a year, as a Walnut does.</p>
+  <figure class="mc" data-scene="child" data-label="An Oak and an Aspen can give two different bodies, depending on which parent the coin picks. The other parent’s ability joins at starting size.">
     <div class="mc-canvas"></div>
-    <div class="mc-bar"><button type="button" data-play>Play</button><input type="range" min="0" value="0" data-scrub aria-label="Scrub the board breeding animation"></div>
-    <figcaption>The rest after breeding stops a crowded forest from breeding every season.</figcaption>
+    <div class="mc-bar"><button type="button" data-play>Play</button><input type="range" min="0" value="0" data-scrub aria-label="Scrub the child animation"></div>
+    <figcaption>Same parents, two bodies. Which child comes is the coin; how strong it is, the rolls.</figcaption>
   </figure>
+  <p><b>One special pair.</b> A child that both clears dead trees and gives birth (a Rowan with a Linden) takes no partner: of the dead trees it clears, the one that lived longest goes to the seed store as an exact copy.</p>
 </section>
 
 <section id="waves" aria-labelledby="h-waves">
   <h2 id="h-waves">Chains in waves</h2>
-  <p class="problem">With many trees reacting to each other, firing order could decide the result in hidden ways, and loops could run forever. So a chain resolves in waves, under five rules.</p>
+  <p class="problem">With many trees reacting to each other, firing order could decide the result in hidden ways, and loops could run forever. So a chain resolves in waves, under six rules.</p>
   <ol class="steps">
-    <li><span><b>Snapshot.</b> Each wave reads the board as it was at the wave's start; all its changes land together. Cell position never matters.</span></li>
-    <li><span><b>Growth before death.</b> When actions hit the same tree: add, boost, modify, activate, create child first; remove last.</span></li>
+    <li><span><b>Snapshot.</b> Each wave reads the board as it was at the wave’s start; all its changes land together. Cell position never matters.</span></li>
+    <li><span><b>Growth before death.</b> Add, boost, modify, activate and create child land first; taking years and removing land last.</span></li>
     <li><span><b>Locked target.</b> A tree picks its target when triggered. If the target is gone when the action lands, the action fizzles.</span></li>
-    <li><span><b>Once per event.</b> A tree answers each event once per placement. A second placement next to the same network fires it again; loops inside one chain still stop.</span></li>
-    <li><span><b>Newborns sleep.</b> A tree born during a chain cannot react until next season.</span></li>
+    <li><span><b>Once per chain.</b> A tree acts at most once in a chain. The next planting starts a new chain.</span></li>
+    <li><span><b>Newborns wait.</b> A child born in a chain goes to the seed store.</span></li>
+    <li><span><b>Points flow back.</b> A chain is scored from its last wave back: a tree takes what the trees it woke earned, adds its own, and multiplies by its own multiplier. So a multiplier at the start of a chain counts for everything after it.</span></li>
   </ol>
 </section>
 
 <section id="shape" aria-labelledby="h-shape">
   <h2 id="h-shape">One sentence shape for tree, world and player</h2>
-  <p class="problem">The forest used to do many things no word described: trees aged and died, blight spread, soil boosted trees, hands were dealt. All of it lived in code, so a player reading the cards could not see half the rules. Now every behaviour is a sentence with the same slots, and every slot holds a visible word. How sentences resolve is a short list of fixed laws, kept out of sight.</p>
+  <p class="problem">The forest used to do many things no word described: trees aged and died, soil raised them, hands were dealt. All of it lived in code, so a player reading the cards could not see half the rules. Now every behaviour is a sentence with the same slots, and every slot holds a visible word. How sentences resolve is a short list of fixed laws, kept out of sight.</p>
   <ul class="legend" aria-label="Sentence slots in order">
     <li style="--c:var(--actor)">who</li><li style="--c:var(--when)">when</li><li style="--c:var(--when)">only if</li><li style="--c:var(--select)">where</li><li style="--c:var(--select)">what kind</li><li style="--c:var(--select)">which</li><li style="--c:var(--select)">how many</li><li style="--c:var(--change)">do (coloured by verb)</li>
   </ul>
@@ -237,14 +290,14 @@ footer { margin-top: 70px; padding-top: 18px; border-top: 1px solid var(--rule);
 </section>
 
 <section id="vocab" aria-labelledby="h-vocab">
-  <h2 id="h-vocab">The 23 words</h2>
-  <p>A word enters only if the other words cannot build it. Numbers, tag names, events, counters, places and kinds are values, not words, so <i>mature</i> left the list: it is <i>reaches age M</i>. Words whose meaning is movement come with an animation.</p>
+  <h2 id="h-vocab">The 24 words</h2>
+  <p>A word enters only if the other words cannot build it. Numbers, tag names, events, counters, places and kinds are values, not words. Words whose meaning is movement come with an animation. Three words serve only older sets and are marked. The simulator’s own texts below call a year a season and a dead tree a snag.</p>
   <div id="vocab-entries"></div>
 </section>
 
 <section id="world" aria-labelledby="h-world">
-  <h2 id="h-world">The world's sentences</h2>
-  <p>Fixed, the same in every game. Each one replaces a piece of code that used to have no word.</p>
+  <h2 id="h-world">The world’s sentences</h2>
+  <p>Fixed, the same in every game. Each one replaces a piece of code that used to have no word. Two of them run only in older sets.</p>
   <ol class="sentences" id="world-list"></ol>
 </section>
 
@@ -256,63 +309,125 @@ footer { margin-top: 70px; padding-top: 18px; border-top: 1px solid var(--rule);
 <section id="laws" aria-labelledby="h-laws">
   <h2 id="h-laws">The laws</h2>
   <p>The player never sees these. They decide how sentences resolve and never change during a game.</p>
-  <details class="laws"><summary>Show the 12 laws</summary><ol id="law-list"></ol></details>
+  <details class="laws"><summary>Show the <span id="law-count"></span> laws</summary><ol id="law-list"></ol></details>
 </section>
 
 <section id="cell" aria-labelledby="h-cell">
-  <h2 id="h-cell">One cell is worth 275 or nothing</h2>
-  <p>Same 6 × 6 board, same hand (one Oak). Only the cell changes. Timers are set so nothing fires on its own.</p>
-  <div class="grid6" role="img" aria-label="6 by 6 board with placement cells B and W">
-    <div></div><div></div><div></div><div class="p">B</div><div></div><div></div>
-    <div></div><div class="t" style="--c:var(--broadleaf)">Oak</div><div class="t" style="--c:var(--broadleaf)">Oak</div><div class="t" style="--c:var(--broadleaf)">Aspen</div><div class="t" style="--c:var(--broadleaf)">Oak</div><div></div>
-    <div></div><div></div><div class="t" style="--c:var(--conifer)">Hawthorn</div><div></div><div class="t" style="--c:var(--broadleaf)">Fig</div><div></div>
-    <div></div><div></div><div></div><div></div><div></div><div class="t" style="--c:var(--broadleaf)">old Oak</div>
-    <div></div><div></div><div></div><div></div><div class="t" style="--c:var(--flowering)">Rowan</div><div class="t" style="--c:var(--flowering)">Elder</div>
-    <div class="p">W</div><div></div><div></div><div class="t" style="--c:var(--broadleaf)">Oak</div><div class="t" style="--c:var(--broadleaf)">Oak</div><div></div>
-  </div>
+  <h2 id="h-cell">One cell is worth <span id="cell-worth"></span> or nothing</h2>
+  <p>Same board, same card (one Oak). Only the cell changes. One planting, no year end.</p>
+  <div class="grid6" role="img" aria-label="6 by 4 board with placement cells B and W" id="cell-grid"></div>
   <div class="scroll"><table>
-    <thead><tr><th scope="col">Wave</th><th scope="col">Placement at B, next to Aspen</th><th class="n" scope="col">Vitality</th></tr></thead>
-    <tbody>
-      <tr><td>1</td><td>Aspen hears the planting and wakes all 11 trees joined by roots</td><td class="n">0</td></tr>
-      <tr><td>2</td><td>Oaks score, Hawthorn +15, Fig kills the old Oak for 100</td><td class="n">245</td></tr>
-      <tr><td>3</td><td>Rowan hears the death, clears the snag, +20</td><td class="n">265</td></tr>
-      <tr><td>4</td><td>Elder hears the snag cleared and wakes its neighbours</td><td class="n">265</td></tr>
-      <tr><td>5</td><td>An Oak answers Elder's call, a new event, +10</td><td class="n">275</td></tr>
-    </tbody>
+    <thead><tr><th scope="col">Wave</th><th scope="col">Planted at B, beside the Aspen</th><th class="n" scope="col">Points</th></tr></thead>
+    <tbody id="cell-rows"></tbody>
   </table></div>
-  <p>Placing the same Oak at <b>W</b>: nobody hears it. Vitality 0.</p>
+  <p>Planting the same Oak at <b>W</b>: nobody hears it. Vitality <span id="cell-lost"></span>.</p>
 </section>
 
 <section id="bots" aria-labelledby="h-bots">
-  <h2 id="h-bots">Five bots, five ways to play</h2>
-  <p>12 × 12 board, seeds 1 to 10, several placements a season. Each bot plays one style.</p>
+  <h2 id="h-bots">What bots show</h2>
+  <p>Measured on today’s set on 2026-12-25. A bot is not a player.</p>
   <div class="scroll"><table>
-    <thead><tr><th scope="col">Bot</th><th scope="col">Plays by</th><th scope="col">Result</th></tr></thead>
+    <caption>How often a planting starts a chain, 20 games each.</caption>
+    <thead><tr><th scope="col">Bot</th><th class="n" scope="col">Plantings</th><th class="n" scope="col">Chains started</th><th class="n" scope="col">of 2 steps</th><th class="n" scope="col">of 3</th><th class="n" scope="col">of 4 or more</th></tr></thead>
     <tbody>
-      <tr><td>Farmer</td><td>keeps breeders together and burns seeds for extra placements</td><td>leads every run; median Vitality 37,916</td></tr>
-      <tr><td>Network, saver, spreader</td><td>root networks next to a starter; hoarding seeds; spreading out</td><td>all beat the greedy bot</td></tr>
-      <tr><td>Greedy</td><td>plants the best single score, never pays</td><td>median 2,451, close to the old one-placement game (2,413)</td></tr>
+      <tr><td>Farmer</td><td class="n">2,733</td><td class="n">739</td><td class="n">628</td><td class="n">98</td><td class="n">12</td></tr>
+      <tr><td>Network</td><td class="n">2,440</td><td class="n">742</td><td class="n">641</td><td class="n">59</td><td class="n">8</td></tr>
     </tbody>
   </table></div>
-  <p>Why so few trees at the end (2 to 6)? Snags choke the board: 65 to 79 of 144 cells, mostly blight. Letting snags rot (after 4 seasons) frees the board, but trees stay at 11 or fewer, because the forest can only be as big as placements a season × lifespan. With lifespans × 3, the farmer ends with 32 trees and a median of 2.06 million: the economy explodes, and that is kept on purpose.</p>
-  <p>Best single game: 16.4 million, from a 29-tree Aspen network fired about 10 times a season on never-ending soil. Longest chain: 8 waves (Fig kills, Rowan clears, Elder wakes, twice).</p>
+  <ul>
+    <li>At most about 3 plantings in 10 get an answer, because only the Aspen hears a planting. A bot that tries every cell first reaches at most 46%.</li>
+    <li>The price of a birth raises the score 1.5 to 1.8 times for bots that plant bred seeds, and cuts it to 0.55 times for one that never does, because its parents die earlier.</li>
+    <li>Very rich cells are rare: 0 of 300 games reach 100 soil in one cell.</li>
+  </ul>
 </section>
 
 <section id="board" aria-labelledby="h-board">
   <h2 id="h-board">Open questions</h2>
   <div class="scroll"><table>
-    <thead><tr><th scope="col">ID</th><th scope="col">Question</th><th scope="col">Status</th></tr></thead>
+    <thead><tr><th scope="col">ID</th><th scope="col">Question</th><th scope="col">Waiting for</th></tr></thead>
     <tbody>
-      <tr><td>O1</td><td>Blight spread: two reaches in one world sentence, or a new word?</td><td>Two reaches, no new word</td></tr>
-      <tr><td>O2</td><td>Should every birth cost lifespan?</td><td>Only births from a tree's sentence (Linden)</td></tr>
-      <tr><td>O3</td><td>Who picks breeding partners?</td><td>A hidden law; the visible part is <i>pick 1 by oldest</i></td></tr>
-      <tr><td>D1</td><td>Named phrases, such as <i>sacrifice</i> as one card</td><td>After playtest</td></tr>
-      <tr><td>D2</td><td>The engine runs the world's sentences from data; doc 11 numbers must match</td><td>Next gate</td></tr>
-      <tr><td>Open</td><td>Soil never wears out; Hawthorn lines win across seeds; deep chains pay less than wide ones</td><td>Open</td></tr>
+      <tr><td>Q1</td><td>Which 14 trees together play best? Most plantings get no answer today.</td><td>Tested in a sandbox, see <a href="#research">Research</a>. Your choice; the set is unchanged</td></tr>
+      <tr><td>Q2</td><td>Can you see why points came, who took years from whom, and what a dead tree was?</td><td>Play</td></tr>
+      <tr><td>Q3</td><td>Does the price of a birth feel right? A tenth of a life often costs no whole year.</td><td>Play</td></tr>
+      <tr><td>Q4</td><td>Do you place trees side by side on purpose, to get a certain child?</td><td>Play</td></tr>
+      <tr><td>Q5</td><td>How often do you get a very rich cell when you try?</td><td>Play</td></tr>
     </tbody>
   </table></div>
-  <footer>Built from <code>docs/explorations/forest-bloom-word-game/</code> (docs 01 to 12) and the simulator in <code>prototypes/forestbloom-sim</code>; words and sentences on this page are read from <code>src/vocab.js</code>. Animation source: <code>prototypes/forestbloom-explainer</code> (Motion Canvas 3.17.2, rebuilt with <code>node build.mjs</code>). Nothing here is playtested.</footer>
 </section>
+
+<section id="research" aria-labelledby="h-research">
+  <h2 id="h-research">Research: which trees answer a planting</h2>
+  <p class="problem">You plant a tree, and about 7 times in 10 no tree answers.</p>
+  <p>On 2026-12-25 eight new trees, built from words already in the game, took places in a sandbox copy of the draw, in <span id="r-games"></span> bot games. Two swaps together passed every rule written before the first game. <b>They are not in the set: the game described above plays as before.</b></p>
+
+  <h3>The result</h3>
+  <p>Each row of squares is 10 plantings. A filled square is a planting that at least one tree answered. Counted on 100 new games per bot, games that chose nothing.</p>
+  <div id="r-answered"></div>
+  <div id="r-swaps"></div>
+
+  <h3>Why it works: who is listening</h3>
+  <div id="r-ears"></div>
+  <p>No new word and no new law. A planting is an event, and today one tree listens to it.</p>
+
+  <h3>How it was asked</h3>
+  <ol class="steps">
+    <li><span><b>Rules first.</b> The goal: plantings answered. The limits, for Farmer and Network each: score 0.8 to 3 times today’s, no game stopped for running too long, no tree of the draw makes over half of the points of the middle game, each new tree acts in half of the games. Predictions written down.</span></li>
+    <li><span><b>One new tree in one place.</b> 8 trees × 14 places = <span id="r-singles"></span> sets, 20 games a bot. <span id="r-singles-in"></span> stay inside the limits.</span></li>
+    <li><span><b>Two or three together.</b> The <span id="r-groups"></span> most promising mixes of the best places. <span id="r-groups-in"></span> stay inside.</span></li>
+    <li><span><b>The three best on new games.</b> One passes. The other two score too low for Network.</span></li>
+  </ol>
+
+  <h3>What each new tree did</h3>
+  <div class="scroll"><table>
+    <caption>One new tree in one place. The bar is the change in plantings answered, in points out of 100, averaged over all 14 places.</caption>
+    <thead><tr><th scope="col">New tree</th><th scope="col">Its sentence</th><th scope="col">Change in answered</th><th class="n" scope="col">Places inside limits</th></tr></thead>
+    <tbody id="r-trees"></tbody>
+  </table></div>
+  <p>Only a tree that acts <b>on a planting</b> raises the share. A tree that waits for a death or for a year does not. Century Tree rarely lives long enough to start.</p>
+
+  <h3 id="research-price">The price of the two new trees</h3>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">On new games</th><th class="n" scope="col">Today</th><th class="n" scope="col">With the two trees</th></tr></thead>
+    <tbody id="r-price"></tbody>
+  </table></div>
+  <p class="problem"><b>Bred trees take over for a bot that plants bred seeds.</b> They make <span id="r-bred"></span> of its points. My limits did not catch this: they capped each tree of the draw, not bred trees together.</p>
+  <p><b>A calmer mix, not confirmed.</b> Maple on planting for Elder, Planting waker for Rowan, Mushroom for Cypress: <span id="r-calm"></span> Seen only on the 20 games used for choosing.</p>
+
+  <h3 id="research-sure">How sure</h3>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Question</th><th scope="col">Answer</th><th scope="col">From</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Can a new sentence answer a planting?</th><td>Yes</td><td>It runs in the simulator</td></tr>
+      <tr><th scope="row">Does it happen in whole games?</th><td>Yes, for bots</td><td>New games: 100 a bot, 8 for the one that tries every cell</td></tr>
+      <tr><th scope="row">Does the answer change anything?</th><td>97 to 100 times in 100</td><td>A check on 160 games</td></tr>
+      <tr><th scope="row">Is it a better move for a player?</th><td>Not measured</td><td>No bot picks a place to get an answer</td></tr>
+      <tr><th scope="row">Does a player see it and understand why?</th><td>Not measured</td><td>Needs a person playing</td></tr>
+    </tbody>
+  </table></div>
+  <div class="scroll"><table>
+    <caption>What I predicted before the games, and what came.</caption>
+    <thead><tr><th scope="col">Predicted</th><th scope="col">Came</th></tr></thead>
+    <tbody>
+      <tr><td>Today about 3 plantings in 10 are answered</td><td>Right</td></tr>
+      <tr><td>Trees that act on a planting raise it most, up to 4 or 5 in 10 for one swap</td><td>Right direction, too low: the breeder alone, in Yew’s place, gives 47 and 79 in 100</td></tr>
+      <tr><td>Trees on a death or a timer do not raise it</td><td>Right</td></tr>
+      <tr><td>The breeder or the waker may break the score limit or run too long</td><td>Score limit yes, running too long never</td></tr>
+    </tbody>
+  </table></div>
+  <p>Weak spots in the test:</p>
+  <ul>
+    <li>The score limit is a single number, without a range of chance around it.</li>
+    <li>A game with 0 points counts as 1 point against today. Leaving such games out, a second set would pass too.</li>
+    <li>Every number on the new trees is a first guess.</li>
+    <li>The three sets that reached the last step are variants of one idea.</li>
+  </ul>
+
+  <h3>What I would do next</h3>
+  <p><b>Do not add it yet.</b> First test the calmer mix on new games. Then play both. Watch two things: the breeder answers with a seed in your store, not with points on the board, and every birth takes life from both parents.</p>
+  <p class="muted">All tables: <a href="../../../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md">the report</a>, section Tree sandbox.</p>
+</section>
+
+  <footer>Trees, words and sentences are read from the simulator in <code>prototypes/forestbloom-sim</code>, and the example numbers and animations are played by it. Fixed text follows <code>docs/explorations/forest-bloom-word-game/12-vocabulary-grammar.md</code> and the reports. Animation source: <code>prototypes/forestbloom-explainer</code> (Motion Canvas 3.17.2, rebuilt with <code>node build.mjs</code>). The <a href="breach-trees.html">pixel page</a> plays the same set.</footer>
 
 </main>
 </div>

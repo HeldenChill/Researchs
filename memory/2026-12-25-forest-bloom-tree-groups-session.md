@@ -4,6 +4,10 @@
 
 ## Resume here (last session of 2026-12-25)
 
+**Newest: tree sandbox, run and waiting for the owner.** Eight new trees of existing words tried in the draw by 8,552 bot games, set unchanged. Only trees that act **on a planting** raise the share of answered plantings (today about 3 in 10). One set passes on new seeds: **planting breeder for Yew, Maple on planting for Elder** (farmer 62%, network 83%). Its cost: bred trees take over for a bot that plants bred seeds, and 3 of 100 network games end with 0 points (today 1). Calm alternative without the breeder (Maple on planting, planting waker, Mushroom) is not tested on new seeds. [Results](../prototypes/forestbloom-sim/experiments/tree-groups/REPORT.md#tree-sandbox-which-new-trees-answer-a-planting). The owner then asked for an analysis report: it is the **Research** section of [the explainer](../docs/explorations/forest-bloom-word-game/ForestBloom-Word-Game-Explainer.html) (source `page.html`, `src/research.ts`, numbers counted by `research-data.mjs`), not yet judged by the owner. Nothing committed. **Ask next:** does the owner want to play the winner on the pixel page (needs the two new trees put into the page), or test the calm set first.
+
+**Newest of the day:** feedback for the five events, see [the event feedback note](2026-12-25-forest-bloom-event-feedback-session.md). Resume feedback there.
+
 **Newer, same day:** the page now says who took years and why, see [the page note](2026-12-25-forest-bloom-page-explains-losses-session.md). Resume the page there. Words and rules are still resumed here.
 
 **The pixel page now plays the group set, and the [plan](../.cursor/plans/implement/2026-12-25-forest-bloom-pixel-page-group-set.md) is finished.** The owner's last word on 2026-12-25, after getting the page: **"ok, it good now"**. That is a yes to the state of the work. The four questions were not answered one by one, so do not read answers into it.
@@ -188,7 +192,7 @@ The probes, `breeding.mjs` and `connect.mjs` count every act of Fig as a kill or
 
 1. Breeding, see [Start here](#start-here-breeding).
 2. The owner plays the [pixel page](#pixel-page-plays-the-group-set) and answers its four questions.
-3. Check the 29 older tree ideas against the 24 words. Six words are free.
+3. ~~Check the 29 older tree ideas against the 24 words.~~ Screened 2026-12-25: [screen and open question](../.cursor/plans/design/2026-12-25-forest-bloom-tree-ideas-screen.md). Six words are free.
 4. More event-to-event trees, if the owner wants longer chains.
 
 Small things left:

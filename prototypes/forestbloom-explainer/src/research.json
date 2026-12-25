@@ -1,0 +1,152 @@
+{
+ "games": 8552,
+ "cut": 0,
+ "winner": [
+  [
+   "Elder",
+   "Maple on planting"
+  ],
+  [
+   "Yew",
+   "Planting breeder"
+  ]
+ ],
+ "calmSwaps": [
+  [
+   "Elder",
+   "Maple on planting"
+  ],
+  [
+   "Rowan",
+   "Planting waker"
+  ],
+  [
+   "Cypress",
+   "Mushroom"
+  ]
+ ],
+ "answered": [
+  {
+   "bot": "farmer",
+   "today": 28,
+   "set": 62
+  },
+  {
+   "bot": "network",
+   "today": 28,
+   "set": 83
+  },
+  {
+   "bot": "scorer",
+   "today": 36,
+   "set": 71
+  }
+ ],
+ "screen": {
+  "singles": 112,
+  "singlesInside": 46,
+  "groups": 80,
+  "groupsInside": 41
+ },
+ "trees": [
+  {
+   "name": "Planting breeder",
+   "gain": 34,
+   "inside": 5,
+   "places": 14
+  },
+  {
+   "name": "Maple on planting",
+   "gain": 21,
+   "inside": 5,
+   "places": 14
+  },
+  {
+   "name": "Planting waker",
+   "gain": 20,
+   "inside": 8,
+   "places": 14
+  },
+  {
+   "name": "Century Tree",
+   "gain": 0,
+   "inside": 0,
+   "places": 14
+  },
+  {
+   "name": "Mushroom",
+   "gain": -1,
+   "inside": 5,
+   "places": 14
+  },
+  {
+   "name": "Mangrove",
+   "gain": -1,
+   "inside": 10,
+   "places": 14
+  },
+  {
+   "name": "Fern",
+   "gain": -2,
+   "inside": 6,
+   "places": 14
+  },
+  {
+   "name": "Coffin Tree",
+   "gain": -2,
+   "inside": 7,
+   "places": 14
+  }
+ ],
+ "price": {
+  "score": [
+   1.46,
+   0.88,
+   1.87
+  ],
+  "chains": [
+   [
+    16.1,
+    15.7
+   ],
+   [
+    9.8,
+    20
+   ],
+   [
+    10.8,
+    15.9
+   ]
+  ],
+  "bred": [
+   29,
+   96
+  ],
+  "oneSort": [
+   33,
+   51
+  ],
+  "plantings": [
+   121,
+   262
+  ],
+  "zero": [
+   1,
+   3
+  ]
+ },
+ "calm": {
+  "answered": [
+   62,
+   75
+  ],
+  "score": [
+   1.06,
+   1.54
+  ],
+  "chains": [
+   14.2,
+   6.1
+  ]
+ }
+}

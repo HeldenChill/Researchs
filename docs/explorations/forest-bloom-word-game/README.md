@@ -19,7 +19,7 @@ Design: `.cursor/plans/design/2026-12-16-forest-bloom-word-game.md`. Plan: `.cur
 | 11-multi-placement-baseline.md | Multi-placement economy baseline: 5 bots vs old single-placement loop | waiting on owner |
 | 12-vocabulary-grammar.md | Vocabulary authority: one sentence shape, 24 words, world and player sentences, laws L1 to L15, reach shapes, tree sentences of the group set | approved |
 | ForestBloom-Combo-Lab.html | Live combo simulation on the real engine, with the agreed scoring rule (source `prototypes/forestbloom-explainer/src/lab`) | built, rule not in the simulator yet |
-| ForestBloom-Word-Game-Explainer.html | Animated explainer of the whole game and the breeding modes (source `prototypes/forestbloom-explainer`) | built |
+| ForestBloom-Word-Game-Explainer.html | Animated explainer of today's set: 14 trees in 4 groups, 24 words, the world's and player's sentences, breeding (source `prototypes/forestbloom-explainer`, rebuilt with `node build.mjs`; trees, words and example numbers come from the simulator) | built, updated 2026-12-25 |
 
 ## Phase 1 result
 

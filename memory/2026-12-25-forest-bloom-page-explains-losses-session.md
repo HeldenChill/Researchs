@@ -1,14 +1,14 @@
 # Forest_Bloom · The pixel page says why years were lost · 2026-12-25
 
-**Resume here for the pixel page.** Follows the [tree groups note](2026-12-25-forest-bloom-tree-groups-session.md), which still holds the words and rules. Branch `research/game-product`, from `c2cb149`: the page is commit `02235a8`, the notes are the commit after it, **not pushed**. The simulator was not touched.
+**Resume here for the pixel page.** Follows the [tree groups note](2026-12-25-forest-bloom-tree-groups-session.md), which still holds the words and rules. Branch `research/game-product`, from `c2cb149`: the page is commit `02235a8`, the notes are the commit after it, later additions `92fcd9c`. **Pushed** to origin (checked 2026-12-25), not on `main`. The simulator was not touched.
 
 ## Resume here
 
 **New session: start here.** Re-read the [playbook](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md) before doing anything (owner's rule). Lessons of this session are its v3.62 and v3.63.
 
 **State on 2026-12-25**
-- The five fixes are built, were seen working in the owner's Chrome and are committed (owner: "yes"). `research/game-product` is 2 commits ahead of origin, **not pushed**. `main` is at `c2cb149` and has none of this.
-- **Not committed:** what was added after those commits, in this note, the playbook (v3.63), `CLAUDE.md` and `AGENTS.md`. Committing it was asked. Check `git status` first.
+- The five fixes are built, were seen working in the owner's Chrome and are committed (owner: "yes"). `research/game-product` is **pushed**: origin and local both at `92fcd9c` (checked 2026-12-25). `main` is at `c2cb149` and has none of this.
+- What was added after those commits, in this note, the playbook (v3.63), `CLAUDE.md` and `AGENTS.md`, is committed as `92fcd9c`. Check `git status` first.
 - The owner has said nothing about the fixed page. The [four questions](2026-12-25-forest-bloom-tree-groups-session.md#pixel-page-plays-the-group-set) are still theirs: a "yes" or "ok" for a piece of work does not answer them.
 
 **Then ask the owner what comes next.** Choices, in the order I would take them:
@@ -104,6 +104,8 @@ Expected values changed on purpose: the Fig sentence; death lines may also say "
 
 **The "Later children" words are a forecast, stated as fact.** `laterMates` looks at age, breeding age, cooldown and the price of one birth, as if nothing else happens until then. Births, strangling or waking that take years from either tree meanwhile can make it wrong, and only one partner is taken per birth. `forest-check.mjs` compares it with real years only for Oak, Birch, Yew, Alder, Maple and Sequoia, which take no years. **How often it is wrong on a real board is not measured.** Found while writing this handoff.
 
+**Known flaw, not fixed, found later the same day** by the [event feedback study](2026-12-25-forest-bloom-event-feedback-session.md): `cuesOf()` tells clearings before deaths (`sweep()` in `breach.js`). A tree that dies and is cleared in the same year gets its clearing while it still stands, so the clear is skipped and the stump vanishes at the year's end with no cause shown. Read in code and reproduced in the study's rebuild, **not watched on this page**. The page also shows no event name: a tree that heard a death, a clearing or a birth looks woken.
+
 **Known flaw, not fixed:** the life strip blinks off for about half a second between the end of the losses and the kept strip (probe frames 573 to 603, 16 ms each). When more is told after the losses it may be longer.
 
 ## Running things on this PC
@@ -120,15 +122,16 @@ Expected values changed on purpose: the Fig sentence; death lines may also say "
 
 ## Files
 
-On `research/game-product`, not pushed:
+On `research/game-product`, pushed:
 - Page, commit `02235a8`: `breach-trees.html`; in `prototypes/keycap-flat/`: `src/breach.js`, `src/breach-page.html`, `src/forest.js`, `src/life.js`, `src/news.js` (new), `capped.ps1` (new), `breach-check.mjs`, `forest-check.mjs`, `life-check.mjs`.
 - Notes, the commit after it: `CLAUDE.md`, `AGENTS.md`, this note, the tree groups note, the playbook.
 
 ## Open
 
-- Push, not asked. Commit of the later additions, asked.
+- Merge to `main`, not asked.
 - The "Later children" forecast, see [above](#known-limit-and-flaw).
 - The four questions.
 - Card symbols and "Next is Free" were not understood on a first look (Claude's own, not a player's).
 - The host's life strip across the Fig's crown, the strip blink, the card with the new lines in a low window, the 3D views.
-- Carried over: 29 older tree ideas against the 24 words; event-to-event trees for longer chains; the 10% price for players who never plant bred seeds (farmer × 0.55).
+- The clear-before-death order and the missing event names, see [above](#known-limit-and-flaw). The [event feedback study](2026-12-25-forest-bloom-event-feedback-session.md) waits for the owner's pick before any of it goes into this page.
+- Carried over: the 10% price for players who never plant bred seeds (farmer × 0.55). The 29 older tree ideas were [screened](../.cursor/plans/design/2026-12-25-forest-bloom-tree-ideas-screen.md) later the same day, and a longer chain was judged not worth a tree.
