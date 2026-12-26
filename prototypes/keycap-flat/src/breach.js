@@ -10,7 +10,9 @@ import {ruleOf,doesOf,sentence} from './words.js';
 import {marked,tips,wordHtml,wordList} from './glossary.js';
 import {cards as skins} from './card-styles.js';
 import {infoWindow} from './window.js';
-import {story,flow,birthClock} from './tally.js';
+import {story,flow,birthClock,heardIn} from './tally.js';
+import {EVENTS,SETS,SPARKS,newsOf} from './event-beats.js';
+import {sparkArt} from './spark-art.js';
 import {kinds,canvas,mix,stageOf,stageNames,clusterOf,tinted,hybrid,hybridLooks,setHybrid} from './pixel-trees.js';
 import {view,useView} from './view.js';
 import {view3d} from './board3d.js';
@@ -23,8 +25,10 @@ import {N,W,H,CLIFF,LAND,shade as shadeOf,left as flatLeft,top as flatTop,span,w
 import {icon,marks,badges} from './icons.js';
 import {face,pile as backs,glint,ways,asleep} from './faces.js';
 import {looks} from './score-looks.js';
+import {scoreArt,RW} from './score-art.js';
+import {digitStyles} from './score-digits.js';
 import {stand,spring,rise,leaves,DUCK,dies,sink,network,birth,dust,squeezed,vines,strip,drops,LOSS,CREEP} from './life.js';
-import {number,widthOf,burst,ribbon,strike,slam,plate,arc,between,clamp,easeInQuad,easeOutCubic,easeOutBack} from './pixel-fx.js';
+import {number,widthOf,burst,ribbon,strike,slam,plate,arc,between,clamp,easeInQuad,easeOutCubic,easeInOutCubic,easeOutBack} from './pixel-fx.js';
 import {scoreAudio,keySound} from './score-audio.js';
 
 const TALL=34; // room for trees above the back corner
@@ -153,16 +157,18 @@ function paint(){
   const now=tick=clock();queued=false;if(busy)play(now); // first: it may change the board and the land
   const g=pen,see=busy?null:plan();let moving=!!busy;
   if(!land)paintLand();
+  aside=stepAside(now);
   // Spotlight darkens all but the cells this moment is about. The 3D board does that itself.
   const lit=busy?.lit&&looks[look].each?busy.lit:null,after=[]; // after = drawn over the 3D trees
   g.imageSmoothingEnabled=false;
   if(view){view.begin(board.map((_,i)=>level(i)),lit,board.map((_,i)=>kindAt(i)));g.clearRect(0,0,stage.width,stage.height)} // the land goes under all of this at the end
   else{
     g.fillStyle='#16181d';g.fillRect(0,0,stage.width,stage.height);
-    g.fillStyle='#0b0c10';for(let r=0;r<N*32;r++){const half=r<N*16?r*2+4:(N*32-r)*2;g.fillRect(ox+W/2-half,oy+r+CLIFF+8,half*2,1)}
+    g.fillStyle='#0b0c10';for(let r=0;r<N*32;r++){const half=r<N*16?r*2+4:(N*32-r)*2;g.fillRect(ox+W/2-half+aside[0],oy+r+CLIFF+8+aside[1],half*2,1)}
   }
   // Board and numbers shake as one, the buttons stay still.
-  const q=quake?(now-quake.at)/340:1,sway=q>=0&&q<1?Math.sin(q*24)*(1-q)**3*quake.force:0;g.save();g.translate(Math.round(sway*.5),Math.round(sway));
+  const tale=busy?.tale,telling=f=>{if(tale){g.save();g.translate(...home0());f(tale,now-tale.start);g.restore()}};
+  const q=quake?(now-quake.at)/340:1,sway=q>=0&&q<1?Math.sin(q*24)*(1-q)**3*quake.force:0;g.save();g.translate(Math.round(sway*.5)+aside[0],Math.round(sway)+aside[1]);
   if(view)pressTiles(now);else{g.drawImage(land,ox-(N-1)*W/2,oy);drawKeys(g,now)}
   // While a cell is picked for a ground, those that gain nothing from it are dark.
   if(aimed())for(let i=0;i<36;i++)if(!useful(i))frame(i,'','#0b0d11b4');
@@ -177,7 +183,8 @@ function paint(){
     if(see.c)breeding(frame,see.region.filter(j=>j!==see.i));
     frame(see.i,'#ffffff','#ffffff24');
   }
-  drawRoots(g,now,see);if(busy?.piles)drawGround(g,now);
+  if(tale)for(const [i,c,fill] of teller.lit(tale,now-tale.start))frame(i,c,fill,view?0:press(i,now));
+  drawRoots(g,now,see);telling(teller.under);drawNews(g,now,true);if(busy?.piles)drawGround(g,now);
   if(view&&lit){ // what lies on the ground goes dark with the rest, and leaves the lit tiles
     g.globalCompositeOperation='destination-out';for(const i of lit)g.drawImage(keys[i],0,0,W,31,ox+left(i),oy+top(i)+press(i,now),W,31);
     g.globalCompositeOperation='source-atop';g.fillStyle='#0b0d11b0';g.fillRect(-20,-20,stage.width+40,stage.height+40);g.globalCompositeOperation='source-over';
@@ -248,7 +255,7 @@ function paint(){
   for(let k=fx.length-1;k>=0;k--)if(now-fx[k].at>=fx[k].len)fx.splice(k,1);
   const pictures=under=>{for(const f of fx)if(f.under===under&&now>=f.at)f.draw(g,(now-f.at)/f.len)};
   if(aimed()&&quest.offers[pick.plant]==='memory')field.past.forEach((n,i)=>{if(n){const [x,y]=middle(i);number(g,String(n),[x,y-6],20)}}); // the years Memory would count
-  pictures(true);if(busy?.piles)drawPiles(g,now);if(busy)drawSum(g,now);pictures(false);
+  drawNews(g,now,false);pictures(true);if(busy?.piles)drawPiles(g,now);if(busy)drawSum(g,now);telling(teller.over);telling(teller.payIn);pictures(false);
   g.restore();
   if(view){g.globalCompositeOperation='destination-over';g.fillStyle=lit?'#0e1015':'#16181d';g.fillRect(0,0,stage.width,stage.height);g.globalCompositeOperation='source-over'}
   if(moving||busy||fx.length||q<1||held>=0||struck.some(s=>s&&now-s.at<STRIKE))request();
@@ -372,14 +379,31 @@ function take(id){
   if(shut()&&!offered()){thock(-9);return advise()}
   thock(c.s);locked=-1;choosing(click(pick,id,need()));
 }
-function update(){$('undo').disabled=!past.length;$('year').disabled=shut();$('deck').hidden=!!quest;document.body.classList.toggle('inrun',!!quest);$('run').firstChild.textContent=quest?'New ':'Start ';goal();$('again').disabled=!last&&!!(past.length||game);$('again').textContent=last||past.length||game?'Replay':'Example';bar();card();request()}
+function update(){document.body.classList.toggle('telling',!!busy);$('undo').disabled=!past.length;$('year').disabled=shut();$('deck').hidden=!!quest;document.body.classList.toggle('inrun',!!quest);$('run').firstChild.textContent=quest?'New ':'Start ';goal();$('again').disabled=!last&&!!(past.length||game);$('again').textContent=last||past.length||game?'Replay':'Example';bar();card();request()}
 const many=(n,one)=>n+' '+(n===1?one:one+(/(ch|x|s)$/.test(one)?'es':'s')),alive=b=>b.filter(c=>c&&!c.dead).length,big=n=>n.toLocaleString('en-US'),short=v=>String(Math.round(v*100)/100);
 // ---------- telling a result, with the feel of the keycap demo ----------
 // story() says what happened. cuesOf() puts it on a clock. begin() does one cue: board, list, sound and picture.
 // With reduced motion nothing moves, so the list tells the score.
-let look=0,last=null;const listed=()=>calm.matches||!!looks[look].list;
+let look=looks.findIndex(l=>l.tell===4),last=null,feed=SPARKS[0]; // feed = how an event reaches the trees that hear it (event-beats.js). '' = as before: a flash and lightning, with no word of who called
+const FEEDS='forest-bloom-events';try{const s=localStorage.getItem(FEEDS);if(s===''||SPARKS.includes(s))feed=s}catch{}
+const listed=()=>calm.matches||!!looks[look].list;
 let sound=true;const thock=keySound(()=>sound),audio=scoreAudio(thock);
-const middle=i=>[ox+left(i)+W/2,oy+top(i)+H/2];
+const middle=i=>[ox+left(i)+W/2,oy+top(i)+H/2],art=sparkArt(middle,N);
+// The score styles of the study page. They count from the middle of the board, 68 pixels above its back corner. The board may step aside for a panel.
+const how={look:4,way:0,thick:4,style:3},HEAD=68,home0=()=>[ox+W/2,oy-HEAD];let aside=[0,0],roof=0; // roof = the lower edge of the buttons
+const teller=scoreArt({g:pen,N,middle:i=>{const [x,y]=middle(i),[a,b]=home0();return [x-a,y-b]},turn:(x,y)=>view?view.turn(x,y):[x,y],
+  goal:()=>{const [x,y]=home(),[a,b]=home0();return [x-a-aside[0],y-b-aside[1]]},
+  receiptAt:()=>[stage.width-RW-6-home0()[0]-aside[0],roof+6-home0()[1]],boxesAt:()=>Math.max(20,roof+20-home0()[1]-aside[1]),mapWide:()=>stage.width-12,mapAt:()=>[188-home0()[0],roof+2-home0()[1]-aside[1]],
+  keep:(x,y,z,w,side)=>{const [a,b]=home0(),l=x-(side>0?w:side<0?0:w/2),least=4-a-aside[0],most=stage.width-4-w-a-aside[0];return [x+Math.max(least,Math.min(most,l))-l,Math.max(y,roof+4*z+3-b-aside[1])]}},how);
+// The lower edge of the buttons, and of the style row where it lies over the board.
+const lowest=()=>{const s=stage.getBoundingClientRect();return Math.max(0,...['turn','try'].map(id=>$(id).getBoundingClientRect()).filter(b=>b.height&&b.left<s.right).map(b=>(b.bottom-s.top)*stage.height/s.height))};
+// How far the board steps aside: left for the receipt, down for what stands above it.
+function stepAside(now){
+  const c=busy?.tale;if(!c)return [0,0];
+  const t=now-c.start,k=easeInOutCubic(clamp((t-(c.tell===3?c.wakes(0):470)+180)/260))*(1-easeInOutCubic(clamp((t-c.time.leave)/240)));
+  const down=c.tell===1||c.tell===3?Math.max(0,Math.min(stage.height-(oy+N*H+CLIFF+4),roof+(c.tell===3?72:52)-oy)):0,side=c.tell===0?-Math.max(0,Math.min(ox+W/2-N*W/2-4,ox+W/2+N*W/2-(stage.width-RW-12))):0;
+  return [Math.round(side*k),Math.round(down*k)];
+}
 const POP=130,FLY=270,SMASH=190,PAY=1150;
 // One line of the list. id = keep changing the same line.
 function line(id,mark,text,value,cls=''){
@@ -397,17 +421,28 @@ const sumLine=(id,text,value,cls='sum')=>{const li=line('sum'+id,'',text,value,c
 const namesOf=b=>b.map(c=>c?title(c):'');
 let names=namesOf(board);
 
-function cuesOf(steps,first,start){
-  const list=[],silent=!listed();let t=start,rank=0,id=0,before=first;
+function cuesOf(steps,first,start,planted=-1){
+  const list=[],silent=!listed();let t=start,rank=0,id=0,before=first,stay=0;
   const add=(at,type,more={})=>list.push({at,type,...more});
   // A child: its parents lean together, the seed pops up and flies home. The next pair starts before the first is done.
   // What a birth costs its parents is told with it. The simulator lists the prices in the order of the births.
   // All births of a year get two seconds at most.
   const {land,gap}=birthClock(steps);
-  const breed=(list,prices)=>{for(const b of list){add(t,'breed',{b,land});add(t+land*.2,'lose',{why:'birth',items:prices.splice(0,b.free?0:b.back?1:2)});add(t+land*.42,'seed',{b,rank:rank++%12});add(t+land,'home',{b,rank:rank%12});t+=gap}if(list.length)t+=land-gap};
-  steps.forEach((step,n)=>{
+  const breedAt=(b,at,items)=>{add(at,'breed',{b,land});add(at+land*.2,'lose',{why:'birth',items});add(at+land*.42,'seed',{b,rank:rank++%12});add(at+land,'home',{b,rank:rank%12})};
+  const breed=(list,cost)=>{for(const b of list){breedAt(b,t,cost.get(b));t+=gap}if(list.length)t+=land-gap};
+  // A score style of the study page: the whole step is laid out first, its clock starts at 470 with the first number.
+  const taleCues=(step,before,at,card)=>{
+    const start=t-470,tell=looks[look].tell;how.look=tell;
+    const c=teller.build({before,fires:step.fires,planted:card,gained:step.gained,waves:0},{wakes:w=>at[w]-start,grows:w=>(feed==='root'?t:at[w])-start}),panel=tell===0||tell===3;let sum=0;
+    c.start=start;c.tell=tell;c.time.leave=c.time.land+(panel?350:0);add(at[0],'tale',{c});add(t,'unweb');
+    for(const h of c.hits)add(start+h.at,'knock',h);for(const s of c.cues)add(start+s.at,'note',s);for(const w of c.whys)add(start+w.at,'why',w);
+    for(const p of c.pays){const now=Math.round(p.v);add(start+p.at,'cash',{n:now-sum});sum=now}
+    stay=start+c.time.leave+250;t=start+(tell===0?c.time.leave:c.time.falls);
+  };
+  steps.forEach((step,n)=>{const wakes=[];
     if(step.worked.length)add(t,'works',{cells:step.worked});
-    const own=step.births.filter(b=>b.forced&&!b.free),late=step.births.filter(b=>b.free),side=step.births.filter(b=>!b.forced);let fell=false;const prices=step.paid.filter(p=>p.why==='birth');
+    const fresh=f=>step.births.filter(b=>f(b)&&!shown.has(b)),late=()=>fresh(b=>b.free),own=()=>fresh(b=>b.forced&&!b.free),side=step.births.filter(b=>!b.forced);let fell=false;const paid=step.paid.filter(p=>p.why==='birth'),prices=new Map(step.births.map(b=>[b,paid.splice(0,b.free?0:b.back?1:2)]));
+    const shown=new Set(); // deaths, clearings and births that were told inside the chain, because a tree heard them
     // Years taken by a tree: all that one tree takes together. What kills is told with the death.
     const takes=why=>{
       const deadly=p=>step.deaths.some(d=>d.i===p.i&&d.how===(why==='toll'?'toll':'kill')&&d.by[0]===p.by),list=step.paid.filter(p=>p.why===why&&!deadly(p)),by=[...new Set(list.map(p=>p.by))];
@@ -415,15 +450,40 @@ function cuesOf(steps,first,start){
     };
     let taken=false;const take=()=>{if(!taken){taken=true;takes('strangle');takes('toll')}};
     // Dead trees that are cleared go down before anything else is told, and a seed that comes back rises from there.
-    let swept=false;const sweep=()=>{if(swept)return;swept=true;step.cleared.forEach((c,k)=>add(t+k*90,'clear',c));if(step.cleared.length)t+=SWEEP*.8+(step.cleared.length-1)*90};
+    let swept=false;const sweep=()=>{if(swept)return;swept=true;const list=step.cleared.filter(c=>!shown.has(c));list.forEach((c,k)=>add(t+k*90,'clear',c));if(list.length)t+=SWEEP*.8+(list.length-1)*90};
     const beats=story(step,before).filter(b=>!silent||!['pay','times','close'].includes(b.type)),source=beats.find(b=>b.type==='wake'&&!b.wave)?.cells[0]??0;
+    // What a tree heard is shown right before its news. Gives the time until the news can leave.
+    const fall=d=>{const b={type:'death',how:d.how,cells:[d.i],by:d.by,add:Math.round(d.add)},ms=DIE[d.how]*STUMP[d.how];shown.add(d);add(t,'fall',{b,early:0});add(t+ms,'thud',{b});return ms};
+    const cause=(m,w)=>{
+      if(!w)return 0;const here=x=>!shown.has(x)&&m.from.includes(x.i),dead=()=>step.deaths.find(d=>d.how!=='age'&&here(d));
+      if(m.key==='death'){const d=dead();return d?fall(d):0}
+      if(m.key==='birth'){const b=step.births.find(b=>b.forced&&!shown.has(b)&&b.by.every(i=>m.from.includes(i)));if(!b)return 0;shown.add(b);breedAt(b,t,prices.get(b));return land*.42}
+      if(m.key==='cleared'){const c=step.cleared.find(here);if(!c)return 0;const d=dead(),wait=d?fall(d)+80:0;shown.add(c);add(t+wait,'clear',c);return wait+SWEEP*.7}
+      return 0;
+    };
+    // One wave: causes, light to the listeners, their icons. The next wave starts as the last one reacts, and each wave is a little faster.
+    let marks=[];const quit=at=>{for(const b of marks)b.ms=Math.min(b.ms,at-b.at);marks=marks.filter(b=>b.ms>0)};
+    const tellWave=w=>{
+      const own=[...new Set(step.fires.filter(f=>f.wave===w&&!f.source.length).map(f=>f.i))],k=Math.max(.65,1-.07*w);let end=t;
+      if(own.length){add(t,'stir',{cells:own,woken:false,rank:0,web:null});end+=230}
+      const news=heardIn(step.fires,w).map(m=>{const at=t+cause(m,w);return {m,at,beats:newsOf(feed,m).beats.map(b=>({...b,at:at+b.at*k,ms:b.ms*k,...b.grow&&{grow:b.grow*k}}))}});
+      if(news.length)quit(Math.min(...news.map(n=>n.at))); // old marks leave when newer news starts
+      const hops=news.flatMap(n=>n.beats.filter(b=>b.kind==='hop').map(b=>({...b,key:n.m.key}))).sort((a,b)=>a.at-b.at);
+      for(const {m,at,beats} of news){add(at,'news',{m,beats:beats.filter(b=>b.kind!=='hop')});marks.push(...beats.filter(b=>b.kind!=='hop'))}
+      hops.forEach((b,n)=>add(b.at,'hear',{i:b.i,key:b.key,rank:!n?Math.min(12,2*w):feed==='queue'?Math.min(12,2*w+n):-1}));
+      t=Math.max(end,...hops.map(b=>b.at+220*k));
+    };
     for(const b of beats){
+      if(b.type==='wake')wakes[b.wave]=t;
+      if(b.type==='wake'&&feed){tellWave(b.wave);if(!step.fires.some(f=>f.wave>b.wave)){t+=180;quit(t)}continue}
+      if(b.type==='death'&&step.deaths.some(d=>shown.has(d)&&d.i===b.cells[0]&&d.how===b.how))continue;
       if(b.type!=='wake')sweep();
       if(b.type==='wake'){ // a ripple through the keys, away from the first tree
         const far=i=>b.wave?Math.max(Math.abs(i%N-source%N),Math.abs(Math.floor(i/N)-Math.floor(source/N))):0,rings=[...new Set(b.cells.map(far))].sort((a,c)=>a-c);
         for(const [k,d] of rings.entries())add(t+k*62,'stir',{cells:b.cells.filter(i=>far(i)===d),woken:!!b.wave,rank:k,web:b.wave&&!k&&before[source]&&ruleOf(before[source]).reach.roots?{i:source,...reachOf(before,source)}:null});
         t+=(rings.length-1)*62+230;
-      }else if(silent&&b.type==='total')t=flowCues(add,step,before,t,b.add);
+      }else if(silent&&b.type==='total'&&looks[look].tell!==undefined)taleCues(step,before,wakes,n?-1:planted);
+      else if(silent&&b.type==='total')t=flowCues(add,step,before,t,b.add);
       else if(b.type==='pay'){ // tree by tree, faster and higher each time
         let part=0,sum=b.sum-b.add;
         b.cells.forEach((c,k)=>{
@@ -441,13 +501,13 @@ function cuesOf(steps,first,start){
         if(list.at(-1)?.type==='land')t+=POP+FLY+200;
         add(t,'payout',{n:b.add});add(t+PAY*.2,'boom',{n:b.add});add(t+PAY*.82,'cash',{n:b.add});t+=PAY+60;id++;
       }else{
-        take();if(!fell){fell=true;breed(own,prices)}
+        take();if(!fell){fell=true;breed(own(),prices)}
         const early=b.how==='age'?b.cells.filter(i=>step.board[i]?.dead&&step.board[i].lived<step.board[i].genome.lifespan).length:0;
         add(t,'fall',{b,early});add(t+DIE[b.how]*STUMP[b.how],'thud',{b});t+={age:560,kill:600,toll:380}[b.how];
       }
     }
-    sweep();take();if(fell)t+=260;else breed(own,prices);breed(late,prices);breed(side,prices);
-    t+=steps[n+1]?200:0;add(t,'board',{board:step.board,soil:step.soil,past:step.past});before=step.board;
+    sweep();take();if(fell)t+=260;else breed(own(),prices);breed(late(),prices);breed(side,prices);
+    t=Math.max(t,stay)+(steps[n+1]?200:0);add(t,'board',{board:step.board,soil:step.soil,past:step.past});before=step.board;
   });
   return list.sort((a,b)=>a.at-b.at);
 }
@@ -461,11 +521,18 @@ function begin(c,now,quiet){
   const {b}=c;
   if(c.type==='plant'){
     knock(c.i,now,1.4);jolt(4);play('snap',0,1);show(420,(g,u)=>dust(g,middle(c.i),u),true);show(380,(g,u)=>burst(g,middle(c.i),u,1.3,['#69a04b','#abd16e','#fffdf2']));
-  }else if(c.type==='works'){if(!quiet)for(const i of c.cells)glow[i]={at:now,color:GROUNDS[kindAt(i)].color}
+  }else if(c.type==='tale'){roof=lowest();busy.tale=c.c
+  }else if(c.type==='unweb')busy.web=null;
+  else if(c.type==='knock')knock(c.i,now,c.force,c.color);
+  else if(c.type==='note')play(c.kind,c.rank,.6);
+  else if(c.type==='why')show(420,(g,u)=>{const [x,y]=middle(c.p.from);badge(g,c.p,x-22,y+4-Math.round(10*easeOutCubic(u)))});
+  else if(c.type==='works'){if(!quiet)for(const i of c.cells)glow[i]={at:now,color:GROUNDS[kindAt(i)].color}
   }else if(c.type==='stir'){
     if(c.web&&!looks[look].roots)busy.web=c.web;
     for(const i of c.cells){knock(i,now,.7,c.woken?'#8fe9ff':'#ffffff');if(c.woken)show(300,(g,u)=>{const [x,y]=middle(i);icon(g,'wake',x,y-26-Math.round(8*easeOutCubic(u)))})}
     play('activate',c.rank,.5);
+  }else if(c.type==='news'){if(!quiet)busy.news.push(c);
+  }else if(c.type==='hear'){knock(c.i,now,.8,EVENTS[c.key].color);if(c.rank>=0)play('score',c.rank,.5)
   }else if(c.type==='pop'){
     knock(c.i,now,.9,'#ffd23e');play('score',c.rank,.5);
     const text='+'+c.n;show(POP+FLY,(g,u)=>{
@@ -680,6 +747,17 @@ function tell(c,now,quiet,{play,knock,show,jolt}){
     play(c.hub?'boost':'snap',c.rank,1);jolt(c.hub?c.items[0].end?9:5:2);
   }
 }
+// News on its way: lit tiles, roads and rings on the ground, lights and icons in the air.
+const alpha=a=>Math.round(clamp(a)*255).toString(16).padStart(2,'0');
+function drawNews(g,now,ground){
+  if(!busy)return;if(ground)busy.news=busy.news.filter(n=>n.beats.some(b=>now<b.at+b.ms));
+  for(const {m,beats} of busy.news)for(const b of beats){
+    const u=(now-b.at)/b.ms,color=EVENTS[m.key].color;if(u<0||u>=1)continue;
+    if(!ground)art.over(g,feed,m,b,now);
+    else if(b.kind==='pad'||b.kind==='tread'){const a=Math.min(1,(now-b.at)/120,(1-u)/.35);for(const i of b.on==='source'?m.from:[b.i])if(!lift(i,now))frame(i,color+alpha(a),color+alpha(.5*a),view?0:press(i,now))}
+    else art.under(g,feed,m,b,now);
+  }
+}
 function drawGround(g,now){
   for(const [a,b] of busy.edges||[])strike(g,middle(a),middle(b),1,'#a8743a');
   for(const i of busy.focus||[])if(i>=0&&!lift(i,now))frame(i,'#ffffff','#ffffff1c',press(i,now));
@@ -711,7 +789,7 @@ const skip=()=>{if(busy)settle()};
 function run(result,text,{planted,wait=0,deal=false,ends=false}={}){
   const now=clock(),drop=planted!==undefined;last={board,soil,field,score,names,result,text,planted};coming=new Set(kids.values());
   $('story').replaceChildren();forget();
-  busy={list:[...(drop?[{at:now+DROP+wait,type:'plant',i:planted}]:[]),...cuesOf(result.steps,board,now+(drop?330+wait:60))],text,deal,ends,gained:0,names:namesOf(board),move:{result,before:board}};
+  busy={news:[],list:[...(drop?[{at:now+DROP+wait,type:'plant',i:planted}]:[]),...cuesOf(result.steps,board,now+(drop?330+wait:60),planted)],text,deal,ends,gained:0,names:namesOf(board),move:{result,before:board}};
   if(calm.matches)settle();else{say('Tap the board to skip.');update()}
 }
 // The same move again, to compare looks. Before the first move: the example, a Birch in front of Aspen.
@@ -831,16 +909,23 @@ $('trees').innerHTML=kinds.map((k,i)=>{
 }).join('');
 [...$('trees').children].forEach((b,i)=>{b.onclick=()=>choose(i)});
 $('year').onclick=()=>{thock(-4);later()};$('undo').onclick=()=>{thock(-7);back()};$('new').onclick=()=>{thock(-2);fresh(false)};$('run').onclick=()=>{thock(-2);fresh(true)};
-$('look').innerHTML=looks.map((l,i)=>'<option value="'+i+'">'+(i+1)+'  '+l.name+'</option>').join('');
-const showLook=i=>{skip();look=i;$('look').value=i;thock(i);replay()};
-$('look').onchange=e=>showLook(+e.target.value);$('again').onclick=()=>{thock(2);replay()};
+const numbered=looks.map((l,i)=>[l,i]),options=(name,list)=>'<optgroup label="'+name+'">'+list.map(([l,i])=>'<option value="'+i+'">'+(l.tell===undefined?i+1+'  ':'')+l.name+'</option>').join('')+'</optgroup>';
+$('look').innerHTML=options('Score styles',numbered.filter(([l])=>l.tell!==undefined))+options('Older, keys 1 to 9',numbered.filter(([l])=>l.tell===undefined));$('look').value=look;
+// Only the score styles can write numbers in four ways, and only Merging has ways to travel.
+const extras=()=>{const l=looks[look];$('digits').hidden=l.tell===undefined;$('way').hidden=l.tell!==4};extras();
+for(const [id,key,names] of [['way','way',teller.WAYS.map(w=>w.name)],['digits','style',digitStyles]]){const e=$(id);e.innerHTML=names.map((n,k)=>'<option value="'+k+'">'+n+'</option>').join('');e.value=how[key];e.onchange=()=>{skip();how[key]=+e.value;thock(6);replay()}}
+const showLook=i=>{skip();look=i;$('look').value=i;extras();thock(i);replay()};
+$('look').onchange=e=>showLook(+e.target.value);
+$('feed').innerHTML='<option value="">Events: as before</option>'+SETS.filter(s=>s.spark).map(s=>'<option value="'+s.key+'">Events: '+s.name+'</option>').join('');$('feed').value=feed;
+// The same move again with the other look, to compare.
+$('feed').onchange=e=>{skip();feed=e.target.value;try{localStorage.setItem(FEEDS,feed)}catch{}thock(5);replay()};$('again').onclick=()=>{thock(2);replay()};
 $('rate').onclick=()=>{base=clock();since0=performance.now();rate={1:2,2:.5,.5:1}[rate];$('rate').textContent=(rate===.5?'½':rate)+'×';thock(2)};
 document.addEventListener('keydown',e=>{
   if($('glossary').open||$('wardrobe').open)return;
   if(e.key==='Escape'&&pick.plant!==null&&$('word').hidden){choosing(NONE);if(shut())$('shop').focus();return}
   if(shut())return;
   const n=e.key.length===1?'qwet'.indexOf(e.key.toLowerCase()):-1;if(cards&&n>=0&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&e.target.tagName!=='SELECT'&&deck.hand[n]&&!busy?.deal)return take(deck.hand[n].id);
-  const i=+e.key-1;if(looks[i]&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&e.target.tagName!=='SELECT')showLook(i)});
+  const i=+e.key-1;if(looks[i]&&looks[i].tell===undefined&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&e.target.tagName!=='SELECT')showLook(i)});
 $('mix').innerHTML=hybridLooks.map((l,i)=>'<option value="'+i+'">'+l+'</option>').join('');
 $('kin').innerHTML=ways.map((n,k)=>'<option value="'+k+'">'+n+'</option>').join('');$('kin').onchange=e=>{way=+e.target.value;thock(5);update();styleList()};
 $('mix').onchange=e=>{setHybrid(+e.target.value);thock(4);update()};

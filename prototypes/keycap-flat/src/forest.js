@@ -71,12 +71,13 @@ const touches=(state,rule,from,to)=>reaches(state,rule.reach.roots?{range:1}:rul
 const pointsOf=rule=>rule.do.find(d=>abilityOf(d)==='points'),priceOf=rule=>rule.do.some(d=>d.verb==='activate')?rule.do.find(d=>d.to==='lifespan'):undefined;
 
 // One run of waves, told in the page's words.
-//   fires   by = which fires of this run woke this one, parts = why its multiplier is what it is, from = what it counted, before the multiplier
+//   fires   on = the event it answered, source = the cells that event came from (none for its own clock). by = which fires of this run woke this one, parts = why its multiplier is what it is, from = what it counted, before the multiplier
 //   worked  cells with a special ground that did something in this step
 //   paid    years a tree lost, deadly ones too: to a strangling tree, for being woken, for a birth
 function run(game,timers=[]){
   const {state,who}=game,first=state.chainLog.length,before=state.vitality,trees=[...state.trees],stumps=new Map([...state.cells.values()].filter(c=>c.snag).map(c=>[place(c),c.snag]));
-  const worn=new Map(trees.map(t=>[t,t.worn??0])),worked=new Set(),kindAt=i=>cellOf(state,i).ground,extra=new Map(trees.filter(t=>standsOn(state,t,'memory')).map(t=>[place(t),cellOf(state,place(t)).past]));state.onFar=c=>worked.add(place(c));runWaves(state,timers);
+  const worn=new Map(trees.map(t=>[t,t.worn??0])),worked=new Set(),kindAt=i=>cellOf(state,i).ground,extra=new Map(trees.filter(t=>standsOn(state,t,'memory')).map(t=>[place(t),cellOf(state,place(t)).past]));state.onFar=c=>worked.add(place(c));
+  const heard=new Map();state.onEvent=(ev,_,out)=>{for(const f of out)heard.set(f.tree.id,ev)};runWaves(state,timers);
   const log=state.chainLog.slice(first),rule=e=>ruleOf(who.get(e.listenerId)),me=e=>who.get(e.listenerId).i,living=new Map(trees.map(t=>[place(t),t]));
   const deaths=[],paid=[],cleared=[],fell=new Map(),cuts=new Map();
   // Nothing is planted during a run, so a cell held one tree, or one dead tree, or a tree that died.
@@ -105,7 +106,12 @@ function run(game,timers=[]){
     const land=(e.ground??[]).map(p=>({name:'ground',kind:p.kind,add:p.add,from:place(p)})),dirt=e.own-1-[...land,...boosts].reduce((n,b)=>n+b.add,0);
     return [...(dirt>1e-9?[{name:'dirt',add:dirt,from:place(m)}]:[]),...land,...boosts.sort((a,b)=>a.from-b.from)];
   };
-  const fires=log.map(e=>({i:me(e),wave:e.wave-1,base:e.base,own:e.own,value:e.value,toll:e.toll??0,by:e.wakers.map(w=>log.indexOf(w)).filter(k=>k>=0),parts:parts(e),
+  // A waking comes from the tree that woke it, a birth from both parents, everything else from the cell where it happened.
+  const sourceOf=e=>{
+    const ev=heard.get(e.listenerId);if(!ev)return [];const cell=place(ev.cell),who_=id=>who.get(id)?.i;
+    return ev.type==='activate'?[who_(ev.sourceId)??cell]:ev.type==='birth'?[...new Set([who_(ev.sourceId)??cell,who_(ev.affectedId)??cell])]:[cell];
+  };
+  const fires=log.map(e=>({i:me(e),on:e.event,source:sourceOf(e),wave:e.wave-1,base:e.base,own:e.own,value:e.value,toll:e.toll??0,by:e.wakers.map(w=>log.indexOf(w)).filter(k=>k>=0),parts:parts(e),
       from:e.base>0?e.targets.map(p=>({i:at(p),n:points(e,at(p))})).filter(p=>p.n>0):[]}));
   // Is j reached from i only through a Burrow? Then both ends worked.
   const cellAt=i=>cellOf(state,i),through=(i,j,reach)=>{const a=cellAt(i),b=cellAt(j);return linkOf(state,a.x,a.y)===b&&!covers(reach.roots?{range:1}:reach,b.x-a.x,b.y-a.y)};

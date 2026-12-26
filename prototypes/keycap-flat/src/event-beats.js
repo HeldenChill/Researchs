@@ -43,8 +43,18 @@ export const SETS=[
   {key:'spark',name:'Spark',line:'Follow one light along the ground.'},
   {key:'floor',name:'Floor',line:'Ground lights up. One small sign at the start.'},
   {key:'bubble',name:'Bubble',line:'Only the listener speaks.'},
-  {key:'track',name:'Track',line:'Quiet board. One strip tells the order.'}
+  {key:'track',name:'Track',line:'Quiet board. One strip tells the order.'},
+  // The Spark family: light goes from the news to each listener, and one icon stands over its head, as in the game.
+  {key:'icon',name:'Spark, icon',line:'The spark of set 2. The icon pops over the head.',spark:true},
+  {key:'carry',name:'Carry',line:'The icon itself runs over, then jumps on the head.',spark:true},
+  {key:'trail',name:'Trail',line:'The spark drops crumbs: who told whom.',spark:true},
+  {key:'root',name:'Root',line:'A root grows over, the light runs in it.',spark:true},
+  {key:'steps',name:'Steps',line:'Tile after tile lights up on the way.',spark:true},
+  {key:'split',name:'Split',line:'One spark leaves, then it splits.',spark:true},
+  {key:'ripple',name:'Ripple',line:'One ring rolls out. Who hears it, answers.',spark:true},
+  {key:'queue',name:'One by one',line:'Nearest first, each with its own note.',spark:true}
 ];
+export const SPARKS=SETS.filter(s=>s.spark).map(s=>s.key);
 // The light sets tell a whole chain within this many ms.
 export const BUDGET=6000;
 // More listeners than this at once share one bubble with a count.
@@ -65,13 +75,46 @@ function light(set,m){
   }[set]();
   return all(cause,chain(wait(Math.round(ms*.75)),news));
 }
+// ---------- the Spark family ----------
+// Places are [column, row] on the board and may lie between cells. A birth starts between its parents, other news at the nearest cell it came from.
+const SIDE=6,cell=i=>[i%SIDE,Math.floor(i/SIDE)],apart=([a,b],[c,d])=>Math.hypot(a-c,b-d);
+export function startOf(m,to){
+  const list=m.from.map(cell);
+  return m.key==='birth'||to===undefined?[0,1].map(k=>list.reduce((s,p)=>s+p[k],0)/list.length):list.sort((p,q)=>apart(p,cell(to))-apart(q,cell(to)))[0];
+}
+// The cells between the news and a listener, one step at a time, corners allowed.
+export function between(m,to){
+  const [x,y]=cell(to),list=[];let [a,b]=startOf(m,to).map(Math.floor);
+  while(a!==x||b!==y){a+=Math.sign(x-a);b+=Math.sign(y-b);const i=b*SIDE+a;if(i!==to&&!m.from.includes(i))list.push(i)}
+  return list;
+}
+const RUN=300,STEP=90,PACE=120,QUEUE=110,READ=900;
+// The news alone, without its cause: the game shows causes its own way. echo = one more caller of a tree that another moment lets answer.
+export function newsOf(set,m){
+  const land=l=>l.echo?wait(0):all(beat(320,'hop',{i:l.i}),beat(620,'pad',{i:l.i}),beat(READ,'head',{i:l.i})),run=l=>m.from.includes(l.i)?land(l):chain(beat(RUN,'run',{to:l.i}),land(l));
+  const far=l=>apart(startOf(m),cell(l.i)),near=[...m.to].sort((a,b)=>far(a)-far(b)),each=f=>all(...m.to.map(f)),runs=()=>each(run);
+  // The road stays after the light has passed. grow = how long it takes to reach the listener.
+  const road=()=>each(l=>m.from.includes(l.i)?land(l):all(beat(RUN+READ,'road',{to:l.i,grow:RUN}),run(l)));
+  const reach=far(near.at(-1))+.8;
+  const news={
+    icon:runs,carry:runs,split:runs,trail:road,root:road,
+    steps:()=>each(l=>{const way=between(m,l.i);return chain(all(wait((way.length+1)*STEP),...way.map((i,k)=>chain(wait((k+1)*STEP),beat(280,'tread',{i})))),land(l))}),
+    ripple:()=>all(beat(reach*PACE,'ripple',{reach}),each(l=>chain(wait(far(l)*PACE),land(l)))),
+    queue:()=>each(l=>chain(wait(near.indexOf(l)*QUEUE),run(l)))
+  }[set]();
+  return all(beat(420,'pad',{on:'source'}),news);
+}
+function sparkle(set,m){
+  const ms=CAUSE[m.key],cause=beat(ms,'cause');
+  return m.to.length?all(cause,chain(wait(Math.round(ms*.75)),newsOf(set,m))):cause;
+}
 // What is left to read after a single event, until the next press.
-const stays=(set,b)=>set==='bubble'?b.kind==='sign':set==='floor'?b.kind==='sign'||b.kind==='pad'&&b.i!==undefined:set==='spark'&&b.kind==='pad';
+const stays=(set,b)=>set==='bubble'?b.kind==='sign':set==='floor'?b.kind==='sign'||b.kind==='pad'&&b.i!==undefined:set==='spark'?b.kind==='pad':SPARKS.includes(set)&&(b.kind==='road'||b.kind==='pad'&&b.i!==undefined);
 
 function lightChain(set,waves){
   let t=0,m=0,end=0;const beats=[];
   for(const [w,wave] of waves.entries()){
-    const part=all(...wave.map(x=>tag(light(set,x),m++,w)));
+    const part=all(...wave.map(x=>tag((SPARKS.includes(set)?sparkle:light)(set,x),m++,w)));
     beats.push(...from(t,part));end=Math.max(end,t+part.ms);
     // The next wave starts as this one's last listener reacts: a reaction is the next cause.
     const hops=part.beats.filter(b=>b.kind==='hop').map(b=>b.at);
@@ -82,7 +125,7 @@ function lightChain(set,waves){
   for(const b of marks){const next=Math.min(...marks.filter(x=>x.w>b.w).map(x=>x.at));b.ms=Math.min(b.ms,next-b.at)}
   if(waves.length===1)for(const b of beats)if(stays(set,b))b.stay=true;
   const k=Math.min(1,BUDGET/end);
-  return {ms:Math.floor(end*k),beats:k<1?beats.map(b=>({...b,at:Math.floor(b.at*k),ms:Math.floor(b.ms*k)})):beats};
+  return {ms:Math.floor(end*k),beats:k<1?beats.map(b=>({...b,at:Math.floor(b.at*k),ms:Math.floor(b.ms*k),...b.grow&&{grow:b.grow*k}})):beats};
 }
 // Set 1: every wave is told in full, one after another, and each listener keeps its sign.
 function loudChain(waves){
@@ -108,7 +151,7 @@ export function perform(set,waves){
 }
 // The most signs and flying things over the trees at any moment. The strip counts as one.
 export function peak({beats}){
-  const over=['shout','travel','react','sign','spark'];
+  const over=['shout','travel','react','sign','spark','run','head','ripple'];
   return Math.max(0,...beats.map(b=>b.at+1).map(t=>
     beats.filter(b=>over.includes(b.kind)&&t>=b.at&&(b.stay||t<b.at+b.ms)).length+(beats.some(b=>b.kind==='step'&&t>=b.at)?1:0)));
 }

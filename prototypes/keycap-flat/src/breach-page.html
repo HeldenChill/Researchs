@@ -22,7 +22,7 @@ img{image-rendering:pixelated;display:block}
 /* A frame of two lines, used by everything one reads: plates and the big card. */
 .frame,#plates p{background:var(--panel);border:2px solid var(--moss);box-shadow:inset 0 0 0 2px var(--panel),inset 0 0 0 3px #27343a}
 #turn{position:absolute;left:20px;right:12px;top:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;pointer-events:none}#turn>*{pointer-events:auto}
-#turn>button,#try>*,#set select,#deck button,#sight>*{background:var(--panel);border:2px solid var(--line)}
+#turn>button,#try>*,#set select,#hear select,#deck button,#sight>*{background:var(--panel);border:2px solid var(--line)}
 #turn>button{padding:6px 16px 8px}
 #year{font-size:32px;border-color:var(--ink)!important}
 #turn>button:hover:not(:disabled),#try button:hover:not(:disabled),#deck button:hover,#sight button:hover{background:var(--ink);color:var(--panel)}
@@ -35,9 +35,9 @@ img{image-rendering:pixelated;display:block}
 #plates b{font-size:28px;font-weight:400;color:var(--ink);line-height:.9}
 #total{display:inline-block;color:var(--gold)!important;transform-origin:0 60%}
 #side{grid-area:side;display:flex;flex-direction:column;gap:8px;padding:18px 20px 12px 0;min-height:0}
-#try,#set,#pick,#sight{display:flex;gap:6px}
-#try>*,#set select,#deck button,#sight>*{padding:4px 8px 6px}
-#set select{padding-right:0}#skins{flex:1;background:var(--panel);border:2px solid var(--gold);padding:4px 8px 6px}#skins:hover{background:var(--ink);color:var(--panel)}#deck button{padding:4px 7px 6px}#look,#mix,#kin{flex:1;border-color:var(--gold)!important}
+#try,#set,#hear,#pick,#sight{display:flex;gap:6px}#try{flex-wrap:wrap}#try #look{flex:1 1 200px}#try #again{flex:1 0 auto}#try #way{flex:50}#hear #digits{flex:0 0 98px}
+#try>*,#set select,#hear select,#deck button,#sight>*{padding:4px 8px 6px}
+#set select,#hear select{padding-right:0}#skins{flex:1;background:var(--panel);border:2px solid var(--gold);padding:4px 8px 6px}#skins:hover{background:var(--ink);color:var(--panel)}#deck button{padding:4px 7px 6px}#look,#mix,#kin,#feed,#way,#digits{flex:1;border-color:var(--gold)!important}
 #view{border-color:var(--gold)!important}
 #deck{display:flex}#deck button+button{border-left:0}#deck button[aria-pressed=true]{background:var(--tab);color:var(--ink);border-color:var(--moss)}
 #say{color:var(--soft)}
@@ -100,10 +100,12 @@ img{image-rendering:pixelated;display:block}
 /* Without room for a column at the side, everything lies over the free corners of the board. */
 @media (max-width:1119px){
  #new span,#run span{display:none}#run b{text-transform:capitalize}#turn>button{padding:6px 10px 8px}#year{font-size:27px}
- .inrun #set,.inrun #pick{display:none}
+ .inrun #set,.inrun #hear,.inrun #pick,.inrun #way{display:none}.inrun #try #look{flex-basis:60px}
+ /* The board is free while a move is told. */
+ .telling #set,.telling #hear,.telling #pick{visibility:hidden}.telling #say{position:absolute;left:12px;bottom:10px}
  body{grid-template:"play" minmax(0,1fr) "bar" auto/minmax(0,1fr)}
  #side{grid-area:play;z-index:1;position:relative;padding:calc(var(--turn,55px) + 29px) 12px 10px;pointer-events:none}
- #try,#set,#pick{pointer-events:auto;max-width:330px}#say{max-width:330px;min-height:0;width:fit-content;background:var(--night);box-shadow:0 0 0 4px var(--night)}
+ #try,#set,#hear,#pick{pointer-events:auto;max-width:330px}#say{max-width:330px;min-height:0;width:fit-content;background:var(--night);box-shadow:0 0 0 4px var(--night)}
  #story{position:absolute;right:12px;bottom:10px;width:260px}
  #story li:not(.total):nth-last-child(n+4){display:none}
  #story .total{border-top:0;padding-top:0}
@@ -150,7 +152,8 @@ img{image-rendering:pixelated;display:block}
  <section id="shop" class="frame" tabindex="-1" aria-label="Shop" hidden></section>
 </main>
 <aside id="side" aria-label="Card and settings">
- <p id="try"><select id="look" aria-label="How the score is shown" title="How the score is shown. Keys 1 to 9"></select><button id="again">Example</button><button id="rate" title="Speed" aria-label="Speed">1×</button><button id="words" title="What every word on a card means">Words</button></p>
+ <p id="try"><select id="look" aria-label="How the score is shown" title="How the score is shown. Keys 1 to 9"></select><button id="words" title="What every word on a card means">Words</button><button id="again">Example</button><button id="rate" title="Speed" aria-label="Speed">1×</button><select id="way" aria-label="How points travel in Merging" title="How points travel in Merging"></select></p>
+ <div id="hear"><select id="feed" aria-label="How an event reaches the trees that hear it" title="How an event reaches the trees that hear it"></select><select id="digits" aria-label="How numbers are written" title="How numbers are written"></select></div>
  <div id="set"><select id="mix" aria-label="How a hybrid looks" title="How a hybrid looks"></select><button id="skins" title="How the cards look. New styles are won in runs">Card styles</button></div>
  <div id="pick"><div id="deck" role="group" aria-label="What can be planted"><button>Cards</button><button>All trees</button></div>
   <div id="sight"><select id="view" autocomplete="off" aria-label="How the board is drawn" title="How the board is drawn"><option value="flat">Flat</option><option value="3d">3D</option><option value="3d-sprites">3D flat</option></select><button id="spin-home" title="First view (R)" aria-label="First view (R)" hidden>↺</button></div></div>

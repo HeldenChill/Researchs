@@ -1,11 +1,12 @@
 // The event study page: press an event or the chain, watch the board react once. Nothing here is a video.
 // event-beats.js says when each part happens in each set, this file draws it from time alone. Trees and ground are the pixel page's.
 import {N,nameOf,apply,single,chainDemo} from './event-scenes.js';
-import {EVENTS,SETS,perform,peak} from './event-beats.js';
+import {EVENTS,SETS,SPARKS,perform,peak} from './event-beats.js';
+import {sparkArt,sign,ring,comet} from './spark-art.js';
 import {W,H,CLIFF,left,top,span,tile,sides,edge} from './land.js';
 import {canvas,tinted,clusterOf,OUT} from './pixel-trees.js';
 import {stand,spring,rise,sink,birth,dies,dust} from './life.js';
-import {icon,partIcon} from './icons.js';
+import {icon} from './icons.js';
 import {number,burst,arc,between,clamp,easeInQuad,easeOutCubic,easeInOutCubic,easeOutBack} from './pixel-fx.js';
 import {scoreAudio,keySound} from './score-audio.js';
 
@@ -14,7 +15,7 @@ const HEAD=64,SIDE=12,WIDE=N*W+2*SIDE,HIGH=HEAD+N*H+CLIFF+4,ox=WIDE/2-W/2,oy=HEA
 const stage=$('stage'),g=stage.getContext('2d');
 stage.width=WIDE;stage.height=HIGH;
 const middle=i=>[ox+left(i)+W/2,oy+top(i)+H/2],above=i=>{const [x,y]=middle(i);return [x,y-42]};
-const order=[...Array(N*N).keys()].sort((a,b)=>top(a)-top(b)||a-b);
+const art=sparkArt(middle,N),order=[...Array(N*N).keys()].sort((a,b)=>top(a)-top(b)||a-b);
 
 // ---------- ground ----------
 const sheet=canvas(WIDE,HIGH),faces=[];
@@ -29,7 +30,7 @@ const jump=(u,force)=>u<0||u>=1?0:Math.round((5*Math.cos(u*9)*(1-u)**2-9*Math.si
 const alpha=a=>Math.round(clamp(a)*255).toString(16).padStart(2,'0');
 
 // ---------- switches ----------
-let setKey='loud',now=false,rate=1,dim=true,words=false,sound=true,nobody=false;
+let setKey='icon',now=false,rate=1,dim=true,words=false,sound=true,nobody=false;
 const audio=scoreAudio(keySound(()=>sound));
 
 // ---------- one press ----------
@@ -49,7 +50,9 @@ function cues({style,scene,moments,beats,causes}){
   }else if(style==='now'){for(const b of beats)if(b.kind==='stir')add(b.at,'activate')}
   else for(const w of scene.waves.keys()){
     // One note for each wave, rising: the order of a chain can be heard.
-    const news=beats.find(b=>b.w===w&&b.kind!=='cause');
+    const heads=beats.filter(b=>b.w===w&&b.kind==='head').sort((a,b)=>a.at-b.at),news=heads[0]??beats.find(b=>b.w===w&&b.kind!=='cause');
+    // One by one: every icon has its own note, and they climb.
+    if(style==='queue'&&heads.length>1){heads.forEach((b,k)=>add(b.at,'score',Math.min(12,2*w+k)));continue}
     if(news)add(news.at,...(scene.waves.length>1?['score',Math.min(12,2*w)]:SOUNDS[moments[news.m].key]));
   }
   return list;
@@ -57,7 +60,7 @@ function cues({style,scene,moments,beats,causes}){
 // In the light sets and in the game's look the clearing tree is pointed at. Set 1 stays as it was built.
 const light=style=>!['loud','now','still'].includes(style);
 // Every tile that jumps during this press: {i, at, force, color}.
-function hitsOf({style,moments,beats,causes}){
+function hitsOf({style,moments,beats,causes,known}){
   const hits=[],hit=(i,at,force,color='#ffffff')=>hits.push({i,at,force,color});
   for(const b of causes){
     const m=moments[b.m];
@@ -72,6 +75,8 @@ function hitsOf({style,moments,beats,causes}){
     if(b.kind==='shout')for(const i of m.from)hit(i,b.at,1.1,c);
     if(b.kind==='react')hit(b.i,b.at,1.5,c);
     if(b.kind==='hop')hit(b.i,b.at,.8,c);
+    // A tile with a tree on it only lights up: a tree that jumps has heard something.
+    if(b.kind==='tread'&&!known[b.i])hit(b.i,b.at,.45,c);
   }
   return hits;
 }
@@ -139,7 +144,6 @@ function cellTrees(i,t,press){
 }
 
 // ---------- signs ----------
-const sign=key=>partIcon('when',{when:{on:EVENTS[key].on}});
 // A sign on a dark plate with a bright edge. big = the sign at twice its size.
 function plate(key,x,y,big,scale=1){
   if(scale<=.05)return;
@@ -158,25 +162,15 @@ function bubble(key,x,y,count,scale){
   g.drawImage(sign(key),count?x0+4:Math.round(x-a/2),Math.round(y-a/2),a,a);
   if(count&&scale>.8)number(g,'×'+count,[x0+w-12,y],11,'gain');
 }
-// A ring that runs over the ground.
-function ring(x,y,u,color,far=40){
-  if(u<=0||u>=1)return;const r=6+far*easeOutCubic(u),n=Math.round(r*2.4);
-  g.fillStyle=color;g.globalAlpha=1-between(u,.55,1);
-  for(let k=0;k<n;k++){const a=k/n*Math.PI*2;g.fillRect(Math.round(x+Math.cos(a)*r)-1,Math.round(y+Math.sin(a)*r*.5)-1,2,2)}
-  g.globalAlpha=1;
-}
-// A head of light with a tail, along the points at(0) to at(1).
-function comet(at,u,color){
-  for(let k=6;k>=0;k--){const [x,y]=at(u-k*.06),w=k<1?5:k<3?4:k<5?3:2;g.fillStyle=OUT;g.fillRect(Math.round(x-w/2)-1,Math.round(y-w/2)-1,w+2,w+2);g.fillStyle=k?color:'#fffdf2';g.fillRect(Math.round(x-w/2),Math.round(y-w/2),w,w)}
-}
-
 // What lies on the ground, under the trees.
 function ground(t,press){
   for(const b of run.beats){
+    art.under(g,run.style,run.moments[b.m],b,t);
+    if(b.kind==='tread'){const u=(t-b.at)/b.ms,c=EVENTS[run.moments[b.m].key].color;if(u>=0&&u<1)edge(g,ox+left(b.i),oy+top(b.i)+press[b.i],c+alpha(1-u),c+alpha(.6*(1-u)))}
     if(b.kind!=='shout'&&b.kind!=='react'&&b.kind!=='pad')continue;
     const m=run.moments[b.m],color=EVENTS[m.key].color,u=(t-b.at)/b.ms;
-    if(b.kind==='shout'){const [x,y]=spot(m);ring(x,y+3,u,color,46);ring(x,y+3,u-.25,'#fffdf2',34)}
-    if(b.kind==='react'){const [x,y]=middle(b.i);ring(x,y+3,u,color,30)}
+    if(b.kind==='shout'){const [x,y]=spot(m);ring(g,x,y+3,u,color,46);ring(g,x,y+3,u-.25,'#fffdf2',34)}
+    if(b.kind==='react'){const [x,y]=middle(b.i);ring(g,x,y+3,u,color,30)}
     if(b.kind==='pad'&&t>=b.at){
       // A tile lights in the colour of the news. It comes fast and leaves gently.
       const a=Math.min(1,(t-b.at)/120,b.stay?1:Math.max(0,(1-u)/.35));
@@ -210,7 +204,7 @@ function air(t){
     }
     if(b.kind==='travel'&&u<1){
       const [sx,sy]=spot(m),to=above(b.to),at=k=>arc([sx,sy-50],to,easeInOutCubic(clamp(k)),28);
-      comet(at,u,color);plate(m.key,...at(u),false,1.25);
+      comet(g,at,u,color);plate(m.key,...at(u),false,1.25);
     }
     // The sign slams down on the listener and stays there until the next press.
     if(b.kind==='react'){
@@ -220,8 +214,9 @@ function air(t){
     }
     if(b.kind==='points'){const [x,y]=above(b.i),pop=1-easeOutCubic(clamp(u*3));number(g,'+'+b.n,[x,y-18-6*easeOutCubic(clamp(u))],12*(1+.7*pop),'gain')}
     if(b.kind==='fade'&&u<1){const [sx,sy]=spot(m);for(let j=0;j<10;j++){const a=j*Math.PI/5,r=6+18*easeOutCubic(u);g.fillStyle='#8d958f';if(u<.5+j%3*.2)g.fillRect(Math.round(sx+Math.cos(a)*r),Math.round(sy-50+Math.sin(a)*r*.6),2,2)}}
+    art.over(g,style,m,b,t);
     // Set 2. One light along the ground.
-    if(b.kind==='spark'&&u<1){const [ax,ay]=spot(m),[bx,by]=middle(b.to);comet(k=>arc([ax,ay+4],[bx,by+4],easeInOutCubic(clamp(k)),10),u,color)}
+    if(b.kind==='spark'&&u<1){const [ax,ay]=spot(m),[bx,by]=middle(b.to);comet(g,k=>arc([ax,ay+4],[bx,by+4],easeInOutCubic(clamp(k)),10),u,color)}
     // Sets 2, 3 and 4: signs that do not fly.
     if(b.kind==='sign'&&(b.stay||u<1)){
       if(style==='bubble'){
@@ -320,8 +315,11 @@ function choose(key){
   mode(false);
   if(last?.kind==='wave')last={kind:'chain'};
   again();
+  document.querySelector(`[data-set=${key}]`).scrollIntoView({block:'nearest'});
 }
-for(const [n,set] of SETS.entries()){
+// The newest family stands first, the first five sets below it. The arrow keys go the same way round.
+for(const [n,set] of [...SETS.entries()].sort(([a,s],[b,z])=>!!z.spark-!!s.spark||a-b)){
+  if(set===SETS[0]||set.key===SPARKS[0])$('sets').append(make('h2',{textContent:set.spark?'New, from Spark':'The first five'}));
   const chain=perform(set.key,DEMO.waves),most=peak(chain),b=make('button');
   b.dataset.set=set.key;b.setAttribute('aria-pressed',set.key===setKey);
   b.append(make('b',{textContent:'Set '+(n+1)+' · '+set.name}),make('span',{textContent:set.line}),make('small',{textContent:'Chain '+(chain.ms/1000).toFixed(1)+' s, at most '+most+(most===1?' sign or light':' signs or lights')+' at once'}));

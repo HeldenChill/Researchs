@@ -4,11 +4,37 @@
 
 ## Resume here
 
+State at the end of the session of 2026-12-26, for a new session:
+
+1. **Both looks are in the game page** [breach-trees.html](../docs/explorations/forest-bloom-word-game/breach-trees.html), on the owner's request: the [five score styles](#in-the-game-page-2026-12-26) and the [eight Spark event sets](2026-12-25-forest-bloom-event-feedback-session.md#newest-the-eight-spark-sets-are-in-the-game-page-2026-12-26). It starts on Merging and on Spark, icon. Merging is decided by the owner, **Spark, icon is only my start value**.
+2. **The owner has judged neither in the game.** I last asked: with Merging, can you follow where the points come from? No answer yet, the session was closed. Ask that first, then which event set stays clear when an Aspen wakes many trees. One question at a time.
+3. **Then the vocabulary:** [Problem 1](#problem-1-vocabulary). Linden, random and absorbing age have no true words.
+4. **Older open questions:** no full run reported with the card rules. Is choosing cards clear? Is Linden worth planting?
+5. **Git:** on `main`, nothing of this session is committed, the owner has not asked. New files that git does not know yet: `feed-check.mjs`, `src/score-art.js`, `src/spark-art.js` in `prototypes/keycap-flat`. The study page and its first sources are in `a550807`.
+6. **Known faults, not repaired:** `forest-check.mjs` "not yet grown: later" and `breach-check.mjs` part `moving` were red before this session. `breach-check.mjs` parts `births`, `fresh` and `looks on a year` use the real clock: each failed once and passed when run alone. Chain map covers the treetops of the back corner on a laptop.
+7. **Not checked:** motion and sound of all of it. In 3D only Merging and Receipt, and the event set Root. A whole run with the new looks was not played, only the parts `told` and `phone` of `run-page-check.mjs`.
+8. **CPU:** `breach-check.mjs` at a cap of 40 reached 107% for a moment, 7 seconds over 70. Use `-percent 30` and `ONLY=<part>`, one after the other.
+
+Lessons: [playbook v3.71](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#port-looks-2026-12-26).
+
+## In the game page (2026-12-26)
+
+Owner: "ok, port all other scoring method to demo for me". Built in the [game page](../docs/explorations/forest-bloom-word-game/breach-trees.html): all five styles are in the style dropdown under "Score styles", the nine old looks stay below, keys 1 to 9 still belong to them. The page starts on the decided look: Merging, Grow first, Like now, Root size 4. Two more dropdowns: the nine ways to travel (Merging only) and the four kinds of numbers. **Not judged by the owner yet.** Uncommitted.
+
+- **How the port was solved:** births and deaths that a tree heard are told inside the chain, before the score. All other deaths come after the score is in. Roots lie under the trees in flat and 3D. Chains that pay by themselves each pay into the score, so a run's target moves with them. A sign shows where each multiplier comes from.
+- The board steps aside while a panel is open: left for Receipt, down for Two boxes and Chain map. On a laptop Chain map still covers the tops of the trees in the back corner.
+- With the event set Root chosen, the roots of Merging grow only when the score starts, so there are never two root nets at once.
+- On a phone the settings hide while a move is told. The root size slider is only on the study page.
+- Code: `score-art.js` draws the styles for both pages, `taleCues()`, `stepAside()` and `teller` in `breach.js`. After the split the study page drew the same 192 pictures as before, and its own check passed 40 plays. That check found a lost import (`rise`) that the pictures had missed.
+- Check: `feed-check.mjs` with `WHAT=look`, `WHAT=way` or `WHAT=digits` (also `VIEW=3d`, `SHOTS=<folder>`). Same score every time. A big planting takes 7.8 to 8.8 s with the new styles, 10.6 to 12.2 s with the old look Acorns. Motion and sound not judged by me.
+
+## Before the port
+
 - **Decided by the owner (2026-12-26): "ok with root size 4, record this decision".** The score look is **Merging**, points travel as **Grow first**, numbers **Like now**, **Root size 4**. The score rule itself stays as it is. Size 4 is the start value of the study page (`thick=4` in `score-study.js`).
-- **Not answered: the port.** I asked twice if this look may go into the game page `breach-trees.html`. The owner named the size and closed the session. So ask once at the start, then port. The game page is unchanged.
+- **The port, answered since, see above.** I had asked twice if this look may go into the game page `breach-trees.html`. The owner named the size and closed the session. That was the state before the port.
 - **After the port:** the vocabulary, see [Problem 1](#problem-1-vocabulary). The wish of the owner is to break words down further, so that Linden, random and absorbing age can be said.
 - **Still open from before:** no run reported yet with the new rules. Is choosing cards clear? Is Linden worth planting? See [cards pay](2026-12-26-forest-bloom-cards-pay-session.md#resume-here).
-- **State of git:** simulator and bots are committed in `a17dfcf`, shared config in `7f9451d`, both not pushed. The study page, its sources, these notes and the playbook are not committed. The owner has not asked for it.
+- **State of git, stale, see Resume here:** simulator and bots are committed in `a17dfcf`, shared config in `7f9451d`, both not pushed. The study page, its sources, these notes and the playbook are not committed. The owner has not asked for it.
 
 ### What the port has to solve
 

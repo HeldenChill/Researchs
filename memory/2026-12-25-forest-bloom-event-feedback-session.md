@@ -1,10 +1,45 @@
-# Forest_Bloom · Event feedback study, five sets · 2026-12-25
+# Forest_Bloom · Event feedback study, thirteen sets · 2026-12-25 and 2026-12-26
 
-**Resume here for event feedback.** A standalone page where each event a tree can hear can be pressed and watched, in five feedback sets, with a real chain. The pixel page is unchanged.
+**Resume here for event feedback.** A standalone page where each event a tree can hear can be pressed and watched, in thirteen feedback sets, with a real chain. Eight of the thirteen sets are also in the game page.
 
-Absolute path: `D:\Projects\Research\docs\explorations\forest-bloom-word-game\event-feedback.html` ([open](../docs/explorations/forest-bloom-word-game/event-feedback.html)). It opens straight in a browser, no server.
+Absolute path: `G:\Projects\Researchs\docs\explorations\forest-bloom-word-game\event-feedback.html` ([open](../docs/explorations/forest-bloom-word-game/event-feedback.html)). It opens straight in a browser, no server.
 
-## Direction from the owner (2026-12-25, newest)
+## Newest: the eight Spark sets are in the game page (2026-12-26)
+
+**Resume here.** Owner: "adding all these event feedback to breach-trees.html for me, and a dropdown to select event". Built: dropdown **Events** at the side of the [game page](../docs/explorations/forest-bloom-word-game/breach-trees.html), sets 6 to 13 plus "as before". A choice replays the last move and is kept in the browser. Starts on Spark, icon. **Not judged yet**, no set picked. Uncommitted.
+
+- **Order in the game changed while a set is chosen:** a death, clearing or birth that a tree heard is now shown right before its news. Before, all trees flashed first and the causes came after the score. Causes nobody heard stay where they were. "As before" keeps the old order.
+- A tree woken by several trees gets a light from each, but one icon.
+- Root: far roots hang on nearer trees, since the Aspen can wake 15 trees at once and 15 single roots were a mess.
+- Sets 1 to 5 are not in the game. Loud needs a dark board, Track needs a strip.
+- Code: `heardIn()` in `tally.js` (who heard what), `on` and `source` of each fire in `forest.js`, `newsOf()` in `event-beats.js`, drawing for both pages in `spark-art.js`, `tellWave()` and `drawNews()` in `breach.js`. The simulator only hands the listeners to its `onEvent` hook, no rule changed.
+- Check: `feed-check.mjs` plays every choice on the page (`ONLY=root`, `VIEW=3d`, `SHOTS=<folder>`). Same score for all nine, 10.4 to 12.2 s for a big planting.
+- Red before this work, not repaired: `forest-check.mjs` "not yet grown: later", `breach-check.mjs` part `moving`.
+- Next: ask which set feels right in real play, above all with 15 trees woken at once. The page also has the score styles now, so ask in the order given in [Resume here](2026-12-26-forest-bloom-score-styles-session.md#resume-here) of the score note.
+- Lessons: [playbook v3.71](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#port-looks-2026-12-26).
+
+## Eight more sets from Spark, on the study page (2026-12-26)
+
+Owner: "make more Set of event-feedback for me (5-10), i like Spark, but i still one icon show of in tree head like game right now in it". So **Spark is liked**, plus one icon over the head of the listener as the game does it. Built as sets 6 to 13 in the same page, shown first. 
+
+Same in all eight: light leaves the event, the listener's tile lights, the tree jumps, one icon rises over its head with the game's own move. No sign at the source. The icon is the sign of the event (sprout, lightning, skull, axe, heart), the game shows lightning for all of them.
+
+| Set | The way of the light | Chain |
+|---|---|---|
+| 6 Spark, icon | the spark of set 2 | 5.9 s |
+| 7 Carry | the icon itself runs over and jumps on the head | 5.9 s |
+| 8 Trail | the spark drops crumbs that stay: who told whom | 5.9 s |
+| 9 Root | a root grows over, the light runs in it (colors of the roots in the score look) | 5.9 s |
+| 10 Steps | tile after tile lights up. Only empty tiles jump, a tree that jumps has heard something | 5.0 s |
+| 11 Split | one spark leaves, then it splits | 5.9 s |
+| 12 Ripple | one ring, each listener answers as it passes | 5.2 s |
+| 13 One by one | nearest first, each icon has its own rising note | 6.0 s |
+
+- **The chain changed with the rules, not by choice:** Linden is a hub since `bb91041`, so no birth happens inside a chain. The same board now gives seven waves with five woken at once and no birth. All sets play this new chain. Birth is still there as a single event.
+- Files as below, `SPARKS`, `sparkle()` in `event-beats.js`, drawing under "the Spark family" in `events.js`.
+- Not judged by Claude: motion and sound, only still pictures.
+
+## Direction from the owner (2026-12-25)
 
 Owner: **"i need a clear feedback, not forest answer more often. it need to be balance, it can does not answer more often, but when a chain start, it need to be clear and hook, and understandable".**
 
@@ -18,7 +53,7 @@ Owner: **"i need a clear feedback, not forest answer more often. it need to be b
 - **Simpler wording, same score:** in `scoreRun` a value is multiplied by its m wakers and then split by m, which cancels. So: "add my points and what I received, multiply, give the full result to every tree that woke me".
 - **Then asked:** is the current set enough for a core game from start to end?
 
-## Resume here
+## State on 2026-12-25
 
 - **State:** built and checked by Claude, **not judged by the owner.** The owner's last words on 2026-12-25: **"ok, it enough now. ... We will continue in other session".** That is no pick. Do not read a chosen set into it, and do not know whether they tried the lighter sets.
 - **Pending question:** which set, or which mix, for chains; is the speed right; which events still feel unclear.

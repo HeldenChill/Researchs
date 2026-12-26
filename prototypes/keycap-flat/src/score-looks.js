@@ -73,4 +73,6 @@ export const looks=[
     },
     fly:(g,a,b,ms,hop,n)=>swarm(g,a,b,ms,hop,pieces(n,5),18,20,(x,y)=>{box(g,INK,x-2,y-2,5);box(g,part.count,x-1,y-1,3)})},
   {name:'Numbers and list',list:true},
+  // The five styles of the score study page. tell = which one, drawn by score-art.js.
+  {name:'Merging',tell:4,roots:true},{name:'Receipt',tell:0},{name:'Two boxes',tell:1},{name:'One number',tell:2},{name:'Chain map',tell:3},
 ];

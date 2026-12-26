@@ -1,7 +1,7 @@
 // Checks that the told score and deaths match the simulator: hand-worked cases, then random boards. About a second.
 import assert from 'node:assert/strict';
 import {KINDS,START,pure,plant,year,childrenOf} from './src/forest.js';
-import {story,flow,birthClock} from './src/tally.js';
+import {story,flow,birthClock,heardIn} from './src/tally.js';
 
 const near=(a,b,note)=>assert.ok(Math.abs(a-b)<1e-6,(note||'')+' '+a+' is not '+b),empty=()=>Array(36).fill(null),dry=()=>Array(36).fill(0),kind=name=>KINDS.findIndex(k=>k.name.endsWith(name));
 const alive=(b,i)=>!!b[i]&&!b[i].dead,touch=(a,b)=>a!==b&&Math.max(Math.abs(a%6-b%6),Math.abs(Math.floor(a/6)-Math.floor(b/6)))<=1;
@@ -35,7 +35,7 @@ const clocked=steps=>{
 const births=(n,more)=>Array.from({length:n},()=>more);
 for(let a=0;a<=12;a++)for(let b=0;b<=12;b++)for(let c=0;c<=12;c+=3)clocked([{births:[...births(a,{forced:true}),...births(b,{forced:false})]},{births:births(c,{free:true,forced:true})}]);
 const cards=[...KINDS.keys()].map(pure);for(let a=0;a<14;a++)for(let b=a+1;b<14;b++)cards.push(...childrenOf(pure(a),pure(b)));
-let seed=23,paid=0,deaths=0,deep=0,pieces=0,shared=0;const rnd=n=>(seed=seed*16807%2147483647)%n;
+let seed=23,paid=0,deaths=0,deep=0,pieces=0,shared=0;const calls={};const rnd=n=>(seed=seed*16807%2147483647)%n;
 for(let n=0;n<400;n++){
   const card=()=>rnd(2)?cards[rnd(14)]:cards[rnd(cards.length)],board=empty().map(()=>{const r=rnd(10);if(r<3)return null;const c=card();return r<4?{dead:true,...c,lived:rnd(9),stood:rnd(2)}:{...c,age:rnd(c.genome.lifespan),worn:0}}),d=dry().map(()=>rnd(4)),free=board.findIndex(c=>!c),mine=card();
   for(const [result,first] of [[plant(board,d,free,mine,n+1),put(board,free,mine)],[year(board,d,n+1),board]]){
@@ -44,6 +44,16 @@ for(let n=0;n<400;n++){
     for(const step of result.steps){
       const beats=story(step,before),told=new Map();
       for(const f of step.fires)for(const p of f.parts)if(p.name==='dirt')assert.ok(p.add>=Math.min(ground[f.i],step.soil[f.i])/4-1e-9,'dirt piece');else assert.ok(p.from!==f.i&&alive(before,p.from));
+      // Every tree that acts is told once, with the place its news came from. Only its own clock has none. In a chain that news happened in the step.
+      for(let w=0;w<=Math.max(-1,...step.fires.map(f=>f.wave));w++){
+        const mine=step.fires.filter(f=>f.wave===w),moments=heardIn(step.fires,w),heard=moments.flatMap(m=>m.to.filter(l=>!l.echo).map(l=>l.i));
+        assert.deepEqual([...heard].sort((a,b)=>a-b),[...new Set(mine.filter(f=>f.on!=='timer').map(f=>f.i))].sort((a,b)=>a-b),'heard once');
+        for(const m of moments){
+          calls[m.key]=(calls[m.key]??0)+1;assert.ok(m.from.length&&m.from.every(i=>i>=0&&i<36),m.key);if(!w)continue;
+          if(m.key==='woken')assert.ok(step.fires.some(f=>f.wave===w-1&&f.i===m.from[0]),'the caller acted one wave before');
+          else assert.ok({death:step.deaths,cleared:step.cleared}[m.key]?.some(x=>x.i===m.from[0])??step.births.some(b=>b.by.every(i=>m.from.includes(i))),m.key+' has its cause');
+        }
+      }
       const {waves,roots}=flow(step,before),handed=new Map();
       for(const c of waves.flat()){
         near(c.from.reduce((a,p)=>a+p.n,0)+c.absorbed,c.sum,'counted pieces');near(c.parts.at(-1)?.now??c.sum,c.value,'the last part gives the value');near(handed.get(c.i)??0,c.absorbed,'handed over before it is used');
@@ -67,3 +77,4 @@ for(let n=0;n<400;n++){
 }
 assert.ok(paid>300&&deaths>1000&&deep>20&&shared>20&&crowded>50,[paid,deaths,deep,shared,crowded].join());
 console.log(`Tally: hand-worked cases, ${paid} scores, ${deaths} deaths, ${deep} long chains and ${pieces} counted pieces OK`);
+assert.deepEqual(Object.keys(calls).sort(),['birth','cleared','death','planted','woken'],JSON.stringify(calls));console.log('ok: moments heard',JSON.stringify(calls));

@@ -1,3 +1,4 @@
+import {EVENTS} from './event-beats.js';
 // Turns one step from forest.js into beats a player can follow. No drawing here, and only birthClock() knows times.
 //   wake  {cells}                       trees that are woken together
 //   pay   {s,cells:[{i,n}],add,sum}     one kind of tree pays, sum = shown so far. into = the tree that collects, or none
@@ -34,6 +35,16 @@ export function story({fires,gained,deaths},board){
   const old=deaths.filter(d=>d.how==='age');if(old.length)beats.push({type:'death',how:'age',cells:old.map(d=>d.i),by:[],add:0});
   return beats;
 }
+
+// Who heard what in one wave, as moments for event-beats.js: {key, from: cells, to: [{i}]}. The same news from the same place is one moment.
+// A tree woken by several trees answers once. Its other callers only send their light: echo.
+export function heardIn(fires,wave){
+  const list=new Map(),add=(key,from,l)=>{const id=key+from.join(),m=list.get(id)??list.set(id,{key,from,to:[]}).get(id);if(!m.to.some(x=>x.i===l.i))m.to.push(l)};
+  for(const f of fires)if(f.wave===wave&&f.source.length)add(KEYS[f.on],f.source,{i:f.i});
+  for(const f of fires)if(f.wave===wave&&f.on==='activate')for(const j of new Set(f.by.map(k=>fires[k].i)))if(j!==f.source[0]&&j!==f.i)add('woken',[j],{i:f.i,echo:true});
+  return [...list.values()];
+}
+const KEYS=Object.fromEntries(Object.entries(EVENTS).map(([key,e])=>[e.on,key]));
 
 // The births of a year on a clock. A group is told together: births that trees force, then trees side by side, step by step.
 // land = how long one birth is shown, gap = the time between two births of a group. Two seconds at most for all: births move closer, and with several groups each is shown faster.

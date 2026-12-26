@@ -17,6 +17,7 @@ try{
   const picture=()=>p.$eval('#stage',c=>c.toDataURL()),data=()=>p.evaluate(()=>({...document.body.dataset}));
   const rest=await picture();
   const sheets={new:[],now:[]};
+  await p.click('[data-set=loud]');await p.evaluate(()=>step(3));
   for(const mode of ['new','now']){
     await p.click('#'+mode);
     for(const key of Object.keys(EVENTS)){
@@ -71,7 +72,7 @@ try{
     const {ms,beats}=perform(set.key,demo.waves),frames=[];let at=0;
     await p.click('#chain');
     for(let w=0;w<demo.waves.length;w++){
-      const mine=beats.filter(b=>b.w===w),first=mine.find(b=>b.kind!=='cause');
+      const mine=beats.filter(b=>b.w===w),first=mine.find(b=>b.kind==='head')??mine.find(b=>b.kind!=='cause');
       // Loud: the moment the news is in flight. Light: the moment it has landed.
       const t=set.key==='loud'?(mine.find(b=>b.kind==='travel')??first).at+200:first?first.at+(set.key==='spark'?330:230):mine[0].at+500;
       await run(t-at);at=Math.ceil(t/16)*16;frames.push(await picture());
@@ -82,13 +83,14 @@ try{
     const end=await data();
     assert.equal(end.playing,'',set.key+' chain ends');
     assert.equal(end.heard,told(demo.waves),set.key+' chain: who was told');
-    if(set.key==='track')assert.deepEqual(await chips(),['Planted','Woken×6','Birth','Death','Cleared','Woken×3','Woken']);
+    if(set.key==='track')assert.deepEqual(await chips(),['Planted','Woken×5','Death','Cleared','Woken×3','Woken']);
   }
-  // Still on the track: a step of the strip plays that wave again.
+  // On the track, a step of the strip plays that wave again.
+  await p.click('[data-set=track]');await p.click('#chain');await run(perform('track',demo.waves).ms+900);
   await p.click('#strip button:nth-child(2)');await run(300);
   assert.equal((await data()).playing,'wave');await run(3000);
   assert.equal((await data()).heard,told([demo.waves[1]]));
-  assert.equal((await chips()).length,7,'the strip stays whole');
+  assert.equal((await chips()).length,6,'the strip stays whole');
   await p.click('#words');await p.click('#chain');await run(12000);
   assert.equal(await p.$eval('#say',e=>e.textContent),'Wave 7 of 7: Nobody heard a death.');
   await p.click('#words');await p.click('#now');await run(6000);

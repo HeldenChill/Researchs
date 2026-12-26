@@ -1,7 +1,7 @@
 // Checks the event study without a page: who hears each event, and the order the beats are told in.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {EVENTS,SETS,BUDGET,wait,beat,chain,all,stagger,newScript,nowScript,perform,peak} from './src/event-beats.js';
+import {EVENTS,SETS,SPARKS,BUDGET,wait,beat,chain,all,stagger,newScript,nowScript,perform,peak} from './src/event-beats.js';
 import {BOARD,SCENES,heard,nameOf,single,chainDemo,apply} from './src/event-scenes.js';
 
 const first=(list,kind)=>Math.min(...list.filter(b=>b.kind===kind).map(b=>b.at));
@@ -76,15 +76,14 @@ test('the look like the game now lights the listener before its cause, as the pi
 });
 
 // ---------- the real chain and the light sets ----------
-const demo=chainDemo(),LIGHT=['spark','floor','bubble','track'];
+const demo=chainDemo(),FOUR=['spark','floor','bubble','track'],LIGHT=[...FOUR,...SPARKS];
 const told=waves=>waves.map(w=>w.map(m=>m.key+':'+m.to.length).sort().join(' '));
 
-test('the chain comes from the simulator: seven waves, all five events, six woken at once',()=>{
-  assert.deepEqual(told(demo.waves),['planted:1','woken:6','birth:1 death:1','cleared:1','woken:3','woken:1','death:0']);
+test('the chain comes from the simulator: seven waves, five woken at once, and no birth since Linden only lets trees breed at the end of a year',()=>{
+  assert.deepEqual(told(demo.waves),['planted:1','woken:5','death:1','cleared:1','woken:3','woken:1','death:0']);
   const [,, third,fourth]=demo.waves,name=i=>nameOf(i,demo.board);
-  assert.deepEqual(third.flatMap(m=>m.to.map(l=>name(l.i))).sort(),['Cypress','Rowan']);
+  assert.deepEqual(third.flatMap(m=>m.to.map(l=>name(l.i))).sort(),['Rowan']);
   assert.equal(third.find(m=>m.key==='death').how,'kill');
-  assert.equal(third.find(m=>m.key==='birth').from.length,2);
   assert.equal(fourth[0].from.length,2,'Rowan clears two stumps');
   assert.equal(demo.waves.at(-1)[0].how,'toll');
 });
@@ -96,7 +95,18 @@ test('the board after the chain: the planting stands, the cleared cells are empt
   assert.ok(end[last].dead);
 });
 
-test('five sets, the first is the one already built',()=>{
+test('one icon stands over each listener as it reacts, and nothing else carries a sign',()=>{
+  assert.equal(SPARKS.length,8);
+  for(const set of SPARKS)for(const waves of [demo.waves,...Object.keys(EVENTS).map(k=>single(k).waves)]){
+    const b=perform(set,waves).beats,head=b.filter(x=>x.kind==='head'),hop=b.filter(x=>x.kind==='hop');
+    assert.deepEqual(head.map(x=>[x.i,x.at]),hop.map(x=>[x.i,x.at]),set);
+    assert.deepEqual(head.map(x=>x.i),waves.flat().flatMap(m=>m.to.map(l=>l.i)),set+': every listener, once for each news');
+    assert.ok(!b.some(x=>x.kind==='sign'||x.kind==='shout'),set);
+    for(const r of b.filter(x=>x.kind==='run'))assert.ok(Math.abs(hop.find(x=>x.m===r.m&&x.i===r.to).at-r.at-r.ms)<=2,set+': it reacts as the light lands');
+  }
+});
+
+test('thirteen sets, the first is the one already built',()=>{
   assert.deepEqual(SETS.map(x=>x.key),['loud',...LIGHT]);
   for(const key of Object.keys(EVENTS)){
     const {waves}=single(key),a=perform('loud',waves).beats,b=newScript(key,SCENES[key],heard(key)).beats;
@@ -134,7 +144,7 @@ test('light sets: a mark of one wave is gone before the next wave brings its new
 
 test('one bubble with a count stands for four or more at once',()=>{
   const b=perform('bubble',demo.waves).beats.filter(x=>x.kind==='sign');
-  assert.deepEqual(b.filter(x=>x.w===1).map(x=>x.group),[6]);
+  assert.deepEqual(b.filter(x=>x.w===1).map(x=>x.group),[5]);
   assert.equal(b.filter(x=>x.w===4).length,3);
 });
 

@@ -74,7 +74,7 @@ function listenersOf(state, ev) {
     if (far) state.onFar?.(far); // the page shows it, nothing else reads it
     for (const i of rules) { const f = { tree: t, i, event: ev.type, origin: ev.origin, wakers: ev.by ? [ev.by] : [], toll: ev.toll }; out.push(f); state.waveDue?.set(t.id, f); }
   }
-  state.onEvent?.(ev, out.length > 0 || joined); // experiments count events here; nothing else reads it
+  state.onEvent?.(ev, out.length > 0 || joined, out); // experiments count events here, the page reads who answered; nothing else reads it
   return out;
 }
 
