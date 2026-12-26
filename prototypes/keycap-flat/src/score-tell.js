@@ -4,6 +4,7 @@
 //   stages  one for each tree that collects, the farthest first: {hub, wave, rows, sum, parts, mult, result}
 //           hub = -1: nobody collects, the trees that nobody woke are added up
 //   rows    {s, cells:[{i,v}], add, own, carried}   own = the collecting tree's own points, carried = the stage whose result comes in
+import {between as cellsBetween} from './event-beats.js';
 export function tell(fires,board){
   const gives=f=>f.value/Math.max(1,f.by.length),stages=[],hubs=new Map();
   const stage=(hub,wave,pays,parts,mult)=>{
@@ -41,20 +42,35 @@ export function timing(stages,waves,one){
   const fly=at,land=fly+330;return {woken,stages:list,boom:list.at(-1).done,fly,land,falls:land+120,leave:land+1100,end:land+1400};
 }
 
+// When the points of several trees leave for the one that woke them, and how long each is on its way: one plan for each event set.
+// The news went out in this way, the points come home in it. Gives {at, ms} for each cell.
+const SIDE=6,apart=(a,b)=>Math.hypot(a%SIDE-b%SIDE,Math.floor(a/SIDE)-Math.floor(b/SIDE)),even=ms=>cells=>cells.map((_,j)=>({at:j*60,ms}));
+export const TREAD=120; // one tile of Steps
+export const wayBack=(a,b)=>[a,...cellsBetween({key:'woken',from:[a]},b),b];
+export const PLANS={
+  icon:even(340),carry:even(400),trail:even(380),
+  steps:(cells,home)=>cells.map((c,j)=>({at:j*Math.min(TREAD,1000/cells.length),ms:TREAD*(wayBack(c,home).length-1)})),
+  split:cells=>cells.map(()=>({at:0,ms:cells.length>1?560:340})),
+  // The ring starts half a cell outside the farthest tree. Each number goes along as the ring passes it, so all arrive together.
+  ripple:(cells,home)=>{const reach=Math.max(...cells.map(c=>apart(c,home)))+.5,pace=Math.min(150,800/reach);return cells.map(c=>{const d=apart(c,home);return {at:(reach-d)*pace,ms:d*pace,pace,reach}})},
+  queue:(cells,home)=>{const near=[...cells].sort((a,b)=>apart(a,home)-apart(b,home)),gap=Math.min(130,900/cells.length);return cells.map(c=>({at:near.indexOf(c)*gap,ms:320}))}
+};
+
 // The look with merging numbers. The farthest trees show their points together, fly into the tree that woke them, are multiplied there, and run on.
 // All branches do this at the same time, one step of the chain after the other.
-//   trees   {i, own, mult, result, show, sums, steps, done, lit, goes:[{at,to}]}   sums = its number over time, steps = when each multiplier part comes
+//   trees   {i, own, mult, result, show, sums, steps, done, lit, goes:[{at,to}]}   group = all that go to the same tree at the same time, sums = its number over time, steps = when each multiplier part comes
 //   end     where the branches meet: the only first tree, or the planted one. None: several first trees and no planting, each pays by itself
-// run = how long a number is on its way from one cell to another.
-export function merging(fires,waves,planted,run=()=>280){
+// plan = when the numbers leave for the tree that collects, and how long each is on its way.
+export function merging(fires,waves,planted,plan=cells=>cells.map((_,j)=>({at:j*60,ms:280}))){
   const all=fires.map((f,k)=>({i:f.i,wave:f.wave,own:f.base,mult:f.own,parts:f.parts,pays:f.value>0,result:f.value/Math.max(1,f.by.length),from:fires.flatMap((c,n)=>c.value>0&&c.by.includes(k)?[n]:[]),sums:[],goes:[]}));
   const woken=330,trees=all.filter(n=>n.pays),first=trees.filter(n=>!n.wave);const q=Math.max(...trees.map(n=>n.wave))>2?.6:1; // a long chain takes shorter breaths
   let at=woken+waves*190+140;
   const pop=list=>{list.forEach((n,k)=>{n.show=at+k*30;n.sums.push({at:n.show,v:n.from.length?n.own:n.result})});at+=list.length?list.length*30+380*q:60};
   const meet=home=>{
     let sum=home.own;home.lit=at;
-    const come=home.from.map((k,j)=>{const go={at:at+j*60,to:home.i,ms:run(all[k].i,home.i)};all[k].goes.push(go);return {at:go.at+go.ms,v:all[k].result}});
-    for(const c of come.sort((a,b)=>a.at-b.at))home.sums.push({at:c.at,v:sum+=c.v});
+    const group=[],times=plan(home.from.map(k=>all[k].i),home.i);
+    const come=home.from.map((k,j)=>{const go={...times[j],at:at+times[j].at,to:home.i,group};all[k].goes.push(go);group.push({n:all[k],go});return {at:go.at+go.ms,v:all[k].result}});
+    for(const c of come.sort((a,b)=>a.at-b.at)){sum+=c.v;const last=home.sums.at(-1);if(last&&c.at-last.at<1)last.v=sum;else home.sums.push({at:c.at,v:sum})} // together: one new number
     const full=home.sums.at(-1).at;home.steps=home.parts.map((_,j)=>full+(140+j*130)*q);return home.steps.length?home.steps.at(-1)+230*q:full+120*q;
   };
   for(let w=Math.max(0,...trees.map(n=>n.wave));w>0;w--){

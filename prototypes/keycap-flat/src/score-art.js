@@ -1,6 +1,7 @@
 // The five score styles, drawn from time alone. The study page and the game page both use this.
 // score-tell.js says what is told and when. Everything is placed from the middle of the board: x 0 is the middle.
-import {tell,timing,merging,FLY,NEXT} from './score-tell.js';
+import {tell,timing,merging,wayBack,PLANS,TREAD,FLY,NEXT} from './score-tell.js';
+import {comet,ring} from './spark-art.js';
 import {digits,sizeOf} from './score-digits.js';
 import {canvas,clusterOf,topOf,litter,OUT} from './pixel-trees.js';
 import {icon} from './icons.js';
@@ -10,14 +11,18 @@ import {ribbon,burst,arc,between,clamp,easeInQuad,easeOutCubic,easeInOutCubic} f
 export const LOOKS=['Receipt','Two boxes','One number','Chain map','Merging'],MERGE=4,RW=118; // RW = how wide the receipt is
 export const MINT='#90ffed',GOLD='#ffd23e',FIRE='#ffad4d',PANEL='#11161b';
 export const alpha=a=>Math.round(clamp(a)*255).toString(16).padStart(2,'0');
-// g, middle(cell), N cells in a row. set = {look, way, thick, style}, it may change between two tellings.
+// g, middle(cell), N cells in a row. set = {look, way, thick, style, feed}, it may change between two tellings. way = -1: points come home the way the news of the event set feed went out.
 // goal() = the place of the score. receiptAt(), boxesAt(), mapAt() = where the panels stand. keep = moves a number to where it can be read. turn = where a tree stands in its cell on a turned board.
 export function scoreArt({g,middle,N,goal,receiptAt,boxesAt,mapAt,mapWide=()=>1e4,keep=(x,y)=>[x,y],turn=(x,y)=>[x,y]},set){
 let run=null; // the telling that is drawn now
 // The ways a number travels in the merging look, and how long it takes.
 const apart=(a,b)=>Math.hypot(middle(a)[0]-middle(b)[0],middle(a)[1]-middle(b)[1]),creep=(a,b)=>240+.9*apart(a,b);
 const WAYS=[{name:'Grow first',root:'wood',net:true,early:true,sized:true,ms:creep},{name:'Thick roots',root:'wood',ms:creep},{name:'Root net',root:'wood',net:true,ms:creep},{name:'Glowing roots',root:'glow',net:true,ms:creep},{name:'Vines',root:'vine',net:true,ms:creep},
-  {name:'Hop',ms:(a,b)=>30+140*(hops(a,b).length-1)},{name:'Leaves',ms:()=>460},{name:'Comet',ms:()=>300},{name:'Clean',ms:()=>280}];
+  {name:'Hop',ms:(a,b)=>30+140*(hops(a,b).length-1)},{name:'Leaves',ms:()=>460},{name:'Comet',ms:()=>300},{name:'Clean',ms:()=>280},
+  {name:'Grow first, vines',root:'vine',net:true,early:true,sized:true,ms:creep}];
+// The ways that answer an event set. ride() draws one number on its way, together() all that go to one tree. A set without its own way takes the roots.
+const SAME=Object.fromEntries(Object.entries({icon:{ride:spark},carry:{ride:carry},trail:{ride:eat,crumbs:true},steps:{ride:tread,tiles:true},split:{together:split},ripple:{together:sweep,ring:true},queue:{ride:spark,notes:true}}).map(([k,w])=>[k,{...w,name:k,plan:PLANS[k]}]));
+const wayNow=()=>WAYS[set.way]??SAME[set.feed]??WAYS[0];
 // What a number showed over time. at = when it changed.
 const seen=(list,t)=>{let k=-1;while(k+1<list.length&&list[k+1].at<=t)k++;return k<0?null:{v:list[k].v,was:list[k-1]?.v,ms:t-list[k].at}};
 const mark=m=>'×'+Math.round(m*100)/100;
@@ -38,8 +43,9 @@ function payIns(merge,m,time){
 }
 // One step, ready to be drawn: when everything happens, what strikes a tile, what sounds, which multiplier comes from where, and when the score changes.
 // m = {before, fires, planted, gained, waves}. wakes(wave) = when a wave is seen to wake, grows(wave) = when the roots to it start.
-function build(m,{wakes=w=>330+w*190,grows=w=>Math.max(230,330+(w-1)*190)}={}){
-  const merge=set.look===MERGE?merging(m.fires,m.waves,m.planted,WAYS[set.way].ms):null,stages=merge?[]:tell(m.fires,m.before),time=merge?merge.time:timing(stages,m.waves,set.look===2),c={m,time,merge,wakes,grows,cues:[],hits:[],whys:[]};
+// laid(a, b) = when the news from a to b had dropped its last crumb, if it left any.
+function build(m,{wakes=w=>330+w*190,grows=w=>Math.max(230,330+(w-1)*190),laid=()=>undefined}={}){
+  const way=wayNow(),merge=set.look===MERGE?merging(m.fires,m.waves,m.planted,way.plan??((cells,home)=>cells.map((c,j)=>({at:j*60,ms:way.ms(c,home)})))):null,stages=merge?[]:tell(m.fires,m.before),time=merge?merge.time:timing(stages,m.waves,set.look===2),c={m,time,merge,way,wakes,grows,laid,cues:[],hits:[],whys:[]};
   const cue=(at,kind,rank)=>c.cues.push({at,kind,rank:Math.min(12,rank)}),hit=(i,at,force,color)=>c.hits.push({i,at,force,color});let rank=0;
   c.stages=stages.map((s,k)=>{
     const t=time.stages[k];s.parts.forEach((p,n)=>c.whys.push({at:t.parts[n],p}));const rows=s.rows.map((r,n)=>({...r,at:t.rows[n],there:k>0&&r.carried===k-1})),used=stages.findIndex(x=>x.rows.some(r=>r.carried===k)),out={...s,from:t.from,done:t.done,parts0:t.parts,rows,used:used<0?time.fly:time.stages[used].from};
@@ -63,10 +69,10 @@ function build(m,{wakes=w=>330+w*190,grows=w=>Math.max(230,330+(w-1)*190)}={}){
     return out;
   });
   if(merge)for(const n of merge.trees){
-    if(WAYS[set.way].name==='Hop')for(const go of n.goes){const p=hops(n.i,go.to);p.slice(1,-1).forEach((i,k)=>hit(i,go.at+go.ms*(k+1)/(p.length-1),.6,'#fffdf2'))}
+    if(way.name==='Hop')for(const go of n.goes){const p=hops(n.i,go.to);p.slice(1,-1).forEach((i,k)=>hit(i,go.at+go.ms*(k+1)/(p.length-1),.6,'#fffdf2'))}
     if(n.show){hit(n.i,n.show,.9,MINT);cue(n.show,'score',rank++)}
     n.steps?.forEach((at,k)=>c.whys.push({at,p:n.parts[k]}));
-    if(n.done){for(const s of n.sums)if(s.at>n.lit){hit(n.i,s.at,.6,MINT);cue(s.at,'attach',0)}hit(n.i,n.done,1.5,'#fffdf2');cue(n.done,n===merge.end?'final':'boost',8-Math.min(6,n.wave??0))}
+    if(n.done){for(const s of n.sums)if(s.at>n.lit){hit(n.i,s.at,.6,MINT);if(way.notes)cue(s.at,'score',rank++);else cue(s.at,'attach',0)}hit(n.i,n.done,1.5,'#fffdf2');cue(n.done,n===merge.end?'final':'boost',8-Math.min(6,n.wave??0))}
   }
   c.pays=payIns(merge,m,time);if(!merge)c.nodes=mapOf(c);return c;
 }
@@ -201,7 +207,7 @@ function forks(p,i,home){
 }
 // Roots lie on the ground under the trees. They reach out from the tree that collects, carry the points home, and go back.
 function roots(t){
-  const {root,net,early,sized}=WAYS[set.way],f=sized?(set.thick-1)/6:1,least=1+f,bits=[],side=[],lit=[],blooms=[];
+  const {root,net,early,sized}=run.way,f=sized?(set.thick-1)/6:1,least=1+f,bits=[],side=[],lit=[],blooms=[];
   for(const n of run.merge.trees)for(const go of n.goes){
     const from=early?run.grows(n.wave):n.done??n.show,grown=easeOutCubic(clamp((t-from)/(early?230:260))),back=easeInQuad(clamp((t-go.at-go.ms)/220));if(grown<=0||back>=1)continue;
     const p=go.path??=strand(n.i,go.to,net),last=p.length-1,first=Math.ceil(last*Math.max(1-grown,back)),u=(t-go.at)/go.ms,pos=u>0&&u<1.15?last*easeInOutCubic(clamp(u)):-99;
@@ -238,7 +244,7 @@ function roots(t){
 }
 // One number on its way from a tree to the next one.
 function travel(n,go,at,hub,t){
-  const u=(t-go.at)/go.ms,{name,root,net}=WAYS[set.way];if(u<=0||u>=1)return;
+  const u=(t-go.at)/go.ms,{name,root,net,ride}=run.way;if(u<=0||u>=1)return;if(ride)return ride(n,go,at,hub,u);
   const goal=[middle(go.to)[0],middle(go.to)[1]-44],write=(p,z=hub?2:1)=>say({v:n.result},...p,z,hub?'total':'gain');
   if(name==='Comet'){const p=k=>arc(at,goal,easeInQuad(clamp(k)),8);for(let k=9;k>0;k--){const [x,y]=p(u-k*.035),w=k<4?5:k<7?3:2;box(k<4?'#d9fff6':MINT,x-w/2,y-w/2,w,w)}return write(p(u))}
   if(name==='Leaves'){
@@ -256,13 +262,73 @@ function travel(n,go,at,hub,t){
   if(root){const p=go.path??=strand(n.i,go.to,net),q=easeInOutCubic(u),[x,y]=p[Math.round((p.length-1)*q)],down=(1-u)**2;return write([x,y-17+(at[1]-middle(n.i)[1]+13)*down])}
   write(arc(at,goal,easeInQuad(u),5));
 }
+// ---------- the ways that answer an event set ----------
+const foot=i=>{const [x,y]=middle(i);return [x,y+4]},line=(p,q,u)=>[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u];
+// The road of the news, walked back: u = 0 at the tree with the points, 1 at the tree that woke it.
+const back=(n,go)=>u=>arc(foot(go.to),foot(n.i),easeInOutCubic(clamp(1-u)),10);
+// A number over a point on the ground. It comes down from over its tree first.
+const over=(n,at,[x,y],u)=>[x,y-21+(at[1]-middle(n.i)[1]+17)*(1-u)**2];
+const write=(n,hub,p,v=n.result)=>say({v},...p,hub?2:1,hub?'total':'gain');
+function spark(n,go,at,hub,u){const p=back(n,go);comet(g,p,u,MINT);write(n,hub,over(n,at,p(u),u))}
+// The number runs by itself, then jumps up into the sum. It stops under it, so the sum can be read.
+function carry(n,go,at,hub,u){
+  const k=clamp(u/.72),p=back(n,go),[x,y]=over(n,at,p(k),k),up=easeOutCubic(between(u,.72,1));
+  if(k<1)for(let j=4;j>0;j--){const [a,b]=p(k-j*.09),w=j<3?3:2;box(OUT,a-w/2-1,b-w/2-1,w+2,w+2);box(MINT,a-w/2,b-w/2,w,w)}
+  write(n,hub,[x,y+5-5*Math.abs(Math.sin(k*Math.PI*3))-12*up]);
+}
+function eat(n,go,at,hub,u){write(n,hub,over(n,at,back(n,go)(u),u))}
+// The crumbs of the news stay until the number has passed. Where the news took another road, they are laid as the score starts.
+function crumbs(t){
+  for(const n of run.merge.trees)for(const go of n.goes){
+    const was=run.laid(go.to,n.i),start=run.time.woken+140,grown=was===undefined?clamp((t-start)/230):t>=was?1:0,left=easeInOutCubic(clamp(1-(t-go.at)/go.ms)),p=foot(go.to),q=foot(n.i),many=Math.max(3,Math.round(Math.hypot(q[0]-p[0],q[1]-p[1])/8));
+    for(let k=1;k<many;k++){const u=k/many;if(u>grown||u>left||t>=go.at+go.ms)continue;const [x,y]=arc(p,q,u,10);box(OUT,x-3.5,y-2.5,7,5);box(MINT,x-2.5,y-1.5,5,3);box('#fffdf2',x-2,y-1.5,2,1)}
+  }
+}
+function tread(n,go,at,hub,u){const p=go.tiles??=wayBack(n.i,go.to),k=Math.min(p.length-2,Math.floor(u*(p.length-1))),v=u*(p.length-1)-k;write(n,hub,over(n,at,line(foot(p[k]),foot(p[k+1]),easeInOutCubic(v)),u))}
+// The tiles on the way, each lit as the number comes to it: [cell, line, fill].
+const treads=t=>run.merge.trees.flatMap(n=>n.goes.flatMap(go=>(go.tiles??=wayBack(n.i,go.to)).slice(1,-1).flatMap((i,k)=>{const u=(t-go.at-(k+.6)*TREAD)/300;if(u<0||u>=1)return [];const a=Math.min(1,u*300/80,(1-u)/.35);return [[i,MINT+alpha(a),MINT+alpha(.45*a)]]})));
+const collects=n=>!!n.from.length;
+// All numbers run to one place, become one there, and that one goes home.
+function split(group,t){
+  const {go}=group[0],u=(t-go.at)/go.ms;if(u<=0||u>=1)return;
+  if(group.length<2)return spark(group[0].n,go,high(group[0].n),collects(group[0].n),u);
+  const home=foot(go.to),all=group.map(x=>foot(x.n.i)),mid=[0,1].map(k=>home[k]+.55*(all.reduce((s,p)=>s+p[k],0)/all.length-home[k])),MEET=.5;
+  if(u<MEET){const v=u/MEET;group.forEach((x,k)=>comet(g,w=>line(all[k],mid,easeInOutCubic(clamp(w))),v,MINT));joined(group.map((x,k)=>({v:x.n.result,big:collects(x.n),p:over(x.n,high(x.n),line(all[k],mid,easeInOutCubic(v)),v)})));return}
+  const v=(u-MEET)/(1-MEET),p=w=>line(mid,home,easeInQuad(clamp(w))),[x,y]=p(v);ring(g,...mid,v,MINT,12);comet(g,p,v,MINT);
+  say({v:group.reduce((s,x)=>s+x.n.result,0),ms:t-go.at-MEET*go.ms},x,y-21,2,'gain');
+}
+// The ring takes every number along that it passes.
+function sweep(group,t){
+  joined(group.filter(({go})=>t>go.at&&t<go.at+go.ms).map(({n,go})=>{const u=(t-go.at)/go.ms;return {v:n.result,big:collects(n),p:over(n,high(n),line(foot(n.i),foot(go.to),u),u)}}));
+}
+// Numbers {v, big, p} that arrive together. Those that would lie on each other become one.
+function joined(riding){
+  const heaps=[];
+  for(const r of riding){const near=heaps.filter(h=>h.some(x=>Math.abs(x.p[0]-r.p[0])<26&&Math.abs(x.p[1]-r.p[1])<17));for(const h of near)heaps.splice(heaps.indexOf(h),1);heaps.push([r,...near.flat()])}
+  for(const h of heaps){const big=h.length>1||h[0].big;say({v:h.reduce((s,x)=>s+x.v,0)},...[0,1].map(k=>h.reduce((s,x)=>s+x.p[k],0)/h.length),big?2:1,h.length===1&&big?'total':'gain')}
+}
+const groups=()=>new Set(run.merge.trees.flatMap(n=>n.goes.map(go=>go.group)));
+// The ring itself, on the ground, only on the board.
+function closing(t){
+  const o=middle(0),x=middle(N-1),y=middle(N*(N-1));
+  for(const [{go}] of groups()){
+    const r=(go.at+go.ms-t)/go.pace;if(r<=0||r>=go.reach)continue;const a=go.to%N,b=Math.floor(go.to/N);
+    for(const [late,size,shade] of [[.4,3,MINT+'80'],[0,5,MINT]]){
+      const far=r+late,n=Math.round(far*90);g.globalAlpha=clamp((go.reach-r)/.4);
+      for(let k=0;k<n;k++){const c=a+Math.cos(k/n*Math.PI*2)*far,d=b+Math.sin(k/n*Math.PI*2)*far;if(c<-.45||d<-.45||c>N-.55||d>N-.55)continue;const [px,py]=[0,1].map(j=>o[j]+(c*(x[j]-o[j])+d*(y[j]-o[j]))/(N-1));box(shade,px-size/2,py-1.5,size,late?2:3)}
+    }
+  }
+  g.globalAlpha=1;
+}
+// Where the number of a tree stands: higher over a tree that collects.
+const high=n=>{const [x,y]=middle(n.i);return [x,y-(collects(n)?44:30)]};
 function merged(t){
-  const {trees,end}=run.merge,high=(i,big)=>{const [x,y]=middle(i);return [x,y-(big?44:30)]};
-  const list=[];
+  const {trees,end}=run.merge,{together}=run.way,list=[];
+  if(together)for(const x of groups())list.push([2,()=>together(x,t)]);
   for(const n of trees){
-    const hub=!!n.from.length,last=n===end,at=high(n.i,hub),leaves=n.goes[0]?.at??n.pay??(last?run.time.fly:1e9);
+    const hub=!!n.from.length,last=n===end,at=high(n),leaves=n.goes.length?Math.min(...n.goes.map(go=>go.at)):n.pay??(last?run.time.fly:1e9);
     if(t>=leaves){
-      for(const go of n.goes)list.push([2,()=>travel(n,go,at,hub,t)]);
+      if(!together)for(const go of n.goes)list.push([2,()=>travel(n,go,at,hub,t)]);
       const u=(t-n.pay)/330;if(u>0&&u<1)list.push([3,()=>put({v:n.result},...arc(at,goal(),easeInOutCubic(u),4),2,'total')]);
       continue;
     }
@@ -279,10 +345,10 @@ function merged(t){
 // The total on its way to the score. Chains that pay by themselves have done it in merged().
 function payIn(t){const u=(t-run.time.fly)/(run.time.land-run.time.fly);if(u>=0&&u<1&&run.from&&!(run.merge&&!run.merge.end)){const p=arc(run.from,goal(),easeInOutCubic(u),4);digits(g,set.style,{v:run.m.gained},...p,u<.5?3:2,'total')}}
 // The cells that collect right now: [cell, line, fill].
-function lit(c,t){run=c;const s=c.merge?null:now(t);return c.merge?c.merge.trees.filter(n=>t>=n.lit&&t<n.done+300).map(n=>[n.i,'','#fffdf238']):s&&s.hub>=0&&t<c.time.fly?[[s.hub,GOLD,GOLD+'30']]:[]}
+function lit(c,t){run=c;const s=c.merge?null:now(t);return c.merge?[...c.merge.trees.filter(n=>t>=n.lit&&t<n.done+300).map(n=>[n.i,'','#fffdf238']),...c.way.tiles?treads(t):[]]:s&&s.hub>=0&&t<c.time.fly?[[s.hub,GOLD,GOLD+'30']]:[]}
 const DRAW=[receipt,boxes,single,map,merged];let seenFrom='';
 return {WAYS,build,say,seen,mark,above,panel,lit,
   // On the ground, before the trees.
-  under(c,t){run=c;const from=[0,N-1].map(middle).join();if(from!==seenFrom){seenFrom=from;for(const n of c.merge?.trees??[])for(const go of n.goes)go.path=go.ends=undefined}if(c.merge&&WAYS[set.way].root)roots(t)},
+  under(c,t){run=c;const from=[0,N-1].map(middle).join();if(from!==seenFrom){seenFrom=from;for(const n of c.merge?.trees??[])for(const go of n.goes)go.path=go.ends=undefined}if(!c.merge)return;if(c.way.root)roots(t);if(c.way.crumbs)crumbs(t);if(c.way.ring)closing(t)},
   over(c,t){run=c;DRAW[set.look](t)},payIn(c,t){run=c;payIn(t)}};
 }

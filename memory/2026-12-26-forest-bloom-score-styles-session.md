@@ -4,20 +4,53 @@
 
 ## Resume here
 
-State at the end of the session of 2026-12-26, for a new session:
+State at the end of the second session of 2026-12-26, for a new session:
 
-1. **Both looks are in the game page** [breach-trees.html](../docs/explorations/forest-bloom-word-game/breach-trees.html), on the owner's request: the [five score styles](#in-the-game-page-2026-12-26) and the [eight Spark event sets](2026-12-25-forest-bloom-event-feedback-session.md#newest-the-eight-spark-sets-are-in-the-game-page-2026-12-26). It starts on Merging and on Spark, icon. Merging is decided by the owner, **Spark, icon is only my start value**.
-2. **The owner has judged neither in the game.** I last asked: with Merging, can you follow where the points come from? No answer yet, the session was closed. Ask that first, then which event set stays clear when an Aspen wakes many trees. One question at a time.
-3. **Then the vocabulary:** [Problem 1](#problem-1-vocabulary). Linden, random and absorbing age have no true words.
-4. **Older open questions:** no full run reported with the card rules. Is choosing cards clear? Is Linden worth planting?
-5. **Git:** on `main`, nothing of this session is committed, the owner has not asked. New files that git does not know yet: `feed-check.mjs`, `src/score-art.js`, `src/spark-art.js` in `prototypes/keycap-flat`. The study page and its first sources are in `a550807`.
-6. **Known faults, not repaired:** `forest-check.mjs` "not yet grown: later" and `breach-check.mjs` part `moving` were red before this session. `breach-check.mjs` parts `births`, `fresh` and `looks on a year` use the real clock: each failed once and passed when run alone. Chain map covers the treetops of the back corner on a laptop.
-7. **Not checked:** motion and sound of all of it. In 3D only Merging and Receipt, and the event set Root. A whole run with the new looks was not played, only the parts `told` and `phone` of `run-page-check.mjs`.
-8. **CPU:** `breach-check.mjs` at a cap of 40 reached 107% for a moment, 7 seconds over 70. Use `-percent 30` and `ONLY=<part>`, one after the other.
+1. **Newest, in the game page** [breach-trees.html](../docs/explorations/forest-bloom-word-game/breach-trees.html): [points come home the way the news went out](#newest-points-come-home-the-way-the-news-went-out-2026-12-26), and a tenth way to travel, **Grow first, vines**. The page starts on Merging, travel **Same as events**, Events **Spark, icon**.
+2. **What the owner has decided:** Merging, numbers Like now, Root size 4. Grow first was decided as the way to travel, before Same as events existed. The owner then said "yes" to starting on Same as events. The vines stay in the colors they have.
+3. **What the owner has not said:** which event set feels right, and whether Merging can be followed in play. "ok, let it be like that" answered only my question about the color of the vines. It is no pick of vines or of an event set.
+4. **Ask first:** which event set feels right now that both directions match? One question at a time.
+5. **Then the vocabulary:** [Problem 1](#problem-1-vocabulary). Linden, random and absorbing age have no true words.
+6. **Older open questions:** no full run reported with the card rules. Is choosing cards clear? Is Linden worth planting?
+7. **Git:** on `main`. The first session of the day is committed, the tree was clean at `6ce5668`. Everything of the second session is uncommitted, the owner has not asked: `breach-trees.html`, `score-styles.html`, `feed-check.mjs`, `score-study-check.mjs`, `src/breach.js`, `src/score-art.js`, `src/score-tell.js`, the [design](../.cursor/plans/design/2026-12-26-forest-bloom-score-follows-events.md), these notes and the playbook.
+8. **Known faults, not repaired:** `forest-check.mjs` "not yet grown: later" and `breach-check.mjs` part `moving` were red before both sessions. `breach-check.mjs` parts `births`, `fresh` and `looks on a year` use the real clock: each failed once and passed when run alone. Chain map covers the treetops of the back corner on a laptop. `breach-check.mjs` and `run-page-check.mjs` were not run after the second session.
+9. **Not checked:** motion and sound of all of it. In 3D only Merging, Receipt, the event set Root, and the new ways of Steps, Ripple and One by one. The vines were not seen in 3D. A whole run with the new looks was not played.
+10. **CPU:** use `-percent 30` and `ONLY=<part>`, one run after the other. At 35 one second touched 70%, at 40 `breach-check.mjs` reached 107% for a moment.
 
-Lessons: [playbook v3.71](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#port-looks-2026-12-26).
+## Newest: points come home the way the news went out (2026-12-26)
+
+Owner: "make the scoring adapt to each of event feedback anim", then "yes" to the [table of ways](../.cursor/plans/design/2026-12-26-forest-bloom-score-follows-events.md). First entry of the travel dropdown in the game page, **Same as events**. Merging only. The study page has no events, so it does not have this entry.
+
+| Events | Points come home |
+|---|---|
+| Spark, icon | the number rides a spark along the ground |
+| Carry | the number runs, then hops up under the sum |
+| Trail | crumbs of the news stay, the number eats them |
+| Root, as before | Grow first |
+| Steps | tiles light one by one |
+| Split | numbers meet, become one, that one goes home |
+| Ripple | a ring closes in and sweeps the numbers up |
+| One by one | nearest first, rising notes |
+
+- **Changed from the approved table:** in Carry the number was to jump on the head. There it covered the growing sum, so it stops under it. The owner was told.
+- **Trail:** crumbs stay only where points will come back. If the news took another road, they are laid when the score starts.
+- **Split and Ripple** make one number of those that would lie on each other. The other ways do not, because their numbers arrive one after the other and a joined number would shrink again.
+- **Weak spot:** when about ten trees pay at once, numbers lie on each other for a moment near the collecting tree, worst in Carry, also in Spark, Trail and Steps.
+- **Checked:** same score, 3,549, in all nine event choices, 8.0 to 10.2 s for the big planting. The study page plays its 40 plays. Seen as still pictures only.
+- **Code:** `PLANS` in `score-tell.js` says when each number leaves and how long it runs. "The ways that answer an event set" in `score-art.js` draws them. `how.way=-1` and `laid` in `breach.js`.
+- **Pictures of the big merge:** `ONLY=split SKIP=252 GAP=4 SHOTS=<folder>` with `feed-check.mjs`. One by one: `SKIP=330 GAP=5`. `SKIP` and `GAP` count frames of 20 ms.
+
+### Grow first, vines
+
+Owner: "make me one more style of scoring, Vines + Grow first". Last entry of the travel dropdown, on both pages. Vines grow while the chain runs, leaves unfold with them, flowers open where points have passed, then the vine goes back. Follows Root size. One new line in `WAYS`, since the look and the time were already two separate settings. Same score and 8.7 s, like Grow first.
+
+I said that green on green grass stands out less than brown roots and offered a lighter green. Owner: **"ok, let it be like that"**. So the colors stay.
+
+Lessons: [playbook v3.72](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#mirror-ways-2026-12-26), and v3.71 for [the port](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#port-looks-2026-12-26).
 
 ## In the game page (2026-12-26)
+
+First session of the day, committed since. The page no longer starts on Grow first, see [Resume here](#resume-here).
 
 Owner: "ok, port all other scoring method to demo for me". Built in the [game page](../docs/explorations/forest-bloom-word-game/breach-trees.html): all five styles are in the style dropdown under "Score styles", the nine old looks stay below, keys 1 to 9 still belong to them. The page starts on the decided look: Merging, Grow first, Like now, Root size 4. Two more dropdowns: the nine ways to travel (Merging only) and the four kinds of numbers. **Not judged by the owner yet.** Uncommitted.
 

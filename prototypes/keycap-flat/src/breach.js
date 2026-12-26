@@ -390,7 +390,7 @@ const listed=()=>calm.matches||!!looks[look].list;
 let sound=true;const thock=keySound(()=>sound),audio=scoreAudio(thock);
 const middle=i=>[ox+left(i)+W/2,oy+top(i)+H/2],art=sparkArt(middle,N);
 // The score styles of the study page. They count from the middle of the board, 68 pixels above its back corner. The board may step aside for a panel.
-const how={look:4,way:0,thick:4,style:3},HEAD=68,home0=()=>[ox+W/2,oy-HEAD];let aside=[0,0],roof=0; // roof = the lower edge of the buttons
+const how={look:4,way:-1,thick:4,style:3},HEAD=68,home0=()=>[ox+W/2,oy-HEAD];let aside=[0,0],roof=0; // roof = the lower edge of the buttons
 const teller=scoreArt({g:pen,N,middle:i=>{const [x,y]=middle(i),[a,b]=home0();return [x-a,y-b]},turn:(x,y)=>view?view.turn(x,y):[x,y],
   goal:()=>{const [x,y]=home(),[a,b]=home0();return [x-a-aside[0],y-b-aside[1]]},
   receiptAt:()=>[stage.width-RW-6-home0()[0]-aside[0],roof+6-home0()[1]],boxesAt:()=>Math.max(20,roof+20-home0()[1]-aside[1]),mapWide:()=>stage.width-12,mapAt:()=>[188-home0()[0],roof+2-home0()[1]-aside[1]],
@@ -422,7 +422,7 @@ const namesOf=b=>b.map(c=>c?title(c):'');
 let names=namesOf(board);
 
 function cuesOf(steps,first,start,planted=-1){
-  const list=[],silent=!listed();let t=start,rank=0,id=0,before=first,stay=0;
+  const list=[],silent=!listed(),laid=new Map();let t=start,rank=0,id=0,before=first,stay=0;
   const add=(at,type,more={})=>list.push({at,type,...more});
   // A child: its parents lean together, the seed pops up and flies home. The next pair starts before the first is done.
   // What a birth costs its parents is told with it. The simulator lists the prices in the order of the births.
@@ -432,14 +432,14 @@ function cuesOf(steps,first,start,planted=-1){
   const breed=(list,cost)=>{for(const b of list){breedAt(b,t,cost.get(b));t+=gap}if(list.length)t+=land-gap};
   // A score style of the study page: the whole step is laid out first, its clock starts at 470 with the first number.
   const taleCues=(step,before,at,card)=>{
-    const start=t-470,tell=looks[look].tell;how.look=tell;
-    const c=teller.build({before,fires:step.fires,planted:card,gained:step.gained,waves:0},{wakes:w=>at[w]-start,grows:w=>(feed==='root'?t:at[w])-start}),panel=tell===0||tell===3;let sum=0;
+    const start=t-470,tell=looks[look].tell;how.look=tell;how.feed=feed;const lay=new Map(laid);
+    const c=teller.build({before,fires:step.fires,planted:card,gained:step.gained,waves:0},{wakes:w=>at[w]-start,grows:w=>(feed==='root'?t:at[w])-start,laid:(a,b)=>lay.has(a+','+b)?lay.get(a+','+b)-start:undefined}),panel=tell===0||tell===3;let sum=0;
     c.start=start;c.tell=tell;c.time.leave=c.time.land+(panel?350:0);add(at[0],'tale',{c});add(t,'unweb');
     for(const h of c.hits)add(start+h.at,'knock',h);for(const s of c.cues)add(start+s.at,'note',s);for(const w of c.whys)add(start+w.at,'why',w);
     for(const p of c.pays){const now=Math.round(p.v);add(start+p.at,'cash',{n:now-sum});sum=now}
     stay=start+c.time.leave+250;t=start+(tell===0?c.time.leave:c.time.falls);
   };
-  steps.forEach((step,n)=>{const wakes=[];
+  steps.forEach((step,n)=>{const wakes=[];laid.clear(); // laid = when the news from one cell to another had arrived, for the crumbs that the points eat
     if(step.worked.length)add(t,'works',{cells:step.worked});
     const fresh=f=>step.births.filter(b=>f(b)&&!shown.has(b)),late=()=>fresh(b=>b.free),own=()=>fresh(b=>b.forced&&!b.free),side=step.births.filter(b=>!b.forced);let fell=false;const paid=step.paid.filter(p=>p.why==='birth'),prices=new Map(step.births.map(b=>[b,paid.splice(0,b.free?0:b.back?1:2)]));
     const shown=new Set(); // deaths, clearings and births that were told inside the chain, because a tree heard them
@@ -469,7 +469,7 @@ function cuesOf(steps,first,start,planted=-1){
       const news=heardIn(step.fires,w).map(m=>{const at=t+cause(m,w);return {m,at,beats:newsOf(feed,m).beats.map(b=>({...b,at:at+b.at*k,ms:b.ms*k,...b.grow&&{grow:b.grow*k}}))}});
       if(news.length)quit(Math.min(...news.map(n=>n.at))); // old marks leave when newer news starts
       const hops=news.flatMap(n=>n.beats.filter(b=>b.kind==='hop').map(b=>({...b,key:n.m.key}))).sort((a,b)=>a.at-b.at);
-      for(const {m,at,beats} of news){add(at,'news',{m,beats:beats.filter(b=>b.kind!=='hop')});marks.push(...beats.filter(b=>b.kind!=='hop'))}
+      for(const {m,at,beats} of news){add(at,'news',{m,beats:beats.filter(b=>b.kind!=='hop')});marks.push(...beats.filter(b=>b.kind!=='hop'));if(m.from.length===1)for(const b of beats)if(b.kind==='road')laid.set(m.from[0]+','+b.to,b.at+b.grow)}
       hops.forEach((b,n)=>add(b.at,'hear',{i:b.i,key:b.key,rank:!n?Math.min(12,2*w):feed==='queue'?Math.min(12,2*w+n):-1}));
       t=Math.max(end,...hops.map(b=>b.at+220*k));
     };
@@ -913,7 +913,7 @@ const numbered=looks.map((l,i)=>[l,i]),options=(name,list)=>'<optgroup label="'+
 $('look').innerHTML=options('Score styles',numbered.filter(([l])=>l.tell!==undefined))+options('Older, keys 1 to 9',numbered.filter(([l])=>l.tell===undefined));$('look').value=look;
 // Only the score styles can write numbers in four ways, and only Merging has ways to travel.
 const extras=()=>{const l=looks[look];$('digits').hidden=l.tell===undefined;$('way').hidden=l.tell!==4};extras();
-for(const [id,key,names] of [['way','way',teller.WAYS.map(w=>w.name)],['digits','style',digitStyles]]){const e=$(id);e.innerHTML=names.map((n,k)=>'<option value="'+k+'">'+n+'</option>').join('');e.value=how[key];e.onchange=()=>{skip();how[key]=+e.value;thock(6);replay()}}
+for(const [id,key,names,first=''] of [['way','way',teller.WAYS.map(w=>w.name),'<option value="-1">Same as events</option>'],['digits','style',digitStyles]]){const e=$(id);e.innerHTML=first+names.map((n,k)=>'<option value="'+k+'">'+n+'</option>').join('');e.value=how[key];e.onchange=()=>{skip();how[key]=+e.value;thock(6);replay()}}
 const showLook=i=>{skip();look=i;$('look').value=i;extras();thock(i);replay()};
 $('look').onchange=e=>showLook(+e.target.value);
 $('feed').innerHTML='<option value="">Events: as before</option>'+SETS.filter(s=>s.spark).map(s=>'<option value="'+s.key+'">Events: '+s.name+'</option>').join('');$('feed').value=feed;

@@ -15,6 +15,7 @@ Absolute path: `G:\Projects\Researchs\docs\explorations\forest-bloom-word-game\e
 - Code: `heardIn()` in `tally.js` (who heard what), `on` and `source` of each fire in `forest.js`, `newsOf()` in `event-beats.js`, drawing for both pages in `spark-art.js`, `tellWave()` and `drawNews()` in `breach.js`. The simulator only hands the listeners to its `onEvent` hook, no rule changed.
 - Check: `feed-check.mjs` plays every choice on the page (`ONLY=root`, `VIEW=3d`, `SHOTS=<folder>`). Same score for all nine, 10.4 to 12.2 s for a big planting.
 - Red before this work, not repaired: `forest-check.mjs` "not yet grown: later", `breach-check.mjs` part `moving`.
+- **Since the second session of 2026-12-26 the points of Merging come home in the way of the chosen set**, see the [score note](2026-12-26-forest-bloom-score-styles-session.md#newest-points-come-home-the-way-the-news-went-out-2026-12-26). The sets themselves did not change. They are committed.
 - Next: ask which set feels right in real play, above all with 15 trees woken at once. The page also has the score styles now, so ask in the order given in [Resume here](2026-12-26-forest-bloom-score-styles-session.md#resume-here) of the score note.
 - Lessons: [playbook v3.71](../.cursor/playbooks/playbook-decompose-game-to-logical-space.md#port-looks-2026-12-26).
 
